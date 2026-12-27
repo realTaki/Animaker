@@ -1,0 +1,2 @@
+import {build} from 'esbuild';import {mkdir} from 'node:fs/promises';import {spawnSync} from 'node:child_process';
+await mkdir('dist',{recursive:true});await build({entryPoints:['tools/qa/check-ribbon-atlas.ts'],outfile:'dist/check-ribbon-atlas.mjs',bundle:true,format:'esm',platform:'node',target:'node20',tsconfigRaw:{compilerOptions:{target:'ES2022'}}});process.exitCode=spawnSync(process.execPath,['dist/check-ribbon-atlas.mjs'],{stdio:'inherit'}).status??1;
