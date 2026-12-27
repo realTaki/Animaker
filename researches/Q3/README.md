@@ -1,0 +1,11 @@
+# Q3 — Editable hair geometry, topology and coupled constraints
+
+**Question.** Can independent low-dimensional semantic hair components recover continuous actual multi-view form and physical layering, including observed split domains and compound cap/fringe, without excessive faces or hidden shape guesses?
+
+**Hypotheses.** Row-conditioned support can better constrain tapered open-root/pointed shapes than sparse envelopes under known registration. Some actual sections fail a connected-section or single-radial-domain assumption; additional controls or per-ring collision clipping need not fix model class. Joint continuous controls with explicit layer constraints may reduce introduced kinks if physically feasible; local smoothness cannot prove global contacts safe.
+
+**Metrics.** Held contour/depth/symmetric surface distance, observed hole false-fill, topology/active controls/exported triangles, tip/root semantics and actual seam/visibility; before/after real station curvature, frame/width/normal, strict layer/head/cloth contact on sampled poses, fixed roots and solver cost. Gate physically feasible shape plus visible quality; no new CC0 source or copied game geometry.
+
+- [e1](e1/README.md): side-lock row inversion and connected-vs-branch ablation — scoped row-fit pass, branch rejected.
+- [e2](e2/README.md): radial cap domain and physical-boundary observability — rejected; atlas only proposal.
+- [e3](e3/README.md): continuous cross-layer clearance and constrained smoothness — initial controlled positive result pending independent review.

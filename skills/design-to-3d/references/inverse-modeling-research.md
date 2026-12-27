@@ -2,6 +2,8 @@
 
 ## Question and data separation
 
+The [research question / experiment index](../../../researches/README.md) organizes current evidence by substantive Q and formal controlled e. Keep local probes as substeps and label negative results, pending review and frozen protocols distinctly.
+
 **Active question:** Research an AI-generated and algorithm-assisted modeling toolchain, expanding a single design image to 4, 8 or many genuinely AI-generated reference views (including orbit video with imperfect registration, motion reversals, occlusion and locally inconsistent imagery), then reconstructing coherent, high-quality editable stylized anime **head and hair**. The eventual AAAA-quality character ambition is aspirational: evaluate practical modeling time, aesthetic fidelity and actual geometry/editability, not face count alone. Recover consistent 3D shape, semantic topology and appearance across angles with reasonable adaptive density. Classical geometry, numerical optimization, ML including learned neural models, neural and differentiable rendering, and hybrid methods are all eligible. Compare downstream reconstruction and control recovery under the same evidence; upstream image generation is an essential reference-producing stage, not the sole metric or a restriction on any later technique. Body, clothes and full-character integration are deferred. Use CPU baselines when practical; when GPU acceleration is necessary, prefer an authorized Kaggle environment and record actual hardware, time and memory. Keep restricted reference data in its authorized private environment; GPU preference is not permission to upload it. No claim of novelty, visual success or an established face-count threshold is made.
 
 Keep distinct evidence tiers and permissions:
