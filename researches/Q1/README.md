@@ -8,5 +8,6 @@
 
 - [e1](e1/README.md): actual-source calibration comparison; preserve the rejected source calibration.
 - [e2](e2/README.md): sector-sensitive abstention hypothesis; historical mechanism evidence retained privately, actual-data replication outstanding.
+- [e4](e4/README.md): object-agnostic 64-state cyclic-orbit MAP auditing and exact slice-raycast LOVO calibration on actual game models (Lumine `10000007`, Ningguang `10000027`) and real AI 8-view sheets (including sealed downstream 3D visual-hull recovery and blind concept audits).
 
 The original frozen experiment label Q1/e3 maps canonically to [Q5/e1](../Q5/e1/README.md), not a duplicate experiment.

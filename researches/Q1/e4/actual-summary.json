@@ -1,0 +1,385 @@
+{
+  "experiment_id": "Q1/e4",
+  "title": "Object-Agnostic Cyclic-Orbit MAP Auditing and Exact Slice-Raycast LOVO Visual-Hull Calibration on Real AI and Actual Game-Model 8-View Sheets",
+  "status": "completed",
+  "compute_regime": "CPU-only (pure Python/NumPy/OpenCV, 3.3-4.5 s per 8-view sheet, zero GPU/training)",
+  "actual_model_assets_private_outside_git": {
+    "lumine_default": {
+      "hjt_id": "10000007",
+      "fbx_bytes": 1217168,
+      "sha256": "4ff5fbe182b1c16824cf5f661973b6d204281eb5cef58ad83edc26baf069d254",
+      "head_hair_triangles": 5633
+    },
+    "ningguang_default": {
+      "hjt_id": "10000027",
+      "archive_sha256": "45ecccb64e486c1ddeda4e31e54181418ebdc5401152118dd6cfe832cd0d3e1c",
+      "fbx_bytes": 1286784,
+      "fbx_sha256_prefix": "f0fe5bcc8024ce0e"
+    }
+  },
+  "controlled_actual_model_suite": {
+    "total_scenarios": 18,
+    "total_views": 144,
+    "conflict_detection": {
+      "TP": 18,
+      "FP": 1,
+      "FN": 0,
+      "recall": 1.0,
+      "precision": 0.9474,
+      "specificity": 0.9921
+    },
+    "models": [
+      {
+        "model": "Lumine head_hair (10000007)",
+        "scenarios": [
+          {
+            "case": "Clean exact",
+            "pred": [],
+            "true": [],
+            "mae_nom_deg": 0.0,
+            "mae_est_deg": 0.0,
+            "ref_accepted": false,
+            "runtime_s": 4.109
+          },
+          {
+            "case": "Yaw drift (+/-14deg)",
+            "pred": [],
+            "true": [],
+            "mae_nom_deg": 9.75,
+            "mae_est_deg": 6.25,
+            "ref_accepted": true,
+            "runtime_s": 4.11
+          },
+          {
+            "case": "Flip p7 (315->38) + drift",
+            "pred": [
+              7
+            ],
+            "true": [
+              7
+            ],
+            "mae_nom_deg": 14.12,
+            "mae_est_deg": 4.25,
+            "ref_accepted": false,
+            "runtime_s": 3.943
+          },
+          {
+            "case": "Flip p6 (270->85) + p7",
+            "pred": [
+              6,
+              7
+            ],
+            "true": [
+              6,
+              7
+            ],
+            "mae_nom_deg": 32.5,
+            "mae_est_deg": 0.62,
+            "ref_accepted": false,
+            "runtime_s": 3.474
+          },
+          {
+            "case": "Flip p1 (45->318) + drift",
+            "pred": [
+              1
+            ],
+            "true": [
+              1
+            ],
+            "mae_nom_deg": 14.25,
+            "mae_est_deg": 3.88,
+            "ref_accepted": false,
+            "runtime_s": 3.789
+          },
+          {
+            "case": "Swap p1 & p7 (45<->315)",
+            "pred": [
+              1,
+              7
+            ],
+            "true": [
+              1,
+              7
+            ],
+            "mae_nom_deg": 22.5,
+            "mae_est_deg": 0.25,
+            "ref_accepted": false,
+            "runtime_s": 3.439
+          }
+        ]
+      },
+      {
+        "model": "Ningguang upper_head (10000027)",
+        "scenarios": [
+          {
+            "case": "Clean exact",
+            "pred": [],
+            "true": [],
+            "mae_nom_deg": 0.0,
+            "mae_est_deg": 0.0,
+            "ref_accepted": false,
+            "runtime_s": 4.179
+          },
+          {
+            "case": "Yaw drift (+/-14deg)",
+            "pred": [],
+            "true": [],
+            "mae_nom_deg": 9.75,
+            "mae_est_deg": 7.25,
+            "ref_accepted": true,
+            "runtime_s": 4.292
+          },
+          {
+            "case": "Flip p7 (315->38) + drift",
+            "pred": [
+              7
+            ],
+            "true": [
+              7
+            ],
+            "mae_nom_deg": 14.12,
+            "mae_est_deg": 3.75,
+            "ref_accepted": true,
+            "runtime_s": 3.809
+          },
+          {
+            "case": "Flip p6 (270->85) + p7",
+            "pred": [
+              6,
+              7
+            ],
+            "true": [
+              6,
+              7
+            ],
+            "mae_nom_deg": 32.5,
+            "mae_est_deg": 0.38,
+            "ref_accepted": false,
+            "runtime_s": 3.48
+          },
+          {
+            "case": "Flip p1 (45->318) + drift",
+            "pred": [
+              1
+            ],
+            "true": [
+              1
+            ],
+            "mae_nom_deg": 14.25,
+            "mae_est_deg": 3.62,
+            "ref_accepted": false,
+            "runtime_s": 3.756
+          },
+          {
+            "case": "Swap p1 & p7 (45<->315)",
+            "pred": [
+              1,
+              7
+            ],
+            "true": [
+              1,
+              7
+            ],
+            "mae_nom_deg": 22.5,
+            "mae_est_deg": 0.25,
+            "ref_accepted": false,
+            "runtime_s": 3.401
+          }
+        ]
+      },
+      {
+        "model": "Ningguang full_long_hair (10000027)",
+        "scenarios": [
+          {
+            "case": "Clean exact",
+            "pred": [],
+            "true": [],
+            "mae_nom_deg": 0.0,
+            "mae_est_deg": 0.0,
+            "ref_accepted": false,
+            "runtime_s": 4.19
+          },
+          {
+            "case": "Yaw drift (+/-14deg)",
+            "pred": [],
+            "true": [],
+            "mae_nom_deg": 9.75,
+            "mae_est_deg": 7.25,
+            "ref_accepted": true,
+            "runtime_s": 4.092
+          },
+          {
+            "case": "Flip p7 (315->38) + drift",
+            "pred": [
+              7
+            ],
+            "true": [
+              7
+            ],
+            "mae_nom_deg": 14.12,
+            "mae_est_deg": 3.25,
+            "ref_accepted": true,
+            "runtime_s": 3.722
+          },
+          {
+            "case": "Flip p6 (270->85) + p7",
+            "pred": [
+              6,
+              7
+            ],
+            "true": [
+              6,
+              7
+            ],
+            "mae_nom_deg": 32.5,
+            "mae_est_deg": 1.12,
+            "ref_accepted": false,
+            "runtime_s": 3.404
+          },
+          {
+            "case": "Flip p1 (45->318) + drift",
+            "pred": [
+              1,
+              5
+            ],
+            "true": [
+              1
+            ],
+            "mae_nom_deg": 14.25,
+            "mae_est_deg": 12.5,
+            "ref_accepted": true,
+            "runtime_s": 3.626
+          },
+          {
+            "case": "Swap p1 & p7 (45<->315)",
+            "pred": [
+              1,
+              7
+            ],
+            "true": [
+              1,
+              7
+            ],
+            "mae_nom_deg": 22.5,
+            "mae_est_deg": 0.25,
+            "ref_accepted": false,
+            "runtime_s": 3.35
+          }
+        ]
+      }
+    ]
+  },
+  "lumine_real_ai_head_hair_eval": {
+    "file": "references/hjt/generated/head-with-hair-eight-view-ai.png",
+    "detected_conflicts": [
+      7
+    ],
+    "true_conflicts": [
+      7
+    ],
+    "p7_nominal_yaw_deg": 315.0,
+    "p7_true_gt_yaw_deg": 40.0,
+    "p7_estimated_yaw_deg": 38.0,
+    "all8_yaw_mae_nominal_deg": 14.25,
+    "all8_yaw_mae_estimated_deg": 3.88,
+    "downstream_3d_sealed_lumine": [
+      {
+        "method": "Oracle Exact 8-view (upper bound)",
+        "held10_iou_mean": 0.8954,
+        "held10_iou_min": 0.8814,
+        "sym_rms_over_H": 0.04202,
+        "sym_p95_over_H": 0.08901
+      },
+      {
+        "method": "Raw AI 8-view (nominal, un-audited)",
+        "held10_iou_mean": 0.8487,
+        "held10_iou_min": 0.8396,
+        "sym_rms_over_H": 0.04524,
+        "sym_p95_over_H": 0.09091
+      },
+      {
+        "method": "Raw AI 8-view (shifted, un-audited)",
+        "held10_iou_mean": 0.8483,
+        "held10_iou_min": 0.838,
+        "sym_rms_over_H": 0.04766,
+        "sym_p95_over_H": 0.09445
+      },
+      {
+        "method": "Q1/e4 Audited AI (drop conflict p7)",
+        "held10_iou_mean": 0.8868,
+        "held10_iou_min": 0.8703,
+        "sym_rms_over_H": 0.04022,
+        "sym_p95_over_H": 0.08495
+      },
+      {
+        "method": "Q1/e4 Audited AI (re-tag p7->38deg)",
+        "held10_iou_mean": 0.888,
+        "held10_iou_min": 0.8717,
+        "sym_rms_over_H": 0.04035,
+        "sym_p95_over_H": 0.08497
+      }
+    ]
+  },
+  "blind_real_ai_concept_sheets": {
+    "manju_head_hair": {
+      "audit_status": "VALID",
+      "pred_conflicts": [
+        5,
+        7
+      ],
+      "visual_verified_flips": [
+        5,
+        7
+      ],
+      "TP": 2,
+      "FP": 0,
+      "FN": 0,
+      "lovo_iou": 0.9421
+    },
+    "manju_head_bald": {
+      "audit_status": "VALID",
+      "pred_conflicts": [],
+      "visual_verified_flips": [],
+      "TP": 0,
+      "FP": 0,
+      "FN": 0,
+      "lovo_iou": 0.9361
+    },
+    "willow_head_bald": {
+      "audit_status": "VALID",
+      "pred_conflicts": [
+        5
+      ],
+      "visual_verified_flips": [
+        5
+      ],
+      "TP": 1,
+      "FP": 0,
+      "FN": 0,
+      "lovo_iou": 0.9612
+    },
+    "willow_head_bald_v2": {
+      "audit_status": "VALID",
+      "pred_conflicts": [
+        5
+      ],
+      "visual_verified_flips": [
+        3,
+        5
+      ],
+      "note": "p5 wrong-side flip caught; p3 is same-hemisphere front/back error (135deg drawn as front-left 45deg), outside L/R flip state space",
+      "TP": 1,
+      "FP": 0,
+      "FN": 1,
+      "lovo_iou": 0.958
+    },
+    "willow_head_hair": {
+      "audit_status": "ABSTAIN_MASK_UNRELIABLE",
+      "note": "Low-contrast pale hair with open neck line-art leaked foreground flood-fill (px_min=460, LOVO=0.329); mask-quality gate abstains cleanly."
+    },
+    "pilot_head_hair": {
+      "sheet_type": "quarter_arc_0_90",
+      "note": "Printed sheet labels are 0..90 deg one-sided arc, not 360 deg orbit; correctly rejected by 360 deg prior."
+    }
+  }
+}
