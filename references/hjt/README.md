@@ -141,6 +141,7 @@ belongs in this directory.
 - [Curved upper-eyelid crease](crease-experiment.md)
 - [Negative iris-base fit and visibility limitation](iris-negative-experiment.md)
 - [Interior marker ablation: improved depth, but still missing rear surface](iris-observability-followup.md)
+- [Multi-axis iris domain experiment: rejected under the predeclared rear-recall gate](iris-multiaxis-identifiability-note.md)
 
 These are aggregate observations only; all private source meshes, actual renders and fitted role-specific parameters remain outside Git.
 
