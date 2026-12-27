@@ -37,19 +37,25 @@ export function scalpData(){
  return {vertices:P,faces:F,uv:P.map((p,i)=>[sat((p[1]-.3)/.76),(Math.atan2(p[0],p[2])/(2*Math.PI)+1)%1]),volume:Math.abs(volume)/6};
 }
 function mesh(data,name,layer,base,index=0,accent=false){
- const c0=new T.Color(base),dark=new T.Color(0x332c3a),shine=new T.Color(0x6b6173),rose=layer==='lining';
+ const c0=new T.Color(base),dark=new T.Color(0x332c3a),shine=new T.Color(0x847485),rose=layer==='lining';
  const g=ribbonGeometry(data,([t,u],p)=>{
   if(layer==='scalp')return c0.clone().lerp(dark,.12*(.5+.5*Math.cos(2*Math.PI*u*18)));
-  let edge=Math.pow(Math.abs(Math.cos(2*Math.PI*u)),5),band=/rear |shoulder flip/.test(name)?.17:.34,highlight=accent&&Math.sin(2*Math.PI*u)>0?Math.exp(-((t-(band+.035*Math.sin(2*Math.PI*u*3+index)+.008*Math.sin(u*53)))**2)/.0038)*.42:0;
-  if(rose)return c0.clone().lerp(new T.Color(0x8e4c66),.11*edge+.16*(1-t));
-  return c0.clone().lerp(dark,.28*edge+.07*(.5+.5*Math.sin(t*7+index))).lerp(shine,highlight)
+  let edge=Math.pow(Math.abs(Math.cos(2*Math.PI*u)),5);
+  // Static material pigment along actual anatomical crown height, with
+  // separated uneven patch length and jagged boundaries. No camera/light-facing texture.
+  const band=.785+.026*Math.sin(2*Math.PI*u*3+index)+.018*Math.sin(u*53+index*.57);
+  const width=.037+.011*Math.sin(index*2.3+u*28);
+  const patch=.44+.44*Math.sin(u*23+index*1.8);
+  const highlight=(accent||layer==='inner')&&Math.sin(2*Math.PI*u)>.05&&patch>.08?Math.pow(sat(1-Math.abs(p[1]-band)/width),.60)*(.05+.08*patch):0;
+  if(rose)return c0.clone().lerp(new T.Color(0x8e4c66),.23*edge+.16*(1-t)+.10);
+  return c0.clone().lerp(dark,.43*edge+.08*(.5+.5*Math.sin(t*7+index))).lerp(shine,highlight)
  });
  const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.FrontSide}),m=new T.Mesh(g,mat);m.name=name;m.userData={region:'hair',layer};return m;
 }
-function outline(m,r=.0016){
+function outline(m,r=.0025){
  const g=m.geometry.clone(),p=g.attributes.position,n=g.attributes.normal;
  for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)+r*n.getX(i),p.getY(i)+r*n.getY(i),p.getZ(i)+r*n.getZ(i));
- const o=new T.Mesh(g,new T.MeshBasicMaterial({color:0x342e3b,side:T.BackSide}));o.name=m.name+' / physical outline';o.userData={region:'hair',layer:m.userData.layer,outline:true};return o
+ const o=new T.Mesh(g,new T.MeshBasicMaterial({color:0x302934,side:T.BackSide}));o.name=m.name+' / physical outline';o.userData={region:'hair',layer:m.userData.layer,outline:true};return o
 }
 // Enforce face clearance in fixed anatomical coordinates. Move a whole
 // true ribbon cross-section, not a camera-facing mesh or local vertex spike.
@@ -68,6 +74,63 @@ function repairFrontClearance(d,front){
  for(const [k,j] of [[V.length-2,0],[V.length-1,R-1]]){V[k][0]+=dirs[j][0]*smooth[j];V[k][2]+=dirs[j][2]*smooth[j]}
  return {rings:smooth.filter(q=>q>0).length,maximumH:Math.max(...smooth)}
 }
+const marks={
+ 'principal sweep':[.34,.20,.86], 'central thin blade':[.13,.27,.87],
+ 'slim returning fork':[.34,.28,.80], 'splayed far fringe':[.15,.22,.85],
+ 'left long lock':[.34,.20,.90], 'right long lock':[.16,.20,.90],
+ 'rear mantle lock 2':[.34,.23,.91], 'rear mantle lock 3':[.15,.24,.90],
+ 'rear mantle lock 4':[.34,.25,.92], 'rear mantle lock 5':[.15,.23,.91],
+ 'rear mantle lock 6':[.35,.21,.92], 'rear mantle lock 7':[.16,.24,.90],
+ 'rear crossing lock left':[.34,.12,.94],'rear crossing lock right':[.16,.13,.94],
+ 'rose middle tapered left':[.34,.34,.91], 'rose inner hooked right':[.16,.30,.90],
+ 'rose outer curved right':[.34,.25,.91],'rose outer hooked left':[.16,.27,.90],
+ 'rose middle inner left':[.34,.3,.94]
+};
+function physicalStroke(q,d){
+ const guide=marks[q.name];if(!guide)return null;
+ const [u,lo,hi]=guide,N=d.around,R=d.stations,V=d.vertices,ps=[],ix=[];
+ const point=(j,f)=>{
+  const a=((f%1+1)%1)*N,k=Math.floor(a),e=a-k,p=new T.Vector3(...V[j*N+k]).lerp(new T.Vector3(...V[j*N+(k+1)%N]),e);
+  const c=V.slice(j*N,(j+1)*N).reduce((z,z1)=>z.add(new T.Vector3(...z1)),new T.Vector3()).multiplyScalar(1/N);
+  return p.addScaledVector(p.clone().sub(c).normalize(),.0020)
+ };
+ for(let j=Math.ceil(lo*R);j<=Math.floor(hi*R);j++){
+  const t=(j/R-lo)/(hi-lo),r=.011*Math.pow(Math.sin(Math.PI*sat(t)),.7)+.00015,angle=u+.008*Math.sin(5*t);
+  ps.push(...point(j,angle-r).toArray(),...point(j,angle+r).toArray());
+  const a=ps.length/3-2;if(a>0)ix.push(a-2,a-1,a,a-1,a+1,a);
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(ps,3));g.setIndex(ix);g.computeVertexNormals();
+ const m=new T.Mesh(g,new T.MeshBasicMaterial({color:q.layer==='lining'?0xa05a69:0x39313b,side:T.DoubleSide}));
+ m.name=q.name+' / surface-anchored ink';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
+}
+// Sharp pigment patches are clipped directly against the real triangulated
+// outer surface. Each new point is barycentrically on its actual triangle
+// plus a tiny normal offset. This approximates anime ink and painted shine
+// without generated textures, billboards, or camera-dependent geometry.
+function crownGlints(q,d,ordinal){
+ if(q.layer==='lining'||q.layer==='scalp'||(!q.accent&&q.layer!=='inner'))return null;
+ const P=d.vertices,I=d.indices,uv=d.uv,positions=[];
+ if(!I)return null;
+ function meet(a,b,u){return a.map((v,k)=>v+(b[k]-v)*u)}
+ function clip(poly,field){const result=[];for(let j=0;j<poly.length;j++){const A=poly[j],B=poly[(j+1)%poly.length],a=field(A),b=field(B);
+  if(a>=0)result.push(A);if((a>=0)!=(b>=0))result.push(meet(A,B,a/(a-b)));
+ }return result}
+ for(let k=0;k<I.length;k+=3){
+  const ids=I.slice(k,k+3);if(ids.some(i=>uv[i][1]<.025||uv[i][1]>.475))continue;
+  const v=ids.map(i=>[...P[i],uv[i][1]]);
+  const band=a=>a[1]-(.785+.026*Math.sin(2*Math.PI*a[3]*4+ordinal)+.011*Math.sin(a[3]*63+ordinal*.7));
+  const width=a=>.014+.009*Math.sin(a[3]*32+ordinal*1.6);
+  const mask=a=>Math.sin(a[3]*21+ordinal*1.7)-(-.05+.30*Math.sin(ordinal*.73));
+  let poly=clip(clip(clip(v,a=>band(a)+width(a)),a=>width(a)-band(a)),mask);if(poly.length<3)continue;
+  const normal=new T.Vector3(...v[1].slice(0,3)).sub(new T.Vector3(...v[0].slice(0,3))).cross(new T.Vector3(...v[2].slice(0,3)).sub(new T.Vector3(...v[0].slice(0,3)))).normalize().multiplyScalar(.0018);
+  const point=a=>new T.Vector3(...a.slice(0,3)).add(normal).toArray();
+  for(let j=1;j<poly.length-1;j++)positions.push(...point(poly[0]),...point(poly[j]),...point(poly[j+1]));
+ }
+ if(positions.length===0)return null;
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.computeVertexNormals();
+ const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
+ m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
+}
 export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon}={}){
  if(repair&&!headGeometry)headGeometry=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false}).root.children.find(o=>o.name==='head').geometry;
  const front=repair?projectedSampler(headGeometry):null;
@@ -82,7 +145,7 @@ export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sha
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
   if(rep.components!==1||rep.misoriented||rep.nonManifold||rep.boundaryLoops.length||d.volume<=1e-10)throw Error('Unclosed ribbon '+r.name);
   const o=mesh(d,r.name,r.layer,r.color,j,r.accent);groups[r.layer].add(o);
-  if(r.accent)groups[r.layer].add(outline(o));
+  if(r.accent)groups[r.layer].add(outline(o));const stroke=physicalStroke(r,d);if(stroke)groups[r.layer].add(stroke);const glint=crownGlints(r,d,j);if(glint)groups[r.layer].add(glint);
   records.push({name:r.name,data:d,mesh:o,layer:r.layer});
   stats.push({name:r.name,layer:r.layer,vertices:d.vertices.length,faces:d.faces.length,volume:d.volume,boundary:0,clearance})
  }
