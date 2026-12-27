@@ -10,3 +10,8 @@
 - [e2](e2/README.md): sector-sensitive abstention on fresh original fixtures — independently verified limited controlled pass with measured risk/coverage trade-off.
 
 The original prereg label Q1/e3 for coarse-model accessory conflict remains stored in its frozen source; it is now canonically [Q5/e1](../Q5/e1/README.md). It is one experiment, not duplicated or rerun because of relabeling.
+
+
+## Reproducible original Q1 source
+
+[Source package scope](SOURCE-PACKAGE.md) · [original SHA manifest](SOURCES-SHA256.json) · [common solver](common/solver.py). Both independently authored synthetic experiments share the same exact solver source, with relative links in e1 and e2. Canonical question/experiment ledgers and previously archived result notes are not duplicated or replaced: manifest entries e1/README.md and e2/README.md correspond to the verbatim e1/REPRODUCTION.md and e2/REPRODUCTION.md; e1/known-camera-veto-counterexample.md corresponds to the [existing exact evidence note](../../skills/design-to-3d/references/known-camera-veto-counterexample.md); e2/camera-abstention-replication.md corresponds to [e2/result.md](e2/result.md). All 21 supplied entry hashes independently verified with this mapping. These path-only document relocations do not change the archived original source/protocol bytes. The code and synthetic generator were independently authored for the Animaker project (repository MIT license); no third-party data or implementation copied. Run only in a fresh writable external copy with relative solver links preserved; do not overwrite frozen receipts.
