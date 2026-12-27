@@ -8,4 +8,4 @@
 
 - [e1](e1/README.md): side-lock row inversion and connected-vs-branch ablation — scoped row-fit pass, branch rejected.
 - [e2](e2/README.md): radial cap domain and physical-boundary observability — rejected; atlas only proposal.
-- [e3](e3/README.md): continuous cross-layer clearance and constrained smoothness — initial controlled positive result pending independent review.
+- [e3](e3/README.md): continuous cross-layer clearance and constrained smoothness — independent controlled synthetic pass; no production role update.
