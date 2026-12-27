@@ -9,11 +9,12 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run test:role && npm run test:authoring:quick",
+    "test": "npm run check:base && npm run check:topology && npm run test:shared && npm run test:role && npm run test:authoring:quick",
     "build": "node tools/manju/build.mjs",
     "test:role": "node tools/manju/check.mjs && node tools/manju/check-joins.mjs",
-    "test:authoring:quick": "node tools/manju/check-editable-asset.mjs && node tools/manju/check-authored-cage-map.mjs",
-    "test:authoring": "npm run test:authoring:quick && node tools/manju/check-authored-head.mjs"
+    "test:authoring:quick": "node tools/qa/check-editable-asset.mjs && node tools/manju/check-authored-cage-map.mjs",
+    "test:authoring": "npm run test:authoring:quick && node tools/manju/check-authored-head.mjs",
+    "test:shared": "node tools/qa/check-continuous-pigment.mjs && node tools/qa/check-cage-edit-propagation.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
