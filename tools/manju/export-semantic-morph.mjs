@@ -57,7 +57,7 @@ if(process.argv.includes('--layered-hair')){
  // Face-only sculpt candidates retain the independently frozen hair solid
  // geometry and are collision-checked against the new true head separately.
  const fringeStudy=process.argv.find(x=>x.startsWith('--fringe='))?.split('=')[1]||null;
- const L=(defaults.faceSculpt||defaults.eyeSculpt)&&fringeStudy!=='observed43'?makeLayeredHair({fringeStudy}):makeLayeredHair({fringeStudy,headGeometry:neutral.find(x=>x.userData.semanticName==='head').geometry});
+ const L=(defaults.faceSculpt||defaults.eyeSculpt)&&!['observed43','observed44','observed45','observed47'].includes(fringeStudy)?makeLayeredHair({fringeStudy}):makeLayeredHair({fringeStudy,headGeometry:neutral.find(x=>x.userData.semanticName==='head').geometry,garmentRoot:source,poseHeads:fringeStudy==='observed47'?poses.map(r=>r.children.find(x=>x.name==='head'||x.userData.semanticName==='head').geometry):null});
  for(const [i,h] of L.records.entries()){
   const name='hair_'+String(i).padStart(2,'0')+'_'+h.name.replace(/[^A-Za-z0-9_]/g,'_');h.mesh.name=name;hairReference.set(name,h.mesh.geometry);
  }
