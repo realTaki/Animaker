@@ -7,9 +7,14 @@
     "node": ">=20"
   },
   "scripts": {
+    "build": "node tools/web/build.mjs",
+    "export:glb": "node tools/web/build.mjs --export",
+    "export:fixed": "node tools/web/build.mjs --fixed",
+    "export:portable": "node tools/web/build.mjs --portable",
+    "test": "node tools/web/check-layout.mjs && node tools/web/build.mjs --test && npm run check:topology",
+    "verify:fixed": "node tools/web/verify-fixed.mjs",
     "check:base": "node tools/web/check-layout.mjs",
-    "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology"
+    "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'"
   },
   "dependencies": {
     "three": "0.179.1",

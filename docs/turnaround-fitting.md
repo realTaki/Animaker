@@ -1,0 +1,101 @@
+# Draw a character in the round
+
+This Three.js path does not require Clay. It produces a rigged neutral mesh plus a head-relative drawing rig for eyes, fringe, cheeks, and lip ink. A static GLB can carry the neutral geometry and bones; it does **not** automatically reproduce this runtime look in arbitrary viewers.
+
+## From guide to character
+
+1. Start with a character sheet that artists approve, not automatically with the frontal frame of an animation. Generate or draw a turn strip from the same design, neutral expression, consistent lighting and focal length. Keep the original image and camera metadata privately if the reference is not yours to redistribute. Inconsistent drawings do not define a unique 3D face.
+2. Trace the outside of visible skin and hair, chin, root/corners/top/bottom of both visible eyes, the iris, nose, mouth, forehead openings and visible ear. Use masks only as suggestions: dark bangs and eyelashes can merge, pale highlights can masquerade as the sclera, and the nose can switch from an interior mark to a true silhouette. Unobserved landmarks are absent, not zero. `reference/pilot/profile/pilot-observed.json` contains only numerical observations. No source pixels are sampled by the renderer. For an open neutral eye the mask of bright pigment gives a **lower bound** on the upper lid. The compiler takes the concave upper/convex lower envelope and regularizes it toward a single smooth arch, so a dark pupil cannot carve a notch. A deliberately stylized folded lid can opt out with `convexLids: false`.
+3. Calibrate against an orthographic camera. Specify the head joint's pixel position, millimetres per pixel, and matching camera poses; compare drawings after **one uniform crown–chin scale and cranial translation**, not separate eye/face stretches. Estimated yaw from three sparse landmarks is a proxy, not a recovered physical camera. For Pilot the source labels are 0/30/45/52/56/60/75/90°; the paired cameras are 0/23/40/43/50/64/82/90°. The 52° and 75° drawings are withheld from fitting; their poses are estimated separately. Also inspect nominal, mirrored, pitched and intermediate fixed-camera shots. Publish both labels whenever they differ.
+4. Build the **neutral mesh first**: jaw width changes continuously with height, side hair is a tapered section, outer fringe tips extend their actual crown-to-tip surfaces. Solve only differences for which static geometry is not enough. The two bounded, regularized residual grids are separate for groom and flesh. They move actual rigged surface vertices and their corresponding ink hulls. No floating image card or transparency trick is substituted for a missing eye. The eye rig interpolates curves across view: upper/lower lids enclose pigment and catchlights sampled on the visible head surface. A single connected lip stroke follows the face and can smile. The brow, mood, pigment and lighting style remain authored.
+5. Render first; verify top/upper/lower lid, pupil, nose/cheek/ear and hair intersections at real gameplay size as well as close-up. Test the direction and **speed** of eye travel and the frames between the reference poses; a beautiful isolated frame may still snap. Leave out at least two views. A good scalar score is not an art approval.
+
+## Reproduce Pilot's fit without a reference image
+
+```sh
+npm ci
+python -m pip install numpy scipy pillow playwright   # for measurement/capture only
+python base/fit/fit.py reference/pilot/profile/pilot-basis.json reference/pilot/profile/pilot-observed.json reference/pilot/profile/pilot-cage-config.json reference/pilot/profile/pilot-turn.json
+python base/fit/fit.py reference/pilot/profile/pilot-basis.json reference/pilot/profile/pilot-observed.json reference/pilot/profile/pilot-cage-config.json reference/pilot/profile/pilot-hair-turn.json --layer hair
+python base/fit/ink.py reference/pilot/profile/pilot-basis.json reference/pilot/profile/pilot-observed.json reference/pilot/profile/pilot-cage-config.json /tmp/pilot-eye-basic.json
+python base/fit/lid_brush.py /tmp/pilot-eye-basic.json reference/pilot/profile/pilot-basis.json reference/pilot/profile/pilot-observed.json reference/pilot/profile/pilot-brush-observed.json reference/pilot/profile/pilot-cage-config.json reference/pilot/profile/pilot-eye-ink.json
+# Hair controls and eye/nose/brow drawing profiles; no source artwork needed
+P=reference/pilot/profile
+python base/fit/strands.py "$P/pilot-comb-observed.json" "$P/pilot-comb-basis.json" "$P/pilot-cage-config.json" "$P/pilot-comb.json"
+python base/fit/boundary.py "$P/pilot-hair-boundary-observed.json" "$P/pilot-cage-config.json" "$P/pilot-hair-boundary.json"
+python base/fit/strokes.py "$P/pilot-ink-strokes-observed.json" "$P/pilot-basis.json" "$P/pilot-cage-config.json" "$P/pilot-ink-strokes.json" "$P/pilot-naked-brows.json"
+python base/fit/diagnostics.py reference/pilot/profile/pilot-observed.json reference/pilot/profile/pilot-turn.json reference/pilot/profile/pilot-hair-turn.json
+npm test && npm run build
+# Use installed Chromium via CHROMIUM_PATH or playwright install chromium
+python tools/turnaround/capture.py dist/fit/check --angles=0,23,40,43,50,64,82,90
+python tools/turnaround/capture.py dist/fit/ids --id --angles=0,23,40,43,50,64,82,90
+python tools/turnaround/measure.py dist/fit/check dist/fit/check.json
+python tools/turnaround/masks.py dist/fit/ids dist/fit/check.json dist/fit/check.json
+# Optional for a guide you may use; the stock image reader assumes this pilot two-row layout.
+python tools/turnaround/plates.py MY_GUIDE.png reference/pilot/profile/pilot-observed.json dist/fit/check dist/fit/report --cameras reference/pilot/profile/pilot-cage-config.json
+npm run export:glb
+npm run export:portable
+```
+
+To regenerate `pilot-basis.json`, capture the same camera roster with `--basis` and run `measure.py` on those stills. Supply manual points for a different palette, fringe, layout, or asymmetric character. Match the camera span in `reference/pilot/preview/viewer.ts` to the actual drawing scale. `--pitch`, `--head` and `--perspective` are real camera/rig changes; their images are not synthesized from the frontal pose.
+
+## Bind a different head
+
+- The generic components are `makeTurnLattice`, `makeSurfaceEyes`, `makeDrawingMaterials`, the observation/fit compiler, and the test bakes. Inputs are split into neutral form, turn-grid and ink/profile presets.
+- Bind that character's head joint, its local anchor and rest axes, unit scale, face and hair mesh handles, and a 2-component **authored drawing coordinate** attribute. A plain albedo UV in [0,1] is not the coordinate system measured here. The material assembler returns the actual outline handle; the viewer does not guess the hull from a name.
+- Make the character's own eye-width guide, mouth, eyelid envelopes, nose shape, and palette. The Pilot paint adapter additionally implements its particular brows, ear/UV convention and costume. Those are not a universal human-face model. Use the shared primitives with a different adapter if a character's drawing convention or ink style is different.
+- Two rigs do not share camera or blink state. Tests put a parented camera in front of differently rotated/translated heads, verify opposite near/far classification, independent eye uniforms and the same displacement data for each fill and its ink hull. Transfer of this face fit onto a finished second character is a separate visual test, not implied by these unit tests.
+
+## Orbital relief and occlusion
+A correct individual lattice does not guarantee the skin blends between two lattices safely. Compare the SAME deformed skin with its ink and with geometric normals: `python tools/turnaround/browcheck.py dist/brow-check`. For real penetration, `python tools/turnaround/clearance.py dist/clearance` renders the lock alone and the face alone into two 16-bit camera-depth passes, then checks normal opaque-layer ordering. The Pilot profile separates the scalp from the eye band; only outlying temples tuck under the connected lock, and fringe tips retreat along true head-relative axes. At the 18, 23, 28, 32 and 40 degree diagnostic stations the warm skin protrusion across the designated lock window dropped to zero pixels. This is a local check, not a universal collision claim. Inspect the ears, bangs and eye ink separately.
+
+## Sparse lid ink and the ear
+
+The outer ink is measured independently from the eye opening. Between two measured brush strokes, interpolate the stroke in the local eye frame; a missing stroke is not located at (0,0). Keep pigment and aperture IDs as separate passes. A paired `--auricle-id` / `--auricle-id --uncover` capture distinguishes wrong ear placement from a correct ear hidden by the roots. The auricle and its rooted undercoat are real geometry, not a skin-colored patch on the hair.
+
+
+## Three passes that prevent convincing stills from breaking in motion
+
+1. Author connected, overlapping roots in the neutral hair mesh. Give each lock an ID, a ridge, two taper profiles and a free tip. Only the signed *residual* tip/shoulder and temporal offsets go into `makeStrandGuide`; the zero-yaw station must be zero because the real neutral cut can be asymmetric. Projected hair-boundary constraints move opaque mesh vertices, not pixels in a composited plate.
+2. Use aperture and iris IDs, normal and unoccluded renders as separate measurements. A weak dark pixel classifier picked up only the iris in some pastel renders. Lower brush contrast is not evidence of an absent eye, and a material cannot draw sclera off the side of a real face. Pair a small, bounded, oblique support-volume adjustment with the physical temporal lock. The existing skull, front and profile and high forehead remain separate.
+3. Check the third-quarter transition every few degrees, including held-out angles. Compare a fixed camera across both signs of zero on an asymmetric face. A missing stroke means *unmeasured*, not a point at the head origin. Test a sparse character where only one pose has extra brush data; verify both ends of a signed orbit. The source images/turnarounds are not dependencies of the runtime.
+
+To use a different visual language, change the stroke profile (apertures, lash width and tip, nasal arc, brow direction) and the character measurements. The compiler and mesh deformation remain the same. The generic cage does not automatically infer topology, depth, occluded lock order, or a stylistically correct portrait from a single image.
+
+## Bare-head pass, then dressed pass
+
+Keep the approved design in view. A separately drawn or generated **bald** turn strip can reveal the anatomy of the skull, ears and eye ink. A drawn crown under thick hair or the back of an ear is an inferred design choice, never a camera-calibrated scan. Leave some views out of calibration. Compare a complete turn in both directions before restoring any fringe.
+
+```sh
+CHROMIUM_PATH=/path/to/chromium python tools/turnaround/capture.py dist/bare --bare --angles=-150,-120,-90,-60,-30,0,23,40,43,50,64,82,90,120,150,180
+CHROMIUM_PATH=/path/to/chromium python tools/turnaround/capture.py dist/hair --angles=-150,-120,-90,-60,-30,0,23,40,43,50,64,82,90,120,150,180
+CHROMIUM_PATH=/path/to/chromium python tools/turnaround/capture.py dist/normals --normals --angles=0,23,40,43,50,64,82,90
+python tools/turnaround/bare.py /path/to/bald-guide.png dist/bare reference/pilot/profile/pilot-cage-config.json dist/bare-report
+```
+
+**Ungroomed head** disables real hair meshes, temporal roots and their ink, as well as both dynamic and baked fringe tone, while leaving the original skin, drawn eyes, nose, brows and ears active. The separate **Bare sculpt** surface-material view is not equivalent: it does not exercise the active drawing/turn corrections. Use the `--normals` pass for the *actual deformed* bare surface. `--uncover` intentionally only hides the main locks for an occluder A/B. Palette thresholds used to trace the reference do not establish anatomical truth, especially at the jaw/neck boundary.
+
+For painted eyes separate the **opening**, the **outer eyelid ink silhouette**, the crease and the iris. Join the lower boundary of the upper ink to the same physical opening; gluing an outer tail polygon to an independently drawn arc can produce a step. `base/fit/eyelid.py` accepts explicit nasal/temporal anchors, upper and lower rails, crease and corresponding point indices around one continuous ink contour at both ends of a turn. Normalize the entire lid by the aperture height: dividing by the small upper arch alone will make the side eye unnaturally thick. Head-relative camera interpolation does not require a separate camera facing eye mesh. After profile the drawing rests on the physical side plane and its real geometry determines self-occlusion: render 90–150° on both sides to ensure no second shader replaces it in an adjacent frame.
+
+### Which controls survive export?
+The fixed-window ablation uses the same lamp, orthographic lens and bearings for each alternative. Mode `2` has a physically seated pair, static marks and movable eyelids; mode `1` is the original neutral face pen, and mode `0` is an independent directed interpretation. Only the physical path is reproduced in the standard fixed GLB. Check the original source guide for identity; rear segments of a generated video can reverse or drift and should not be assigned linearly to yaw.
+
+```sh
+npm run build && npm run export:fixed && npm run verify:fixed
+CHROMIUM_PATH=/path/to/chromium python tools/turnaround/fixed_study.py dist/anime-pilot.html output/matched --angles=0,23,40,43,50,64,82,90,105,115,120,145,180,-145,-120,-90,-40
+# A named blink amount really moves the lid/lash geometry; it is not a texture swap.
+CHROMIUM_PATH=/path/to/chromium python tools/turnaround/fixed_study.py dist/anime-pilot.html output/closed --modes 2 --grooms bare --angles=0,40,90 --blink 1
+```
+
+## Whole-head gate
+See [Character geometry and the low-poly alternative](character-geometry.md). The first checkpoint is the complete, neutral form under a *single* rigid frame convention. A radial SDF correction is not an editable vertex topology. Reference images are private inputs, not runtime data.
+
+To reproduce the global fit from your own plain-background turn (FFmpeg, NumPy, SciPy and Pillow), mark the *actual* frame/yaw pairs in a copy of `reference/pilot/profile/pilot-head-views.json` and measure the frontal crown/chin height once. Exclude the neck and ear where they are not skull boundaries. Then:
+
+```sh
+python tools/turnaround/cranial_source.py path/to/neutral-turn.mp4 poses.json private/frames
+# Inspect the literal external boundaries in private/frames/*-mask.png.
+python tools/turnaround/fit_cranium.py baseline.glb private/frames/curves.json reference/pilot/profile/pilot-cranial-cage.json poses.json private/fit
+```
+
+Use a baseline GLB exported **before** the proposed cage change. The fitted grid describes the correction to that baseline. In the Pilot experiment the input had zero cage displacement; do not fit an already-modified mesh and apply its new correction as if it were the original absolute cage. Keep source material out of the code repository, and give training/holdout views disjoint membership before optimizing.

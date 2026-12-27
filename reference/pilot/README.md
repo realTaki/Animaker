@@ -1,0 +1,2 @@
+# Pilot
+The complete worked example, not the base head template. Change its `profile` for this character's turn measurements and eye shape, `model` for her neutral hair and head, `drawing` for character-specific paint, `cloth` for her outfit, `pose` for her rest skeleton and `motion` for authored actions. `preview` is the standalone web composition, `texture` and `design` are the upstream character's materials/references. A second character owns an equivalent tree under `scratch/<name>/`.
