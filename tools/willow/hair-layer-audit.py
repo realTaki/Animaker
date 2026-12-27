@@ -8,7 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'base/qa'))
 from strict_crossing_gate import exact
 from topology_gate import GLB
 from concurrent.futures import ThreadPoolExecutor
-asset=GLB(Path(sys.argv[1]));path=Path(sys.argv[2]);data=json.loads(path.read_text());locks=[m for m in data['meshes'] if m['kind']=='hair'];assert len(locks)==25
+asset=GLB(Path(sys.argv[1]));path=Path(sys.argv[2]);data=json.loads(path.read_text());locks=[m for m in data['meshes'] if m['kind']=='hair'];assert len(locks)==19
 class Solid:
  def __init__(self,m):
   self.name=m['name'];self.v=np.asarray(m['positions'],float).reshape(-1,3);self.f=np.asarray(m['indices'],int).reshape(-1,3);t=self.v[self.f];self.lo=t.min(1);self.hi=t.max(1);self.blo=self.lo.min(0);self.bhi=self.hi.max(0);self.cent=t.mean(1)

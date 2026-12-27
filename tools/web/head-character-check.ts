@@ -18,7 +18,7 @@ scene.traverse(o=>{
  if(o.name.includes('Iris_blue'))iris++;
  if(o.name.endsWith('_solid')||o.name==='Inner_scalp_curtain'||o.name==='Cream_crown')hair++;
 });
-assert(skinned>160&&head&&iris===2&&hair===25);
+assert(skinned>160&&head&&iris===2&&hair===19);
 assert(head.geometry.getAttribute('uv').count===head.geometry.getAttribute('position').count);
 assert(head.skeleton.bones.some(b=>b.name==='Head'));
 assert(zero===0,'invalid normals '+zero);

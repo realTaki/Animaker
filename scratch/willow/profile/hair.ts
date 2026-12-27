@@ -5,64 +5,23 @@ export type Rails=[XYZ,XYZ][];
 export type WillowHairLock={name:string;rails:Rails;normal:XYZ;depth:number;edge:'left'|'right';color:number};
 const Y=0xf4e7c7;
 const gold=0xf0dfbc;
-/** One asymmetrical crown cowlick and five front combed leaf shapes. */
-export const fringe:WillowHairLock[]=[
- {name:'Swept center fringe',normal:[.13,.1,1],depth:.0095,edge:'right',color:Y,rails:[
- [[-.032,1.725,.019],[.008,1.726,.020]],
- [[-.054,1.695,.093],[.028,1.698,.093]],
- [[-.034,1.656,.125],[.028,1.656,.127]],
- [[-.018,1.620,.136],[.043,1.618,.132]],
- [[.021,1.582,.125],[.0214,1.582,.125]]]},
- {name:'Left swept fringe',normal:[-.20,.1,1],depth:.012,edge:'left',color:0xf4e6c5,rails:[
- [[-.047,1.720,.020],[-.018,1.728,.030]],
- [[-.080,1.687,.084],[-.044,1.695,.100]],
- [[-.079,1.647,.110],[-.048,1.650,.133]],
- [[-.074,1.618,.111],[-.048,1.613,.133]],
- [[-.061,1.586,.120],[-.0606,1.586,.120]]]},
- {name:'Right swept fringe',normal:[.30,.1,1],depth:.013,edge:'right',color:0xf4e6c5,rails:[
- [[.005,1.727,.028],[.041,1.720,.021]],
- [[.025,1.700,.095],[.077,1.682,.079]],
- [[.037,1.656,.121],[.091,1.645,.092]],
- [[.044,1.616,.130],[.090,1.613,.097]],
- [[.066,1.587,.113],[.0664,1.587,.113]]]},
- {name:'Left temple rim',normal:[-.65,.06,.75],depth:.015,edge:'left',color:0xf2e2bf,rails:[
- [[-.062,1.712,.011],[-.041,1.722,.029]],
- [[-.101,1.683,.071],[-.076,1.691,.090]],
- [[-.111,1.628,.063],[-.079,1.633,.101]],
- [[-.116,1.583,.048],[-.095,1.582,.073]],
- [[-.112,1.559,.054],[-.111,1.557,.054]]]},
- {name:'Right temple rim',normal:[.65,.06,.75],depth:.014,edge:'right',color:0xf2e2bf,rails:[
- [[.035,1.723,.026],[.061,1.713,.011]],
- [[.072,1.694,.091],[.105,1.678,.063]],
- [[.083,1.641,.096],[.111,1.626,.057]],
- [[.095,1.587,.075],[.117,1.583,.037]],
- [[.108,1.562,.044],[.109,1.561,.044]]]},
- {name:'Spring cowlick',normal:[.15,0,1],depth:.011,edge:'left',color:0xf6e7c7,rails:[
- [[-.006,1.722,.006],[.022,1.724,.012]],
- [[-.015,1.765,.009],[.014,1.763,.016]],
- [[-.012,1.798,.021],[.022,1.792,.029]],
- [[.017,1.828,.032],[.026,1.803,.043]],
- [[.047,1.827,.042],[.052,1.810,.046]],
- [[.074,1.797,.053],[.0744,1.797,.053]]]}
-];
-// Individually shorter fringe between larger leading crescents. The roots
-// are tucked below the broad cap; tips do not sweep across both eyes.
-fringe.push({name:'Central narrow fringe',normal:[.03,.05,1],depth:.007,edge:'right',color:0xf5e7c7,rails:[
- [[-.006,1.721,.046],[.011,1.725,.046]],
- [[-.027,1.687,.112],[-.005,1.690,.114]],
- [[-.032,1.643,.150],[-.008,1.645,.149]],
- [[-.029,1.610,.151],[-.014,1.605,.149]],
- [[-.024,1.580,.133],[-.0235,1.580,.133]]
-]});
+/** One attached, physically curved crescent cowlick. */
+export const cowlick:WillowHairLock={name:'Spring cowlick',normal:[.12,0,1],depth:.008,edge:'left',color:0xf6e7c7,rails:(()=>{
+  // True crescent stations with sections perpendicular to the local path.
+  // A small attached base and smooth radius avoid a blocky hook.
+  const c:XYZ[]=[[.008,1.724,.009],[-.003,1.744,.015],[-.008,1.767,.022],[.003,1.785,.030],[.020,1.790,.034],[.037,1.782,.039],[.045,1.766,.046]];
+  const w=[.006,.0085,.011,.010,.007,.0045,.0003];
+  return c.map((p,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);const u=dy/d*w[i],v=-dx/d*w[i];return [[p[0]-u,p[1]-v,p[2]],[p[0]+u,p[1]+v,p[2]]] as [XYZ,XYZ]});
+ })()};
 /** Full broad back curtain; each long clump has two physical guide edges.
  * Vary asymmetric curl heights and widths rather than mirror identical ends. */
 export const longLocks:WillowHairLock[]=[];
 for(const s of [-1,1]){
  const k=(a:XYZ)=>[s*a[0],a[1]+(s>0?.004:0),a[2]] as XYZ;
  const arm:Rails=[
- [[.072,1.659,.028],[.103,1.634,.020]],
- [[.092,1.578,-.010],[.120,1.561,-.085]],
- [[.102,1.472,.015],[.141,1.470,-.047]],
+ [[.066,1.659,.007],[.094,1.638,-.012]],
+ [[.082,1.578,-.065],[.107,1.570,-.114]],
+ [[.092,1.472,-.014],[.134,1.470,-.066]],
  [[.098,1.375,.025],[.155,1.359,-.043]],
  [[.139,1.280,.057],[.194,1.272,-.003]],
  [[.157,1.188,.076],[.200,1.181,.025]],
@@ -71,17 +30,18 @@ for(const s of [-1,1]){
  [[.242,1.120,.043],[.257,1.123,.044]],
  [[.254,1.150,.038],[.255,1.152,.038]]];
  const front:Rails=[
- [[.054,1.657,.086],[.099,1.644,.044]],
- // The supplied four-view design has a short curled temple/ear lock,
- // not a long antenna projecting in front of the upper bodice.
- [[.088,1.586,.071],[.115,1.576,.036]],
- [[.100,1.545,.056],[.124,1.539,.010]],
- [[.105,1.512,.048],[.133,1.506,.015]],
- [[.111,1.481,.038],[.125,1.478,.020]],
- [[.104,1.462,.028],[.113,1.459,.018]],
- [[.100,1.459,.025],[.1004,1.459,.025]]];
+ [[.061,1.663,.040],[.091,1.649,.014]],
+ // Original adult swordswoman has a visible auricle framed by the
+ // crescent upper fringe; this short lock descends *behind* the ear and
+ // curves up by the neck. It is not a rectangular flap over the eye.
+ [[.080,1.608,.008],[.105,1.601,-.032]],
+ [[.095,1.566,-.046],[.119,1.558,-.074]],
+ [[.100,1.532,-.052],[.120,1.525,-.081]],
+ [[.102,1.495,-.038],[.122,1.491,-.063]],
+ [[.111,1.480,-.023],[.126,1.478,-.043]],
+ [[.126,1.501,-.015],[.1264,1.501,-.015]]];
  longLocks.push({name:'Long side curl '+s,rails:arm.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.65,0,-.28],depth:.018,edge:s>0?'right':'left',color:gold});
- longLocks.push({name:'Front cheek lock '+s,rails:front.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.35,0,.92],depth:.0135,edge:s>0?'left':'right',color:Y});
+ longLocks.push({name:'Front cheek lock '+s,rails:front.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.66,.06,.74],depth:.0065,edge:s>0?'left':'right',color:Y});
 }
 /** Short inner layer provides continuous body and staggered visible slivers,
  * while outer ribbons have deliberately wider, longer curled ends. */
@@ -123,8 +83,8 @@ for(const lock of [...longLocks,...innerLocks])for(const row of lock.rails){
  if(lock.name.startsWith('Long side curl'))shift=-.155*free-.065*collar;
  // Separate the cheek curtain from the upper skull a little above its visible
  // descent. The very top root still sits under the temple cap.
- else if(lock.name.startsWith('Front cheek lock')&&y>1.46)shift=.012*(1-ease(1.61,1.655,y));
- else if(lock.name.startsWith('Front cheek lock'))shift=.055*collar;
+ else if(lock.name.startsWith('Front cheek lock')&&y>1.46)shift=0;
+ else if(lock.name.startsWith('Front cheek lock'))shift=0;
  else if(lock.name.startsWith('Inner layered lock')){
   const i=Number(lock.name.at(-1));shift=-.043*free-(i%2?.012:0)*layer;
   // Keep one continuous inner spine physically behind the crown. This is
@@ -135,4 +95,23 @@ for(const lock of [...longLocks,...innerLocks])for(const row of lock.rails){
  }
 
  for(const q of row)q[2]+=shift;
+}
+
+/** R16: preserve the rounded, tapered upper skull in the 0.10 s/7.0 s
+ * film frames, but retain flowing irregular ends down to the sash. The
+ * supplied rear design is used only to infer hidden clump ordering.
+ * These are role-guide coordinates, not a per-camera mesh deformation. */
+for(const lock of [...longLocks,...innerLocks]){
+ const rear=/Back curling|Inner layered/.test(lock.name),side=lock.name.startsWith('Long side curl');
+ if(!rear&&!side)continue;
+ const i=Number(lock.name.split(' ').at(-1)),central=rear?(1-Math.min(1,Math.abs(i-(lock.name.startsWith('Inner')?2:3))/(lock.name.startsWith('Inner')?2:3))):0;
+ for(const row of lock.rails){
+  const y=(row[0][1]+row[1][1])*.5,upper=ease(1.48,1.565,y)*(1-ease(1.64,1.70,y)),free=1-ease(1.20,1.48,y);
+  const lower=1-ease(1.18,1.48,y);
+  for(const p of row){
+   p[0]*=1-(side?.12:.085)*upper+.095*lower;
+   p[1]-=(side?.043:.049+.043*central)*free;
+   p[2]-=.031*free;
+  }
+ }
 }
