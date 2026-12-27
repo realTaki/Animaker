@@ -11,11 +11,12 @@ export function fringeLift(t:number,liftMm:number){return liftMm*.001*ramp(.50,.
 /** A connected, combed hair leaf. End sections tighten, the ridge is biased to
  * either edge, and recedes at both the root and the free end. Parameters are
  * physical millimetres and longitudinal fractions, independent of a face. */
-export type LeafSection = {ridgeMm:number,ridgeBias:number,thin:number,tipSweepMm:number,tipDropMm:number,rootSweepMm:number};
+export type LeafSection = {ridgeMm:number,ridgeBias:number,thin:number,tipSweepMm:number,tipDropMm:number,rootSweepMm:number,restTipOffsetMm?:readonly number[]};
 export function combLeaf(c:number,t:number,split:number,p:LeafSection){
+ const offset=p.restTipOffsetMm??[0,0,0];
  const free=ramp(split,1,t),b=Math.max(0,c<p.ridgeBias?(c+1)/(p.ridgeBias+1):(1-c)/(1-p.ridgeBias));
  return {across:c*(1-p.thin*free),ridge:p.ridgeMm*.001*Math.pow(b,1.65)*Math.sin(Math.PI*t)**1.3,
-  sweep:.001*(p.tipSweepMm*free+p.rootSweepMm*Math.sin(Math.PI*t)**2*Math.max(1-Math.abs(c),free)),drop:.001*p.tipDropMm*free};
+  advance:.001*offset[2]*free,sweep:.001*((p.tipSweepMm+offset[0])*free+p.rootSweepMm*Math.sin(Math.PI*t)**2*Math.max(1-Math.abs(c),free)),drop:.001*(p.tipDropMm-offset[1])*free};
 }
 
 /** Inverse sample coordinates for a neutral cranial volume. Shape the vault

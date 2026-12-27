@@ -116,3 +116,28 @@ Private input schema: frame ID, signed yaw, confidence, usability, frozen fit/ho
 An exported neutral mesh is not validated by its wireframe appearance. Remove central skin faces and reuse **the same boundary indices** on the skin and the first wall ring. Connect successive inward rings to form a cavity; a recessed tissue floor is a separate, deeper surface, not a card placed over the rim. Keep optical and lid parts independently inspectable and replaceable. The authoring operator in `base/model/anatomical-opening.ts` preserves the original external indices and mapped attributes, rejects unsupported joint seams and requires exactly one manifold contour per aperture. Reuse semantic rest coordinates rather than camera-projected measurements. `base/model/subdivision-patch.ts` refines a character-authored closed quad cage while preserving the identities of the coarse controls. Pilot's pinna is independent of its skull and has distinct superior helix, concha and lobule controls, not an ear disk shaded in screen space.
 
 Inspect the true depth with eyes and lids removed, relight the bare surface, and render the restored assembly through the whole turn. For a mouth, check a nearly closed neutral seam **and** a half-open/open lip pose; small corner folds or floating inner ink will be more evident there. Verify with an ordinary GLB loader, not only the authoring scene. Paired feedback can establish physical ring topology without demonstrating the final look, transfer to a different character, or motion quality.
+
+### Fitting a physical hair leaf from more than one camera
+
+For five Pilot fringe leaves the role records visible tip correspondences from
+calibrated film views and depth-tested mesh ID passes, not a different mesh for
+each drawing. Each leaf has one bounded XYZ displacement in rest millimetres;
+its root stays fixed. Omit ambiguous, occluded or blue-iris boundaries. Do not
+invent zeros for missing measurements. Cameras remain fixed while solving.
+`base.fit.rest_handles.fit_handle` also accepts projection Jacobians supplied
+by another role. A single view cannot recover the 3D displacement.
+
+To compile the Pilot offsets without the source film or Clay:
+
+```sh
+python reference/pilot/calibration/fit_static_fringe.py \
+  reference/pilot/profile/pilot-fringe-turntable.json \
+  reference/pilot/profile/pilot-form.json /tmp/pilot-form-fit.json
+```
+
+Regenerate the portable fixed GLB before checking a change. The original
+depth-tested PNGs and film stay private. At 201 px front head height, 22 matched
+training tips averaged 5.64 → 2.11 pixels and seven tips from three withheld
+video views 4.29 → 1.82 pixels. At −60° the only reliable match regressed from
+1.41 to 3.00 px. These numbers measure visible tip locations, not the entire
+fringe, the eyes underneath it, or agreement with an independent film.

@@ -457,7 +457,7 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
         const face = (c:number,t:number):Vector3=>{
             const leaf=combLeaf(c,t,.56,form.hair.leaves[i]);
             const p=onHead(curve(left,t).lerp(curve(right,t),(leaf.across+1)/2),leaf.ridge);
-            p.x+=leaf.sweep;p.y-=leaf.drop;
+            p.x+=leaf.sweep;p.y-=leaf.drop;p.z+=leaf.advance;
             p.y+=fringeLift(t,form.hair.fringeLiftMm);
             // The outer lock is one connected surface from its actual parting.
             // Vary the same strip, not an extra intersecting ribbon. Its centre
