@@ -101,3 +101,6 @@ Run npm test, npm run build and npm run export:glb. The role has no Pilot runtim
 
 ## Shared hand construction
 The measured palm, finger pose and material are independently owned by scratch/willow/profile/hand.ts. The role model calls base/model/hand.ts for actual implicit geometry, mirrored winding and joint weights. Regression on the original full skinned GLB (all five fitting/motion clips) was byte-identical across extraction. The asset-free fixture tests separate palm width and material changes.
+
+## Shared neutral body and fitting
+Role-owned cross sections and anatomical anchors live in scratch/willow/profile/body.ts. The shared base/model/body.ts field supplies garment rims, body/arm/leg surfaces and upper-body weighting. The full Willow export and reference Pilot export were byte-identical before and after extraction; a separate neutral fixture widens the torso while leaving arms and legs unchanged.
