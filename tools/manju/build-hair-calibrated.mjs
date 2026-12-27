@@ -1,0 +1,3 @@
+import {build} from 'esbuild';import {mkdir,writeFile} from 'node:fs/promises';
+const js=(await build({entryPoints:['reference/manju/hair-calibrated-viewer.mjs'],bundle:true,format:'iife',minify:true,write:false})).outputFiles[0].text.replaceAll('</script','<\\/script');
+await mkdir('dist/manju',{recursive:true});await writeFile('dist/manju/hair-calibrated.html','<!doctype html><html><head><meta charset="utf-8"><title>Observed hair angles</title></head><body style="margin:0"><canvas></canvas><script>globalThis.STUDY_FRINGE='+JSON.stringify(process.env.STUDY_FRINGE||null)+';'+js+'</script></body></html>');

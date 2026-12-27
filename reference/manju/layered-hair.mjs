@@ -1,5 +1,6 @@
 import * as T from 'three';
 import guides from './layered-hair-guides.json' with {type:'json'};
+import {sculptFringeGuide,observedPosteriorPoint,constrainedPosteriorRibbon} from './fringe-sculpt.mjs';
 import {extendClosedRoot} from '../../base/neutral-study/extend-root.mjs';
 import {sweptRibbonData} from '../../base/neutral-study/swept-ribbon.mjs';
 import {topologyReport} from '../../base/neutral-study/semantic-patch.mjs';
@@ -139,16 +140,22 @@ function crownGlints(q,d,ordinal){
  const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
  m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
 }
-export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true}={}){
+export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null}={}){
  if(repair&&!headGeometry)headGeometry=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false}).root.children.find(o=>o.name==='head').geometry;
- const front=repair?projectedSampler(headGeometry):null;
+ const front=repair?projectedSampler(headGeometry):null,back=fringeStudy==='observed43'&&headGeometry?projectedSampler(headGeometry,[0,1,2],-1):null;
  const root=new T.Group();root.name='Manju explicit layered hair';const groups={};for(const k of ['scalp','inner','lining','outer']){groups[k]=new T.Group();groups[k].name=k;root.add(groups[k])}
- const stats=[],records=[];const sc=scalpData(),sr=topologyReport(sc);
+ const stats=[],records=[];const sc=scalpData();if(fringeStudy==='observed43'){
+  sc.vertices=sc.vertices.map(p=>observedPosteriorPoint(p,fringeStudy,back));let v=0;
+  for(const f of sc.faces){const a=new T.Vector3(...sc.vertices[f[0]]);for(let j=1;j<f.length-1;j++)v+=a.dot(new T.Vector3(...sc.vertices[f[j]]).cross(new T.Vector3(...sc.vertices[f[j+1]])))}
+  sc.volume=v/6;if(!(sc.volume>0))throw Error('Observed scalp volume not positive');
+ }const sr=topologyReport(sc);
  if(sr.nonManifold||sr.misoriented||sr.components!==1||sr.boundaryLoops.length)throw Error('Scalp volume not closed');
  const cap=mesh(sc,'closed scalp root cap','scalp',0x4a4250);groups.scalp.add(cap);records.push({name:cap.name,data:sc,mesh:cap,layer:'scalp'});
  stats.push({name:cap.name,layer:'scalp',vertices:sc.vertices.length,faces:sc.faces.length,volume:sc.volume,boundary:0});
- for(const [j,r] of guides.ribbons.entries()){
+ for(const [j,original] of guides.ribbons.entries()){
+  const r=sculptFringeGuide(original,fringeStudy);
   const s=r.layer==='outer'?36:r.layer==='inner'?26:28;let d=ribbonFactory(r.rows,r.normal,{stations:s,around:12,depth:r.depth});const clearance=front?repairFrontClearance(d,front):{rings:0,maximumH:0};if(front){const c=repairFrontClearance(d,front);clearance.secondPass=c}if(extendRoots&&r.rootExtension)d=extendClosedRoot(d,r.rootExtension.centers,r.rootExtension.scales);
+  if(fringeStudy==='observed43')d.vertices=constrainedPosteriorRibbon(d,back);
    let signed=0;const ix=d.indices||d.faces.flatMap(f=>f.slice(1,-1).flatMap((_,k)=>[f[0],f[k+1],f[k+2]]));for(let k=0;k<ix.length;k+=3)signed+=new T.Vector3(...d.vertices[ix[k]]).dot(new T.Vector3(...d.vertices[ix[k+1]]).cross(new T.Vector3(...d.vertices[ix[k+2]])))
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
   if(rep.components!==1||rep.misoriented||rep.nonManifold||rep.boundaryLoops.length||d.volume<=1e-10)throw Error('Unclosed ribbon '+r.name);

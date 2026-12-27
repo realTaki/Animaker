@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';import * as T from 'three';import {write
 import {makeLayeredHair} from '../../reference/manju/layered-hair.mjs';
 import {makeOrbitalBust} from '../../reference/manju/semantic-face.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
-const L=makeLayeredHair(),{root}=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false}),head=root.children.find(o=>o.name==='head'),skin=projectedSampler(head.geometry);
+const fringeStudy=process.argv.find(x=>x.startsWith('--fringe='))?.split('=')[1]||null;
+const useFace=fringeStudy==='observed43',{root}=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false,faceSculpt:useFace?'balanced':false,eyeSculpt:useFace}),head=root.children.find(o=>o.name==='head'),L=makeLayeredHair({fringeStudy,headGeometry:head.geometry}),skin=projectedSampler(head.geometry);
 const P=L.records.map(q=>{const a=q.mesh.geometry.attributes.position;return Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)])}),F=L.records.map(q=>{const ix=q.mesh.geometry.index.array;return Array.from({length:ix.length/3},(_,i)=>[ix[i*3],ix[i*3+1],ix[i*3+2]])}),report=[];
 let min=Infinity,degenerate=0;
 for(const q of L.records){
