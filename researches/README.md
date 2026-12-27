@@ -8,9 +8,9 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 
 | Question | Focus | Current evidence |
 |---|---|---|
-| [Q1](Q1/README.md) | Camera/pose auditing, viewing-geometry coherence, and coarse-3D reprojection | `e1` source calibration comparison; `e2` archived synthetic note; `e4` actual-model & real-AI orbit MAP + LOVO calibration (completed positive) |
+| [Q1](Q1/README.md) | Camera/pose auditing, viewing-geometry coherence, and coarse-3D reprojection | `e1` source calibration comparison; `e2` archived synthetic note; [e4 orbit audit and confidence weighting](Q1/e4/experiment.ipynb) (mixed actual evidence; runnable AI-sheet comparison and confidence study) |
 | [Q2](Q2/README.md) | Recoverable semantically editable 3D head geometry | `e1` hull & semantic-chart baseline; `e2` thin optical star & curved crease (positive); `e3` iris-base observability limits; `e4` archived synthetic note |
-| [Q3](Q3/README.md) | Hair geometry, topology, and layered constraints | `e1` side-lock row fit & Keqing strand/cluster follow-ups; `e2` radial cap negative; `e3` clearance diagnosis; `e4` compositional layered editable hair on Lumine & Ningguang + real AI (completed positive) |
+| [Q3](Q3/README.md) | Hair geometry, topology, and layered constraints | `e1` side-lock row fit & Keqing strand/cluster follow-ups; `e2` radial cap negative; `e3` clearance diagnosis; [e4 compositional hair](Q3/e4/experiment.ipynb) (known-model component gains; negative corrected AI-sheet comparison) |
 | [Q4](Q4/README.md) | End-to-end quality, editability, and efficiency on independent character concepts | Planned |
 | [Q5](Q5/README.md) | Local semantic detail consistency, chirality, part count, and occlusion | Identified on real references; `e1` archived synthetic note, real-data evaluation planned |
 | [Q6](Q6/README.md) | Coherent style drift and selecting consistent reference clusters | Identified on real references; controlled evaluation planned |
@@ -24,3 +24,5 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 - **Completed**: measured results recorded (positive, mixed, or negative).
 
 See [inverse-modeling-research.md](../skills/design-to-3d/references/inverse-modeling-research.md), [references/hjt/](../references/hjt/README.md), and [scratch/](../scratch/README.md). Write research summaries and figures in English.
+
+Keep one current runnable experiment entry per e (notebook where useful), with original code, protocol, dependencies, actual input provenance and measured results. Update the entry in place; Git history retains earlier revisions. Label a fresh authorized replay separately from aggregate inspection or asset-free smoke. Install optional notebook dependencies from [requirements-notebook.txt](requirements-notebook.txt).
