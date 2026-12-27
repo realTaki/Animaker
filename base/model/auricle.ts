@@ -16,7 +16,7 @@ export function earField(e:EarForm,ax:number,y:number,z:number){
 }
 /** A continuous closed short-hair surface behind the ear. Actual pinna protrudes
  * from it; front/back curtain strands remain genuine occluders. Never a decal. */
-export function temporalUndercoat(e:EarForm,side:number,style:{inset:number,span:number[],lean:number,centerShift?:number[],lobeRecess?:number,templeJoin?:{advance:number;rise:number;fade:number}}){
+export function temporalUndercoat(e:EarForm,side:number,style:{inset:number,span:number[],lean:number,centerShift?:number[],lobeRecess?:number,templeJoin?:{advance:number;rise:number;fade:number;frontRim?:{startDepth:number;endDepth:number;lowerHeight:number;upperHeight:number;inset:number}}}){
  const [x,y,z]=e.center, [thickness,hs,ws]=style.span;
  return grid(42,34,(u,v)=>{
   const lat=(v-.5)*Math.PI,az=(side>0?u:-u)*2*Math.PI;
@@ -28,7 +28,13 @@ export function temporalUndercoat(e:EarForm,side:number,style:{inset:number,span
   const front=joint?Math.max(0,Math.min(1,dz/ws)):0;
   const lift=joint?Math.max(0,Math.min(1,(dy+joint.fade)/joint.fade)):0;
   const link=front*front*lift*lift*(3-2*lift);
-  return new Vector3(side*(x-style.inset-recede-e.flare*.38*dz+e.tilt*dy+Math.sin(az)*Math.cos(lat)*thickness),y+dy+(style.centerShift?.[0]??0)+link*(joint?.rise??0),z+dz+(style.centerShift?.[1]??0)+link*(joint?.advance??0));
+  // The hairline joins the fringe above the auricle. At the tragus an
+  // ellipsoid produces a separate round dark island. Give the anterior root
+  // an authored oblique lower edge, keeping the posterior roots unchanged.
+  const rim=joint?.frontRim,ramp=(a:number,b:number,x:number)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);};
+  const seat=rim?rim.inset*ramp(rim.startDepth,rim.endDepth,dz/ws)*(1-ramp(rim.lowerHeight,rim.upperHeight,dy/hs)):0;
+
+  return new Vector3(side*(x-style.inset-recede-seat-e.flare*.38*dz+e.tilt*dy+Math.sin(az)*Math.cos(lat)*thickness),y+dy+(style.centerShift?.[0]??0)+link*(joint?.rise??0),z+dz+(style.centerShift?.[1]??0)+link*(joint?.advance??0));
  },true);
 }
 

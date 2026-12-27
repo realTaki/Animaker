@@ -44,4 +44,4 @@ def audit(path, poses):
     return out
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('glb',type=Path);ap.add_argument('--poses',default='0,.333333,.5,.666667,1');ap.add_argument('--check',action='store_true');args=ap.parse_args();data=audit(args.glb,[float(x) for x in args.poses.split(',')]);print(json.dumps(data,indent=2));sys.exit(1 if args.check and any(count for p in data.values() for roles in p.values() for count in roles.values()) else 0)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('glb',type=Path);ap.add_argument('--poses',default='0,.083333,.166667,.25,.333333,.5,.666667,.833333,1');ap.add_argument('--check',action='store_true');args=ap.parse_args();data=audit(args.glb,[float(x) for x in args.poses.split(',')]);print(json.dumps(data,indent=2));sys.exit(1 if args.check and any(count for p in data.values() for roles in p.values() for count in roles.values()) else 0)
