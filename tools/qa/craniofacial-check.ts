@@ -151,3 +151,6 @@ for(const size of [.001,1,7])for(const sign of [-1,1] as const){
 console.log('Physical ribbon leading-edge binding respects translated signed rest axes, endpoint anchors, UVs and indices at three scales.');
 
 import './check-supported-travel';
+
+import './check-cage-anchors';
+import './check-pilot-malar-binding';

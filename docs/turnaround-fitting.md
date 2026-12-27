@@ -316,3 +316,31 @@ globally absent. Affected hair vs hair 1,484→1,484 (94 added/94 removed);
 hair vs face 378→378 (165 added/165 removed); vs root/coat/torso each 0.
 All 11 tested visible bright-iris masks remained pixel-identical. Verify
 future edits against the actual signed edges and not one averaged score.
+
+### Front / quarter lower cheek on the editable cage (R204)
+Fit the **neutral low mesh**, not a set of camera silhouettes at runtime.
+A small role-specific lateral displacement narrows the malar-to-jaw
+transition. Preserve the shared eye, lip, nose and ear charts by counting
+edge distance from their fixed controls. Sixty-two triangles in the old
+chin-to-neck attachment imply 64 parent controls under the actual first
+Catmull–Clark stencil: fixing these prevents the previous candidate's 25
+new and 19 lost skin/neck crossings. The exported neutral and open-mouth
+surfaces use the same edit, while binding and paint use the old witness.
+The neutral helper accepts polygon topology and vertex IDs from any cage.
+
+Reproduce the original-drawing registration and report the seen contours:
+```
+python -B -m reference.pilot.calibration.measure_lower_jaw ORIGINAL BASELINE_RGB CANDIDATE_RGB
+```
+On the 412px head, front left/right MAE 6.88/5.92 → 5.08/4.29 px;
+quarter-view near outline 7.91 → 5.91, profile nose-relative 1.82 → 1.82.
+The generated bare video is a different reference: reusing twelve
+previously opened fixed evaluation poses (not new blind data), on its
+200px-head scale cheek/jaw 3.383 → 3.477 and posterior neck 4.494 → 4.694
+px; crown 1.903 unchanged. This is a limited trade in favor of the original
+design, not multi-reference agreement.
+
+Actual GLB affected face: 714 vertices / 1,604 triangles. Nine sampled
+Lips_part levels: zero new degeneracy and zero local strict self-crossings.
+Changed triangles vs hair, temporal roots, torso/neck and collar: zero
+before/after; this does not assert an intersection-free entire asset.
