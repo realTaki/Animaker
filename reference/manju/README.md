@@ -114,3 +114,10 @@ For the optional source-verified distal long-lock correction and its exact
 ordinary asset checks, see [front-lock-shape.md](front-lock-shape.md). This
 role edit preserves the R77 head/expressions and documents remaining
 transition contacts separately from the repaired free ends and cloth.
+
+### Shorter posterior lining return
+
+The optional [rear-return-shape.md](rear-return-shape.md) records the fixed
+R85 free-end role vertex edit, its rejected naive depth move, and exact
+ordinary asset/physical-surface checks. It preserves the R84b baseline
+head, all garments, and all prior selected contacts.

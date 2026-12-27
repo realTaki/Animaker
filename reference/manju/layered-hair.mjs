@@ -1,3 +1,4 @@
+import {refineRearReturnShape} from './rear-return-shape.mjs';
 import {refineFrontLockShape} from './front-lock-shape.mjs';
 import {refineFringeFlow} from './fringe-flow-sculpt.mjs';
 import * as T from 'three';
@@ -148,7 +149,8 @@ function crownGlints(q,d,ordinal){
  const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
  m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
 }
-export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null,sideHeadGeometry=null,fringeFlow=null,crownForm=null,fringeTaper=null,glintStudy=null,frontLockShape=null}={}){
+export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null,sideHeadGeometry=null,fringeFlow=null,crownForm=null,fringeTaper=null,glintStudy=null,frontLockShape=null,rearReturnShape=null}={}){
+ if(rearReturnShape!==null&&(rearReturnShape!=='short-return'||frontLockShape!=='collar-clear'))throw Error('Rear return edit requires frozen R84b role geometry');
  if(frontLockShape!==null&&(frontLockShape!=='collar-clear'||fringeStudy!=='observed67'||fringeFlow!=='groom-safe'||crownForm!=='observed75'||fringeTaper!=='shifted'||glintStudy!=='satin'))throw Error('Front lock edit requires frozen R77 geometry');
  if(glintStudy&&fringeTaper!=='shifted')throw Error('Continuous pigment validation requires the frozen R76 geometry');
  if(fringeTaper&&crownForm!=='observed75')throw Error('Fringe taper needs the fixed crown baseline');
@@ -190,6 +192,7 @@ export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sha
   if(crownForm)d.vertices=refineCrownForm(d,r.name,crownForm);
   if(fringeTaper)d.vertices=refineFringeTaper(d,r.name,fringeTaper);
   if(frontLockShape)d.vertices=refineFrontLockShape(d,r.name);
+  if(rearReturnShape)d.vertices=refineRearReturnShape(d,r.name);
   let signed=0;const ix=d.indices||d.faces.flatMap(f=>f.slice(1,-1).flatMap((_,k)=>[f[0],f[k+1],f[k+2]]));for(let k=0;k<ix.length;k+=3)signed+=new T.Vector3(...d.vertices[ix[k]]).dot(new T.Vector3(...d.vertices[ix[k+1]]).cross(new T.Vector3(...d.vertices[ix[k+2]])))
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
   if(rep.components!==1||rep.misoriented||rep.nonManifold||rep.boundaryLoops.length||d.volume<=1e-10)throw Error('Unclosed ribbon '+r.name);
