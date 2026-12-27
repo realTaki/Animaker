@@ -729,3 +729,104 @@ node tools/manju/build-morph-readback.mjs
 python tools/manju/capture-portable-hair.py /private/r74-portable/semantic-rig.glb /private/r74-turntable --steps 12 --still-only
 python tools/manju/capture-morph-readback.py /private/r74-portable/semantic-rig.glb /private/r74-morph-view
 ```
+
+## Fixed crown envelope with contact-anchored physical shape (R75)
+
+The original video upper dark-hair outline is visibly too narrow on R74.
+Use the same nine previously accepted real registered views, and the same
+shared pose/offset/scale already determined by actual visible face landmarks.
+At raw rows y=105,110,...,180 (520px render), take the left and right dark
+silhouette edge. Fit only the original six fit frames; the three independent
+held views never determine a parameter. This diagnostic is a source-dark
+proxy, not verified strand segmentation. From actual 30,418 prior physical
+vertices and projected indexed upper edges, a global fixed object-space
+field adjusts x by w*(sx*x+dx), z by w*(sz*(z+.025)+dz), y by w*dy. The
+smooth spatial window w uses y .68..1.115H and distance from the crown axis;
+its first five genuine section rings fade gradually from the fixed root.
+The parameters [sx,sz,dx,dz,dy] are [.05900418529525539,
+-.02199105021648921,.035773826393425544,.004012919676005263,
+.025564740948643305]. The prior closed scalp remains entirely fixed. The
+frozen projected-only trial reproducibly improves fit from 11.975932 to
+6.332020 px and held from 13.361190 to 6.459189. It is **not** the actual
+selected geometry: that first root-faded candidate had 309 new true head
+intersection triangle pairs, despite reducing total touched old head contact
+896 to 514. It is rejected rather than masking those contacts in render.
+
+The selected `observed75` version uses the actual head-contact triangles
+of the first candidate and R74 to protect 385 pre-existing physical vertex
+anchors on sixteen named ribbons; taper from their unchanged values over
+five edges of the genuine indexed triangle graph. The new actual physical
+geometry is the fixed field plus this contact-bound transition, authored
+once with no camera input. Forty-two solids have 5,824 position rows and
+12,920 affected triangles changed (max displacement .06345210 H). Thirty-one
+other physical solids, including the entire closed-root/scalp cap, remain
+exact. All forty-two most-first twelve-point section rings and true root
+centres, and all 385 protected points, remain exactly fixed. All last rings
+and actual tip centres also remain exact except minor motion on **inner crown
+overlap 1 / hair_02** (last-ring max .00078503 H, tip .00023046 H). Topology,
+physical UVs and indices of all solids remain exactly unchanged. Actual
+changed-solid strict self-intersections remain zero, no new degenerate faces
+or local normal flips (minimum old/new face-normal dot .180136).
+
+The strict test uses the same union of actual affected triangles against
+the complete 116,988-triangle physical assembly before and after (including
+the real head and 13 primary garments). On the 12,920 affected triangles,
+strict noncoplanar contacts decrease 15,330→13,665 (6,752 new and 8,417 removed
+exact triangle tuples, **all hair against hair**). The touched triangles have
+zero strict pairs against the entire actual head or garments in both states.
+Thus existing exact head/garment contact tuples on unchanged triangles remain
+exact, including deliberate former embedded-root contacts and the separate
+validated 165 posterior-head contacts/zero static back-garment scope. The
+actual nine standard morph weights remain zero for the tested anterior face
+against all 73 hair solids. Independent direct ordinary-GLB readback of
+higher-risk blinkNear and blinkMouth also shows zero affected crown triangles
+against the whole real posed head. This is not a claim of no cross-layer,
+coplanar, continuous motion or global garment collisions.
+
+Actual registered browser local geometry is independently hash-bound to the
+same indexed audit (74 meshes, 1,400,619 B, SHA256
+10999eadf00229d5182ec123639160c7142c684c9c8a6c33d3b396b77f7ed6ce). All nine true
+reference PNGs are byte-identical to R74. In the genuine renders, all 96/96
+fit and 48/48 held y rows are jointly measurable. Mean outline edge mismatch
+falls 11.854167→6.385417px fit and 13.458333→6.822917px held; every individual
+camera improves. Upper dark-pixel mismatch 10,656→5,842 fit and 6,099→3,140 held;
+the separate lower forehead dark mismatch is 24,902→24,782 / 12,010→11,945.
+These visible two-dimensional diagnostics are not a whole-head similarity
+score. The transformed crown looks fuller and closer to the actual video
+silhouette, without obvious new holes in the independent actual 12-angle
+standard turntable, but the top still has some unnatural strand bulges, the
+central bangs remain too thick and the eyebrow-region/side highlights
+too coarse. No opposite/rear source view was invented to score this change.
+
+The actual ordinary GLB is 8,400,328 B, SHA256
+558d0790f08a9822b287d1221c11dd166ff46ebc706e0163014c5bdceab0d062. Independent
+readback shows all 241 standard node identities and 1,195 accessor identities
+unchanged; 277 attributes of 109 actual hair physical/derived nodes change.
+All cranial 16,952-triangle head, 13 actual garments, labels, 56 actual
+animation stream channels, target names/indices/weights and node transforms
+retain previous values. All 73 actual hair meshes exactly match the indexed
+physical audit. Four actual expression targets and the two original clips
+remain directly readable in standard GLTFLoader; actual 12 neutral and 15
+expression views were inspected. Non-indexed decorative glints are a distinct
+scope: independent 40 actual glint meshes, old/new 926/828 triangles, each
+attached to its real parent surface within .001800045/.001800034H; none
+farther than .005H, no degenerate; aggregate strict nonadjacent decoration
+self-crossings 228→228, with individual additions/removals (detail035 19→16,
+detail039 0→9). They are **not** claimed intersection-free. All earlier
+limits on the unfinished face, rear reference ambiguity, and animation
+coverage continue to apply.
+
+```sh
+python tools/manju/fit-crown-envelope.py /private/hair-cameras.json /private/r74-audit /private/r74-view /private/r75-projected-report.json
+node tools/manju/check-layered-hair.mjs /private/r75-audit --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --cheek-fit --jaw-fit
+node tools/manju/export-semantic-morph.mjs /private/r75-portable --ear-retopo --face-balanced --eye-sculpt --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --cheek-fit --jaw-fit --neck-tone=short --jaw-ink
+python tools/manju/check-observed-portable.py /private/r75-portable/semantic-rig.glb /private/r75-audit /private/r75-portable/portable-exact.json
+python tools/manju/check-crown-form.py /private/r74-audit /private/r75-audit /private/r74-portable/semantic-rig.glb /private/r75-portable/semantic-rig.glb /private/r75-portable/crown-form-full-check.json
+python tools/manju/check-hair-front-poses.py /private/r75-portable/semantic-rig.glb /private/r75-audit/mesh-audit-input.json /private/r75-portable/front-poses.json
+STUDY_FRINGE=observed67 STUDY_FRINGE_FLOW=groom-safe STUDY_CROWN_FORM=observed75 STUDY_INK=1 STUDY_APERTURE=1 STUDY_FACETED=1 STUDY_CHEEK=1 STUDY_JAW=1 STUDY_NECK_TONE=short STUDY_JAW_INK=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r75-view --expected-audit /private/r75-audit --variant observed67
+python tools/manju/measure-crown-form.py /private/hair-cameras.json /private/r74-view /private/r75-view
+node tools/manju/build-morph-readback.mjs
+python tools/manju/capture-portable-hair.py /private/r75-portable/semantic-rig.glb /private/r75-turntable --steps 12 --still-only
+python tools/manju/capture-morph-readback.py /private/r75-portable/semantic-rig.glb /private/r75-morph-view
+```
