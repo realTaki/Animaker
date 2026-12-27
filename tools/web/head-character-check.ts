@@ -16,9 +16,9 @@ scene.traverse(o=>{
  for(let j=0;j<w.count;j++){let sum=0;for(let k=0;k<4;k++){const wt=w.getComponent(j,k);assert(wt>=0&&Number.isFinite(wt));sum+=wt;}min=Math.min(min,sum);assert(Math.abs(1-sum)<2e-5);if(n&&(n.getX(j)**2+n.getY(j)**2+n.getZ(j)**2)<.5)zero++;}
  if(o.name.includes('Explicit_low_polygon_head'))head=o;
  if(o.name.includes('Iris_blue'))iris++;
- if(o.name.includes('solid')||o.name.includes('Inner_scalp_curtain'))hair++;
+ if(o.name.endsWith('_solid')||o.name==='Inner_scalp_curtain'||o.name==='Cream_crown')hair++;
 });
-assert(skinned>160&&head&&iris===2&&hair>10);
+assert(skinned>160&&head&&iris===2&&hair===25);
 assert(head.geometry.getAttribute('uv').count===head.geometry.getAttribute('position').count);
 assert(head.skeleton.bones.some(b=>b.name==='Head'));
 assert(zero===0,'invalid normals '+zero);

@@ -60,7 +60,7 @@ export async function bindHeadStudy(P:Patterns,headScale=willowHeadProportion.he
   const material=o.material as T.MeshStandardMaterial|T.MeshBasicMaterial,color=material.color.getHex();
   const isCranium=o.name==='Explicit low polygon head',isHair=/crown|curtain|curl|lock|fringe|temple rim|cowlick/i.test(o.name);
   const p=g.getAttribute('position'),ids:number[]=[],weights:number[]=[],uv=g.getAttribute('uv');
-  const strand=facts.find(k=>o.name===k.label+' solid'||o.name===k.label+' parting ink');
+  const strand=facts.find(k=>o.name===k.label+' solid'||o.name===k.label+' parting ink'||o.name===k.label+' strand ink');
   for(let i=0;i<p.count;i++){
    const restY=p.getY(i),w=isCranium?smooth(1.424,1.466,restY):1;
    if(strand&&assembly){

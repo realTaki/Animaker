@@ -82,14 +82,32 @@ export function buildHair(skin?:T.BufferGeometry){
  const inner=shell(72,32,(u,v)=>{
   const cut=1.14+.76*(1-smooth(.46,.86,v)),a=cut+(2*Math.PI-2*cut)*u, side=Math.abs(Math.sin(a)), back=(1-Math.cos(a))/2;
   const support=.016*smooth(.60,.78,v)*(1-smooth(.88,1,v));
-  const x=table([[0,.135],[.24,.151],[.52,.140],[.76,.119],[1,.083]],v,1)+support;
-  const z=table([[0,.155],[.24,.152],[.52,.124],[.76,.126],[1,.100]],v,1)+support;
+  const x=table([[0,.148],[.24,.158],[.52,.140],[.76,.119],[1,.083]],v,1)+support;
+  const z=table([[0,.169],[.24,.158],[.52,.124],[.76,.126],[1,.100]],v,1)+support;
   const flutter=.013*Math.sin(v*6+2*a)*Math.sin(Math.PI*v);
-  const y=1.190+.018*Math.cos(4*a+.4)*(1-v)*(1-v)+.460*v-.025*Math.sin(Math.PI*v)*side;
-  return new T.Vector3((x+flutter)*Math.sin(a),y,-.006+(z+flutter)*Math.cos(a)-.075*(1-smooth(.40,.81,v)));
+  const y=1.152+(.027*Math.cos(4*a+.4)+.019*Math.sin(7*a-.9))*(1-v)*(1-v)+.498*v-.025*Math.sin(Math.PI*v)*side;
+  return new T.Vector3((x+flutter)*Math.sin(a),y,-.006+(z+flutter)*Math.cos(a)-(.055+.047*side*side)*(1-smooth(.40,.81,v)));
  },.016,false);
  const gi=new T.BufferGeometry();gi.setAttribute('position',new T.Float32BufferAttribute(inner.position,3));gi.setAttribute('normal',new T.Float32BufferAttribute(inner.normal,3));gi.setAttribute('uv',new T.Float32BufferAttribute(inner.uv,2));gi.setIndex(inner.index);const innerMesh=new T.Mesh(gi,fill(0xefdcba));innerMesh.name='Inner scalp curtain';h.add(innerMesh);
- const ink=new T.MeshBasicMaterial({color:0x9c8468,side:T.DoubleSide});
- for(const k of [...innerLocks,...longLocks,...fringe])h.add(sweptRibbon(k.name,skin?fitHairGuides(k,skin):k.rails,k.normal,fill(k.color),{depth:k.depth,ink,edge:k.edge}));
+ const ink=new T.MeshBasicMaterial({color:0x7e6c56,side:T.DoubleSide});
+ // The original source separates clumps with a few warm ink strands, not a
+ // noisy surface texture. A second short tapered stroke rides the actual
+ // visible sweep section. It uses the same longitudinal UV for armature
+ // binding, so the line sways with the leaf instead of sliding on it.
+ for(const k of [...innerLocks,...longLocks,...fringe]){
+  const rows=skin?fitHairGuides(k,skin):k.rails,lock=sweptRibbon(k.name,rows,k.normal,fill(k.color),{depth:k.depth,ink,edge:k.edge});h.add(lock);
+  if(k.name.startsWith('Inner layered lock')||k.name==='Spring cowlick'||k.name==='Central narrow fringe')continue;
+  const d=sweptRibbonData(rows,k.normal,{depth:k.depth}),p:number[]=[],uv:number[]=[],ix:number[]=[];
+  const short=/fringe|temple|Front cheek/.test(k.name),from=short?12:14,to=short?49:45;
+  const theta=k.edge==='left'?2.17:.97;
+  for(let j=from;j<=to;j++){
+   const s=d.sections[j],mid=theta+.24*Math.sin((j-from)/(to-from)*Math.PI),r=Math.sin(Math.PI*(j-from)/(to-from));
+   const a=Math.max(.002,Math.min(.045,.00085/Math.max(s.halfWidth,s.halfThickness)*r)),epsilon=Math.min(.0010,s.halfThickness*.25);
+   const c=new T.Vector3(...s.center),u=new T.Vector3(...s.side),n=new T.Vector3(...s.normal);
+   for(const t of [mid-a,mid+a]){const q=c.clone().addScaledVector(u,(s.halfWidth+epsilon)*Math.cos(t)).addScaledVector(n,(s.halfThickness+epsilon)*Math.sin(t));p.push(...q.toArray());uv.push(t/(2*Math.PI),j/56);}
+   if(j>from){const a=2*(j-from-1);ix.push(a,a+1,a+2,a+1,a+3,a+2);}
+  }
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const line=new T.Mesh(g,ink);line.name=k.name+' strand ink';lock.add(line);
+ }
  return h;
 }

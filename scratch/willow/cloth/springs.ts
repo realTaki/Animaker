@@ -20,7 +20,7 @@ export function garmentMotion(root:T.Object3D,rig:Rig,W:WillowProfile=willow){
  // Same generic physical solver as the coat. The measured lower rear guides
  // act as one-sided stops; the two visible front locks have shorter travel.
  const hair:Swing[]=(root.userData.hairChains??[]).map((f:{name:string,front:boolean,centers:number[][]})=>({
-  chains:[f.name],stiff:14,loose:8.5,damping:.82,air:1.35,inertia:.23,weight:2.8,limit:f.front?.10:.17,
+  chains:[f.name],stiff:f.front?25:14,loose:f.front?18:8.5,damping:.82,air:f.front?.38:1.35,inertia:f.front?.05:.23,weight:2.8,limit:f.front?.035:.17,
   ...(f.front?{radialSlack:.007}:{guide:{depth:f.centers.slice(1).map(p=>p[2]-chest.z+.014)}})
  }));
  const springs=new Springs(root,[skirts,sleeves,...hair],bone('spine_03'));
