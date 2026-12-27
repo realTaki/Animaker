@@ -1,4 +1,4 @@
-import {renderGeometryBytes} from './render-receipt.mjs';
+import {renderGeometryReceipt} from './render-receipt.mjs';
 import * as T from 'three';
 import {makeBust} from './model.mjs';
 import {makeOrbitalBust} from './semantic-face.mjs';
@@ -51,7 +51,7 @@ function draw(shape,roll,pitch,scale,yaw,dx,dy,size=560,span=1.30,vertical=0,wir
  renderer.setSize(size,size,false);renderer.render(scene,cam);return renderer.domElement.toDataURL('image/png');
 }
 async function geometryReceipt(shape){
- ensureStage(shape);const root=characterRoots[shape],head=root.children.find(x=>x.name==='head'),data=renderGeometryBytes(head,[]),q=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
- return {shape,meshCount:1,bytes:data.length,sha256:[...q].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ ensureStage(shape);const root=characterRoots[shape],head=root.children.find(x=>x.name==='head'),receipt=await renderGeometryReceipt(head,[]);
+ return {shape,...receipt}
 }
 window.cageStudy={draw,geometryReceipt};draw('sculpt',0,0,1,0,0,0);

@@ -1,4 +1,4 @@
-import {renderGeometryBytes} from './render-receipt.mjs';
+import {renderGeometryReceipt} from './render-receipt.mjs';
 import * as T from 'three';
 import {makeOrbitalBust} from './semantic-face.mjs';
 import {makeLayeredHair} from './layered-hair.mjs';
@@ -43,7 +43,7 @@ function guidePoints(){
 }
 async function geometryReceipt(){
  const head=root.children.find(o=>o.name==='head');
- const data=renderGeometryBytes(head,L.records),digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
- return {variant:globalThis.STUDY_FRINGE||null,eyeAperture:!!globalThis.STUDY_APERTURE,eyeInk:!!globalThis.STUDY_INK,eyeMode:globalThis.STUDY_FACETED?'faceted':globalThis.STUDY_APERTURE?'aperture':'default',ear:globalThis.STUDY_EAR||null,earInk:globalThis.STUDY_EAR_INK,meshCount:L.records.length+1,bytes:data.length,sha256:[...digest].map(x=>x.toString(16).padStart(2,'0')).join('')};
+ const receipt=await renderGeometryReceipt(head,L.records);
+ return {variant:globalThis.STUDY_FRINGE||null,eyeAperture:!!globalThis.STUDY_APERTURE,eyeInk:!!globalThis.STUDY_INK,eyeMode:globalThis.STUDY_FACETED?'faceted':globalThis.STUDY_APERTURE?'aperture':'default',ear:globalThis.STUDY_EAR||null,earInk:globalThis.STUDY_EAR_INK,...receipt};
 }
 window.hairCalibrated={draw,guidePoints,geometryReceipt};

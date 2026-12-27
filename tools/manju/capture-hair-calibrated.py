@@ -2,13 +2,14 @@
 Only reliable same-side face observations are included. Back/other-side
 are not scored or substituted from the separate creator-result video.
 """
-import argparse,json,base64,os,sys,hashlib,struct
+import argparse,json,base64,os,sys,hashlib
 from pathlib import Path
 from PIL import Image,ImageDraw,ImageFont
 import numpy as np
 from playwright.sync_api import sync_playwright
 p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('camera',type=Path);p.add_argument('out',type=Path);p.add_argument('--expected-audit',type=Path);p.add_argument('--variant');a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True);root=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(root/'base/fitting'));from multiview import decode_local_video
+sys.path.insert(0,str(root/'base/fitting'));sys.path.insert(0,str(root/'base/qa'));from multiview import decode_local_video
+from geometry_receipt import geometry_receipt,verify_geometry_receipt
 D=json.load(open(a.camera));pose=D['common_pose'];V=D['fit']+D['holdout'];cfg=D['config'];size=520;span=1.65;vertical=0;H=cfg['head_height_px'];cx,cy=cfg['image_center'];step=span*H/size;left=cx-span*H/2;top=cy-span*H/2
 def raw(n):return Image.fromarray(frames[n]).transform((size,size),Image.Transform.AFFINE,(step,0,left,0,step,top),Image.Resampling.BICUBIC,fillcolor=(237,232,226))
 with sync_playwright() as w:
@@ -16,10 +17,10 @@ with sync_playwright() as w:
  receipt=p.evaluate('hairCalibrated.geometryReceipt()')
  if a.variant and receipt['variant']!=a.variant:raise RuntimeError('Rendered unexpected source variant')
  if a.expected_audit:
-  H=json.loads((a.expected_audit/'head-geometry.json').read_text());J=json.loads((a.expected_audit/'mesh-audit-input.json').read_text());digest=hashlib.sha256();nb=0
+  H=json.loads((a.expected_audit/'head-geometry.json').read_text());J=json.loads((a.expected_audit/'mesh-audit-input.json').read_text());records=[]
   for name,v,f in [('HEAD',H['vertices'],H['faces'])]+list(zip(J['names'],J['P'],J['F'])):
-   n=name.encode();v=np.asarray(v,dtype='<f4').reshape(-1);f=np.asarray(f,dtype='<u4').reshape(-1);q=struct.pack('<III',len(n),len(v),len(f))+n+v.tobytes()+f.tobytes();digest.update(q);nb+=len(q)
-  if receipt['sha256']!=digest.hexdigest() or receipt['bytes']!=nb or receipt['meshCount']!=len(J['names'])+1:raise RuntimeError(f'Rendered geometry receipt mismatch: {receipt} != {digest.hexdigest()}')
+   records.append(dict(name=name,positions=np.asarray(v).reshape(-1).tolist(),indices=np.asarray(f).reshape(-1).tolist()))
+  verify_geometry_receipt(geometry_receipt(records),receipt)
   receipt['actual_audit_geometry_verified']=True
  receipt['html_sha256']=hashlib.sha256((root/'dist/manju/hair-calibrated.html').read_bytes()).hexdigest()
  (a.out/'render-geometry-receipt.json').write_text(json.dumps(receipt,indent=2))
