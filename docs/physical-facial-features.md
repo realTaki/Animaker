@@ -109,3 +109,66 @@ The following checks read the exported geometry; no project viewer is loaded. Ru
 python -m reference.pilot.calibration.globe_solid dist/anime-pilot-quad.glb --check
 python tools/qa/check-optic-contact.py dist/anime-pilot-quad.glb --ink --lower-ink --housing --poses 0,.25,.5,.75,1 --check
 ```
+
+### The ear and its surrounding hair have one rest placement
+
+Use the original artist's turnaround for identity. Keep synthetic turntables
+as a separate observation, since the same feature can sit in a different
+place in those frames. For example, at 206 px crown-to-chin, the original
+true profile puts the back edge of visible ear skin 115 px behind the nose
+tip. The two sides of the auxiliary movie give 96 and 104 px. Fitting the
+latter without checking the former displaced the whole temple.
+
+The Pilot role owns an ear/temple/side-lock rest layer in
+`profile/pilot-form.json:temporalRest` and `model/temporal-rest.ts`.
+It translates the original neutral **control vertices before subdivision**,
+not their projections. Evaluate that same smooth displacement on the
+separate hair and root meshes; transport their normals by its local
+inverse transpose. A posterior lower anchor prevents the drape from
+pulling off the collar. Local rotation and existing skinning still belong
+to the original rig. This is not a view-dependent correction.
+
+With the same camera, the earlier editable model gave 103–104 px
+nose-to-visible-ear-back; the rest sculpt gives 115–116 px. The front
+edge initially reached only 87 px vs 97 px in the drawing. The final forelock
+rails make that 92 px on both sides; matching the rear edge alone would have
+hidden the front placement error. Check both
+edges of the lock along its full height as well as the fixed 26-degree
+oblique and the reverse profile. The independent measurements (role palette
+and camera, no recovered ground truth for hidden features) are replayable:
+
+```sh
+python -m reference.pilot.calibration.score_temporal_placement ARTIST_SHEET POSITIVE_PROFILE NEGATIVE_PROFILE --aux-film PRIVATE_FRAME_DIRECTORY
+python -m unittest reference.pilot.calibration.test_temporal_placement
+```
+
+The support preserves head and lip indices, ear rings and blink positions.
+The exported lid normals and skin colour are resampled on the finished
+face as before; they are not guaranteed bit-identical to earlier releases.
+Three-angle pictures do not certify all hair-layer contacts. Compare the
+sets of true triangle pairs before and after, not just their net count.
+
+The two independent curves of the *anterior* lock are interpolated along
+its rest height, not in screen space. Its root, hem and bilateral skinning
+stay attached and its own two split ends follow it. A shoulder strand
+shares the same shading class but has a different physical attachment;
+identifying both as the same modelling component folded eight real
+triangles. The accepted component binding applies the new guide
+(`frontLockRimDepthMm`) only to the long lock and those two split ends.
+
+On 36 shared scanlines (130–200 on the 206-pixel crown-height plate), mean
+absolute error of the anterior and posterior hair edges against the
+original drawing drops from 7.00/5.97 to 2.25/2.50 pixels on one side and
+from 7.03/5.92 to 1.64/2.58 on the mirrored comparison. This does not
+turn one authored profile into two independent source views. No background
+has reappeared on the 42 checked far-cheek rows at 26 degrees or in the
+two profile windows behind the neck. The neighboring lower-cheek-to-lock
+measure moves from 57 to 53 px (target 57), so the improvement is one in
+the whole continuous edge, not in every visible distance.
+
+Relative to the temple-only model, 1,082 hair vertices and 1,846 faces
+change. Triangle normals remain on the same side (minimum dot 0.318),
+with no newly degenerate faces. The model retains existing layered-card
+overlaps: affected hair/hair strict intersection pairs move from 748 to
+824 (309 new, 233 removed); affected hair/skin 248 to 228 (166 new, 186
+removed). No change is an assertion of zero contacts for the whole head.

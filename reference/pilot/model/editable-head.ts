@@ -1,3 +1,4 @@
+import {authoredTemple} from './temporal-rest';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import cage from '../profile/pilot-neutral-quads.json';
@@ -14,13 +15,16 @@ import {surfaceTransfer,extractTriangles} from '../../../base/model/surface-tran
 export function pilotEditableHead(source:T.BufferGeometry,level:number){
  const uv=source.getAttribute('uv'),orig=source.index!,earTri:number[]=[];
  for(let i=0;i<orig.count;i+=3){const tr=[orig.getX(i),orig.getX(i+1),orig.getX(i+2)];if(tr.every(j=>uv.getX(j)>200))earTri.push(...tr);}
- const ears=extractTriangles(source,earTri),{geometry:g,vertices:v,quads,realMeshEdgeLoops,regions}=evaluateCage(cage,level);
+ // Apply the role's stationary rest sculpt on the true low-poly control
+ // points, before subdividing; the charts keep their pre-sculpt edit space.
+ const fitted={...cage,vertices:cage.vertices.map(p=>authoredTemple.point(p[0],p[1],p[2]))};
+ const ears=extractTriangles(source,earTri),{geometry:g,vertices:v,quads,realMeshEdgeLoops,regions}=evaluateCage(fitted,level);
  const lipDelta=new Map<number,number[]>(),group=cage.loops['Oral.seam'],mouth=profile.mouthTopology,h=mouth.radiusXmm*.001*.8515625,cy=1.4345+.038;
  for(let j=1;j<group.length;j++)for(let k=0;k<group[j].length;k++){
   const id=group[j][k],x=cage.vertices[id][0],night=cy-.00101*Math.min(1,(x/h)**2),orig=cage.vertices[group[0][k]];
   const lower=T.MathUtils.smoothstep(night-orig[1],-.002,.002),w=1-T.MathUtils.smoothstep(Math.abs(x)/h,.72,1.);
   lipDelta.set(id,[0,-mouth.editableMaximumOpeningMm*.001*lower*w*[0,.08,.26,.52,.94,1.,.94][j],0]);}
- const open=evaluateCage(cage,level,lipDelta),mk=open.geometry.getAttribute('position') as T.BufferAttribute;mk.name='Lips_part';g.morphAttributes.position=[mk];g.morphAttributes.normal=[open.geometry.getAttribute('normal')];
+ const open=evaluateCage(fitted,level,lipDelta),mk=open.geometry.getAttribute('position') as T.BufferAttribute;mk.name='Lips_part';g.morphAttributes.position=[mk];g.morphAttributes.normal=[open.geometry.getAttribute('normal')];
  const locate=surfaceTransfer(source,(i,l)=>l.getAttribute('uv').getX(i)<200);
  const integral=!!realMeshEdgeLoops['Auricle.L'];
  // Integrated ear pigment belongs to its own cartilage chart. Copying a

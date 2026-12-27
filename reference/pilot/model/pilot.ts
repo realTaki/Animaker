@@ -1,3 +1,4 @@
+import {authoredTemple} from './temporal-rest';
 import { Float32BufferAttribute, Matrix4, MeshStandardMaterial, Skeleton, SkinnedMesh } from "three";
 import { task } from "clay";
 import * as s from "clay/modeling";
@@ -54,6 +55,12 @@ export default async function bake(): Promise<s.ModelWithAnimations> {
     // Her face stays clear: shade on it reads as dirt.
     await shadeIn([{ sculpt: coat, power: 1 }, { sculpt: legs, power: 0.8 }, { sculpt: torso, power: 0.8 }], [{ sculpt: coat, power: 1 }, { sculpt: torso, power: 1 }, { sculpt: legs, power: 1 }, { sculpt: hair, power: 0.6 }]);
 
+    // The scalp, hair sheets and their roots share the same stationary
+    // sculpt. Apply it after drawing/material binding, not in a camera shader.
+    for(const piece of [face,hair,roots])for(let i=0;i<piece.position.length;i+=3){
+        const v=piece.position,n=piece.normal,[q,m]=authoredTemple.frame(v[i],v[i+1],v[i+2],n[i],n[i+1],n[i+2]);
+        for(let k=0;k<3;k++){v[i+k]=q[k];n[i+k]=m[k];}
+    }
     const joints = new Skeleton(rig.joints, rig.inverses), parts: [string, Sculpt][] = [["Torso", torso], ["Legs", legs], ["Coat", coat], ["Face", face], ["Hair", hair], ["Temporal roots",roots], ["Pistol", pistol]];
     for (const [name, sculpt] of parts) {
         if (sculpt.triangles === 0) { continue; }

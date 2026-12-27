@@ -204,6 +204,8 @@ const CURTAIN = 0, FRINGE = 1, SIDE = 2, CAP = 3, UNDER = 4;
 type Strand = {
     kind: number;
     guideId?:number;
+    /** The long lock in front of the ear, including its own split ends; not the shoulder drape. */
+    frontLock?:boolean;
     /** A place on the surface it follows: `c` across from -1 to 1, a little beyond either way too, and `t` along. */
     face: (c: number, t: number) => Vector3;
     /** Where its points lie across and along. */
@@ -319,7 +321,7 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                     // in front of the tragus while the dependent lower ribbon
                     // falls forward by the cheek. Both limits are part of this
                     // physical strand, not a separate patch stuck on the ear.
-                    r.z+=ribbonDepthOffset(st.lockRimDepthMm,(r.y-LIFT-e.center[1])*1000,c);
+                    r.z+=ribbonDepthOffset(o.frontLock ? st.frontLockRimDepthMm : st.lockRimDepthMm,(r.y-LIFT-e.center[1])*1000,c);
                 }
                 if(o.kind===CAP || o.kind===CURTAIN){
                     // The roots grow behind the pinna. Recess this *mesh*, rather
@@ -522,8 +524,8 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
     }
     const mm = (p: number[], side: number): Vector3 => { const x = p[0] * SLEEK(p[1]) * side / 1000, y = p[1] / 1000; return new Vector3(x, y - longer(placeAt(x, y), y), p[2] / 1000); };
     /** A strand between two edges that hangs free. */
-    const loose = (kind: number, a: Vector3[], b: Vector3[], count: number, bend: number, thick: number, around: (c: number) => number, hang: Strand["hang"], aside?: Strand["aside"]): void => {
-        build(rig, to, { kind, aside, across: SLIM, along: steps(0, 1, count, 1.2), part: [[0, 0.05, 1], [0, 0.05, 1]], bend, thick, around, hang, face: (c, t) => curve(a, t).lerp(curve(b, t), (c + 1) / 2) });
+    const loose = (kind: number, a: Vector3[], b: Vector3[], count: number, bend: number, thick: number, around: (c: number) => number, hang: Strand["hang"], aside?: Strand["aside"], frontLock=false): void => {
+        build(rig, to, { kind, aside, frontLock, across: SLIM, along: steps(0, 1, count, 1.2), part: [[0, 0.05, 1], [0, 0.05, 1]], bend, thick, around, hang, face: (c, t) => curve(a, t).lerp(curve(b, t), (c + 1) / 2) });
     };
     /** Edges of a strand from its middle, half its width at the top, and the way across. */
     const ribbon = (list: Vector3[], half: number, across: Vector3): Vector3[][] => [-1, 1].map((e) => list.map((p, i) => { const t = i / (list.length - 1); return p.clone().addScaledVector(across, e * half * Math.min(1, 0.04 + 3.5 * t) * Math.pow(1 - Math.pow(t, 2.2), 0.8)); }));
@@ -623,7 +625,7 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
             return [back, mix(0.004 + 0.9 * back, 0.034, smoothstep(1.42, 1.47, p.y)) * smoothstep(1.692, 1.664, p.y)];
         };
         build(rig, to, {
-            kind: SIDE, across: WIDE, along: steps(0, 1, 56, 1.05), part: [[0.42, 0.52, 1], [0.42, 0.52, 1]], line: 0.06, bend: (t) => mix(0.0012, 0.0060, smoothstep(on + 0.06, on + 0.26, t)), thick: 0.009, face, lift: (c, t) => 0.0045 * (1 - c * c) * smoothstep(on - 0.05, on + 0.12, t),
+            kind: SIDE, frontLock:true, across: WIDE, along: steps(0, 1, 56, 1.05), part: [[0.42, 0.52, 1], [0.42, 0.52, 1]], line: 0.06, bend: (t) => mix(0.0012, 0.0060, smoothstep(on + 0.06, on + 0.26, t)), thick: 0.009, face, lift: (c, t) => 0.0045 * (1 - c * c) * smoothstep(on - 0.05, on + 0.12, t),
             around: (c) => side > 0 ? c : c - 3, hang, aside: yields,
         });
         const rows = (list: Vector3[]): number[][] => list.slice(11).map((p) => [p.y, p.x, p.z]).reverse(), innerRows = rows(inner), outerRows = rows(outer);
@@ -636,7 +638,7 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
             // Its root lies hidden inside the lock, and gives way like the part of it that it lies in, or it would come out in the side views.
             const inside = mix(share, 0.5, 0.6), root = high(list[1][1]), out = high(list[4][1]);
             const [a, b] = ribbon(layOn(body, free, 0.0065).map((p, k) => p.lerp(new Vector3(mix(table(innerRows, p.y, 1), table(outerRows, p.y, 1), inside) - 0.004 * side, p.y, mix(table(innerRows, p.y, 2), table(outerRows, p.y, 2), inside) - 0.003), smoothstep(4, 1, k))), half, across);
-            loose(SIDE, a, b, 20, 0.002, 0.003, () => at, hang, (p) => yields(p, 2 * mix(inside, share, smoothstep(root, out, p.y)) - 1));
+            loose(SIDE, a, b, 20, 0.002, 0.003, () => at, hang, (p) => yields(p, 2 * mix(inside, share, smoothstep(root, out, p.y)) - 1), true);
         };
         fine(FINE_IN, LOCK_IN, 0, 0.0030, new Vector3(0.86 * side, 0, -0.5).normalize(), 2);
         fine(FINE_OUT, LOCK_OUT, 1, 0.0028, new Vector3(0.6 * side, 0, -0.8).normalize(), 3);

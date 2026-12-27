@@ -63,3 +63,20 @@ for(const side of [-1,1]){
  assert.throws(()=>bevelPosteriorAnnulus(f,r,4,16,{...s,fraction:0}));
 }
 console.log('Posterior temporal bevel preserves both optical disks\' front position, neutral nose and centre, and positive thickness.');
+
+import {stationaryTranslation} from '../../base/model/stationary-translation';
+for(const unit of [.001,1,100]){
+ const clamp=(x:number)=>Math.max(0,Math.min(1,x));
+ const operation=stationaryTranslation({axis:2,distance:.18*unit,derivativeStep:1e-5*unit,weight:(x,y,z)=>clamp(.5+.45*x/unit+.2*z/unit)});
+ for(const x of [-.3,0,.22]){
+  const pos=[x*unit,.2*unit,.1*unit] as const,normal=new Vector3(.8,-.2,.4).normalize(),[P,N]=operation.frame(...pos,normal.x,normal.y,normal.z);
+  const first=new Vector3(0,1,0).cross(normal).normalize();
+  const a=operation.point(pos[0]+first.x*unit*.0001,pos[1]+first.y*unit*.0001,pos[2]+first.z*unit*.0001);
+  const tangent=new Vector3(...a).sub(new Vector3(...P)).normalize();
+  assert(Math.abs(tangent.dot(new Vector3(...N)))<1e-8);assert.equal(P[0],pos[0]);assert.equal(P[1],pos[1]);
+ }
+ const anchored=operation.frame(-9*unit,0,0,0,1,0);assert.deepEqual(anchored,[[-9*unit,0,0],[0,1,0]]);
+ const fold=stationaryTranslation({axis:0,distance:-2*unit,derivativeStep:1e-5*unit,weight:x=>clamp(.5+x/unit)});
+ assert.throws(()=>fold.frame(0,0,0,1,0,0));
+}
+console.log('Joint skin/accessory rest sculpt checked at three scales, including an untouched attachment and invalid local fold.');
