@@ -79,6 +79,17 @@ class MultiViewDiagnosticTests(unittest.TestCase):
         self.assertFalse(np.array_equal(np.array(items[0]['depth_img'])[20,20],np.array(items[0]['depth_img'])[25,25]))
         # Depth provenance guard; impossible true foreground NaN cannot pass.
         d[20,20]=np.nan;np.save(self.p/'depth.npy',d);self._bad()
+    def test_depth_header_guard_before_allocation(self):
+        v=self.manifest['views'][0];v.update(depth_npy='depth.npy',depth_capture_id='actual')
+        self.manifest['depth']={'representation':'linear-camera-z-positive','units':'m','display_limits':[1,3]}
+        # A tiny file cannot request an unbounded allocation via a false header.
+        with (self.p/'depth.npy').open('wb') as f:
+            np.lib.format.write_array_header_1_0(f,dict(descr='<f4',fortran_order=False,shape=(2**30,2**30)))
+        self._bad()
+        # Correct-shaped header but missing bytes also refuses before np.load.
+        with (self.p/'depth.npy').open('wb') as f:
+            np.lib.format.write_array_header_1_0(f,dict(descr='<f4',fortran_order=False,shape=(100,100)))
+        self._bad()
     def test_nonbinary_and_mismatched_masks(self):
         Image.fromarray(np.full((100,100),127,np.uint8)).save(self.p/'source_mask.png');self._bad()
         emit_mask(self.p/'source_mask.png',np.ones((99,100),bool));self._bad()

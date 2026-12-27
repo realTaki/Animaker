@@ -221,9 +221,22 @@ def depth_pic(path, mask, limits):
     # never inferred from colors. Do not accept normalized [0,1] device Z implicitly.
     if path.suffix.lower() != '.npy' or path.stat().st_size > int(mask.size * 8 + 65536):
         fail(f'{path}: require bounded single .npy linear-depth raster')
-    dep = np.load(path, allow_pickle=False)
-    if not isinstance(dep, np.ndarray) or dep.dtype.kind != 'f' or dep.dtype.itemsize not in (4, 8) or dep.shape != mask.shape:
-        fail(f'{path}: depth must be float32/64 same shape as actual silhouette')
+    # Check the actual NPY header against the already bounded raster before
+    # allocating/loading an array. Never trust a malformed claimed large shape.
+    with path.open('rb') as f:
+        version=np.lib.format.read_magic(f)
+        if version==(1,0):header=np.lib.format.read_array_header_1_0(f)
+        elif version==(2,0):header=np.lib.format.read_array_header_2_0(f)
+        else:fail(f'{path}: supported NPY depth versions are 1.0 and 2.0')
+        shape,order,dtype=header
+        if dtype.kind!='f' or dtype.itemsize not in (4,8) or shape!=mask.shape:
+            fail(f'{path}: depth must be float32/64 same shape as actual silhouette')
+        header_end=f.tell();f.seek(0,2)
+        if f.tell()!=header_end+mask.size*dtype.itemsize:
+            fail(f'{path}: NPY depth data length mismatch')
+        f.seek(0);dep=np.load(f,allow_pickle=False)
+    if not isinstance(dep,np.ndarray) or dep.dtype.kind!='f' or dep.dtype.itemsize not in (4,8) or dep.shape!=mask.shape:
+        fail(f'{path}: depth header and loaded array disagree')
     if not np.isfinite(dep[mask]).all() or np.any(dep[mask] <= 0) or not np.isnan(dep[~mask]).all():
         fail(f'{path}: actual foreground depth must be finite positive, background NaN; mask/depth mismatch')
     lo, hi = limits
