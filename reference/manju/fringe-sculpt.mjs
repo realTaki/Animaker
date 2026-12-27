@@ -4,6 +4,7 @@
 const clamp=q=>Math.max(0,Math.min(1,q));
 const ramp=q=>{q=clamp(q);return q*q*(3-2*q)};
 export function sculptFringeGuide(guide,variant){
+ if(['observed56','observed57'].includes(variant))return sculptFringeGuide(guide,'observed55');
  if(variant==='observed55')return sculptFringeGuide(guide,'observed53');
  if(variant==='observed54'){
   const g=sculptFringeGuide(guide,'observed53');
@@ -119,7 +120,7 @@ function posteriorTargetPoint(p){
  return [x,y,z+dz];
 }
 export function observedPosteriorPoint(p,variant,back=null){
- if(!['observed43','observed44','observed45','observed47','observed48','observed51','observed52','observed53','observed54','observed55'].includes(variant))return p.slice();
+ if(!['observed43','observed44','observed45','observed47','observed48','observed51','observed52','observed53','observed54','observed55','observed56','observed57'].includes(variant))return p.slice();
  const [x,y,z]=p,w=ramp((-z-.10)/.27);
  let dz=w*(.112*ramp((.61-y)/.53)-.026*Math.exp(-.5*((y-.86)/.14)**2));
  if(dz>0&&back){
@@ -166,4 +167,22 @@ export function tuckRoseRoot(p){return [p[0],p[1],p[2]+.025*ramp((p[1]+.20)/.22)
 export function separateSplayedLayer(p){
  const [x,y,z]=p,w=ramp((y-.58)/.06)*ramp((.85-y)/.05)*ramp((.20-x)/.075);
  return [x,y,z-.027*w];
+}
+
+// Measured strong-side source has a less protruding crown-to-fringe
+// transition. Keep each physical station's true lateral axis and tips,
+// taper actual thickness along its transported normal, and draw the
+// middle arc toward the head by a fixed anatomical amount. No camera.
+export function flattenFringeSections(d,protectCrown=false){
+ const V=d.vertices.map(p=>p.slice()),N=d.around,R=d.stations+1;
+ if(d.sections.length!==R||V.length!==N*R+2)throw Error('Fringe section topology');
+ for(let j=1;j<R-1;j++){
+  const P=V.slice(j*N,(j+1)*N),c=P.reduce((a,p)=>a.map((v,k)=>v+p[k]/N),[0,0,0]),n=d.sections[j].normal,w=ramp((c[1]-.40)/.17)*ramp((.93-c[1])/.18)*(protectCrown?ramp((.76-c[1])/.14):1);
+  if(w===0)continue;
+  for(let k=0;k<N;k++){
+   const p=P[k],q=p.map((v,i)=>v-c[i]),h=q.reduce((a,v,i)=>a+v*n[i],0);
+   V[j*N+k]=p.map((v,i)=>v-.46*w*h*n[i]-(i===2?.020*w:0))
+  }
+ }
+ return V;
 }
