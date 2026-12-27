@@ -1,0 +1,62 @@
+import * as T from 'three';
+import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {bakePortableBackfaces} from '../../base/neutral-study/glb-compat.mjs';
+import {makeOrbitalBust} from '../../reference/manju/semantic-face.mjs';
+import assert from 'node:assert/strict';import {mkdir,writeFile} from 'node:fs/promises';import {join} from 'node:path';
+globalThis.self=globalThis;globalThis.FileReader=class{
+ readAsArrayBuffer(b){b.arrayBuffer().then(x=>{this.result=x;this.onloadend?.()},e=>this.onerror?.(e))}
+ readAsDataURL(b){b.arrayBuffer().then(x=>{this.result='data:'+b.type+';base64,'+Buffer.from(x).toString('base64');this.onloadend?.()},e=>this.onerror?.(e))}
+};
+const path=process.argv[2];if(!path)throw Error('Usage: export-semantic-morph.mjs OUTPUT_DIRECTORY');await mkdir(path,{recursive:true});
+const defaults={withMouth:true,withEars:true,clothes:true},keys=['blinkHalf','blinkNear','mouthSmall','mouthWide'],controls=[{eyeOpen:.28},{eyeOpen:.10},{mouthOpen:1.4},{mouthOpen:2}];
+const source=makeOrbitalBust(defaults).root,poses=controls.map(c=>makeOrbitalBust({...defaults,...c}).root);
+const portableShells=bakePortableBackfaces(source);assert(portableShells>0);for(const p of poses)assert.equal(bakePortableBackfaces(p),portableShells);
+function flatten(r){r.updateMatrixWorld(true);const v=[];r.traverse(o=>{if(o.isMesh)v.push(o)});return v}
+const neutral=flatten(source),posed=poses.map(flatten);assert(posed.every(v=>v.length===neutral.length));
+const names=new Map(),manifest=[],reference=new Map();let targets=0;
+const v=new T.Vector3();
+for(const [i,m] of neutral.entries()){
+ const pp=posed.map(q=>q[i]),name=m.name || 'mesh';assert(pp.every(p=>p.name===m.name),'Mesh ordering mismatch '+name);
+ const p=m.geometry.attributes.position,ix=m.geometry.index?.array,inv=m.matrixWorld.clone().invert(),delta=[],normals=[];let movement=0;
+ for(const o of pp){
+  const q=o.geometry.attributes.position,J=o.geometry.index?.array;assert.equal(q.count,p.count,'Position count differing on '+name);if(ix&&J)assert.deepEqual(J,ix,'Topology differing on '+name);
+  // World → neutral local transform makes physical eye retraction and
+  // oral-cavity translation part of portable vertex targets too.
+  const a=new Float32Array(p.count*3),n=new Float32Array(p.count*3),N=m.geometry.attributes.normal,Q=o.geometry.attributes.normal;
+  const matrix=inv.clone().multiply(o.matrixWorld),normalMatrix=new T.Matrix3().getNormalMatrix(matrix);
+  for(let j=0;j<p.count;j++){
+   v.fromBufferAttribute(q,j).applyMatrix4(matrix);a[j*3]=v.x-p.getX(j);a[j*3+1]=v.y-p.getY(j);a[j*3+2]=v.z-p.getZ(j);
+   movement=Math.max(movement,Math.abs(a[j*3]),Math.abs(a[j*3+1]),Math.abs(a[j*3+2]));
+   if(N&&Q){v.fromBufferAttribute(Q,j).applyMatrix3(normalMatrix).normalize();n[j*3]=v.x-N.getX(j);n[j*3+1]=v.y-N.getY(j);n[j*3+2]=v.z-N.getZ(j)}
+  }delta.push(a);normals.push(n)
+ }
+ const count=names.get(name)||0;names.set(name,count+1);const ident='semantic_'+String(i).padStart(3,'0')+'_'+name.replace(/[^A-Za-z0-9_]/g,'_');m.name=ident;m.userData.semanticName=name;
+ if(movement<1e-8)continue;
+ m.geometry.morphTargetsRelative=true;m.geometry.morphAttributes.position=delta.map((a,j)=>{const attr=new T.Float32BufferAttribute(a,3);attr.name=keys[j];return attr});
+ // Position-only glTF targets are sufficient for MeshBasic toon line
+ // surfaces; the portable GPU recomputes neither topology nor identities.
+ // Supply normal differences where normals already exist.
+ if(m.geometry.attributes.normal)m.geometry.morphAttributes.normal=normals.map((a,j)=>{const attr=new T.Float32BufferAttribute(a,3);attr.name=keys[j];return attr});
+ m.updateMorphTargets();m.morphTargetDictionary=Object.fromEntries(keys.map((k,j)=>[k,j]));m.morphTargetInfluences.fill(0);
+ reference.set(ident,{m,delta});manifest.push({node:ident,semanticName:name,vertices:p.count,targets:keys,max_displacement:movement});targets++;
+}
+assert(targets>8,'Expected skin and eye/eyelid/mouth parts to morph');
+const animate=(name,times,weights)=>{
+ let tracks=[];for(const [id] of reference)tracks.push(new T.NumberKeyframeTrack(id+'.morphTargetInfluences',times,weights.flat()));
+ return new T.AnimationClip(name,times.at(-1),tracks)
+};
+const zero=[0,0,0,0],half=[1,0,0,0],near=[0,1,0,0],small=[0,0,1,0],wide=[0,0,0,1];
+const clips=[animate('Blink',[0,.12,.23,.34,.46],[zero,half,near,half,zero]),animate('Mouth',[0,.18,.34,.5,.68],[zero,small,wide,small,zero])];
+const scene=new T.Scene();source.name='Animaker_Manju_Semantic';scene.add(source);
+const glb=await new GLTFExporter().parseAsync(scene,{binary:true,animations:clips,onlyVisible:true});
+const loaded=await new GLTFLoader().parseAsync(glb,'');let matched=0,max=0;loaded.scene.traverse(o=>{
+ const d=reference.get(o.name);if(!d)return;matched++;assert.deepEqual(Object.keys(o.morphTargetDictionary).sort(),keys.slice().sort());assert.equal(o.morphTargetInfluences.length,4);
+ assert.deepEqual(o.geometry.index?.array,d.m.geometry.index?.array);assert.deepEqual(o.geometry.attributes.position.array,d.m.geometry.attributes.position.array);
+ for(let j=0;j<4;j++){const a=o.geometry.morphAttributes.position[o.morphTargetDictionary[keys[j]]].array,b=d.delta[j];assert.deepEqual(a,b);for(let k=0;k<a.length;k++)max=Math.max(max,Math.abs(a[k]-b[k]))}
+});
+assert.equal(matched,targets);assert.equal(loaded.animations.length,2);assert.deepEqual(loaded.animations.map(a=>a.name).sort(),['Blink','Mouth']);
+const mixer=new T.AnimationMixer(loaded.scene);const blink=mixer.clipAction(loaded.animations.find(x=>x.name==='Blink'));blink.play();mixer.setTime(.23);let driven=0;loaded.scene.traverse(o=>{if(reference.has(o.name)&&o.morphTargetInfluences[o.morphTargetDictionary.blinkNear]>.95)driven++});assert.equal(driven,targets,'Actual standard animation mixer did not drive all target meshes');
+const header=new DataView(glb);const jsonLen=header.getUint32(12,true),json=JSON.parse(new TextDecoder().decode(new Uint8Array(glb,20,jsonLen)));const count=json.meshes.flatMap(m=>m.primitives).filter(p=>p.targets?.length===4).length;assert.equal(count,targets);
+await writeFile(join(path,'semantic-rig.glb'),Buffer.from(glb));await writeFile(join(path,'morph-manifest.json'),JSON.stringify({targets:keys,meshes:manifest,affected_mesh_count:targets,exported_primitives_with_targets:count,backside_shells_converted:portableShells,animations:loaded.animations.map(a=>({name:a.name,duration:a.duration,tracks:a.tracks.length})),max_position_delta_readback_error:max,mixer_driven_count:driven,glb_bytes:glb.byteLength},null,2));
+console.log({targets:keys,meshes:targets,animation:loaded.animations.map(a=>a.name),max_position_delta_readback_error:max,mixer_driven:driven,backside_shells_converted:portableShells,bytes:glb.byteLength})

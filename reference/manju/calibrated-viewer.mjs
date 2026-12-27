@@ -1,13 +1,16 @@
 import * as T from 'three';
 import {makeBust} from './model.mjs';
+import {makeOrbitalBust} from './semantic-face.mjs';
 import {makeExplicitBust} from './direct-mesh.mjs';
 const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,alpha:false,preserveDrawingBuffer:true});
 const scene=new T.Scene();scene.background=new T.Color('#ede8e2');
 scene.add(new T.AmbientLight(0xfffaf9,1.79));const sun=new T.DirectionalLight(0xfff4ec,1.55);sun.position.set(-2,4,4);scene.add(sun);
 const cam=new T.OrthographicCamera(-.65,.65,.65,-.65,.02,50);
 const stages={},characterRoots={};
-for(const shape of ['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt','direct-relaxed','direct-dense']){
- const stage=new T.Group(),root=shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
+const kinds=new Set(['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt','direct-relaxed','direct-dense','semantic-full']);
+function ensureStage(shape){
+ if(stages[shape])return;if(!kinds.has(shape))throw Error('Unknown study state '+shape);
+ const stage=new T.Group(),root=shape==='semantic-full'?makeOrbitalBust({withMouth:true,withEars:true}).root:shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
  root.position.y=-.5;stage.add(root);scene.add(stage);stages[shape]=stage;characterRoots[shape]=root;
 }
 const deg=q=>q*Math.PI/180;
@@ -34,12 +37,13 @@ function bakePhysicalHeadPose(root,q,roll,pitch){
  }
 }
 function draw(shape,roll,pitch,scale,yaw,dx,dy,size=560,span=1.30,vertical=0,wire=false){
+ ensureStage(shape);
  for(const [k,o] of Object.entries(stages)){o.visible=k===shape}
  const stage=stages[shape];
  // Exactly the common rigid physical pose used by the contour fitting.
  const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),deg(roll));
  q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),deg(pitch)));
- if(shape==='sculpt-connected'||shape.startsWith('direct-')){stage.quaternion.identity();bakePhysicalHeadPose(characterRoots[shape],q,roll,pitch)}else stage.quaternion.copy(q);
+ if(shape==='semantic-full'||shape==='sculpt-connected'||shape.startsWith('direct-')){stage.quaternion.identity();bakePhysicalHeadPose(characterRoots[shape],q,roll,pitch)}else stage.quaternion.copy(q);
  stage.scale.setScalar(scale);const selected=characterRoots[shape];const skin=selected.children.find(x=>x.name==='head');if(skin)skin.material.wireframe=wire;const ink=selected.children.find(x=>x.name==='head / silhouette');if(ink)ink.visible=!wire;
  const a=deg(yaw),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),viewOrigin=right.multiplyScalar(-dx).add(new T.Vector3(0,-dy+vertical,0));
  cam.position.set(5*Math.sin(a),0,5*Math.cos(a)).add(viewOrigin);cam.lookAt(viewOrigin);cam.left=-span/2;cam.right=span/2;cam.top=span/2;cam.bottom=-span/2;cam.updateProjectionMatrix();
