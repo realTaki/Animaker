@@ -9,7 +9,7 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:geometry-receipt",
+    "test": "npm run check:base && npm run check:topology && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:geometry-receipt && npm run check:ribbon-atlas",
     "check:hand": "node tools/qa/check-hand.mjs",
     "check:body": "node tools/qa/check-body.mjs",
     "check:material": "node tools/qa/check-material.mjs",
@@ -18,7 +18,8 @@
     "check:swept-ribbon": "node tools/qa/check-swept-ribbon.mjs",
     "check:root-extension": "node tools/qa/check-root-extension.mjs",
     "check:rest-coordinate-map": "node tools/qa/check-rest-coordinate-map.mjs",
-    "check:geometry-receipt": "node tools/qa/check-geometry-receipt.mjs"
+    "check:geometry-receipt": "node tools/qa/check-geometry-receipt.mjs",
+    "check:ribbon-atlas": "node tools/qa/check-ribbon-atlas.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
