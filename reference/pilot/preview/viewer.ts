@@ -327,10 +327,13 @@ async function start() {
                 painted.face.farDrawing.value.set(0, 0, 1, 1);
                 dirty = true;
             },
-            capture(yaw: number, v: Variant, mode: Style, full = false, withInk = true, pitch = 0) {
+            capture(yaw: number, v: Variant, mode: Style, full = false, withInk = true, pitch = 0, roll = 0) {
                 if (motion.value) throw Error("Select the rest pose before a comparison");
                 apply(v, mode);
-                preset(yaw, full,pitch);if(mode==="ink")headLayer(bare);
+                preset(yaw, full,pitch);
+                // Calibration rotates the *camera*. Character and ink geometry stay fixed.
+                if(roll)camera.rotateZ(T.MathUtils.degToRad(roll));
+                if(mode==="ink")headLayer(bare);
                 mesh.visible=skinVisible;outline.visible = mode === "ink" && withInk && skinVisible;
                 draw(0);
                 return renderer.domElement.toDataURL("image/png");

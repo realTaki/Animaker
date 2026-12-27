@@ -3,7 +3,7 @@ lens and camera sweep in all three modes; no post-render redrawing or masks."""
 import argparse,base64,os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('html',type=Path);p.add_argument('output',type=Path);p.add_argument('--cage',action='store_true');p.add_argument('--angles',default='0,40,64,90,105,120,145,180,-45,-90');p.add_argument('--modes',default='2,1,0');p.add_argument('--grooms',default='bare,dressed');p.add_argument('--parts',action='store_true');p.add_argument('--hair-ids',action='store_true');p.add_argument('--head',action='store_true');p.add_argument('--pitch',type=float,default=0);p.add_argument('--blink',type=float,default=None);p.add_argument('--lip',type=float,default=0);p.add_argument('--detach-globes',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('html',type=Path);p.add_argument('output',type=Path);p.add_argument('--cage',action='store_true');p.add_argument('--angles',default='0,40,64,90,105,120,145,180,-45,-90');p.add_argument('--modes',default='2,1,0');p.add_argument('--grooms',default='bare,dressed');p.add_argument('--parts',action='store_true');p.add_argument('--hair-ids',action='store_true');p.add_argument('--head',action='store_true');p.add_argument('--pitch',type=float,default=0);p.add_argument('--roll',type=float,default=0);p.add_argument('--blink',type=float,default=None);p.add_argument('--lip',type=float,default=0);p.add_argument('--detach-globes',action='store_true');a=p.parse_args()
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage','--single-process'])
  pg=b.new_page(viewport={'width':480,'height':520},device_scale_factor=1);errs=[];pg.on('pageerror',lambda e:errs.append(str(e)));pg.on('console',lambda m:errs.append(m.text) if m.type=='error' else None)
@@ -19,6 +19,6 @@ with sync_playwright() as pw:
    pg.evaluate('v=>window.pilotStudy.bareHead(v)',groom=='bare');d=a.output/(('directed','fixed-ink','fixed-3d')[int(mode)]+'-'+groom);d.mkdir(parents=True,exist_ok=True)
    for t in a.angles.split(','):
     if a.head:pg.evaluate('v=>window.pilotStudy.headYaw(-v)',float(t))
-    uri=pg.evaluate('([v,p])=>window.pilotStudy.capture(v,"refined","ink",false,true,p)',[0 if a.head else float(t),a.pitch]);(d/(t+'.png')).write_bytes(base64.b64decode(uri.split(',')[1]))
+    uri=pg.evaluate('([v,p,r])=>window.pilotStudy.capture(v,"refined","ink",false,true,p,r)',[0 if a.head else float(t),a.pitch,a.roll]);(d/(t+'.png')).write_bytes(base64.b64decode(uri.split(',')[1]))
     if errs:raise Exception(errs)
  b.close()
