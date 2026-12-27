@@ -1,4 +1,5 @@
 /** Neutral (exportable) geometry corrections, in drawing metres. No view or texture lookup. */
+import {table} from "./form";
 const ramp=(a:number,b:number,x:number)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t);};
 export function roundChin(x:number,y:number,z:number,bottom:number,cfg:{liftAtRamusMm:number,chinRadiusGain:number,chinBandMm:number}):[number,number] {
     const front=ramp(.01,.06,z),h=(y-bottom)*1000;
@@ -6,6 +7,14 @@ export function roundChin(x:number,y:number,z:number,bottom:number,cfg:{liftAtRa
     return [x*(1+cfg.chinRadiusGain*Math.exp(-Math.max(0,h)/cfg.chinBandMm)*front),y+lift];
 }
 export function taperLock(c:number,t:number,width:number){return c*(1-(1-width)*ramp(.32,.51,t)*(1-ramp(.78,1,t)));}
+/** Signed neutral displacement in metres along any author-chosen rest axis.
+ * Each station stores [distance along strand in mm, edge -1 mm, edge +1 mm].
+ * Adjacent hair, clothing and other ribbons can pin either edge independently.
+ * Quarter-turn silhouettes constrain depth; there is no camera at runtime. */
+export function ribbonDepthOffset(rows:number[][],stationMm:number,across:number):number{
+ const left=table(rows,stationMm,1),right=table(rows,stationMm,2);
+ return .001*(left+(right-left)*Math.max(0,Math.min(1,(across+1)*.5)));
+}
 export function fringeLift(t:number,liftMm:number){return liftMm*.001*ramp(.50,.97,t);}
 
 /** A connected, combed hair leaf. End sections tighten, the ridge is biased to

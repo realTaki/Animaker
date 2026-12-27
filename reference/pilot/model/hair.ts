@@ -1,5 +1,5 @@
 import form from "../profile/pilot-form.json";
-import { taperLock, fringeLift, combLeaf } from "../../../base/model/shape-forms";
+import { taperLock, fringeLift, combLeaf, ribbonDepthOffset } from "../../../base/model/shape-forms";
 import { Color, Vector3 } from "three";
 import { task } from "clay";
 import { HAIR, tone } from "../drawing/toon";
@@ -240,6 +240,11 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                     const st=form.hair.earPocket,e=form.ear,dy=(r.y-LIFT-e.center[1])/(st.forelockHeightMm*.001),dz=(r.z-e.center[2])/(st.forelockDepthMm*.001);
                     const beforeEye=smoothstep(st.eyeSideDepth[0],st.eyeSideDepth[1],r.z),ey=(r.y-LIFT-st.eyeHeightY)/st.eyeHeightRadius;
                     r.z+=st.forelockMm*.001*Math.exp(-1.35*dy*dy-1.15*dz*dz)-st.eyeEdgeReturnMm*.001*beforeEye*Math.exp(-ey*ey);
+                    // Drawn from both true profiles. The back edge wraps just
+                    // in front of the tragus while the dependent lower ribbon
+                    // falls forward by the cheek. Both limits are part of this
+                    // physical strand, not a separate patch stuck on the ear.
+                    r.z+=ribbonDepthOffset(st.lockRimDepthMm,(r.y-LIFT-e.center[1])*1000,c);
                 }
                 if(o.kind===CAP || o.kind===CURTAIN){
                     // The roots grow behind the pinna. Recess this *mesh*, rather
