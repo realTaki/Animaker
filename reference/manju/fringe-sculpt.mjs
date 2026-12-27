@@ -4,6 +4,59 @@
 const clamp=q=>Math.max(0,Math.min(1,q));
 const ramp=q=>{q=clamp(q);return q*q*(3-2*q)};
 export function sculptFringeGuide(guide,variant){
+ if(variant==='observed55')return sculptFringeGuide(guide,'observed53');
+ if(variant==='observed54'){
+  const g=sculptFringeGuide(guide,'observed53');
+  if(g.name!=='splayed far fringe')return g;
+  // R53 widened this strand into the neighboring returning fork.
+  // Their real intersecting faces lie along the middle crown arc.
+  // Put the inside rail on a lower physical layer, not a camera mask.
+  const rows=g.rows.map((q,i)=>{
+   const t=i/(g.rows.length-1),w=ramp((t-.10)/.18)*ramp((.75-t)/.24);
+   return [[q[0][0],q[0][1],q[0][2]-.027*w],[q[1][0],q[1][1],q[1][2]-.008*w]]
+  });
+  return {...g,rows};
+ }
+ if(variant==='observed53'){
+  const g=sculptFringeGuide(guide,'observed52');
+  if(g.name!=='splayed far fringe')return g;
+  // The neighboring right-hand lock leaves substantially more visible
+  // forehead than the source in all nine observed cameras. Recover the
+  // narrow physical inner curtain, retaining its calibrated end/root.
+  const rows=g.rows.map((q,i)=>{
+   const t=i/(g.rows.length-1),w=ramp((t-.16)/.32)*ramp((1-t)/.22);
+   return [[q[0][0]-.027*w,q[0][1]-.011*w,q[0][2]],q[1].slice()]
+  });
+  return {...g,rows};
+ }
+ if(variant==='observed52'){
+  const g=sculptFringeGuide(guide,'observed51');
+  if(g.name!=='principal sweep')return g;
+  // Recover the central forehead coverage lost by narrowing the
+  // adjacent thin blade. Only the principal sweep's inside rail
+  // widens through the middle; both measured tips/root stay fixed.
+  const rows=g.rows.map((q,i)=>{
+   const t=i/(g.rows.length-1),w=ramp((t-.20)/.32)*ramp((1-t)/.27);
+   return [q[0].slice(),[q[1][0]+.038*w,q[1][1],q[1][2]+.005*w]]
+  });
+  return {...g,rows};
+ }
+ if(variant==='observed51'){
+  const g=sculptFringeGuide(guide,'observed48');
+  if(g.name!=='central thin blade')return g;
+  // Real source shows a separate narrow left-pitched tip alongside
+  // the principal centre sweep at multiple angles. Keep the root,
+  // principal strand and other locks fixed. A fixed 3D endpoint
+  // triangulation under the frozen cameras gives this distal offset.
+  const delta=[-.04895113,.00500550,.02467317];
+  const rows=g.rows.map((pair,i)=>{
+   const t=i/(g.rows.length-1),a=ramp((t-.30)/.70),mid=Math.sin(Math.PI*ramp((t-.20)/.80)),width=1-.37*ramp((t-.20)/.55);
+   const C=pair[0].map((v,k)=>(v+pair[1][k])*.5);
+   const shift=[a*delta[0]-.022*mid,a*delta[1],a*delta[2]+.010*mid];
+   return pair.map(p=>p.map((v,k)=>C[k]+(v-C[k])*width+shift[k]))
+  });
+  return {...g,rows};
+ }
  if(!['observed40','observed43','observed44','observed45','observed47','observed48'].includes(variant))return guide;
  if(guide.name==='right long lock'){
   // The same side lock was too far posterior on all observed obliques.
@@ -66,7 +119,7 @@ function posteriorTargetPoint(p){
  return [x,y,z+dz];
 }
 export function observedPosteriorPoint(p,variant,back=null){
- if(!['observed43','observed44','observed45','observed47','observed48'].includes(variant))return p.slice();
+ if(!['observed43','observed44','observed45','observed47','observed48','observed51','observed52','observed53','observed54','observed55'].includes(variant))return p.slice();
  const [x,y,z]=p,w=ramp((-z-.10)/.27);
  let dz=w*(.112*ramp((.61-y)/.53)-.026*Math.exp(-.5*((y-.86)/.14)**2));
  if(dz>0&&back){
@@ -104,3 +157,13 @@ export function constrainedPosteriorRibbon(data,back){
 // avoids resampling the arclength sweep and preserves the actual distal
 // part vertices, indices and UVs exactly.
 export function tuckRoseRoot(p){return [p[0],p[1],p[2]+.025*ramp((p[1]+.20)/.22)];}
+
+// R55: damp the exact physical inner rail layer region after sweeping.
+// The R54 guide re-fit moved other arc-length stations and increased
+// unrelated tip contacts. This compact supported map guarantees every
+// source distal vertex below y .58 and every outer vertex beyond x .20
+// remains bit-identical to R53. No angle/screen input.
+export function separateSplayedLayer(p){
+ const [x,y,z]=p,w=ramp((y-.58)/.06)*ramp((.85-y)/.05)*ramp((.20-x)/.075);
+ return [x,y,z-.027*w];
+}

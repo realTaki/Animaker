@@ -325,3 +325,80 @@ STUDY_FRINGE=observed48 STUDY_INK=1 STUDY_APERTURE=1 node tools/manju/build-hair
 python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r50-hair-views
 python tools/manju/capture-morph-readback.py /private/r50-portable/semantic-rig.glb /private/r50-morph-views
 ```
+
+## Independent central forelock separation study (R51–R55)
+
+Reliable original hair-reference views show a narrow left forelock tip
+separate from the principal central sweep. The previous construction
+had those two physical tips nearly coincident, producing a single
+large silhouette. R51 uses four manually estimated visible tip
+observations (frames 0,36,42,60; frame 60 less certain near the lash)
+and two held visible ones (18,216). At three very lateral views the
+two tips overlap or identity is ambiguous; no coordinates are
+invented. Fixed pose/camera least-squares gives distal offset
+[-.04895113,.00500550,.02467317] H. The actual swept vertices yield
+approximately 16.73→3.70 px tip reprojection error fitted and
+20.95→6.88 px held. The original root and the four other previously
+measured tips are unchanged. This is actual projected *mesh endpoint*
+comparison against uncertain clicks, not recovered full-truth
+geometry or proof the limit is reached.
+
+R51 narrows and shifts the independent thin blade, improving physical
+separation but exposing too much forehead. R52 widens only the
+inside middle rail of the principal sweep. R53 widens the neighboring
+splayed far fringe's inner rail, retaking most coverage while
+preserving measured tips. R53 introduces actual 76 strictly crossing
+pairs with the slim returning fork, so it is not the selected asset.
+R54 attempts a guide-level depth shift but arc-length resweeping
+moves distal vertices and worsens another pair from 266→284.
+R55 instead keeps R53's guide and applies a compact supported depth
+field directly to the actual splayed-strand positions (y .58–.85 H,
+x<.20 H). Exactly 100/446 R53 vertices shift, maximum .027H;
+all 203 protected distal or outer positions are bit-identical, and
+every original physical index remains. No camera-dependent shape,
+line overlay or visibility gate is used. All 70 unrelated hair
+solid arrays and the complete R50 head/garment surface arrays remain
+unchanged.
+
+Actual physical triangle checks use the shared strict noncoplanar
+predicate. Three changed closed pieces each have zero internal
+crossings. The three changed pieces versus their neighbor layers in
+the declared anterior ROI (y .35–.65H, any z>.32H, any |x|<.32H)
+reduce actual strict triangle pairs 294→166. Full named strand pairs:
+principal sweep / central thin blade 312→186, slim returning fork /
+splayed far fringe 0→0 (intermediate R53 76), splayed far fringe /
+last right narrow wisp 266→266. The intentionally embedded inner
+crown overlap 2 / splayed far fringe full count 162→170; its
+visible ROI count remains 37. These nonzero overlaps are disclosed,
+not asserted collision-free. We do not claim arbitrary layer or
+dynamic hair/cloth separation. The source forehead's visible-skin
+area is still substantially different: R50 area MAE 1703.5px fit /
+1644 held, R51 2322.2/2243, R52 2029.3/1989.7, R53 1739/1682.7,
+R54 1912.8/1862.3, R55 1782/1742. The weak color-mask overlap IoU
+also slightly regresses from R50 .1491/.1405 to R55 .1458/.1377.
+Thus this stage is a local split-tip and geometrical-layer
+improvement, not evidence of complete frontal or global art
+matching; it remains a reversible role candidate. Especially the
+source's more coherent thin temple arc and the visible ear fold
+remain uncorrected.
+
+```sh
+STUDY_FRINGE=observed55 STUDY_INK=1 STUDY_APERTURE=1 node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r55-views
+python tools/manju/fit-fringe-tips.py /private/hair-cameras.json /private/r50-views/actual-guide-endpoints.json /private/r55-views/tip-fit.json --after /private/r55-views/actual-guide-endpoints.json
+node tools/manju/check-layered-hair.mjs /private/r55-audit --fringe=observed55 --eye-aperture --eye-ink
+python tools/manju/check-fringe-contacts.py /private/r50-audit/mesh-audit-input.json /private/r55-audit/mesh-audit-input.json /private/r55-audit/front-lock-contact.json --check
+node tools/manju/export-semantic-morph.mjs /private/r55-portable --ear-retopo --face-balanced --eye-sculpt --eye-aperture --eye-ink --layered-hair --fringe=observed55
+python tools/manju/check-observed-portable.py /private/r55-portable/semantic-rig.glb /private/r55-audit /private/r55-audit/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r55-portable/semantic-rig.glb /private/r55-audit/mesh-audit-input.json /private/r55-audit/front-poses.json
+```
+
+R55 actual standard GLB readback matches 73 physical hair, 13 primary
+garments and all 16952 fixed head triangles; 28 mesh morph target
+sets with four deltas and the same two standard animation clips.
+The head and garment audited JSON are byte-identical to R50.
+Each of the nine sampled exported POSITION combinations remains
+strict-zero in the declared front-head/hair region. Actual
+standard-loader rendering independently reviews eye closure against
+the new fringe. The role-specific source candidate is stored without
+embedding third-party image or video references.
