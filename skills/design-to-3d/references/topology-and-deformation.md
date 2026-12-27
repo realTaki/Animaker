@@ -50,6 +50,8 @@ Use two concentric counterclockwise squares at z = 0 with half-widths 2 and 1. B
 
 Treat zero as a valid hit. On a full head a ray through the rim may hit the skull behind it. Restrict this test to the front patch, inspect depth and use the wall adjacency test for a recessed socket.
 
+For an observed eyelid or other margin, trace the true non-convex upper/lower edge in supported source columns; [`visible_edge_samples`](../../../base/fit/paired_eye_rails.py) excludes unknown columns rather than replacing the contour by a convex hull. Use the same module's `station_ring` to resample two independently authored closed 3D rails between matching named anatomical anchors; `make_layers` preserves tangential offsets and applies a caller-specified minimum wall clearance only at selected stations. Real winding, local dimensions and finite data are checked; local correspondence is not proof of non-crossing, optically correct eyes, or a full-head artistic pass. Inspect physical exported triangles, all layer/pose contacts and withheld views before accepting. The same paired-rail operation is independent of role, scale and chart handedness.
+
 ## Independent ocular depth and closed-expression QA
 
 A local eye-part intersection result of zero is not proof that the eye is
