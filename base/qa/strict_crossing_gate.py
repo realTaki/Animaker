@@ -40,6 +40,38 @@ def exact(points,faces,chosen):
     pairs=candidates(points,faces,chosen);t=points[faces]
     crossed=penetrating(t[pairs[:,0]],t[pairs[:,1]])|penetrating(t[pairs[:,1]],t[pairs[:,0]])
     return pairs[crossed]
+def cross_exact(points_a,faces_a,points_b,faces_b,*,selected_a=None,selected_b=None):
+    """Strict intersections between two *already posed* primitives in the same coordinates.
+
+    Each mask limits its own primitive; both defaults select the whole primitive.
+    Return pairs of original (face_a, face_b) zero-based indices, never internal
+    contacts of either primitive. An empty selection is an untested domain and
+    raises. Caller must apply actual transforms/skin/weights before invoking.
+    Same geometric contact limitations as exact(); no swept collision guarantee.
+    """
+    def validate(points,faces,selected):
+        p=np.asarray(points,dtype=float);f=np.asarray(faces)
+        if p.ndim!=2 or p.shape[1]!=3 or not np.isfinite(p).all():
+            raise ValueError('Expected finite Nx3 posed positions in one shared coordinate frame')
+        if f.ndim!=2 or f.shape[1]!=3 or f.dtype.kind not in 'iu' or not len(f) or f.min()<0 or f.max()>=len(p):
+            raise ValueError('Expected an integer, in-range, nonempty triangle index array')
+        if selected is None:chosen=np.arange(len(f))
+        else:
+            s=np.asarray(selected)
+            if s.dtype.kind!='b' or s.shape!=(len(f),):raise ValueError('Selection must be a boolean mask for this primitive')
+            chosen=np.flatnonzero(s)
+        if not len(chosen):raise ValueError('Empty selected region is not a passed collision gate')
+        return p,f.astype(np.intp,copy=False),chosen
+    a,fa,ia=validate(points_a,faces_a,selected_a)
+    b,fb,ib=validate(points_b,faces_b,selected_b)
+    # Offset B indices so only genuine shared indices within a single primitive
+    # are disregarded by the existing gate. The result is then restricted to
+    # A/B pairs and mapped back to their original IDs, including after ROI cuts.
+    cut=len(ia);faces=np.vstack((fa[ia],fb[ib]+len(a)))
+    pairs=exact(np.vstack((a,b)),faces,np.arange(len(faces))<cut)
+    cross=pairs[(pairs[:,0]<cut)&(pairs[:,1]>=cut)]
+    return np.column_stack((ia[cross[:,0]],ib[cross[:,1]-cut])).astype(np.intp,copy=False)
+
 def fixture():
     v=np.array([[-1,-1,0],[1,-1,0],[0,1,0],[-.2,-.2,-1],[.1,0,1],[.5,-.1,-1],
                 [0,2,0],[.78,.78,-1],[.88,.78,1],[.78,.88,1]],float);f=np.array([[0,1,2],[3,4,5],[1,2,6],[7,8,9]],int)
