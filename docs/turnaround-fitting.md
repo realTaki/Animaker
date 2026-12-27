@@ -240,3 +240,28 @@ Offline replay, assuming the fixed camera/ruler used for this role:
 The tool uses a source-specific near iris; it freezes the model registration
 before measuring either asset and rejects a shifted eye rather than using the
 candidate to recenter the result.
+
+### Forehead openings: measure the negative shape, not only the tips
+
+The seven Pilot leaves keep their tip identity; look for the skin openings
+*between* those tips. In the film and the original frontal drawing, the central
+two openings begin about 15–19 px lower than the R160 render at 201 px head
+height. The source drawing and the film do not have identical oblique poses.
+Compare each against a fixed, isotropically registered model camera without
+bending the model per frame.
+
+```sh
+python reference/pilot/calibration/score_fringe_windows.py /local/film-frames \
+  /local/baseline-colour /local/baseline-fringe-ids /local/candidate-colour \
+  /tmp/fringe-windows.json --original-bust-sheet /local/1-bust-turnaround.webp
+```
+
+Baseline leaf IDs between the two outer real visible edges define the window.
+No candidate may move its own crop or shrink that scored support. Inspect the
+per-angle extra and missing exposed-skin pixels separately: minimizing their
+sum does not by itself protect a visible pupil. The characteristic-specific
+`foreheadWeb` in the Pilot profile carries the fixed drawing-space stations;
+the same bounded field moves every affected original fringe sheet, with
+inverse-transpose normals. Roots and tips are pinned. A safety check rejects
+a field whose vertical derivative could reverse. No renderer angle or alpha
+mask enters the geometry.

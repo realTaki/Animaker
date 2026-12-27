@@ -222,6 +222,30 @@ type Strand = {
 };
 const WIDE = [-1, -0.90, -0.66, -0.34, 0, 0.34, 0.66, 0.90, 1], SLIM = [-1, -0.80, 0, 0.80, 1];
 
+/** Fixed drawing-space deformation of the seven finished fringe leaves together.
+ * The underside and neighbouring leaf share exactly the same field. In particular
+ * neither normal recomputation at the near-singular tip nor shifting the camera
+ * can change which side of a lock a vertex lies on. Coordinates here refer to
+ * the author's source drawing (pixels), not a viewer/camera screen.
+ */
+const forkWeb=form.hair.foreheadWeb;
+// The same smooth interpolation is used for the peak and the displacement.
+for(let i=0;i<forkWeb.stationsPx.length;i++){
+    const [x,peak,d]=forkWeb.stationsPx[i],[root,tip]=forkWeb.anchorYpx;
+    if(![x,peak,d,root,tip].every(Number.isFinite)||!(root<peak&&peak<tip)||
+      (i>0&&x<=forkWeb.stationsPx[i-1][0])||
+      (d>=0?1.5*d>=tip-peak:-1.5*d>=peak-root))
+        throw Error('Forehead web must stay strictly ordered in physical drawing space');
+}
+function webDrop(x:number,y:number):number {
+    const px=x/BUST,py=580-(y-1.442)/BUST, rows=forkWeb.stationsPx;
+    if(px<=rows[0][0]||px>=rows[rows.length-1][0])return 0;
+    let j=0;while(j<rows.length-2 && px>rows[j+1][0])j++;
+    const [x0,y0,d0]=rows[j],[x1,y1,d1]=rows[j+1];
+    const k=smoothstep(x0,x1,px),yc=mix(y0,y1,k),delta=mix(d0,d1,k);
+    const [root,tip]=forkWeb.anchorYpx;
+    return -BUST*delta*smoothstep(root,yc,py)*(1-smoothstep(yc,tip,py));
+}
 /** Gives a strand its body and hangs it on the bones. */
 function build(rig: Rig, to: Sculpt, o: Strand): void {
     const n = o.along.length, m = o.across.length, s: Stamp = { position: [], normal: [], uv: [], index: [] }, joints: number[] = [], weights: number[] = [], data: number[] = [], load = new Load();
@@ -272,6 +296,11 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                 if (Math.abs(c) === 1) { nor.lerp(side[q].clone().multiplyScalar(c), 0.72 * loose[q]); }
                 nor.normalize();
                 const r = toModel(p);
+                if(o.kind===FRINGE){
+                    const eps=.00004,dx=(webDrop(p.x+eps,p.y)-webDrop(p.x-eps,p.y))/(2*eps),dy=(webDrop(p.x,p.y+eps)-webDrop(p.x,p.y-eps))/(2*eps);
+                    r.y+=webDrop(p.x,p.y)/HEAD;
+                    const yy=nor.y/(1+dy);nor.set(nor.x-dx*yy,yy,nor.z).normalize();
+                }
                 if(o.kind===SIDE){
                     // The anterior curtain sweeps in front of the concha;
                     // only its rear edge follows the repositioned real pinna.
