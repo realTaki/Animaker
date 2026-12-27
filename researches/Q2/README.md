@@ -10,3 +10,5 @@
 - [e2](e2/README.md): independent thin EyeStar plane and curved eyelid crease (completed positive).
 - [e3](e3/README.md): iris-base outline, interior marker, and multi-axis domain ablations (negative for full rear coverage).
 - [e4](e4/README.md): fixed-camera identifiability mechanism note (archived synthetic check).
+
+For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
