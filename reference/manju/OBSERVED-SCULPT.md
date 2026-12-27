@@ -447,3 +447,79 @@ node tools/manju/export-semantic-morph.mjs /private/r57-portable --ear-retopo --
 python tools/manju/check-observed-portable.py /private/r57-portable/semantic-rig.glb /private/r57-audit /private/r57-audit/portable-exact.json
 python tools/manju/check-hair-front-poses.py /private/r57-portable/semantic-rig.glb /private/r57-audit/mesh-audit-input.json /private/r57-audit/front-poses.json
 ```
+
+## Connected ear-lobe and actual ear surface ink candidate (R58–R61b)
+
+Retain the R57 physical hair and wardrobe. The old retained connected
+ear retopology has correct topology but visually pale pinna/short
+lobule and incomplete visible contours. A fixed local role edit
+applies mean semantic ring weights to actual vertex/edge/face labels.
+The outer patch boundary ring zero is exactly preserved. R58 moves
+the lower ring region y −.032H / |x| +.016H and slightly toward the
+nose. It extends the ear but increases projected oblique/rear face
+contours; reject it as an overall shape. R59 adds actual physical
+surface-attached outer, inner and fork marks separately on that
+shape. R60 uses y −.028H / |x| −.006H instead. R61 targets the existing
+outer rim by weights [0,.65,1,.55,.20], y −.024H, |x| −.010H,
+z +.004H with compact lower-pin­na support. The actual old R50/R57
+head neutral changes 594 vertices above 1e−7 H (max .02463H);
+all 16952 original triangle indices preserved, ranges |x| .291–.423,
+y .208–.300, z −.084–+.095. No other head shape, face or clothing
+parameter is changed. The actual outer/interior fold mesh is still
+the underlying connected true geometry, not a painted paper ear.
+
+R61 physically darkens and follows the existing three ring/fork
+anatomical paths; R61b replaces only the outer line's interpolated
+side-projected path with an ordered connected semantically labeled
+ring and its actual subdivided edges, offset along true normals.
+This is a real 3D tube on an explicit edge path, never a screen
+overlay or camera visibility rule. A side-projection gap near the
+ear's overhung lobule is **not a nearest-surface distance**: original
+R61 showed apparent .058H side projection separation but actual
+nearest triangle distances were .00299/.00308H, zero samples >.006.
+Correct interpretation is a projection limitation, not an actual
+.058H floating stroke. New R61b topology path centroids have true
+nearest triangle maximum .002H, the three other surface-attached
+lines each <=.00249H. Their existing physical head geometry and
+interior marks remain exactly the same. The outer line appears more
+continuous in the actual side source-camera comparison.
+
+Four manually fixed reliable side-camera ear ROIs are compared using
+a weak visible contrasting-pixel diagnostic. Source counts
+317/324/338/332, previously retained R50 counts 131/128/128/101,
+R61 234/228/163/150, R61b 256/238/177/150. At frames 86 and 94 the
+bottom contrasting mark extends from 230/231 to 239/240 crop pixels;
+the source reaches 242/247. The other side still has much smaller
+and differently positioned ears/poor concha resemblance. R61b
+actual full visible skin-edge fit/held error is 1.851% / 1.811% H vs
+R50 1.828% / 1.788% H. R58 was worse at 1.890% / 1.833%, R60
+1.853% / 1.809%; the remaining small outline regression is mainly
+rear/oblique ear shape. Only ink changes R61→R61b; the weak whole
+skin-mask metric also changes slightly due dark lines. Do not report
+this as a completed ear anatomical or global art match.
+
+Exact ordinary glTF R61→R61b accessor comparison: 240 named meshes;
+only 2 outer ear-line POSITION and NORMAL arrays differ. All indices,
+all morph deltas, 73 hair, 13 garment, the 16952 true head triangles
+and all 28 real morph sets/2 actual standard clips remain identical
+between those two assets. Relative to R57 the actual frozen
+73 hair and 13 primary garment arrays are unchanged; 165 old
+posterior contact tuples exactly match. R61 complete head in the
+nine sampled POSITION combinations all strict-zero, inherited by
+R61b exact actual position/morph identity. R61b independently reruns
+nine frontal-hair/actual-head strict-zero. The role remains fixed
+anatomical geometry with a finite tested morph scope, not general
+dynamic collision proof.
+
+```sh
+node tools/manju/check-ear-detail.mjs
+node tools/manju/build-calibrated.mjs
+python tools/manju/capture-face-calibrated.py /private/bare.mp4 /private/dense-cameras.json /private/r61b-views --baseline semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-retopo-fork --candidate semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-ear-topology-retopo-fork
+python tools/manju/measure-ear-ink.py /private/ear-reference-crops /private/r61b-views /private/r61b-views/ear-ink-region.json --before semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-retopo-fork --after semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-ear-topology-retopo-fork
+node tools/manju/check-layered-hair.mjs /private/r61b-audit --fringe=observed57 --eye-aperture --eye-ink --ear-lobe=rim --ear-ink-topology
+node tools/manju/export-semantic-morph.mjs /private/r61b-portable --ear-retopo --face-balanced --eye-sculpt --eye-aperture --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed57
+python tools/manju/check-observed-portable.py /private/r61b-portable/semantic-rig.glb /private/r61b-audit /private/r61b-audit/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r61b-portable/semantic-rig.glb /private/r61b-audit/mesh-audit-input.json /private/r61b-audit/front-poses.json
+STUDY_FRINGE=observed57 STUDY_INK=1 STUDY_APERTURE=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r61b-dressed-views
+```
