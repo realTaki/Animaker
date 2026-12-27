@@ -50,3 +50,20 @@ CHROMIUM_PATH=/path/to/chromium python tools/manju/capture-portable-hair.py /tmp
 ```
 
 The actual side/rear visual reference remains imperfect: the ear-side rose panel is straight and bright rather than a slender curved wedge; dark rear strands lack the natural broad central V and the rose tips remain fan-like. Front hair still leaves different forehead gaps and the main shape is too thick. These are shape and design limitations, not evidence against the fixed physical sweep or proof of complete reference likeness.
+
+## R32 topology-preserving root and material refinement
+
+R25 is frozen independently. A real visible-part raster located the two too-straight rose side panels as inner rose curtain ribbons 0 and 11; the latest shape narrows/curves these panels and gives the darker upper region an anatomical pigment. The near-side and reverse-side main long lock roots had a visible cut-open-looking rectangular start. Re-sweeping either altered already cleared old geometry (new strict face pair regressions), so R32 preserves each actual R25 swept body's exact old position and index coordinates. It removes only the old root cap and transports three new true rings from the actual existing root section to the crown, then closes the new cap. The other two shorter primary locks preserve their original accepted geometry instead of creating unnecessary extra extensions. Source measurement remains from approximate generated reference poses; this is a controlled local improvement.
+
+The role data can be reproduced from frozen R25:
+
+```sh
+git show 3b75749e85d4590aa462dfda6870da3239293b0b:reference/manju/layered-hair-guides.json > /tmp/manju-R25-guides.json
+python tools/manju/shape-hair-joins.py /tmp/manju-R25-guides.json /tmp/manju-R32-guides.json
+node tools/qa/check-root-extension.mjs
+node tools/manju/check-root-extension.mjs
+```
+
+For each actual left/right primary lock independently: 444 old ring POSITIONs and old terminal exactly preserved; 876 old directed non-root triangles remain exactly after index shift; only 12 old root cap triangles replaced by a new connected cap with 36 added ring vertices. All 446 old authoring UV values, all 446 actual portable mesh UV pairs, 445 actual old body+terminal color vertices, and the 50 old mesh-surface ink vertices and their indices are exactly retained (the ink now samples the persisted old t-coordinate, not the length of the new ring array). The new root UVs deliberately copy the old starting ring, so the old texture is never rescaled. An explicit new-root island may be authored later; no complete texture unwrap, tangent frame, skinning or physics is implied. The common topology operation is separate from the shared sweep, accepts its direct flat UV layout or explicit paired UV adapters, preserves old UV layout, excludes stale section metadata and rejects unsupported per-vertex attributes rather than silently dropping them. Actual standalone base fixture and exact Python strict triangle test pass. Its module SHA256 is `3ccfcf34b5ce2711c88ba21ee2ea569419d1951b0167c801da7ab1c598db41d4`.
+
+Final R32 test domain: 73 actual closed physical solids with 60,544 real triangles, zero strict intra-solid and critical anterior head/face crossings; 72/72 roots have one true nearby sampled other-mesh triangle within .03H. 92 decorations, 31,201 real decoration triangles, all finite and non-degenerate (not physical watertight volumes). Standard GLB size 8,265,208 bytes, SHA256 `7bec71b01d9cf2959b2a2bb47f021f9f8425284ef4741bf287a10ffae5312c39`, includes TEXCOORD_0 on all 73 physical hair meshes, with exact ordinary GLTFLoader index/POSITION/COLOR_0/UV readback. All 92 decorated geometry/material readbacks, 28 existing expression meshes, four targets and Blink/Mouth clips with ordinary mixer are retained. All source videos and screenshots remain outside this repository. The root and side rose shape read cleaner, but forehead hair shape, upper temple gap, rear central V, facial silhouette and ear/garment style still differ from reference. This is a structural/material and local visual candidate, not art signoff.

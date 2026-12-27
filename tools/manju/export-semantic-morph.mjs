@@ -74,13 +74,13 @@ let hairReadback=0;loaded.scene.traverse(o=>{
  const g=hairReference.get(o.name);if(!g)return;
  assert.deepEqual(o.geometry.attributes.position.array,g.attributes.position.array);
  assert.deepEqual(Array.from(o.geometry.index.array),Array.from(g.index.array));
- assert.deepEqual(o.geometry.attributes.color.array,g.attributes.color.array);
+ assert.deepEqual(o.geometry.attributes.color.array,g.attributes.color.array);assert.deepEqual(o.geometry.attributes.uv.array,g.attributes.uv.array);
  hairReadback++;
 });assert.equal(hairReadback,hairReference.size);
 let hairDetails=0;loaded.scene.traverse(o=>{
  const src=hairDetailReference.get(o.name);if(!src)return;
  assert.deepEqual(o.geometry.attributes.position.array,src.geometry.attributes.position.array);
- assert.deepEqual(o.geometry.index?Array.from(o.geometry.index.array):null,src.geometry.index?Array.from(src.geometry.index.array):null);
+ assert.deepEqual(o.geometry.index?Array.from(o.geometry.index.array):null,src.geometry.index?Array.from(src.geometry.index.array):null);if(src.geometry.attributes.uv)assert.deepEqual(o.geometry.attributes.uv.array,src.geometry.attributes.uv.array);
  for(const c of ['r','g','b'])assert(Math.abs(o.material.color[c]-src.material.color[c])<1e-6);
  assert.equal(o.material.side,src.material.side);hairDetails++;
 });assert.equal(hairDetails,hairDetailReference.size);
