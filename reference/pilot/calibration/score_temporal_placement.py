@@ -115,9 +115,39 @@ def compare_lock_curves(artist_rows, candidate_rows):
             'backEdgeMAEPx':float(np.mean(abs(residual[:,1]))),
             'maxAbsPx':float(np.max(abs(residual)))}
 
+def posterior_window_rows(rgb, nose_x):
+    """Visible warm gap bounded by the front lock and the *posterior* curtain.
+
+    These pixel ranges belong to Pilot's calibrated, nose-left 206-px profile.
+    In a fully occluded row we do not invent an edge. In ambiguous rows, the
+    first or last skin island may be the cheek/neck/collar rather than hair.
+    The upper pinna and lower neck are separate validation windows.
+    """
+    r, g, b = rgb.astype(int, copy=False).transpose((2, 0, 1))
+    skin = (r > 135) & (r > g + 7) & (r > b + 15)
+    rows = []
+    for y in range(125, 206):
+        spans = [(int(i - nose_x), int(j - nose_x))
+                 for i, j in runs(nd.binary_closing(skin[y], iterations=2))
+                 if 78 < i - nose_x < 108 and 91 < j - nose_x < 145 and j-i >= 4]
+        if len(spans) == 1:
+            rows.append([y, *spans[0]])
+    return rows
+
+
+def compare_posterior_windows(reference, actual):
+    """Report front and back border MAE separately for each anatomical band."""
+    regions = {'upperEar': (125, 151), 'lobe': (151, 171), 'neck': (171, 202)}
+    return {label: compare_lock_curves(
+        [row for row in reference if lo <= row[0] < hi],
+        [row for row in actual if lo <= row[0] < hi])
+        for label, (lo, hi) in regions.items()}
+
+
 def quantify(im, head_pixels, mirror=False):
     rgb = reg(im, head_pixels, mirror)
     result = trace(rgb)
+    result['posteriorWindowRows'] = posterior_window_rows(rgb, result['nose'][0])
     result['visibleLockRows'] = visible_lock_curve(rgb, result['nose'][0])
     background = np.median(np.asarray(im.convert('RGB'))[:3], axis=(0, 1))
     # Lower posterior ear/neck window: background only, not skin or a shadow.
@@ -145,6 +175,8 @@ def main():
             if im.size != (480, 520):
                 raise ValueError('Expected fixed 480×520 model camera')
             out[key] = quantify(im, args.model_head, mirror)
+        out[key]['posteriorWindowVsAuthor'] = compare_posterior_windows(
+            out['primary-author']['posteriorWindowRows'], out[key]['posteriorWindowRows'])
         out[key]['visibleLockVsAuthor'] = compare_lock_curves(out['primary-author']['visibleLockRows'],
                                                               out[key]['visibleLockRows'])
     if args.aux_film:

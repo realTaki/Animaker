@@ -128,6 +128,16 @@ const WIDEST = quick([[1420, -60], [1450, -50], [1490, -41], [1520, -35], [1548,
 // The posterior hair aperture follows the *actual edited* helix. This
 // boundary is independent of projected ear colour or a particular turn.
 const windowProfile=form.hair.earPocket.posteriorDrape;
+// The lateral edge of the curtain returns toward the neck below the lobe.
+// This does not move the anterior lock, the exposed helix, or either hair rig.
+const neckForm = windowProfile.lowerNeckReturn;
+const posteriorNeckReturn = stationaryTranslation({
+    axis: 2, distance: .001 * neckForm.advanceMm, derivativeStep: .00005,
+    weight: (_x, y, z) => {
+        const [low, body, crest, top] = neckForm.heightBandMm, [rear, rim] = neckForm.depthRampMm;
+        return smoothstep(low, body, 1000*y) * (1-smoothstep(crest, top, 1000*y)) * smoothstep(rear, rim, 1000*z);
+    },
+});
 // A common rest-space projected rim for BOTH clothing edges, taken from
 // one editable auricle loop. Using disjoint roof/rear contours makes an
 // artifical spike where the curtain overtakes the scalp shell in profile.
@@ -207,6 +217,8 @@ type Strand = {
     guideId?:number;
     /** The long lock in front of the ear, including its own split ends; not the shoulder drape. */
     frontLock?:boolean;
+    /** The thin rear shoulder wisp belongs to the posterior curtain edge, never the frontal lock. */
+    rearWisp?:boolean;
     /** A place on the surface it follows: `c` across from -1 to 1, a little beyond either way too, and `t` along. */
     face: (c: number, t: number) => Vector3;
     /** Where its points lie across and along. */
@@ -366,6 +378,10 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                     if(o.kind===CAP){const roof=helixRoof(r.z),support=roofWeight(r.z)*smoothstep(roof-.0008,roof+.0034,r.y)*smoothstep(.042,.064,Math.abs(r.x));
                       recess*=1-support;r.x+=Math.sign(r.x)*windowProfile.roofSeatMm*.001*support*(1-smoothstep(roof+.008,roof+.025,r.y));}
                     r.x-=Math.sign(r.x)*Math.max(0,Math.abs(r.x)-surface)*recess;
+                }
+                if(o.kind===CURTAIN || o.rearWisp){
+                    const [pt,n]=posteriorNeckReturn.frame(r.x,r.y,r.z,nor.x,nor.y,nor.z);
+                    r.set(...pt); nor.set(...n);
                 }
                 crownCompressor.frame(r,nor);
                 s.position.push(r.x, r.y, r.z); s.normal.push(nor.x, nor.y, nor.z);
@@ -555,8 +571,8 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
     }
     const mm = (p: number[], side: number): Vector3 => { const x = p[0] * SLEEK(p[1]) * side / 1000, y = p[1] / 1000; return new Vector3(x, y - longer(placeAt(x, y), y), p[2] / 1000); };
     /** A strand between two edges that hangs free. */
-    const loose = (kind: number, a: Vector3[], b: Vector3[], count: number, bend: number, thick: number, around: (c: number) => number, hang: Strand["hang"], aside?: Strand["aside"], frontLock=false): void => {
-        build(rig, to, { kind, aside, frontLock, across: SLIM, along: steps(0, 1, count, 1.2), part: [[0, 0.05, 1], [0, 0.05, 1]], bend, thick, around, hang, face: (c, t) => curve(a, t).lerp(curve(b, t), (c + 1) / 2) });
+    const loose = (kind: number, a: Vector3[], b: Vector3[], count: number, bend: number, thick: number, around: (c: number) => number, hang: Strand["hang"], aside?: Strand["aside"], frontLock=false, rearWisp=false): void => {
+        build(rig, to, { kind, aside, frontLock, rearWisp, across: SLIM, along: steps(0, 1, count, 1.2), part: [[0, 0.05, 1], [0, 0.05, 1]], bend, thick, around, hang, face: (c, t) => curve(a, t).lerp(curve(b, t), (c + 1) / 2) });
     };
     /** Edges of a strand from its middle, half its width at the top, and the way across. */
     const ribbon = (list: Vector3[], half: number, across: Vector3): Vector3[][] => [-1, 1].map((e) => list.map((p, i) => { const t = i / (list.length - 1); return p.clone().addScaledVector(across, e * half * Math.min(1, 0.04 + 3.5 * t) * Math.pow(1 - Math.pow(t, 2.2), 0.8)); }));
@@ -565,7 +581,7 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
         const q = 0.92 * side, hang: Strand["hang"] = (_c, _t, p, load) => { swing(q, p.y, load); }, under: Strand["hang"] = (_c, _t, p, load) => { swing(placeAt(p.x, p.y), p.y, load); };
         loose(UNDER, BLUE_FRONT.map((p) => mm(p, side)), BLUE_BACK.map((p) => mm(p, side)), 20, 0.004, 0.004, (c) => side * (2.0 - c * 0.1), under);
         const [a, b] = ribbon(SHOULDER.map((p) => mm(p, side)), 0.0055, new Vector3(0.75 * side, 0, 0.66).normalize());
-        loose(SIDE, a, b, 18, 0.003, 0.004, () => 4, hang);
+        loose(SIDE, a, b, 18, 0.003, 0.004, () => 4, hang, undefined, false, true);
     }
     await task.wait();
 
