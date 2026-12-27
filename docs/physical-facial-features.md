@@ -41,3 +41,20 @@ at 0/+40/+90/-40/-90 degrees in the independent test camera, down from 79/56/24
 at the first three earlier poses. That is not perfect occlusion for every view:
 open eyes at +/-120 degrees still expose narrow slivers, and the closed lid crease
 is stronger than a simple drawn line.
+
+### Painted catchlights on a mirrored corneal chart
+
+Left/right eye UVs are anatomical: their positive horizontal axes point
+toward opposite temples. Mirroring the whole drawing therefore makes two
+catchlights suggest opposite light directions. A character can set
+`irisBrush.headAlignedGlints` to mirror only each right-eye light offset on
+this chart; iris fibers, pupil and real eye surfaces are not changed. This
+is a *fixed painted* lighting convention, not a physically moving reflection.
+WebGL and the portable export use the same brush. The standard GLB stores
+two ordinary embedded corneal textures keyed by the explicit left/right
+eye part tags; a default brush still shares one texture.
+
+The checked Pilot profile changes no 3D rest/pose data. At the catchlight
+centers its two exported pigment images read RGB (250,251,251); at the
+opposite chart location they read (45,66,132). Check both eyes in an
+unmodified GLTFLoader, rather than judging a single front eye in isolation.

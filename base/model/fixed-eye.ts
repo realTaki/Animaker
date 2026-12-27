@@ -1,5 +1,5 @@
 import {assertSimpleBrush} from './brush-polygon';
-import {irisGLSL,irisPaint,irisMarks,type IrisBrush} from '../drawing/iris-paint';
+import {irisGLSL,irisPaint,irisMarks,irisBrushForSide,type IrisBrush} from '../drawing/iris-paint';
 import {depthBrush,opticDisk,type OpticLoops} from './optic-loops';
 import {BufferGeometry,Color,DataTexture,RGBAFormat,LinearFilter,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,ShaderMaterial,ShapeUtils,Vector2,SRGBColorSpace} from "three";
 /** Camera-independent fixed globe and lids bound to a measured neutral facial
@@ -59,7 +59,8 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  if(markers){const N=160,px=new Uint8Array(N*N*4);for(let j=0;j<N;j++)for(let i=0;i<N;i++){
   const c=markers(2*(i+.5)/N-1,2*(j+.5)/N-1),k=(j*N+i)*4;for(let h=0;h<3;h++)px[k+h]=Math.round(255*c[h]);px[k+3]=255;}
   markMap=new DataTexture(px,N,N,RGBAFormat);markMap.magFilter=markMap.minFilter=LinearFilter;markMap.needsUpdate=true;}
- const sclera=new ShaderMaterial({side:DoubleSide,uniforms:{uOpticPart:partIDs,uIrisMarks:{value:markMap}},vertexShader:`varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uOpticPart;uniform sampler2D uIrisMarks;varying vec2 q;void main(){float d=length(q);if(uOpticPart>.5){gl_FragColor=d<=1.?vec4(0.,0.,1.,1.):vec4(0.,1.,0.,1.);return;}float aa=max(.008,fwidth(d));${irisGLSL(colors,s.irisBrush)}gl_FragColor=vec4(c,1.);}`});
+ const makeSclera=(side:"L"|"R")=>new ShaderMaterial({side:DoubleSide,uniforms:{uOpticPart:partIDs,uIrisMarks:{value:markMap}},vertexShader:`varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uOpticPart;uniform sampler2D uIrisMarks;varying vec2 q;void main(){float d=length(q);if(uOpticPart>.5){gl_FragColor=d<=1.?vec4(0.,0.,1.,1.):vec4(0.,1.,0.,1.);return;}float aa=max(.008,fwidth(d));${irisGLSL(colors,irisBrushForSide(s.irisBrush,side))}gl_FragColor=vec4(c,1.);}`});
+ const scleraLeft=makeSclera("L"),scleraRight=s.irisBrush?.headAlignedGlints?makeSclera("R"):scleraLeft;
  const backShell=new MeshBasicMaterial({color:0x7b5351,side:DoubleSide});
  const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:s.lowerLidInk===undefined?new Color(.25,.17,.18):s.lowerLidInk,side:DoubleSide});
  function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}if(side<0)for(let k=0;k<tri.length;k+=3)[tri[k+1],tri[k+2]]=[tri[k+2],tri[k+1]];const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
@@ -89,6 +90,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
    }
    const fade=smooth(Math.abs(ny-y)/.0015);return [side*nx,ny,z*(1-fade)+lidZ(nx,ny,.00138)*fade];},true);}
  for(const side of [-1,1]){
+  const sclera=side===1?scleraLeft:scleraRight;
   const first=group.children.length;const panel=grid('Upper eyelid skin',48,12,(t,v)=>{const x=s.nasal+w*t,[lo,hi]=bounds(t),y=hi+(.00006+.00025*v)*Math.sin(Math.PI*t);return[side*x,y,support(x,y)+.0005];},lidSkin,side);
   shapeKeys(panel,(x,y,z,q,i)=>{const ax=Math.abs(x),v=Math.floor(i/49)/12,ny=lidY(ax,y,q*(1-v));return[x,ny,lidZ(ax,ny,.00068)];},true);
   if(seam){
@@ -132,8 +134,8 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  // Standard glTF materials cannot run the live fragment function. Sample
  // the same stationary pigment in vertex space; no painted camera plates.
  function portable(){const mix=(a:number[],b:number[],k:number)=>a.map((v,i)=>v+(b[i]-v)*k),ramp=(a:number,b:number,x:number)=>smooth((x-a)/(b-a));
-  for(const m of group.children as Mesh[]){if(m.material!==sclera)continue;const g=m.geometry,uv=g.getAttribute('uv'),c:number[]=[],color=new Color();
-   for(let i=0;i<uv.count;i++){const rgb=irisPaint(uv.getX(i),uv.getY(i),colors,s.irisBrush);
+  for(const m of group.children as Mesh[]){if(m.material!==scleraLeft&&m.material!==scleraRight)continue;const brush=irisBrushForSide(s.irisBrush,m.userData.side);const g=m.geometry,uv=g.getAttribute('uv'),c:number[]=[],color=new Color();
+   for(let i=0;i<uv.count;i++){const rgb=irisPaint(uv.getX(i),uv.getY(i),colors,brush);
     color.setRGB(rgb[0],rgb[1],rgb[2],SRGBColorSpace);c.push(color.r,color.g,color.b);}
    g.setAttribute('color',new Float32BufferAttribute(c,3));m.material=new MeshBasicMaterial({vertexColors:true,side:DoubleSide});}
   for(const side of ['L','R']){const parts=group.children.filter(p=>p.userData.side===side);if(parts.length){const eye=new Group();eye.name='Eye.'+side;eye.userData={role:'eye',side};group.add(eye);for(const p of parts)eye.add(p);}}

@@ -3,7 +3,15 @@ import {chartPaint,type CurveBrush,type CelRegion} from './chart-strokes';
  * in iris radii). No view vector, camera frame, or 2D character reference is
  * used here. RGB inputs/outputs are display-referred sRGB, per glTF color map. */
 export type IrisPigment=Record<'upper'|'lower'|'limbus'|'pupil'|'sclera'|'scleraShade',number[]>;
-export type IrisBrush={glints:number[][];pool:number[];poolColor:number[];pupil:number[];pupilFill?:{shape:number[];color:number[];strength:number};wash?:number[];markings?:{paths:CurveBrush[];regions:CelRegion[]}};
+export type IrisBrush={headAlignedGlints?:boolean;glints:number[][];pool:number[];poolColor:number[];pupil:number[];pupilFill?:{shape:number[];color:number[];strength:number};wash?:number[];markings?:{paths:CurveBrush[];regions:CelRegion[]}};
+/** Anatomical optical charts point from nose to temple on both eyes. A painted
+ * catchlight can instead share one lateral origin on the head (a common
+ * drawing convention). Only the lobes of light change chart coordinates:
+ * never mirror the pupil, iris shading, or the globe itself. */
+export function irisBrushForSide(brush:IrisBrush|undefined,side:'L'|'R'):IrisBrush|undefined{
+ if(!brush||!brush.headAlignedGlints||side==='L')return brush;
+ return {...brush,glints:brush.glints.map(([x,...rest])=>[-x,...rest])};
+}
 // The same authored cubic pen/wash works on corneal, ear and other surface
 // charts. Compile once per authored brush, never once per rendered texel.
 const markCache=new WeakMap<IrisBrush,(x:number,y:number)=>number[]>();

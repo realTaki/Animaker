@@ -165,3 +165,10 @@ for(const s of [.001,1,1000]){
  assert.throws(()=>compressSurfaceClearance(slab,{...opts,weight:()=>NaN}).point(a.clone()));
  slab.dispose();
 }
+
+const {irisBrushForSide}=await import('../../base/drawing/iris-paint');
+const paired={...ib,headAlignedGlints:true,glints:[[-.46,.19,.13,.1,1]]};
+assert.equal(irisBrushForSide(ib,'R'),ib);assert.equal(irisBrushForSide(paired,'L'),paired);
+const rr=irisBrushForSide(paired,'R')!;
+assert.deepEqual(rr.glints,[[.46,.19,.13,.1,1]]);assert.deepEqual(paired.glints,[[-.46,.19,.13,.1,1]]);
+assert.equal(rr.pupil,paired.pupil);assert.deepEqual(irisPaint(.46,.19,ip,rr),irisPaint(-.46,.19,ip,paired));
