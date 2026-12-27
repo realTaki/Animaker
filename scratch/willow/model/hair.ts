@@ -13,16 +13,16 @@ const smooth=(lo:number,hi:number,v:number)=>{const t=Math.max(0,Math.min(1,(v-l
 // preserving the shared sweep's closed ring orientation and topology.
 function fitHairGuides(lock:WillowHairLock,skin:T.BufferGeometry){
  const rows=lock.rails.map(row=>row.map(p=>[...p])) as Rails;
- const cheek=lock.name.startsWith('Front cheek lock'),drape=lock.name.startsWith('Front drape lock');
+ const cheek=lock.name.startsWith('Front cheek lock'),drape=lock.name.startsWith('Front drape lock'),tucked=drape&&lock.normal[0]>0;
  if(cheek){const a=rows[0],b=rows[1];rows.splice(1,0,a.map((v,i)=>v.map((x,j)=>.47*x+.53*b[i][j])) as any);}
- const isSide=/temple rim|Front cheek lock/.test(lock.name),isBack=/Back curling|Inner layered|Long side curl/.test(lock.name);
+ const isSide=/temple rim|Front cheek lock/.test(lock.name)||tucked,isBack=/Back curling|Inner layered|Long side curl/.test(lock.name);
  const sign=isSide?(lock.normal[0]<0?-1:1):isBack?-1:1;
  const axes=isSide?[2,1,0]:[0,1,2],depth=projectedSampler(skin,axes,sign,64);
  for(let i=1;i<rows.length;i++){
   const row=rows[i],center=row[0].map((v,j)=>(v+row[1][j])*.5),y=center[1];
   if(y<1.465||y>1.662)continue;
   const width=Math.hypot(...row[0].map((v,j)=>v-row[1][j]))/2;
-  const clearance=Math.min(lock.depth,width*.55)+(cheek?.004:drape?.015:.0035);
+  const clearance=Math.min(lock.depth,width*.55)+(cheek?.004:tucked?.007:drape?.017:.0035);
   let shift=0;
   for(let k=0;k<=8;k++){
    const p=row[0].map((v,j)=>v+(row[1][j]-v)*k/8),observed=depth(p[axes[0]],p[axes[1]]);
@@ -30,7 +30,7 @@ function fitHairGuides(lock:WillowHairLock,skin:T.BufferGeometry){
   }
   // Rise smoothly from a physically attached crown, not detached bangs.
   shift*=1-smooth(cheek?1.643:1.626,1.662,y);
-  shift=Math.min(cheek?.022:.075,shift);for(const p of row)p[axes[2]]+=sign*shift;
+  shift=Math.min(cheek||tucked?.024:.075,shift);for(const p of row)p[axes[2]]+=sign*shift;
  }
  return rows;
 }
@@ -99,7 +99,7 @@ export function buildHair(skin?:T.BufferGeometry){
   const rows=skin?fitHairGuides(k,skin):k.rails,lock=sweptRibbon(k.name,rows,k.normal,fill(k.color),{depth:k.depth,ink,edge:k.edge});h.add(lock);
   if(k.name.startsWith('Inner layered lock')||k.name==='Spring cowlick'||k.name==='Central narrow fringe')continue;
   const d=sweptRibbonData(rows,k.normal,{depth:k.depth}),p:number[]=[],uv:number[]=[],ix:number[]=[];
-  const short=/fringe|temple|Front cheek/.test(k.name),from=short?11:10,to=short?48:47;
+  const short=/fringe|temple|Front cheek/.test(k.name)||(k.name.startsWith('Front drape lock')&&k.normal[0]>0),from=short?11:10,to=short?48:47;
   const theta=k.edge==='left'?2.17:.97;
   for(let j=from;j<=to;j++){
    const s=d.sections[j],mid=theta+.24*Math.sin((j-from)/(to-from)*Math.PI),r=Math.sin(Math.PI*(j-from)/(to-from));

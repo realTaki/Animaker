@@ -42,35 +42,40 @@ for(const s of [-1,1]){
  [[.126,1.501,-.015],[.1264,1.501,-.015]]];
  longLocks.push({name:'Long side curl '+s,rails:arm.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.65,0,-.28],depth:.018,edge:s>0?'right':'left',color:gold});
  longLocks.push({name:'Front cheek lock '+s,rails:front.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.66,.06,.74],depth:.0065,edge:s>0?'left':'right',color:Y});
- // Front shoulder drape observed in 0.10 and 1.20s source. This takes a
- // separate physical path forward of the shoulder fabric and corset,
- // rather than widening the rear mass or adding a screen-space line.
- const drape:Rails=[
+ // Source frames 0.10 and 1.20s show substantially different visible
+ // volumes: the far shoulder supports a broad long curved blond clump,
+ // while the near auricle has a short curl and the largest hair mass is
+ // behind the shoulder. Give each a fixed role-specific rest guide,
+ // not an angle-dependent choice. The inferred back reference stays
+ // secondary; posed film motion does not determine hidden-side geometry.
+ const drape:Rails=s<0?[
  [[.055,1.665,.066],[.084,1.652,.043]],
- [[.078,1.616,.058],[.104,1.608,.029]],
- [[.090,1.549,.050],[.131,1.541,.020]],
- [[.095,1.478,.061],[.151,1.468,.027]],
- [[.103,1.403,.092],[.164,1.397,.070]],
- [[.112,1.329,.129],[.161,1.325,.132]],
- [[.106,1.257,.151],[.150,1.250,.148]],
- [[.119,1.186,.102],[.164,1.177,.098]],
- [[.139,1.134,.094],[.174,1.128,.082]],
- [[.162,1.107,.088],[.192,1.117,.079]],
- [[.196,1.139,.081],[.1964,1.139,.081]]];
- // The source's near shoulder is partly tucked behind the ear, the
- // opposite shoulder is draped visibly. Keep asymmetric *rest* geometry.
- if(s>0)for(const row of drape){
-  const y=(row[0][1]+row[1][1])*.5,t=Math.max(0,Math.min(1,(1.52-y)/.35)),ease=t*t*(3-2*t);
-  for(const p of row){p[1]+=.045*ease;p[2]-=.020*ease;p[0]+=.017*ease;}
- }
- // At t=.65/.85 the original closer R22 left curl intersected moving
- // bishop sleeve and mantle in its last region. Preserve upper drape
- // and only release that short free curl toward forward body clearance.
- if(s<0)for(const row of drape){
-  const y=(row[0][1]+row[1][1])*.5,t=Math.max(0,Math.min(1,(1.235-y)/.12)),ease=t*t*(3-2*t);
-  for(const p of row){p[2]+=.043*ease;p[0]-=.010*ease;}
- }
- longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.32,.10,1],depth:s<0?.015:.013,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
+ [[.073,1.615,.061],[.108,1.608,.016]],
+ [[.086,1.549,.055],[.139,1.541,.012]],
+ [[.089,1.478,.048],[.157,1.468,.061]],
+ [[.096,1.403,.069],[.177,1.397,.108]],
+ [[.109,1.329,.145],[.173,1.325,.171]],
+ [[.105,1.257,.156],[.167,1.250,.186]],
+ [[.118,1.186,.134],[.177,1.183,.159]],
+ [[.147,1.127,.126],[.195,1.136,.151]],
+ [[.166,1.109,.131],[.208,1.129,.146]],
+ [[.195,1.129,.135],[.221,1.148,.145]],
+ [[.212,1.152,.137],[.222,1.159,.141]],
+ [[.218,1.174,.140],[.2184,1.174,.140]]]:[
+ // A genuinely shorter side curl passes beside (not over) the ear,
+ // around the collarbone and back up. This preserves the exposed ear
+ // and separates the short, near shoulder volume from the long rear.
+ [[.059,1.664,.055],[.087,1.652,.019]],
+ [[.085,1.615,.033],[.111,1.610,-.020]],
+ [[.102,1.548,-.019],[.128,1.541,-.056]],
+ [[.111,1.488,-.010],[.142,1.482,-.047]],
+ [[.116,1.448,.019],[.149,1.437,-.009]],
+ [[.126,1.419,.038],[.155,1.411,.017]],
+ [[.141,1.397,.043],[.168,1.402,.023]],
+ [[.159,1.412,.043],[.176,1.425,.029]],
+ [[.174,1.442,.037],[.1744,1.442,.037]]];
+
+ longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:s<0?[s*.32,.10,1]:[.62,.09,.78],depth:s<0?.025:.011,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
 
 }
 /** Short inner layer provides continuous body and staggered visible slivers,
