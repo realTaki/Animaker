@@ -27,6 +27,8 @@ Node 20+ and Python 3.12: python -m pip install -r base/qa/requirements.txt; npm
     python base/qa/topology_gate.py OLD.glb NEW.glb --node Face --keep JOINTS_0 --keep WEIGHTS_0
 When stable UVs are frozen also use --keep TEXCOORD_0. The gate checks decoded indices and selected attributes, rather than vertex counts.
 
+For an optional real WebGL material regression, install Python Playwright/Pillow/NumPy and use `CHROMIUM_PATH=/path/to/chromium python tools/qa/check-shadow-material.py`. It verifies an ordinary PCF casting box and receiving surface under two light directions, exact no-caster and shadow-disable behaviour, without a character or network service. The toon shader includes Three’s depth-packing functions only when shadows are enabled; disabled-shadow rendering retains the existing path.
+
 ## Origin
 
 Original upstream project: Andrew DiZenzo's [anime-pilot](https://github.com/andrewtdiz/anime-pilot), MIT; LICENSE retained. Base from accepted Pilot 6a98a361bf20509a19c96150eb280b2be99cb9fe, independently tested garment and neutral-study methods, and the generic topology QA. Raw reference media, private credentials, caches and generated model artifacts are not in this repository. Each role carries source commit and tree provenance in MIGRATION.md.
