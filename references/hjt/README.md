@@ -134,3 +134,11 @@ for evaluation only. AI-generated data are not exact original source
 views nor rights clearance. No original mesh, rendered original image,
 per-vertex coordinate, normals, texture, game material or depth array
 belongs in this directory.
+
+## Thin-feature inverse-fit follow-ups
+
+- [Independent thin optical patch](optical-patch-experiments.md)
+- [Curved upper-eyelid crease](crease-experiment.md)
+- [Negative iris-base fit and visibility limitation](iris-negative-experiment.md)
+
+These are aggregate observations only; all private source meshes, actual renders and fitted role-specific parameters remain outside Git.
