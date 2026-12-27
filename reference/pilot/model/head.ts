@@ -1,7 +1,8 @@
 import headSections from "../profile/pilot-head-sections.json";
 import {headCage} from "../../../base/model/head-cage";
 import cranial from "../profile/pilot-cranial-cage.json";
-import {earField,temporalUndercoat} from "../../../base/model/auricle";
+import pinna from "../profile/pilot-pinna-cage.json";
+import {earField,auriclePatch,auricleCreases,temporalUndercoat,pinnaRelief} from "../../../base/model/auricle";
 import form from "../profile/pilot-form.json";
 import { roundChin, vaultRest } from "../../../base/model/shape-forms";
 import { Color, Vector3 } from "three";
@@ -43,6 +44,7 @@ const shaded = quick([
 /** The middle of her ear: out, up, forward. */
 const EAR=new Vector3(...form.ear.center);
 const EAR_FLARE=form.ear.flare;
+const earColours={deep:new Color(pinna.paint.recess),high:new Color(pinna.paint.ridge),wall:new Color(pinna.paint.shadow)};
 const ear:Field=(ax,y,z)=>earField(form.ear,ax,y,z);
 /** In the head's own heights: `LIFT` below where it stands. */
 const cage=headCage(cranial);
@@ -66,11 +68,11 @@ export async function buildHead(rig: Rig, face: Sculpt, roots: Sculpt): Promise<
     const j = (name: string): number => { const k = rig.id.get(name); if (k === undefined) { throw new Error("no joint " + name); } return k; }, n = new Vector3();
     const HEART = new Vector3(0, 1.480, -0.060);
     // Her ears are meshed finer, so that their rims come out smooth, and only stuck into the head. Their points carry u = 1.
-    const plain = await carve(uncaged, new Vector3(-0.10, 1.39, -0.12), new Vector3(0.10, 1.635, 0.11), 0.0026), ears: Stamp[] = [];
+    const plain = await carve(uncaged, new Vector3(-0.10, 1.39, -0.12), new Vector3(0.10, 1.635, 0.11), 0.0026), ears: Stamp[] = [], pinnaLines:Stamp[]=[];
     for (const side of [1, -1]) {
-        const one = await carve((x, y, z) => ear(x * side, y, z), new Vector3(side * EAR.x - 0.022, EAR.y - 0.030, EAR.z - 0.028), new Vector3(side * EAR.x + 0.022, EAR.y + 0.030, EAR.z + 0.028), 0.0018);
+        const one = auriclePatch(form.ear,pinna,side as 1|-1);
         for (let i = 0; i < one.uv.length; i += 2) { one.uv[i] = 1; }
-        ears.push(one);
+        ears.push(one);pinnaLines.push(auricleCreases(one,form.ear,side as 1|-1,pinna.strokes));
     }
     for(let i=0;i<plain.position.length;i+=3){
         const [x,y]=roundChin(plain.position[i],plain.position[i+1],plain.position[i+2],LOWEST,form.jaw);
@@ -98,6 +100,25 @@ export async function buildHead(rig: Rig, face: Sculpt, roots: Sculpt): Promise<
             const across = (p.z - EAR.z) * 1000, outside = p.nx * Math.sign(p.x) + EAR_FLARE * p.nz > 0;
             p.u = 300 + (outside ? across : -45 - across);
             p.v = y * 1000;
+            const v=(y-EAR.y)/form.ear.height,u=(p.z-EAR.z+form.ear.lean*(y-EAR.y))/form.ear.width;
+            const relief=pinnaRelief(u,v,pinna),facing=p.nx*Math.sign(p.x)+EAR_FLARE*p.nz,outer=smoothstep(-.10,.40,facing);
+            toward(p,earColours.deep,outer*relief.cup*pinna.paint.coreStrength);
+            toward(p,earColours.high,outer*relief.ridge*.37);
+            const crease=outer*relief.cup*(1-relief.ridge);
+            // A connected conchal wall receives a broad warm half-tone and
+            // the roll above it stays light. This shade follows the local
+            // *physical* relief slope, including the superior crus, rather
+            // than outlining a pink decorative ellipse.
+            const du=(pinnaRelief(u+.025,v,pinna).mm-pinnaRelief(u-.025,v,pinna).mm)/.05;
+            const dv=(pinnaRelief(u,v+.025,pinna).mm-pinnaRelief(u,v-.025,pinna).mm)/.05;
+            const rake=clamp((du*pinna.paint.wallSlope[0]+dv*pinna.paint.wallSlope[1])*.58,0,1);
+            const interior=(1-smoothstep(.53,.85,Math.hypot(u,v)))*outer;
+            const wall=clamp(crease*pinna.paint.strokeStrength+interior*rake*pinna.paint.wallFalloff,0,.9);
+            toward(p,earColours.wall,wall);
+            // Slightly cooler rear cartilage and lobule contact. Not a
+            // projected ring: changing the character's real fold moves this.
+            const rear=(1-outer)*smoothstep(.25,-.40,v);
+            toward(p,earColours.deep,.56*rear);p.a=tone(SKIN,.80-.03*rear);
         }
         // Light sweeps over a face as over an egg, not over every hollow.
         n.set(p.x, y, p.z).sub(HEART).normalize();
@@ -113,6 +134,10 @@ export async function buildHead(rig: Rig, face: Sculpt, roots: Sculpt): Promise<
       const x=face.position[i],y=face.position[i+1]-LIFT,z=face.position[i+2],t=cage.forward(x,y,z);
       face.position[i]=t[0];face.position[i+1]=t[1]+LIFT;face.position[i+2]=t[2];
       const m=cage.normal(x,y,z,face.normal[i],face.normal[i+1],face.normal[i+2]);face.normal[i]=m[0];face.normal[i+1]=m[1];face.normal[i+2]=m[2];}
+    for(const line of pinnaLines){
+      for(let i=1;i<line.position.length;i+=3)line.position[i]+=LIFT;
+      attach(face,line,new Color(pinna.strokesColor),on(j("Head")),p=>{p.a=tone(SKIN,.82);p.u=379;p.v=(p.y-LIFT)*1000;});
+    }
     for(const sign of [-1,1]){
         const cap=temporalUndercoat(form.ear,sign,form.temporalHair);
         for(let k=1;k<cap.position.length;k+=3)cap.position[k]+=LIFT;

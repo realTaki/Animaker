@@ -8,7 +8,7 @@ export function bindLidSurface(parts:Group,neutral:BufferGeometry,skinMaterial:M
  const hit=triangleAnchor(neutral,accept);const color=neutral.getAttribute('color'),n=neutral.getAttribute('normal');
  if(!color||!n)throw Error('A lit facial surface must have vertex colour and normals');
  const normal=new Vector3();
- parts.traverse(obj=>{const m=obj as Mesh;if(!m.isMesh||m.userData.role!=='Upper eyelid skin')return;
+ parts.traverse(obj=>{const m=obj as Mesh;if(!m.isMesh||!['Upper eyelid skin','Lower eyelid skin'].includes(m.userData.role))return;
   m.material=skinMaterial;const g=m.geometry,sets=[g.getAttribute('position'),...(g.morphAttributes.position??[])],morphNormals=[];
   for(let j=0;j<sets.length;j++){const p=sets[j],ns:number[]=[],cs:number[]=[];
    for(let i=0;i<p.count;i++){const h=hit(p.getX(i),p.getY(i));if(!h)throw Error('Eyelid outside shared skin surface');

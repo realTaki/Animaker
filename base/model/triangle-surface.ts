@@ -14,7 +14,7 @@ export function triangleAnchor(g:BufferGeometry,accept:(i:number,g:BufferGeometr
  const id=tris.length;tris.push([ax,ay,az,bx,by,bz,cx,cy,cz,1/det,a,b,c]);
  for(let x=Math.floor((ax+Math.min(0,bx,cx))/step);x<=Math.floor((ax+Math.max(0,bx,cx))/step);x++)
  for(let y=Math.floor((ay+Math.min(0,by,cy))/step);y<=Math.floor((ay+Math.max(0,by,cy))/step);y++){const key=x+":"+y;const bucket=cells.get(key);if(bucket)bucket.push(id);else cells.set(key,[id]);}}
- return (x:number,y:number):number|null=>{let top=-Infinity,hit:{depth:number;ids:number[];weights:number[]}|null=null;
+ return (x:number,y:number):{depth:number;ids:number[];weights:number[]}|null=>{let top=-Infinity,hit:{depth:number;ids:number[];weights:number[]}|null=null;
  for(const i of cells.get(Math.floor(x/step)+":"+Math.floor(y/step))??[]){const [ax,ay,az,bx,by,bz,cx,cy,cz,s,a,b,c]=tris[i],dx=x-ax,dy=y-ay,u=(dx*cy-dy*cx)*s,v=(bx*dy-by*dx)*s;
  if(u>=-1.e-6&&v>=-1.e-6&&u+v<=1.000001){const depth=az+u*bz+v*cz;if(depth>top){top=depth;hit={depth,ids:[a,b,c],weights:[1-u-v,u,v]};}}}return hit;};
 }

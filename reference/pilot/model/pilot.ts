@@ -66,8 +66,9 @@ export default async function bake(): Promise<s.ModelWithAnimations> {
               if(raw>=.25||y<1.401||z>-.019||Math.abs(x)>.057)return torso.alpha[i];
               const s=(a:number,b:number,n:number)=>{let t=Math.min(1,Math.max(0,(n-a)/(b-a)));return t*t*(3-2*t);};
               const arch=ns.neckCrescentBase+ns.neckCrescentRise*Math.exp(-((x/ns.neckCenterSpan)**2));
-              const k=s(-.019,-.035,z)*s(1.401,1.415,y)*s(arch+.004,arch-.004,y)*s(.057,.020,Math.abs(x));
-              return torso.alpha[i]*(1-k)+Math.max(raw,.205)*k;});
+              const region=s(-.011,-.029,z)*s(1.401,1.425,y)*s(.061,.037,Math.abs(x));
+              const open=.135+.082*s(arch+.005,arch-.005,y);
+              return torso.alpha[i]*(1-region)+open*region;});
             mesh.geometry.setAttribute("skinToneUncovered",new Float32BufferAttribute(a,1));
         }
         mesh.name = name;

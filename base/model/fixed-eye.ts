@@ -4,7 +4,7 @@ import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBa
  * surface. Every parameter is in this character's physical rest coordinates.
  * The visible opening is a curved almond, with a closed solid behind it and
  * raised, joined upper/lower rims. No camera matrix controls any feature. */
-export type FixedEyeSpec={loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];floor:number;ceiling:number}};
+export type FixedEyeSpec={blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];floor:number;ceiling:number}};
 export type FrontSkin=(x:number,y:number)=>number;
 export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalDepth:(x:number,y:number,z:number)=>number=()=>0){
  const plain:FrontSkin=(x,y)=>{const z=naturalFront(x,y);return z-orbitalDepth(x,y,z);};
@@ -31,7 +31,10 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  // cornea would clip the white/iris in partial poses. Neither eye nor targets
  // use camera position. Targets also survive ordinary binary glTF export.
  const mobile:Mesh[]=[],blinkKeys=[1/3,2/3,1];
- function lidY(x:number,restY:number,q:number){const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t),d=Math.max(0,s.nasal-x,x-s.temporal),f=1-smooth(d/(w*.19));return restY-(hi-lo)*q*f;}
+ const seam=s.blinkSeam;if(seam&&(!(seam.lowerTravel>0&&seam.lowerTravel<.75)||seam.overlapMm<0||seam.overlapMm>1||seam.tipRelaxation<0||seam.tipRelaxation>1))throw Error('Invalid shared tarsal seam');
+ function lowerY(x:number,restY:number,q:number){const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t);
+  return restY+q*((hi-lo)*(seam?.lowerTravel??0)+(seam?.overlapMm??0)*.0005*Math.sin(Math.PI*t));}
+ function lidY(x:number,restY:number,q:number){const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t),d=Math.max(0,s.nasal-x,x-s.temporal),f=1-smooth(d/(w*.19));return restY-((hi-lo)*(1-(seam?.lowerTravel??0))+(seam?.overlapMm??0)*.0005*Math.sin(Math.PI*t))*q*f;}
  function lidZ(x:number,y:number,raised:number){const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t);if(x<s.nasal||x>s.temporal||y<lo||y>hi)return support(x,y)+raised;
   return Math.max(support(x,y),point(t,clamp((y-lo)/Math.max(1e-9,hi-lo)),1)[2])+raised;}
  function shapeKeys(m:Mesh,fn:(x:number,y:number,z:number,q:number,i:number)=>number[]){const g=m.geometry,a=g.getAttribute('position');
@@ -49,10 +52,16 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
   function tri(a:Vector2,b:Vector2,c:Vector2,depth:number){if(depth&&Math.max(a.distanceToSquared(b),a.distanceToSquared(c),b.distanceToSquared(c))>9e-6){const ab=a.clone().lerp(b,.5),bc=b.clone().lerp(c,.5),ca=c.clone().lerp(a,.5);tri(a,ab,ca,depth-1);tri(ab,b,bc,depth-1);tri(ca,bc,c,depth-1);tri(ab,bc,ca,depth-1);}else xyz.push(...V(a),...V(b),...V(c));}
   for(const [a,b,c] of faces)tri(outline[a],outline[b],outline[c],6);
   const geo=new BufferGeometry();geo.setAttribute('position',new Float32BufferAttribute(xyz,3));geo.computeVertexNormals();const mesh=new Mesh(geo,upperInk);mesh.name="Physical tapered upper lash";group.add(mesh);
-  shapeKeys(mesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lidY(ax,y,q),fade=smooth(Math.abs(ny-y)/.0015);return [x,ny,z*(1-fade)+lidZ(ax,ny,.00138)*fade];});}
+  shapeKeys(mesh,(x,y,z,q)=>{const ax=Math.abs(x),t=clamp((ax-s.nasal)/w),[lo,hi]=bounds(t),tip=smooth((t-.72)/.28),ny=lidY(ax,y,q)-q*(seam?.tipRelaxation??0)*tip*Math.max(0,y-hi),fade=smooth(Math.abs(ny-y)/.0015);return [x,ny,z*(1-fade)+lidZ(ax,ny,.00138)*fade];});}
  for(const side of [-1,1]){
   const first=group.children.length;const panel=grid('Upper eyelid skin',48,12,(t,v)=>{const x=s.nasal+w*t,[lo,hi]=bounds(t),y=hi+(.00006+.00025*v)*Math.sin(Math.PI*t);return[side*x,y,support(x,y)+.0005];},lidSkin,side);
   shapeKeys(panel,(x,y,z,q,i)=>{const ax=Math.abs(x),v=Math.floor(i/49)/12,ny=lidY(ax,y,q*(1-v));return[x,ny,lidZ(ax,ny,.00068)];});
+  if(seam){
+   // Second movable lid closes upward to a common shallow seam. Both skin
+   // strips are real geometry with the same three glTF blink keys.
+   const lower=grid('Lower eyelid skin',48,12,(t,v)=>{const x=s.nasal+w*t,[lo]=bounds(t),y=lo-(.00006+.00025*(1-v))*Math.sin(Math.PI*t);return[side*x,y,support(x,y)+.00047];},lidSkin,side);
+   shapeKeys(lower,(x,y,z,q,i)=>{const ax=Math.abs(x),v=Math.floor(i/49)/12,ny=lowerY(ax,y,q*v);return[x,ny,lidZ(ax,ny,.00062)];});
+  }
   if(s.loops){
    const spec=s.loops,ctr:[number,number]=[s.irisX,s.irisY];
    const contour=(f:number):[number,number]=>{const t=.5-.5*Math.cos(2*Math.PI*f),[lo,hi]=bounds(t);return [s.nasal+w*t,f<=.5?hi:lo];};
@@ -65,6 +74,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
 
   for(const v of [0,1])grid('Scleral rim wall',s.loops?s.loops.sectors/2:48,2,(t,k)=>{if(s.loops)t=.5-.5*Math.cos(Math.PI*t);const a=point(t,v,side),b=point(t,v,side,true);return a.map((x,j)=>x+(b[j]-x)*k);},backShell,side);
   for(const top of (s.art?[false]:[false,true])){const rimMesh=grid(top?"Raised upper lid":"Lower waterline",55,3,(t,u)=>{const p=point(t,top?1:0,side),a=Math.pow(Math.max(0,Math.sin(Math.PI*t)),.69),th=(top?s.lash*(.43+1.1*t):s.lash*.15)*a,sgn=top?1:-1;p[1]+=sgn*th*u;p[2]=support(Math.abs(p[0]),p[1])+.00047+.00038*a*Math.sin(Math.PI*u)+.0001*a;return p;},top?upperInk:lowerInk,side);
+   if(!top&&seam)shapeKeys(rimMesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lowerY(ax,y,q);return[x,ny,lidZ(ax,ny,.00077)];});
    if(top)shapeKeys(rimMesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lidY(ax,y,q);return[x,ny,lidZ(ax,ny,.00138)];});}
   if(s.art){brushPoly(s.art.ink,side);const a=s.art;grid('Fine raised lid crease',48,2,(u,v)=>{const t=.10+.74*u,x=s.nasal+t*w,y=artY(sample(a.crease,t))+(v-.5)*.00057*Math.sin(Math.PI*u);return[side*x,y,support(x,y)+.0007];},lowerInk,side);}
   else grid("Tapered outer canthus",8,3,(t,u)=>{const x=s.temporal+w*.085*t,y=s.outerY+s.lash*.31*(1-t)+(u-.5)*s.lash*(1-t);return[side*x,y,support(x,y)+.00055];},upperInk,side);

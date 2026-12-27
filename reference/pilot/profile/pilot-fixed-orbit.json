@@ -48,7 +48,12 @@
     "lashMaxDepthSlope": 0.42,
     "irisDepthSlope": -0.23,
     "floor": 1.4759200000000001,
-    "ceiling": 1.49641
+    "ceiling": 1.49641,
+    "blinkSeam": {
+      "lowerTravel": 0.38,
+      "overlapMm": 0.23,
+      "tipRelaxation": 0.79
+    }
   },
   "pigment": {
     "upper": [
@@ -87,5 +92,52 @@
     "browLift": -0.0031,
     "browWeight": 0.81,
     "browSpan": 0.74
+  },
+  "opening": {
+    "rimHalfwidthMm": 8.3,
+    "rimHalfheightMm": 6.7,
+    "layers": [
+      {
+        "inset": 0.13,
+        "depth": 0.0014
+      },
+      {
+        "inset": 0.3,
+        "depth": 0.0038
+      },
+      {
+        "inset": 0.44,
+        "depth": 0.0058
+      }
+    ]
+  },
+  "mouthTopology": {
+    "radiusXmm": 12.8,
+    "radiusYmm": 3.5,
+    "openingMm": 3.8,
+    "closedSeamMm": 0.11,
+    "paint": [
+      0.25,
+      0.09,
+      0.075
+    ],
+    "layers": [
+      {
+        "inset": 0.2,
+        "depth": 0.00013
+      },
+      {
+        "inset": 0.56,
+        "depth": 0.00042
+      },
+      {
+        "inset": 0.83,
+        "depth": 0.00126
+      },
+      {
+        "inset": 0.93,
+        "depth": 0.00345
+      }
+    ]
   }
 }

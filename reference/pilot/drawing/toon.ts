@@ -9,7 +9,7 @@ import hairTurnSpec from "../profile/pilot-hair-turn.json";
 import turnSpec from "../profile/pilot-turn.json";
 import { lowerContourGLSL } from "../../../base/drawing/face-projection";
 import { inkHeader, skinHeader, prepareVertex, positionExpr, normalExpr, shadowPosition, colorFlags, lightUniforms } from "./shader-host";
-import { BackSide, Color, Material, Mesh, OrthographicCamera, PerspectiveCamera, ShaderMaterial, SkinnedMesh, Texture, Vector3 } from "three";
+import { AlwaysStencilFunc, NotEqualStencilFunc, KeepStencilOp, ReplaceStencilOp, BackSide, Color, Material, Mesh, OrthographicCamera, PerspectiveCamera, ShaderMaterial, SkinnedMesh, Texture, Vector3 } from "three";
 import { LAMPS, light } from "../../../base/drawing/light";
 import { facePaintGLSL, Face, Features } from "./face";
 import { BEND } from "./paint/hair";
@@ -297,7 +297,7 @@ void main() {
 }
 
 /** The outline: the model's back, swollen a little and painted nearly black, warmer round skin. */
-const inkOf = (face: number, bend = "") => new ShaderMaterial({
+const inkOf = (face: number, bend = "", outerRim=false) => new ShaderMaterial({
     uniforms: { ...(face>0.5?paired:bend?{...hairFitted.uniforms,...scalpBindings}:fitted.uniforms), uBrowRepair,uFrozenGeometry:rig.staticStudy,uPixel: light.uPixel, uTurned: TURNED, uSide: SIDE, uAhead: AHEAD, uMiddle: MIDDLE, uAcross: ACROSS, uFaceProjection: FACE_TURN, uFace: { value: face } }, side: BackSide, ...colorFlags,
     vertexShader: `
 ${inkHeader}
@@ -328,6 +328,12 @@ void main() {
         float x = uv.x * sign(uSide), above = smoothstep(1410.0, 1413.0, uv.y - 0.6 * x), aside = abs(uSide);
         float hollow = smoothstep(6.0, 8.0, x) * smoothstep(1478.0, 1475.0, uv.y) * smoothstep(0.88, 0.97, aside), middle = smoothstep(13.0, 16.0, x) * smoothstep(1524.0, 1518.0, uv.y) * smoothstep(0.02, 0.15, aside);
         vShown *= 1.0 - smoothstep(66.0, 60.0, x) * above * max(hollow, middle);
+        // Fixed, manufactured surfaces already occlude their own back faces.
+        // Their ink must use the physical rim: the legacy view blend above is
+        // defined from the directed drawing rig, whose yaw is intentionally
+        // zero in both static study modes. Applying it to a real profile
+        // erases the silhouette of the nose, lips and chin at every angle.
+        ${outerRim?`vShown= (uFrozenGeometry>.5 && abs(uv.x)<70. && uv.y>1407. && uv.y<1524.)?1.:0.;`:''}
         // Where her ear grows out of her head it has none, in front and behind.
         if (uv.x > 200.0 && uv.x < 400. && uv.y > 1400.0) { float across = uv.x - 300.0; vShown *= across > -22.0 ? smoothstep(9.0, 4.0, across) : smoothstep(-53.0, -48.0, across); }
         if(uv.x>420.)vShown=0.; // shared undercoat has no free ink edge on top of the ear or curtain
@@ -354,7 +360,9 @@ void main() {
     #include <colorspace_fragment>
 }`,
 });
-const ink = inkOf(0), faceInk = inkOf(1), hairInk = inkOf(0, BEND);
+const ink = inkOf(0), faceInk = inkOf(1), hairInk = inkOf(0, BEND), outerInk=inkOf(1,"",true);
+outerInk.stencilWrite=true;outerInk.stencilWriteMask=0;outerInk.stencilRef=1;outerInk.stencilFunc=NotEqualStencilFunc;
+outerInk.stencilFail=outerInk.stencilZFail=outerInk.stencilZPass=KeepStencilOp;
 
 /** Give a painted mesh its outline. */
 function outline(mesh: Mesh,part:"face"|"hair"|"other"): Mesh {
@@ -375,6 +383,12 @@ function outline(mesh: Mesh,part:"face"|"hair"|"other"): Mesh {
     line.castShadow = false;
     line.receiveShadow = false;
     line.frustumCulled = false;
+    if(part==="face"){
+        const paint=mesh.material as Material;paint.stencilWrite=true;paint.stencilWriteMask=1;paint.stencilRef=1;paint.stencilFunc=AlwaysStencilFunc;
+        paint.stencilFail=paint.stencilZFail=KeepStencilOp;paint.stencilZPass=ReplaceStencilOp;
+        const rim=line.clone(false);rim.material=outerInk;rim.name="Physical outer facial stroke";rim.userData.physicalOuterRim=true;
+        rim.position.set(0,0,0);rim.quaternion.identity();rim.scale.setScalar(1);rim.renderOrder=2;rim.visible=false;line.add(rim);
+    }
     const parent = mesh.parent;
     if (parent !== undefined && parent !== null) { parent.add(line); }
     return line;
@@ -388,7 +402,7 @@ function dress(mesh: Mesh, paint: Material,part:"face"|"hair"|"other"="other"):M
     return outline(mesh,part);
 }
 
-return {uGroomID,uSemantic,uBrowProbe,uFringeShade,uBrowRepair,toon,toonFace,dress,measuredEyes,fitted,hairFitted, setYaw:(signed:number)=>{pens.update(signed);comb.update(signed);boundary.setYaw(signed);fitted.setYaw(signed);hairFitted.setYaw(signed);measuredEyes.update(signed);},dispose:()=>{fitted.dispose();hairFitted.dispose();boundary.dispose();for(const m of [ink,faceInk,hairInk])m.dispose();}};
+return {uGroomID,uSemantic,uBrowProbe,uFringeShade,uBrowRepair,toon,toonFace,dress,measuredEyes,fitted,hairFitted, setYaw:(signed:number)=>{pens.update(signed);comb.update(signed);boundary.setYaw(signed);fitted.setYaw(signed);hairFitted.setYaw(signed);measuredEyes.update(signed);},dispose:()=>{fitted.dispose();hairFitted.dispose();boundary.dispose();for(const m of [ink,faceInk,hairInk,outerInk])m.dispose();}};
 }
  /** Once a frame: outlines the same width on any screen. */
 export function updateToon(camera: PerspectiveCamera | OrthographicCamera,height=1080,centre=new Vector3()): void {

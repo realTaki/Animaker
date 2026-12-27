@@ -175,7 +175,7 @@ vec3 drawFeatures(vec3 skin, vec2 at, out float drawn) {
     vec2 half_ = vec2(abs(at.x), at.y);
     gPixel = max(pixel, 0.001);
     if(at.x>420.)return skin;
-    if (at.x > 200.0) { return pow(drawEar(c, vec2(at.x - 300.0, at.y - ${EAR_Y.toFixed(1)})), vec3(2.2)) / LIFT; }
+    if (at.x > 200.0) { return skin; } // Fixed pinna ridges and concha carry real surface colour.
     if(uStaticStudy>1.5) return skin; // rigid ocular, nose, brow and lip meshes are actual geometry
     if ((uFaceProjection*uTurnGain<.5 && uBehind >= 1.0) || half_.x > mix(70.,82.,uFaceProjection) || at.y < 1425.0 || at.y > mix(1522.,1558.,uFaceProjection)) { return skin; }
     // From afar a line keeps the width of a pixel, or her mouth would fade away.

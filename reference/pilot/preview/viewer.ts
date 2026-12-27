@@ -17,7 +17,7 @@ type Variant = "classic" | "refined";
 type Style = "ink" | "sculpt";
 const el = <E extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as E;
 async function start() {
-    const renderer = new T.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    const renderer = new T.WebGLRenderer({ antialias: true, stencil:true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
     renderer.setSize(innerWidth, innerHeight);
     el("view").append(renderer.domElement);
@@ -44,13 +44,30 @@ async function start() {
     let guide: ReturnType<typeof makeTurnGuide> | null = null;
     const mesh=painted.parts.face as T.SkinnedMesh,outline=painted.faceOutline;
     const surface = mesh.geometry;
-    let forcedBlink:number|null=null;
+    // Only the supplementary nasal-outer rim is filtered. The normal
+    // eyelid/ear folds keep their authored strokes across the skin.
+    const outerRim=outline.children.find(o=>o.userData.physicalOuterRim) as T.Mesh|undefined;
+    let forcedBlink:number|null=null;let expressionLip=0;
     let orbitControl:0|1|2=0,eyeStudy:ReturnType<typeof pilotFixedEyes>|null=null,socket:T.BufferGeometry|null=null;
+    // NPR shaders use a custom skinning pipeline. Apply the same portable
+    // morph to this *preview instance only*, including both ink silhouettes.
+    // The exported model keeps its native glTF morph targets.
+    let applyLip:((q:number)=>void)|undefined;
+    function prepareLip(g:T.BufferGeometry){
+      const targets=['position','normal'].flatMap(k=>{
+        const a=g.getAttribute(k) as T.BufferAttribute,key=g.morphAttributes[k]?.[0];
+        if(!key)return [];
+        const rest=Float32Array.from(a.array as ArrayLike<number>),delta=Float32Array.from(key.array,(v,i)=>v-(g.morphTargetsRelative?0:rest[i]));
+        return [{a,rest,delta,changed:delta.reduce<number[]>((out,v,i)=>{if(v!==0)out.push(i);return out;},[])}];});
+      g.morphAttributes={};let last=-1;
+      return(q:number)=>{if(q===last)return;last=q;for(const {a,rest,delta,changed} of targets){
+        for(const i of changed)a.array[i]=rest[i]+q*delta[i];a.needsUpdate=true;}};
+    }
     function geometryMode(n:number){orbitControl=n===2?2:n===1?1:0;painted.face.staticStudy.value=orbitControl;
-      if(n===2&&!eyeStudy){eyeStudy=pilotFixedEyes();socket=eyeStudy.carve(surface,pilotFaceSkin);// Authoring positions are inverse-bind coordinates. Parenting on
+      if(n===2&&!eyeStudy){eyeStudy=pilotFixedEyes();socket=eyeStudy.carve(surface,pilotFaceSkin);applyLip=prepareLip(socket);// Authoring positions are inverse-bind coordinates. Parenting on
        // the currently scaled skull with attach() would cancel the character's
        // 1.12 head scale, shifting the globes down and under the real sockets.
-       socket.setAttribute("color",surface.getAttribute("color"));bindRigidPart(eyeStudy.group,mesh,painted.parts.head as T.Bone);}
+       bindRigidPart(eyeStudy.group,mesh,painted.parts.head as T.Bone);}
       if(eyeStudy){eyeStudy.group.visible=n===2;eyeStudy.partIDs(painted.draw.uSemantic.value>.5);}el<HTMLSelectElement>("geometry-mode").value=String(orbitControl);
     }
     const colors=surface.getAttribute("color"),neutralTone=surface.getAttribute("skinToneUncovered"),dressedTone=Array.from({length:colors.count},(_,i)=>colors.getW(i));
@@ -58,6 +75,8 @@ async function start() {
     function headLayer(uncovered:boolean){
        if(tc&&tu&&bare!==uncovered){for(let i=0;i<tc.count;i++)tc.setW(i,uncovered?tu.getX(i):td[i]);tc.needsUpdate=true;}
        if(neutralTone&&bare!==uncovered){for(let i=0;i<colors.count;i++)colors.setW(i,uncovered?neutralTone.getX(i):dressedTone[i]);colors.needsUpdate=true;}
+       if(socket&&socket!==surface){const dst=socket.getAttribute("color"),raw=socket.getAttribute("skinToneUncovered");
+          for(let i=0;i<dst.count;i++){if(i<colors.count)dst.setW(i,colors.getW(i));else if(uncovered&&raw)dst.setW(i,raw.getX(i));}dst.needsUpdate=true;}
        bare=uncovered;painted.parts.hair.visible=painted.hairOutline.visible=groomVisible&&!bare;
        if(painted.parts.undercoat)painted.parts.undercoat.visible=!bare;
        if(painted.undercoatOutline)painted.undercoatOutline.visible=!bare;
@@ -210,6 +229,8 @@ async function start() {
         if (style === "ink") {
             const yaw = Math.sign(painted.face.uniforms.uSlant.value.x) * painted.face.yawDegrees;
             mesh.geometry = outline.geometry = orbitControl===2&&socket?socket:orbitControl===1?surface:contour && variant === "refined" ? contour.geometryAt(yaw) : surface;
+            if(orbitControl===2)applyLip?.(expressionLip);
+            if(outerRim){outerRim.geometry=outline.geometry;outerRim.visible=orbitControl>0&&style==="ink";}
         }
         if (guide) {
             const { near, far } = guide(painted.face.yawDegrees);
@@ -271,6 +292,8 @@ async function start() {
     Object.assign(window, {
         pilotStudy: {
             geometryMode(n:number){geometryMode(n);dirty=true;},
+            detachGlobes(on:boolean){if(eyeStudy)eyeStudy.group.traverse(o=>{if(o instanceof T.Mesh && o.userData.side)o.visible=!on;});dirty=true;},
+            lipPart(q:number){expressionLip=Math.max(0,Math.min(1,q));dirty=true;},
             bareHead(on:boolean){headLayer(on);dirty=true;},
             probe(groom:boolean,surface:number,shade:boolean,repair:boolean){groomVisible=groom;painted.draw.uBrowProbe.value=Number(surface);probedShade=shade?1:0;painted.draw.uFringeShade.value=bare?0:probedShade;painted.draw.uBrowRepair.value=repair?1:0;dirty=true;},
             blinkAmount(q:number|null){forcedBlink=q;dirty=true;},

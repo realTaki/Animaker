@@ -22,3 +22,32 @@ export function opticDisk(side:number,nr:number,ns:number,center:XY,boundary:(s:
  if((side===1)!==back)for(let j=0;j<idx.length;j+=3)[idx[j+1],idx[j+2]]=[idx[j+2],idx[j+1]];
  g.setAttribute('position',new Float32BufferAttribute(pos,3));g.setAttribute('uv',new Float32BufferAttribute(tex,2));g.setIndex(idx);g.computeVertexNormals();return g;
 }
+
+/** A fixed, orientation-preserving lateral sculpt on an optical assembly.
+ * The control lattice is author-space, not an angle lookup; glTF contains
+ * only resulting vertices. One continuous field controls all blink states. */
+export function opticSideSeat(s:{xRangeMm:number[];yRangeMm:number[];insetMm:number[][]}){
+ const dx=s.xRangeMm[1]-s.xRangeMm[0],dy=s.yRangeMm[1]-s.yRangeMm[0],read=depthBrush(s.insetMm);
+ if(dx<=0||dy<=0)throw Error('Invalid optical control footprint');
+ const move=(ax:number,y:number)=>read((ax*1000-s.xRangeMm[0])/dx,(y*1000-s.yRangeMm[0])/dy);
+ for(let iy=0;iy<=12;iy++)for(let ix=0;ix<=40;ix++){const x=(s.xRangeMm[0]+dx*ix/40)*.001,y=(s.yRangeMm[0]+dy*iy/12)*.001;if(1+(move(x+.00001,y)-move(x-.00001,y))/.00002<.24)throw Error('An optic control edit folds the frontal chart');}
+ return (x:number,y:number)=>x+Math.sign(x)*move(Math.abs(x),y);
+}
+
+/** Reduce the sagittal (front/back) span of a stationary corneal pigment
+ * region without moving its frontal chart, outer ring or changing a single
+ * UV. Meridional heights come from this particular manufactured eye; no
+ * camera, joint rotation or per-view material data enter the calculation. */
+export function cornealChord(g:BufferGeometry,rings:number,sectors:number,p:{strength:number;slopeMmPerU:number;limitMm:number;outerBand:number[]}){
+ const a=g.getAttribute('position'),uv=g.getAttribute('uv');if(a.count!==1+rings*sectors)throw Error('Unexpected semantic optic disk');
+ const q=(x:number)=>Math.max(0,Math.min(1,x)),s=(a:number,b:number,x:number)=>{const t=q((x-a)/(b-a));return t*t*(3-2*t);};
+ if(p.strength<0||p.strength>1||p.limitMm<=0||p.outerBand[1]<=p.outerBand[0])throw Error('Invalid optical chord profile');
+ const station:number[]=[],scale=.001*p.slopeMmPerU;
+ for(let j=0;j<41;j++){const v=-1+j/20;let z=0,w=0;for(let k=0;k<a.count;k++){const u=uv.getX(k),d=uv.getY(k)-v;
+    const weight=Math.exp(-.5*((u/.11)**2+(d/.08)**2));if(weight<1e-6)continue;w+=weight;z+=weight*(a.getZ(k)-scale*u);}
+    station.push(w>1e-9?z/w:a.getZ(0));}
+ for(let i=0;i<a.count;i++){const u=uv.getX(i),v=uv.getY(i),t=q((v+1)/2)*40,j=Math.min(39,Math.floor(t)),z0=station[j]*(1-(t-j))+station[j+1]*(t-j);
+    const ring=i===0?0:1+Math.floor((i-1)/sectors),rw=1-s(.79,.99,ring/rings),w=rw*(1-s(p.outerBand[0],p.outerBand[1],Math.abs(u)));
+    const dz=Math.max(-p.limitMm*.001,Math.min(p.limitMm*.001,z0+scale*u-a.getZ(i)));a.setZ(i,a.getZ(i)+p.strength*w*dz);}
+ a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
+}

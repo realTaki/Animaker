@@ -38,7 +38,7 @@ const fixed=process.argv.includes("--fixed"),portable = fixed||process.argv.incl
 // Hair RGB stores strand coordinates. Use the pilot's flat navy from paint/hair.ts.
 const model = portable ? portableScene(root, animations, new Map([["Hair", [0.0385, 0.049, 0.118] as const]])) : root;
 if(fixed){const face=model.getObjectByName("Face") as SkinnedMesh,head=model.getObjectByName("Head") as Bone;
- const eyes=pilotFixedEyes(),neutral=face.geometry;face.geometry=eyes.carve(neutral,pilotFaceSkin);const fixedParts=eyes.portable();bindLidSurface(fixedParts,neutral,face.material as Material,pilotFaceSkin);bindRigidPart(fixedParts,face,head);model.updateMatrixWorld(true);}
+ const eyes=pilotFixedEyes(),neutral=face.geometry;face.geometry=eyes.carve(neutral,pilotFaceSkin);face.updateMorphTargets();const fixedParts=eyes.portable();bindLidSurface(fixedParts,neutral,face.material as Material,pilotFaceSkin);bindRigidPart(fixedParts,face,head);model.updateMatrixWorld(true);}
 const glb = await new GLTFExporter().parseAsync(model, { binary: true, animations });
 const data = Buffer.from(glb as ArrayBuffer);
 if (data.toString("ascii", 0, 4) !== "glTF" || data.readUInt32LE(8) !== data.length) throw Error("Invalid GLB");
