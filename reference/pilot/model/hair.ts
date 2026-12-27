@@ -1,5 +1,6 @@
 import form from "../profile/pilot-form.json";
-import { taperLock, fringeLift, combLeaf, ribbonDepthOffset } from "../../../base/model/shape-forms";
+import headCage from "../profile/pilot-neutral-quads.json";
+import { taperLock, fringeLift, combLeaf, ribbonDepthOffset, rimEnvelope } from "../../../base/model/shape-forms";
 import { Color, Vector3 } from "three";
 import { task } from "clay";
 import { HAIR, tone } from "../drawing/toon";
@@ -111,6 +112,30 @@ const HALF = quick(DRAPE, 1), BACK = quick(DRAPE, 2), EDGE = quick(DRAPE, 3), RO
 /** Height, and where from front to back her hair is widest there. By her ears that has to change slowly, or the curtain would swell out behind them. */
 const WIDEST = quick([[1420, -60], [1450, -50], [1490, -41], [1520, -35], [1548, -29], [1563, -24], [1580, -17], [1600, -10.5]], 1);
 /** Its cross section: `u` from 0, the middle of her back, to 1, its edge; `h` in millimetres. An arc back from where it is widest, and another round to the edge. */
+// The posterior hair aperture follows the *actual edited* helix. This
+// boundary is independent of projected ear colour or a particular turn.
+const windowProfile=form.hair.earPocket.posteriorDrape;
+// A common rest-space projected rim for BOTH clothing edges, taken from
+// one editable auricle loop. Using disjoint roof/rear contours makes an
+// artifical spike where the curtain overtakes the scalp shell in profile.
+const rim0=headCage.loops['Auricle.L'][windowProfile.helixRing].map(i=>headCage.vertices[i]);
+const mid=(axis:number)=>(Math.min(...rim0.map(p=>p[axis]))+Math.max(...rim0.map(p=>p[axis])))/2;
+const my=mid(1), mz=mid(2);
+const helix=rim0.map(p=>[p[0],my+(p[1]-my)*windowProfile.rimScale[0]+windowProfile.rimShiftMm[0]*.001,
+    mz+(p[2]-mz)*windowProfile.rimScale[1]+windowProfile.rimShiftMm[1]*.001]);
+const ymin=Math.min(...helix.map(p=>p[1])),ymax=Math.max(...helix.map(p=>p[1]));
+const roofMinZ=Math.min(...helix.map(p=>p[2])),roofMaxZ=Math.max(...helix.map(p=>p[2]));
+const aperture=rimEnvelope(helix.map(p=>[p[1],p[2]]),1.e-7);
+const posteriorHelix=(y:number)=>aperture(0,y)[0];
+const helixRoof=(z:number)=>aperture(1,z)[1];
+const roofWeight=(z:number)=>smoothstep(roofMinZ-windowProfile.roofSpreadMm[0]*.001,roofMinZ+.002,z)*(1-smoothstep(roofMaxZ-.002,roofMaxZ+windowProfile.roofSpreadMm[1]*.001,z));
+const joinY=ymax+windowProfile.joinAboveRimMm*.001;
+const joinForward=windowProfile.frontAtJoinMm*.001;
+const windowBand=(y:number)=>smoothstep(ymin-windowProfile.fadeMm*.001,ymin+.002,y)*(1-smoothstep(joinY,joinY+windowProfile.upperBlendMm*.001,y));
+function drapeFront(y:number){
+ const old=posteriorHelix(y);
+ return y<=ymax?old:mix(old,joinForward,smoothstep(ymax,joinY,y));
+}
 function round(u: number, h: number): Vector3 {
     const e = EDGE(h) - 17*Math.exp(-((h-1557)**2)/270) - 6*Math.exp(-((h-1542)**2)/440), b = BACK(h), all = ROUND(h) * DEG, a = Math.abs(u) * all, c = Math.cos(all), near = smoothstep(1420, 1500, h);
     const wide = mix(e + (b - e) * c / (c - 1), Math.min(WIDEST(h), e - 3), near), k = 1 + 0.12 * near * smoothstep(1600, 1560, h), across = HALF(h) * SLEEK(h) * Math.sign(u);
@@ -142,6 +167,9 @@ function drape(q: number, y: number): Vector3 {
     // Should her skull be bigger than the drawing leaves room for, the hair goes round it.
     const d = p.clone().sub(MID), r = d.length();
     d.multiplyScalar(1 / r).multiplyScalar(larger(r, skullReach(d) + CLEAR)).add(MID);
+    const anchor=toModel(d),band=windowBand(anchor.y)*smoothstep(.77,1,Math.abs(q));
+    if(band>0){const want=drapeFront(anchor.y);
+        d.z+=HEAD*band*Math.min(mix(windowProfile.maxAdvanceMm,windowProfile.upperAdvanceMm,smoothstep(ymax-.004,joinY,anchor.y))*.001,Math.max(0,want-anchor.z));}
     d.y -= longer(q, y);
     return d;
 }
@@ -252,7 +280,12 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                     const st=form.hair.earPocket, e=form.ear,dy=r.y-LIFT-e.center[1],dz=r.z-e.center[2],rad=Math.hypot((dz+st.rake*dy)/(st.spanMm[0]*.001),dy/(st.spanMm[1]*.001));
                     const gate=(.64-st.posteriorCoverage*(1-smoothstep(-.016,.005,dz))*smoothstep(-.012,.01,dy))*(1-smoothstep(.78,1.50,rad))*smoothstep(.032,.065,Math.abs(r.x));
                     const surface=e.center[0]-e.flare*dz+e.tilt*dy-(st.sideClearanceMm*.001);
-                    r.x-=Math.sign(r.x)*Math.max(0,Math.abs(r.x)-surface)*gate;
+                    let recess=gate;
+                    if(o.kind===CURTAIN){const rear=posteriorHelix(r.y),outside=1-smoothstep(rear-.009,rear+.002,r.z);
+                        recess*=1-windowBand(r.y)*outside*windowProfile.rearRelease;}
+                    if(o.kind===CAP){const roof=helixRoof(r.z),support=roofWeight(r.z)*smoothstep(roof-.0008,roof+.0034,r.y)*smoothstep(.042,.064,Math.abs(r.x));
+                      recess*=1-support;r.x+=Math.sign(r.x)*windowProfile.roofSeatMm*.001*support*(1-smoothstep(roof+.008,roof+.025,r.y));}
+                    r.x-=Math.sign(r.x)*Math.max(0,Math.abs(r.x)-surface)*recess;
                 }
                 s.position.push(r.x, r.y, r.z); s.normal.push(nor.x, nor.y, nor.z);
                 s.uv.push(100*(o.guideId??0)+10 * (o.kind + 5 * back) + 5 + o.around(c, t), p.y);
@@ -394,9 +427,22 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
 
     /* ---------- a cap, so that nothing of her scalp ever shows ---------- */
     const HAIRLINE = [[0, 38], [40, 46], [52, 70], [62, 90], [72, 106], [84, 106], [93, 98], [106, 100], [113, 106], [124, 124], [140, 134], [180, 134]];
+    const getCap=(a:number,f:number)=>{const d=new Vector3(Math.sin(f)*Math.sin(a),Math.cos(f),Math.sin(f)*Math.cos(a));return d.clone().multiplyScalar(skullReach(d)+.0042).add(MID);};
+    // Move the lower edge of the existing scalp strip, not the colours of
+    // the exposed skin. Its overlap with the rear curtains hides the old
+    // angular wedge above the ear while keeping the projecting helix free.
+    const capEnds=new Map<number,number>();
+    function capEnd(c:number){if(capEnds.has(c))return capEnds.get(c)!;
+     const a=c*Math.PI,neutral=table(HAIRLINE,Math.abs(c)*180)*DEG,pt=toModel(getCap(a,neutral));
+     const w=roofWeight(pt.z)*smoothstep(.045,.066,Math.abs(pt.x));
+     if(w<1.e-5){capEnds.set(c,neutral);return neutral;}
+     let lo=neutral-18*DEG,hi=neutral+22*DEG;
+     for(let i=0;i<17;i++){const f=.5*(lo+hi),p=toModel(getCap(a,f));if(p.y>helixRoof(p.z))lo=f;else hi=f;}
+     const end=neutral+(lo-neutral)*w;capEnds.set(c,end);return end;
+    }
     build(rig, to, {
-        kind: CAP, across: steps(-1, 1, 80), along: steps(0, 1, 26), part: [[2, 3, 4], [2, 3, 4]], bend: 0, thick: 0.001, around: () => 0, hang: firm,
-        face: (c, t) => { const a = c * Math.PI, f = Math.max(0.5, table(HAIRLINE, Math.abs(c) * 180) * t) * DEG, d = new Vector3(Math.sin(f) * Math.sin(a), Math.cos(f), Math.sin(f) * Math.cos(a)); return d.clone().multiplyScalar(skullReach(d) + 0.0042).add(MID); },
+        kind: CAP, across: steps(-1, 1, 160), along: steps(0, 1, 32), part: [[2, 3, 4], [2, 3, 4]], bend: 0, thick: 0.001, around: () => 0, hang: firm,
+        face: (c,t)=>{const boundary=table(HAIRLINE,Math.abs(c)*180)*DEG,tail=capEnd(c)-boundary,f=Math.max(.5*DEG,boundary*t+tail*smoothstep(.62,1,t));return getCap(c*Math.PI,f);},
     });
 
     /* ---------- the curtain ---------- */

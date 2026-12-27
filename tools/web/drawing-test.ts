@@ -139,3 +139,12 @@ for(const units of [.001,1,100]){
  assert.equal(a.getX(0),0);assert.equal(b.getX(0),Math.fround(units));
  p.dispose();c.dispose();
 }
+
+const {rimEnvelope}=await import('../../base/model/shape-forms');
+for(const scale of [.001,1,1000]){
+ const loop=[[0,2],[3,0],[4,1],[4,3],[3,4]].map(p=>p.map(x=>x*scale)),e=rimEnvelope(loop),er=rimEnvelope(loop.slice().reverse());
+ for(const axis of [0,1] as const)for(const station of [-1,0,1,2,3,4,5]){
+  const v=e(axis,station*scale),r=er(axis,station*scale); assert(v[0]<=v[1]&&v.every(Number.isFinite));assert(v.every((x,i)=>Math.abs(x-r[i])<1e-9*scale));}
+ assert.deepEqual(e(0,4*scale),[scale,3*scale]);assert.deepEqual(e(1,0),[3*scale,3*scale]);
+}
+assert.throws(()=>rimEnvelope([[1,0],[1,2],[1,3]]));assert.throws(()=>rimEnvelope([[0,1],[1,2],[2,1]],5));

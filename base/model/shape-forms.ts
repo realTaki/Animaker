@@ -15,6 +15,29 @@ export function ribbonDepthOffset(rows:number[][],stationMm:number,across:number
  const left=table(rows,stationMm,1),right=table(rows,stationMm,2);
  return .001*(left+(right-left)*Math.max(0,Math.min(1,(across+1)*.5)));
 }
+/** Slice a closed polyline in a caller's two-dimensional rest chart. Return
+ * both envelope intersections, not the nearest authored vertex: separate
+ * adjacent panels can follow one editable opening. Concave contours yield
+ * the OUTERMOST envelope; interiors with holes are not represented. */
+export function rimEnvelope(loop:readonly (readonly number[])[],inset=0){
+ if(loop.length<3||loop.some(p=>p.length!==2||!p.every(Number.isFinite))||!Number.isFinite(inset)||inset<0)throw Error('Invalid closed rim');
+ const limits=[0,1].map(k=>[Math.min(...loop.map(p=>p[k])),Math.max(...loop.map(p=>p[k]))]);
+ if(limits.some(([lo,hi])=>hi-lo<=2*inset))throw Error('Invalid rim span or inset');
+ return (axis:0|1,station:number):[number,number]=>{
+  if((axis!==0&&axis!==1)||!Number.isFinite(station))throw Error('Invalid rim cut');
+  const [lo,hi]=limits[axis],q=Math.max(lo+inset,Math.min(hi-inset,station)),b=1-axis;
+  let lower=Infinity,upper=-Infinity;
+  for(let i=0;i<loop.length;i++){
+   const a=loop[i],c=loop[(i+1)%loop.length];
+   // Horizontal segments and turning points matter for exact endpoint cuts.
+   if(q<Math.min(a[axis],c[axis])||q>Math.max(a[axis],c[axis]))continue;
+   if(a[axis]===c[axis]){lower=Math.min(lower,a[b],c[b]);upper=Math.max(upper,a[b],c[b]);continue;}
+   const u=(q-a[axis])/(c[axis]-a[axis]),v=a[b]+(c[b]-a[b])*u;
+   lower=Math.min(lower,v);upper=Math.max(upper,v);
+  }if(!Number.isFinite(lower)||!Number.isFinite(upper))throw Error('No rim intersection');
+  return [lower,upper];
+ };
+}
 export function fringeLift(t:number,liftMm:number){return liftMm*.001*ramp(.50,.97,t);}
 
 /** A connected, combed hair leaf. End sections tighten, the ridge is biased to

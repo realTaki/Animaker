@@ -192,3 +192,20 @@ observable fit poses and 4.30 to 2.10 across three frozen check poses, at
 pixel. The exact front did not expose either leaf on the silhouette. Equal
 weight is given to each pose, not each row. This measures those two leaves
 only; recheck fringe-over-eye and ear-root overlaps on real colour renders.
+
+#### One shared ear aperture for scalp and rear curtain (R148)
+Keep the skin, ear/root, eye and anterior lock fixed. Slice one projected,
+editable helix ring for the upper cap boundary and rear drape edge, not two
+independently authored cutouts that meet at a spike. The projected envelope
+is a neutral authoring operation and the resulting hair exports as ordinary
+skinned triangles. An auxiliary generated hair film has approximate poses
+and different hair/skin landmarks from its bare-head pass: ear positions
+relative to the iris and complete positive/negative space are better evidence
+than the area of the residual gap by itself. Merely lowering the cap removed
+the exposed spike but covered the upper ear; reject that intermediate result.
+In six frozen frames the local aperture overlap improved substantially on
+both profiles (+90: .380 to .492; −90: .526 to .781) and at two obliques,
+was slightly better at −34 (.504 to .510), and slightly lower at +32 (.556
+to .545). These are local warm skin/temple/neck pixels in a fixed image box,
+not exact ear labels or claims about the whole head. Do not force the real
+ear to match both inconsistent generated clips at once.
