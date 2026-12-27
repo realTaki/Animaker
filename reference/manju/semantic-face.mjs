@@ -7,6 +7,7 @@ import {insertRingPatch,compactMesh,subdivisionLabels,topologyReport} from '../.
 import {makeExplicitBust,explicitGeometry} from './direct-mesh.mjs';
 import {closeSurfaceVolume} from '../../base/neutral-study/closed-volume.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
+import {manjuEyeProfile} from './eye-profile.mjs';
 import {sculptBust} from './face-sculpt.mjs';
 import {refineEyeInk} from './eye-ink-sculpt.mjs';
 import {earLobePoint,addConformalEarInk} from './ear-detail-sculpt.mjs';
@@ -15,7 +16,7 @@ const oldGeom=explicitGeometry(dense,2,'dense'),oldP=oldGeom.attributes.position
 const labels=oldL1.vertices.map((_,i)=>String(i)),accepted=new Map(subdivisionLabels({...oldL1,labels}).map((k,i)=>[k,Array.from(oldP.slice(i*3,i*3+3))]));
 const skin=projectedSampler(oldGeom);
 const sideSkin={[-1]:projectedSampler(oldGeom,[2,1,0],-1),[1]:projectedSampler(oldGeom,[2,1,0],1)};
-const eyeShape={center:[.192,.35],inner:.063,outer:.321,innerY:.349,outerY:.387,up:.026,down:.078};
+const eyeShape={center:[.192,.35],...manjuEyeProfile()};
 function polarIntersection(c,a,poly){
  const d=[Math.cos(a),Math.sin(a)],cross=(a,b)=>a[0]*b[1]-a[1]*b[0];let best=Infinity;
  for(let i=0;i<poly.length;i++){
@@ -25,9 +26,13 @@ function polarIntersection(c,a,poly){
  if(!Number.isFinite(best))throw Error('No closed eyelid intersection');
  return [c[0]+best*d[0],c[1]+best*d[1]]
 }
-const lidPoly=[];
-for(let i=0;i<=80;i++){const u=i/80;lidPoly.push([mix(eyeShape.inner,eyeShape.outer,u),mix(eyeShape.innerY,eyeShape.outerY,u)+eyeShape.up*Math.sin(Math.PI*u)**.57])}
-for(let i=79;i>0;i--){const u=i/80;lidPoly.push([mix(eyeShape.inner,eyeShape.outer,u),mix(eyeShape.innerY,eyeShape.outerY,u)-eyeShape.down*Math.sin(Math.PI*u)**.73])}
+const lidPolys={};
+function lidPolyFor(style){
+ if(lidPolys[style])return lidPolys[style];const e=manjuEyeProfile(style),poly=[];
+ for(let i=0;i<=80;i++){const u=i/80;poly.push([mix(e.inner,e.outer,u),mix(e.innerY,e.outerY,u)+e.upper*Math.sin(Math.PI*u)**.57])}
+ for(let i=79;i>0;i--){const u=i/80;poly.push([mix(e.inner,e.outer,u),mix(e.innerY,e.outerY,u)-e.lower*Math.sin(Math.PI*u)**.73])}
+ return lidPolys[style]=poly;
+}
 const l1FaceKeys=oldL1.faces.map(f=>f.map(i=>String(i)).sort().join('|'));
 function eyeSelection(side){
  const set=new Set();
@@ -39,7 +44,8 @@ function eyeSelection(side){
  }
  return set;
 }
-function ringsForEye(boundary,side,open=1){
+function ringsForEye(boundary,side,open=1,eyeStyle='default'){
+ const lidPoly=lidPolyFor(eyeStyle);
  const base=u=>mix(eyeShape.innerY,eyeShape.outerY,u),centerX=eyeShape.center[0],neutralC=[centerX,base((centerX-eyeShape.inner)/(eyeShape.outer-eyeShape.inner))-.018],c=[centerX,base((centerX-eyeShape.inner)/(eyeShape.outer-eyeShape.inner))-.018*open];
  return [1,2,3,4].map(r=>boundary.map(v=>{
   let x=side*v[0],y=v[1],a=Math.atan2(y-neutralC[1],x-neutralC[0]),p=polarIntersection(neutralC,a,lidPoly);const b=base((p[0]-eyeShape.inner)/(eyeShape.outer-eyeShape.inner));p[1]=b+(p[1]-b)*open;
@@ -70,17 +76,18 @@ function mouthRings(boundary,open=1){
   const z=skin(x,y);if(z===null)throw Error('Mouth outside skin');return [x,y,z+[0,-.001,.0015,.003,-.016][r]]
  }))
 }
-let earBoundaryCache,eyeCollisionCache;
-function earTargetCurves(){
- if(earBoundaryCache)return earBoundaryCache;
+let earBoundaryCache;const eyeCollisionCache={};
+function earTargetCurves(eyeStyle='default'){
+ if(earBoundaryCache&&eyeCollisionCache[eyeStyle])return earBoundaryCache;
  // Reuse *our own* previously reviewed physical pinna silhouette as a local
  // 3D target, rather than enlarging the whole side of the head. This does
  // not retrieve any old geometry at runtime based on viewing angle.
- const root=makeExplicitBust('dense',{clothes:false});root.updateMatrixWorld(true);earBoundaryCache={};eyeCollisionCache={};
+ const root=makeExplicitBust('dense',{clothes:false,eyeStyle});root.updateMatrixWorld(true);earBoundaryCache??={};eyeCollisionCache[eyeStyle]={};
  for(const [side,label] of [[-1,'left'],[1,'right']]){
-  eyeCollisionCache[side]=root.children.filter(q=>new RegExp('^'+label+' (sclera|iris rim|red iris pigment|pupil|lower catchlight)$').test(q.name)).map(q=>projectedSampler(q.geometry))
+  eyeCollisionCache[eyeStyle][side]=root.children.filter(q=>new RegExp('^'+label+' (sclera|iris rim|red iris pigment|pupil|lower catchlight)$').test(q.name)).map(q=>projectedSampler(q.geometry))
  }
  for(const side of [-1,1]){
+  if(earBoundaryCache[side])continue;
   const o=root.children.find(q=>q.name==='sloped ear pinna '+side),p=o.geometry.attributes.position;const points=[];
   for(let i=p.count-76;i<p.count-1;i++)points.push(new T.Vector3().fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld).toArray());
   earBoundaryCache[side]={points,c:[-.048,.312]};
@@ -119,14 +126,14 @@ function earRings(boundary,side,earOffset=[0,0],earFork=0,earRetopo=false){
  }));
 }
 
-export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,earLobeStudy=false}={}){
+export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,earLobeStudy=false,eyeStyle='default'}={}){
  // The original L1 is an editable cage. Use its actual accepted L2 surviving
  // vertex positions to prevent coarse prior mismatch while re-topologizing.
  let m={vertices:oldL1.vertices.map((_,i)=>Array.from(oldP.slice(i*3,i*3+3))),faces:oldL1.faces.map(f=>f.slice()),labels:labels.slice()};
  for(const side of [1,-1]){
   const ids=eyeSelection(side),sel=[];m.faces.forEach((f,i)=>{if(ids.has(f.map(j=>m.labels[j]).sort().join('|')))sel.push(i)});
   if(sel.length!==63)throw Error('Unexpected orbital patch topology '+sel.length);
-  m=insertRingPatch(m,sel,'eye'+side,b=>ringsForEye(b,side,eyeOpen));
+  m=insertRingPatch(m,sel,'eye'+side,b=>ringsForEye(b,side,eyeOpen,eyeStyle));
  }
  if(withMouth){
   const sel=findPatch(m,rolePatchSelection((u,v)=>Math.min(u,24-u)<1.5&&v>7&&v<8));
@@ -151,10 +158,10 @@ export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1
  // eyes. As the lid closes, push just the physical skin covering the eye
  // forward enough to avoid iris breakthrough. No viewing angle enters.
  if(eyeOpen<1){
-  earTargetCurves();
+  earTargetCurves(eyeStyle);
   for(let i=0;i<hi.vertices.length;i++){
    const k=keys[i],hit=/eye(-?1)\/ring[012]/.exec(k);if(!hit||/eye-?1\/ring3/.test(k))continue;
-   const side=Number(hit[1]),p=hi.vertices[i],hits=eyeCollisionCache[side].map(fn=>fn(p[0],p[1])).filter(x=>x!==null);
+   const side=Number(hit[1]),p=hi.vertices[i],hits=eyeCollisionCache[eyeStyle][side].map(fn=>fn(p[0],p[1])).filter(x=>x!==null);
    if(hits.length)p[2]=Math.max(p[2],Math.max(...hits)-.006+.008);
   }
  }
@@ -210,7 +217,7 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
  if((earLobeStudy||earInkStudy)&&(!withEars||!earRetopo))throw Error('Ear detail requires existing connected retopologized ear patches');
  if(earLobeStudy&&![true,'out','balanced','rim'].includes(earLobeStudy))throw Error('Unknown ear lobe study');
  if(earInkStudy&&![true,'topology'].includes(earInkStudy))throw Error('Unknown ear ink study');
- const root=makeExplicitBust('dense',{clothes});let data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen,earOffset,earFork,earRetopo,earLobeStudy});const g=meshGeometry(data.high);
+ const eyeStyle=eyeSculpt==='faceted'?'faceted':'default',root=makeExplicitBust('dense',{clothes,eyeStyle});let data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen,earOffset,earFork,earRetopo,earLobeStudy,eyeStyle});const g=meshGeometry(data.high);
  const before=root.children.find(o=>o.name==='head'),oldOutline=root.children.find(o=>o.name==='head / silhouette');
  const obj=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));obj.name='head';obj.userData.region='head-neck';
  // Use the actual new head geometry for the outside ink silhouette.
@@ -239,7 +246,7 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
     const v=new T.BufferGeometry();v.setAttribute('position',new T.Float32BufferAttribute(solid.vertices.flat(),3));const ti=[];for(const f of solid.faces)for(let j=1;j<f.length-1;j++)ti.push(f[0],f[j],f[j+1]);v.setIndex(ti);v.computeVertexNormals();v.computeBoundingSphere();o.geometry.dispose();o.geometry=v;o.userData.solidVolume={vertices:chk.vertices,faces:chk.faces,depth:.045,boundaryLoops:chk.boundaryLoops.length};
    }
  }
- if(eyeInkStudy)refineEyeInk(root,skin);
+ if(eyeInkStudy)refineEyeInk(root,skin,eyeInkStudy);
  if(eyeOpen!==1){
   root.updateMatrixWorld(true);const v=new T.Vector3(),posedSkin=projectedSampler(g);
   for(const o of root.children)if(/^(left|right) (upper eyeliner|fine lower lash|tapered outer wing|shorter lash spike|lower lash|lid crease)$/.test(o.name)){

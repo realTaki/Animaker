@@ -23,7 +23,7 @@ export function eyeSculptPoint(p,mode=true){
  q[0]+=Math.tanh(x/.04)*w*dx;
  q[1]+=w*(dy+(y-.357)*(eyes.vertical_scale-1));
  q[2]+=w*dz;
- if(mode==='aperture'){
+ if(['aperture','faceted'].includes(mode)){
   // Compress the peripheral eyelid/socket rather than the iris diameter,
   // and adjust the actual fixed eye-surface tangent. The source showed
   // overwide eye whites and premature visibility of the far eye.
@@ -31,6 +31,14 @@ export function eyeSculptPoint(p,mode=true){
   q[0]-=Math.sign(x)*.155*d*t*smooth((Math.abs(d)-.043)/.080);
   q[1]-=.15*d*t;
   q[2]-=.16*d*t;
+  if(mode==='faceted'){
+   // Preserve the true anatomical iris center; bring the scleral
+   // peripheral aperture closer to the narrower source while releasing
+   // the overly compressed vertical center. Both eyes and skin follow
+   // the same fixed spatial field, also in every expression pose.
+   q[0]-=Math.sign(x)*.11*d*t*smooth((Math.abs(d)-.045)/.075);
+   q[1]+=.045*(y-.350)*w;
+  }
  }
  return q;
 }

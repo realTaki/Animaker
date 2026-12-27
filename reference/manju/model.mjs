@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {sat,mix,table,surface,ellipsoid,tube,strand} from '../../base/neutral-study/surfaces.mjs';
 import {makeFrontLocks,makeRearLocks,makeTempleScallops,makeBackFlips,makeRearLayering} from './locks.mjs';
+import {manjuEyeProfile} from './eye-profile.mjs';
 import {rings,eye as E,palette as C} from './profile.mjs';
 import {createQuadCage} from '../../base/neutral-study/quad-cage.mjs';
 import {MANJU_CAGE} from './cage-controls.mjs';
@@ -42,8 +43,8 @@ function inkOutline(mesh,t,c=C.ink){
 }
 const path=(name,pts,r,m)=>tube(name,pts,r,m,Math.max(12,pts.length*6));
 function poly(name,pts,mat){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts.flat(),3));const idx=[];for(let i=2;i<pts.length;i++)idx.push(0,i-1,i);geo.setIndex(idx);geo.computeVertexNormals();return Object.assign(new T.Mesh(geo,mat),{name});}
-function eye(g,s,connected=false){
- const e=connected?{...E,inner:.063,outer:.321,outerY:.387,upper:.026,lower:.078,irisRy:.061}:E;
+function eye(g,s,connected=false,eyeStyle='default'){
+ const e=connected?{...E,...manjuEyeProfile(eyeStyle)}:E;
 const ybase=u=>mix(e.innerY,e.outerY,u),sweep=u=>Math.max(0,sin(PI*u));
 const lidUp=u=>ybase(u)+e.upper*pow(sweep(u),.57),lidDn=u=>ybase(u)-e.lower*pow(sweep(u),.73);
 function eyePoint(side,u,y,off=0){
@@ -83,12 +84,12 @@ function eyePoint(side,u,y,off=0){
  // introduce a black 'eyelash island' on the white as a chord did in testing.
  const wingBase=x=>x<=e.outer?lidUp(sat((x-e.inner)/(e.outer-e.inner))):e.outerY+.48*(x-e.outer);
  add(surface(label+' tapered outer wing',42,5,(u,v)=>{
-  const x=mix(e.outer-.063,e.outer+.020,u),y=wingBase(x)-.002+v*.028*Math.sin(Math.PI*u)**.65;
+  const x=mix(e.outer-.063,e.outer+(e.wingReach??.020),u),y=wingBase(x)-.002+v*.028*Math.sin(Math.PI*u)**.65;
   const base=skinZ(s*x,y),facet=skinZ(s*.279,y)-.99*(x-.279);
   return [s*x,y,Math.max(base,facet)+.006+(.004*Math.sin(Math.PI*v)*Math.sin(Math.PI*u))];
  },M.lash));
  add(surface(label+' shorter lash spike',25,3,(u,v)=>{
-  const x=mix(e.outer-.036,e.outer+.001,u);
+  const x=mix(e.outer-.036,e.outer+(e.spikeReach??.001),u);
   const y=wingBase(x)+.017+.020*u+(v-.5)*.013*Math.sin(Math.PI*u)**.5;
   return [s*x,y,Math.max(skinZ(s*x,y),skinZ(s*.279,y)-1.04*(x-.279))+.007];
  },M.lash));
@@ -243,7 +244,7 @@ function uniform(g,connected=false){
  g.add(ellipsoid('scarf knot',[0,-.694,shirtZ(0,-.694)+.031],[.060,.050,.021],M.collar));
  g.add(surface('tied scarf falling panel',30,34,(u,v)=>{const y=mix(-1.42,-.714,v),w=.037+.153*sin(Math.PI*(1-v)*.80);const x=-.028*(1-v)+(2*u-1)*w;return [x,y,shirtZ(x,y)+.023+.014*sin(Math.PI*u)*sin(Math.PI*v)]},M.scarf));
 }
-function makeBust({hair=true,clothes=true,connected=false}={}){
+function makeBust({hair=true,clothes=true,connected=false,eyeStyle='default'}={}){
  const root=new T.Group();root.name=connected?'Manju | connected head and neck':'Manju | neutral 3D';const nx=150,ny=connected?140:100;
  const L=connected?neckLoops(headPoint):null;
  const face=surface('head',nx,ny,connected?(u,v)=>connectedHeadPoint(u,v,headPoint,L):headPoint,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));const data=[];
@@ -257,7 +258,7 @@ function makeBust({hair=true,clothes=true,connected=false}={}){
  for(const side of [-1,1])for(let i=0;i<3;i++){const x=side*(.197+i*.017),y=.236+.011*i;
  root.add(path('cheek hatch',[[x-.003,y-.012,skinZ(x-.003,y-.012)+.002],[x+.004,y+.01,skinZ(x+.004,y+.01)+.002]],.0009,flat(0xc9928a)));}
 
- eye(root,-1,connected);eye(root,1,connected);
+ eye(root,-1,connected,eyeStyle);eye(root,1,connected,eyeStyle);
  const ray=new T.Raycaster();
  function actualSkinZ(x,y){
   if(!connected||y>.235)return skinZ(x,y);
