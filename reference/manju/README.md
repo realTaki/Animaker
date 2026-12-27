@@ -107,3 +107,10 @@ has 72 independently rendered 5° poses, not interpolated input images.
 `base/neutral-study/` provides generic object-space primitives;
 `reference/manju/` owns this character and its settings;
 `scratch/manju-study/` describes the adapter boundary for future characters.
+
+### Fixed front-collar hair fit
+
+For the optional source-verified distal long-lock correction and its exact
+ordinary asset checks, see [front-lock-shape.md](front-lock-shape.md). This
+role edit preserves the R77 head/expressions and documents remaining
+transition contacts separately from the repaired free ends and cloth.
