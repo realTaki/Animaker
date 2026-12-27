@@ -1,20 +1,19 @@
 import * as T from 'three';
-import {buildHeadStudy} from '../model/head';
-import {physicalExpressionHead,setWillowJoy,setWillowBlink,setWillowClosedSmile} from '../model/expression';
+import {buildAuthoredHead,authoredLowCage} from '../model/authored-head';
+import {setWillowJoy,setWillowBlink,setWillowClosedSmile} from '../model/expression';
 import {setWillowCalm} from '../model/calm-gaze';
-import cageTopology from '../profile/head-expression-cage.json';
-const cageVertices=cageTopology.neutral;
 import {buildHair} from '../model/hair';
 import {penPass,illustratedFill} from '../../../base/drawing/illustration';
 async function main(){
  const r=new T.WebGLRenderer({canvas:document.querySelector('canvas')!,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setSize(720,720);r.setClearColor(0xffffff,0);
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-.22,.22,.22,-.22,.01,20);
- const head=await buildHeadStudy(2,true), hair=buildHair();head.add(hair);
+ const head=buildAuthoredHead(), hair=buildHair();head.add(hair);
  // Fixed geometry and surface fills, not an image quad.
  head.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial){const m=illustratedFill(o.material.color,o.name.includes('crown')||o.name.includes('lock')||o.name.includes('fringe')||o.name.includes('solid')?[.91,.88,.80]:[.93,.89,.88]);m.vertexColors=o.material.vertexColors;o.material=m;}});
  scene.add(new T.HemisphereLight(0xffffff,0xe6ccd0,2.0));const lamp=new T.DirectionalLight(0xffffff,1.0);lamp.position.set(2,4,3);scene.add(lamp);
- const cage=new T.Group();
- const cageBody=new T.Mesh(physicalExpressionHead(0).geometry,new T.MeshBasicMaterial({color:0xffdec4,side:T.DoubleSide}));cage.add(cageBody);
+ const cage=new T.Group(),cageTopology=authoredLowCage(),cageVertices=cageTopology.vertices;
+ const body=new T.BufferGeometry();body.setAttribute('position',new T.Float32BufferAttribute(cageVertices.flat(),3));body.setIndex(cageTopology.faces.flatMap(f=>f.slice(1,-1).flatMap((_,i)=>[f[0],f[i+1],f[i+2]])));body.computeVertexNormals();
+ const cageBody=new T.Mesh(body,new T.MeshBasicMaterial({color:0xffdec4,side:T.DoubleSide}));cage.add(cageBody);
  const segments:number[]=[],seen=new Set<string>();for(const f of cageTopology.faces)for(let i=0;i<f.length;i++){
   const a=f[i],b=f[(i+1)%f.length],key=[a,b].sort((a,b)=>a-b).join(',');if(seen.has(key))continue;seen.add(key);
   segments.push(...cageVertices[a],...cageVertices[b]);

@@ -1,6 +1,7 @@
 import * as T from 'three';
 import {Patterns,smooth} from '../../../base/garments/pattern';
-import {buildHeadStudy,neutralHead} from './head';
+import {neutralHead} from './head';
+import {buildAuthoredHead} from './authored-head';
 import {type Chain} from '../pose/rig';
 import {buildHair} from './hair';
 import {willowHeadProportion} from '../profile/proportions';
@@ -43,7 +44,7 @@ export type HairChain={chain:Chain;label:string;front:boolean;stations:number[];
 /** Derive armature centers from the actual real closed-ribbon rings rather than
  * a different approximation of the authored curve. The upper comb stays on Head. */
 export async function createHeadAssembly(headScale=willowHeadProportion.headScale){
- const head=await buildHeadStudy(2,true);head.add(buildHair(neutralHead(2)));head.updateMatrixWorld(true);
+ const head=buildAuthoredHead();head.add(buildHair(neutralHead(2)));head.updateMatrixWorld(true);
  const facts:HairChain[]=[];
  head.traverse(o=>{
   if(!(o instanceof T.Mesh)||!(/^(Long side curl|Back curling curtain|Front cheek lock|Front drape lock|Inner layered lock).* solid$/.test(o.name)))return;

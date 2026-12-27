@@ -9,7 +9,7 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:hair-pose-manifest",
+    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:hair-pose-manifest && npm run test:authoring",
     "build": "node tools/web/willow-build.mjs",
     "export:glb": "node tools/web/willow-build.mjs --willow-export",
     "willow:build": "node tools/web/willow-build.mjs",
@@ -36,7 +36,8 @@
     "jaw:verify": "npm run export:glb && node tools/web/check-hair-export.mjs && node tools/web/check-jaw-export.mjs",
     "calm:verify": "npm run export:glb && node tools/web/check-calm-export.mjs",
     "ear:verify": "npm run hair:verify && node tools/web/check-ear-export.mjs",
-    "ear:art-verify": "npm run export:glb && node tools/web/check-ear-art-export.mjs"
+    "ear:art-verify": "npm run export:glb && node tools/web/check-ear-art-export.mjs",
+    "test:authoring": "node tools/web/check-authored-head.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
