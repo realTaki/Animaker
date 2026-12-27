@@ -183,6 +183,25 @@ function lockFrames(stations,hint,frame){
   prior={...s,side,normal:n};return prior;
  });
 }
+/** Compatibility frames for a parameter-sampled elliptical strip. Reuse
+ * the validated centripetal guide, dense reversal guard and the same RMF
+ * as taperedLock; keep legacy global-X as the initial side where defined.
+ * Two distinct endpoints imply a straight guide. A parallel hint selects
+ * the least aligned coordinate axis once, not on every row. */
+export function legacyStrandFrames(path,samples=32){
+ if(!Array.isArray(path)||path.length<2||path.length>33||!Array.from(path).every(lockTriplet))lockError('legacy strand path requires 2–33 finite XYZ anchors');
+ if(!Number.isInteger(samples)||samples<4||samples>256)lockError('samples must be an integer in [4,256]');
+ if(new Set(path.map(p=>p.join(','))).size!==path.length)lockError('coincident legacy strand anchors');
+ const points=path.length===2?[path[0],V(path[0]).lerp(V(path[1]),.5).toArray(),path[1]]:path;
+ const guide={kind:'centripetal-catmull-rom',points},dense=lockStations(guide,samples);
+ if(dense.minDenseTangentDot<0)lockError('abrupt dense guide tangent reversal; correct anchors before lofting');
+ const {at}=lockGuide(guide),stations=Array.from({length:samples+1},(_,i)=>({u:i/samples,t:i/samples,...at(i/samples)})),t=stations[0].tangent;
+ let side=new T.Vector3(1,0,0);side.addScaledVector(t,-side.dot(t));
+ if(side.lengthSq()<1e-12){const axes=[new T.Vector3(1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,0,1)].sort((a,b)=>Math.abs(a.dot(t))-Math.abs(b.dot(t)));side=axes[0];side.addScaledVector(t,-side.dot(t));}
+ side=lockUnit(side,'undefined legacy strand initial side');
+ const hint=side.clone().cross(t).normalize().toArray();
+ return {length:dense.length,sections:lockFrames(stations,hint,'rmf')};
+}
 function lockSection(s,j,arch,back,shape){
  const {halfWidth:w,thickness:h}=s;
  if(shape==='ellipse'){
