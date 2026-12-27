@@ -5,7 +5,7 @@ import {makeExplicitBust} from '../../reference/manju/direct-mesh.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
 const hash=a=>createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
 let sameTopology;
-for(const shape of ['seed','sculpt']){
+for(const shape of ['seed','sculpt','relaxed','dense']){
  const g=makeExplicitBust(shape);g.updateMatrixWorld(true);
  const head=g.children.find(o=>o.name==='head'),p=head.geometry.attributes.position;
  assert.equal(p.count,6865);assert(p.array.every(Number.isFinite));

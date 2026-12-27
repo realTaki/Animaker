@@ -60,3 +60,86 @@ next experiment rather than a claim of identity.
 
 The source clip, original frame pixels and private comparison images are
 not part of this repository.
+
+## Dense angles and independent contour validation
+
+A dense video experiment preserves the direct authored L2 geometry as
+baseline, fixes the previously estimated common physical tilt and scale,
+and estimates only the camera yaw and framing inside bounded temporal
+segments. The source video is an AI-generated observation, not evidence of
+a single consistent 3D ground truth. From 240 frames, 123 were candidates,
+116 accepted the camera checks and 7 were rejected. A discontinuous section
+is omitted. There are 23 occupied 10-degree angle bins, not perfect 360°
+coverage (e.g. +10° through +70° are not sufficiently observed). Select 32
+representative observations: 22 in 15 training bins, 10 in 8 disjoint
+held-out bins. Adjacent duplicates do not inflate angle weight. No unobserved
+source is synthesized or mirrored. The separate hair clip is not used in
+the contour fit because its head pose cannot yet be cross-calibrated
+reliably.
+
+Six low-ring controls directly sculpt the existing L2 surface. Deltas are
+propagated via the sparse Catmull-Clark linear map and restricted to the
+lower skin surface, dying out before the eyes. No changes to structure,
+view-dependent reshaping or image warping. The source image and the
+actual rendered visible skin are compared in identical frozen camera
+framing. Equal-angle-bin-weighted actual PNG lower edge MAE:
+
+| Evaluation (only visible lower skin) | Original direct mesh | Dense edit |
+|---|---:|---:|
+| 22 fitting views (15 bins) | 3.141% H | 2.773% H |
+| 10 withheld views (8 bins) | 3.479% H | 3.039% H |
+
+Analytical mesh envelope agreement, a distinct metric, improves on fit
+(2.808% to 2.521% H) and held-out (3.062% to 2.735% H). A few individual views
+are worse, particularly around one side, and posterior jaw/neck residuals
+remain large. This is modest lower surface improvement, not matching the
+identity, upper features or hair. The optional dense state retains the
+updated coarse control cage and explicit authored refined coordinates.
+The three other states are unchanged.
+
+## Constrained surface tangent relaxation
+
+On the original direct L2 CAD-like mesh (not a new topology), a tangential
+smoothing step preserves the actual original surface by nearest-triangle
+reprojection. Locked vertices are the semantic landmarks, boundaries, high
+curvature sites and supporting silhouette edges of eight observed views.
+Of 6,865 vertices, 1,489 are locked, 5,376 can move. Two accepted steps:
+5th percentile minimum triangle angle 13.656° to 13.781°, triangles below
+10° 246 to 235 (15 recovered, four new low-angle), 95th percentile aspect
+4.102 to 4.070; area CV slightly worse 0.41118 to 0.41341. Zero new
+degenerate or flipped faces, zero non-manifold edges, only 96 expected
+open neck-base edges. Analytical tested silhouettes did not move; actual
+rendered skin envelope mean moved about 0.0033% H over 8 cameras, maximum
+two pixels (0.554% H). Maximum vertex movement 0.00408 H. It is a modest
+optional mesh-quality operation, not improvement of facial resemblance.
+
+The opaque topology viewer uses real depth testing and no back-side
+feature overlays, showing the actual 408 quads and 24 crown triangles at
+L0, 1,704 quads at L1 and 13,632 triangles at L2. The relaxation viewer
+highlights real identical triangle indices, showing which skinny faces
+recover and which remain. The horizontal cage does not provide genuine
+semantic eye or lip edge loops or orbital holes; a future facial local
+topology experiment is distinct from this calibrated lower-surface edit.
+
+## Reproduce dense and optional relaxation checks
+
+Python requires NumPy, SciPy, Pillow, Playwright and a working local
+Chromium; the input decoder requires FFmpeg. Set CHROMIUM_PATH for an
+explicit Chromium binary if the Playwright default is not installed.
+All outputs below are local/private, not source media in Git.
+
+    node tools/manju/export-direct.mjs /private/assets
+    python tools/manju/calibrate-dense.py /private/assets/sculpt-skin.obj /private/bare.mp4 /private/fit/fit-report.json /private/dense-camera
+    python tools/manju/fit-dense-neck.py reference/manju/head-neck-direct.json /private/assets/sculpt-vertices.f32 /private/bare.mp4 /private/dense-camera/dense-cameras.json /private/dense-fit --evals 18
+    python tools/manju/relax-direct.py /private/assets/sculpt-skin.obj reference/manju/head-neck-direct.json /private/fit/fit-report.json /private/relax
+    python -B -m unittest discover -s base/fitting -p 'test_*.py'
+    node tools/manju/check-direct.mjs
+    node tools/manju/build-calibrated.mjs
+    python tools/manju/capture-dense.py /private/bare.mp4 /private/dense-camera/dense-cameras.json /private/dense-preview
+    python tools/manju/capture-relax.py /private/fit/fit-report.json /private/relax-preview
+    node tools/manju/build-topology.mjs
+    python tools/manju/capture-topology.py /private/topology-preview
+
+The packed mesh coordinate assets in this repo are the tested results;
+local reruns emit separate consumable arrays. No source pixels, video or
+reference artwork are committed.

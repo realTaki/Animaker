@@ -8,7 +8,7 @@ globalThis.FileReader=class{
 };
 const out=process.argv[2];if(!out)throw Error('Usage: export-direct.mjs OUTPUT_DIRECTORY');await mkdir(out,{recursive:true});const report={};
 const hash=a=>createHash('sha256').update(Buffer.from(a.buffer,a.byteOffset,a.byteLength)).digest('hex');
-for(const kind of ['seed','sculpt']){
+for(const kind of ['seed','sculpt','relaxed','dense']){
  const root=makeExplicitBust(kind,{clothes:false}),head=root.children.find(o=>o.name==='head'),p=head.geometry.attributes.position.array,ix=head.geometry.index.array;
  const scene=new T.Scene();scene.add(root);const glb=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:true});
  let back;const loaded=await new GLTFLoader().parseAsync(glb,'');loaded.scene.traverse(o=>{if(o.name==='head')back=o});assert(back);assert.deepEqual(back.geometry.attributes.position.array,p);assert.deepEqual(back.geometry.index.array,ix);

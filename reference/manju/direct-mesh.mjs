@@ -4,7 +4,10 @@ import {subdivideMesh} from '../../base/neutral-study/subdivide-quad.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
 import seed from './head-neck-coarse-seed.json' with {type:'json'};
 import sculpt from './head-neck-direct.json' with {type:'json'};
+import dense from './head-neck-dense.json' with {type:'json'};
 import {REFINED_POSITIONS} from './refined-positions.mjs';
+import {DENSE_POSITIONS} from './dense-position.mjs';
+import {RELAXED_POSITIONS} from './relaxed-position.mjs';
 const sat=x=>Math.max(0,Math.min(1,x)),ga=(x,y,a,b,s,t)=>Math.exp(-.5*(((x-a)/s)**2+((y-b)/t)**2));
 function pigment(x,y,z){
  const a=Math.atan2(x,z+.025),q=Math.cos(a);
@@ -17,7 +20,7 @@ function pigment(x,y,z){
 }
 export function explicitGeometry(mesh,level=2,refinedKey=null){
  let data=mesh;for(let i=0;i<level;i++)data=subdivideMesh(data);
- if(level===2&&refinedKey){const bytes=Uint8Array.from(atob(REFINED_POSITIONS[refinedKey]),c=>c.charCodeAt(0));const v=new DataView(bytes.buffer);if(bytes.length!==data.vertices.length*12)throw Error('Refined vertex topology mismatch');data={faces:data.faces,vertices:data.vertices.map((_,i)=>[v.getFloat32(i*12,true),v.getFloat32(i*12+4,true),v.getFloat32(i*12+8,true)])};}
+ if(level===2&&refinedKey){const bytes=Uint8Array.from(atob(refinedKey==='dense'?DENSE_POSITIONS:refinedKey==='relaxed'?RELAXED_POSITIONS:REFINED_POSITIONS[refinedKey]),c=>c.charCodeAt(0));const v=new DataView(bytes.buffer);if(bytes.length!==data.vertices.length*12)throw Error('Refined vertex topology mismatch');data={faces:data.faces,vertices:data.vertices.map((_,i)=>[v.getFloat32(i*12,true),v.getFloat32(i*12+4,true),v.getFloat32(i*12+8,true)])};}
  const pos=data.vertices.flat(),ix=[],colors=[];
  for(const p of data.vertices){const c=pigment(...p);colors.push(c.r,c.g,c.b)}
  for(const f of data.faces)for(let j=1;j<f.length-1;j++)ix.push(f[0],f[j],f[j+1]);
@@ -27,7 +30,7 @@ export function explicitGeometry(mesh,level=2,refinedKey=null){
 export function makeExplicitBust(kind='sculpt',{clothes=true}={}){
  const root=makeBust({shape:'sculpt',hair:false,clothes,connected:true});
  const old=root.children.find(o=>o.name==='head'),oldOutline=root.children.find(o=>o.name==='head / silhouette');
- const g=explicitGeometry(kind==='seed'?seed:sculpt,2,kind==='seed'?'seed':'direct');
+ const g=explicitGeometry(kind==='seed'?seed:kind==='dense'?dense:sculpt,2,kind==='seed'?'seed':kind==='relaxed'?'relaxed':kind==='dense'?'dense':'direct');
  const name='head';
  const obj=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));obj.name=name;obj.userData.region='head-neck';
  const outline=g.clone(),v=outline.attributes.position,n=outline.attributes.normal;
