@@ -6,10 +6,15 @@ A **Q** is a substantive falsifiable research question. An **e** is a formal con
 
 | Question | Focus | Current status |
 |---|---|---|
-| [Q1](Q1/README.md) | Reference coherence, camera observability, coherent style groups and bidirectional coarse-3D reprojection for detecting inconsistent AI inputs | e1 complete, including false acceptance; e2 prospective replication in progress; e3 accessory-coherence study preregistered/in progress |
+| [Q1](Q1/README.md) | Camera/pose/reference viewing geometry and bidirectional coarse-3D reprojection | e1 complete, including false acceptance; e2 independently verified limited replication with trade-off |
 | [Q2](Q2/README.md) | Recoverable semantically editable 3D head geometry | e1 mixed/rejected whole-shape baselines; e2 scoped thin-component positives; e3 iris rejection; e4 original synthetic identifiability test under review |
-| [Q3](Q3/README.md) | Hair geometry, topology and joint layer constraints | e1 scoped row-fit success, branch rejected; e2 radial-domain rejection; e3 controlled clearance under independent review |
+| [Q3](Q3/README.md) | Hair geometry, topology and joint layer constraints | e1 scoped row-fit success, branch rejected; e2 radial-domain rejection; e3 independently verified scoped synthetic clearance pass |
 | [Q4](Q4/README.md) | End-to-end quality, editability and efficiency on separate concepts | Planned; no final controlled benchmark yet |
+| [Q5](Q5/README.md) | Local semantic detail inconsistency, chirality, count/topology and visibility | e1 initial controlled negative, pending independent review (original frozen label Q1/e3) |
+| [Q6](Q6/README.md) | Coherent style drift and selecting mutually consistent reference clusters | Planned; no e until protocol is frozen |
+| [Q7](Q7/README.md) | Skill/prompt alone versus additional dedicated algorithms/tools on the same underlying agent | Planned; no e until controlled protocol is frozen |
+
+**Cross-cutting agent robustness.** Identify and localize a perturbation, separate viewing geometry, local semantic details and coherent style shifts, and correct only when observations support the correction. Compare against clean inputs and quantify actual geometry/semantic outcomes and time/compute, false positives/false corrections, false rejects and decision coverage. Preserve uncertain/occluded cases and request another informative view or abstain when multiple physical explanations remain. A locally convincing image, larger face count or a lower fit residual is not robustness by itself.
 
 **Status vocabulary:** Planned = no frozen controlled protocol. Preregistered/in progress = locked methods and split, not a result. Completed = controlled result exists; distinguish whether stated gates passed, failed, or passed only for a limited component. Rejected = candidate failed its own gate and is not promoted. Pending independent review is not an accepted result. Technical improvements do not establish whole-head/hair artistic acceptance.
 

@@ -1,0 +1,11 @@
+# Q7 — When do agent skills/prompts suffice, and when do specialized algorithms add value?
+
+**Question.** Which alignment, diagnosis and correction capabilities can a strong agent obtain through structured skills and prompting alone, and which require dedicated algorithms or specialized tools to add measurable value?
+
+**Hypothesis.** Clear source/camera conventions, semantic correspondence, visual comparisons, explicit uncertainty and physical acceptance rules may substantially improve the same agent's consistency without new hard-coded fitting algorithms. Specialized tools may further improve reproducibility, quantitative diagnostics, editability, or computational efficiency. The gain may depend on task type and ambiguity; do not assume more algorithms always win or that prompting alone solves every task.
+
+**Potential controlled study.** Use the same underlying agent model/tier, task/role-neutral observations and authorized identical reference inputs. Compare plain agent, the same agent with structured canonical skill/prompt, and skill plus specialized tools. Freeze protocols and compute/accounting, keep task identities and held cases fixed, distinguish tool availability from model reasoning, track all failures and abstentions, and repeat across independent perturbation types. Separate clean alignment from intentionally corrupted inputs. Do not compare model tiers as if they were skill/tool differences.
+
+**Metrics.** Correct camera/semantic alignment relative to known controlled truth, conflict detection/localization, correct geometry and false corrections, false acceptance/rejection and abstention coverage, actual tool/agent time, token and compute expenditure, human intervention and edit steps. Assess incremental benefit versus matched compute and clean baseline. A plausible image or successful isolated numeric gate is not a whole modeling success.
+
+**Status:** planned Q only. No e, frozen protocol, measured benefit, or additional execution authorized by this note. Distinct from [Q4](../Q4/README.md): Q4 concerns eventual end-to-end quality on separate original concepts; Q7 isolates the causal contribution of skills/prompting vs dedicated algorithmic tooling.
