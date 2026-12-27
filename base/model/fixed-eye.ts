@@ -6,7 +6,7 @@ import {BufferGeometry,Color,DataTexture,RGBAFormat,LinearFilter,DoubleSide,Floa
  * surface. Every parameter is in this character's physical rest coordinates.
  * The visible opening is a curved almond, with a closed solid behind it and
  * raised, joined upper/lower rims. No camera matrix controls any feature. */
-export type FixedEyeSpec={irisBrush?:IrisBrush;restUpperPose?:number;temporalLidRest?:{start:number;end:number;pose:number};closedLash?:{middleMm:number;outerMm:number;tailScale:number;tailRiseMm:number};lowerRimBrush?:number[];lowerLidInk?:number;blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];lowerLashes?:number[][];floor:number;ceiling:number}};
+export type FixedEyeSpec={irisBrush?:IrisBrush;restUpperPose?:number;temporalLidRest?:{start:number;end:number;pose:number};closedLash?:{middleMm:number;outerMm:number;tailScale:number;tailRiseMm:number};lowerRimBrush?:number[];lowerLidInk?:number;lowerLashInk?:number;blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];lowerLashes?:number[][];floor:number;ceiling:number}};
 export type FrontSkin=(x:number,y:number)=>number;
 export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalDepth:(x:number,y:number,z:number)=>number=()=>0){
  const plain:FrontSkin=(x,y)=>{const z=naturalFront(x,y);return z-orbitalDepth(x,y,z);};
@@ -63,6 +63,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  const scleraLeft=makeSclera("L"),scleraRight=s.irisBrush?.headAlignedGlints?makeSclera("R"):scleraLeft;
  const backShell=new MeshBasicMaterial({color:0x7b5351,side:DoubleSide});
  const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:s.lowerLidInk===undefined?new Color(.25,.17,.18):s.lowerLidInk,side:DoubleSide});
+ const lowerLashInk=s.lowerLashInk===undefined?lowerInk:new MeshBasicMaterial({color:s.lowerLashInk,side:DoubleSide});
  function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}if(side<0)for(let k=0;k<tri.length;k+=3)[tri[k+1],tri[k+2]]=[tri[k+2],tri[k+1]];const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
  function brushPoly(points:number[][],side:number){assertSimpleBrush(points);const outline=points.map(([t,v])=>new Vector2(s.nasal+t*w,artY(v)));const faces=ShapeUtils.triangulateShape(outline,[]),xyz:number[]=[];
   const V=(v:Vector2)=>{const dz=v.x>s.temporal&&s.lashMaxDepthSlope!==undefined?Math.max(support(v.x,v.y),support(s.temporal,v.y)-(v.x-s.temporal)*s.lashMaxDepthSlope):support(v.x,v.y);return[side*v.x,v.y,dz+.00085];};
@@ -124,7 +125,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
     const x=x0+w*run*f+.20*w*run*f*(1-f)+nib*nx;
     const y=y0+w*.005-w*drop*f+nib*ny;
     return [side*x,y,support(x,y)+.00068];
-   },lowerInk,side);
+   },lowerLashInk,side);
    if(seam)shapeKeys(pen,(x,y,z,q)=>{const ax=Math.abs(x),ny=lowerY(ax,y,q);return[x,ny,lidZ(ax,ny,.00078)];});
   }
   if(s.art){brushPoly(s.art.ink,side);const a=s.art;grid('Fine raised lid crease',48,2,(u,v)=>{const t=.10+.74*u,x=s.nasal+t*w,y=artY(sample(a.crease,t))+(v-.5)*.00057*Math.sin(Math.PI*u);return[side*x,y,support(x,y)+.0007];},lowerInk,side);}

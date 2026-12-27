@@ -81,3 +81,19 @@ narrow shade under the rim; it does not replace the lower white, darken the
 pupil, change occlusion, or simulate a moving scene shadow. On Pilot, using
 normalized iris height alone put the previous shade threshold above nearly
 the entire visible temporal white.
+
+### Sparse lower eyelash strokes
+
+Three short physical strokes stay separate from the lower waterline. Their
+positions, lengths, nib sizes and pigment are role data. The exported strokes
+follow the three ordinary blink shapes of the adjacent lid; they do not use a
+screen-space stroke or a special depth mode. Strong outlines around the whole
+eye are not a substitute for these separated marks.
+
+To check a fresh asset, add `--lower-ink` to the `check-optic-contact.py`
+command above. The opt-in gate finds **every** same-side lower lash; it checks
+each against the lower cap and cornea and fails if the requested ink is
+missing. In this profile both left and right passed at 19 blink samples,
+with 228 lower-stroke/other-surface pairs checked. This checks strict triangle
+crossings, not whether every pen is seen in every view. Ordinary depth-tested
+front and three-quarter renders were inspected separately.
