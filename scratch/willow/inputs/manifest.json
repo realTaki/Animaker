@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "role": "willow",
-  "scope": "private final-evaluation concept reference inputs; not known 3D truth or global method tuning set",
+  "scope": "private final-evaluation concept references: separately generated modeling inputs plus a source-only seed still; not known 3D truth or global method tuning set",
   "assets": [
     {
       "path": "design/concept-seed-from-film.png",
-      "kind": "source-derived-frame-reference",
-      "source": "design/original-source-film.mp4",
+      "kind": "source-provenance-still",
+      "source": "https://x.com/nbykos/status/2133852341086699979",
       "original_filename": "f-0.10.png",
       "original_sha256": "499cd1b807d2fdb09b68160623e9470d3deb4de36a5c8b9d3234d52a5c0daeb3",
       "coverage": "Early shot, nominal 0.10s; pose/angle not calibrated",
-      "notes": "Existing resized 400×499 still from original film, not a standalone designer drawing.",
+      "notes": "Existing resized 400×499 still from the historical film. Optional design provenance and generation seed only; not a formal modeling observation or standalone designer drawing.",
       "image": {
         "width": 400,
         "height": 499,
@@ -18,7 +18,8 @@
       },
       "transform": "existing image copied byte-for-byte",
       "sha256": "499cd1b807d2fdb09b68160623e9470d3deb4de36a5c8b9d3234d52a5c0daeb3",
-      "bytes": 396881
+      "bytes": 396881,
+      "usage": "design-provenance-only"
     },
     {
       "path": "design/generated-front-concept.png",
@@ -36,32 +37,6 @@
       "transform": "Independent generated image copied byte-for-byte",
       "sha256": "0e1a98926bd80937f505ad865d152442638e05d436b7149ef412438390ae6a57",
       "bytes": 2329854
-    },
-    {
-      "path": "design/original-source-film.mp4",
-      "kind": "original-public-source-video",
-      "source": "https://x.com/nbykos/status/2133852341086699979",
-      "original_filename": "nbykos_2133852341086699979.mp4",
-      "original_sha256": "fbf19ecae49be325b1b3d6259873cf6fc9f1f04730017aff52a3b0f799ed7a23",
-      "coverage": "Original moving/posing character scene, not a calibrated rotation.",
-      "notes": "Original target film supplied for research; model/artist geometry is unknown.",
-      "transform": "video stream copied without audio; every decoded frame unchanged",
-      "decoded_frame_verification": {
-        "frame_count": 361,
-        "ordered_decoded_frame_md5_sha256": "ab1685d9431c48e668b79c53f12c4209969d1777d1bddb0b95e3c1251c925c4c"
-      },
-      "video": {
-        "codec_name": "h264",
-        "codec_type": "video",
-        "width": 1288,
-        "height": 1608,
-        "r_frame_rate": "24/1",
-        "duration": "15.041667",
-        "nb_frames": "361",
-        "container_duration_seconds": "15.041667"
-      },
-      "sha256": "f0d5dcf5d4ac22fa48fe4d152e9a2390c2ba5b07f0a73590046889329185ce45",
-      "bytes": 14566644
     },
     {
       "path": "topology/generated-face-and-hair-flow.png",
@@ -382,7 +357,7 @@
     }
   ],
   "missing_or_unresolved": {
-    "independent_original_static_concept": "No independent artist-authored static design located. Original film, directly selected source seed, and new independently generated front concept present.",
+    "independent_original_static_concept": "No independent artist-authored static design located. The historical film is linked as design inspiration only; its optional source seed still and the separately generated front concept remain present.",
     "full_body_four_view_coverage": "Prior GPT inferred four-view has front/oblique/profile/back, not independent opposite profile; two new Gemini alternative sheets depict front, both nominal profiles and back. All are generated, with differing style/proportions and possible chirality/visibility inconsistencies; none is a calibrated camera or confirmed same-shape multiview.",
     "head_with_hair_turntable": "Present as actual decoded frames [239,479) of the supplied Gemini source; approximate directional coverage including both profiles and rear, with local style/camera ambiguity and occasional hair crop.",
     "head_bald_turntable": "Present as actual decoded frames [0,239) of the supplied Gemini source; approximate directional coverage including both profiles and rear, but not calibrated rigid 3D truth.",
@@ -395,5 +370,38 @@
   "archive_root": "scratch/willow/inputs",
   "historical_role_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
   "historical_role_tree": "5519bff5e658556362b623d080708a61af032ce3",
-  "path_resolution": "Every assets[].path is relative to this manifest directory; source and original filenames preserve provenance, not live paths."
+  "path_resolution": "Every assets[].path is relative to this manifest directory; design_inspiration.archived_git identifies historical private provenance rather than a live input path. Source and original filenames preserve provenance, not live paths.",
+  "design_inspiration": {
+    "kind": "historical-design-inspiration",
+    "source": "https://x.com/nbykos/status/2133852341086699979",
+    "original_filename": "nbykos_2133852341086699979.mp4",
+    "original_sha256": "fbf19ecae49be325b1b3d6259873cf6fc9f1f04730017aff52a3b0f799ed7a23",
+    "coverage": "Original moving/posing character scene, not a calibrated rotation.",
+    "notes": "Design inspiration and provenance only. The film is not an input to the current modeling/evaluation pipeline. Current inputs are separately generated design/reference images and the Gemini turntable.",
+    "transform": "video stream copied without audio; every decoded frame unchanged",
+    "decoded_frame_verification": {
+      "frame_count": 361,
+      "ordered_decoded_frame_md5_sha256": "ab1685d9431c48e668b79c53f12c4209969d1777d1bddb0b95e3c1251c925c4c"
+    },
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1288,
+      "height": 1608,
+      "r_frame_rate": "24/1",
+      "duration": "15.041667",
+      "nb_frames": "361",
+      "container_duration_seconds": "15.041667"
+    },
+    "sha256": "f0d5dcf5d4ac22fa48fe4d152e9a2390c2ba5b07f0a73590046889329185ce45",
+    "bytes": 14566644,
+    "source_creator": "@nbykos",
+    "generation": "Kling AI (creator-generated film; identified by the project owner)",
+    "archived_git": {
+      "commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
+      "path": "inputs/design/original-source-film.mp4",
+      "blob": "7108cdaf8404cc314f73a6356815c96987a8ba59",
+      "scope": "Historical private silent archive only; not a current file or required modeling input."
+    }
+  }
 }
