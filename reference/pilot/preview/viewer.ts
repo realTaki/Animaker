@@ -1,3 +1,4 @@
+import {reseatNasalInk} from '../model/nasal-rest';
 import {removeWitnessInk} from '../model/oral-rest';
 import {paintEarMaterial} from '../drawing/ear-paint';
 import {bindNape,napeProgram} from '../drawing/nape-field';
@@ -71,7 +72,7 @@ async function start() {
         for(const i of changed)a.array[i]=rest[i]+q*delta[i];a.needsUpdate=true;}};
     }
     function geometryMode(n:number){orbitControl=n===2?2:n===1?1:0;painted.face.staticStudy.value=orbitControl;
-      if(n===2&&!eyeStudy){eyeStudy=pilotFixedEyes();const physical=eyeStudy.carve(surface,pilotFaceSkin);socket=editable?combinedPilotHead(physical):physical;if(editable){removeWitnessInk(eyeStudy.group);bindNape(socket,true);applyLip=prepareLip(socket);}else applyLip=prepareLip(socket);// Authoring positions are inverse-bind coordinates. Parenting on
+      if(n===2&&!eyeStudy){eyeStudy=pilotFixedEyes();const physical=eyeStudy.carve(surface,pilotFaceSkin);socket=editable?combinedPilotHead(physical):physical;if(editable){reseatNasalInk(eyeStudy.group,socket);removeWitnessInk(eyeStudy.group);bindNape(socket,true);applyLip=prepareLip(socket);}else applyLip=prepareLip(socket);// Authoring positions are inverse-bind coordinates. Parenting on
        // the currently scaled skull with attach() would cancel the character's
        // 1.12 head scale, shifting the globes down and under the real sockets.
        bindRigidPart(eyeStudy.group,mesh,painted.parts.head as T.Bone);}

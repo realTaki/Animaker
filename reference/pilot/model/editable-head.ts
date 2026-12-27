@@ -1,3 +1,4 @@
+import {nasalOffset,nasalRestPoint,markNasalRest} from './nasal-rest';
 import {authoredMalar} from './malar-rest';
 import {fittedOralCage,oralRestPoint,paintIntegralLips} from './oral-rest';
 import {nosePlane} from './nasal-plane';
@@ -26,14 +27,15 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  // Transfer material/binding from the unedited witness. Only the sculpt and
  // its identically seated absolute mouth target use the edited rest.
  const cheeks={...fitted,vertices:fitted.vertices.map(authoredMalar)};
- const oralRest={...cheeks,vertices:fittedOralCage(cheeks.vertices,cage.loops['Oral.seam'])};
+ const oralRest={...cheeks,vertices:fittedOralCage(cheeks.vertices,cage.loops['Oral.seam']).map(nasalRestPoint)};
  const ears=extractTriangles(source,earTri),{geometry:g,vertices:v,quads,realMeshEdgeLoops,regions}=evaluateCage(oralRest,level);
+ const preNasal=markNasalRest(g,v,controlField(cage,level,cage.vertices.map((_,i)=>nasalOffset(i))));
  const lipDelta=new Map<number,number[]>(),group=cage.loops['Oral.seam'],mouth=profile.mouthTopology,h=mouth.radiusXmm*.001*.8515625,cy=1.4345+.038;
  for(let j=1;j<group.length;j++)for(let k=0;k<group[j].length;k++){
   const id=group[j][k],x=cage.vertices[id][0],night=cy-.00101*Math.min(1,(x/h)**2),orig=cage.vertices[group[0][k]];
   const lower=T.MathUtils.smoothstep(night-orig[1],-.002,.002),w=1-T.MathUtils.smoothstep(Math.abs(x)/h,.72,1.);
   lipDelta.set(id,[0,-mouth.editableMaximumOpeningMm*.001*lower*w*[0,.08,.26,.52,.94,1.,.94][j],0]);}
- const open=evaluateCage({...cheeks,vertices:cheeks.vertices.map(oralRestPoint)},level,lipDelta),mk=open.geometry.getAttribute('position') as T.BufferAttribute;mk.name='Lips_part';g.morphAttributes.position=[mk];g.morphAttributes.normal=[open.geometry.getAttribute('normal')];
+ const open=evaluateCage({...cheeks,vertices:cheeks.vertices.map(oralRestPoint).map(nasalRestPoint)},level,lipDelta),mk=open.geometry.getAttribute('position') as T.BufferAttribute;mk.name='Lips_part';g.morphAttributes.position=[mk];g.morphAttributes.normal=[open.geometry.getAttribute('normal')];
  const locate=surfaceTransfer(source,(i,l)=>l.getAttribute('uv').getX(i)<200);
  const integral=!!realMeshEdgeLoops['Auricle.L'];
  // Integrated ear pigment belongs to its own cartilage chart. Copying a
@@ -59,7 +61,7 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
   }else if(key==='color'){
    // Intrinsic local colour on the actual indexed nasal surface. No decal,
    // alpha sort, turning logic or view-specific substitute for the nose.
-   const color=link.sample(key),mult=nosePlane(v[i][0],v[i][1],v[i][2]);
+   const color=link.sample(key),mult=nosePlane(preNasal[i][0],preNasal[i][1],preNasal[i][2]);
    c.values.push(color[0]*mult[0],color[1]*mult[1],color[2]*mult[2],...color.slice(3));
   }else if(aur[i]&&key==='uv'){c.values.push(299+(v[i][2]-form.ear.center[2])*1000,(v[i][1]-.038)*1000);}
   else c.values.push(...link.sample(key));}}

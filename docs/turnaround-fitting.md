@@ -344,3 +344,39 @@ Actual GLB affected face: 714 vertices / 1,604 triangles. Nine sampled
 Lips_part levels: zero new degeneracy and zero local strict self-crossings.
 Changed triangles vs hair, temporal roots, torso/neck and collar: zero
 before/after; this does not assert an intersection-free entire asset.
+
+### R211: fit the physical midface using two different observations
+Pilot's original colour turnaround defines the nose silhouette. Its matching
+artist-drawn normal study suggests roll-off between the bridge and the cheek;
+it is not a scan or a calibrated normal map. The old physical skin produced a
+long central ridge in both interpolated and geometric triangle normals. A
+nine-coefficient, compact rest-space field was fitted to 206 visible front
+skin samples in 124 image bins plus the right profile. It displaced 29
+actual low control points. Keep the 26° oblique out of this fit; move no camera.
+All eye, outer-ear and mouth ring controls **plus their immediate neighbours**
+are pinned. Both neutral and opened-mouth skins get the same rest change. The
+existing short solid nose nib is re-seated on the actual final skin triangles.
+
+Starting with the unedited R204 standard GLB, matching original, normal sheet
+and baseline dressed-0/90.png renders from the author-camera rig:
+```sh
+python -B -m reference.pilot.calibration.render_rest_normals BEFORE.glb PASSES --angles=0,90
+python -B -m reference.pilot.calibration.fit_nasal_rest DESIGN.webp ORIGINAL_NORMAL_STUDY.webp BEFORE.glb reference/pilot/profile/pilot-neutral-quads.json BASELINE_RGB PASSES fitted-rest.json
+python -B -m unittest reference.pilot.calibration.test_nasal_rest
+```
+The numerical fit requires NumPy/SciPy/Pillow; the optional capture uses
+installed Node/Three, Playwright and Chromium (`CHROMIUM_PATH`). In PASSES,
+`0` denotes interpolated view-space normals, `1` derivatives of actual view-
+space triangle coordinates, `2` a depth-tested visible-part ID, `3` ordinary
+GLB PBR. No reference PNGs, hidden pixels, or normal maps ship in the model.
+
+On a common 412px-high head, the held-out 26° visible-skin normal *image*
+error (mean degrees) went 25.99→25.14 for smooth and 26.68→25.78 for
+triangle normals. Direct 90° colour-profile MAE went 8.75→6.74px over 61
+rows, or 1.82→0.82 after separating the existing 7px shared lower-face shift.
+The latter figure is not a whole-head score. Illumination and front-colour
+appearance barely changed. The physical export moved 155 Face vertices/336
+faces, peak 2.49mm. Left/right eye rings (392 points each), ear rings (748
+each), mouth rings (308), all morph deltas and all 1,171 animation channels
+remained identical. Nine sampled mouth poses had no strict intersections or
+new degeneracy in the changed region; nose ink against skin also had zero.
