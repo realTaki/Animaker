@@ -1,10 +1,6 @@
 # Follow-up metadata: internal feature observability, iris-base layer
 
-Same one authorized private HJT known-geometry reference. No new asset,
-source geometry, textures, marker images, camera/shape parameter files
-or private reports included. Game rights and site metadata already
-recorded in the HJT catalog. This is an oracle-assisted controlled
-measurement with oracle marker identities; extraction from arbitrary generated videos remains untested.
+Oracle-marker ablation on Lumine (`10000007`) iris-base components testing whether visible 2D interior correspondences resolve depth and crossing errors.
 
 ## Fixed single ablation
 
@@ -30,8 +26,7 @@ Against the original 2D contour-only shallow cap (negative example):
 - Original real scene/occlusion evaluation: depth MAE 2.6367 -> 0.4465 mm
   (-83.1%); nearest surface mean 0.6942 -> 0.3589 mm.
 - Actual new strict crossings with original other face layers 25/27 ->
-  0/0; candidate internal and mutual strict crossings zero. This
-  is a mesh-local static strict gate, not clearance or expressions.
+  0/0; candidate internal and mutual strict crossings zero. (Static strict crossing check.)
 - However the actual observed held rear regions contain 413 source
   pixels across both independent components; contour-only cap overlaps
   just 9, marker-assisted cap overlaps 0. Marker-assisted cap also

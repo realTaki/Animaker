@@ -1,161 +1,75 @@
-# Topology and deformation
+# Topology and deformation guide
+
+Practical topology, aperture, hair layering, and rigging patterns for stylized anime characters (with brief notes on props/garments).
 
 ## Authoring cage first
 
-Start with volumes visible in the front, both profiles and three-quarters. Use symmetry only where the design supports it. Keep asymmetric fringe and ornaments separate. Mark brow, inner and outer canthus, lid margins, nose base and tip, lip corners, chin, ear root and jaw hinge. The character defines the depths and proportions. Use source-specific proportions with reusable edge-flow patterns.
+Start with major volumes visible in front, profiles, and three-quarters. Use symmetry where appropriate and keep asymmetric bangs/ornaments separate. Anchor key landmarks early: brow, inner/outer canthus, lid margins, nose base/tip, lip corners, chin, ear root, and jaw hinge.
 
-Prefer quads aligned with motion and keep poles away from eyelid folds, mouth corners and critical silhouettes. Edit the broad form first. Add local support only where a lower resolution cannot represent the bend. Pin landmarks, seams and creases during optional edge redistribution. Check foldovers, asymmetry and silhouette changes. Preserve intentional angular features. Keep deterministic correspondence from the source cage to exported triangles, UV splits, weights and morphs.
+- Prefer quads aligned with motion and keep poles away from eyelid folds, mouth corners, and critical silhouettes.
+- Nail broad form first; add local support loops where curvature or deformation requires them.
+- Pin landmarks, seams, and creases during edge relaxation, and check foldovers and silhouette drift after smoothing.
+- Keep deterministic mapping from coarse authoring cage to subdivided/exported triangles, UVs, skin weights, and morphs whenever possible.
 
-## Fit named controls across views
+## Fitting named controls across views
 
-Record source/frame, frozen camera and scale, visible semantic landmark or active contour edge ID, pixel observation, confidence and visibility. Reserve whole angle groups before fitting; omit ambiguous, hidden and reserved rows. Distinguish illustrated strokes from physical boundaries. Keep generated inference separate from observed footage. With a small, indexed rest cage and a verified low-to-evaluated mapping, use [`fit_handle_system`](../../../base/fit/rest_handles.py) for one bounded joint edit: each observation supplies a real (1 or 2) × K projection Jacobian, target-minus-current pixel delta and confidence in (0,1]. Explicit rest-unit bounds and optional linear graph/ridge regularization constrain the edit; balance views, and reject underdetermined or poorly conditioned *data alone*. Provide calibrated camera, visibility and correspondence inputs; assess likeness through actual meshes. Recompute real active contours and export P/I after each bounded step, especially saturating controls; reject collisions and worse reserved views. Exercise one named handle independently, preserve attachments and topology, and inspect actual low wire and clay against the references. Keep the existing single-point fit for its narrower task.
+With a coarse indexed rest cage and known low-to-high mapping, [`fit_handle_system`](../../../base/fit/rest_handles.py) solves a bounded joint edit from 2D projection Jacobians, target deltas, and confidences in `(0, 1]`, with explicit rest-unit bounds and optional graph/ridge regularization. Omit occluded rows, balance views, recompute active contours after each bounded step, and inspect both wireframe and clay against the references.
 
-## Production patterns
+## Production reference patterns
 
-Inspection of one delivered [game outfit](https://hjtstudio.com/gi/10000007) found an open main front-face shell of 1,042 triangles (excluding mouth interior), a separate thin curved eye-region group of 1,430 triangles, and distinct brow/pigment parts. The completed outfit has 17,517 triangles; its unclothed budget, original cage and guide curves are unknown. Nonuniform edge density and its authored normal stream differ from naive geometry normals. Use shared orbital boundaries, shallow supported optical patches and separately inspectable facial controls where appropriate. Preserve a complete original bare support and compare true geometry clay against fixed artistic shading. The developers' [Guilty Gear Xrd GDC talk](https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf) separately describes artistic vertex normals, local lighting and tone thresholds.
+- **Layered open face & custom normals**: Inspecting a delivered game model (Lumine `10000007`) shows an open front-face shell (1,042 T excluding mouth interior), a separate thin curved eye-region group (1,430 T), distinct brow/glint parts, and custom authored vertex normals that differ substantially from naive geometry normals (similar to the artistic normal workflows described in the [Guilty Gear Xrd GDC talk](https://media.gdcvault.com/gdc2015/presentations/Motomura_Junya_GuiltyGearXrd.pdf)).
+- **Parameterized topology & normal transport**: Fixed-topology parametric bases (such as [anime-body](https://github.com/aigamedev916/anime-body/tree/v0.1.0/body_gen)) show fast rest edits (~122 ms on an 84k-triangle mesh) while preserving topology, UVs, weights, and custom normals. Under a smooth locally invertible rest map `F`, transport authored normals via `normalize(J_F^-T n)` and transport relative morphs via `F(v + d) - F(v)`.
+- **Shading & compositing setup patterns**: Production Blender tools such as [Gacha Setup](https://github.com/PaoloESAN/gacha-setup) and [HJT_Shaders](https://github.com/GladiusTyrfing/HJT_Shaders) separate geometry from appearance controls—using semantic face/hair material slots for head-relative face shadow maps, screen-space fringe shadows, eye-through-hair compositing, rim lighting, and outline thickness. In Animaker, verify bare geometry, true contours, and physical occlusion in clay first, then layer stylized shading/compositing controls on top as toggleable passes.
 
-A measured [anime-body v0.1.0 parameterized generation example](https://github.com/aigamedev916/anime-body/tree/v0.1.0/body_gen) produced 84,012 triangles at its nominal T70k preset. A −4 mm jaw parameter edit generated in about 122 ms on the study computer while preserving topology, UV, weights and stored custom normals; separate eyes retained their geometry and mouth morphs updated. This suggests an original fixed-topology editable base with a shared physical deformation field F for rest vertices and rig joints, and mapped relative morphs F(v+d)−F(v), with separate independent export and real expression/attachment validation. For a smooth, locally invertible position map F, transport an authored normal with normalize(J_F⁻ᵀ n); verify finite, orientation-preserving differential and compare against independently recomputed geometric normals. Artistic normal fields may also require separate review after deformation. Use these observations to guide original independently authored assets. Verify source-code and data licenses separately.
+## Core geometry and export checks
 
-### Existing asset setup versus actual geometry
-
-[Gacha Setup](https://github.com/PaoloESAN/gacha-setup) is a GPL-3.0 Blender add-on for configuring existing character assets. The [latest tagged release observed on 2026-12-27](https://github.com/PaoloESAN/gacha-setup/releases/tag/v3.9.6) is v3.9.6; the current [developer documentation](https://gacha-setup.pages.dev/developers/) describes a later v4.0+ API. Its [quickstart](https://gacha-setup.pages.dev/quickstart/) separates import, materials and optional rigging; [utilities](https://gacha-setup.pages.dev/utilities/) describe eye-through-hair compositing/AOVs and hair-to-face render shadows using semantic face/hair material slots. [Character controls](https://gacha-setup.pages.dev/character-settings/) separate lighting, outline, rim, shadow threshold/ramp and secondary physics; [face rigging](https://gacha-setup.pages.dev/rigging/) includes shape-key controls, gaze and eyelid bounds. Hair/clothing motion uses damped tracking. These are documented production patterns.
-
-[HJT_Shaders](https://github.com/GladiusTyrfing/HJT_Shaders#readme) is another GPL-3.0 setup tool for game-derived shader and data reconstruction. The documented profiles for Genshin Impact and Zenless Zone Zero are available as of 2026-12-27; other listed profiles are in development. Its Blender 5.3+ workflow uses a companion importer and online game data. For example, the [ZZZ shading profile](https://github.com/GladiusTyrfing/HJT_Shaders#shader-features) exposes head-relative face shadow maps, screen-space fringe shadows, independent eye/nose drawing, angle-gated translucent fringe (dither or final-render blend), material-ID lighting bands, rim and outline parameters, and UV/vertex-data semantics that are applied at the model-collection level. These demonstrate separate appearance controls; code and game-data rights are distinct.
-
-For Animaker, preserve real geometry and verified part IDs. Compare fixed cameras on white/clay, true contour/depth and physical occlusion first, then change lighting, ink, face-shadow/rim/outline or a separately labelled optional artistic pass. Treat eye-through-fringe compositing separately from physical openings and seating. Keep neutral geometry as the default, use named material roles and scoped rig stages, and test actual gaze/blink and later hair/cloth motion independently in the real export. Apply these patterns with original geometry and code under compatible terms.
-
-## Geometry and export acceptance checks
-
-| Feature | Verification |
+| Feature | What to verify |
 |---|---|
-| Socket loops | Hide the eye and hair. Inspect the bare mesh, named loops, shared boundary indices and a cross-section. Reject a depressed closed sheet or a disconnected lid patch. |
-| Cranial fit | Hold camera, rig rest pose, projection, scale, outline pass and source registration fixed **across both assets**. Score fresh real captures in held-out angular intervals, separating width from centre drift and visible cheek from collar/neck. Compare real rendered silhouettes with the reference. |
-| Eye shape and visibility | Test front, both sides, posterior transition, in-between angles and half-blink. Hide hair. Compare depth/part IDs and the ink/material pass separately. Verify gradual occlusion by the cheek and temple. Reject a recolored sclera sliver, abrupt loss of the far iris or broken mirrored winding. |
-| Portable export | Load the exact GLB in an independent viewer without the project runtime. Articulate the jaw, blink and turn the head while the camera stays still. Verify topology, normals/material side, UV/weights, animation and optional render-layer dependencies. |
+| **Socket loops** | Hide eyes and hair; inspect the bare mesh, loop rings, shared boundaries, and cross-sections so sockets are real openings rather than depressed closed sheets. |
+| **Cranial fit** | Compare baseline and candidate with identical camera/scale/registration; separate width error from center shift and cheek silhouette from neck/collar. |
+| **Eye visibility** | Check front, obliques, profiles, and half-blink with hair off; verify gradual cheek/temple occlusion without abrupt far-iris loss or broken mirrored winding. |
+| **Portable export** | Load the exported GLB in a standard viewer without custom shaders; test blink, jaw, and head turn to verify normals, culling side, UVs, weights, and morphs. |
 
-When source drawings contradict one another, choose one stationary 3D structure, record the trade-off, and add only narrowly scoped, explicitly optional view-dependent ink. Preserve one shared rest shape across views.
+When reference drawings disagree, pick one consistent 3D rest shape and use narrowly scoped optional ink/shading adjustments rather than per-view geometry warping.
 
-## From section bands to moving apertures
+## From block to moving apertures
 
-These are implementation choices. For the visual evidence and its limits, see [the timecoded study](cube-to-sorin.md).
+1. **Section the block**: Lay out horizontal bands for eye, brow, cheek, jaw, temple, skull back, nose base, and mouth. Shape forehead projection, cheek turn, and jaw taper before cutting openings.
+2. **Cut and bridge openings**: Mark the skin perimeter around each eye/mouth opening, delete interior faces, place the cyclic rim through anatomical landmarks, and bridge with quads (aligning corners first). After mirroring, weld the center seam once and verify consistent winding. Avoid buried or duplicate faces across holes.
+3. **Direct edge flow**: Widen upper orbital loops into the brow and lower loops into the cheek; run clean vertical columns down the nose bridge and wrap around nose base and mouth corners into the chin. Turn rims inward for lid thickness and lip depth, and seat optical parts behind the rim.
+4. **Ear depth**: Place the ear root from the profile, extrude the rim, inset the bowl, shape the notch/lobe, and inspect the rear return and gap behind the ear with hair off, then check hair clearance.
+5. **Verify adjacency & subdivision**: Check that each opening rim is a clean cycle (boundary edges have 1 incident face; interior edges have 2 oppositely oriented faces), with no duplicate or zero-area faces. After subdividing, compare aperture area, corner positions, and profile depth against the coarse cage to correct shrinkage at the coarsest responsible level.
 
-1. **Section the block.** Lay out midline and depth, eye band, brow, cheek, jaw, temple, back of skull, nose base and mouth heights. Move whole rows to set forehead projection, cheek turns and jaw taper. Save this faceted object. Add semantic loops explicitly after blocking the volume.
-2. **Replace a patch.** Mark a skin perimeter around each future opening. Delete the spanned faces, build a smaller cyclic rim through the landmarks and bridge corresponding samples with quads. Align corners first, then resample the intervening arcs. Distribute count changes in flatter regions. Mirror only intended symmetry, weld the center seam once, correct reflected winding and test each side. Reject duplicate or buried faces across holes.
-3. **Direct the flow.** Widen the upper orbital bands into the brow and lower bands toward the cheek. Run narrow columns between inner corners down the bridge, wrap around the nose base and leave room between it and the upper lip. Carry a second circuit around both mouth corners into cheek and chin. Turn rims inward for lid thickness and lip depth. Seat separate optical parts behind the rim. For speech, connect both lip rims to an interior and preserve the corners as the jaw rotates. Keep lash, iris, catchlight, fold and ear ink independently visible for diagnosis.
-4. **Give the ear depth.** Place its root using the profile. Extrude a rim, inset a bowl, shape the forward notch and taper the lobe. Inspect the back return, attachment and the gap behind the ear with hair off. Declare a welded junction or a separate embedded part. Test clearance with hair on.
-5. **Prove adjacency.** On the authoring mesh walk each named cycle by vertex ID. Each vertex has two neighbors *within the cycle*. An exposed boundary edge has one incident face. An interior edge has two oppositely oriented uses. After turning in a wall, its outer rim is interior. Check the wall's far boundary separately. Inspect vertex fans, duplicate faces, nonzero area and declared seams, including at poles. A UV split in exported triangles needs a map back to authoring IDs before evaluating connectivity.
-6. **Subdivide and test.** Record the actual rule, support edges, crease weights and level. Save the evaluated result separately. Compare aperture area, corner positions, profile depths and chin curvature against the cage under identical cameras. Correct shrinkage at the coarsest responsible level. Blink each side along the corneal surface at rest, halfway, closed and reopening. Check lid contact and lash clearance in section, then asymmetric smile, jaw open and combined motion. Fail on light leaks, buried pupils at rest or lip corners pinching shut.
+### Quick aperture sanity control
 
-### Small control for an aperture test
+Two concentric CCW squares at `z = 0` (half-widths 2 and 1) bridged by 4 quads vs. a filled control with a 5th center quad. After 0, 1, and 2 Catmull–Clark subdivisions, sampling along `+Z` via `projectedSampler` should return `null` at `(0, 0)` on the open patch (two boundary cycles) and `0` on the filled control (one outer cycle).
 
-Use two concentric counterclockwise squares at z = 0 with half-widths 2 and 1. Bridge corresponding edges with four quads and duplicate the fixture, filling the duplicate's center with a fifth quad. Run `subdivideMesh` zero, one and two times. At each level walk the one-face edges and sample a triangulated copy along +Z using `projectedSampler`.
+For non-convex eyelid margins, `base/fit/paired_eye_rails.py` (`visible_edge_samples`, `station_ring`, `make_layers`) traces observed margins without convex-hull fill and resamples paired 3D rails between matching anchors.
 
-| Test | Open patch | Filled control |
-|---|---|---|
-| Boundary cycles | Outer and inner | Outer only |
-| Depth at (0, 0) | `null` | 0 |
-| Depth at (1.5, 0) | 0 | 0 |
+## Ocular depth and blink QA
 
-Treat zero as a valid hit. On a full head a ray through the rim may hit the skull behind it. Restrict this test to the front patch, inspect depth and use the wall adjacency test for a recessed socket.
+A local eyelid fix can improve frontal appearance while causing oblique gaps, closed-eye light leaks, or lash-to-skin crossings. To catch these:
 
-For an observed eyelid or other margin, trace the true non-convex upper/lower edge in supported source columns; [`visible_edge_samples`](../../../base/fit/paired_eye_rails.py) excludes unknown columns rather than replacing the contour by a convex hull. Use the same module's `station_ring` to resample two independently authored closed 3D rails between matching named anatomical anchors; `make_layers` preserves tangential offsets and applies a caller-specified minimum wall clearance only at selected stations. The helper validates winding, local dimensions and finite data. Inspect physical exported triangles, all layer/pose contacts and withheld views before accepting. The same paired-rail operation is independent of role, scale and chart handedness.
+1. **Check visibility numerically & visually**: On an upright orthographic camera (`+Z` forward, yaw `theta`), screen right is `u = x cos(theta) - z sin(theta)` and depth is `d = x sin(theta) + z cos(theta)` (use the full camera basis for perspective/tilted cameras). Compare rendered semantic IDs against actual triangle depth to spot hidden-wall leaks or backface culling mismatches.
+2. **Propagate cage edits cleanly**: When fixing orbital shape on a coarse cage, propagate through the subdivision stencil while protecting non-orbital boundaries and checking mirrored indexing.
+3. **Measure both shape and exposure**: Inspect front, oblique, profile, and rear-oblique views (with hair off and on), checking inner/outer corners, iris position, sclera wedge, temple silhouette, and lash contacts.
+4. **Test full blink & coupled expressions**: Sample open, mid-blink, fully closed, and reopening poses on both sides (sampling more densely near lid contact), plus coupled smile/jaw motions. Check for corneal light leaks at full closure and run `base/qa/strict_crossing_gate.py` (`cross_exact`) for lid/globe, lash/lid, and lash/skin intersections.
 
-## Independent ocular depth and closed-expression QA
+## Hair and layered strips
 
-For physical eye assemblies and analogous moving apertures, verify coverage,
-rear-oblique wall occlusion and projected shape alongside intersections.
+Work over a fitted bare head: define the cap boundary, part, and ear exposure; build the close cap/underlayer before major outer masses, then fringe, side locks, rear overlaps, and small accents. (The same layered pattern transfers to feathers, leaves, and plated skirts.)
 
-1. **Freeze the evidence.** Bind the real baseline and candidate asset hashes,
-   fixed camera matrices, framing, pose, side correspondence and material
-   visibility rules. Load ordinary GLB independently. Compare bare head,
-   hair-on, and actual head turn under fixed camera. Keep neutral standard
-   material and depth-tested semantic IDs for the real optical shell/back
-   and walls, upper/lower lids and lash. Record any parts deliberately
-   hidden for a bare diagnostic. Register generated backing views separately and label them as inferred.
-2. **Reproduce actual visibility numerically.** Decode real indexed triangles
-   and evaluate node-world, skin/inverse-bind, weights and requested
-   morphs. For an upright horizontal orthographic camera with +Z forward,
-   looking towards the subject, yaw θ and lateral x/anterior z give screen
-   right `u = x cos θ − z sin θ` and view depth
-   `d = x sin θ + z cos θ`. Intersect the actual triangles with each
-   physical horizontal row, project their segments to (u,d), and choose
-   the nearest visible depth at the sampled ray (larger d for camera on
-   +Z). Use the actual pixel centers, scale, culling and material sides;
-   if the ID shader is double-sided but standard material is not,
-   document that difference. For perspective or tilted cameras, use the
-   actual camera ray/plane basis, not this axis-aligned formula. An empty
-   row gives no eye information.
-3. **Prove the depth diagnosis before editing.** Require acceptable
-   rendered-versus-computed visibility agreement. Then attribute exposed
-   fragments to actual optical triangle IDs and test the responsible
-   head-wall segments at corresponding posterior depths. Preserve signed
-   ray direction, physical scale, side, pose and triangle provenance.
-   Check complete geometry for global clearance and anatomical minima.
-4. **Edit one fixed source.** For a low-cage intervention, propagate the
-   control influence through the same subdivision stencil and actual
-   triangle barycentrics. Protect the appropriate previously established
-   nonorbital boundaries and attachment IDs for that local edit; check
-   mirrored ordering rather than assuming it. Preserve high-detail
-   correspondence, test every registered view with fixed cameras and declared component visibility.
-5. **Measure shape as well as visibility.** Compare both sides from front,
-   oblique, profile and rear-oblique directions. Report visible optical
-   ID area at both declared segmentation thresholds, bounding boxes,
-   full-frame standard captures and consistent source crops. Treat the
-   inner/outer eye corners, iris center and temporal white wedge as
-   distinct observations; measure anatomical width separately from exposed area. Inspect forehead/temple silhouette, reverse-shell lines and
-   actual lash/head contacts, both with hair and without.
-6. **Test actual expression sequences and global geometry.** Sample full
-   blink from open through closed and reopening, using at least 19
-   discrete weights for initial eye-specific diagnostics, both sides,
-   and actual AnimationMixer controls. Include actual keyframe/extremal
-   states, coupled expressions and densely sample around closest
-   approaches or discontinuities. Use swept-volume tests for continuous clearance where required. In a closed physical globe design, verify actual
-   closed topology, winding and positive volume; separately check
-   lid/globe, lash/its lid, and neighboring head skin against every
-   eye primitive. Report true corneal residual pixels including
-   full closure, and added/removed real triangle intersection IDs
-   relative to baseline even if total does not change. Keep intended
-   root/inserted contacts explicit. Use the existing [strict crossing
-   gate](../../../base/qa/triangle-crossings.md) on actual common-space
-   posed arrays; test coplanar overlaps, near-clearance, and swept
-   contacts separately when relevant.
+- **Track each lock cleanly**: Give each lock a stable ID, layer order, root footprint, emergence tangent, left/right rails (or centerline + width/thickness profile), twist, and tip tangent.
+- **Sweep smooth sections**: Parameterize paired rails by arc length (adding extra stations at tight turns). For row `s`, `C = (L + R)/2`, `W = (R - L)/2`, sweeping `C + W cos(theta) + N h(s) sin(theta)` using a rotation-minimizing frame (RMF) along the centerline to prevent frame flips. Avoid double-applying roll if it is already baked into the rails. For flat-backed thin crescent locks with a single pointed tip, see [`base/neutral-study/tapered-lock.md`](../../../base/neutral-study/tapered-lock.md) and [`base/neutral-study/legacy-strand.md`](../../../base/neutral-study/legacy-strand.md).
+- **Clean roots and tips**: Seat roots under the cap or along the intended seam with a smooth tangential exit. Terminate pointed solid locks at **one** apex vertex connected to the last positive-area ring rather than collapsing a quad ring into degenerate zero-area triangles.
+- **Coordinated multi-layer edits**: When adjusting an outer hair silhouette, consider applying one shared smooth rest-space map across affected inner/outer layers (`base/neutral-study/rest-coordinate-map.md`) or coupled smooth clearance controls (`base/neutral-study/continuous-cross-layer-clearance.md`) instead of pointwise ring clipping that creates kinks.
+- **Inspect layers incrementally**: Review cap alone, each layer alone, cumulative assembly, and root/mid/tip cross-sections. Check attachment, gaps at the part, twist flips, underside visibility, ear exposure, and crossing order; add highlights and ink last.
 
-A real local correction can improve several frontal/rear visibility
-metrics and still create a source-visible oblique mismatch, a closed-eye
-light leak or new lash-to-head intersections outside the original test
-region. Reject candidates with visible regressions or new forbidden contacts and retain the
-previous accepted source and document the measured trade-off.
+## Bodies, hands, garments, and props (future phases)
 
-## Hair and other layered strips
+- **Trunk & bends**: Block neck, shoulders, ribs, waist, pelvis, and limb sections before refining. Place support loops on both sides of flexion axes (more room to stretch outside, compress inside) and test bind, half-bend, and full-bend cross-sections (plus combined shoulder+elbow, hip+knee, wrist twist) before compensating with corrective weights.
+- **Hands & feet**: Arch the palm, stagger finger webs, branch the thumb on an opposition axis, and test spread, partial curl, and fist for webbing stretch and knuckle collapse. For feet, shape heel/arch/ball/toe box and check stance contact and ankle flexion.
+- **Garments**: Offset panels along smooth support normals with designed ease, bridge inner/outer rims at visible hems/cuffs/collars, cut real openings where straps thread through, and verify weights and penetrations in raised-arm, crouch, and turn poses.
+- **Props (hinges & cables)**: For hinged housings, verify wall thickness, pivot-to-bore alignment, and swept clearance across the full open/close range. For cables/handles, use RMF sweeps and check tightest-bend flattening or self-intersection.
 
-Work from a fitted bare support. Define the cap boundary, part and exposed ears. Fit the close underlayer before broad outer masses, then add fringe, side pieces, rear overlaps and small accents as the design requires. Apply the same approach to feathers, overlapping leaves or plated skirts using their own attachment surfaces.
-
-- **One record per lock.** Assign a stable ID, layer, side, neighboring IDs and over/under relationships at named crossings. Record root footprint on the support (triangle ID, barycentrics and signed offset per root edge), emergence tangent, ordered left/right rail samples, bend and widest section, twist, thickness, tip position and tangent, observed views and hidden intervals. Give even inferred locks IDs. A missing measurement stays unknown. Rebind on support topology changes.
-- **Shape a surface.** Parameterize both rails by matching landmarks and normalized arc length between them. Use extra rows at turns. For row `s` let `C=(L+R)/2` and `W=(R-L)/2`. Sweep the section `C + W cos θ + N h(s) sin θ` where `N` is a unit normal to the tangent and width. Transport the previous frame along the path, reproject across the tangent and apply authored roll consistently to the section. Avoid a second rotation if roll is already in the rails. Keep normal signs continuous. Reject a zero tangent or crossing rails. A curved open ribbon can use just one arc. For an explicitly designed cubic centerline, thin convex front and flatter back, and genuinely single-point tip, use [the opt-in tapered lock](../../../base/neutral-study/tapered-lock.md). Compare curve parameterization, transported frame, cross-section and resolution separately; check dense guide samples and actual triangles, including adjacent locks. Existing centripetal sweeps remain available. The legacy [`strand` repair](../../../base/neutral-study/legacy-strand.md) now uses the same transported frame core and makes explicit zero width a genuine apex: the old straight X example had 1,024 degenerate triangles, the fixed actual GLB has none. Preserve legacy positive-width UV/section compatibility, and use the closed tapered lock when the intended authored profile is a thin flat-backed point. Diagnose hairstyle wrinkles using actual curve and mesh measurements.
-- **Finish the ends.** Plant the root under the cap or at its intended visible seam. Let it leave tangentially, then lift for overlap. Vary width and depth independently, turn the tip through its last sections and terminate a pointed solid with **one** apex connected to the last positive-area ring. Join the longitudinal seam and cap any other open end. Avoid collapsing a whole quad row onto one point. For an intended sheet, specify its boundaries, backside material and edge treatment.
-- **Coordinate a layered rest-shape correction.** When changing an exterior silhouette, find which actual component controls it and consider applying a common fixed rest-space coordinate map to every affected inner/outer surface and attached stroke, before weights are bound. Prefer a provably monotone or invertible mapping, protect garment depth/attachments, preserve vertex/UV correspondence, and retest exact triangle contacts; a smooth continuous map may still produce discrete or posed collisions. See [the shared operation](../../../base/neutral-study/rest-coordinate-map.md). If a smooth sweep develops kinks only after clearance corrections, compare actual stations before and after each operation; the proposed [continuous layered-clearance contract](../../../base/neutral-study/continuous-cross-layer-clearance.md) specifies joint smooth controls and infeasibility checks.
-- **Inspect every ID.** Save isolated wire and shaded views, root/middle/near-tip sections, then cumulative layers and an assembled ID pass. Check attachment distance, gaps at the part, taper, twist flips, face orientation, exposed underside and section area. Confirm crossing order by depth before scoring visible tips. Inspect eye windows, cheek hooks, ear exposure, nape spacing and rear silhouette from both directions. With motion, constrain roots and test lag, reversal, return to rest and collisions. Derive ink and glints last. Use the same neutral vertices across cameras.
-
-## Branches, joints and extremities
-
-- **Trunk.** Extrude successive cross sections through neck, collar, shoulder girdle, ribs, waist and pelvis. Measure width, front and back depth, center and tilt separately. Open lateral patches for arms, redirect shoulder rows over the deltoid into the armpit and bridge the pelvis between two thigh roots. Continue through elbow, wrist, palm and a temporary finger block, then hip, knee, calf, ankle, heel and forefoot. Check both profiles, negative spaces and balance before increasing resolution.
-- **Bends.** Place support rows on both sides of the flexion axis. Space the outside for stretch and leave room for compression inside. Redirect twists gradually along the limb. In bind, half and full flexion, compare cross sections perpendicular to the local bone just above and below the bend. Inspect the crease itself for inversion, self-contact, lost volume or a sharp kink. Try shoulder elevation plus elbow flexion, hip flexion plus knee bend and a wrist twist. Fix the pivot and topology before compensating with weights or correctives.
-- **Hands.** Flatten the palm into an arch, split the distal row into finger roots, bridge webs at staggered depths and branch the thumb from the side on an opposition axis. Place knuckle and phalanx supports and round the pads. Check mirrored normals, finger spacing, thumb-to-fingertip contact, open spread, curl, fist and two raised fingers from palm, back and edge. Check a partial curl for webbing that stretches like a sheet. Keep the palm and fingers in a continuous low cage, with sparse palm/back faces and local support around the MCP, PIP and DIP finger joints; carry the thumb-web edge flow continuously into the palm. Close nail-tip and fingertip geometry with intentional boundary/support rows rather than dense arbitrary faces. Overlay this actual wire on registered palm, back and side references, and recheck whole bone-driven hand curl and fist at intermediate poses.
-- **Feet.** Turn ankle sections into heel, arch, ball and toe box. Separate toes where exposed or independently moving. Inspect from the sole and side. Test heel and forefoot contact, ankle flexion, toe roll, shoe clearance and foot sliding in stance. Document intentional simplifications under permanent covers.
-
-## Skins, shells and detail
-
-1. Freeze the accepted support. Draw panel boundaries in its local coordinates, sample the underlying layer and offset along continuous normals by the designed ease. Relax tangentially with seam anchors fixed. At concavities test for crossed offsets and intersections. Fit each new layer over the actual layer below.
-2. Keep distinct entry points for base layer, sleeves, outer garment, closures and accessories. Bridge inner and outer rims at visible hems, armholes, lapels and cuffs. Separate the shoe sole, upper, tongue and crossing laces when they affect silhouette or contact. Cut real holes through buckles that must thread a belt.
-3. Reserve mesh relief for visible profiles, parallax, contact or moving parts. Carry fine ribbing, stitches, paint and highlight shapes in surface coordinates when appropriate. Inspect UV seams, distortion and texel scale on a bent sleeve with a checker and with final paint. Toggle relief, contact shade and ink separately.
-4. Transfer weights from corresponding support triangles only as a starting point. Normalize, then adjust around joints, hems and separate moving panels. Parent rigid hardware in bind space. Test layer-by-layer and assembled with arms raised, crossed and behind the back, a crouch and a head turn. Check triangle intersections and signed gaps along seams and under straps. Record intended contacts separately from penetrations.
-
-## Transfer to noncharacters
-
-For a **hinged housing**, trace sections of the base and lid separately. Inset the opening, remove its fill and bridge to the inner wall. Measure wall thickness through corners. Bevel only supported edges, preserving the mating plane and hinge bore. Seat a separate pin and align the lid pivot with the bore in local space. Inspect the section with the pin hidden. Sweep from closed to open, sample the closest approach more densely and test the reverse path. Compare minimum gap against the specified clearance, allowing only intended stops or contact. Recheck the axis, aperture and swept volume after export. A static shell needs no pose pass.
-
-For a **flexible cable or handle**, sweep measured sections along the centerline, anchor both sockets, then test for frame flips, flattening and self-intersection at the tightest bend. Compare the negative space under the handle as an interior contour. Use articulation or flex tests only where the design requires them.
-
-## A worked production study: head first, then layers and motion
-
-The [frame-by-frame case notes](cube-to-sorin.md) separate the visible stages of *Cube to Sorin* from possible implementations. Use the [checkpoint protocol](checkpoints.md) independently on the calibration character and each of the two new character studies. Keep measured inputs and outputs local to each role.
+See [Cube to Sorin study notes](cube-to-sorin.md) for a timecoded breakdown of a real anime character modeling progression.

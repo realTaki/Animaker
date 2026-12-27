@@ -1,53 +1,43 @@
-# Commission only the next stage you need
+# Stage prompt templates
 
-Replace bracketed inputs with the asset specifics. Record the resulting run and output.
+Reusable briefs for delegating specific stages to an AI agent or image generator. Replace bracketed inputs with your asset details and adapt tooling as needed.
 
-## 1 · Design drawing → reference keyframes → controlled turn
+## 1 · Design image -> multiview keyframes -> optional turnaround
 
-> Given these one or two **design drawings** [design], preserve [identity, proportions/style, named distinctive features]. Generate a matched sheet of front, both three-quarters, both profiles, both rear three-quarters and back **modeling references**. Use common matched lens, framing, scale, neutral pose, stable lighting and contrasting background. Isolate obscured parts in a separate layer; mark unsupported reverse-side details as interpretations. For a character, produce bald-head, hair-on head, full A-pose, and exposed base/dressed keyframes where useful. For a prop, show intact and open/isolated parts that reveal mechanisms or inner shapes. Use a simple consistent scene that reveals the intended form.
+> Given [design image(s)], preserve [identity, proportions/style, distinctive features]. Generate a matched multiview reference sheet with front, ±45°, both profiles (±90°), both rear three-quarters (±135°), and back views using consistent lens, framing, scale, neutral pose, soft even lighting, and a clean contrasting background. Isolate occluded parts where helpful (e.g., bald head vs. hair-on head; intact vs. open assembly). Mark inferred rear details clearly.
 
-> Use these checked **keyframes** to condition a slow, single-direction 360° turnaround, one stable pose or assembly state per clip. Keep camera height, scale, object pivot, form and light fixed throughout each required layer pass. With no video route deliver at least eight non-duplicate key views plus needed close-ups instead. Label optional normal/depth guides and their coordinate convention separately from viewpoints.
+> (Optional video pass) Condition a slow, single-direction 360° turnaround video on the checked keyframes with fixed camera height, scale, pivot, pose, and lighting. If no video model is available, use the 8+ distinct keyframes plus close-ups.
 
-## 2 · Register and reserve
+## 2 · Audit and register references
 
-> Inventory which images establish lengths, local contours and hidden shapes. Track trustworthy landmarks, estimate global scale/origin/roll/pitch/yaw, tag frame/time/pose/confidence, reject incompatible frames, cuts and untrackable occlusion. Freeze common projection/pose for references, baseline and candidate. Select balanced angles and **hold out entire angular blocks with guard frames**. Estimate yaw from observed landmarks.
+> Inspect the generated views for mirrored/repeated angles, direction reversals, scale drift, and occluded features. Estimate shared scale, origin, and view angles across frames, flag low-confidence or conflicting panels, and reserve held-out angles for evaluation before fitting.
 
-## 3 · Propose edge flow; construct the actual topology
+## 3 · Semantic topology and coarse base
 
-> Draw proposed low-poly flow on neutral front, three-quarter and profile guides, marking openings, bends and feature lines. Use the proposed edge flow to author an actual cage with stable semantic boundaries. For a prop identify hard edges, thickness, recesses, joints and seams. For a character identify lid/lip openings, ear cartilage, jaw and folds; route loops around moving apertures. Expose the real mesh IDs, adjacent faces, sections and coarse neutral turn. Mark what remains inferred. Set the [exported triangle budget](checkpoints.md#triangle-budget-and-density-gate), overlay actual low-cage wire in locked cameras, and stop before refinement if the [whole-form artistic gate](checkpoints.md#whole-form-artistic-gate) fails.
+> Plan low-poly edge flow on front, three-quarter, and profile views, marking openings (eye sockets, mouth), bends, and feature lines (brow, nose bridge, ear, jaw). Build an editable coarse cage with clean opening loops, verify proportions and wireframe in clay across views, and confirm whole-form silhouette before subdividing.
 
-## 4 · Sculpt → overlay → decide, every round
+## 4 · Iterative sculpt / optimization round
 
-> Change [one named region] of the shared cage; add local subdivisions or sculpt only when evidence requires it. If redistributing edges, lock the accepted silhouettes, creases, pivots and aperture rim. At each registered camera produce actual geometry/semantic masks, reference and baseline. Overlay the source and rendered **outer silhouette plus visible inner features**: e.g. a hinge and aperture or eye rim, ear and lips. Include color legend/overlap, frame, angle, units or common head/object height, and signed deviations. Show source above / actual model below as a second sheet. Which signed mismatches improved or regressed at other angles? Use residuals to correct the stationary object across views. If shading or occlusion is suspect isolate neutral surface, part IDs, ink and full render as separate controls.
+> Adjust [target region] of the shared 3D surface; add local subdivision only where coarser topology cannot match the form. Render candidate and baseline under identical registered cameras, overlay reference outer silhouettes and visible interior features (eye rims, ear, lips, hair gaps) with a clear color legend, and report signed discrepancies (separating width error from center shift). Compare neutral clay separately from toon shading/ink.
 
-## 5 · Assembly and independent delivery
+## 5 · Assembly, articulation, and export
 
-> Fit removable parts, hair/garments or mechanisms, preserve true pivots/clearance and optionally rig. Export, hash, re-import through another standard loader. Render the **actual GLB on held-out views** in the same fixed cameras and repeat the external and internal feature overlays with a legend. Turn both ways; test required motions, half/full closure, backfaces and part collisions. Show unstyled material versus optional NPR separately. Report the accepted revision, exact file hash, camera/pose and held-out scope, plus visible limitations.
+> Fit hair layers, optical parts, or removable accessories with clean roots and clearances; rig and test key motions (rest, half/full blink, jaw, smile, head turn). Export GLB, reload it in a standard viewer without custom shaders, and check held-out views, backface culling, UVs, weights, and collisions. Compare standard material vs. optional stylized shading separately.
 
-## Targeted briefs for a difficult stage
+## Targeted briefs
 
-Use the relevant brief with [the capture and acceptance protocol](checkpoints.md). Preserve the source IDs, camera lock and split from the parent brief. Replace the examples with the asset's actual requirements.
+### Face & eye topology refinement
 
-### Study a process clip
+> Show the bare block, low-poly face with eye/mouth openings (optics hidden), and subdivided mesh under identical lighting. Verify lid and lip boundary loops, nose bridge, ear return, and jaw profile. Add optical parts, lashes, brows, and mouth interior separately; test neutral, half-blink, full-blink, jaw open, and smile with ink off and on for light leaks or skin clipping.
 
-> Review [authorized video] end to end. Record the actual reader or extraction command, hash, dimensions, time base, sampled ranges and enlarged transition frames. At [frame/time] distinguish visible geometry from captions and hypotheses. Identify wipes, disappearing grid patches, camera changes and occluded roots or contacts. Turn each uncertain claim into a falsifiable test on our own object. Preserve the authorized clip and provenance in the source archive. See [the worked example](cube-to-sorin.md).
+### Layered hair (or feathers / overlapping plates)
 
-### Face before and after subdivision
+> Starting from the fitted bare head, build the scalp cap, inner underlayer, and outer fringe/side/rear locks with clear IDs and over/under ordering. Check root attachment, part gaps, twist continuity, tip convergence (single apex rather than degenerate zero-area rings), ear exposure, and nape spacing from front, profile, and rear views. Add highlights and ink last.
 
-> At [views] show the bare block, connected low-poly face without optical parts, and evaluated level [n] under identical lighting. Walk upper/lower lid and lip cycles by ID. Show the bridge, nose base, corner redirects, ear return and jaw sections. Check for buried fill and pinching. Add optical components, then lashes, folds, brows, mouth and ear marks separately. Compare neutral/half/closed blink on each side and jaw plus smile with ink off and on. Report the worst aperture or profile change after refinement. Use the [triangle budget](checkpoints.md#triangle-budget-and-density-gate) and registered actual low-cage wire from the first bare block; stop detailing until the [whole-form gate](checkpoints.md#whole-form-artistic-gate) passes.
+### Body, garments, and props
 
-### Locks, feathers or overlapping plates
+> Block trunk, limbs, hands, and feet with clean joint support loops; test key bends (elbow, knee, shoulder, finger curl/fist) before garment layering. Build garments over the accepted body with hem/cuff thickness and check clearances in raised-arm and crouch poses. For mechanical props, verify wall thickness, pivot alignment, and swept clearance across the full motion range.
 
-> On [support], assign an ID to every designed element. Give each a root footprint, local direction, paired rails, width/depth and roll samples, end treatment, crossing neighbors, visibility and confidence. Render the cap alone, each layer alone and cumulatively, then the assembly with each ID isolatable. Show root/middle/tip sections and profile/back views. Report which ends were measured, inferred or intentionally open. Test attachment, gap changes, reversed normals and collisions through [motion]. Keep cameras fixed during the geometry check. For hair, start only after the [bare-head whole-form gate](checkpoints.md#whole-form-artistic-gate). When the opt-in [flat-backed tapered lock](../../../base/neutral-study/tapered-lock.md) suits the design, its closed single-tip topology budgets 2 × positive stations × section edges export triangles per lock; verify counts in the actual GLB.
+### Lighting and delivery check
 
-### Body, contact and finish
-
-> Supply a coarse trunk and limb block, refined joint rows, wrist and ankle sections, finger webs, opposing thumb and sole. Demonstrate [required gestures and stance] at rest, midway and full bend. Add each garment over the accepted inner layer. Record clearances at armholes, hems and cuffs, and how fasteners and shoes attach. Compare relief with texture-only details at [view size]. Report penetration, lost volume, UV stretch and foot slide, including rear views.
-
-### Object with a moving cover
-
-> Preserve [mount planes, opening dimensions, pivot axis and clearance]. Show the real aperture and wall in section with the cover removed. Compare base, lid and hardware alone and assembled. Sweep through [range] both ways. Give minimum gap, angle and part IDs at nearest approach, plus any intended stop contact. Verify the same pivot and visible inner contour on independent reload. For a static item substitute support and thickness checks for motion.
-
-### Light and delivery controls
-
-> For [asset revision] save one reproducible wire/neutral/material set per stage. Lock camera and pose while changing the key, then lock the light while orbiting. Compare the same surface locations with contact shade, face-shadow control and ink toggled individually. Identify which effects depend on the host. Repeat withheld outer and interior overlays and motion on [hashed export] in [independent loader]. Separate failures in geometry, binding, material transfer and runtime appearance.
+> Lock camera and pose while sweeping the key light, then lock the light while orbiting the camera to verify shadow stability and rim/outline behavior. Reload the exported GLB in an independent standard loader and report any differences between custom runtime shaders and portable glTF appearance.

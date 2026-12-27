@@ -1,9 +1,7 @@
 # Q3/e3 — Continuous coupled layered clearance
 
-**Repository evidence:** actual role source-stage diagnostic and rejected local smoothing candidate. The scope is causal geometry diagnosis, not accepted hair art or a general solver.
+**Status:** diagnostic completed; local uncoupled smoothing rejected (coupled multi-lock solver open).
 
-A smooth source sweep can develop kinks at discrete postprocess clearance caps. Compare actual raw/postprocess stations, frames and cross-layer geometry; coupled smoothness is a candidate direction which must preserve roots, attachment identity and physical clearance, including infeasible/no-solution outcomes.
+**Finding.** On Manju R85 (`73` hair meshes, `60,544 T`), pointwise postprocess clearance clipping turned one outer rear lock's bend from `3.65°` raw to `38.76°` at the hard cap (`36.17°` final). Naive isolated smoothing introduced layer and garment crossings, showing that clearance and curvature smoothing need to be solved jointly across neighboring locks while keeping roots fixed.
 
-**Observed diagnostic.** Historical Manju R85 exact source-stage replay matches all 73 physical hair meshes P/I (60,544 triangles). One outer rear lock's body turn changes from 3.65° raw to 38.76° at hard cap and 36.17° final. The isolated smoothing attempt introduces actual layer and garment contacts; it is rejected. A reduction in local curvature cannot certify the full layered or animated hairstyle.
-
-See [role-free authoring/diagnostic contract](../../../base/neutral-study/continuous-cross-layer-clearance.md) and [historical Manju source receipt](../../../scratch/manju/migration-receipt.json). The next meaningful step requires actual source-aligned neighboring locks and pose/clearance gates. A separate archived mechanism study tests coupled clearance.
+**References.** [Coupled clearance design](../../../base/neutral-study/continuous-cross-layer-clearance.md) · [Manju migration receipt](../../../scratch/manju/migration-receipt.json).

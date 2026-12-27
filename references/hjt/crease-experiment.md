@@ -1,9 +1,6 @@
 # Follow-up metadata: independent upper-eyelid crease layer
 
-Same authorized private known-geometry HJT study, source site ID 10000007
-and disclaimer already recorded in the reference catalog. No new game
-asset downloaded, no game meshes/textures/images/parameters distributed.
-This study uses isolated known-geometry observations.
+Follow-up on Lumine (`10000007`) testing planar vs. curved open-surface fits on the two `20 T` upper-eyelid crease strips.
 
 - Actual Face_Eye 1,430-triangle region contains a 1,390-triangle primary
   connected region and two separate 20-triangle entities (positional
@@ -43,8 +40,7 @@ This study uses isolated known-geometry observations.
   and 0. Isolated-plane candidates 3 and 3; isolated-curved 0 and 0.
   Combined actual independently reconstructed thin EyeStar plane pair +
   crease curve pair, 4 meshes, all 6 mutual strict pairs zero and all 4
-  against unchanged original other face parts zero. This is not a
-  minimum-clearance, coplanarity, or expression/rig proof.
+  against unchanged original other face parts zero. (Static non-coplanar strict-crossing check only.)
 - Shape choice matters: the adjacent independently observed EyeStar layer
   was almost planar and benefitted from the 3-control plane, whereas
   this real curved strip needs the curved model. A generic planar

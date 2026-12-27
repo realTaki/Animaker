@@ -1,11 +1,6 @@
-# Private known-geometry reference: one HJT sample (metadata only)
+# Known-geometry optical patch experiments (Lumine `10000007`)
 
-**Reference identifier:** HJT Wardrobe / Genshin, index 10000007 (Lumine),
-public reference page https://hjtstudio.com/gi/10000007 . Source provenance
-and the site's fan-archive disclaimer: https://hjtstudio.com/sources .
-The study isolates individual layers from a publisher-owned asset in a fan archive.
-Source rights and publication scope follow the [HJT catalog](README.md) and
-[licensing policy](../../docs/licensing-and-provenance.md).
+Aggregate measurements isolating thin facial and optical layers on Lumine (`10000007`; see [HJT catalog](README.md)).
 
 ## Physical observations
 

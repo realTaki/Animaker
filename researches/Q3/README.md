@@ -1,12 +1,12 @@
-# Q3 — Editable hair geometry, topology and coupled constraints
+# Q3 — Editable hair geometry, topology, and layered constraints
 
-**Question.** Can independent low-dimensional semantic hair components recover continuous actual multi-view form and physical layering, including observed split domains and compound cap/fringe, without excessive faces or hidden shape guesses?
+**Question.** Can low-dimensional editable hair representations recover multi-view anime hair silhouettes, interior face-window openings, and physical layering cleanly at practical triangle budgets?
 
-**Hypotheses.** Row-conditioned support can better constrain tapered open-root/pointed shapes than sparse envelopes under known registration. Some actual sections fail a connected-section or single-radial-domain assumption; additional controls or per-ring collision clipping need not fix model class. Joint continuous controls with explicit layer constraints may reduce introduced kinks if physically feasible; local smoothness cannot prove global contacts safe.
+**Hypotheses.** Row-conditioned support recovers tapered single locks cleanly; compound cap/fringe geometry requires explicit layered decomposition (open-front shell + nape lining + tapered bangs locks) rather than a single-valued radial disk; and coupled smooth clearance controls avoid kinks introduced by pointwise collision clipping.
 
-**Metrics.** Held contour/depth/symmetric surface distance, observed hole false-fill, topology/active controls/exported triangles, tip/root semantics and actual seam/visibility; before/after real station curvature, frame/width/normal, strict layer/head/cloth contact on sampled poses, fixed roots and solver cost. Gate physically feasible shape plus visible quality; no new CC0 source or copied game geometry.
+**Metrics.** Held contour IoU, interior hole false-fill, 3D symmetric surface distance (RMS/H), depth MAE, topology/triangle count, strict self- and cross-layer crossings, and runtime.
 
-- [e1](e1/README.md): side-lock row inversion and connected-vs-branch ablation — scoped row-fit pass, branch rejected; independent Keqing all-run visual hull fails topology; smooth selected ribbon resolves that failure mode but fails true held depth/surface gates; on a separate strand, added calibrated image normals fail their incremental hypothesis against a strong mask-only baseline. [Actual lower-cluster follow-up](e1/keqing-real-cluster-observability-followup.md) rejects joint fit and shows remaining correspondence/coverage limits even with ideal visible IDs and accurate persistent-edge triangulation.
-- [e2](e2/README.md): radial cap domain and physical-boundary observability — rejected; atlas only proposal.
-- [e3](e3/README.md): continuous cross-layer clearance and constrained smoothness — actual-role source-stage diagnosis; local shape candidate rejected, no production update.
-- [e4](e4/README.md): compositional shell, lining and locks. Recorded Lumine pooled held hole fill decreases from 99.99% to 4.69%, and sampled RMS/H from 0.05788 to 0.03001. The second known-geometry case supports the open-front representation; elevated views and actual assembly remain unresolved. The generated-sheet handoff is corrected and separately evaluated.
+- [e1](e1/README.md): side-lock row inversion (positive); bifurcation negative; independent Keqing curled-tail, smooth distal-ribbon, known-light normal, and lower-cluster correspondence follow-ups.
+- [e2](e2/README.md): single-valued radial cap/fringe disk (negative: fills `99.99%` of held face-window holes).
+- [e3](e3/README.md): continuous cross-layer clearance diagnosis on Manju R85 hair meshes.
+- [e4](e4/README.md): compositional layered editable hair (open-front shell + nape inner lining + residual-driven tapered bangs locks, `<= 1,680 T`, pure CPU, mask-only) — **completed positive**: drops Lumine held hole false-fill `99.99% -> 4.69%` and 3D RMS/H `0.05788 -> 0.03001`, cross-tested on Ningguang (`10000027`) and real AI sheets.

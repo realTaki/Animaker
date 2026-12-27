@@ -12,7 +12,7 @@ def sha256(path):
         return hashlib.file_digest(file, "sha256").hexdigest()
 
 
-def main(out):
+def main(out, overwrite=False):
     scene = bpy.context.scene
     layer = bpy.context.view_layer
     r = scene.render
@@ -32,7 +32,7 @@ def main(out):
     if not any(len(o.data.polygons) for o in meshes):
         raise ValueError("No mesh faces to capture")
 
-    out.mkdir(parents=True, exist_ok=False)
+    out.mkdir(parents=True, exist_ok=overwrite)
     r.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.seed = 0
@@ -105,4 +105,7 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[sys.argv.index("--") + 1]).resolve())
+    args = sys.argv[sys.argv.index("--") + 1:]
+    overwrite = "--overwrite" in args
+    positional = [a for a in args if a != "--overwrite"]
+    main(Path(positional[0]).resolve(), overwrite=overwrite)

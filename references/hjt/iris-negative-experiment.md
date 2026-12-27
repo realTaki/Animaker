@@ -1,9 +1,6 @@
 # Iris-base inverse fit: negative controlled result
 
-Same one authorized private known-geometry HJT study and catalog source ID
-10000007. This note is only provenance and aggregate experiment metadata;
-no game assets, copied meshes, textures, camera/shape parameters, images
-or dataset. Game material belongs to its rights holders. No new downloads.
+Negative controlled result on Lumine (`10000007`) testing silhouette-only 2.5D fits on the two `60 T` iris-base components.
 
 The observed source optical material contains two independent 60-triangle
 iris-base components below separate star and small highlight overlays.

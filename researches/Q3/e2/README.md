@@ -1,9 +1,9 @@
-# Q3/e2 — Open cap/fringe radial domain and observation feasibility
+# Q3/e2 — Open cap/fringe single-valued radial disk baseline
 
-**Status:** completed negative: reject both radial disk candidates; piecewise editable atlas is a proposal, not implemented/evaluated.
+**Status:** completed negative (subsequently solved by layered decomposition in [Q3/e4](../e4/README.md)).
 
-**Design.** One actual open-disk cap/fringe island, compare fixed versus variable radial hem at matched 16 controls, 865V/1680T, same initializer/masks/hole loss and optimization budget; six level fit and two elevated validation masks. Held isolation images/depth generated after candidates froze (angles previously known). Compare observed holes to true material boundaries and apparent contours, posterior census after candidate choice; keep source 3D target/center evaluation-only.
+**Design.** On Lumine's `1,702 T` main cap/fringe island, compare fixed-hem vs. variable-hem single-valued radial disk models (`16` controls, `865 V / 1,680 T`) using 6 level training masks and 2 elevated validation masks.
 
-**Evidence.** Variable hem held IoU .81609→.81749, normalized RMS .05788→.06287 worse 8.6%; both fill 99.9947% of meaningful held holes. True-source multiple positive ray hits at chosen centers ~28.5–29.7%, inward triangle area and missing angular runs; center choice, parameterization and optimization budget remain potential confounds. Only five actual boundary edges show reliable hole-rim correspondence across views in posterior oracle census. Distinguish UV/index seams, apparent contours and physical strand boundaries. A new atlas fit requires real boundary information gate, matched mask+landmark comparison and fresh holdout.
+**Evidence.** Variable hem changed held IoU `0.81609 -> 0.81749` and worsened 3D RMS/H `0.05788 -> 0.06287` (`+8.6%`); both models filled `99.9947%` of held interior face-window holes. Source geometry inspection explained why: `~28.5–29.7%` of radial rays intersect multiple overlapping hair layers and `~20%` of surface area faces inward (nape lining), ruling out any single-valued outward radial graph.
 
-**Source.** [Hair negative experiment and proposal](../../../references/hjt/hair-reconstruction-negative-method-note.md), SHA256 36b984403b6bf8d0a20ff5eacbdcdcbcd54d182b3e54fd157c4b604e122d688b in 227ba2cb1816441eeb20685aabda415f2959df81. Candidate/held/observability receipt fingerprints documented there. No extra atlas fit without independent observation gate.
+**Source.** [Hair negative study](../../../references/hjt/hair-reconstruction-negative-method-note.md) (`36b984403b6bf8d0a20ff5eacbdcdcbcd54d182b3e54fd157c4b604e122d688b`).

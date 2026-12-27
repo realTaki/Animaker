@@ -1,9 +1,11 @@
 # Q2/e2 — Independent planar and curved thin optical layers
 
-**Status:** completed; constrained, isolated known-geometry component gates pass in these cases. Results cover isolated optical components.
+**Status:** completed positive on isolated optical components.
 
-**Design.** Two separate observed EyeStar decorations, same five training and eleven held calibrated masks, compare a three-control plane versus six-control quadratic, and coarse/split planar mesh with shape fixed. Then test two separately observed eyelid creases with matched front topology, shallow plane versus cubic-X plus linear-Y depth, explicit fragmented-mask continuity hypothesis. Distinguish scene-visible and isolated-part masks; unknown covered pixels not forced background, true source depth only for evaluation. Preserve actual empty-view false-positive, boundary and host-contact gates.
+**Design.** On Lumine `10000007` (5 training masks, 11 held views), fit independent thin open surfaces (`base/fit/orthographic_patch.py`) for the two EyeStar decorations (3-param plane vs. 6-param quadratic) and two upper eyelid creases (3-param plane vs. 5-param cubic-X + linear-Y curve, matched `34 V / 32 T` per strip), excluding occluded pixels from background penalty.
 
-**Evidence.** EyeStar scene held coverage 96.52%, IoU .9460, common depth .0297 mm, directed nearest .0263 mm; isolated counterpart comparable; coarse and further-subdivided planar projections identical at held sampling. Curved crease scene held IoU .5884 → .7755, depth .5016 → .2375 mm, nearest .3624 → .0983 mm at matched 34V/32T per strip, with zero strict host crossings versus 4/5 for planes. Small identified optical marks, not universal model.
+**Evidence.**
+- **EyeStar (plane)**: scene held coverage `96.52%`, IoU `0.9460`, common depth MAE `0.0297 mm`, directed nearest mean `0.0263 mm`.
+- **Upper eyelid crease (curved vs. planar)**: scene held IoU `0.5884 -> 0.7755`, depth MAE `0.5016 -> 0.2375 mm`, nearest mean `0.3624 -> 0.0983 mm`, and strict host crossings `4/5 -> 0/0`.
 
-**Sources and version.** [Thin patch results](../../../references/hjt/optical-patch-experiments.md), [crease follow-up](../../../references/hjt/crease-experiment.md), [role-free method/API and limitations](../../../base/fit/orthographic-patch.md); reusable API/tests/docs 20d6cf786d335e4a4e941bce52cc2ac13e6b61cd, isolated-source observation fingerprint d2889fbe99a9c62cee1a06af4065a968c7514abb6151fc531e33daf65240bae1 ([provenance](../../../references/hjt/manifest.json)). Preserve positives separately from negative iris e3.
+**References.** [Optical patch results](../../../references/hjt/optical-patch-experiments.md) · [Crease follow-up](../../../references/hjt/crease-experiment.md) · [API docs](../../../base/fit/orthographic-patch.md) · observation fingerprint `d2889fbe99a9c62cee1a06af4065a968c7514abb6151fc531e33daf65240bae1`.

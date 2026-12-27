@@ -1,9 +1,12 @@
-# Q2/e3 — Iris-base identifiability: outline, markers and multi-axis domain
+# Q2/e3 — Iris-base identifiability: outline, interior markers, and multi-axis domain
 
-**Status:** completed; tested complete iris-base reconstructions rejected. Partial depth/contact improved, but coverage gates failed.
+**Status:** completed negative (depth and crossings improved, but full rear-surface coverage remained incomplete).
 
-**Design.** Matched front topology, plane/ellipsoid-cap families, calibrated isolated observations: first outline-only, then same fit/held roster with genuinely visible synthetic 2D marker identities as an oracle, not arbitrary RGB matching. Later compare front-domain and beyond-tangent polar charts at same 97V/168T per layer and equal proposal budget; seven train masks include pitch and rear directions, ten genuinely fresh held camera pairs sealed disjoint from earlier cameras before candidates froze.
+**Design.** Matched front-domain plane/ellipsoid-cap ablations on Lumine's two `60 T` iris-base parts: (1) silhouette outline only, (2) adding visible 2D interior marker correspondences, and (3) comparing front-domain (`<=90°`) vs. beyond-tangent polar charts (`97 V / 168 T`) across 7 training masks (including pitch/rear) and 10 held camera pairs.
 
-**Evidence.** Initial outline fails held geometry/contact. Marker ablation improves common isolated depth 2.5152→.7564 mm and other-layer strict crossings 25/27→0/0, but fails rear/visible-row coverage (zero overlap of 413 actual held rear source pixels). Fresh multi-axis B increases weighted rear recall 74.56%→89.25% (+14.69 pp, below locked +20 pp), with zero strict crossings and nearest error ratio .922. Reject B under the locked weighted-recall criterion. B's four radial stations never realize front-nonfacing triangles despite nominal beyond-tangent extent; sampling and optimization confound the negative. Visible source triangles constrain image projections; interior depth and topology remain ambiguous.
+**Evidence.**
+- Outline-only shallow cap failed geometry/contact (`depth MAE 2.5152 mm`, `25/27` host crossings).
+- Interior markers cut isolated depth MAE `2.5152 -> 0.7564 mm` and host crossings `25/27 -> 0/0`, but overlapped `0/413` held rear source pixels.
+- Multi-axis beyond-tangent model B improved weighted rear recall `74.56% -> 89.25%` (`+14.69 pp`, below the `+20 pp` target) with `0` strict crossings and nearest-error ratio `0.922`, showing that coarse radial sampling still missed steep rear-facing facets.
 
-**Sources.** [Negative base fit](../../../references/hjt/iris-negative-experiment.md) (20d6cf7), [marker follow-up](../../../references/hjt/iris-observability-followup.md) (4d9a511), [fresh multi-axis rejection](../../../references/hjt/iris-multiaxis-identifiability-note.md) (80a610fa98bf42a637a66bcf7f572ef63d770e76, SHA256 585d55bf9826b5d08d8636b1397960877ab0908d7422d8c6ef55eb5cc8d29678; final held result fingerprint 1148afeb7269704cb70c926290bc81d7321cd55fb99830e60eb2b5b8649b8d10), [surface-observability protocol](../../../base/fit/orthographic-observability.md). Single question-family experiment with successive ablations; new research needs new independent preregistration.
+**References.** [Iris negative](../../../references/hjt/iris-negative-experiment.md) · [Marker follow-up](../../../references/hjt/iris-observability-followup.md) · [Multi-axis note](../../../references/hjt/iris-multiaxis-identifiability-note.md) · [Observability guide](../../../base/fit/orthographic-observability.md).

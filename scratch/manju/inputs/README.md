@@ -1,14 +1,14 @@
 # Reference inputs — Manju
 
-Private, role-specific reference archive. These are *inputs*: original creator references, separately generated design studies/turntables, or explicitly labelled source-only stills and crops. They are not proof of recovered 3D geometry. Do not train shared methods on the final evaluation concept; do not redistribute proprietary third-party media or this private dataset. Source copyrights and attribution remain with their owners.
+Reference inputs for the Manju character study (creator clip/stills, generated design/multi-view sheets, topology sketch, and Gemini turnaround videos).
 
-- `design/`: original visual source or primary seed. Generated source seeds are marked.
-- `views/body/`, `views/head-with-hair/`, `views/head-bald/`: reference drawings and selected stills, not our actual model renders.
-- `turntables/`: video-only inputs. Segment metadata locates distinct studies when a single original contains several rotations.
-- `topology/`: designer-directed/generated edge-flow illustrations, not actual validated mesh connectivity.
-- [manifest.json](manifest.json): actual file hashes, provenance, known transformation, nominal angles and uncertainty.
+- `design/`: concept seeds and source stills/clips.
+- `views/body/`, `views/head-with-hair/`, `views/head-bald/`: multi-view reference sheets.
+- `turntables/`: turnaround video inputs.
+- `topology/`: conceptual edge-flow sketches.
+- [manifest.json](manifest.json): file hashes, source notes, nominal angles, and known view anomalies.
 
-No agent-produced model/GLB, OpenCV mask, fitted coordinates, QA overlay, render, or technical diagnostic is stored here. Role implementation and calibration now share this character’s `scratch/manju/` directory; reusable code stays in `base/`; canonical shared skill source remains `skills/`. Missing items remain explicit until real reference inputs arrive. Additional frames can be decoded from the preserved silent videos; no duplicated full frame sequence is needed. The current research scope is head/hair; body input storage does not restart clothing/body work.
+Keep generated models, masks, renders, and diagnostics under `dist/` rather than here.
 
 ## Files currently present
 

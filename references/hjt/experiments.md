@@ -1,10 +1,6 @@
 # Private known-3D experiments: aggregate receipts
 
-One existing source identity; two original side-lock components. These are
-technical measurements, not artist acceptance of a complete head or hair.
-The manifest stores hashes of private provenance, protocols and receipts,
-without original mesh, rendered source image, per-vertex data, fitted
-character coefficients, depth, material, textures or normals.
+Aggregate measurements on Lumine (`10000007`) authored normals and side-lock inverse fitting; run hashes are recorded in `manifest.json`.
 
 ## A. Authored normal field matters, independent of triangle count
 

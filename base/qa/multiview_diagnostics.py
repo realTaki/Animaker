@@ -455,9 +455,9 @@ def make_board(report,items):
     return board
 
 
-def run(manifest_path, output):
+def run(manifest_path, output, overwrite=False):
     manifest_path,output=Path(manifest_path).resolve(),Path(output).resolve()
-    if output.exists():fail('choose a fresh private output directory; no overwrite')
+    if output.exists() and not overwrite:fail('output directory already exists; pass --overwrite to replace it')
     report,items=load_views(manifest_path)
     board=make_board(report,items)
     if not output.parent.is_dir():fail('output parent must already exist')
@@ -466,7 +466,9 @@ def run(manifest_path, output):
         board.save(stage/'diagnostic-board.jpg',quality=91,subsampling=0)
         report['board_sha256']=sha(stage/'diagnostic-board.jpg')
         (stage/'report.json').write_text(json.dumps(report,ensure_ascii=False,allow_nan=False,indent=2)+'\n',encoding='utf-8')
-        if output.exists():fail('output became occupied')
+        if output.exists():
+            if overwrite:shutil.rmtree(output)
+            else:fail('output became occupied')
         stage.rename(output)
     finally:
         if stage.exists():shutil.rmtree(stage)
@@ -474,10 +476,10 @@ def run(manifest_path, output):
 
 
 if __name__=='__main__':
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('output',type=Path)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('manifest',type=Path);parser.add_argument('output',type=Path);parser.add_argument('--overwrite',action='store_true',help='Replace an existing output directory')
     args=parser.parse_args()
     try:
-        result=run(args.manifest,args.output)
+        result=run(args.manifest,args.output,overwrite=args.overwrite)
     except (ValueError,OSError,OverflowError) as e:
         parser.exit(2,f'diagnostics: {e}\n')
     print(f"{len(result['views'])} views, {len(result['inspection_crops'])} inspection crops; {args.output/'diagnostic-board.jpg'}")

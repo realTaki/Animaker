@@ -5,61 +5,58 @@ description: Model, revise, or verify an editable 3D asset from concept art or m
 
 # Design to usable 3D
 
-Build one editable asset that holds up across views. Animaker's current research covers high-quality stylized anime heads and hair, from a design image through generated multiview references to editable geometry. The [research protocol](references/inverse-modeling-research.md) describes eligible methods, datasets, evaluation and complexity trade-offs. The workflow below also covers props, bodies and clothing for future use.
+Build an editable 3D asset that holds up across views. Animaker currently focuses on stylized anime heads and hair from concept art and AI-generated multiview references, though the workflow below also extends to props, bodies, and clothing.
 
-For a revision, preserve verified work and start at the earliest failing stage. Choose a [stage brief](references/prompt-templates.md) and follow the [checkpoint protocol](references/checkpoints.md). The [timecoded Cube to Sorin study](references/cube-to-sorin.md) illustrates how visible changes in an edited video can inform construction order.
+**Tooling note:** This skill provides a concrete **template route** designed for general AI agents and non-expert 3D workflows (defaulting to static multiview AI images + CPU scripts, with optional 360° video or GPU priors). The repository includes Python, Three.js, and optional Blender helpers, but you are free to adapt these stages to any modeling engine or toolchain (Blender, Python/trimesh/Open3D, Three.js, Houdini, etc.) as long as the geometric checks and export quality hold.
 
-## 1. Turn the design into usable evidence
+For a revision, keep verified work and restart at the earliest failing stage. See [prompt templates](references/prompt-templates.md), [stage checklists](references/checkpoints.md), [topology and deformation](references/topology-and-deformation.md), and the [research protocol](references/inverse-modeling-research.md).
 
-- Establish identity, proportions, style, intended use, moving parts and distinctive features from one or two design drawings. Classify details as observed, inferred or conflicting. Record source provenance; keep original design/reference inputs separate from derived measurements and renders.
-- Obtain matching multiview keyframes with a common rest pose, lens, floor, framing, scale and lighting. Include front, both profiles, three-quarter and rear anchors. Isolate mutually occluding features and record interpretations of unseen form.
-- Condition a slow, single-direction 360° turn on the keyframes. Use a neutral bald-head pass and styled-hair pass for the current character study, plus close-ups; a full-body neutral A-pose and dressed variants serve later stages. For assemblies, capture intact and opened or isolated parts. Without video, obtain at least eight distinct orientations (front, ±45°, both profiles, both rear three-quarters and back) plus close-ups. Normal-map passes complement rather than increase the view count.
-- Check identity, dimensions, cuts, reversals, drift and occlusion across frames. Generated references may disagree; choose the most reliable observations for each feature. Maintain authorized role inputs in `scratch/<role>/inputs/` with provenance and missing-view notes. The [HJT catalog](../../references/hjt/README.md) describes separate known-geometry studies and their source rights.
+## 1. Turn the design into usable references
 
-## 2. Register, then reserve views
+- Identify proportions, style, moving parts, and distinctive features from one or two design images. Note which details are clearly visible, inferred, or conflicting across drawings.
+- Generate matched multiview keyframes with consistent rest pose, lens/projection, framing, scale, and neutral lighting: front, ±45°, both profiles (±90°), both rear three-quarters (±135°), and back (at least 8 distinct orientations), plus close-ups of occluded parts (ears, eye sockets, hair layering). For heads, a neutral bald pass and a styled-hair pass are usually easiest to fit separately.
+- Optional: condition a slow, single-direction 360° turnaround video on the keyframes, or generate normal/depth guidance passes (note that normal maps add surface orientation cues rather than replacing missing viewpoints).
+- **Common pitfalls to catch early**: AI multiview sheets and videos frequently mirror or repeat one side (e.g., 315° duplicating 45°), reverse rotation direction, drift in focal length/head scale, or hallucinate rear skull thickness on an open shell. Use nose direction, ear identity, and asymmetric bangs/accessories to detect flips and duplicate panels before fitting.
 
-Record units, handedness, forward/up, rest transform and projection. Estimate common scale, origin, lens, roll, pitch and yaw from stable visible features. Use one camera/pose model with justified global rigid offsets, and preserve pixel aspect and relative feature positions. Compare baseline and candidate with identical registration.
+## 2. Register cameras and separate evaluation views
 
-Record frame/time, estimated view, pose and confidence. Check that a turn exposes both sides: use nose direction, ear identity, asymmetric marks or equivalent prop landmarks to detect reversals or duplicate views. Obtain references for missing directions where needed and sample both sides at comparable angular spacing. Reserve entire angular ranges with guard bands before fitting. Previously inspected angles serve as regression views; record same-clip versus independent-source provenance for new held-out sets.
+- Establish explicit conventions upfront: units, handedness, forward/up axes, rest transform, and projection (orthographic vs. perspective).
+- Estimate shared scale, origin, and camera angles from stable visible features across views. Keep pixel aspect ratio and relative feature proportions fixed, and compare baseline vs. candidate under identical camera registration so shape changes are not confused with camera shifts.
+- Keep separate held-out angles (not used during fitting) whenever benchmarking or comparing algorithms; previously inspected angles remain useful as regression checks.
 
-## 3. Author the semantic cage
+## 3. Author an editable semantic base
 
-Set provisional complexity levels and the [exported triangle and density evaluation](references/checkpoints.md#triangle-budget-and-density-gate) for the application. Establish coarse form, then adapt connectivity and density to shape, appearance and deformation requirements.
+- Decide target complexity from the quality–cost frontier rather than an arbitrary triangle ceiling, distinguishing authoring polygons (quads/control cages) from exported triangles.
+- Plan semantic edge flow before detailing: physical openings (eye sockets, mouth), feature boundaries (brow, nose bridge, jaw, ear attachment), and deformation loops. Place poles away from eyelid folds, mouth corners, and critical silhouettes.
+- For characters, build and verify the **bare head** before adding major hair masses. Inspect the actual wireframe, cross-sections, and a coarse turnaround before subdividing. See [topology and deformation](references/topology-and-deformation.md) for socket cutting, ocular depth, and layered hair construction.
+- Keep coarse cages, refined surfaces, individual layers, and posed states modular so later edits do not force a full rebuild.
 
-Draw topology diagrams to plan physical openings, feature boundaries, deformation creases and edge flow. Build an actual editable cage at a useful control resolution. For props, prioritize thickness, openings, joins, hard creases, seams, hinge axes and clearance. For characters, establish the bald head first, with orbital/lip rims and ear folds where required. Place poles away from moving features and use quads or another justified deformation-friendly layout. Inspect the actual wireframe, section cuts and a coarse turn before detail. See [topology, layers and deformation](references/topology-and-deformation.md), including the [ocular depth and closed-expression tests](references/topology-and-deformation.md#independent-ocular-depth-and-closed-expression-qa) for physical apertures.
+## 4. Iterate in testable rounds
 
-Save the block, cage, evaluated sculpt, individual layers and posed finish separately. At each stage capture actual visible edges, neutral shading and current materials with the same cameras. Record omissions and distinguish authoring polygons from exported triangles. For Blender, the [capture helper](scripts/capture_checkpoint.py) and [usage notes](references/checkpoints.md#optional-capture-for-a-baked-blender-snapshot) support frozen snapshots.
+- **Whole-form before fine detail**: Verify overall head proportions (cranium, cheek/jaw/neck, brow/eye recess, nose–lip–chin profile, ear placement) first, then major hair silhouette and layering (cap -> underlayer -> outer fringe/side/rear masses), and add small locks, pigment, and ink last.
+- Compare candidate and baseline at identical registered cameras. Overlay reference outer contours and visible interior lines (eye rims, ear, lips, hair gaps) onto the actual mesh projection:
+  - Distinguish **width error** (`dR - dL`) from **center shift** (`(dR + dL) / 2`) — a uniform shift usually indicates camera registration offset rather than shape error.
+  - Exclude occluded/unknown regions from foreground/background mismatch so hidden surfaces are not carved away.
+  - Compare neutral clay geometry separately from toon shading, shadow ramps, and ink outlines so lighting tricks do not hide 3D flaws.
+- Use residuals across views to edit **one shared stationary 3D surface** rather than per-view hacks.
+- When editing high-detail geometry through a coarse cage, preserve fine residuals (e.g., via `base/neutral-study/cage-edit-propagation.mjs` or equivalent subdivision delta transfer) and recheck attachments and intersections.
 
-## 4. Sculpt in locked, testable rounds
+## 5. Assemble, articulate, shade, and export
 
-Pass the [whole-form artistic gate](references/checkpoints.md#whole-form-artistic-gate) on the bare head, then on major hair masses. Use [registered multiview diagnostics](../../base/qa/multiview-diagnostics.md) from the first real cage, including its visible wire projected onto the reference.
+- Seat eyeballs, eyelids, brows, and hair roots cleanly. Test rest, half-blink, full-blink, jaw open, and key expressions/head turns for light leaks, clipping, and reversed normals.
+- Keep neutral geometry, base color, contact shading, stylized face-shadow maps, rim lighting, and ink outlines independently toggleable so geometry errors stay easy to isolate.
+- Test unseen intermediate angles and full rotation in both directions to catch popping, backface artifacts, or abrupt occlusion of the far eye.
+- **Export verification**: Reload the exported GLB in an independent standard viewer/loader (without custom project shaders) to check transforms, axes, units, material slots, UVs, normals, skin weights, and animations.
 
-Shape major volumes first. Subdivide locally or revise topology where the current resolution misses observed form or deformation; retain useful quality–complexity alternatives. Pin landmarks, seams, openings and creases during optional slide/relax. For accepted geometry, version the [editable numeric source](../../base/neutral-study/editable-asset.md), ordered topology and part identities. [Bounded cage edits](../../base/neutral-study/cage-edit-propagation.md) propagate changes while preserving detailed residuals. Test full-mesh and cross-part intersections, attachments and expression/motion separately. Store the actual exported relative morph arrays; rounded endpoint sums can lose their original precision. Connectivity changes require a new topology version and binding remap.
+## Shared repository operators & QA
 
-After each sculpt round, render candidate, baseline and semantic masks/edges at identical registered cameras. Overlay source outer contours and visible interior lines (eye rims, ear, lips, apertures, seams, hinges) with:
+Put reusable geometry, fitting, drawing, and rig operators in `base/`, and keep character-specific calibration, profiles, and inputs in `scratch/<role>/`. See the [operator map](references/checkpoints.md#map-the-operation-to-the-repository) before duplicating existing utilities.
 
-- Color and overlap legend, frame/estimated angle, uncertainty and shared scale.
-- Observed versus inferred or hidden features.
-- Worst signed discrepancies, responsible parts and regressed views; distinguish width from center drift.
-
-Use the cross-view residuals to edit one stationary shared surface. Compare neutral geometry and ink separately. Present the reference above the actual model in a second plate. The actual projected geometry and overlays form the acceptance evidence.
-
-## 5. Assemble, articulate, shade and export
-
-Assemble modular parts and test contact, occlusion and motion. Seat eyeballs/lids, anchor asymmetric hair at its roots/sections, and rig rest, half and full blink plus jaw and other required motions. For later body/clothing work, verify garment and limb motion. Give assemblies real pivots and check swept clearance. Compare clay, normal materials and optional ink, shadow, rim, outline or view-dependent corrections on identical cameras. Test unseen intermediate views and both rotation directions for visibility continuity.
-
-A delivery model may trim permanently covered surfaces after approval of form and rig. Keep complete reusable authoring geometry and outfit variants; use coverage masks or switchable parts where visibility changes. Verify camera and pose coverage, hair/cloth motion, seams, continuity, exposed skin and required motion. Measure triangle savings in an independently reloaded export using the [triangle budget](references/checkpoints.md#triangle-budget-and-density-gate).
-
-Hash and independently re-import the shipping GLB. Repeat outer/interior overlays on withheld cameras and exercise requested morphs, rigs and moving parts. Assess geometry, motion, portable appearance and optional custom rendering separately. [Indexed ribbon atlas](../../base/drawing/ribbon-atlas.md) supplies a separate texture UV set for rule-grid strands; [continuous surface pigment](../../base/neutral-study/continuous-pigment.md) supplies fixed opaque gradients on suitable indexed hosts. Verify the selected UV set, front/oblique/side/back appearances, a real animation and a second light in a standard loader. When numerical audit and browser load separately, compare the actual indexed [geometry receipt](../../base/qa/geometry-receipt.md) before capture, and verify evaluated pose, material and camera.
-
-## Reuse and checks
-
-Place reusable topology, fitting, materials and rig contracts in `base/`; keep instance-specific calibration, profile and artwork in the role. Make units, axes, semantic roles and art coordinates explicit. Validate shared operators with independently authored profiles.
-
-Consult the [operator map](references/checkpoints.md#map-the-operation-to-the-repository) before adding code. Run `npm ci` and `npm test` at the repository root. For a shape-only edit on frozen skinned geometry, compare exported correspondence and applicable attributes:
-
-```sh
-python base/qa/topology_gate.py old.glb new.glb --node "mesh name" --keep TEXCOORD_0 --keep JOINTS_0 --keep WEIGHTS_0
-```
-
-Select attributes the asset uses and promises to preserve. Pair the correspondence check with real visual, contact and motion tests.
+Useful repo checks:
+- Core unit & decoupling suite: `npm test`
+- Shape-only topology/attribute preservation check:
+  ```sh
+  python base/qa/topology_gate.py old.glb new.glb --node "mesh name" --keep TEXCOORD_0 --keep JOINTS_0 --keep WEIGHTS_0
+  ```
+- Self-intersection / cross-part crossing check: `python base/qa/strict_crossing_gate.py model.glb --node "mesh name" --check`
+- Registered multiview error board: `python base/qa/multiview_diagnostics.py manifest.json out_dir [--overwrite]`

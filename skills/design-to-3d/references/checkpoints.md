@@ -1,85 +1,74 @@
-# Reproduce and judge a modeling round
+# Modeling checklists and diagnostic stages
 
-Choose stages relevant to the request. A repair can start at a failing row if earlier evidence is still valid. For a modeling process study, keep the [timecoded observations](cube-to-sorin.md) separate from evidence produced on the target model.
+Use the stages relevant to your current task. During rapid exploration, lightweight visual and metric checks are enough; for milestone reviews or benchmark comparisons, run the full checklist below. Any modeling tool or script stack can be used—the Blender and Three.js helpers below are optional templates.
 
-## Freeze the experiment
+## 1. Setup and reference hygiene
 
-- Record source IDs and hashes, frame index and presentation time, accepted interpretation, units, object transform, pose and layer state. Preserve explicitly authorized design/reference inputs in the designated private `inputs/` archive; keep original HJT assets and actual render frames outside Git. Store OpenCV masks, overlays, fitted measurements, model renders and QA as derived evidence. Save actual commands, dependencies, seed, source revision, parameter hash, topology version, binding map, camera matrices, pixel dimensions/aspect, render settings, color management, lights and output hashes. Preserve inputs needed to rebuild each **intermediate** object.
-- Fit common cameras with landmarks that survive the layer changes. Freeze the registered crop and transforms for each view. Keep corresponding views from all layers and adjacent or mirrored duplicates in the same split. With eight stills, for example, reserve a rear three-quarter and obtain extra adjacent guards if needed. Use separate fitting views of the relevant features. If all observations of a feature were needed to build it, report no independent coverage and acquire a fresh angle where possible.
-- Set feature tolerances before editing using annotation repeatability, registration uncertainty and intended screen size. Define the allowed gap or thickness range for each interface and any intentional contacts. Mark occluded, unresolved and out-of-frame regions separately. Obtain additional observations where geometry is ambiguous.
+- Record basic run metadata: reference files used, camera/projection convention, units/axes, pose state, and command/seed so good rounds can be reproduced.
+- Keep raw reference inputs separate from derived masks, fits, and renders.
+- Register views with a shared scale and crop before comparing candidates. When benchmarking formally, reserve held-out views (and any mirrored duplicates together in the same split) before fitting.
+- Mark occluded, cropped, or uncertain regions as unknown rather than treating them as empty background.
 
-## Save matched stages
+## 2. Stage snapshots (recommended milestones)
 
-Use a stable key such as `asset/revision/stage/layer/pose/view/pass`. At **each** applicable stage save the actual visible-edge wire, neutral shaded surface, and current material pass on the same cameras. Include a coarse turn and close sections. Identify temporary materials. Mark any unavailable pass and its reason. Add part IDs, depth, features, overlays, and the reference-over-render plate for comparison. Use fitting views until the blind audit.
-
-| Snapshot | Character | Other asset | Evidence to keep |
+| Stage | Character focus | Prop / assembly focus | Useful artifacts to inspect |
 |---|---|---|---|
-| Block | Bare head (body deferred) | Major volumes and contact plane | Width, height and depth sections, negative spaces and pivots |
-| Semantic cage | Bare sockets, mouth, ear, branch points and joint rows | Open channel, wall, seams and hinge | Untriangulated source edges if authored as quads, face adjacency, boundaries, section cuts |
-| Refined form | Sculpted skin with optical components toggled | Evaluated bevels, shell and inset | Coarse and evaluated meshes, rule and level, correspondence, shrinkage and residual changes per round |
-| Layers | Cap → inner → outer groups, base wear → outer → hardware | Interior → cover → hardware | Isolated and cumulative views, depth order, root and end sections, minimum clearance |
-| Appearance and motion | Facial keys, joint sweep, contact poses | Surface finish, moving part sweep where applicable | Neutral, material and ink controls, fixed-view light test, fixed-light turn, motion and return |
-| Delivery | Reloaded rig and expressions | Reloaded assembly and pivots | Exact export hash, independent loader/version, held-out overlays, motion limits and runtime differences |
+| **Block** | Bare head proportions | Major volumes & contact plane | Front/side/3/4 silhouettes, width/depth sections |
+| **Semantic cage** | Eye sockets, mouth, ear, jaw loops | Openings, walls, seams, hinges | Visible-edge wireframe, boundary loops, section cuts |
+| **Refined form** | Sculpted skin with optical parts toggled | Bevels, shell, insets | Coarse vs. evaluated mesh, signed overlays |
+| **Layers** | Cap -> inner lining -> outer hair groups | Interior -> cover -> hardware | Isolated & cumulative views, layer order, clearance |
+| **Appearance & motion** | Blink, jaw, expressions, head turn | Moving part sweep | Neutral clay vs. material vs. ink; light sweep & turnaround |
+| **Delivery** | Reloaded GLB rig & expressions | Reloaded assembly & pivots | Independent standard viewer check, triangle count, crossing check |
 
-### Optional capture for a baked Blender snapshot
+### Optional Blender snapshot helper
 
-For Blender 4.3 with Cycles and Freestyle, [capture_checkpoint.py](../scripts/capture_checkpoint.py) captures **one** stage, layer, pose and registered camera per invocation. Use a trusted, packed, single-view-layer `.blend` with lights and a full-frame perspective or orthographic camera. On a disposable copy freeze the pose, realize instances, convert surfaces to mesh and bake modifiers and shape keys. For the cage copy disable subdivision first. Keep source edge IDs and avoid triangulation until the export check. Exclude unrelated geometry. Use opaque mesh controls without displacement, drivers, motion blur or compositor effects. The helper writes to a **new** output directory and leaves the scene file unchanged.
-
-Run from the repository root with `SNAPSHOT` and `OUT` set to absolute paths outside the repository.
+If you are authoring in Blender 4.3+ (Cycles + Freestyle), [capture_checkpoint.py](../scripts/capture_checkpoint.py) captures `shaded.png`, `neutral.png` (clay), `wire.png` (visible mesh edges on clay), and `capture.json` (camera/projection matrices and mesh counts) from a baked `.blend` copy:
 
 ```sh
-blender -b --factory-startup --disable-autoexec "$SNAPSHOT" --python-exit-code 1 \
-  --python skills/design-to-3d/scripts/capture_checkpoint.py -- "$OUT"
+blender -b --factory-startup --disable-autoexec "$SNAPSHOT" --python-exit-code 1   --python skills/design-to-3d/scripts/capture_checkpoint.py -- "$OUT" --overwrite
 ```
 
-Open `shaded.png` (scene materials), `neutral.png` (clay override) and `wire.png` (visible marked mesh edges on clay). Check for empty or clipped passes. Compare `camera_world_rows`, `projection_rows`, resolution and pixel aspect in `capture.json` before comparing pixels. Also verify the same object registration and pose. The report binds snapshot and script hashes to output hashes and source mesh counts. Include any external dependencies in the run record. Dense lines may merge at display size. Inspect enlarged crops or a separate registered close-up. This diagnostic omits hidden edges, semantic IDs, overlays and custom runtime drawing. In other tools use the host's true face edges and depth test, keeping evaluated triangles distinct from the authoring cage.
+Bake modifiers/pose on a disposable copy first (disable subdivision for the cage pass) and verify `camera_world_rows` and `projection_rows` in `capture.json` match across rounds. Omit `--overwrite` when you want to guard against replacing an older capture directory.
 
-**Smoke test without a role.** Use the default Blender cube with a colored material, camera and light. In Edit Mode select all and subdivide with two cuts. Save a temporary snapshot and run the command above. Expect 56 vertices, 108 edges, 54 quad faces, gray clay and a 3 × 3 grid on each visible side without diagonals. A lens change on a second snapshot should change the projection matrix. A live subdivision modifier or a reused output path should stop the helper.
+## 3. Triangle complexity and density
 
-## Triangle budget and density gate
+- Distinguish **authoring polygons** (quads/control meshes) from **exported indexed triangles** (including optical layers, hair, and outline shells).
+- Check coarse whole-form shape before increasing subdivision density; add loops locally where shape or deformation needs support rather than globally over-subdividing.
+- Working engineering guide for full characters: ~10–20k initial faces, refining for quality as needed, then optimizing toward <=60k when quality is preserved. Choose head/hair density from the measured quality–complexity frontier rather than an arbitrary cap.
 
-Declare the platform, quality target, candidate resolution levels and provisional component allocations before modeling. Choose head/hair density from the measured quality–complexity frontier. A tentative eventual **whole-character** engineering hypothesis is an initial 10–20k faces, refinement toward very high quality possibly exceeding 60k faces, then quality-preserving optimization toward 60k faces or fewer. This untested hypothesis concerns full characters; distinguish authoring polygons from exported triangles. Record authoring cage polygons (quads/triangles separately), evaluated triangles, and actual exported totals after an independent GLB readback. Count every shipped indexed triangle once per rendered primitive/instance (indices ÷ 3 for triangle primitives; nonindexed vertex count ÷ 3), distinguish unique stored mesh data from instanced draw totals, and include independent optical surfaces, ink/outline shells, hidden geometry and redundant parts if present. Break the total down by head/features, hair, body, clothing and accessories or the prop's actual components. Use the decoded export counts.
+## 4. Whole-form visual review
 
-Require the coarse whole-form visual gate before density increases. For each subdivision or other increase, record before/after actual triangle counts, affected region, reason and registered visible or real deformation improvement. Use targeted support loops, adaptive subdivision or local retopology where lower density demonstrably fails, and allow a finer candidate when quality requires it. Simplify redundant shells and fix bad proportions/topology; report the measured quality–complexity frontier rather than sacrificing an important feature to an arbitrary count. Record the revised evidence and complexity when refinement exceeds the initial plan.
+- Review the **bare head** first (cranium/forehead, cheeks/jaw/neck, brow/eye recess, nose–lip–chin profile, ear attachment), then **major hair masses** (cap, underlayer, fringe, side, rear silhouette and flow), before fine locks, pigment, and ink.
+- Show reference above render plus a clean contour/interior-feature overlay (e.g., red = source only, cyan = model only, white = overlap) at normal view size and enlarged crops of the worst regions.
+- When diagnosing hair wrinkles, check curve parameterization (e.g., centripetal vs. uniform Catmull–Rom overshoot), section frame continuity, and actual triangle foldovers separately from shader/ink strokes.
 
-## Whole-form artistic gate
+## 5. Measuring visible differences
 
-Review the whole bare head first, then actual hair, from the real editable cage and evaluated clay to fixed art and independent GLB (body is outside the active phase). Use the same globally registered scale, camera/pose family and trustworthy front, both oblique, profile and back directions where observed; reserve whole angle ranges before fitting. Separate design drawings, generated inferences, missing or contradictory views, and actual observations. Use shared registration and report the actual visible coverage, including missing features. Show reference above actual and a legible red-source/cyan-model contour plus visible-feature overlay with a few marked anatomical discrepancies. At normal size and close crop review cranium/forehead, cheeks/jaw/neck, brow/eye aperture and orbital depth, nose–lip–chin profile, and ear attachment. Identify the major cause and responsible low-cage region before changing details.
+Use [base/qa/multiview_diagnostics.py](../../../base/qa/multiview_diagnostics.py) (or an equivalent overlay script) for registered multi-view error boards:
 
-Accept the bare geometry when reliable views preserve the character’s identity and overall form. If it fails, diagnose the large-form mismatch using signed discrepancies, coverage and worst views; retain passing technical checkpoints as baselines. Advance to hair and style after approval of the whole head.
+1. **Separate registration from shape**: On a horizontal section (`+x` right), with left/right edge errors `dL` and `dR` (model minus reference), **width error** is `dR - dL` and **center shift** is `(dR + dL) / 2`. Uniform shifts across unrelated parts point to camera registration drift rather than sculpting error.
+2. **Signed contour & interior metrics**: Project outer silhouettes and visible interior lines (eye rims, lips, ear, hair gaps), measure signed error along the reference normal (median, P95, worst sample), and check reverse distance to catch spurious protruding geometry.
+3. **Unknown regions**: Score only observable pixels; display occluded/cropped regions in gray.
+4. **Focus edits**: Prioritize the 1–2 largest whole-form errors per round rather than chasing tiny pixel metrics while major proportions are off.
 
-Then block the cap, underlayer and major fringe/side/rear masses, inspecting silhouette, continuous flow, section thickness/taper and over/under order through a fixed-light turn. Require coherent, smooth major hair masses; preserve intentional angular features. Add small locks, pigment and ink only after major shape and flow pass. To diagnose wrinkles, compare curve parameterizations (e.g. centripetal), section/tangent continuity and actual triangles. Uniform Catmull–Rom overshoot is one possible mechanism; distinguish folds and contacts from stroke/material artifacts.
+## 6. Lighting, animation, and export checks
 
-## Measure the visible differences
-
-Run the [registered multiview diagnostics](../../../base/qa/multiview-diagnostics.md) from the first actual cage: reference and true projected polygon edges, same-camera masks, projected gap/error and optional genuine rendered linear depth, with automatic significant crops. Review one compact board, identify the responsible large-form region, and use one or two inspection rounds per sculpt step before returning to the earliest failed shape. Reserve two or three actual observed angular ranges and a light direction where available; Use unobserved angles for geometry checks and previously inspected views for regression checks. Score visible source regions; show unknowns in gray. Measure physical gaps using geometry/depth; RGB supplies appearance.
-
-1. Render the baseline and candidate separately. For **each**, superpose the same registered reference paths on the actual geometry projection. Use an explicit color legend, e.g. red source only, cyan model only, white or another distinct overlap, consistent in one comparison. Keep original-size masks for scoring. Label object, revision, pose, view, angle uncertainty, scale and pass. Include a second plate with original above and render below.
-2. Extract the outer boundary from the foreground mask. Extract visible inner paths from named edges tested against depth or transitions in semantic IDs. A crease inside one ID needs a tagged edge or separate mask. Match like features only, splitting at corners, crossings and occlusions. Keep geometry, ink and cast shadows separate. Flag missing expected features and extra visible surfaces. Include missing and extra features in coverage and error reporting.
-3. For a reference sample `p` choose the matching projected point `q` along a declared reference normal `n`. Record signed error `(q − p) · n`, positive outward on an outer silhouette. Specify the sign for internal lines, e.g. toward an opening. Report coverage, median and 95th percentile absolute error and worst signed sample per feature/view, in pixels and relative to the same registered height. Check the reverse direction for spurious branches.
-4. For a horizontal section with image x increasing right, let `dL` and `dR` be model minus reference x at the corresponding edges. Width error is `dR − dL` and center shift is `(dR + dL)/2`. Errors of +3 and +3 px are a translation. Errors of −3 and +3 px add 6 px of width. A shift across unrelated parts warrants rechecking registration before sculpting.
-5. After the whole-form artistic gate passes, advance when the targeted residual improves beyond uncertainty or meets its tolerance, protected views stay within budget, and structural and motion tests pass. If two plausible matches disagree, inspect depth and part IDs or get another view. Record the decision and worst regression. Once used for refinement, retain held views as regression tests and reserve fresh audit views.
-
-## Separate lighting, animation and export
-
-- **Lighting.** Keep neutral geometry, base color, contact shade, key-light bands, specular/glint and linework independently switchable. For an optional face-shadow map, one implementation is to author a scalar threshold field in face UVs. Express the surface-to-light vector in the head frame, use the signed horizontal angle to choose a side and compare its normalized magnitude to the threshold with a narrow smooth transition. Handle overhead light and the center crossing explicitly. Author both sides when asymmetric. The approximation is one implementation option; the video's map representation is unknown. A signed-distance shadow map, a geometry distance field and a proximity bake have different jobs.
-- **Test controls.** Lock head and camera and sweep the key from left through front to right and back. Record the lit/shadow boundary at nose, cheek and eye, then orbit the camera with head and light stationary. Compare the same surface points by UV or triangle ID. The diffuse shadow mask should stay attached even when foreshortening or specular response changes. Turn the head under a fixed world light to check the coordinate transform. Reject reversed sides, line popping, doubled contact shade or highlights sliding across unrelated parts.
-- **View-dependent restore.** With rest pose, lens and light fixed, capture the disabled baseline, the enabled effect, and the same target angle approached from both directions. Disable the effect and compare again; deterministic captures in the same renderer should agree at unaffected anchors and after reset. Keep the geometric control separate from the optional appearance correction.
-- **Binding.** Verify inverse binds, joint names/order, valid indices, finite nonnegative weights summing to one within the declared encoding precision, and unchanged rest placement. Sample rest, intermediates, extremes, mixed expressions and return. Use the same time steps, warm-up and initial state for secondary motion. With the skeleton overlay off inspect depth and silhouettes from rear and side too. A hand hidden behind a back needs another camera.
-- **Release.** Hash and independently reload the shipping artifact with project drawing disabled. Verify transforms, axes, units, node hierarchy, material slots, UVs, normals, side flags and embedded textures. Repeat the overlays on withheld cameras and exercise the promised morphs, rig, attachments or pivots. Report the independent result separately from the intended runtime and any live shader or spring behavior missing there. Run `base/qa/topology_gate.py` for **each relevant primitive** of frozen shape edits. Use `--primitive` for nonzero slots and `--fold-gate` only for comparable local rest shapes. Assess edge flow, morph deltas, geometry and appearance separately. Run the independent [strict triangle crossing gate](../../../base/qa/triangle-crossings.md) on each relevant shipping primitive as well; test posed contacts and clearances separately from strict non-coplanar crossings.
+- **Lighting controls**: Keep neutral clay, base color, contact shading, stylized face-shadow map, rim/specular, and ink outlines independently switchable. Sweep the key light around a fixed head/camera, then orbit the camera with head and light fixed to verify shadow attachment and avoid popping or reversed shading.
+- **Rigging & expressions**: Check normalized finite skin weights, rest placement, and key motions (neutral, mid-blink, full blink, reopening, jaw open, smile, head turn) from front, side, and rear angles.
+- **Export verification**: Reload the exported GLB in an independent standard loader (without custom runtime shaders) to verify axes, units, material slots, UVs, normals, culling side, morphs, and animations.
+  - For shape-only edits that should preserve topology/attributes: `python base/qa/topology_gate.py old.glb new.glb --node "mesh name" --keep TEXCOORD_0 --keep JOINTS_0 --keep WEIGHTS_0`
+  - For self-intersection and posed cross-part checks: see [base/qa/triangle-crossings.md](../../../base/qa/triangle-crossings.md).
 
 ## Map the operation to the repository
 
-Reuse operators in `base/`. Keep calibration and profile data in independent role directories under `scratch/`. Shared operations run independently of roles. Paths below are relative to `base/`.
+Reusable operators live in `base/`; character profiles and inputs stay in `scratch/<role>/`. Paths below are relative to `base/`.
 
-| Operation | Existing starting point | What the role or review still supplies |
+| Operation | Existing starting point | Role / caller responsibility |
 |---|---|---|
-| Explicit cage | `neutral-study/subdivide-quad.mjs` refines polygon faces by Catmull–Clark. `indexed-surface.mjs` in that directory separates indexed UV topology from positions. | Author the semantic face list, track boundaries, keep polygon-to-triangle provenance, remap attributes after topology edits. Refinement returns positions and faces only. |
-| Fitting and seating | `fit/head_cage.py` and `model/head-cage.ts` fit/apply a radial deformation. `neutral-study/projected-anchor.mjs` samples an indexed surface along fixed local axes. | Provide calibration, scale (metres vs millimetre offsets), layer filter and anchors. Rebuild a sampler after edits. Outer hits may pick another surface, so isolate the intended one. A miss is unknown. |
-| Eyes and ears | `model/orbital.ts`, `model/fixed-eye.ts`, `model/auricle.ts` | Supply orbital measurements, opening loops, eyelid travel, ear root, art and pigments. The fixed-eye `carve` method moves positions on a clone; remove spanning faces through a topology edit. |
-| Locks | `neutral-study/traced-lock.mjs` and `surfaces.mjs` loft paired rails with a supplied normal. `fit/strands.py` and `drawing/strand-guide.ts` support optional angular corrections. | Own rest rails, layer order, twist, cap strategy and colliders. The loft samples a rectangular grid with split seam indices. Check both ends explicitly. A tip row with identical coordinates can create zero-area triangles. Test with angular corrections off first. |
-| Volumes and movement | `model/body.ts`, `model/hand.ts`, `rig/humanoid.ts`, `model/weights.ts` and `motion/springs.ts` | Supply profiles, joint locations, rest pose, controls, chains, limits and clips. An implicit volume can guide retopology. Inspect its actual mesh before promising joint loops. |
-| Cloth and hardware | `garments/pattern.ts`, `model/seams.ts`, `model/rigid-part.ts` | Own patterns, ease, hem thickness, attachment names, collisions and hardware shapes. Check that required texture coordinates reach the exported mesh. |
-| Finish | `drawing/toon-program.ts` accepts palette and shader hooks. `model/contact-shade.ts` bakes proximity shade. | Own art coordinates, face-shadow map and response, masks, motif, colors and export fallback. Test the target renderer separately. |
-
-Validate new operators against independently authored profiles with role-independent imports. Perturb one dimension and check the intended section changes while unrelated sections remain fixed. Perturb only pigment and compare rest positions, indices, UVs and bind data. Pair reusable regression fixtures with independent character-fit evidence.
+| Explicit cage | `neutral-study/subdivide-quad.mjs` (Catmull–Clark), `neutral-study/indexed-surface.mjs` | Author semantic faces/boundaries, remap attributes after topology changes |
+| Fitting & seating | `fit/head_cage.py`, `model/head-cage.ts`, `neutral-study/projected-anchor.mjs` | Supply calibration, scale, layer filter, and anchors; rebuild sampler after edits |
+| Eyes & ears | `model/orbital.ts`, `model/fixed-eye.ts`, `model/auricle.ts` | Supply orbital measurements, opening loops, eyelid travel, ear root, pigments |
+| Hair locks | `neutral-study/swept-ribbon.mjs`, `neutral-study/traced-lock.mjs`, `fit/mask_row_inverse.py` | Supply rails/guides, layer order, twist, cap/tip treatment, clearance checks |
+| Volumes & rig | `model/body.ts`, `model/hand.ts`, `rig/humanoid.ts`, `model/weights.ts`, `motion/springs.ts` | Supply profiles, joint positions, rest pose, limits, and spring parameters |
+| Cloth & hardware | `garments/pattern.ts`, `model/seams.ts`, `model/rigid-part.ts` | Supply patterns, ease, hems, attachments, and collision checks |
+| Finish | `drawing/toon-program.ts`, `model/contact-shade.ts`, `drawing/ribbon-atlas.ts` | Supply palettes, face-shadow map, masks, UVs, and standard-GLB fallback check |

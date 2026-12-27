@@ -1,6 +1,6 @@
 # Multi-axis silhouette observability: isolated iris domain challenge
 
-**Result: reject the reconstructed complete layer.** One private controlled technical exercise on a mature stylized reference (see `references/hjt/` for scope and provenance), after the earlier planar and shallow-curved thin-layer successes and the iris frontal-cap failure.
+**Result: negative on full rear coverage.** Controlled multi-axis ablation on Lumine (`10000007`) iris-base components.
 
 ## Fixed experiment
 
@@ -26,7 +26,7 @@ Independently verified nine preceding camera receipts (62 distinct prior camera 
 | Strict original-other-layer triangle intersections, per base |0 / 10|0 / 0|
 | Self and candidate–candidate strict crossings |0|0|
 
-The source original other-layer strict intersections are 0/0. Both candidate charts have one degree-two intentional open boundary, no orphan vertices, degenerate triangles, or nonmanifold edges. B has zero strict intersections with the four earlier independently reconstructed optical layers as well. These are static strict triangle tests, not clearance, tangency or animation certification. Common-visible depth deliberately excludes missing mask pixels and is paired with coverage; all aggregate nearest-surface distances are directed from actual visible source sample points, not whole closed-volume distance.
+The source original other-layer strict intersections are 0/0. Both candidate charts have one degree-two intentional open boundary, no orphan vertices, degenerate triangles, or nonmanifold edges. B has zero strict intersections with the four earlier independently reconstructed optical layers as well. (Static strict-crossing check.) Common-visible depth deliberately excludes missing mask pixels and is paired with coverage; all aggregate nearest-surface distances are directed from actual visible source sample points, not whole closed-volume distance.
 
 The preregistered acceptance rule was ≥20 percentage-point improvement in **rear true-pixel weighted** recall, ≤10% relative regression in overall directed nearest error, and zero strict original-other-layer/self/mutual crossing. B improved weighted rear recall only +14.69 pp, nearest error ratio 0.922 and all strict gates pass. **Reject B under the original rule.** The larger macro recall change is a separate descriptive metric. B predicts 2.23× the source rear pixels, indicating overdraw.
 

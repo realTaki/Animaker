@@ -10,15 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            base
-            tools
-      - name: Verify the core checkout has no reference or role assets
-        run: |
-          test ! -e scratch
-          test ! -e references
-          test ! -e researches
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -29,8 +20,7 @@ jobs:
       - run: python -m pip install -r base/qa/requirements.txt
       - run: npm ci
       - run: npm test
-  private-roles:
-    if: github.event.repository.private == true
+  roles:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

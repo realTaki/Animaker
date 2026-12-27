@@ -1,9 +1,9 @@
 # Q5 — Local semantic detail consistency in AI reference images
 
-**Question.** When independently generated views disagree about a local part, can an agent use semantic-part identity and actual coarse-3D reprojection to distinguish real spatial/semantic conflict from ordinary view-dependent appearance and occlusion, localize the affected region, and select a correction or safely abstain?
+**Status:** planned (observed on real AI references; real-data evaluation open).
 
-**Hypotheses.** Handedness and local accessory-side swaps, mirrored images, inconsistent part topology/count, missing or duplicated elements and inconsistent overlap are distinct from camera/pose error (Q1) and coherent global style change (Q6). Given stable anchors, the same physical part should project consistently. Compare observed visibility to a shared model using observed visibility and persistent anatomical features. Reflection/side hypotheses must preserve valid camera/identity conventions, while preserving original image orientation. When all candidate explanations are compatible with observed pixels, ask for a more informative observation.
+**Question.** When AI-generated views disagree on a local part (e.g., mirrored accessories, missing/duplicated elements, handedness swaps, or inconsistent overlap), can coarse-3D reprojection and semantic-part identity distinguish genuine conflict from ordinary occlusion, localize the inconsistent region, and select a clean fix or abstain?
 
-**Metrics.** Controlled conflict specificity, precision/recall and localization, side/chirality error, part topology/count agreement, false-positive corrections on valid coherent inputs, unknown/occluded case abstention, retained clean held geometry/semantic reprojection, and computational cost versus clean controls. A correct conflict diagnosis is not automatically a correct geometry edit.
+**Metrics.** Conflict precision/recall and localization, handedness/part-count accuracy, false-positive rate on coherent views, downstream 3D quality, and runtime.
 
-- [e1](e1/README.md): original controlled accessory-side/chirality localization under occlusion and benign variations — historical private mechanism check; actual game/AI-reference evaluation outstanding. Originally frozen under Q1/e3; canonical label Q5/e1. No separate duplicate experiment.
+- [e1](e1/README.md): archived synthetic chirality/accessory localization note; real-data study pending.

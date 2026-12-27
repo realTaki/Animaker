@@ -1,6 +1,6 @@
 # Mature-anime hair inverse modeling: negative results and next observation gate
 
-Known-geometry study of two side-lock parts and one cap/fringe island from a single source identity. The site and source rights are recorded in the [HJT catalog](README.md).
+Negative studies on Lumine (`10000007`) side-lock bifurcation and single-valued cap/fringe disks (the cap/fringe hole wall was later resolved by layered decomposition in `researches/Q3/e4/`).
 
 ## 1. Bifurcation hypothesis: rejected
 

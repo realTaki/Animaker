@@ -102,6 +102,9 @@ class MultiViewDiagnosticTests(unittest.TestCase):
         self.manifest['asset']['sha256']=sha(self.p/'asset.bin');(self.p/'existing').mkdir();(self.p/'existing/sentinel').write_bytes(b'x')
         with self.assertRaises(ValueError):run(self._save(),self.p/'existing')
         self.assertEqual((self.p/'existing/sentinel').read_bytes(),b'x')
+        r_ow=run(self._save(),self.p/'existing',overwrite=True)
+        self.assertTrue((self.p/'existing'/'report.json').is_file())
+        self.assertEqual(r_ow['protocol'],'multiview-diagnostics-v1')
     def test_held_out_angle_guard_and_light(self):
         held=copy.deepcopy(self.manifest['views'][0]);held.update(id='held',yaw_deg=15,split='heldout',light_split='heldout');self.manifest['views'].append(held)
         self.manifest['holdout_guard_deg']=10;self._bad() # Light reuse

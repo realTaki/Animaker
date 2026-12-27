@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
   "role": "willow",
-  "scope": "private final-evaluation concept references: separately generated modeling inputs plus a source-only seed still; not known 3D truth or global method tuning set",
+  "scope": "Willow character evaluation references: source film still, generated design sheets, multi-view sheets, and Gemini turntable videos.",
   "assets": [
     {
       "path": "design/concept-seed-from-film.png",
-      "kind": "source-provenance-still",
+      "kind": "source-reference-still",
       "source": "https://x.com/nbykos/status/2133852341086699979",
       "original_filename": "f-0.10.png",
       "original_sha256": "499cd1b807d2fdb09b68160623e9470d3deb4de36a5c8b9d3234d52a5c0daeb3",
       "coverage": "Early shot, nominal 0.10s; pose/angle not calibrated",
-      "notes": "Existing resized 400×499 still from the historical film. Optional design provenance and generation seed only; not a formal modeling observation or standalone designer drawing.",
+      "notes": "400x499 reference still extracted from the creator film (nominal 0.10s; free camera, uncalibrated).",
       "image": {
         "width": 400,
         "height": 499,
@@ -19,7 +19,7 @@
       "transform": "existing image copied byte-for-byte",
       "sha256": "499cd1b807d2fdb09b68160623e9470d3deb4de36a5c8b9d3234d52a5c0daeb3",
       "bytes": 396881,
-      "usage": "design-provenance-only"
+      "usage": "reference-still"
     },
     {
       "path": "design/generated-front-concept.png",
@@ -62,7 +62,7 @@
       "original_filename": "金发女剑士四视设计图.png",
       "original_sha256": "e7effcb7a7478ec68ab92e141b17ca1a076adb5b6c42720273884f3b52882a28",
       "coverage": "Four visible drawings: front, oblique, side, back; not calibrated camera",
-      "notes": "Secondary inferred design sheet, not original film frame or true 3D. Prior body proportion discrepancies noted.",
+      "notes": "Secondary inferred design sheet, generated reference; not calibrated frame or true 3D. Prior body proportion discrepancies noted.",
       "image": {
         "width": 1536,
         "height": 1024,

@@ -1,9 +1,9 @@
-# Q4 — Eventual independent end-to-end character assessment
+# Q4 — End-to-end character reconstruction on independent concepts
 
-**Status:** planned; controlled protocol and final score pending. Keep these target identities for evaluation.
+**Status:** planned (target benchmark for the integrated pipeline).
 
-**Question.** Can the integrated toolchain produce artistically convincing, physically coherent, editable stylized heads/hair from independently generated or creator input images/turntables within an acceptable practical cost?
+**Question.** Can the integrated head + layered-hair pipeline reconstruct convincing, physically clean, editable 3D models from AI-generated multiview sheets / turnaround videos on unseen concepts (`Pilot`, `Manju`, `Willow`) within practical CPU-first cost?
 
-Define input provenance, source-observation uncertainty, frozen method and evaluation roster before use; compare quality, time, geometry/appearance continuity, editing and independent actual-pose/light verification. Combine subjective whole-form artistic review with measured signed contour/landmark and physical gates, using observation-based metrics for unknown originals. Evaluate complexity along the quality/cost frontier. Body/clothing remains deferred. Historical role exports are technical baselines.
+**Evaluation.** Combine whole-form visual review, signed contour/interior-feature overlays on held views, clay vs. stylized appearance comparisons, strict crossing and GLB reload checks, and end-to-end runtime/editability across the quality–complexity frontier.
 
-[Canonical protocol](../../skills/design-to-3d/references/inverse-modeling-research.md) · [Independent role inputs](../../scratch/README.md). Add formal experiments only after genuine protocol freeze.
+See [inverse-modeling-research.md](../../skills/design-to-3d/references/inverse-modeling-research.md) and [scratch/](../../scratch/README.md).

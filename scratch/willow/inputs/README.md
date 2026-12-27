@@ -1,18 +1,18 @@
 # Reference inputs — Willow
 
-Private, role-specific reference archive. The *modeling inputs* are separately generated design studies, reference views and turntables. The optional historical source seed still is retained for design provenance only, not as a modeling observation. They are not proof of recovered 3D geometry. Do not train shared methods on the final evaluation concept; do not redistribute proprietary third-party media or this private dataset. Source copyrights and attribution remain with their owners.
+Reference inputs for the Willow character study (source film still, generated design/multi-view sheets, topology sketch, and Gemini turnaround videos).
 
-- `design/`: generated concept seed and explicitly labelled optional source-provenance still.
-- `views/body/`, `views/head-with-hair/`, `views/head-bald/`: reference drawings and selected stills, not our actual model renders.
-- `turntables/`: video-only inputs. Segment metadata locates distinct studies when a single original contains several rotations.
-- `topology/`: designer-directed/generated edge-flow illustrations, not actual validated mesh connectivity.
-- [manifest.json](manifest.json): actual file hashes, provenance, known transformation, nominal angles and uncertainty.
+- `design/`: concept seeds and source stills/clips.
+- `views/body/`, `views/head-with-hair/`, `views/head-bald/`: multi-view reference sheets.
+- `turntables/`: turnaround video inputs.
+- `topology/`: conceptual edge-flow sketches.
+- [manifest.json](manifest.json): file hashes, source notes, nominal angles, and known view anomalies.
 
-No agent-produced model/GLB, OpenCV mask, fitted coordinates, QA overlay, render, or technical diagnostic is stored here. Role implementation and calibration now share this character’s `scratch/willow/` directory; reusable code stays in `base/`; canonical shared skill source remains `skills/`. Missing items remain explicit until real reference inputs arrive. Additional frames can be decoded from the preserved silent videos; no duplicated full frame sequence is needed. The current research scope is head/hair; body input storage does not restart clothing/body work.
+Keep generated models, masks, renders, and diagnostics under `dist/` rather than here.
 
 ## Files currently present
 
-- [design/concept-seed-from-film.png](design/concept-seed-from-film.png): Optional provenance still from the historical film, nominal 0.10s; not a modeling observation.
+- [design/concept-seed-from-film.png](design/concept-seed-from-film.png): Reference still from the source film (nominal 0.10s; free camera, uncalibrated).
 - [design/generated-front-concept.png](design/generated-front-concept.png): Single full-body face-forward illustration; no calibrated camera.
 - [topology/generated-face-and-hair-flow.png](topology/generated-face-and-hair-flow.png): Front, three-quarter, profile and hair-flow schematic.
 - [views/body/full-body-four-view.png](views/body/full-body-four-view.png): Four visible drawings: front, oblique, side, back; not calibrated camera

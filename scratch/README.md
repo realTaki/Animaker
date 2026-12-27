@@ -1,3 +1,3 @@
-# Independent working characters
+# Character evaluation projects
 
-Each character has its own editable source, profiles, inputs and role-local tools/docs where required. [Pilot](pilot/README.md), [Manju](manju/README.md), [Willow](willow/README.md) are separate evaluation studies, not mutually dependent training/calibration examples. Input manifests distinguish human/AI design references from modeling diagnostics. Keep implementation and historical evidence isolated; use the shared base and canonical skill.
+Independent character workspaces: [Pilot](pilot/README.md), [Manju](manju/README.md), and [Willow](willow/README.md). Each holds its own editable sources, profiles, local adapters/tools, and reference `inputs/`. Keep shared reusable modules in [base/](../base/README.md).

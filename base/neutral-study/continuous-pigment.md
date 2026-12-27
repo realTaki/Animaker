@@ -45,10 +45,7 @@ or one source triangle, and requires compatible source positions/normals.
 Different topology seams are not merged just because coordinates overlap.
 
 The output is actual geometry, not alpha or a view-dependent shader. Choose
-an appropriate opaque RGB material and attachment in the role. It has no
-automatic UV unwrap, texture baking, skin weights, morph targets, cloth
-simulation or cross-component/continuous-pose collision proof. It does
-not resolve coplanar overlaps or repair global parent topology. Validate
+an appropriate opaque RGB material and attachment in the role. It outputs static opaque geometry only (UV baking, skinning, and collision checks are handled separately). Validate
 surface-to-detail distance and strict crossings on actual output with
 ordinary GLTFLoader, including a separately split triangle soup:
 a shared-index self-intersection test alone may miss bad overlaps.
