@@ -5,17 +5,17 @@ hair assembly, before adding any camera-specific corrections? This is a
 head-and-shoulders study, not a full-body production asset. No source video
 frames, painted face textures, finished meshes or audio are distributed.
 
-## Current verified portable R75 (no Clay dependency)
+## Current verified portable R76 (no Clay dependency)
 
 The latest selected fixed model is the `observed67` assembly plus
-`groom-safe` front-flow and `observed75` crown-envelope refinements. It retains the validated semantic
+`groom-safe` front-flow, `observed75` crown-envelope, and `shifted` lower splayed-fringe refinements. It retains the validated semantic
 eye/mouth/ear head, four genuine shape targets and two clips, physical
 neck tone and the attached jaw line. Select this explicit configuration,
 not the early experimental browser demo below:
 
 ```sh
 npm ci
-node tools/manju/export-semantic-morph.mjs dist/manju/current --ear-retopo --face-balanced --eye-sculpt --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --cheek-fit --jaw-fit --neck-tone=short --jaw-ink
+node tools/manju/export-semantic-morph.mjs dist/manju/current --ear-retopo --face-balanced --eye-sculpt --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=shifted --cheek-fit --jaw-fit --neck-tone=short --jaw-ink
 node tools/manju/build-morph-readback.mjs
 python tools/manju/capture-portable-hair.py dist/manju/current/semantic-rig.glb /path/to/private/current-views --steps 12 --still-only
 ```
