@@ -58,3 +58,26 @@ The checked Pilot profile changes no 3D rest/pose data. At the catchlight
 centers its two exported pigment images read RGB (250,251,251); at the
 opposite chart location they read (45,66,132). Check both eyes in an
 unmodified GLTFLoader, rather than judging a single front eye in isolation.
+
+### Measuring the visible eye rather than the size of its ring
+
+Pigment spacing and canthus position are separate observations. For the
+Pilot drawing, run `python -m reference.pilot.calibration.score_frontal_iris
+DESIGN_SHEET FILM_FRONT FIXED_FRONT ...` on the untouched native layouts.
+The register is the crown-to-chin length for that same source; neither
+eye is individually rescaled. The design and film measured .321 and .319
+head heights between their colored iris centers. The former asset measured
+.301. Changing the character's fixed chart center improves this feature
+without rotating the gaze to follow the camera. Distant and profile cameras
+still matter: front spacing by itself cannot certify eye likeness.
+
+For a painted under-lid shade, obtain the **actual neutral upper cover** in
+corneal chart coordinates with `python -m
+reference.pilot.calibration.bind_lid_wash PILOT_GLB --side L` (also check
+the right side). It reads the resting cover on the final portable globe
+and interpolates its true optical UVs on the triangles. Store that rim with
+the role's wash depth, feather and strength. The base brush samples a smooth
+narrow shade under the rim; it does not replace the lower white, darken the
+pupil, change occlusion, or simulate a moving scene shadow. On Pilot, using
+normalized iris height alone put the previous shade threshold above nearly
+the entire visible temporal white.
