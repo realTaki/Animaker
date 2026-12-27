@@ -907,8 +907,7 @@ its already documented 16 strict nonadjacent decoration intersections;
 these are neither repaired here nor included in solid clearance claims.
 Actual independent stock GLTFLoader renders at 0/40/75 neutral and actual
 near-blink are inspected and preserve the established facial operation.
-No entire-turntable duplicate is necessary for this localized unchanged
--topology milestone.
+No entire-turntable duplicate is necessary for this localized unchanged-topology milestone.
 
 ```sh
 # Reproduce the measured linear-stage and selected fixed direction.
@@ -924,4 +923,107 @@ python tools/manju/check-hair-front-poses.py /private/r76-portable/semantic-rig.
 STUDY_FRINGE=observed67 STUDY_FRINGE_FLOW=groom-safe STUDY_CROWN_FORM=observed75 STUDY_FRINGE_TAPER=shifted STUDY_INK=1 STUDY_APERTURE=1 STUDY_FACETED=1 STUDY_CHEEK=1 STUDY_JAW=1 STUDY_NECK_TONE=short STUDY_JAW_INK=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
 python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r76-view --expected-audit /private/r76-audit --variant observed67
 python tools/manju/measure-fringe-form.py /private/hair-cameras.json /private/r75-view /private/r76-view
+```
+
+## Continuous, opaque surface-attached pigment (R77)
+
+R76 now has physically coherent fixed hair, but its old 40 non-indexed
+pigment glint meshes have visible disconnected sharp triangular highlights
+and 228 genuine strict nonadjacent internal triangle crossings in aggregate.
+This is a distinct decoration issue, not a reason to change the audited
+73 physical hair meshes, their roots, the head/eye/ear face, clothing or poses.
+Use the actual prior ordinary standard asset and its real physical parent
+meshes to formulate the replacement. The reusable object-space primitive
+`base/neutral-study/continuous-pigment.mjs` clips a brush on the real indexed
+parent triangles, using actual position, normal, UV and color attributes.
+It interpolates parent attributes and signed clipping fields over shared
+triangle edges, normalizes a continuous interpolated surface normal and
+applies a bounded .0015 H outward displacement. Shared clipped vertices are
+welded; actual indexed triangle fans have a center with a fixed linear RGB
+color interpolation from parent color toward the brush color. The two
+actual raster footprints and whole-color geometry remain opaque, requiring
+no texture, image, alpha, lighting trick, pose condition or camera-facing
+plane. The Manju-specific brush band, hue and taper are **role parameters**
+in `reference/manju/continuous-glint.mjs`, not generic assumptions about
+anime characters. The generic API has finite/valid indexed-input checks,
+non-coplanar shared-edge fixture and malformed input tests; its main-branch
+integration remains separate from this role until a second actual role
+reproduces the attachment and real geometry evidence.
+
+The first selected structural `smooth` variant replaces the 40 old sharp
+patches with the true new 40 continuous clipped areas, but its actual
+visible contrast is too faint relative to the source. Make one color-only
+refinement, `satin` (edge taper .0045/.0045/.16 and center strength 1 instead
+of .009/.009/.24 and .85). All 40 new **true geometry and per-triangle
+indices** are bit-identical between those two variants; all 40 fixed RGB
+arrays change. The four real same-camera source/old/new/off views are
+rendered from the unchanged ordinary R76 standard GLB with its exact actual
+physical parent geometry, not the role generator. The old standard render
+matches the earlier role render in the same local crop within RGB MAE .78.
+With no pigment as a controlled render, area of the visibly brighter
+contribution (>3 max-channel RGB) averages 1,476.75→1,194.25 pixels
+old→selected satin, and mean actual brightening 33.2116→24.1620 RGB. Individual
+visible areas 1523/1516/1409/1459→1195/1171/1102/1309; the first softer
+variant's corresponding mean brightness is about 19. These are objective
+visible material-contribution diagnostics using the unchanged actual asset,
+**not source color segmentation error**. The selected fixed satin brush
+looks more like softer horizontal light strips than the old polygonal
+arrows, though actual frame 198 is still comparatively faint, frame 42
+lacks some original clustered rhythm, and the source horizontal streak
+shape/whole hairstyle are not matched. Do not repeatedly change color
+strength in this already bounded study.
+
+The actual integrated selected role geometry was checked against the
+prototype built on the real prior standard asset, with maximum delta 0
+for all 40 actual pigment POSITION and COLOR_0 arrays, exact indices.
+The single actual ordinary standard GLB is 8,415,420 B, SHA256
+`eed483c54f8e5a1e242eaedd43de8cf9ef3a5d0a890d6032ed4a0a3e18f8bddc`.
+Forty actual glint nodes receive indexed geometry and RGB, raising standard
+attribute/index key count 1,195→1,275; all other physical/derived/non-glint
+P/I/normal/UV/color, materials, semantic labels, 241 node transforms and
+56 actual animation streams remain exactly as in R76. No actual physical
+shape changed: 73 hair solids, 16,952-triangle head, 13 garments and preserved
+head/garment/pose contact results are unchanged because their geometry and
+binding are exactly the same. Parent physical neutral receipt 74-ordered
+meshes, 1,400,619 B, SHA `25045096010266550861a4c890474b59fa2e89ad7f6c180f50a9e241d022f7d4`.
+
+Actual standard readback and independently measured physical parent
+triangle distances show 40 old decorations 828 triangles/228 strict
+internal crossings → 40 new decorations 1,348 vertices/1,764 triangles,
+no orphan vertex and zero degenerate or strictly intersecting triangles
+on each piece. Recheck after deliberately converting every new triangle to
+three independent indices (fully split triangle soup) still yields zero,
+so the reduction is not merely the shared-edge-index exemption of the
+intersection test. The maximum true nearest-parent-surface distance is
+.001500025057 H; no vertex farther than .005 H, minimum actual new triangle
+area 8.299314e−11 H². The new P/I receipt (40 named meshes, 38,632 B) is
+`ccee23e70a79eeefae47c5efc867dff4f42c92652e0b64223612c3e9b5da4182`, and
+actual COLOR_0 ordered little-endian f4 bytes (16,176 B) SHA
+`c78b7d2df904e23c1e6abb77ad34b656e0686c7a82c62403e022ac6ed82076d6`.
+All forty real exported materials have opaque unlit vertex RGB without
+alpha or texture. The true replacement plates are individually clear in
+the declared strict test; this is **not** proof of zero crossings among all
+separate decoration pieces and other skin/hair/clothing, nor continuous
+motion or coplanar clearance.
+
+Final direct ordinary GLTFLoader verification uses the existing actual
+exported 40 meshes, no additions or replacement at render time. It asserts
+that the imported physical receipt, actual present pigment P/I and RGB
+streams still match the selected independent prototype. In the four actual
+shared calibrated views at frames 0, 18, 42 and 198, every final directly
+loaded PNG is byte-for-byte identical to the selected actual old-asset
+satin preview, per-frame RGB MAE exactly 0. In this localized RGB surface
+change, no repeated full-turntable export is required. It remains a fixed
+3D, opaque pigment result, not a view-conditioned texture/image solution.
+
+```sh
+node tools/manju/check-continuous-pigment.mjs
+node tools/manju/make-glint-candidate.mjs /private/r76-portable/semantic-rig.glb /private/r77-satin-prototype.json satin
+STUDY_GLINT_STYLE=satin node tools/manju/build-glint-preview.mjs
+python tools/manju/capture-glint-preview.py /private/r76-portable/semantic-rig.glb /private/r77-satin-prototype.json /private/hair-cameras.json /private/r76-view /private/r77-preview
+node tools/manju/check-layered-hair.mjs /private/r77-audit --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=shifted --glint-study=satin --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --cheek-fit --jaw-fit
+node tools/manju/export-semantic-morph.mjs /private/r77-portable --ear-retopo --face-balanced --eye-sculpt --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=shifted --glint-study=satin --cheek-fit --jaw-fit --neck-tone=short --jaw-ink
+python tools/manju/check-observed-portable.py /private/r77-portable/semantic-rig.glb /private/r77-audit /private/r77-portable/portable-exact.json
+python tools/manju/check-continuous-glint.py /private/r76-portable/semantic-rig.glb /private/r77-portable/semantic-rig.glb /private/r76-audit /private/r77-audit /private/r77-portable/glint-full-check.json
+python tools/manju/capture-glint-preview.py /private/r77-portable/semantic-rig.glb /private/r77-satin-prototype.json /private/hair-cameras.json /private/r76-view /private/r77-final --final --preview-render /private/r77-preview
 ```

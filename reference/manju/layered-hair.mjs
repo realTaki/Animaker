@@ -6,6 +6,7 @@ import {refineFringeForm} from './fringe-form-sculpt.mjs';
 import {drawRearSideCurtain} from './side-curtain-sculpt.mjs';
 import {sculptFringeGuide,observedPosteriorPoint,constrainedPosteriorRibbon,tuckRoseRoot,separateSplayedLayer,flattenFringeSections} from './fringe-sculpt.mjs';
 import {extendClosedRoot} from '../../base/neutral-study/extend-root.mjs';
+import {makeContinuousCrownGlint} from './continuous-glint.mjs';
 import {refineFringeTaper} from './fringe-taper-sculpt.mjs';
 import {refineCrownForm} from './crown-form-sculpt.mjs';
 import {sweptRibbonData} from '../../base/neutral-study/swept-ribbon.mjs';
@@ -146,7 +147,8 @@ function crownGlints(q,d,ordinal){
  const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
  m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
 }
-export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null,sideHeadGeometry=null,fringeFlow=null,crownForm=null,fringeTaper=null}={}){
+export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null,sideHeadGeometry=null,fringeFlow=null,crownForm=null,fringeTaper=null,glintStudy=null}={}){
+ if(glintStudy&&fringeTaper!=='shifted')throw Error('Continuous pigment validation requires the frozen R76 geometry');
  if(fringeTaper&&crownForm!=='observed75')throw Error('Fringe taper needs the fixed crown baseline');
  if(crownForm&&fringeFlow!=='groom-safe')throw Error('Observed crown requires the frozen groom-safe geometry');
  if(fringeFlow&&fringeStudy!=='observed67')throw Error('Fringe flow refinement requires the frozen observed67 hair');
@@ -189,7 +191,7 @@ export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sha
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
   if(rep.components!==1||rep.misoriented||rep.nonManifold||rep.boundaryLoops.length||d.volume<=1e-10)throw Error('Unclosed ribbon '+r.name);
   const o=mesh(d,r.name,r.layer,r.color,j,r.accent);groups[r.layer].add(o);
-  if(r.accent)groups[r.layer].add(outline(o));const stroke=physicalStroke(r,d);if(stroke)groups[r.layer].add(stroke);const glint=crownGlints(r,d,j);if(glint)groups[r.layer].add(glint);
+  if(r.accent)groups[r.layer].add(outline(o));const stroke=physicalStroke(r,d);if(stroke)groups[r.layer].add(stroke);const glint=glintStudy?makeContinuousCrownGlint(r,o,j,glintStudy):crownGlints(r,d,j);if(glint)groups[r.layer].add(glint);
   records.push({name:r.name,data:d,mesh:o,layer:r.layer});
   stats.push({name:r.name,layer:r.layer,vertices:d.vertices.length,faces:d.faces.length,volume:d.volume,boundary:0,clearance})
  }
