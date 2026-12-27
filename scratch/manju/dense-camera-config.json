@@ -1,0 +1,12 @@
+{
+ "image_width":720,"image_height":1280,"fps":24,"image_center":[360,388],"head_height_px":528,
+ "outline_contrast":18,"outline_dark":150,
+ "skin_threshold":{"r_g":12,"r_b":19,"r_min":150},"skin_x_roi":[105,605],
+ "iris_threshold":{"r_g":43,"b_g":11,"b_g_max":85,"r_b":12},"iris_roi":[144,380,580,588],
+ "eye_centers_head":[[-0.169,0.357,0.360],[0.169,0.357,0.360]],
+ "camera_rows":[160,175,190,205,220,235,250,265,280,295,310,325,340,355,370,385,400,415],
+ "yaw_segments":[[[0,0],[30,-24],[42,-40],[48,-53],[63,-78],[67,-85]],[[76,80],[78,83],[90,99],[105,133],[120,158],[138,180],[150,192],[165,225],[180,265],[195,308],[210,335],[225,350],[239,360]]],
+ "camera_anterior_rows":[430,445,460,480,500,520],"candidate_stride":2,"yaw_bound_deg":16,"frame_translation_bound_H":0.04,"max_camera_edge_mae_H":0.021,"max_eye_anchor_error_H":0.048,
+ "angle_bin_deg":10,"holdout_bin_modulo":3,"max_frames_per_bin":2,
+ "notes":"Raw generated bald turn has a visibly discontinuous eye/nose side around frames 68–75; not calibrated. Nominal yaw trajectory is only a bounded prior, not measured ground truth."
+}

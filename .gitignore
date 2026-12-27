@@ -11,7 +11,7 @@ AGENTS.md
 __pycache__/
 /node_modules
 
-# Keep private source media and generated models out of Git.
+# Keep unapproved source media and generated models out of Git.
 references-local/
 reference-media/
 *.mp4
@@ -21,3 +21,9 @@ reference-media/
 *.vrm
 .env
 .env.*
+
+# Authorized role reference footage only; all other videos remain ignored.
+!/scratch/pilot/inputs/**/*.mp4
+!/scratch/manju/inputs/**/*.mp4
+!/scratch/willow/inputs/**/*.mp4
+/.venv/

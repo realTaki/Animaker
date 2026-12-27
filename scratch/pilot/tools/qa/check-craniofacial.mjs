@@ -1,0 +1,2 @@
+import {build} from 'esbuild';import {mkdir} from 'node:fs/promises';import {spawnSync} from 'node:child_process';
+await mkdir('dist/pilot/pilot',{recursive:true});await build({entryPoints:['scratch/pilot/tools/qa/craniofacial-check.ts'],outfile:'dist/pilot/craniofacial-check.mjs',bundle:true,format:'esm',platform:'node',target:'node20',tsconfigRaw:{compilerOptions:{target:'ES2022'}}});process.exitCode=spawnSync(process.execPath,['dist/pilot/craniofacial-check.mjs'],{stdio:'inherit'}).status??1;
