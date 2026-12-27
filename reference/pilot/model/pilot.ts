@@ -1,3 +1,4 @@
+import {travelUpperGroom} from './upper-temple-groom';
 import {authoredTemple} from './temporal-rest';
 import { Float32BufferAttribute, Matrix4, MeshStandardMaterial, Skeleton, SkinnedMesh } from "three";
 import { task } from "clay";
@@ -61,6 +62,7 @@ export default async function bake(): Promise<s.ModelWithAnimations> {
         const v=piece.position,n=piece.normal,[q,m]=authoredTemple.frame(v[i],v[i+1],v[i+2],n[i],n[i+1],n[i+2]);
         for(let k=0;k<3;k++){v[i+k]=q[k];n[i+k]=m[k];}
     }
+    travelUpperGroom(hair);
     const joints = new Skeleton(rig.joints, rig.inverses), parts: [string, Sculpt][] = [["Torso", torso], ["Legs", legs], ["Coat", coat], ["Face", face], ["Hair", hair], ["Temporal roots",roots], ["Pistol", pistol]];
     for (const [name, sculpt] of parts) {
         if (sculpt.triangles === 0) { continue; }

@@ -286,3 +286,33 @@ and against all other hair layers from 1,361 to 1,497. Fringe/skin remained
 0. A chart remeshing trial reached zero within each lock but raised the
 neighbouring count to 94 without a visible advantage, so it is not used. Do
 not cite the first measure by itself as proof of clean hair topology.
+
+### Pilot upper temple: fixed support-aware depth edit (R202 candidate)
+The author sheet shows two visible boundaries of the long temple lock. Fixed
+front and oblique constraints conflict with a large displacement suggested by
+the side drawing: moving just that sheet to its legacy side-guide coordinates
+improved the profile but flipped eight triangles and worsened both other
+views. Instead the role moves the group of upper sheets 14 mm posteriorly
+at peak influence. A sampled lateral-width chart of the actual neutral
+subdivided scalp supplies only the outward displacement needed by nearby
+sheets. The map is baked into rest-space positions and normals; it is not a
+camera-facing effect, a mesh-wide collision solver, or a reason to move the
+skull. The character's support box and weight live in its profile/adapter.
+
+To reproduce its image check, use the original design sheet, baseline
+480×520 RGB render directory, and two actual hardware/WebGL ID passes with
+the same camera and depth settings (hairIDs=1; filename dressed-{angle}.png).
+The original remains outside the repository:
+```
+python -B -m reference.pilot.calibration.measure_upper_lock ORIGINAL BASELINE_RGB BASELINE_IDS CANDIDATE_IDS
+```
+On the common 412-pixel crown-to-chin scale, 7 shared rows per view: front
+edge errors 7.57/6.14 → 11.71/6.86 px; 26° 9.57/8.43 → 4.29/2.57; 90°
+75.43/82.86 → 63.29/63.00. Thus both oblique and side edges move closer
+but front slightly regresses; side **does not** match. In the affected
+12,284 triangles of the actual GLB, no new degeneracy/reversal, minimum
+old/new unit-normal dot 0.800. Strict geometric intersections are not
+globally absent. Affected hair vs hair 1,484→1,484 (94 added/94 removed);
+hair vs face 378→378 (165 added/165 removed); vs root/coat/torso each 0.
+All 11 tested visible bright-iris masks remained pixel-identical. Verify
+future edits against the actual signed edges and not one averaged score.
