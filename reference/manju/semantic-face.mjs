@@ -1,4 +1,6 @@
 import * as T from 'three';
+import {makeAuthoredHead} from './authored-head.mjs';
+import {isManjuAuthoringProfile} from './role-profile.mjs';
 import dense from './head-neck-dense.json' with {type:'json'};
 import semanticLow from './head-semantic-low.json' with {type:'json'};
 import {SEMANTIC_NEUTRAL_POSITIONS} from './head-semantic-positions.mjs';
@@ -216,7 +218,7 @@ export function meshGeometry(data){
  g.setAttribute('position',new T.Float32BufferAttribute(data.vertices.flat(),3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
 const neutralToneHeads=new Map();
-export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false,earLobeStudy=false,earInkStudy=false,cheekStudy=false,jawStudy=false,neckToneStudy=false,jawInkStudy=false}={}){
+export function makeProceduralOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false,earLobeStudy=false,earInkStudy=false,cheekStudy=false,jawStudy=false,neckToneStudy=false,jawInkStudy=false}={}){
  if((neckToneStudy||jawInkStudy)&&!jawStudy)throw Error("Fixed lower-face tone/ink requires fitted mandible");
  if(jawStudy&&!cheekStudy)throw Error("Mandible refinement requires the fitted lower cheek reference");
  if((earLobeStudy||earInkStudy)&&(!withEars||!earRetopo))throw Error('Ear detail requires existing connected retopologized ear patches');
@@ -309,7 +311,7 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
   let neutral=neutralToneHeads.get(key);
   if(!neutral){
    if(eyeOpen===1&&mouthOpen===1)neutral=g.clone();
-   else neutral=makeOrbitalBust({...cfg,clothes:false}).root.children.find(x=>x.name==='head').geometry.clone();
+   else neutral=makeProceduralOrbitalBust({...cfg,clothes:false}).root.children.find(x=>x.name==='head').geometry.clone();
    neutralToneHeads.set(key,neutral);if(neutralToneHeads.size>4){const k=neutralToneHeads.keys().next().value;neutralToneHeads.get(k).dispose();neutralToneHeads.delete(k)}
   }
   applyNeckTone(root,neckToneStudy,neutral)
@@ -318,3 +320,5 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
  return {root,data};
 
 }
+
+export function makeOrbitalBust(opts={}){return isManjuAuthoringProfile(opts)?makeAuthoredHead(opts):makeProceduralOrbitalBust(opts);}

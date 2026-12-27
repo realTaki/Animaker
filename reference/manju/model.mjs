@@ -273,7 +273,7 @@ function makeBust({hair=true,clothes=true,connected=false,eyeStyle='default'}={}
  return root;
 }
 
-return Object.freeze({makeBust,skinZ,headPoint,connectedPoint:(u,v)=>connectedHeadPoint(u,v,headPoint,neckLoops(headPoint))});
+return Object.freeze({makeBust,makeConnectedUniform:()=>{const root=new T.Group();uniform(root,true);return root;},skinZ,headPoint,connectedPoint:(u,v)=>connectedHeadPoint(u,v,headPoint,neckLoops(headPoint))});
 }
 const seedShape=createSurfaceModel(null);
 const sculptShape=createSurfaceModel(createQuadCage(MANJU_CAGE));
@@ -281,6 +281,7 @@ export function makeBust(options={}){
  const geometry=options.shape==='sculpt'?sculptShape:seedShape;
  return geometry.makeBust(options);
 }
+export const makeConnectedUniform=sculptShape.makeConnectedUniform;
 export const skinZ=seedShape.skinZ;
 export const seedHeadPoint=seedShape.headPoint;
 export const sculptHeadPoint=sculptShape.headPoint;
