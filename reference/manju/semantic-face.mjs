@@ -8,6 +8,7 @@ import {makeExplicitBust,explicitGeometry} from './direct-mesh.mjs';
 import {closeSurfaceVolume} from '../../base/neutral-study/closed-volume.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
 import {sculptBust} from './face-sculpt.mjs';
+import {refineEyeInk} from './eye-ink-sculpt.mjs';
 const mix=(a,b,t)=>a+(b-a)*t,sat=v=>Math.max(0,Math.min(1,v));
 const oldGeom=explicitGeometry(dense,2,'dense'),oldP=oldGeom.attributes.position.array,oldL1=subdivideMesh(dense),oldL2=subdivideMesh(oldL1);
 const labels=oldL1.vertices.map((_,i)=>String(i)),accepted=new Map(subdivisionLabels({...oldL1,labels}).map((k,i)=>[k,Array.from(oldP.slice(i*3,i*3+3))]));
@@ -203,7 +204,7 @@ export function meshGeometry(data){
  for(const [i,p] of data.vertices.entries()){const c=vertexColor(p),label=data.labels?.[i]||'';if(label.includes('ear')){let k=/ring([0-4])/.exec(label),level=k?Number(k[1]):4;c.lerp(new T.Color(0xdf9294),[.01,.07,.02,.36,.52][level]);}if(label.includes('mouth')&&label.includes('ring3'))c.lerp(new T.Color(0xb87577),.45);col.push(c.r,c.g,c.b)}
  g.setAttribute('position',new T.Float32BufferAttribute(data.vertices.flat(),3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
-export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false}={}){
+export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false}={}){
  const root=makeExplicitBust('dense',{clothes});let data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen,earOffset,earFork,earRetopo});const g=meshGeometry(data.high);
  const before=root.children.find(o=>o.name==='head'),oldOutline=root.children.find(o=>o.name==='head / silhouette');
  const obj=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));obj.name='head';obj.userData.region='head-neck';
@@ -233,6 +234,7 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
     const v=new T.BufferGeometry();v.setAttribute('position',new T.Float32BufferAttribute(solid.vertices.flat(),3));const ti=[];for(const f of solid.faces)for(let j=1;j<f.length-1;j++)ti.push(f[0],f[j],f[j+1]);v.setIndex(ti);v.computeVertexNormals();v.computeBoundingSphere();o.geometry.dispose();o.geometry=v;o.userData.solidVolume={vertices:chk.vertices,faces:chk.faces,depth:.045,boundaryLoops:chk.boundaryLoops.length};
    }
  }
+ if(eyeInkStudy)refineEyeInk(root,skin);
  if(eyeOpen!==1){
   root.updateMatrixWorld(true);const v=new T.Vector3(),posedSkin=projectedSampler(g);
   for(const o of root.children)if(/^(left|right) (upper eyeliner|fine lower lash|tapered outer wing|shorter lash spike|lower lash|lid crease)$/.test(o.name)){

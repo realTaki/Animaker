@@ -258,3 +258,70 @@ node tools/manju/export-semantic-morph.mjs /private/r48-portable --ear-retopo --
 python tools/manju/check-observed-portable.py /private/r48-portable/semantic-rig.glb /private/r48 /private/r48/portable-exact.json
 python tools/manju/check-hair-front-poses.py /private/r48-portable/semantic-rig.glb /private/r48/mesh-audit-input.json /private/r48/front-poses.json
 ```
+
+## Optional fixed ocular aperture candidate (R50)
+
+Keep R48 as the prior, independently frozen full role. The R49 attempt
+shrinking upper-lash ink alone was rejected: mean sampled visible dark
+component thickness moved 11.71→9.58 px against 11.99 px reference
+(fitted); held camera thickness 11.84→9.75 against 11.80. Actual images
+introduced a weaker eyelid than the reference. The R50 candidate
+restores most authored lash thickness, raises the brow surface .042H
+along actual skin, and transforms the same physical surrounding eye
+mesh and existing attached sclera/iris/lid in fixed anatomical space.
+Peripheral horizontal compression is .155 times the distance from the
+eye center with a guarded central zone (preserves most iris width);
+vertical and depth tangent slopes .15 and .16, smoothly supported by
+the ocular neighborhood. The eye does not rotate toward the camera.
+No vertex is added, removed or reindexed. Source and model keep the
+same rigid camera calibration; true far-eye occlusion is a result of
+the one fixed geometric shape, not a visibility rule.
+
+22 fitted reference frames / 15 angular bins and 10 separately held
+view frames / 8 bins have new actual renders. The diagnostic local
+color aperture measure uses 16 fitted observations and 6 held (some
+frontal images contain two measured eyes). It is not a semantic pixel
+segmentation truth. Near-eye aperture width MAE decreases 14.31→7.31
+px fitted, 13.67→9.83 held; extent/area MAE 161→106.6, 164.5→127.2 px.
+Far red-iris width MAE across 7 reliable oblique fitted frames
+4.14→.71 px, across two held 4.5→.5 px. In the fitted frames, the two
+source frames without a visible detectable far iris now also do not
+show one, rather than always showing both as in R48. In exchange,
+near iris width MAE grows 1.19→2.56 fitted / 1.67→2.5 held, and full
+visible skin contour error increases 1.796→1.828% H and
+1.774→1.788% H. New upper ink thickness is 11.52/11.80 px;
+source 11.99/11.80. Fitting and held views are subsets of the same
+AI-generated source video and are repeatedly inspected for milestone
+comparison; they are not a fresh independent statistical test.
+No credible bare reference exists for +15..70°; arbitrary model
+turntable angles are not scored as recovered ground-truth cameras.
+This remains an optional local candidate with known whole-face
+residuals and uncorrected ear/pinna, brow and hair appearance.
+
+Actual standard glTF asset contains the identical 16952-triangle head
+index, four POSITION morph targets on 28 meshes and two real clips.
+At neutral the 73 original R48 fixed hair solid positions/indices and
+all 13 primary garment surface arrays remain exactly identical. The
+full exported head's nine sampled morph combinations each have zero
+strict internal triangle pairs; all nine have zero sampled
+hair/critical-anterior-head strict pairs. All 165 prior exact
+posterior contact tuples remain, and hair and garment arrays are
+unchanged from their previously verified static crossing scope.
+An arbitrary blend, skeletal motion, free cloth/hair and coplanar
+contact remain outside these gates. Actual standard-GLTFLoader
+renders verify the partially closed, near-closed and open mouth
+shapes; not complete eyelid sealing.
+
+```sh
+node tools/manju/check-eye-aperture.mjs
+node tools/manju/build-calibrated.mjs
+python tools/manju/capture-face-calibrated.py /private/bare.mp4 /private/dense-cameras.json /private/r50-views --baseline semantic-face-sculpt-balanced-eye-retopo-fork --candidate semantic-face-sculpt-balanced-eye-aperture-ink-retopo-fork
+python tools/manju/measure-eye-render-region.py /private/bare.mp4 /private/dense-cameras.json /private/r50-views /private/r50-views/eye-region-report.json --before semantic-face-sculpt-balanced-eye-retopo-fork --after semantic-face-sculpt-balanced-eye-aperture-ink-retopo-fork
+node tools/manju/check-layered-hair.mjs /private/r50-audit --fringe=observed48 --eye-aperture --eye-ink
+node tools/manju/export-semantic-morph.mjs /private/r50-portable --ear-retopo --face-balanced --eye-sculpt --eye-aperture --eye-ink --layered-hair --fringe=observed48
+python tools/manju/check-observed-portable.py /private/r50-portable/semantic-rig.glb /private/r50-audit /private/r50-audit/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r50-portable/semantic-rig.glb /private/r50-audit/mesh-audit-input.json /private/r50-audit/front-poses.json
+STUDY_FRINGE=observed48 STUDY_INK=1 STUDY_APERTURE=1 node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r50-hair-views
+python tools/manju/capture-morph-readback.py /private/r50-portable/semantic-rig.glb /private/r50-morph-views
+```
