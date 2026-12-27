@@ -2,6 +2,7 @@ import controls from './face-sculpt-controls.json' with {type:'json'};
 import balancedControls from './face-sculpt-balanced-controls.json' with {type:'json'};
 import eyes from './eye-sculpt-controls.json' with {type:'json'};
 import {lateralCheekPoint} from './cheek-sculpt.mjs';
+import {mandiblePoint} from './jaw-sculpt.mjs';
 import * as T from 'three';
 const sat=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=sat(x);return x*x*(3-2*x)};
 // Fixed role shape parameter field from actual calibrated source contours.
@@ -43,8 +44,8 @@ export function eyeSculptPoint(p,mode=true){
  }
  return q;
 }
-export function sculptBust(root,data,{face=true,eye=false,cheek=false}={}){
- const deform=(p,allowCheek=true)=>{let q=face?faceSculptPoint(p,face==='balanced'?'balanced':'local'):p.slice();if(eye)q=eyeSculptPoint(q,eye);return cheek&&allowCheek?lateralCheekPoint(q):q};
+export function sculptBust(root,data,{face=true,eye=false,cheek=false,jaw=false}={}){
+ const deform=(p,allowCheek=true)=>{let q=face?faceSculptPoint(p,face==='balanced'?'balanced':'local'):p.slice();if(eye)q=eyeSculptPoint(q,eye);if(cheek&&allowCheek)q=lateralCheekPoint(q);return jaw&&allowCheek?mandiblePoint(q):q};
  const eyePart=/^(left|right) (sclera|iris rim|red iris pigment|pupil|lower catchlight|upper eyeliner|fine lower lash|tapered outer wing|shorter lash spike|brow|lid crease|lower lash)$/;
  // Use the original role-world positions of each actual skin and face
  // anchor mesh, preserving its existing local transform and topology.
