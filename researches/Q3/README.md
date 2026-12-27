@@ -6,7 +6,7 @@
 
 **Metrics.** Held contour IoU, interior hole false-fill, 3D symmetric surface distance (RMS/H), depth MAE, topology/triangle count, strict self- and cross-layer crossings, and runtime.
 
-- [e1](e1/README.md): side-lock row inversion (positive); bifurcation negative; independent Keqing curled-tail, smooth distal-ribbon, known-light normal, and lower-cluster correspondence follow-ups.
+- [e1](e1/experiment.ipynb): side-lock row inversion (positive); bifurcation negative; independent Keqing curled-tail, smooth distal-ribbon, known-light normal, and lower-cluster correspondence follow-ups.
 - [e2](e2/README.md): single-valued radial cap/fringe disk (negative: fills `99.99%` of held face-window holes).
 - [e3](e3/README.md): continuous cross-layer clearance diagnosis on Manju R85 hair meshes.
 - [e4](e4/README.md): compositional layered editable hair (open-front shell + nape inner lining + residual-driven tapered bangs locks, `<= 1,680 T`, pure CPU, mask-only) — **completed positive**: drops Lumine held hole false-fill `99.99% -> 4.69%` and 3D RMS/H `0.05788 -> 0.03001`, cross-tested on Ningguang (`10000027`) and real AI sheets.

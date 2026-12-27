@@ -1,0 +1,562 @@
+{
+  "cluster": {
+    "source": "keqing",
+    "resultSHA256": "fa49c033f2412cb049c51c0fe7fc714d84052412697352558ff0db4c35f5255c",
+    "originalFreezeSHA256": "2cc7931191a29b61d91c4b7d56929bf400bc2a502ddfd6d0276b7d3e9a54b31b",
+    "gate": {
+      "heldIoU": true,
+      "negativeSpace": true,
+      "absoluteShape": false,
+      "nonRegression": false,
+      "individual": false,
+      "rootOrder": false,
+      "childAttachment": true,
+      "freeContact": false
+    },
+    "strictPass": false,
+    "independentVisualPass": false,
+    "methods": [
+      {
+        "method": "assembled-before",
+        "meanIoU": 0.8654348971658569,
+        "minIoU": 0.83264775925525,
+        "meanDepthMAE_mm": 6.649659851598696,
+        "surfaceRMS_mm": 5.881786623721654,
+        "gapSourcePixels": 4536,
+        "gapFalseFill": 911,
+        "V": 597,
+        "T": 1144,
+        "strictPairs": 60,
+        "selfPairs": 31,
+        "declaredRootPairs": 15,
+        "freePairs": 14,
+        "actualHeldViewMetrics": [
+          {
+            "yaw": -18,
+            "pitch": 16,
+            "IoU": 0.8405825242718447,
+            "gapSourcePixels": 1158,
+            "gapFalseFill": 211,
+            "depthMAE": 0.007227142885150994,
+            "sharedPixels": 4329
+          },
+          {
+            "yaw": 39,
+            "pitch": -24,
+            "IoU": 0.8747083847948401,
+            "gapSourcePixels": 92,
+            "gapFalseFill": 92,
+            "depthMAE": 0.005589229094738377,
+            "sharedPixels": 6374
+          },
+          {
+            "yaw": 99,
+            "pitch": 22,
+            "IoU": 0.8663480553724456,
+            "gapSourcePixels": 748,
+            "gapFalseFill": 199,
+            "depthMAE": 0.01078661514149086,
+            "sharedPixels": 5257
+          },
+          {
+            "yaw": 142,
+            "pitch": -16,
+            "IoU": 0.83264775925525,
+            "gapSourcePixels": 1465,
+            "gapFalseFill": 151,
+            "depthMAE": 0.008195861520893282,
+            "sharedPixels": 3846
+          },
+          {
+            "yaw": 167,
+            "pitch": 11,
+            "IoU": 0.8696301830407173,
+            "gapSourcePixels": 979,
+            "gapFalseFill": 186,
+            "depthMAE": 0.005825918099252489,
+            "sharedPixels": 4656
+          },
+          {
+            "yaw": -128,
+            "pitch": -19,
+            "IoU": 0.9086924762600438,
+            "gapSourcePixels": 94,
+            "gapFalseFill": 72,
+            "depthMAE": 0.0022731923680661737,
+            "sharedPixels": 6220
+          }
+        ]
+      },
+      {
+        "method": "final-joint",
+        "meanIoU": 0.8453285799473802,
+        "minIoU": 0.8031065412382411,
+        "meanDepthMAE_mm": 7.160906464102886,
+        "surfaceRMS_mm": 5.78588238826087,
+        "gapSourcePixels": 4536,
+        "gapFalseFill": 920,
+        "V": 597,
+        "T": 1144,
+        "strictPairs": 63,
+        "selfPairs": 30,
+        "declaredRootPairs": 18,
+        "freePairs": 15,
+        "actualHeldViewMetrics": [
+          {
+            "yaw": -18,
+            "pitch": 16,
+            "IoU": 0.8116896070217434,
+            "gapSourcePixels": 1158,
+            "gapFalseFill": 209,
+            "depthMAE": 0.007887206593910918,
+            "sharedPixels": 4069
+          },
+          {
+            "yaw": 39,
+            "pitch": -24,
+            "IoU": 0.8552447552447553,
+            "gapSourcePixels": 92,
+            "gapFalseFill": 92,
+            "depthMAE": 0.0063218576376850655,
+            "sharedPixels": 6115
+          },
+          {
+            "yaw": 99,
+            "pitch": 22,
+            "IoU": 0.872161480235492,
+            "gapSourcePixels": 748,
+            "gapFalseFill": 182,
+            "depthMAE": 0.010695014563678202,
+            "sharedPixels": 5185
+          },
+          {
+            "yaw": 142,
+            "pitch": -16,
+            "IoU": 0.8031065412382411,
+            "gapSourcePixels": 1465,
+            "gapFalseFill": 196,
+            "depthMAE": 0.009011155095840934,
+            "sharedPixels": 3671
+          },
+          {
+            "yaw": 167,
+            "pitch": 11,
+            "IoU": 0.8369648318042814,
+            "gapSourcePixels": 979,
+            "gapFalseFill": 172,
+            "depthMAE": 0.006153114856362303,
+            "sharedPixels": 4379
+          },
+          {
+            "yaw": -128,
+            "pitch": -19,
+            "IoU": 0.892804264139769,
+            "gapSourcePixels": 94,
+            "gapFalseFill": 69,
+            "depthMAE": 0.002897090037139894,
+            "sharedPixels": 6030
+          }
+        ]
+      }
+    ],
+    "sourceV": 135,
+    "sourceT": 219,
+    "sourceComponents": 4,
+    "independentAudit": "Actual source plane cut, true held source/candidate render and deterministic area sampled RMS replayed independently; actual visual failure."
+  },
+  "correspondence": {
+    "source": "keqing",
+    "resultSHA256": "3da8c268d1781eed4e419e0b0a8b2350dba11ab5470203ae6e9234a545df85e9",
+    "originalFreezeSHA256": "119ef8d4ed58339356033f9b7f89a51cc9ee016a5af9a8b14ecbf7beda6d31a3",
+    "actualSource": {
+      "vertices": 135,
+      "triangles": 219,
+      "components": 4
+    },
+    "gate": {
+      "primaryPrecision": false,
+      "primaryCoverage": true,
+      "fourMapped": true,
+      "relative": true,
+      "heldPrecision": true,
+      "heldUnmapped": true
+    },
+    "strictPass": false,
+    "sourceAssistedOracle": false,
+    "methods": [
+      {
+        "method": "A",
+        "declaredRoots": 4,
+        "eligible": 130,
+        "claimed": 42,
+        "correct": 37,
+        "wrong": 5,
+        "unmapped": 0,
+        "duplicate": 0,
+        "counts": {
+          "correct": 37,
+          "wrong-label-or-off-mask": 5,
+          "ineligible-small": 0,
+          "duplicate": 0,
+          "unmapped": 0
+        },
+        "precision": 0.8809523809523809,
+        "coverage": 0.2846153846153846,
+        "abstainedEligible": 93,
+        "triangulatedQueryGroups": 7,
+        "possibleQueryGroups": 36,
+        "acceptedRawMarks": 42,
+        "acceptedGroupRawPrecision": 0.8809523809523809,
+        "held": {
+          "correct": 23,
+          "wrong": 3,
+          "occluded": 2,
+          "unmapped": 0
+        },
+        "heldPrecision": 0.8846153846153846,
+        "heldUnmappedRate": 0.0,
+        "heldPredictions": 28,
+        "heldPotential": 144,
+        "heldCorrectOfAllPotential": 0.1597222222222222
+      },
+      {
+        "method": "B",
+        "declaredRoots": 4,
+        "eligible": 130,
+        "claimed": 130,
+        "correct": 115,
+        "wrong": 15,
+        "unmapped": 0,
+        "duplicate": 0,
+        "counts": {
+          "correct": 115,
+          "wrong-label-or-off-mask": 15,
+          "ineligible-small": 0,
+          "duplicate": 0,
+          "unmapped": 0
+        },
+        "precision": 0.8846153846153846,
+        "coverage": 0.8846153846153846,
+        "abstainedEligible": 15,
+        "triangulatedQueryGroups": 14,
+        "possibleQueryGroups": 36,
+        "acceptedRawMarks": 76,
+        "acceptedGroupRawPrecision": 0.9473684210526315,
+        "held": {
+          "correct": 49,
+          "wrong": 0,
+          "occluded": 7,
+          "unmapped": 0
+        },
+        "heldPrecision": 1.0,
+        "heldUnmappedRate": 0.0,
+        "heldPredictions": 56,
+        "heldPotential": 144,
+        "heldCorrectOfAllPotential": 0.3402777777777778
+      }
+    ],
+    "independentAudit": "All actual frozen manifests, source-visible observations and complete relevant hidden point/section/reprojection metrics independently matched; no retune.",
+    "annotation": {
+      "rawMarkCount": 172,
+      "elapsedUpperBoundSeconds": 225.306047,
+      "externalManualMarkInputSHA256": "3d53f3a4f5599a418c031f31c3ee33ea5a443aa605e88663ed22ed5b3055205b"
+    }
+  },
+  "oracle-ids": {
+    "source": "keqing",
+    "resultSHA256": "33ae4f4d6c5e7d65a92bd97c199555cc924d2e69c0e32cec48993e971686cf06",
+    "originalFreezeSHA256": "09a551ae523658aa9e1e92d6b2e908327dc518dcfc942475e766a9139b073fcf",
+    "actualSource": {
+      "vertices": 135,
+      "triangles": 219,
+      "components": 4
+    },
+    "gate": {
+      "eligibleCoverage": true,
+      "allEligibleLabels": true,
+      "actualSectionSupport": true,
+      "sectionUnscorable": true,
+      "heldPrecision": true,
+      "heldUnmapped": true,
+      "relative": false
+    },
+    "strictPass": false,
+    "sourceAssistedOracle": true,
+    "methods": [
+      {
+        "method": "A",
+        "eligible": 23,
+        "acceptedEligible": 0,
+        "ineligible": 0,
+        "acceptedPoints": 0,
+        "coverage": 0.0,
+        "allPotentialCoverage": 0.0,
+        "geometryCounts": {
+          "inside": 0,
+          "near": 0,
+          "outside": 0,
+          "absent": 0,
+          "unscorable": 0,
+          "unmapped": 0
+        },
+        "geometrySupport": 0,
+        "geometryEvaluable": 0,
+        "geometryUnscorableRate": 1,
+        "held": {
+          "correct": 0,
+          "wrong": 0,
+          "occluded": 0,
+          "unmapped": 0
+        },
+        "heldPrecision": 0,
+        "heldUnmappedRate": 1,
+        "heldPredictions": 0,
+        "heldCorrectOfAllPotential": 0.0,
+        "runtimeSeconds": 0.6413677550008288
+      },
+      {
+        "method": "B",
+        "eligible": 23,
+        "acceptedEligible": 16,
+        "ineligible": 0,
+        "acceptedPoints": 16,
+        "coverage": 0.6956521739130435,
+        "allPotentialCoverage": 0.4444444444444444,
+        "geometryCounts": {
+          "inside": 16,
+          "near": 0,
+          "outside": 0,
+          "absent": 0,
+          "unscorable": 0,
+          "unmapped": 0
+        },
+        "geometrySupport": 1.0,
+        "geometryEvaluable": 16,
+        "geometryUnscorableRate": 0.0,
+        "held": {
+          "correct": 59,
+          "wrong": 0,
+          "occluded": 5,
+          "unmapped": 0
+        },
+        "heldPrecision": 1.0,
+        "heldUnmappedRate": 0.0,
+        "heldPredictions": 64,
+        "heldCorrectOfAllPotential": 0.4097222222222222,
+        "runtimeSeconds": 0.01342247100546956
+      },
+      {
+        "method": "C",
+        "eligible": 23,
+        "acceptedEligible": 15,
+        "ineligible": 0,
+        "acceptedPoints": 15,
+        "coverage": 0.6521739130434783,
+        "allPotentialCoverage": 0.4166666666666667,
+        "geometryCounts": {
+          "inside": 14,
+          "near": 1,
+          "outside": 0,
+          "absent": 0,
+          "unscorable": 0,
+          "unmapped": 0
+        },
+        "geometrySupport": 1.0,
+        "geometryEvaluable": 15,
+        "geometryUnscorableRate": 0.0,
+        "held": {
+          "correct": 54,
+          "wrong": 0,
+          "occluded": 6,
+          "unmapped": 0
+        },
+        "heldPrecision": 1.0,
+        "heldUnmappedRate": 0.0,
+        "heldPredictions": 60,
+        "heldCorrectOfAllPotential": 0.375,
+        "runtimeSeconds": 0.06831289199180901
+      }
+    ],
+    "independentAudit": "All actual frozen manifests, source-visible observations and complete relevant hidden point/section/reprojection metrics independently matched; no retune."
+  },
+  "visible-ridges": {
+    "source": "keqing",
+    "resultSHA256": "122470958225ac052d93db559fa8216eda532b503a73fe8da9b5ad111f87a048",
+    "originalFreezeSHA256": "13ee4769fe34f17182a63753ebea227d42e3695f809801ebe4578629a2656058",
+    "actualSource": {
+      "vertices": 135,
+      "triangles": 219,
+      "components": 4,
+      "selectedMarkers": 16
+    },
+    "gate": {
+      "coverage": false,
+      "gain": false,
+      "absolute3D": true,
+      "no3DRegression": true,
+      "absoluteHeld": true,
+      "noHeldRegression": true
+    },
+    "strictPass": false,
+    "sourceAssistedOracle": true,
+    "methods": [
+      {
+        "method": "H",
+        "selected": 16,
+        "observations": 52,
+        "accepted": 8,
+        "coverage": 0.5,
+        "trueRmsMm": 0.17933721354617146,
+        "trueP95Mm": 0.27615184883921307,
+        "heldVisiblePredictions": 17,
+        "heldTrueObservable": 32,
+        "heldMeanPx": 0.34549889182013654,
+        "heldMaxPx": 0.771450258194377,
+        "runtimeSeconds": 0.001434164005331695,
+        "acceptedPerComponent": [
+          1,
+          3,
+          1,
+          3
+        ]
+      },
+      {
+        "method": "E",
+        "selected": 16,
+        "observations": 54,
+        "accepted": 10,
+        "coverage": 0.625,
+        "trueRmsMm": 0.16848628219849351,
+        "trueP95Mm": 0.24063686105918172,
+        "heldVisiblePredictions": 20,
+        "heldTrueObservable": 32,
+        "heldMeanPx": 0.34680850344658787,
+        "heldMaxPx": 0.7107831102702072,
+        "runtimeSeconds": 0.0012069510121364146,
+        "acceptedPerComponent": [
+          3,
+          2,
+          4,
+          1
+        ]
+      }
+    ],
+    "independentAudit": "All actual frozen manifests, source-visible observations and complete relevant hidden point/section/reprojection metrics independently matched; no retune."
+  },
+  "adaptive": {
+    "source": "ayaka",
+    "resultSHA256": "a3aebbffdc31140f8a45fc11364da392a2f7011ef447ffc1a3f1f7937ea0960c",
+    "originalFreezeSHA256": "d69cd49be4034f00c41f1f4d3bb8f1e68cd50c7325f37748266aa778c6a4e442",
+    "actualSource": {
+      "hairVertices": 2107,
+      "hairTriangles": 3855,
+      "hairComponents": 23,
+      "visibleContextVertices": 13563,
+      "visibleContextTriangles": 19197,
+      "selectedPhysicalComponents": 4,
+      "selectedTriangles": 2573
+    },
+    "gate": {
+      "coverage": false,
+      "gain": false,
+      "absolute3D": true,
+      "no3DRegression": true,
+      "absoluteHeld": true,
+      "noHeldRegression": true
+    },
+    "strictPass": false,
+    "sourceAssistedOracle": true,
+    "methods": [
+      {
+        "method": "H",
+        "selected": 16,
+        "observations": 19,
+        "accepted": 3,
+        "coverage": 0.1875,
+        "trueRmsMm": 0.6757394539154782,
+        "trueP95Mm": 0.844330994614264,
+        "heldVisiblePredictions": 3,
+        "heldTrueObservable": 13,
+        "heldMeanPx": 0.6057050794572528,
+        "heldMaxPx": 0.8847459214703965,
+        "fitSeconds": 0.0013076040049782023,
+        "acquisitionWallSeconds": 19.826306674003717,
+        "acceptedPerComponent": [
+          1,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "method": "M",
+        "selected": 16,
+        "observations": 24,
+        "accepted": 3,
+        "coverage": 0.1875,
+        "trueRmsMm": 0.45106360576205784,
+        "trueP95Mm": 0.612027062580602,
+        "heldVisiblePredictions": 3,
+        "heldTrueObservable": 13,
+        "heldMeanPx": 0.5507080378430753,
+        "heldMaxPx": 0.6205484188227162,
+        "fitSeconds": 0.0007014180009718984,
+        "acquisitionWallSeconds": 18.256112018993008,
+        "acceptedPerComponent": [
+          1,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "independentAudit": "All actual frozen manifests, source-visible observations and complete relevant hidden point/section/reprojection metrics independently matched; no retune.",
+    "mixedFreezeBeforeHSHA256": "1d511661c6e20d6b2f4dcf9bb4c91ab8d5f056305e69c8eb0e012826b0a58e82",
+    "actualMixedAcquiredAngles": [
+      [
+        0,
+        0
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        270,
+        0
+      ],
+      [
+        135,
+        -30
+      ],
+      [
+        225,
+        -30
+      ],
+      [
+        315,
+        30
+      ],
+      [
+        45,
+        30
+      ]
+    ]
+  },
+  "posthocVisibilityPlanning": {
+    "source": "keqing",
+    "actualAcquiredCameraLists": 16,
+    "onePerYawCombinations": 256,
+    "maxRankReady": 14,
+    "maxCountCombinations": 3,
+    "balanced4H4E2Positive2NegativeCombinations": 36,
+    "balancedMax": 14,
+    "balancedMaxCount": 1,
+    "noHeldOrXYZOrTriangulation": true,
+    "notEightAcquisitionEvidence": true
+  }
+}
