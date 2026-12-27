@@ -51,7 +51,16 @@ export function buildHair(skin?:T.BufferGeometry){
   const irregular=tip(a0);
   const end=1.58+.40*(1-c)/2-.36*Math.max(c,0)+front*(.362+irregular);
   const p=end*t,a=a0+front*Math.sin(Math.PI*t)*(.11+.10*Math.sin(a0*2)-.05*Math.cos(a0*4));
-  const flute=(.0009*Math.cos(7*a+.25*Math.cos(p*2))+.0015*front*Math.cos(10*a0+.5)*Math.sin(p))*Math.sin(p);
+  // The same attached crest guides sculpt shallow furrows into the single
+  // connected crown itself. The inner wall follows the same deformation,
+  // preserving shell thickness; no detached swept fragments at the tip.
+  let grooves=0;
+  for(const line of willowFringe.strokes){if(t<=line.start||t>=line.end)continue;
+   const u=(t-line.start)/(line.end-line.start),mid=T.MathUtils.lerp(line.a,line.b,u)+line.curve*Math.sin(Math.PI*u);
+   const dist=Math.atan2(Math.sin(a0-mid),Math.cos(a0-mid)),w=Math.sin(Math.PI*u);
+   grooves+=w*(-.00115*Math.exp(-Math.pow(dist/.044,2))+.00055*Math.exp(-Math.pow((dist-.075)/.055,2)));
+  }
+  const flute=(.0008*Math.cos(7*a+.25*Math.cos(p*2))+.0018*front*Math.cos(10*a0+.5)*Math.sin(p)+front*grooves)*Math.sin(p);
   return new T.Vector3((.117+flute-offset)*Math.sin(p)*Math.sin(a),1.608+(.127-offset)*Math.cos(p),-.006+(.135+flute-offset)*Math.sin(p)*Math.cos(a));
  };
  // Two nested caps share the same angular guide and connected hairline rim.
@@ -94,6 +103,19 @@ export function buildHair(skin?:T.BufferGeometry){
    const line=new T.Mesh(g,ink);line.name='Cream crown sculpted fringe ink '+i;h.add(line);
  }
 
+ // Small hand-drawn highlights ride the same sculpted actual surface.
+ // They are real tapered material ribbons and stay fixed in every view.
+ const glint=new T.MeshBasicMaterial({color:0xfff2d7,side:T.DoubleSide});
+ for(const [i,guide] of willowFringe.glints.entries()){
+  const p:number[]=[],uv:number[]=[],ix:number[]=[];
+  for(let j=0;j<=26;j++){
+   const u=j/26,t=T.MathUtils.lerp(guide.start,guide.end,u),az=T.MathUtils.lerp(guide.a,guide.b,u)+guide.curve*Math.sin(Math.PI*u),d=Math.max(.0006,guide.width*Math.sin(Math.PI*u)**.66);
+   for(const q of [az-d,az+d]){p.push(...capAt(q,t,-.0018).toArray());uv.push(q/(2*Math.PI),t);}
+   if(j){const a=2*(j-1);ix.push(a,a+1,a+2,a+1,a+3,a+2);}
+  }
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();
+  const m=new T.Mesh(g,glint);m.name='Cream crown physical glint '+i;h.add(m);
+ }
  // The original source separates clumps with a few warm ink strands, not a
  // noisy surface texture. A second short tapered stroke rides the actual
  // visible sweep section. It uses the same longitudinal UV for armature

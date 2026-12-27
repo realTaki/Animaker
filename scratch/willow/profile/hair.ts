@@ -178,14 +178,25 @@ export function fitNearRearGroom(x:number,y:number,z:number):XYZ{
  * slightly farther over the forehead, separated by curved tapering grooves.
  * Each ink guide follows the same connected 3D crown parameterization. */
 export const willowFringe={
-  tipDepth:[[-1.42,0],[-1.13,.018],[-.94,-.02],[-.76,-.12],[-.63,-.24],[-.50,-.37],[-.40,-.49],[-.33,-.34],[-.25,-.15],[-.12,.018],[.00,.067],[.12,.025],[.23,.061],[.35,.035],[.50,.071],[.67,.018],[.91,.045],[1.16,-.018],[1.42,0]],
+  // R43: inverse regularized controls from the observed 11.0s front,
+  // with the original positive/negative temporal attachment retained.
+  // These are actual role-independent-camera angular coordinates.
+  tipDepth:[[-1.42,0],[-1.13,.018],[-.94,-.03],[-.80,-.075],[-.71,-.10],[-.64,-.136],[-.57,-.19],[-.51,-.272],[-.462,-.384],[-.40,-.495],[-.355,-.235],[-.316,-.123],[-.256,-.034],[-.197,.031],[-.125,.080],[-.06,.020],[.00,.037],[.13,.069],[.21,.030],[.26,.040],[.35,-.003],[.43,.006],[.50,.003],[.58,-.050],[.64,-.046],[.71,-.070],[.80,-.077],[.94,.025],[1.16,-.018],[1.42,0]],
   strokes:[
-   {a:-1.24,b:-1.13,start:.28,end:.99,curve:-.05,width:.008},
-   {a:-.94,b:-.66,start:.18,end:.73,curve:-.12,width:.008},
-   {a:-.49,b:-.20,start:.19,end:.99,curve:-.18,width:.011},
-   {a:-.14,b:.14,start:.28,end:.99,curve:-.15,width:.010},
-   {a:.23,b:.44,start:.22,end:.95,curve:-.08,width:.009},
-   {a:.66,b:.91,start:.34,end:.96,curve:.10,width:.008}
+   {a:-1.21,b:-.91,start:.30,end:.95,curve:-.13,width:.0047},
+   {a:-.81,b:-.47,start:.16,end:.99,curve:-.19,width:.0060},
+   {a:-.37,b:-.58,start:.16,end:.56,curve:-.12,width:.0042},
+   {a:-.14,b:-.11,start:.22,end:.99,curve:-.15,width:.0061},
+   {a:.05,b:.23,start:.26,end:.96,curve:-.13,width:.0055},
+   {a:.23,b:.49,start:.20,end:.97,curve:.08,width:.0055},
+   {a:.55,b:.73,start:.36,end:.99,curve:.04,width:.0048},
+   {a:.92,b:1.10,start:.45,end:.87,curve:-.06,width:.0041}
+  ],
+  glints:[
+   {a:-.55,b:-.52,start:.31,end:.43,curve:-.045,width:.0080},
+   {a:-.13,b:-.11,start:.37,end:.49,curve:.030,width:.0075},
+   {a:.19,b:.27,start:.32,end:.43,curve:.029,width:.0070},
+   {a:.42,b:.46,start:.33,end:.39,curve:.020,width:.0045}
   ]
 } as const;
 

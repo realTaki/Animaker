@@ -556,3 +556,54 @@ all 11 actual blink/joy states zero, and all three tested face/eye/mouth
 versus hair expression configurations zero. No old raw hair-layer
 contacts are claimed to disappear. Actual source/old/new crop renders
 and numeric measurements remain private outside Git.
+
+### R43b — observed connected fringe and fixed optical style
+
+This is scoped crown/fringe geometry, not a final hairstyle or reconstructed
+camera. R42a eye optics are retained exactly. The 11.0 s original-film
+numeric trace in `scratch/willow/profile/fringe-observed.json` drives 30
+regularized angular controls on the same closed crown. Both inner and outer
+surfaces receive the shallow crest furrows; the scalp shell stays connected
+at the entire lower boundary. Eight curved tapered physical ink strips and
+four small physical highlight strips sit above the sculpted host in the fixed
+Head frame. No angle-dependent adjustment, source film or reference image
+is part of the asset.
+
+On the same 900×900 ordinary GLTFLoader front Joyful smile at 1.5 s, the
+manually observed source trace registered by horizontal eye centers over
+191 common columns has mean absolute upper-skin-boundary error 19.4857 →
+4.4043 px. The high notch worsens locally (sampled target y309.4, previous
+320, current 328), and the cap still looks heavier than the film at some
+oblique angles. The registration is approximate, not a solved source-camera
+pose; remaining angular eye-shape comparisons must first calibrate the view.
+The diagnostic `tools/web/fringe-id-viewer.ts` uses actual imported geometry
+and returns the asset digest, color-to-name map and PNG capture; combine
+with the PNG SHA-256 and invoke `tools/willow/measure-crown-boundary.py`
+for a numeric repeat. Reference media and diagnostics remain private.
+
+Actual standard asset SHA-256
+`bf9915110218a95c84f2f615a1b9482d35f9307cec008790e5d8e6c904f95283`.
+`python -B tools/willow/compare-crown-baseline.py OLD.glb NEW.glb`
+preserves 202 of 209 prior meshes' decoded position/normal/UV/skin/morph
+attributes, materials and named inverse-bind data exactly. Crown topology,
+UV and skin remain identical; six existing crown strokes change and six
+strips are new. All 1,032 old clip channels are identical. Each of the twelve
+crown detail strips has zero strict self-intersections and zero strict
+crossings with the crown host.
+
+Ten posed face/cloth checks, 84 physical self checks, and the three
+expression-state visible face/eye/mouth vs. 20 physical hair checks are zero.
+At standing and actual Cloth turn and rest 0.85 s all prior physical
+inter-lock both-free triangle pair IDs (5,121 and 6,347 respectively) and
+outer-candidate counts (415 and 601) remain exact. No inter-lock entity pair
+is added, but raw strict intersections increase 14,083→14,110 and
+15,319→15,348, respectively, within existing crown-related pairs. This
+does not establish that all hair volumes are collision-free. Existing 56
+scalp-outside-root contacts remain. The long sweep, hair motion, cape,
+other head/face construction, and body all retain the preceding geometry.
+
+On this exact combined asset the previously accepted 11 blink / 11
+closed-smile / 9 joyful-mouth / 3 coupled moving-mouth, and 9 morph / 8
+posed jaw gates are also re-executed successfully, including the physical
+hair/eye/mouth joint poses. The asset and actual pose manifests plus 15
+report hashes are bound in the private R43b final receipt.
