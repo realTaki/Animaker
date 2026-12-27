@@ -20,10 +20,10 @@ const DEFAULT:IrisBrush={glints:[[-.37,.38,.19,.15,1]],pool:[0,0,1,1,0],poolColo
 /** Invert a fixed meridional pigment chart. Positive scale preserves the
  * optical surface topology; the geometry, eyelid seats and the camera are
  * entirely independent from the shape of the dark iris boundary. */
-export function irisMeridian(u:number,v:number,p:{startY:number;endY:number;lowerWidth:number;lowerOffset:number}):[number,number]{
- if(!(p.startY>p.endY&&p.lowerWidth>0))throw Error('Invalid optical meridian');
+export function irisMeridian(u:number,v:number,p:{startY:number;endY:number;lowerWidth:number;lowerOffset:number;verticalScale?:number}):[number,number]{
+ const sy=p.verticalScale??1;if(!(p.startY>p.endY&&p.lowerWidth>0&&Number.isFinite(sy)&&sy>0))throw Error('Invalid optical meridian');
  let t=Math.max(0,Math.min(1,(p.startY-v)/(p.startY-p.endY)));t=t*t*(3-2*t);
- return [(u-t*p.lowerOffset)/(1+t*(p.lowerWidth-1)),v];
+ return [(u-t*p.lowerOffset)/(1+t*(p.lowerWidth-1)),v/sy];
 }
 export function irisPaint(x:number,y:number,c:IrisPigment,brush:IrisBrush=DEFAULT){
  const mix=(a:number[],b:number[],t:number)=>a.map((u,i)=>u+(b[i]-u)*t);

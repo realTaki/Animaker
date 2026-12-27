@@ -42,6 +42,8 @@ assert.deepEqual(blob(2,0),[1,1,1]);assert.deepEqual(blob(0,0).map(x=>x.toFixed(
 const {irisMeridian}=await import('../../base/drawing/iris-paint');
 const chart={startY:.1,endY:-.9,lowerWidth:1.5,lowerOffset:-.15};
 assert.deepEqual(irisMeridian(.6,.4,chart),[.6,.4]);assert(Math.abs(irisMeridian(1.35,-1,chart)[0]-1)<1e-8);
+assert.deepEqual(irisMeridian(.6,.4,{...chart,verticalScale:.8}),[.6,.5]);
+assert.throws(()=>irisMeridian(.6,.4,{...chart,verticalScale:0}));
 const {controlField,evaluateCage}=await import('../../base/model/editable-cage');
 const cv=[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]];
 const cq={vertices:cv,faces:[[0,3,2,1],[4,5,6,7],[0,1,5,4],[2,3,7,6],[1,2,6,5],[3,0,4,7]],loops:{}};
