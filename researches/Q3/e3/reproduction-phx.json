@@ -1,0 +1,42 @@
+{
+  "scope": "Independent PHX ARM64 replay of exact original synthetic protocol and source, using historical pinned strict predicate; only aggregate results, no generated center arrays or geometry",
+  "original_source_sha256": "518348f919766d09256f8295bf3fe19db4b87c61a6aaadd42e7818b93082ca8c",
+  "original_protocol_sha256": "12251975746fe7e4cb91ed10329f8186390a49c61c6ef4645de976eaaae1ab41",
+  "original_full_result_sha256": "0fdf8be81eb80923466829032ccde3a6b523c3265d8197699f1a275340a6e526",
+  "python": "3.14.4",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "strict_gate_sha256": "4204fede715e5206901397319e660751fbf72c2168a40cf807ad2c4418ff2a9c",
+  "case_method_status_rows_exact": 12,
+  "actual_triangle_totals_exact": 9,
+  "all_original_boolean_decisions_exact": true,
+  "root_identity_checks_exact": true,
+  "fixed_physical_root_and_ring_constraints_exact": true,
+  "strict_nonroot_crossing_counts_by_case": {
+    "two-short": [
+      0,
+      0,
+      0
+    ],
+    "three-high": [
+      204,
+      0,
+      0
+    ],
+    "three-shifted": [
+      146,
+      0,
+      0
+    ]
+  },
+  "negative_corridor_all_rejected": true,
+  "observed_max_absolute_differences": {
+    "max_turn_degrees": 5.608588677397108e-05,
+    "p95_turn_degrees": 6.653700552661235e-05,
+    "rms_displacement": 7.172421072343393e-08,
+    "minimum_normal_dot": 5.739071567978371e-07,
+    "minimum_wall_clearance": 3.653810500166277e-08,
+    "decision_numeric_values": 0.00010479260120632716
+  },
+  "notes": "Numerical optimizer differences across architecture are small and reported, all predeclared decisions/physical counts agree. Full regenerated result digest not expected to match; timers and solver floating-point samples differ. This rerun confirms aggregate counts and gates; separately independent QA verified exact frozen pair IDs with the current canonical gate."
+}
