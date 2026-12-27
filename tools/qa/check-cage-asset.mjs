@@ -14,4 +14,6 @@ assert.deepEqual(mesh.extras.targetNames,['Lips_part']);const mp=array(p.targets
 assert(Math.max(...mp.map(row=>-row[1]))>.002);for(const w of array(p.attributes.WEIGHTS_0))assert(Math.abs(w.reduce((a,b)=>a+b,0)-1)<1e-4);
 const ids=g.nodes.filter(n=>n.extras?.role==='Sclera and fixed iris');assert.equal(ids.length,2);
 for(const n of ids){const p=g.meshes[n.mesh].primitives[0],m=g.materials[p.material],tex=g.textures[m.pbrMetallicRoughness.baseColorTexture.index];assert.equal(g.images[tex.source].mimeType,'image/png');assert(p.attributes.TEXCOORD_1!==undefined);}
+const hairNode=g.nodes.find(n=>n.name==='Hair'),hair=g.meshes[hairNode.mesh].primitives[0],brush=g.materials[hair.material].pbrMetallicRoughness.baseColorTexture;
+assert.equal(brush.texCoord,1);assert(hair.attributes.TEXCOORD_0!==undefined);assert(hair.attributes.TEXCOORD_1!==undefined);assert.equal(g.accessors[hair.attributes.TEXCOORD_1].count,g.accessors[hair.attributes.POSITION].count);assert.equal(g.images[g.textures[brush.index].source].mimeType,'image/png');
 const skin=g.skins[face.skin];assert(skin.joints.some(j=>g.nodes[j].name==='Head'));assert(g.animations.length>=29);console.log(JSON.stringify({controlPoints:restControlCount,level,realVertices:pos.length,quadChartEuler:2,realWeldedRings:Object.values(rl).reduce((a,r)=>a+r.length,0),optics:2,animations:g.animations.length}));

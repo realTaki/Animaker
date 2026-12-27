@@ -8,6 +8,7 @@ const arg=process.argv.find(v=>v.startsWith('--input-fixed='));
 if(arg==='--input-fixed=')throw Error('Missing explicit frozen GLB path');
 const input=resolve(arg?arg.slice('--input-fixed='.length):'dist/anime-pilot-fixed.glb'),raw=resolve('dist/quad-head-raw.glb'),out=resolve('dist/anime-pilot-quad.glb');
 if(arg)await access(input);else run(['tools/web/build.mjs','--fixed']);
-for(const [name,args] of [['export-pilot',[input,raw,String(level)]],['paint-optics',[raw,out]]]){
- const prog=resolve('dist','retopo-'+name+'.mjs');await build({entryPoints:[resolve('tools/retopology',name+'.ts')],outfile:prog,bundle:true,format:'esm',platform:'node',target:'node20',packages:'external',tsconfig:'tsconfig.json'});run([prog,...args]);}
+const optics=resolve(dir,'quad-head-optics.glb');
+for(const [name,args] of [['export-pilot',[input,raw,String(level)]],['paint-optics',[raw,optics]],['../portable/pilot-groom-atlas',['attach',optics,resolve('reference/pilot/texture/groom-pigment'),out]]]){
+ const prog=resolve('dist','retopo-'+name.split('/').at(-1)+'.mjs');await build({entryPoints:[resolve('tools/retopology',name+'.ts')],outfile:prog,bundle:true,format:'esm',platform:'node',target:'node20',packages:'external',tsconfig:'tsconfig.json'});run([prog,...args]);}
 run(['tools/qa/check-cage-asset.mjs',out]);console.log(out);

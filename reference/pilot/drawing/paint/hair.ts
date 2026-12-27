@@ -63,7 +63,7 @@ const list = (row: number[]): string => row.map((v) => v.toFixed(4)).join(", ");
 const patches = (rows: number[][]): string => rows.map((r) => `pale = max(pale, hairPatch(p, w, ${list(r)}));`).join("\n        ");
 const wedges = (rows: number[][], to = "dark"): string => rows.map((r) => `${to} = max(${to}, wedge(p, w, ${list(r)}));`).join("\n        ");
 
-export const PAINT = `
+const pigment = (slideExpression:string) => `
 // How much of a spot \`w\` wide lies between \`a\` and \`b\`.
 float within(float v, float a, float b, float w) { return clamp((min(v + 0.5 * w, b) - max(v - 0.5 * w, a)) / w, 0.0, 1.0); }
 // Tips of fine hairs, no two alike.
@@ -95,7 +95,7 @@ vec3 decorate(vec3 base, float kind, out float drawn) {
     // Where two strands part a line begins, thin at first.
     float edge = within(inside, -1.0, 0.95 * smoothstep(0.0, 0.15, own), fine) * smoothstep(0.0, 0.04, own);
     // The pale bands slide a little over her head as the eye rises.
-    float slide = clamp(normalize(cameraPosition - vWorld).y, -0.6, 0.8) * 16.0;
+    float slide = ${slideExpression};
     if (part == 0.0) {
         ${wedges(WEDGES)}
         // One sheet lies over the next in a V, and shades it.
@@ -158,6 +158,9 @@ vec3 decorate(vec3 base, float kind, out float drawn) {
     col = mix(col, tint, pale);
     return mix(col, line, max(ink, edge));
 }
+`;
+export const HAIR_REST_PIGMENT=pigment("0.0");
+export const PAINT=pigment("clamp(normalize(cameraPosition - vWorld).y, -0.6, 0.8) * 16.0") + `
 vec3 finish(vec3 c, vec3 base, float kind, float lit, vec3 n, vec3 v) {
     // In the drawings her hair is almost flat: what lies in shade is only a little darker, and its rim is not lighter.
     float rim = smoothstep(0.60, 0.80, 1.0 - max(0.0, dot(n, v)));

@@ -15,3 +15,5 @@ Open **`dist/anime-pilot.html`** directly. The default is the editable head and 
 - **Optional browser smoke:** With Python Playwright, Pillow and Chromium installed, run `python tools/qa/check-preview-entry.py dist/anime-pilot.html`; use `--chromium PATH --software` on a CPU-only machine.
 
 See [the Pilot character layout](reference/pilot/README.md), [migration notes](MIGRATION.md) and the shared workflow on main. Andrew DiZenzo’s MIT license is retained.
+
+For portable hair color and the offline rebake recipe, see [Hair paint in a standard glTF viewer](docs/portable-strand-pigment.md).
