@@ -172,3 +172,47 @@ with no newly degenerate faces. The model retains existing layered-card
 overlaps: affected hair/hair strict intersection pairs move from 748 to
 824 (309 new, 233 removed); affected hair/skin 248 to 228 (166 new, 186
 removed). No change is an assertion of zero contacts for the whole head.
+
+### Keep the eye socket and its moving surfaces in one coordinate frame
+
+The artist's original profile and front view constrain different dimensions.
+At a consistent 206-pixel crown-to-chin scale, nose tip to visible blue iris
+is 33.8 px in the authored profile; the auxiliary turntable places it at
+about 25–27 px. This role uses the artist sheet for identity. Do not adjust
+the rendering camera or the nose to reconcile two different drawings.
+
+Pilot's `opticalRest` profile controls a stationary 7.6 mm depth translation
+of the orbital band and a lower-opening expansion of at most 2.95 mm.
+Translate the low-cage orbit (before subdivision), closed eye assembly,
+both eyelids and their drawn strokes together. The independent rest-frame
+operator preserves the *absolute surfaces* of each expression by mapping
+the rest and each target separately; relative morph deltas are recreated
+afterward. Normals use the local inverse transpose. Mapping the neutral eye
+alone breaks the lids at intermediate blinks. No camera, viewport position
+or per-angle shape switch participates.
+
+To replay the visible pigment check, pass the unchanged 2000×1125 artist
+sheet and the three physical renders, in that order:
+
+```sh
+python -m reference.pilot.calibration.measure_authored_eyes ARTIST_SHEET FRONT.png OBLIQUE.png PROFILE.png
+```
+
+With this rest profile the true side nose/iris distance moves from 25.52 to
+32.87 px; at twice that head scale the two front blue spans grow from 24/26
+to 29/31 px in height (artist: 32/32). The unchanged approximate 26-degree
+camera also moves the near pigment toward the original rather than away:
+(251.38,263.18) to (257.81,266.81), target (266.32,267.87). These are
+image-space observations of the visible iris, not eyeball dimensions or
+a complete-face score. A three-view plate must still show the full face.
+
+Audit both rest geometry and moving layers in a standard glTF consumer.
+The 18 sampled blink values have no strict intersections in the 1,152
+tested lid, globe, housing and pen comparisons. On the changed face domain
+there are no rest self-crossings, flips or new degeneracies; hair/skin
+contact pairs remain present (532 to 510, including 258 newly touching
+triangle pairs). At a bare, rear-oblique 120-degree camera a thin globe
+edge remains visible even at full closure; the enlarged opening increases
+that residual. The source's outer upper-lid brush shape is also not
+fully reproduced. Do not interpret the sampled tests as a proof of zero
+visible contact in every pose.

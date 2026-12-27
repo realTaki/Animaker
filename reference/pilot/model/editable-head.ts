@@ -1,3 +1,4 @@
+import {artOrbitPoint} from './optical-rest';
 import {authoredTemple} from './temporal-rest';
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
@@ -17,7 +18,7 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  for(let i=0;i<orig.count;i+=3){const tr=[orig.getX(i),orig.getX(i+1),orig.getX(i+2)];if(tr.every(j=>uv.getX(j)>200))earTri.push(...tr);}
  // Apply the role's stationary rest sculpt on the true low-poly control
  // points, before subdividing; the charts keep their pre-sculpt edit space.
- const fitted={...cage,vertices:cage.vertices.map(p=>authoredTemple.point(p[0],p[1],p[2]))};
+ const fitted={...cage,vertices:cage.vertices.map(p=>artOrbitPoint(...authoredTemple.point(p[0],p[1],p[2])))};
  const ears=extractTriangles(source,earTri),{geometry:g,vertices:v,quads,realMeshEdgeLoops,regions}=evaluateCage(fitted,level);
  const lipDelta=new Map<number,number[]>(),group=cage.loops['Oral.seam'],mouth=profile.mouthTopology,h=mouth.radiusXmm*.001*.8515625,cy=1.4345+.038;
  for(let j=1;j<group.length;j++)for(let k=0;k<group[j].length;k++){

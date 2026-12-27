@@ -1,3 +1,4 @@
+import {applyArtOrbit} from './optical-rest';
 import {bindFinalRingWall} from '../../../base/model/ring-bridge';
 import {bevelPosteriorAnnulus} from '../../../base/model/optic-loops';
 import {wrapFinalCornea} from '../../../base/model/corneal-wrap';
@@ -135,5 +136,9 @@ export function pilotFixedEyes(){
  }dstN.needsUpdate=true;
  const rimHit=triangleFront(opened,accept),lipSeat=(x:number,y:number)=>rimHit(x,y+.00032)??surface(x,y);
  eye.group.add(surfaceStroke('Continuous neutral mouth',[[-h,base-dy,.00013],[-h/3,base+dy/3,th*.95],[h/3,base+dy/3,th*.95],[h,base-dy,.00013]],lipSeat,0x65483f,.00015));
+ // Register the eye and every lid/ink morph to the authored three views. The
+ // same camera-independent rest mapping is evaluated on the editable cage.
+ applyArtOrbit(opened);
+ for(const m of eye.group.children as Mesh[])applyArtOrbit(m.geometry);
  return opened;}};
 }

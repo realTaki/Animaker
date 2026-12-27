@@ -80,3 +80,30 @@ for(const unit of [.001,1,100]){
  assert.throws(()=>fold.frame(0,0,0,1,0,0));
 }
 console.log('Joint skin/accessory rest sculpt checked at three scales, including an untouched attachment and invalid local fold.');
+
+import {mapRestGeometry} from '../../base/model/rest-frame-geometry';
+for(const rel of [false,true])for(const scale of [.001,1,20]){
+ // Coordinates and poses are invented. The offset normal field is the actual
+ // inverse transpose for a nonlinear Z displacement in X and Y, not a re-export.
+ const g=new PlaneGeometry(1.2*scale,.8*scale,3,2);
+ const p=g.getAttribute('position'),n=g.getAttribute('normal'),target=p.clone(),tn=n.clone();
+ const dummy=Array.from(g.index!.array),uv=Array.from(g.getAttribute('uv').array);
+ const z=(x:number,y:number)=>.13*(x*x+y*y)/scale;
+ const map=(x:number,y:number,b:number,nx:number,ny:number,nz:number):[[number,number,number],[number,number,number]]=>{
+   const X=nx-.26*x*nz/scale,Y=ny-.26*y*nz/scale,L=Math.hypot(X,Y,nz);
+   return [[x,y,b+z(x,y)],[X/L,Y/L,nz/L]];
+ };
+ for(let i=0;i<p.count;i++){
+   target.setXYZ(i,(rel?0:p.getX(i))+.1*scale,rel?0:p.getY(i),rel?0:p.getZ(i));
+   tn.setXYZ(i,0,0,rel?0:1);
+ }
+ const old=p.clone(),norm=n.clone();g.morphTargetsRelative=rel;
+ g.morphAttributes.position=[target];g.morphAttributes.normal=[tn];mapRestGeometry(g,map);
+ for(let i=0;i<p.count;i++){
+   const [want,N]=map(old.getX(i)+.1*scale,old.getY(i),old.getZ(i),norm.getX(i),norm.getY(i),norm.getZ(i));
+   for(let k=0;k<3;k++){assert(Math.abs(target.getComponent(i,k)+(rel?p.getComponent(i,k):0)-want[k])<2e-6*scale);
+    assert(Math.abs(tn.getComponent(i,k)+(rel?n.getComponent(i,k):0)-N[k])<2e-6);}
+ }
+ assert.deepEqual(Array.from(g.index!.array),dummy);assert.deepEqual(Array.from(g.getAttribute('uv').array),uv);
+}
+console.log('Stationary nonlinear geometry maps preserve all absolute and relative morph endpoints/normals, IDs and UVs at three scales.');
