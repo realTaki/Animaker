@@ -122,3 +122,96 @@ must be no new pairs before promotion. The generic exact narrow-phase QA
 is reused unchanged. Coplanar/near-contact and global hair-to-hair overlap
 remain separate problems. This role restriction is not yet a universal
 cross-character collision policy.
+
+## Garment-constrained hair (R44b, R45)
+
+The full standard R43 turntable exposed a real back-shoulder fault.
+Comparing the **same actual named physical clothing mesh arrays** at their
+canonical coordinates, not image masks, gave 2385 existing R32 strict
+contacts and 4461 for R43 (4189 new and 2113 removed). The role-specific
+garment sampler uses actual rear triangle surface intersections from the
+sailor bodice, sleeves, shoulder panels, back flap and other named main
+cloth surfaces. It is intentionally not a universal clothing ontology.
+
+R44b jointly constrains the posterior hair cross-sections to actual head
+and clothing triangle surfaces, freezing real attached sections and their
+neighbors. One rose-return solid developed two internal crossings when
+compressed against the clothed area; R44b retains its original physical
+path. It preserves the exact 165 original posterior head-contact tuples and
+the exact 2385 original garment-contact tuples; no new contacts. This is
+only regression prevention, not a collision-free claim.
+
+R45 actively separates 14 actually contacted lower ribbons from the
+posterior garment surface. The shift is along the fixed canonical
+posterior axis for the **entire cross-section** with smooth station
+transitions. Maximum shift .131H, no screen-space mask or transparency.
+Actual strict rear shoulder/body hair-to-garment contacts: 2385→0; no
+new pairs. This tested region is y−1.30..+.13 and depth z<.10 on actual
+primary garment triangles, excluding trims, scalp, and coplanar/near
+contact. It does not certify physics across an animated body. The new
+hair has zero strict internal crossing on all 73 closed entities (60,544
+actual triangles), 0 degenerate surfaces, neutral critical anterior
+hair/skin pair count zero, exact prior 165 posterior head-contact
+tuples preserved, 72/72 physical roots within .03H of another actual
+surface. R45 actual observed dark-edge MAE on the same reliable source
+side is 16.14→6.61px fit and 15.30→8.52px held, unchanged from R44b.
+The four actual landmark tip errors remain 21.76→4.89px and
+20.26→4.94px. It still does not reproduce the source eyelids, ear
+cartilage, or individual bangs. A small pink hole in the upper rear dark
+hair is a distinct inter-hair layering issue, not a garment penetration.
+
+On the tested standard GLB, full 73 physical hair P/I, 16952 head
+triangles, and all 13 actual clothing mesh position/index arrays match
+the individual non-GLB audit arrays exactly, including the actual local
+scarf TRS. The neutral full turntable and light expression clips are
+ordinary GLTFLoader renders; no generator is needed in the viewer.
+All five head expression samples used actual exported morph positions,
+not regenerated reference meshes. The additional fixed-hair-vs-expression
+front contact gate found R45 neutral/2 mouth poses zero but blinkHalf 60
+and blinkNear 58 strict pairs. Thus R45 is a clothing-clearance checkpoint,
+not a complete portable expression-safe assembly. Near-closed is not
+entirely closed. A later candidate must constrain the fixed hair to the
+union of actual facial expression surfaces before promotion.
+
+```sh
+node tools/manju/check-layered-hair.mjs /private/r44b --fringe=observed44
+node tools/manju/check-layered-hair.mjs /private/r45 --fringe=observed45
+python tools/manju/check-hair-crossings.py /private/r45/mesh-audit-input.json /private/r45/head-geometry.json base/qa/strict_crossing_gate.py /private/r45/crossings.json --check
+python tools/manju/check-garment-contact.py /private/r32/mesh-audit-input.json /private/r45/garment-geometry.json /private/r45/cloth-before.json
+python tools/manju/check-garment-contact.py /private/r45/mesh-audit-input.json /private/r45/garment-geometry.json /private/r45/cloth-after.json --baseline /private/r45/cloth-before.json --check
+node tools/manju/export-semantic-morph.mjs /private/r45-portable --ear-retopo --face-balanced --eye-sculpt --layered-hair --fringe=observed45
+python tools/manju/check-observed-portable.py /private/r45-portable/semantic-rig.glb /private/r45 /private/r45/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r45-portable/semantic-rig.glb /private/r45/mesh-audit-input.json /private/r45/front-poses.json # expected fail in blink
+```
+
+## Fixed hair against actual facial expression envelope (R47)
+
+The R45 hair meets the rear apparel gate but cross-mesh front clearance
+during actual blinks was not yet correct. Both independently decoded
+head POSITION morph endpoint states and blink mixed weights revealed 60,
+58, and 56 actual strict crossings, all on the **right long lock**. This
+was not a static head self-crossing failure. No other strand is changed.
+At asset construction time, the actual neutral and four expression skull
+surface samplers define a fixed anatomical maximum forward envelope for
+this one strand. The first .003H margin had residual six/four/six pairs
+on two actual hair triangles. The final .012H margin clears these
+without changing the connected eye/ear topology, garment or rear hair.
+R47 compared to R45 changes only 144 positions of the right long lock,
+maximum displacement .014355H; 72 other physical hair entities and all
+physical triangle indices are exactly unchanged. Actual standard GLB
+nine tested weight combinations (neutral, two eyelid endpoints, two
+mouth endpoints, blink half/near mix, partial blink, mouth mix, combined
+blink/mouth) have zero true hair-to-front-head strict pairs. The head
+retains its previously validated real expressions; no camera or runtime
+visibility switch was added. Actual prior posterior 165 contact tuples
+are identically retained, specified garment region zero, 72/72 roots
+contact, all 73 internal strict-zero. This remains finite sampled
+position-morph verification, not proof for arbitrary weights, motion,
+skinning, free hair simulation or coplanar contact.
+
+```sh
+node tools/manju/check-layered-hair.mjs /private/r47 --fringe=observed47
+node tools/manju/export-semantic-morph.mjs /private/r47-portable --ear-retopo --face-balanced --eye-sculpt --layered-hair --fringe=observed47
+python tools/manju/check-observed-portable.py /private/r47-portable/semantic-rig.glb /private/r47 /private/r47/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r47-portable/semantic-rig.glb /private/r47/mesh-audit-input.json /private/r47/front-poses.json
+```

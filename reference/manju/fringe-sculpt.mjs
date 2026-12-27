@@ -4,7 +4,7 @@
 const clamp=q=>Math.max(0,Math.min(1,q));
 const ramp=q=>{q=clamp(q);return q*q*(3-2*q)};
 export function sculptFringeGuide(guide,variant){
- if(!['observed40','observed43'].includes(variant))return guide;
+ if(!['observed40','observed43','observed44','observed45','observed47'].includes(variant))return guide;
  if(guide.name==='right long lock'){
   // The same side lock was too far posterior on all observed obliques.
   // Its root and its body have the same fixed coordinate map; the actual
@@ -66,7 +66,7 @@ function posteriorTargetPoint(p){
  return [x,y,z+dz];
 }
 export function observedPosteriorPoint(p,variant,back=null){
- if(variant!=='observed43')return p.slice();
+ if(!['observed43','observed44','observed45','observed47'].includes(variant))return p.slice();
  const [x,y,z]=p,w=ramp((-z-.10)/.27);
  let dz=w*(.112*ramp((.61-y)/.53)-.026*Math.exp(-.5*((y-.86)/.14)**2));
  if(dz>0&&back){

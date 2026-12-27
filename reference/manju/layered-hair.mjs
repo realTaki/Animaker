@@ -1,5 +1,6 @@
 import * as T from 'three';
 import guides from './layered-hair-guides.json' with {type:'json'};
+import {garmentBackSampler,separateContactingTail} from './garment-clearance.mjs';
 import {sculptFringeGuide,observedPosteriorPoint,constrainedPosteriorRibbon} from './fringe-sculpt.mjs';
 import {extendClosedRoot} from '../../base/neutral-study/extend-root.mjs';
 import {sweptRibbonData} from '../../base/neutral-study/swept-ribbon.mjs';
@@ -65,9 +66,9 @@ function outline(m,r=.0025){
 // Enforce face clearance in fixed anatomical coordinates. Move a whole
 // true ribbon cross-section, not a camera-facing mesh or local vertex spike.
 // Scalp-root embedding above this facial region remains intentional.
-function repairFrontClearance(d,front){
+function repairFrontClearance(d,front,margin=.003){
  const N=d.around,R=d.stations+1,V=d.vertices,dirs=[],offsets=[];
- function collision(p,seed=false){const [x,y,z]=p;if(y<.24||y>.68||z<.17||(seed&&Math.abs(x)>.36))return false;const f=front(x,y);return f!==null&&f>.15&&z<f+.003&&z>f-.12}
+ function collision(p,seed=false){const [x,y,z]=p;if(y<.24||y>.68||z<.17||(seed&&Math.abs(x)>.36))return false;const f=front(x,y);return f!==null&&f>.15&&z<f+margin&&z>f-.12}
  for(let j=0;j<R;j++){
   const points=V.slice(j*N,(j+1)*N),c=points.reduce((a,p)=>a.map((x,k)=>x+p[k]/N),[0,0,0]),dir=new T.Vector3(c[0],0,Math.max(.07,c[2])).normalize();dirs.push(dir.toArray());
   const bad=points.some(p=>collision(p,true));if(!bad){offsets.push(0);continue}
@@ -140,11 +141,20 @@ function crownGlints(q,d,ordinal){
  const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
  m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
 }
-export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null}={}){
+export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null}={}){
  if(repair&&!headGeometry)headGeometry=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false}).root.children.find(o=>o.name==='head').geometry;
- const front=repair?projectedSampler(headGeometry):null,back=fringeStudy==='observed43'&&headGeometry?projectedSampler(headGeometry,[0,1,2],-1):null;
+ const front=repair?projectedSampler(headGeometry):null;let poseFront=null;
+ if(fringeStudy==='observed47'&&repair){
+  const heads=poseHeads??[{eyeOpen:.28},{eyeOpen:.10},{mouthOpen:1.4},{mouthOpen:2}].map(c=>makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false,faceSculpt:'balanced',eyeSculpt:true,...c}).root.children.find(o=>o.name==='head').geometry);
+  if(heads.length!==4)throw Error('Observed model requires four actual expression head meshes');
+  const samples=[front,...heads.map(g=>projectedSampler(g))];
+  poseFront=(x,y)=>{const z=samples.map(fn=>fn(x,y)).filter(v=>v!==null);return z.length?Math.max(...z):null};
+ }
+ const headBack=['observed43','observed44','observed45','observed47'].includes(fringeStudy)&&headGeometry?projectedSampler(headGeometry,[0,1,2],-1):null;
+ const back=['observed44','observed45','observed47'].includes(fringeStudy)?garmentBackSampler(garmentRoot,headBack):headBack;
+ const cloth=['observed45','observed47'].includes(fringeStudy)?garmentBackSampler(garmentRoot,null):null;
  const root=new T.Group();root.name='Manju explicit layered hair';const groups={};for(const k of ['scalp','inner','lining','outer']){groups[k]=new T.Group();groups[k].name=k;root.add(groups[k])}
- const stats=[],records=[];const sc=scalpData();if(fringeStudy==='observed43'){
+ const stats=[],records=[];const sc=scalpData();if(['observed43','observed44','observed45','observed47'].includes(fringeStudy)){
   sc.vertices=sc.vertices.map(p=>observedPosteriorPoint(p,fringeStudy,back));let v=0;
   for(const f of sc.faces){const a=new T.Vector3(...sc.vertices[f[0]]);for(let j=1;j<f.length-1;j++)v+=a.dot(new T.Vector3(...sc.vertices[f[j]]).cross(new T.Vector3(...sc.vertices[f[j+1]])))}
   sc.volume=v/6;if(!(sc.volume>0))throw Error('Observed scalp volume not positive');
@@ -154,9 +164,12 @@ export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sha
  stats.push({name:cap.name,layer:'scalp',vertices:sc.vertices.length,faces:sc.faces.length,volume:sc.volume,boundary:0});
  for(const [j,original] of guides.ribbons.entries()){
   const r=sculptFringeGuide(original,fringeStudy);
-  const s=r.layer==='outer'?36:r.layer==='inner'?26:28;let d=ribbonFactory(r.rows,r.normal,{stations:s,around:12,depth:r.depth});const clearance=front?repairFrontClearance(d,front):{rings:0,maximumH:0};if(front){const c=repairFrontClearance(d,front);clearance.secondPass=c}if(extendRoots&&r.rootExtension)d=extendClosedRoot(d,r.rootExtension.centers,r.rootExtension.scales);
-  if(fringeStudy==='observed43')d.vertices=constrainedPosteriorRibbon(d,back);
-   let signed=0;const ix=d.indices||d.faces.flatMap(f=>f.slice(1,-1).flatMap((_,k)=>[f[0],f[k+1],f[k+2]]));for(let k=0;k<ix.length;k+=3)signed+=new T.Vector3(...d.vertices[ix[k]]).dot(new T.Vector3(...d.vertices[ix[k+1]]).cross(new T.Vector3(...d.vertices[ix[k+2]])))
+  const s=r.layer==='outer'?36:r.layer==='inner'?26:28;let d=ribbonFactory(r.rows,r.normal,{stations:s,around:12,depth:r.depth});const sampledFront=(poseFront&&r.name==='right long lock')?poseFront:front;const margin=(poseFront&&r.name==='right long lock')?.012:.003;const clearance=sampledFront?repairFrontClearance(d,sampledFront,margin):{rings:0,maximumH:0};if(sampledFront){const c=repairFrontClearance(d,sampledFront,margin);clearance.secondPass=c}if(extendRoots&&r.rootExtension)d=extendClosedRoot(d,r.rootExtension.centers,r.rootExtension.scales);
+  if(['observed43','observed44','observed45','observed47'].includes(fringeStudy)&&!(['observed44','observed45','observed47'].includes(fringeStudy)&&r.name==='rose central fine return'))d.vertices=constrainedPosteriorRibbon(d,back);
+   if(['observed45','observed47'].includes(fringeStudy)&&/^(inner rose curtain ribbon (0|10|11)|rear mantle lock (0|1|8|9)|rose lining clump (10|11)|rose middle tapered left|rose outer curved right|rose outer hooked left|shoulder flip (-1|1):0)$/.test(r.name)){
+   const q=separateContactingTail(d,cloth);d.vertices=q.vertices;clearance.garment={maximumH:q.maximumH,sections:q.sections};
+  }
+  let signed=0;const ix=d.indices||d.faces.flatMap(f=>f.slice(1,-1).flatMap((_,k)=>[f[0],f[k+1],f[k+2]]));for(let k=0;k<ix.length;k+=3)signed+=new T.Vector3(...d.vertices[ix[k]]).dot(new T.Vector3(...d.vertices[ix[k+1]]).cross(new T.Vector3(...d.vertices[ix[k+2]])))
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
   if(rep.components!==1||rep.misoriented||rep.nonManifold||rep.boundaryLoops.length||d.volume<=1e-10)throw Error('Unclosed ribbon '+r.name);
   const o=mesh(d,r.name,r.layer,r.color,j,r.accent);groups[r.layer].add(o);

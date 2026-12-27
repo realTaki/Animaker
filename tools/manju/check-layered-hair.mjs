@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';import * as T from 'three';import {writeFile,mkdir} from 'node:fs/promises';import {join} from 'node:path';
+import {physicalGarmentSurfaces} from '../../reference/manju/garment-clearance.mjs';
 import {makeLayeredHair} from '../../reference/manju/layered-hair.mjs';
 import {makeOrbitalBust} from '../../reference/manju/semantic-face.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
 const fringeStudy=process.argv.find(x=>x.startsWith('--fringe='))?.split('=')[1]||null;
-const useFace=fringeStudy==='observed43',{root}=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false,faceSculpt:useFace?'balanced':false,eyeSculpt:useFace}),head=root.children.find(o=>o.name==='head'),L=makeLayeredHair({fringeStudy,headGeometry:head.geometry}),skin=projectedSampler(head.geometry);
+const useFace=['observed43','observed44','observed45','observed47'].includes(fringeStudy),{root}=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:['observed44','observed45','observed47'].includes(fringeStudy),faceSculpt:useFace?'balanced':false,eyeSculpt:useFace}),head=root.children.find(o=>o.name==='head'),L=makeLayeredHair({fringeStudy,headGeometry:head.geometry,garmentRoot:root}),skin=projectedSampler(head.geometry);
 const P=L.records.map(q=>{const a=q.mesh.geometry.attributes.position;return Array.from({length:a.count},(_,i)=>[a.getX(i),a.getY(i),a.getZ(i)])}),F=L.records.map(q=>{const ix=q.mesh.geometry.index.array;return Array.from({length:ix.length/3},(_,i)=>[ix[i*3],ix[i*3+1],ix[i*3+2]])}),report=[];
 let min=Infinity,degenerate=0;
 for(const q of L.records){
@@ -30,4 +31,8 @@ L.root.traverse(o=>{
 // The same hair data is independent of camera longitude.
 const sha=L.records.map(q=>q.mesh.geometry.attributes.position.array.slice());let camera=new T.OrthographicCamera(-1,1,1,-1,.02,50);for(let yaw=0;yaw<360;yaw+=5){let a=yaw*Math.PI/180;camera.position.set(5*Math.sin(a),0,5*Math.cos(a));camera.lookAt(0,0,0);camera.updateMatrixWorld();for(const [i,q] of L.records.entries())assert.deepEqual(q.mesh.geometry.attributes.position.array,sha[i])}
 const path=process.argv[2];if(path){await mkdir(path,{recursive:true});await writeFile(join(path,'mesh-audit-input.json'),JSON.stringify({names:L.records.map(q=>q.name),P,F,report}));const hp=head.geometry.attributes.position,hi=head.geometry.index.array;await writeFile(join(path,'head-geometry.json'),JSON.stringify({vertices:Array.from({length:hp.count},(_,i)=>[hp.getX(i),hp.getY(i),hp.getZ(i)]),faces:Array.from({length:hi.length/3},(_,i)=>[hi[3*i],hi[3*i+1],hi[3*i+2]])}));await writeFile(join(path,'hair-geometry-audit.json'),JSON.stringify({meshCount:report.length,minTriArea:min,degenerates:degenerate,details,detailTri,detailMinimum,report},null,2))}
+if(path&&['observed44','observed45','observed47'].includes(fringeStudy)){
+ const parts=physicalGarmentSurfaces(root).map(({name,geometry:g})=>({name,P:Array.from({length:g.attributes.position.count},(_,i)=>[g.attributes.position.getX(i),g.attributes.position.getY(i),g.attributes.position.getZ(i)]),F:Array.from({length:g.index.array.length/3},(_,i)=>[g.index.array[i*3],g.index.array[i*3+1],g.index.array[i*3+2]])}));
+ await writeFile(join(path,'garment-geometry.json'),JSON.stringify(parts));
+}
 console.log({meshes:report.length,minTriArea:min,degenerate,details,detailTri,detailMinimum,visibleFrontCollisionCandidates:report.filter(x=>x.facingClip).map(q=>[q.name,q.facingClip,q.clipMax_H])})
