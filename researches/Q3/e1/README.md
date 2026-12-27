@@ -1,6 +1,6 @@
 # Q3/e1 — real hair correspondence and observable view acquisition
 
-**One experiment family, five original actual-source replay stages plus the earlier studies below.** See the current notebook [experiment.ipynb](experiment.ipynb) for the experiment flow, executed source-free quantitative plots and conclusions. All recorded comparative hypotheses failed their strict combined gates; some observed subsets were recovered accurately. No reconstructed hair/character promotion.
+**One experiment family, five original actual-source replay stages plus the earlier studies below.** See the current notebook [experiment.ipynb](experiment.ipynb) for the experiment flow, executed source-free quantitative plots and conclusions. All recorded comparative hypotheses failed their strict combined gates; some observed subsets were recovered accurately. No reconstructed hair/character promotion. [Actual visual diagnosis](actual-visual-diagnosis.jpg) shows the source and candidate at matched angles, contour overlays, visible correspondence, and the new Ayaka acquisition study. The figure is ordinary rendered analysis, not a source asset.
 
 ## Repository contents
 
@@ -13,7 +13,7 @@
 
 ## Actual external inputs (not redistributed)
 
-Use the normal public source catalogue **Files → select Model only → Download selected**. The project does not include or distribute the FBXs, source RGB/ID masks, actual 2D marks, extracted source meshes, fitted mesh/control arrays, or source comparison boards. The external third-party art belongs to its publishers and these are private methodological research inputs.
+Use the normal public source catalogue **Files → select Model only → Download selected**. The project uses external FBXs, raw source RGB/ID masks, exact manual annotation data, extracted source meshes and fitted mesh/control arrays locally. The one composite ordinary-render analysis figure shows the observed source and candidates. The external third-party art belongs to its publishers and these are private methodological research inputs.
 
 | Source | Normal public catalogue | Expected file / SHA-256 |
 |---|---|---|
