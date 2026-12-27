@@ -3,6 +3,7 @@ import {bindLidSurface} from "../../base/model/lid-material";
 import {bindRigidPart} from "../../base/model/rigid-part";
 import {pilotFixedEyes,pilotFaceSkin} from "../../reference/pilot/model/fixed-optics";
 import { portableScene } from "./export-safety";
+import {join} from "node:path";
 import { writeFile } from "node:fs/promises";
 import { GLTFExporter } from "three/addons/exporters/GLTFExporter.js";
 import bake from "../../reference/pilot/model/pilot";
@@ -42,6 +43,6 @@ if(fixed){const face=model.getObjectByName("Face") as SkinnedMesh,head=model.get
 const glb = await new GLTFExporter().parseAsync(model, { binary: true, animations });
 const data = Buffer.from(glb as ArrayBuffer);
 if (data.toString("ascii", 0, 4) !== "glTF" || data.readUInt32LE(8) !== data.length) throw Error("Invalid GLB");
-const path = fixed ? "dist/anime-pilot-fixed.glb" : portable ? "dist/anime-pilot-portable.glb" : "dist/anime-pilot.glb";
+const path=join(process.env.ANIMAKER_PILOT_BUILD_DIR||"dist",fixed?"anime-pilot-fixed.glb":portable?"anime-pilot-portable.glb":"anime-pilot.glb");
 await writeFile(path, data);
 console.log(`${path}: ${data.length} bytes. Geometry, skin and clips; live ink is in the HTML viewer.`);

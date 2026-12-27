@@ -5,9 +5,10 @@ With Node 20+ and npm:
     npm ci
     npm test
     npm run build
-    npm run export:glb
 
-Open **dist/anime-pilot.html** by double-clicking it in a WebGL2 browser. No server, Clay install, or network connection is needed to **run** the built viewer. Use **Original / Anime correction** at a fixed angle: eye placement and the visible lower-face contour change with the character’s view angle. **Bare sculpt** hides the hair, eye/mouth drawings and ink, uses normals recomputed from the shared mesh, and applies the same studio light. Drag freely, pick a camera angle, or select **Full body** and an animation. Both versions paint the eye curves on the same skinned 3D surface, not on a billboard.
+Open **dist/index.html** for the accepted physical Pilot in an ordinary glTF loader; optional `npm run export` builds only the asset. See [the current entry and verification](../README.md). The remainder of this note covers the project anime viewer and its older diagnostic stages.
+
+Open **dist/anime-pilot.html** by double-clicking it in a WebGL2 browser. No server, Clay install, or network connection is needed to **run** the built viewer. Use **Original / Anime correction** at a fixed angle: eye placement and the visible lower-face contour change with the character’s view angle. **Bare sculpt** hides the hair, eye/mouth drawings and ink, uses normals recomputed from the shared mesh, and applies the same studio light. Drag freely, pick a camera angle, or select **Full body** and an animation. In the historical drawing mode, the eye curves use the skinned surface, not a billboard. The current character instead has physical eye and eyelid geometry.
 
 ## Where the change lives
 
@@ -15,7 +16,7 @@ Open **dist/anime-pilot.html** by double-clicking it in a WebGL2 browser. No ser
 - `base/drawing/{face-projection,view-eye,turn-lattice,ink-strokes,strand-guide}.ts` provides the reusable head-relative corrections. Each character supplies anchors, units, curves, materials and handles. Fill and outline see the same underlying surface. Eyes are painted on the head and disappear behind physical skin or hair; no far-eye billboard or per-camera painting is composited over the render.
 - `reference/pilot/drawing/{face,toon}.ts` binds those primitives to this Pilot. It composes the jaw, orbital mask, temporal locks, ears and measured eye/nose/brow drawing. [Measure a different character](turnaround-fitting.md) describes extracting a profile, running a fit and comparing actual held-out views.
 - `tools/web/build.mjs` resolves the original Clay modules to `reference/pilot/preview/compat.ts` for this character, with the portable modelling subset in `base/web/modeling.ts`. The shared library does not import the reference character. `npm test` checks that resolved graph.
-- `dist/anime-pilot.glb` contains geometry, skin and animation with **neutral vertex-colour materials**. Standard GLB doesn't carry this app's live procedural eye drawings, directional strands, ink, or secondary-motion solver. The standalone HTML is the interactive, view-dependent result.
+- The historical `dist/legacy/anime-pilot.glb` contains geometry, skin and animation with **neutral vertex-colour materials**. Standard GLB doesn't carry this app's live procedural eye drawings, directional strands, ink, or secondary-motion solver. The standalone HTML is the interactive, view-dependent result.
 
 ## Fidelity & validation
 
@@ -83,8 +84,8 @@ endpoints and returning to the same pose from different directions.
 
 ## Interoperable neutral GLB
 
-`npm run export:portable` writes `dist/anime-pilot-portable.glb` separately.
-The unmodified `npm run export:glb` path preserves packed shader data in
+The historical `npm run export:legacy:portable` writes `dist/legacy/anime-pilot-portable.glb`.
+The raw predecessor `npm run export:legacy:raw` path preserves packed shader data in
 vertex colours, including values outside the standard colour range. It can
 trigger validation errors in strict glTF readers. The portable export stores
 the original data in the custom `_DRAWING` attribute, emits opaque colours
@@ -118,7 +119,7 @@ it does not require optically inconsistent drawings to agree exactly. Both
 rest scalp volume and physical ear placement are shared between studies.
 Static and directed results are not claimed to be identical.
 
-`npm run export:fixed` writes a third, separate neutral GLB. The fixed rig
+`npm run export:legacy:fixed` writes a third, separate neutral GLB. The fixed rig
 includes true scleral geometry, standard materials with vertex-sampled iris
 pigment, upper lash, and face strokes bound to the same physical head joint.
 Some real-time toon/hair shading remains a viewer feature. The physical entrance has its own rigid iris and real eyelid morphs. The viewer forwards blink amount (not camera yaw) to these meshes. The directed drawing’s expression pens remain a separate study.
@@ -136,6 +137,6 @@ fringe shadow as well as the main hair mesh. `--head` rotates the bone under
 a stationary camera; `--pitch` changes physical elevation. Matched video
 frames are selected by pose, not by linear interpolation over clip length.
 
-Fixed optics optionally accept independent blink pose (0–1); movable physical lids and tapered lashes carry three mesh blend shapes in the portable glTF. Run `npm run verify:fixed` after `npm run export:fixed` to load the binary in the independent standard Three.js GLTFLoader and verify parts, real orbital spacing under head-bone rotation, standard materials, clips and blink keys.
+Fixed optics optionally accept independent blink pose (0–1); movable physical lids and tapered lashes carry three mesh blend shapes in the portable glTF. Run `npm run verify:legacy:fixed` after `npm run export:legacy:fixed` to load the binary in the independent standard Three.js GLTFLoader and verify parts, real orbital spacing under head-bone rotation, standard materials, clips and blink keys.
 
 Ordinary glTF runtimes can drive the three mesh morph weights in order as `max(0, 1 - abs(3*q-k))`, for `k=1,2,3` and blink amount `q` (0=open, 1=closed). These keys are controls, not an additional baked animation: all 29 existing motion clips remain present.

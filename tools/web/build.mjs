@@ -5,7 +5,10 @@ import { join } from "node:path";
 import { spawnSync } from "node:child_process";
 
 const repo = fileURLToPath(new URL("../../", import.meta.url));
-const out = join(repo, "dist");
+const stageFlag = process.argv[2];
+const legacy = ["--fixed","--portable","--export"].includes(stageFlag);
+const out = process.env.ANIMAKER_PILOT_BUILD_DIR || join(repo, legacy ? "dist/legacy" : "dist");
+if (legacy) process.env.ANIMAKER_PILOT_BUILD_DIR=out;
 await mkdir(out, { recursive: true });
 const plugins = [
     {
