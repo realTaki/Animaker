@@ -2,8 +2,7 @@
 
 **Question.** How far can we get using a single camera-independent 3D head and
 hair assembly, before adding any camera-specific corrections? This is a
-head-and-shoulders study, not a full-body production asset. No source video
-frames, painted face textures, generated ordinary meshes or audio are distributed. The authored editable geometry is role source.
+head-and-shoulders study, not a full-body production asset. Original source assets are not redistributed. The authorized private [role input archive](../../inputs/README.md) contains reference visuals, not generated ordinary meshes or audio. The authored editable geometry is role source.
 
 ## Current verified role: R85, one canonical entry (no Clay dependency)
 
@@ -42,8 +41,7 @@ actual generated GLB with a standard GLTFLoader and refuse a different
 SHA-256/ordered physical geometry receipt rather than silently showing an
 older or unverified model. Previously differing generated output is
 preserved under its checksum before replacement. Audit refuses to overwrite
-an existing audit destination. Private references and generated GLB are not
-committed to the repository.
+an existing audit destination. The approved reference inputs are linked above. Generated GLB, QA overlays and other diagnostic artifacts remain external.
 
 The currently verified ordinary asset is 8,419,408 bytes, SHA-256
 `2121a8fd1813666699f9509f17d73209c525271c51ff18cab6d98ec6bb475742`
@@ -63,8 +61,7 @@ geometry-receipt functions under `base/`. Character measurements, the
 actual explicit authoring low/high geometry (`head-authoring-r77.json` here),
 semantic labels, saved true shape endpoints, garment/hair source, and
 verified role selectors belong under `reference/<role>/`. New role
-experiments belong under `scratch/<role>/` until verified; private source
-videos/render evidence stay outside Git. Prefer a coherent 360-degree
+experiments belong under `scratch/<role>/` until verified; approved private visual inputs stay in the role’s `inputs/` archive; render evidence/diagnostics stay separate. Prefer a coherent 360-degree
 reference; otherwise use at least eight real reference angles, keep a
 common camera/pose convention, distinguish AI-image disagreement from
 geometry, and hold out source views. Start from a small explicit semantic
@@ -142,7 +139,7 @@ pigment layers replaced those constructions. For the resulting numerical
 checks and remaining deficiencies, see [measurement notes](MEASUREMENTS.md).
 
 To reproduce the private QA with locally supplied **silent, video-only** MP4s
-called `bare.mp4` and `hair.mp4`, install Python Pillow, NumPy, SciPy,
+called `bare.mp4` and `hair.mp4` (use local copies of `inputs/turntables/gemini-bald-bust.mp4` and `inputs/turntables/gemini-full-body-with-hair.mp4` with those names), install Python Pillow, NumPy, SciPy,
 Playwright, Chromium, and FFmpeg/ffprobe. PNGs, source videos, and private
 comparison sheets are not dependencies of the public model.
 
