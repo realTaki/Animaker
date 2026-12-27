@@ -32,3 +32,37 @@ export function extractTriangles(g:BufferGeometry,idx:number[]){
  ids.forEach((id,i)=>{for(let k=0;k<a.itemSize;k++)values[i*a.itemSize+k]=a.array[id*a.itemSize+k];});
  geom.setAttribute(name,new BufferAttribute(values,a.itemSize,a.normalized));}geom.setIndex(idx.map(i=>map.get(i)!));geom.computeBoundingSphere();return geom;
 }
+
+/** Reduce a layer's excess clearance to an immutable rest surface in 3D.
+ * Distances and derivativeStep use the caller's units. A unitless weight in
+ * [0,1] limits the affected region, e.g. an accessory edge or a scalp cap.
+ * Intended for points already outside their support; this is not a global
+ * collision solver. Validate mutual intersections and winding after export.
+ * point() updates its argument; frame() moves the point and transports its
+ * authored positive/negative face normal without averaging adjoining leaves. */
+export function compressSurfaceClearance(
+ support:BufferGeometry, options:{maximum:number; remaining:number; gain:number;
+ derivativeStep:number; weight:(p:Readonly<Vector3>)=>number},
+ accept?:(id:number,g:BufferGeometry)=>boolean
+){
+ const {maximum,remaining,gain,derivativeStep:h,weight}=options;
+ if(![maximum,remaining,gain,h].every(Number.isFinite)||maximum<=0||remaining<0||gain<0||gain>1||h<=0)
+  throw Error('Expected finite clearance distances, positive maximum/step and gain in [0,1]');
+ const nearest=surfaceTransfer(support,accept);
+ const influence=(p:Vector3)=>{if(![p.x,p.y,p.z].every(Number.isFinite))throw Error('Nonfinite position');
+  const w=weight(p);if(!Number.isFinite(w)||w<0||w>1)throw Error('Expected clearance weight in [0,1]');return w;};
+ const point=(p:Vector3)=>{const w=influence(p);if(w===0||gain===0)return p;
+  const hit=nearest([p.x,p.y,p.z]),d=hit.distance,free=d-remaining;if(free<=0)return p;
+  const a=maximum*(-Math.expm1(-gain*free/maximum))*w/d,q=hit.sample('position');
+  return p.set(p.x+(q[0]-p.x)*a,p.y+(q[1]-p.y)*a,p.z+(q[2]-p.z)*a);};
+ const frame=(p:Vector3,n:Vector3)=>{if(influence(p)===0||gain===0)return;
+  const unit=n.clone().normalize();
+  if(unit.lengthSq()===0){point(p);return;}
+  const axis=new Vector3(0,Math.abs(unit.y)<.85?1:0,Math.abs(unit.y)<.85?0:1);
+  const u=axis.cross(unit).normalize(),v=new Vector3().crossVectors(unit,u);
+  const derivative=(t:Vector3)=>point(p.clone().addScaledVector(t,h)).sub(point(p.clone().addScaledVector(t,-h)));
+  const normal=derivative(u).cross(derivative(v));
+  if(normal.lengthSq()>Number.EPSILON*16*h**4)n.copy(normal).normalize();
+  point(p);};
+ return {point,frame};
+}

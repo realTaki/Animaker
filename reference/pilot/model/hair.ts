@@ -1,7 +1,8 @@
 import form from "../profile/pilot-form.json";
 import headCage from "../profile/pilot-neutral-quads.json";
 import { taperLock, fringeLift, combLeaf, ribbonDepthOffset, rimEnvelope } from "../../../base/model/shape-forms";
-import { Color, Vector3 } from "three";
+import { BufferGeometry, Float32BufferAttribute, Color, Vector3 } from "three";
+import { compressSurfaceClearance } from "../../../base/model/surface-transfer";
 import { task } from "clay";
 import { HAIR, tone } from "../drawing/toon";
 import { Field, curve, slope, table } from "../../../base/model/form";
@@ -85,6 +86,16 @@ function spot(q: number[], lift: number): Vector3 {
     for (let i = 0; i < 18; i++) { p.z = (lo + hi) / 2; if (above(p) < lift) { lo = p.z; } else { hi = p.z; } }
     return p;
 }
+
+// Pilot-specific rest-space crown binding. The head, face, optical mesh and
+// long fringe tips stay unchanged; this seats the air above the fixed skull.
+const crown=form.hair.crownSeat;
+const crownSupport=new BufferGeometry().setAttribute('position',new Float32BufferAttribute(headCage.vertices.flat(),3));
+crownSupport.setIndex(headCage.faces.flatMap(f=>{const t:number[]=[];for(let j=1;j<f.length-1;j++)t.push(f[0],f[j],f[j+1]);return t;}));
+const crownCompressor=compressSurfaceClearance(crownSupport,{
+    maximum:crown.maxDropMm*.001,remaining:crown.remainingMm*.001,gain:crown.thicknessGain,derivativeStep:.00007,
+    weight:p=>smoothstep(crown.startHeight,crown.fullHeight,p.y)
+},i=>headCage.vertices[i][1]>crown.startHeight-.065);
 
 /* ---------- the curtain ---------- */
 
@@ -287,6 +298,7 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                       recess*=1-support;r.x+=Math.sign(r.x)*windowProfile.roofSeatMm*.001*support*(1-smoothstep(roof+.008,roof+.025,r.y));}
                     r.x-=Math.sign(r.x)*Math.max(0,Math.abs(r.x)-surface)*recess;
                 }
+                crownCompressor.frame(r,nor);
                 s.position.push(r.x, r.y, r.z); s.normal.push(nor.x, nor.y, nor.z);
                 s.uv.push(100*(o.guideId??0)+10 * (o.kind + 5 * back) + 5 + o.around(c, t), p.y);
                 const way = o.aside === undefined ? [0, 0] : o.aside(p, c);

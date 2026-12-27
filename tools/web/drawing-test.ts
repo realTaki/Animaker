@@ -148,3 +148,20 @@ for(const scale of [.001,1,1000]){
  assert.deepEqual(e(0,4*scale),[scale,3*scale]);assert.deepEqual(e(1,0),[3*scale,3*scale]);
 }
 assert.throws(()=>rimEnvelope([[1,0],[1,2],[1,3]]));assert.throws(()=>rimEnvelope([[0,1],[1,2],[2,1]],5));
+
+const {compressSurfaceClearance}=await import('../../base/model/surface-transfer');
+for(const s of [.001,1,1000]){
+ const slab=geometry([-3,-3,0,3,-3,0,-3,3,0,3,-3,0,3,3,0,-3,3,0].map(k=>k*s));
+ const opts={maximum:.6*s,remaining:.1*s,gain:.87,derivativeStep:.0002*s,weight:(p:Readonly<Vector3>)=>p.x>2*s?0:1};
+ const op=compressSurfaceClearance(slab,opts);
+ let last=0;
+ for(const z of [.05,.15,.3,1,10]){const before=new Vector3(0,0,z*s),after=op.point(before.clone());
+  assert(after.z<=before.z&&after.z>last);assert(before.z-after.z<=opts.maximum);assert(Math.abs(after.x)+Math.abs(after.y)<s*1e-5);
+  if(z<.1)assert.equal(after.z,before.z);else assert(after.z>.1*s);last=after.z;}
+ const away=new Vector3(2.5*s,0,1*s);assert(op.point(away.clone()).equals(away));
+ const a=new Vector3(0,0,s),n=new Vector3(0,0,-1);op.frame(a,n);assert(n.distanceTo(new Vector3(0,0,-1))<1e-6);
+ const edge=new Vector3(-4*s,0,s);op.point(edge);assert(edge.x> -4*s&&edge.z<s);
+ assert.throws(()=>compressSurfaceClearance(slab,{...opts,gain:1.02}));
+ assert.throws(()=>compressSurfaceClearance(slab,{...opts,weight:()=>NaN}).point(a.clone()));
+ slab.dispose();
+}

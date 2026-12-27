@@ -209,3 +209,34 @@ was slightly better at −34 (.504 to .510), and slightly lower at +32 (.556
 to .545). These are local warm skin/temple/neck pixels in a fixed image box,
 not exact ear labels or claims about the whole head. Do not force the real
 ear to match both inconsistent generated clips at once.
+
+### Keep a hair-volume error out of the neutral face (Pilot)
+Compare the reference both with and without hair before moving an eye. Register
+a single source film ruler and a fixed orthographic rig for the actual standard
+asset; keep the same camera when toggling the groom. A change between those
+two layers is not evidence to change the head mesh. The original drawn Pilot
+front has a crown–iris / crown–chin ratio of about 0.641; the fixed asset before
+the groom pass was 0.653. The lower-quality synthesized film varies by view.
+
+Pilot's `hair.crownSeat` supplies a broad height weight, a remaining air gap and
+a maximum movement to `compressSurfaceClearance`. The reusable operation
+finds the nearest **actual rest-space triangle in three dimensions**, reduces
+only the excess distance, and transports each front/back leaf normal. Its
+application contains no camera, time, or eye-dependent rule. Intersecting rays
+with a height map instead can flip fringe triangles at the temple tangent.
+Check the same exported triangle indices before and after, face orientation,
+new degeneracies and actual skin–hair crossings; the operator itself is not a
+collision guarantee. Keep the source images outside git. Monitor the unchanged
+iris, jaw and ears independently of the fitted crown and inspect both profiles
+and the back, not just one front photo.
+
+`npm run export:cage` regenerates the fixed parts/rig from the current source
+before replacing the head with the editable cage. Use the explicit
+`-- --input-fixed=/path/to/frozen.glb` only for a deliberate A/B with that
+exact earlier asset; a pre-existing file in `dist` is not a cache key.
+
+Offline replay, assuming the fixed camera/ruler used for this role:
+`python -m reference.pilot.calibration.score_groom_crown SOURCE_FRAMES BASELINE_PNGS CANDIDATE_PNGS`.
+The tool uses a source-specific near iris; it freezes the model registration
+before measuring either asset and rejects a shifted eye rather than using the
+candidate to recenter the result.
