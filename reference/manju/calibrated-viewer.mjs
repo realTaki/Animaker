@@ -1,0 +1,47 @@
+import * as T from 'three';
+import {makeBust} from './model.mjs';
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,alpha:false,preserveDrawingBuffer:true});
+const scene=new T.Scene();scene.background=new T.Color('#ede8e2');
+scene.add(new T.AmbientLight(0xfffaf9,1.79));const sun=new T.DirectionalLight(0xfff4ec,1.55);sun.position.set(-2,4,4);scene.add(sun);
+const cam=new T.OrthographicCamera(-.65,.65,.65,-.65,.02,50);
+const stages={},characterRoots={};
+for(const shape of ['seed','sculpt','sculpt-connected']){
+ const stage=new T.Group(),root=makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
+ root.position.y=-.5;stage.add(root);scene.add(stage);stages[shape]=stage;characterRoots[shape]=root;
+}
+const deg=q=>q*Math.PI/180;
+let bakedPose='';
+function bakePhysicalHeadPose(root,q,roll,pitch){
+ const key=roll+':'+pitch;if(key===bakedPose)return;bakedPose=key;
+ const pivot=new T.Vector3(0,.5,0),mat=new T.Matrix4().makeTranslation(0,.5,0).multiply(new T.Matrix4().makeRotationFromQuaternion(q)).multiply(new T.Matrix4().makeTranslation(0,-.5,0));
+ const p=new T.Vector3(),posed=new T.Vector3();
+ for(const o of root.children){
+  if(o.userData.region==='head-neck'){
+   const a=o.geometry.attributes.position;
+   if(!o.userData.initialPosition)o.userData.initialPosition=a.array.slice();
+   const b=o.userData.initialPosition;
+   for(let i=0;i<a.count;i++){
+    p.fromArray(b,i*3);posed.copy(p).sub(pivot).applyQuaternion(q).add(pivot);
+    let t=Math.max(0,Math.min(1,(p.y+.34)/.49));t=t*t*(3-2*t);
+    p.lerp(posed,t);a.setXYZ(i,p.x,p.y,p.z);
+   }
+   a.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();
+  }else if(o.userData.region==='face-anchor'){
+   if(!o.userData.initialMatrix){o.updateMatrix();o.userData.initialMatrix=o.matrix.clone()}
+   o.matrixAutoUpdate=false;o.matrix.copy(mat).multiply(o.userData.initialMatrix);
+  }
+ }
+}
+function draw(shape,roll,pitch,scale,yaw,dx,dy,size=560,span=1.30,vertical=0){
+ for(const [k,o] of Object.entries(stages)){o.visible=k===shape}
+ const stage=stages[shape];
+ // Exactly the common rigid physical pose used by the contour fitting.
+ const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),deg(roll));
+ q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),deg(pitch)));
+ if(shape==='sculpt-connected'){stage.quaternion.identity();bakePhysicalHeadPose(characterRoots[shape],q,roll,pitch)}else stage.quaternion.copy(q);
+ stage.scale.setScalar(scale);
+ const a=deg(yaw),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),viewOrigin=right.multiplyScalar(-dx).add(new T.Vector3(0,-dy+vertical,0));
+ cam.position.set(5*Math.sin(a),0,5*Math.cos(a)).add(viewOrigin);cam.lookAt(viewOrigin);cam.left=-span/2;cam.right=span/2;cam.top=span/2;cam.bottom=-span/2;cam.updateProjectionMatrix();
+ renderer.setSize(size,size,false);renderer.render(scene,cam);return renderer.domElement.toDataURL('image/png');
+}
+window.cageStudy={draw};draw('sculpt',0,0,1,0,0,0);

@@ -1,13 +1,18 @@
 import * as T from 'three';
 import {sat,mix,table,surface,ellipsoid,tube,strand} from '../../base/neutral-study/surfaces.mjs';
 import {makeFrontLocks,makeRearLocks,makeTempleScallops,makeBackFlips,makeRearLayering} from './locks.mjs';
-import {rings,eye as e,palette as C} from './profile.mjs';
+import {rings,eye as E,palette as C} from './profile.mjs';
+import {createQuadCage} from '../../base/neutral-study/quad-cage.mjs';
+import {MANJU_CAGE} from './cage-controls.mjs';
+import {connectedHeadPoint} from '../../base/neutral-study/neck-connection.mjs';
+import {neckLoops} from './neck-loops.mjs';
 const PI=Math.PI,TAU=2*PI,sin=Math.sin,cos=Math.cos,pow=Math.pow,abs=Math.abs,clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const gauss=(x,y,a,b,s,t)=>Math.exp(-0.5*(((x-a)/s)**2+((y-b)/t)**2));
 const gmap=new T.DataTexture(new Uint8Array([65,65,65,255,165,165,165,255,232,232,232,255,250,250,250,255]),4,1);gmap.minFilter=gmap.magFilter=T.NearestFilter;gmap.needsUpdate=true;
 const flat=(c)=>new T.MeshBasicMaterial({color:c,side:T.DoubleSide});
 const toon=(c)=>new T.MeshToonMaterial({color:c,gradientMap:gmap,side:T.DoubleSide});
 const M=Object.fromEntries(Object.entries(C).map(([k,c])=>[k,['skin','hair','hairDark','uniform','collar','scarf','rose'].includes(k)?toon(c):flat(c)]));
+function createSurfaceModel(cage){
 function feature(x,y){
  return -.029*gauss(abs(x),y,.175,.343,.080,.068)+.055*gauss(x,y,0,.241,.032,.027)+.025*gauss(x,y,0,.276,.031,.052)
    +.022*gauss(x,y,0,.149,.052,.019)-.010*gauss(x,y,0,.122,.048,.011)+.009*gauss(x,y,0,.11,.048,.011)
@@ -18,14 +23,15 @@ function rawSkinZ(x,y){
  const c=(f+b)/2;return c+(f-c)*pow(Math.max(0,1-pow(clamp(abs(x)/r,0,1),p)),1/p)+feature(x,y);
 }
 // A fixed orbital facet holds the iris without a camera-facing disk.
-export function skinZ(x,y){
+function seedSkinZ(x,y){
  const raw=rawSkinZ(x,y),ax=abs(x),wx=Math.exp(-(((ax-.172)/.099)**4)),wy=Math.exp(-(((y-.36)/.083)**4));
  if(wx*wy<.001)return raw;
  const relief=rawSkinZ(.172,.36)-.17*(ax-.172)+.19*(y-.36);
  return raw+wx*wy*.81*clamp(relief-raw,-.028,.028);
 }
-function headPoint(u,v){const th=TAU*u;const [r,f,b]=table(rings,v),x=r*sin(th),c=(f+b)/2;
- return [x,v,cos(th)>=0?skinZ(x,v):c+(c-b)*cos(th)];
+function skinZ(x,y){return cage?cage.skinAtX(x,y,table(rings,clamp(y,0,1))[0],seedSkinZ):seedSkinZ(x,y);}
+function headPoint(u,v){const th=TAU*u;const [r,f,b]=table(rings,v),x=r*sin(th),c=(f+b)/2,z=cos(th)>=0?seedSkinZ(x,v):c+(c-b)*cos(th);
+ return cage?cage.apply(x,v,z,th):[x,v,z];
 }
 function inkOutline(mesh,t,c=C.ink){
  const geo=mesh.geometry.clone(),ps=geo.getAttribute('position'),ns=geo.getAttribute('normal');
@@ -36,13 +42,14 @@ function inkOutline(mesh,t,c=C.ink){
 }
 const path=(name,pts,r,m)=>tube(name,pts,r,m,Math.max(12,pts.length*6));
 function poly(name,pts,mat){const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pts.flat(),3));const idx=[];for(let i=2;i<pts.length;i++)idx.push(0,i-1,i);geo.setIndex(idx);geo.computeVertexNormals();return Object.assign(new T.Mesh(geo,mat),{name});}
+function eye(g,s,connected=false){
+ const e=connected?{...E,inner:.063,outer:.321,outerY:.387,upper:.026,lower:.078,irisRy:.061}:E;
 const ybase=u=>mix(e.innerY,e.outerY,u),sweep=u=>Math.max(0,sin(PI*u));
 const lidUp=u=>ybase(u)+e.upper*pow(sweep(u),.57),lidDn=u=>ybase(u)-e.lower*pow(sweep(u),.73);
 function eyePoint(side,u,y,off=0){
  const x=side*mix(e.inner,e.outer,u),v=sat((y-lidDn(u))/Math.max(.001,lidUp(u)-lidDn(u)));
  return [x,y,skinZ(x,y)+.003+off+.007*sweep(u)*sin(v*PI)];
 }
-function eye(g,s){
  const label=s<0?'left':'right';
  const add=m=>g.add(m);
  add(surface(label+' sclera',48,12,(u,v)=>eyePoint(s,u,mix(lidDn(u),lidUp(u),v)),M.sclera));
@@ -89,13 +96,16 @@ function eye(g,s){
  add(surface(label+' lid crease',30,2,(u,v)=>{const x=mix(.101,.241,u);const y=.410+.020*sin(PI*u)+.010*u+.002*v;return raw(x,y,.0035)},M.brow));
  for(const u of [.72,.84]){const y=lidDn(u);add(path(label+' lower lash', [eyePoint(s,u,y,.003),eyePoint(s,u+.018,y-.005,.003)],.0018,M.lash))}
 }
-function buildEars(g){
+function buildEars(g,connected=false){
  // Rim landmarks in the local pinna plane [posterior, up]. The front/root
  // edge buries into the cheek instead of tracing a floating closed oval.
  const rim=[[ -.64,.50],[-.36,.88],[.08,1],[.47,.87],[.75,.56],[.86,.18],[.78,-.17],[.52,-.45],[.15,-.72],[-.27,-.96],[-.64,-.93],[-.79,-.58],[-.72,-.12]];
  const curve=new T.CatmullRomCurve3(rim.map(p=>new T.Vector3(...p,0)),true,'centripetal');
  for(const side of [-1,1]){
-  function q(back,up,rel=.0){return [side*(.335+.039*back+.050*up+.020*(1-up*up)+rel*.67),.311+.113*up,-.050-.071*back-.026*up+rel*.74];}
+  const anchor=[side*.335,.311,-.050],adjust=cage?cage.apply(...anchor,Math.PI/2+.12).map((p,i)=>p-anchor[i]):[0,0,0];
+  function q(back,up,rel=.0){
+   const embed=connected?(.038*Math.exp(-(((back+.48)/.45)**2+((up+.10)/.8)**2))+.030*Math.exp(-(back*back+up*up)/.20)):0;
+   return [side*(.335+.039*back+.050*up+.020*(1-up*up)+rel*.67-embed)+adjust[0],.311+(.113*(connected?1.08:1))*up+adjust[1],-.050-(.071*(connected?1.08:1))*back-.026*up+rel*.74+adjust[2]];}
   const earMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}); const colors=[];
   const obj=surface('sloped ear pinna '+side,75,25,(u,v)=>{const t=curve.getPoint(u%1),back=t.x*v,up=t.y*v;
    const relief=.014+.009*Math.exp(-((v-.77)**2)/.015)-.010*Math.exp(-v*v/.20);
@@ -175,11 +185,11 @@ function hairGeometry(g){
  makeFrontLocks(g);makeRearLocks(g);makeTempleScallops(g);makeBackFlips(g);makeRearLayering(g);
  lock('crown ahoge',[[.112,1.006,-.075],[.088,1.082,-.06],[-.025,1.15,-.04],[-.078,1.09,.004],[-.065,1.025,.045]],[.017,.014,.009,.014,.002],.77,M.hair);
 }
-function uniform(g){
+function uniform(g,connected=false){
  const neckRows=[[-.465,.236,.17,.012],[-.405,.245,.159,.0],[-.26,.221,.155,-.015],[-.178,.149,.13,-.027],[-.081,.107,.123,-.031],[.022,.117,.175,-.011],[.119,.148,.187,-.011],[.208,.154,.192,-.011]];
- const ncols=[];const neck=surface('neck and collarbone',80,36,(u,v)=>{const h=mix(-.465,.208,v),[rx,rz,zc]=table(neckRows,h),a=TAU*u;
+ if(!connected){const ncols=[];const neck=surface('neck and collarbone',80,36,(u,v)=>{const h=mix(-.465,.208,v),[rx,rz,zc]=table(neckRows,h),a=TAU*u;
  const shade=sat((h+.13)*11)*(.55+.41*(1-cos(a))/2);const cc=new T.Color(C.skin).lerp(new T.Color(0xcf8a84),shade);ncols.push(cc.r,cc.g,cc.b);
- return [rx*sin(a),h,zc+rz*cos(a)]},new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));neck.geometry.setAttribute('color',new T.Float32BufferAttribute(ncols,3));g.add(neck);
+ return [rx*sin(a),h,zc+rz*cos(a)]},new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));neck.geometry.setAttribute('color',new T.Float32BufferAttribute(ncols,3));g.add(neck);}
  const rows=[[-1.57,.62,.206],[-1.22,.65,.235],[-.94,.676,.245],[-.76,.68,.256],[-.60,.69,.245],[-.46,.624,.230],[-.33,.55,.202],[-.225,.53,.193],[-.125,.355,.160],[-.052,.172,.136]];
  const torso=(u,v)=>{const a=TAU*u,z=cos(a),h=mix(-1.57,-.052,v),[rx,rz]=table(rows,h);
  const dip=.35*Math.max(0,z)**5*pow(v,4);return [rx*sin(a),h-dip,rz*z-.024]};
@@ -211,36 +221,67 @@ function uniform(g){
   const follow=sat((u-.46)/.37)*sat((-P.y-.26)/.15);
   P.z=mix(P.z,shirtZ(P.x,P.y)+.026+.017*sin(PI*v)+offset,follow);return P.toArray()};
  g.add(surface('sailor shoulder underlay',68,15,(u,v)=>{
-  const A=inn.getPoint(u),B=o.getPoint(u),P=A.lerp(B,v*1.04);
+  if(connected)u=.25+.75*u;const A=inn.getPoint(u),B=o.getPoint(u),P=A.lerp(B,v*1.04);
   P.y+=.002-.058*Math.sin(Math.PI*v)-.014*v;P.z-=.027*Math.sin(Math.PI*v);
   P.z=mix(P.z,shirtZ(P.x,P.y)+.009,sat((u-.46)/.37)*sat((-P.y-.26)/.15));return P.toArray();
  },M.uniform));
- g.add(surface('folded sailor yoke',72,14,(u,v)=>cloth(u,v,.004),M.collar));
- for(const v0 of [.73,.875])g.add(surface('white collar stripe',72,4,(u,v)=>cloth(.125+.875*u,v0+.044*v,.007),M.stripe));
+ g.add(surface('folded sailor yoke',72,14,(u,v)=>cloth(connected?.27+.73*u:u,v,.004),M.collar));
+ for(const v0 of [.73,.875])g.add(surface('white collar stripe',72,4,(u,v)=>cloth(connected?.37+.63*u:.125+.875*u,v0+.044*v,.007),M.stripe));
  g.add(surface('burgundy neckerchief fold',42,18,(u,v)=>{const x=sx*(.008+.396*u),centre=-.697+.224*u,width=.042+.176*Math.sin(Math.PI*u)**.85;
   const y=centre+(v-.5)*width,z=shirtZ(x,y)+.035+.012*Math.sin(v*Math.PI)+.006*Math.sin(3*v*Math.PI+u);return [x,y,z]},M.scarf));
   g.add(surface('neckerchief sewn lower rim',42,3,(u,v)=>{const x=sx*(.008+.396*u),vv=.045+.045*v*Math.sin(Math.PI*u);const y=-.697+.224*u+(vv-.5)*(.042+.176*Math.sin(Math.PI*u)**.85);return [x,y,shirtZ(x,y)+.037+.012*sin(vv*Math.PI)+.006*sin(3*vv*Math.PI+u)]},flat(0x823b54)));
+ }
+ if(connected){
+  const panel=(u,v,offset=0)=>{const d=2*u-1,w=.46+.035*v,x=d*w,top=-.072-.150*Math.abs(d)**.72,y=mix(top,-.61,v),[r,rz]=table(rows,y);
+   const z=-.024-rz*Math.sqrt(Math.max(.008,1-(x/r)**2))-.020-.009*Math.sin(Math.PI*v)-offset;return [x,y,z]};
+  g.add(surface('back sailor flap',70,35,(u,v)=>panel(u,v,0),M.collar));
+  for(const edge of [.075,.112,.888,.925])g.add(surface('back flap vertical seam',4,34,(u,v)=>panel(edge+.019*(u-.5),.14+.761*v,.003),M.stripe));
+  for(const edge of [.855,.905])g.add(surface('back flap lower seam',68,3,(u,v)=>panel(.067+.866*u,edge+.025*(v-.5),.003),M.stripe));
  }
  g.add(surface('inner bib',44,20,(u,v)=>{const x=mix(-.22,.22,u),top=-.285-.09*(x/.22)**2;const y=mix(-.70,top,v);return [x,y,.219+.04*(1-v)-.037*(x/.22)**2]},M.collar));
  for (let k=0;k<2;k++)g.add(surface('inner bib stripe',40,3,(u,v)=>{const x=mix(-.206,.206,u),y=-.32-.09*(x/.22)**2-.029*k+.011*v;return [x,y,.229-.038*(x/.22)**2]},M.stripe));
  g.add(ellipsoid('scarf knot',[0,-.694,shirtZ(0,-.694)+.031],[.060,.050,.021],M.collar));
  g.add(surface('tied scarf falling panel',30,34,(u,v)=>{const y=mix(-1.42,-.714,v),w=.037+.153*sin(Math.PI*(1-v)*.80);const x=-.028*(1-v)+(2*u-1)*w;return [x,y,shirtZ(x,y)+.023+.014*sin(Math.PI*u)*sin(Math.PI*v)]},M.scarf));
 }
-export function makeBust({hair=true,clothes=true}={}){
- const root=new T.Group();root.name='Manju | neutral 3D';const face=surface('head',150,100,headPoint,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));const data=[];
- for(let j=0;j<=100;j++)for(let i=0;i<=150;i++){const a=i/150*TAU,y=j/100,x=face.geometry.attributes.position.getX(j*151+i),z=cos(a);
+function makeBust({hair=true,clothes=true,connected=false}={}){
+ const root=new T.Group();root.name=connected?'Manju | connected head and neck':'Manju | neutral 3D';const nx=150,ny=connected?140:100;
+ const L=connected?neckLoops(headPoint):null;
+ const face=surface('head',nx,ny,connected?(u,v)=>connectedHeadPoint(u,v,headPoint,L):headPoint,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));const data=[];
+ for(let j=0;j<=ny;j++)for(let i=0;i<=nx;i++){const a=i/nx*TAU,y=connected?face.geometry.attributes.position.getY(j*(nx+1)+i):j/ny,x=face.geometry.attributes.position.getX(j*(nx+1)+i),z=cos(a);
   const blush=(.20*gauss(abs(x),y,.222,.238,.071,.048)+.25*gauss(x,y,0,.246,.038,.026))*Math.max(0,z);
   const low=y<.25+.098*(1-z)?sat((.27+.089*(1-z)-y)*25):0;
   const sh=sat(low*sat((-z+.13)*1.65)*.68+sat(-x-.25)*.18);let cc=new T.Color(C.skin).lerp(new T.Color(0xea9e9c),sat(blush+sh));
+  if(connected&&y<.115){const blend=sat((.115-y)/.11),shade=sat((y+.18)*9)*(.50+.45*(1-cos(a))/2);cc.lerp(new T.Color(C.skin).lerp(new T.Color(0xcf8a84),shade),blend);}
   data.push(cc.r,cc.g,cc.b);}
- face.geometry.setAttribute('color',new T.Float32BufferAttribute(data,3));root.add(face,inkOutline(face,.004));buildEars(root);
+ face.geometry.setAttribute('color',new T.Float32BufferAttribute(data,3));root.add(face,inkOutline(face,.004));buildEars(root,connected);
  for(const side of [-1,1])for(let i=0;i<3;i++){const x=side*(.197+i*.017),y=.236+.011*i;
  root.add(path('cheek hatch',[[x-.003,y-.012,skinZ(x-.003,y-.012)+.002],[x+.004,y+.01,skinZ(x+.004,y+.01)+.002]],.0009,flat(0xc9928a)));}
 
- eye(root,-1);eye(root,1);
- root.add(surface('upper lip ink',28,3,(u,v)=>{const x=mix(-.018,.029,u),y=.125+.0044*sin(PI*u)-.002*u+.0034*v*pow(sin(PI*u),.7);return [x,y,skinZ(x,y)+.003]},M.brow));
- root.add(surface('warm nasal side plane',28,15,(u,v)=>{const y=.219+.036*v,w=.018*Math.sin(Math.PI*v)**.65,x=-.012+(.15+u)*w;return [x,y,skinZ(x,y)+.001]},flat(0xf4c6ba)));
- root.add(path('nose ink',[[.003,.226,skinZ(.003,.226)+.002],[.008,.214,skinZ(.008,.214)+.003]],.0018,M.brow));
- if(clothes)uniform(root);if(hair)hairGeometry(root);
+ eye(root,-1,connected);eye(root,1,connected);
+ const ray=new T.Raycaster();
+ function actualSkinZ(x,y){
+  if(!connected||y>.235)return skinZ(x,y);
+  ray.set(new T.Vector3(x,y,2),new T.Vector3(0,0,-1));
+  const hit=ray.intersectObject(face,true)[0];return hit?hit.point.z:skinZ(x,y);
+ }
+ root.add(surface('upper lip ink',28,3,(u,v)=>{const x=mix(connected?-.026:-.018,connected?.033:.029,u),y=.125+.0044*sin(PI*u)-.002*u+(connected?.0048:.0034)*v*pow(sin(PI*u),.7);return [x,y,actualSkinZ(x,y)+.003]},M.brow));
+ root.add(surface('warm nasal side plane',28,15,(u,v)=>{const y=.219+.036*v,w=.018*Math.sin(Math.PI*v)**.65,x=-.012+(.15+u)*w;return [x,y,actualSkinZ(x,y)+.001]},flat(0xf4c6ba)));
+ root.add(path('nose ink',[[.003,.226,actualSkinZ(.003,.226)+.002],[.008,.214,actualSkinZ(.008,.214)+.003]],.0018,M.brow));
+ if(connected)for(const o of root.children)o.userData.region=o.name==='head'||o.name==='head / silhouette'?'head-neck':'face-anchor';
+ if(clothes)uniform(root,connected);if(hair)hairGeometry(root);
  return root;
 }
+
+return Object.freeze({makeBust,skinZ,headPoint,connectedPoint:(u,v)=>connectedHeadPoint(u,v,headPoint,neckLoops(headPoint))});
+}
+const seedShape=createSurfaceModel(null);
+const sculptShape=createSurfaceModel(createQuadCage(MANJU_CAGE));
+export function makeBust(options={}){
+ const geometry=options.shape==='sculpt'?sculptShape:seedShape;
+ return geometry.makeBust(options);
+}
+export const skinZ=seedShape.skinZ;
+export const seedHeadPoint=seedShape.headPoint;
+export const sculptHeadPoint=sculptShape.headPoint;
+
+export const connectedSculptPoint=sculptShape.connectedPoint;
