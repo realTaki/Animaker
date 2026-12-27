@@ -18,4 +18,11 @@ for(const yaw of [-45,45]){head.quaternion.copy(q0);head.rotateY(yaw*Math.PI/180
 assert(distance[0]*distance[1]<0,"real near/far positions did not reverse under the rig");
 for(const m of [...lids,...lashes]){assert.deepEqual(Object.keys(m.morphTargetDictionary),["Blink_1_3","Blink_2_3","Blink"]);for(const a of m.geometry.morphAttributes.position)assert(a.array.every(Number.isFinite));}
 for(const m of eyes){assert(m.geometry.getAttribute("color"));assert(!m.material.isShaderMaterial);}
+for(const lid of lids){assert(lid.material.isMeshStandardMaterial,"skin cap must share the lit face material");assert(lid.geometry.hasAttribute("color"));assert.deepEqual(lid.geometry.morphAttributes.normal.length,3);assert(lid.parent.userData.side===lid.userData.side);
+ const g=lid.geometry,start=g.getAttribute("position"),delta=g.morphAttributes.position[2],idx=g.index;
+ const xy=(i,k)=>delta.getComponent(i,k)+(g.morphTargetsRelative?start.getComponent(i,k):0);
+ let forward=0,backward=0;for(let k=0;k<idx.count;k+=3){const a=idx.getX(k),b=idx.getX(k+1),c=idx.getX(k+2),w=(xy(b,0)-xy(a,0))*(xy(c,1)-xy(a,1))-(xy(b,1)-xy(a,1))*(xy(c,0)-xy(a,0));if(w>1e-11)forward++;if(w< -1e-11)backward++;}
+ assert(forward>idx.count*.28&&backward===0,"Both *mirrored* closed eyelid surfaces must face outward under lit single-sided PBR");
+}
+assert.deepEqual(new Set(eyes.map(x=>x.parent.userData.side)),new Set(['L','R']));
 console.log(JSON.stringify({opticShells:eyes.length,independentBrows:brows.length,nose:nose.length,continuousMouth:mouth.length,mobileLids:lids.length,rigidBlinkLashes:lashes.length,clips:animations.length,interocularDeltaZ:distance,glbBytes:r.length}));

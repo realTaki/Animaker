@@ -43,7 +43,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  const sclera=new ShaderMaterial({side:DoubleSide,uniforms:{uOpticPart:partIDs},vertexShader:`varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uOpticPart;varying vec2 q;void main(){float d=length(q);if(uOpticPart>.5){gl_FragColor=d<=1.?vec4(0.,0.,1.,1.):vec4(0.,1.,0.,1.);return;}float aa=max(.008,fwidth(d));vec3 c=mix(${gl(colors.sclera)},${gl(colors.scleraShade)},.55*smoothstep(.47,.97,q.y));vec3 blue=mix(${gl(colors.lower)},${gl(colors.upper)},smoothstep(-.75,.55,q.y));blue=mix(${gl(colors.limbus)},blue,1.-smoothstep(.79,1.,d));float core=length((q-vec2(0.,.10))/vec2(.33,.41));blue=mix(blue,${gl(colors.pupil)},1.-smoothstep(.89,1.09,core));float light=length((q-vec2(-.37,.38))/vec2(.19,.15));blue=mix(blue,vec3(.99),1.-smoothstep(.78,1.16,light));c=mix(c,blue,1.-smoothstep(1.-aa,1.+aa,d));gl_FragColor=vec4(c,1.);}`});
  const backShell=new MeshBasicMaterial({color:0x7b5351,side:DoubleSide});
  const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:new Color(.25,.17,.18),side:DoubleSide});
- function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
+ function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}if(side<0)for(let k=0;k<tri.length;k+=3)[tri[k+1],tri[k+2]]=[tri[k+2],tri[k+1]];const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
  function brushPoly(points:number[][],side:number){const outline=points.map(([t,v])=>new Vector2(s.nasal+t*w,artY(v)));const faces=ShapeUtils.triangulateShape(outline,[]),xyz:number[]=[];
   const V=(v:Vector2)=>{const dz=v.x>s.temporal&&s.lashMaxDepthSlope!==undefined?Math.max(support(v.x,v.y),support(s.temporal,v.y)-(v.x-s.temporal)*s.lashMaxDepthSlope):support(v.x,v.y);return[side*v.x,v.y,dz+.00085];};
   function tri(a:Vector2,b:Vector2,c:Vector2,depth:number){if(depth&&Math.max(a.distanceToSquared(b),a.distanceToSquared(c),b.distanceToSquared(c))>9e-6){const ab=a.clone().lerp(b,.5),bc=b.clone().lerp(c,.5),ca=c.clone().lerp(a,.5);tri(a,ab,ca,depth-1);tri(ab,b,bc,depth-1);tri(ca,bc,c,depth-1);tri(ab,bc,ca,depth-1);}else xyz.push(...V(a),...V(b),...V(c));}
@@ -51,7 +51,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
   const geo=new BufferGeometry();geo.setAttribute('position',new Float32BufferAttribute(xyz,3));geo.computeVertexNormals();const mesh=new Mesh(geo,upperInk);mesh.name="Physical tapered upper lash";group.add(mesh);
   shapeKeys(mesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lidY(ax,y,q),fade=smooth(Math.abs(ny-y)/.0015);return [x,ny,z*(1-fade)+lidZ(ax,ny,.00138)*fade];});}
  for(const side of [-1,1]){
-  const panel=grid('Upper eyelid skin',48,12,(t,v)=>{const x=s.nasal+w*t,[lo,hi]=bounds(t),y=hi+(.00006+.00025*v)*Math.sin(Math.PI*t);return[side*x,y,support(x,y)+.0005];},lidSkin,side);
+  const first=group.children.length;const panel=grid('Upper eyelid skin',48,12,(t,v)=>{const x=s.nasal+w*t,[lo,hi]=bounds(t),y=hi+(.00006+.00025*v)*Math.sin(Math.PI*t);return[side*x,y,support(x,y)+.0005];},lidSkin,side);
   shapeKeys(panel,(x,y,z,q,i)=>{const ax=Math.abs(x),v=Math.floor(i/49)/12,ny=lidY(ax,y,q*(1-v));return[x,ny,lidZ(ax,ny,.00068)];});
   if(s.loops){
    const spec=s.loops,ctr:[number,number]=[s.irisX,s.irisY];
@@ -68,6 +68,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
    if(top)shapeKeys(rimMesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lidY(ax,y,q);return[x,ny,lidZ(ax,ny,.00138)];});}
   if(s.art){brushPoly(s.art.ink,side);const a=s.art;grid('Fine raised lid crease',48,2,(u,v)=>{const t=.10+.74*u,x=s.nasal+t*w,y=artY(sample(a.crease,t))+(v-.5)*.00057*Math.sin(Math.PI*u);return[side*x,y,support(x,y)+.0007];},lowerInk,side);}
   else grid("Tapered outer canthus",8,3,(t,u)=>{const x=s.temporal+w*.085*t,y=s.outerY+s.lash*.31*(1-t)+(u-.5)*s.lash*(1-t);return[side*x,y,support(x,y)+.00055];},upperInk,side);
+  for(const part of group.children.slice(first)){part.userData.role=part.name;part.userData.side=side===1?'L':'R';}
  }
  // Standard glTF materials cannot run the live fragment function. Sample
  // the same stationary pigment in vertex space; no painted camera plates.
@@ -78,6 +79,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
     const scl=mix(colors.sclera,colors.scleraShade,.55*ramp(.47,.97,y)),rgb=mix(scl,blue,1-ramp(.97,1.03,d));
     color.setRGB(rgb[0],rgb[1],rgb[2],SRGBColorSpace);c.push(color.r,color.g,color.b);}
    g.setAttribute('color',new Float32BufferAttribute(c,3));m.material=new MeshBasicMaterial({vertexColors:true,side:DoubleSide});}
+  for(const side of ['L','R']){const parts=group.children.filter(p=>p.userData.side===side);if(parts.length){const eye=new Group();eye.name='Eye.'+side;eye.userData={role:'eye',side};group.add(eye);for(const p of parts)eye.add(p);}}
   return group;
  }
  let blink=-1;

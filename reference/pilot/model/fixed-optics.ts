@@ -33,8 +33,8 @@ export function pilotFixedEyes(){
    pos.setZ(i,old+fade*Math.max(0,skin+opticLoops.profileClearanceMm*.001-old));
   }}
   pos.needsUpdate=true;m.geometry.computeVertexNormals();m.geometry.computeBoundingSphere();}
- const {originY,browLift,browWeight}=fit.facialInk;
- for(let i=0;i<3;i++){const coords=strokes[0].curves[i].map(([x,y,r])=>[x*.001,originY+y*.001+(i===0?0:browLift),r*.001*(i===0?1:browWeight)]);
+ const {originY,browLift,browWeight,browSpan}=fit.facialInk;
+ for(let i=0;i<3;i++){const points=strokes[0].curves[i],mid=(Math.min(...points.map(p=>p[0]))+Math.max(...points.map(p=>p[0])))/2;const coords=points.map(([x,y,r])=>[(i===0?x:mid+(x-mid)*browSpan)*.001,originY+y*.001+(i===0?0:browLift),r*.001*(i===0?1:browWeight)]);
  eye.group.add(surfaceStroke(i===0?'Neutral nose ink':'Neutral brow '+i,coords,surface,i===0?0xba9488:0x39364e,.00030));}
  const m=PILOT_PROJECTION.mouth,h=m.halfWidthMm*.001,base=m.yMm*.001+LIFT,dy=m.curve*m.halfWidthMm**2*.001,th=m.halfStrokeMm*.001;
  eye.group.add(surfaceStroke('Continuous neutral mouth',[[-h,base-dy,.00015],[-h/3,base+dy/3,th*1.25],[h/3,base+dy/3,th*1.25],[h,base-dy,.00015]],surface,0x65483f,.00034));

@@ -11,6 +11,8 @@ import { buildLegs } from "../cloth/legs";
 import { pilotClips } from "../motion/moves";
 import { HEAD, buildRig, kneeChains } from "../pose/rig";
 import { Sculpt } from "../../../base/model/sculpt";
+import {localSectionSculpt} from "../../../base/model/local-section-sculpt";
+import cervical from "../profile/pilot-cervical-cage.json";
 import form from "../profile/pilot-form.json";
 import { shadeIn } from "./shade";
 import { buildTorso } from "../cloth/torso";
@@ -29,6 +31,18 @@ export default async function bake(): Promise<s.ModelWithAnimations> {
     if (PARTS.includes("coat")) { await buildCoat(rig, fig, coat); }
     if (PARTS.includes("head")) { await buildHead(rig, face, roots); }
     if (PARTS.includes("hair")) { await buildHair(rig, hair); }
+    const nape=localSectionSculpt(cervical);
+    // Shared physical nape/jaw junction, excluding pinna, collar, hair, and all
+    // facial optics. Preserve UV, weight and index, including authored seams.
+    for(const piece of [face,torso])for(let i=0;i<piece.alpha.length;i++){
+        const k=i*3,x=piece.position[k],y=piece.position[k+1],z=piece.position[k+2];
+        if(y<=cervical.rows[0][0]||y>=cervical.rows.at(-1)![0]||z>=cervical.depthBlend[0]||piece.alpha[i]>=.25||piece===face&&piece.uv[i*2]>=200)continue;
+        const q=nape(x,y,z);piece.position[k]=q[0];piece.position[k+2]=q[2];
+        const e=.00001,dx=nape(x+e,y,z),dy=nape(x,y+e,z),dz=nape(x,y,z+e),ax=(dx[0]-q[0])/e,ay=(dy[0]-q[0])/e,az=(dz[0]-q[0])/e,bx=(dx[2]-q[2])/e,by=(dy[2]-q[2])/e,bz=(dz[2]-q[2])/e;
+        const nx=piece.normal[k],ny=piece.normal[k+1],nz=piece.normal[k+2];
+        const a=bz*nx-bx*nz,b=(az*by-ay*bz)*nx+(ax*bz-az*bx)*ny+(ay*bx-ax*by)*nz,c=-az*nx+ax*nz,l=Math.hypot(a,b,c)||1;
+        piece.normal[k]=a/l;piece.normal[k+1]=b/l;piece.normal[k+2]=c/l;
+    }
     // Sculpt.geometry orders unique indices by first use. Preserve original skin
     // openness, not a guessed tint, before baking the optional groom shadow.
     // Grown hair can shade the rear neck, but those baked strands should
