@@ -21,6 +21,14 @@ class VisibleHandles(unittest.TestCase):
         found=assign_visible([[10,8],[14,8],None, [30,7]],[(10,8,5),(30,7,3)],lambda x,y:x<23,scale=(6,6))
         self.assertEqual(set(found),{0})
         with self.assertRaises(ValueError):assign_visible([],[],lambda *_: True,scale=(0,2))
+    def test_no_peak_across_missing_region(self):
+        yy,xx=np.indices((35,36));m=(yy>=11)&((xx<13)|(xx>19))
+        self.assertEqual(edge_peaks(m,(4,30)),[])
+    def test_duplicates_and_forbidden_edges_never_win(self):
+        tips=[[10,8],[10,8]];peaks=[(10,8,3),(10,8,7)]
+        self.assertEqual(len(assign_visible(tips,peaks,lambda *_:True,scale=(5,8))),1)
+        self.assertEqual(assign_visible(tips,peaks,lambda *_:False,scale=(5,8),reject=1e6),{})
+        with self.assertRaises(ValueError):assign_visible(tips,peaks,lambda *_:True,scale=(5,8),reject=np.inf)
     def test_contour_extremum(self):
         yy,xx=np.indices((35,31));edge=8+np.maximum(0,12-np.abs(xx-14))
         peaks=edge_peaks(yy>=edge,(4,30),prominence=3)

@@ -168,3 +168,5 @@ matches are not zero error. For an original blueprint without offsets, the
 captured origin is zero; for a fitted role, compile a correction **from its
 measured baseline offsets**, retaining prior fitting instead of overwriting or
 double-adding it. Replaying the same numeric record is idempotent.
+
+An invisible mask column splits the contour; a gap between two visible regions is not a tip. Coincident reference candidates are one observation. A forbidden match stays forbidden regardless of a caller’s rejection cost. 3D fitting rejects an ill-conditioned confidence-weighted camera Jacobian before imposing its optional regularizer: a nearly parallel view that technically supplies a third singular direction is not useful depth evidence. `max_condition` is explicit (default 1000), `max_displacement` is a finite per-axis rest bound, and a failed solver is not a measurement.

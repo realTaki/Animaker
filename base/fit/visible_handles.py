@@ -34,25 +34,45 @@ def tip_from_mask(mask,min_pixels=15):
     return [int(round(x[y>=end-1].mean())),end]
 
 def edge_peaks(under,limits,prominence=2.2,distance=3):
-    lo,hi=limits; valid=under[lo:hi];edge=np.where(valid.any(0),lo+valid.argmax(0),hi-2)
-    edge=nd.median_filter(edge,size=3)
-    x,info=signal.find_peaks(edge,prominence=prominence,distance=distance)
-    return [(int(i),int(edge[i]),float(v)) for i,v in zip(x,info['prominences'])]
+    m=np.asarray(under)
+    lo,hi=limits
+    if m.ndim!=2 or not (0<=lo<hi<=m.shape[0]) or not np.isfinite(prominence) or prominence<0 or int(distance)!=distance or distance<1:raise ValueError('Invalid edge mask or peak-search bounds')
+    strip=m[lo:hi].astype(bool);supported=strip.any(0)
+    starts=np.flatnonzero(supported & ~np.r_[False,supported[:-1]])
+    ends=np.flatnonzero(supported & ~np.r_[supported[1:],False])+1
+    peaks=[]
+    for start,end in zip(starts,ends):
+        if end-start<3:continue
+        # Missing columns are not a zero/deeply recessed surface. Never allow
+        # interpolation, median filtering or prominence to bridge an occlusion.
+        edge=nd.median_filter(lo+strip[:,start:end].argmax(0),size=3,mode="nearest")
+        x,info=signal.find_peaks(edge,prominence=prominence,distance=distance)
+        peaks.extend((int(start+i),int(edge[i]),float(v)) for i,v in zip(x,info['prominences']))
+    return peaks
 
 def assign_visible(tips,peaks,eligible,*,scale,reject=.94,peak_weight=.024):
     scale=np.asarray(scale,dtype=float)
     if scale.shape!=(2,) or not np.isfinite(scale).all() or np.any(scale<=0):raise ValueError('Positive XY search radii required')
+    if not np.isfinite([reject,peak_weight]).all() or reject<=0 or peak_weight<0:raise ValueError('Invalid rejection cost or peak weight')
+    unique={}
+    for x,y,pr in peaks:
+        if not np.isfinite([x,y,pr]).all() or pr<0:raise ValueError('Invalid reference peak')
+        key=(x,y);unique[key]=max(unique.get(key,0.),pr)
+    peaks=[(x,y,pr) for (x,y),pr in unique.items()]
+    if any(v is not None and (np.asarray(v).shape!=(2,) or not np.isfinite(v).all()) for v in tips):raise ValueError('Invalid projected handle')
     visible=[(i,v) for i,v in enumerate(tips) if v is not None];n=len(visible);p=len(peaks)
     if not n or not p:return {}
-    cost=np.full((n,p+n),1e4)
+    cost=np.full((n,p+n),np.inf)
     for i,(_,old) in enumerate(visible):
         cost[i,p+i]=reject
         for j,(x,y,pr) in enumerate(peaks):
             delta=(np.array([x,y])-old)/np.asarray(scale)
-            if max(abs(delta))<=1 and eligible(x,y):cost[i,j]=np.linalg.norm(delta)-peak_weight*min(8,pr)
+            if max(abs(delta))<=1 and eligible(x,y):
+                value=np.linalg.norm(delta)-peak_weight*min(8,pr)
+                if value<reject:cost[i,j]=value
     rows,cols=linear_sum_assignment(cost);out={}
     for i,j in zip(rows,cols):
-        if j>=p:continue
+        if j>=p or cost[i,j]>=reject:continue
         key,old=visible[i];x,y,_=peaks[j]
         out[key]=dict(modelPx=old,referencePx=[x,y],confidence=round(float(np.clip(1-cost[i,j],.2,1)),4))
     return out
