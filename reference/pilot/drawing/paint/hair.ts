@@ -30,6 +30,14 @@ const CROWN = [
     [-1.326, -1.253, 1637, 1634, 1630, 1629, 1623, 1617], [-1.227, -1.161, 1642, 1634, 1633, 1625, 1620, 1626], [-1.161, -0.947, 1633, 1645, 1657, 1626, 1629, 1629],
     [-0.990, -0.866, 1656, 1642, 1622, 1630, 1629, 1620],
 ];
+// The 26° and 90° authored highlights cross the previously blank outer
+// curtain at |chart x| 1.4..1.72, around drawing height 1620..1631mm.
+// These are sparse marks on the actual ribbon, not copied screen colours.
+const TEMPLE_LIGHT = [
+    [1.400,1.469,1626,1631,1632,1623,1617,1617],
+    [1.469,1.582,1632,1628,1628,1617,1615,1619],
+    [1.600,1.707,1625,1630,1635,1620,1613,1611],
+].flatMap(r=>[r,[-r[1],-r[0],r[4],r[3],r[2],r[7],r[6],r[5]]]);
 const MIDDLE = [
     [1.027, 1.100, 1550, 1566, 1572, 1540, 1548, 1562], [0.829, 1.006, 1545, 1549, 1558, 1538, 1541, 1550], [0.688, 0.733, 1558, 1554, 1546, 1524, 1520, 1522],
     [0.586, 0.685, 1533, 1534, 1545, 1518, 1525, 1524], [0.428, 0.457, 1530, 1536, 1530, 1514, 1510, 1516], [0.358, 0.422, 1512, 1518, 1526, 1508, 1514, 1514],
@@ -92,6 +100,24 @@ vec3 decorate(vec3 base, float kind, out float drawn) {
     vec3 navy = mix(vec3(0.0315, 0.0485, 0.1070), vec3(0.0315, 0.0485, 0.1095), smoothstep(1520.0, 1260.0, y)), shade = vec3(0.0205, 0.0275, 0.0740), tint = vec3(0.0940, 0.1190, 0.2480), line = vec3(0.0050, 0.0060, 0.0160);
     float pale = 0.0, dark = 0.0, ink = 0.0;
     vec3 col = navy;
+    // Broad, stationary value along each visible *outer* ribbon: the
+    // original has a long soft blue-grey plane and a darker tapered flank.
+    // Neither the silhouette nor a view or light is used to position it.
+    float tuft=smoothstep(1535.0,1570.0,y)*(1.0-smoothstep(1673.0,1697.0,y));
+    if(part==0.0 || part==1.0 || part==2.0){
+        float side=part==2.0?1.0:sign(at.x+.0001);
+        float plane=1.0-smoothstep(.20,1.15,abs(c+.22*side));
+        float flank=smoothstep(.45,.99,side*c);
+        vec3 laid=mix(vec3(.0385,.0545,.1025),vec3(.055,.072,.128),plane*.72);
+        laid=mix(laid,vec3(.022,.032,.068),flank*(part==0.0?.48:.77));
+        // The original crown is a single cap above the broad light. Fade
+        // the per-leaf value *before* the radial roots meet; otherwise
+        // their genuine narrow charts read as a ridged helmet from front.
+        float rootFade=1.0-smoothstep(1627.0,1663.0,y);
+        float glossField=part==1.0?.44:(part==2.0?.64:.67);
+        col=mix(col,laid,tuft*rootFade*glossField);
+        tint=mix(tint,vec3(.103,.128,.209),tuft);
+    }
     // Where two strands part a line begins, thin at first.
     float edge = within(inside, -1.0, 0.95 * smoothstep(0.0, 0.15, own), fine) * smoothstep(0.0, 0.04, own);
     // The pale bands slide a little over her head as the eye rises.
@@ -110,6 +136,9 @@ vec3 decorate(vec3 base, float kind, out float drawn) {
         p.y -= slide;
         if (p.y > 1580.0) {
         ${patches(CROWN)}
+        float known=pale; pale=0.0;
+        ${patches(TEMPLE_LIGHT)}
+        pale=max(known,.82*pale);
         } else if (p.y > 1490.0) {
         ${patches(MIDDLE)}
         pale *= 0.50;
@@ -141,6 +170,9 @@ vec3 decorate(vec3 base, float kind, out float drawn) {
         ${wedges(STREAKS, "lit")}
         pale = 0.75 * lit;
         p.y -= slide;
+        // The side sheet's cool mark sits lower on the lock than the old
+        // chart, in both authored oblique and lateral images.
+        p.y+=8.5;
         ${patches(LOCK)}
         pale *= 1.0 - dark;
     } else if (part == 3.0 || part == 6.0 || part == 8.0) {

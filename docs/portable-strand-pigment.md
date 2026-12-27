@@ -20,3 +20,13 @@ The default export checks the input mesh/chart/shader signature and supplied PNG
     npm run check:ribbon-atlas
 
 Only offline rebaking needs Python with NumPy, SciPy, Pillow, Playwright and Chromium (`CHROMIUM_PATH` can select an installed Chromium). No raw intermediates from `dist/` belong in the role source tree. Compare the finished asset both under a second light and during an embedded animation in an unmodified glTF viewer.
+
+### Pilot: compare a change to the crown painting
+
+The authored front, oblique and side panels are independently registered to a 412 px crown-to-chin height. There is no lateral stretch. A diagnostic render of the **unchanged** groom records its actually visible ribbon type and local drawing coordinates (`pilotStudy.hairIDs(1)`). These coordinates identify the hair region being checked; they do not provide correspondences on the reference artist's drawing.
+
+    python -m reference.pilot.calibration.score_crown_pigment \
+        /private/author-turnaround.webp /private/baseline-frames \
+        /private/candidate-frames /private/baseline-hair-id-frames
+
+The latest rest painting restores several muted blue-grey marks on the outer curtain where the baseline showed plain navy. At the original nominal 26° and 90° cameras the fraction of the observed region classified as light was 13.4%/17.4% in the artwork, 0%/0% before, and 18.0%/18.1% on the model. The front has fewer lit pixels than the drawing, and lowering a different side-lock mark improves the oblique and profile cameras at a small cost to its frontal height. These are comparisons of fixed visible colour windows, not changes to the 3D silhouette, proof of illumination, or an exact multiview reconstruction.
