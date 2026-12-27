@@ -13,7 +13,7 @@ const smooth=(lo:number,hi:number,v:number)=>{const t=Math.max(0,Math.min(1,(v-l
 // preserving the shared sweep's closed ring orientation and topology.
 function fitHairGuides(lock:WillowHairLock,skin:T.BufferGeometry){
  const rows=lock.rails.map(row=>row.map(p=>[...p])) as Rails;
- const cheek=lock.name.startsWith('Front cheek lock');
+ const cheek=lock.name.startsWith('Front cheek lock'),drape=lock.name.startsWith('Front drape lock');
  if(cheek){const a=rows[0],b=rows[1];rows.splice(1,0,a.map((v,i)=>v.map((x,j)=>.47*x+.53*b[i][j])) as any);}
  const isSide=/temple rim|Front cheek lock/.test(lock.name),isBack=/Back curling|Inner layered|Long side curl/.test(lock.name);
  const sign=isSide?(lock.normal[0]<0?-1:1):isBack?-1:1;
@@ -22,7 +22,7 @@ function fitHairGuides(lock:WillowHairLock,skin:T.BufferGeometry){
   const row=rows[i],center=row[0].map((v,j)=>(v+row[1][j])*.5),y=center[1];
   if(y<1.465||y>1.662)continue;
   const width=Math.hypot(...row[0].map((v,j)=>v-row[1][j]))/2;
-  const clearance=Math.min(lock.depth,width*.55)+(cheek?.004:.0035);
+  const clearance=Math.min(lock.depth,width*.55)+(cheek?.004:drape?.015:.0035);
   let shift=0;
   for(let k=0;k<=8;k++){
    const p=row[0].map((v,j)=>v+(row[1][j]-v)*k/8),observed=depth(p[axes[0]],p[axes[1]]);

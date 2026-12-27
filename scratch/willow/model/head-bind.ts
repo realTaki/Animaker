@@ -40,12 +40,12 @@ export async function createHeadAssembly(headScale=willowHeadProportion.headScal
  const head=await buildHeadStudy(2,true);head.add(buildHair((head.getObjectByName('Explicit low polygon head') as T.Mesh).geometry));head.updateMatrixWorld(true);
  const facts:HairChain[]=[];
  head.traverse(o=>{
-  if(!(o instanceof T.Mesh)||!(/^(Long side curl|Back curling curtain|Front cheek lock|Inner layered lock).* solid$/.test(o.name)))return;
+  if(!(o instanceof T.Mesh)||!(/^(Long side curl|Back curling curtain|Front cheek lock|Front drape lock|Inner layered lock).* solid$/.test(o.name)))return;
   const p=o.geometry.attributes.position,uv=o.geometry.attributes.uv,centers=hairStations.map(t=>{
    const best=Math.round(t*56)/56,a=new T.Vector3();let n=0;
    for(let i=0;i<p.count;i++)if(Math.abs(uv.getY(i)-best)<1e-5){a.add(new T.Vector3().fromBufferAttribute(p,i));n++}if(!n)throw Error('Missing true ribbon ring '+o.name);return physicalHeadPoint(a.multiplyScalar(1/n),headScale,false,true);
   });
-  const name='hairstrand'+facts.length,label=o.name.replace(/ solid$/,'');facts.push({chain:{name,parent:'Head',points:centers},label,front:label.startsWith('Front cheek lock'),stations:hairStations,restCenters:centers});
+  const name='hairstrand'+facts.length,label=o.name.replace(/ solid$/,'');facts.push({chain:{name,parent:'Head',points:centers},label,front:/^Front (cheek|drape) lock/.test(label),stations:hairStations,restCenters:centers});
  });
  return {head,facts,headScale};
 }

@@ -12,10 +12,10 @@ async function main(){
  const light=new T.HemisphereLight(0xffffff,0xc1b2a4,1.7);scene.add(light);const key=new T.DirectionalLight(0xffffff,2);key.position.set(-2,4,4);scene.add(key);
  const meshes:T.SkinnedMesh[]=[];gltf.scene.traverse(o=>{if(o instanceof T.SkinnedMesh)meshes.push(o);});
  const skin=(n:string)=>/Explicit low polygon head|Auricle|Inner ear|White of eye|Iris (dark|blue|upper)|Pupil|Upper specular|Lower eye light|Lower iris|Physical eyelid|Swept outer eyeliner|Upper lid fold|Outer lash|Warm eyebrow|Small smiling mouth|Tiny nose shade/.test(n);
- const hair=(n:string)=>/Cream crown|scalp curtain|Inner layered lock|Back curling curtain|Long side curl|Front cheek lock|fringe|temple rim|cowlick/i.test(n);
+ const hair=(n:string)=>/Cream crown|scalp curtain|Inner layered lock|Back curling curtain|Long side curl|Front cheek lock|Front drape lock|fringe|temple rim|cowlick/i.test(n);
  const roles=meshes.map(m=>{const name=m.name.replaceAll('_',' ');return {mesh:m,name,head:skin(name),hair:hair(name),original:m.material,ink:(m.material instanceof T.MeshBasicMaterial?m.material:illustratedFill((m.material as T.MeshStandardMaterial).color,name))}});
  const actualHairSolids=roles.filter(a=>a.name==='Cream crown'||a.name==='Inner scalp curtain'||a.name.endsWith(' solid'));
- if(roles.filter(x=>x.head).length<24||actualHairSolids.length!==19||actualHairSolids.some(x=>!x.hair))throw Error('Missing exported independent head/optics or physical coiffure in review modes');
+ if(roles.filter(x=>x.head).length<24||actualHairSolids.length!==21||actualHairSolids.some(x=>!x.hair))throw Error('Missing exported independent head/optics or physical coiffure in review modes');
  const mixer=new T.AnimationMixer(gltf.scene),pp=penPass(r,scene,cam);pp.size(900,900);
  function capture(mode:'bare'|'hair'|'full',yaw:number,pose='standing',t=0,drawn=true,headReferenceScale=1){
    mixer.stopAllAction();const clip=gltf.animations.find(a=>a.name===pose);if(!clip)throw Error('Missing imported animation '+pose);

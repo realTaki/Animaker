@@ -42,6 +42,36 @@ for(const s of [-1,1]){
  [[.126,1.501,-.015],[.1264,1.501,-.015]]];
  longLocks.push({name:'Long side curl '+s,rails:arm.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.65,0,-.28],depth:.018,edge:s>0?'right':'left',color:gold});
  longLocks.push({name:'Front cheek lock '+s,rails:front.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.66,.06,.74],depth:.0065,edge:s>0?'left':'right',color:Y});
+ // Front shoulder drape observed in 0.10 and 1.20s source. This takes a
+ // separate physical path forward of the shoulder fabric and corset,
+ // rather than widening the rear mass or adding a screen-space line.
+ const drape:Rails=[
+ [[.055,1.665,.066],[.084,1.652,.043]],
+ [[.078,1.616,.058],[.104,1.608,.029]],
+ [[.090,1.549,.050],[.131,1.541,.020]],
+ [[.095,1.478,.061],[.151,1.468,.027]],
+ [[.103,1.403,.092],[.164,1.397,.070]],
+ [[.112,1.329,.129],[.161,1.325,.132]],
+ [[.106,1.257,.151],[.150,1.250,.148]],
+ [[.119,1.186,.102],[.164,1.177,.098]],
+ [[.139,1.134,.094],[.174,1.128,.082]],
+ [[.162,1.107,.088],[.192,1.117,.079]],
+ [[.196,1.139,.081],[.1964,1.139,.081]]];
+ // The source's near shoulder is partly tucked behind the ear, the
+ // opposite shoulder is draped visibly. Keep asymmetric *rest* geometry.
+ if(s>0)for(const row of drape){
+  const y=(row[0][1]+row[1][1])*.5,t=Math.max(0,Math.min(1,(1.52-y)/.35)),ease=t*t*(3-2*t);
+  for(const p of row){p[1]+=.045*ease;p[2]-=.020*ease;p[0]+=.017*ease;}
+ }
+ // At t=.65/.85 the original closer R22 left curl intersected moving
+ // bishop sleeve and mantle in its last region. Preserve upper drape
+ // and only release that short free curl toward forward body clearance.
+ if(s<0)for(const row of drape){
+  const y=(row[0][1]+row[1][1])*.5,t=Math.max(0,Math.min(1,(1.235-y)/.12)),ease=t*t*(3-2*t);
+  for(const p of row){p[2]+=.043*ease;p[0]-=.010*ease;}
+ }
+ longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.32,.10,1],depth:s<0?.015:.013,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
+
 }
 /** Short inner layer provides continuous body and staggered visible slivers,
  * while outer ribbons have deliberately wider, longer curled ends. */
@@ -85,6 +115,7 @@ for(const lock of [...longLocks,...innerLocks])for(const row of lock.rails){
  // descent. The very top root still sits under the temple cap.
  else if(lock.name.startsWith('Front cheek lock')&&y>1.46)shift=0;
  else if(lock.name.startsWith('Front cheek lock'))shift=0;
+ else if(lock.name.startsWith('Front drape lock'))shift=0;
  else if(lock.name.startsWith('Inner layered lock')){
   const i=Number(lock.name.at(-1));shift=-.043*free-(i%2?.012:0)*layer;
   // Keep one continuous inner spine physically behind the crown. This is
