@@ -1,0 +1,59 @@
+{
+ "fullResultSHA256": "0fdf8be81eb80923466829032ccde3a6b523c3265d8197699f1a275340a6e526",
+ "decision": [
+  {
+   "case": "two-short",
+   "pass_case": true,
+   "checks": {
+    "geometry": true,
+    "algebraic": true,
+    "maxTurn": true,
+    "p95": true,
+    "rms": true
+   },
+   "hardLocalGeometry": false,
+   "hardFeasibleGeometry": true,
+   "curvatureReductionPercent": 96.03085025830687,
+   "p95ReductionPercent": 95.52644322666168,
+   "RMSRatio": 1.5666384771301487
+  },
+  {
+   "case": "three-high",
+   "pass_case": true,
+   "checks": {
+    "geometry": true,
+    "algebraic": true,
+    "maxTurn": true,
+    "p95": true,
+    "rms": true
+   },
+   "hardLocalGeometry": false,
+   "hardFeasibleGeometry": true,
+   "curvatureReductionPercent": 89.7073658924829,
+   "p95ReductionPercent": 92.52456498542443,
+   "RMSRatio": 1.3635696047338282
+  },
+  {
+   "case": "three-shifted",
+   "pass_case": true,
+   "checks": {
+    "geometry": true,
+    "algebraic": true,
+    "maxTurn": true,
+    "p95": true,
+    "rms": true
+   },
+   "hardLocalGeometry": false,
+   "hardFeasibleGeometry": true,
+   "curvatureReductionPercent": 89.19115278441049,
+   "p95ReductionPercent": 90.19606960167737,
+   "RMSRatio": 1.3544327536474823
+  },
+  {
+   "case": "three-infeasible",
+   "negative": true
+  }
+ ],
+ "passAllInitial": true,
+ "scope": "compact metric/decision evidence only, independent verification separate, no role geometry or synthetic center arrays"
+}
