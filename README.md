@@ -4,6 +4,8 @@ Private procedural 3D anime character modelling and multi-view fitting library.
 
 ## Canonical workflow
 
+[Repository modeling skill](skills/anime-character-modeling/SKILL.md) · [Authoring topology and deformation](skills/anime-character-modeling/references/topology-and-deformation.md)
+
 1. From the character design, prefer a controlled 360-degree reference video. Otherwise collect at least eight distinct views around the character. Include useful close-ups. Record provenance or external source paths, source hashes, frame/time selection, camera, pose and scale metadata. Raw private/copyrighted references stay outside Git.
 2. Calibrate camera and pose before measuring. Start with the neutral fully 3D bare head and bare body, then add hair, clothing and expressive components separately. Compare the reference against actual rendered geometry from matching cameras; overlay silhouettes, visible feature outlines and occlusion.
 3. Begin with a low-polygon controllable cage and progressively refine/sculpt. Freeze stable vertex correspondence, triangle winding, UVs and skin weights once topology is accepted. A vertex count match is not correspondence. Intentional remeshing creates a new version with fresh correspondence validation.
@@ -14,6 +16,7 @@ Private procedural 3D anime character modelling and multi-view fitting library.
 - base/: reusable geometry, rig, drawing and materials, motion, fitting, runtime and QA. No role imports/assets.
 - reference/: independent calibration roles and measured profiles.
 - scratch/: independent new characters, with analogous model/profile/pose/cloth/motion/preview layout.
+- skills/: one canonical authoring workflow, topology guide and reusable acquisition/review prompt templates.
 - tools/: offline build and verification.
 
 Main is role-independent. Branches pilot, willow and manju retain separate accepted development snapshots. Transitional overlapping neutral-study helpers will be consolidated only after verifying reuse.

@@ -1,0 +1,2 @@
+import {mkdir,writeFile} from 'node:fs/promises';import {build} from 'esbuild';
+await mkdir('dist',{recursive:true});await build({entryPoints:['tools/qa/material-web.ts'],outfile:'dist/material-web.js',bundle:true,format:'iife'});await writeFile('dist/material-web.html','<!doctype html><html><meta charset="utf-8"><title>Material fixture</title><style>body{margin:0;background:#eeebe5}</style><script defer src="material-web.js"></script></html>');

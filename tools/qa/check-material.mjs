@@ -1,0 +1,2 @@
+import {build} from 'esbuild';import {mkdir} from 'node:fs/promises';import {spawnSync} from 'node:child_process';
+await mkdir('dist',{recursive:true});await build({entryPoints:['tools/qa/material-check.ts'],outfile:'dist/material-check.mjs',bundle:true,format:'esm',platform:'node',target:'node20'});process.exitCode=spawnSync(process.execPath,['dist/material-check.mjs'],{stdio:'inherit'}).status??1;
