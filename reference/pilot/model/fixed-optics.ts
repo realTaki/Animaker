@@ -1,3 +1,5 @@
+import {wrapFinalCornea} from '../../../base/model/corneal-wrap';
+import {irisMeridian} from '../../../base/drawing/iris-paint';
 import {anatomicalOpening} from "../../../base/model/anatomical-opening";
 import sideSeat from "../profile/pilot-canthus-seat.json";
 import {opticSideSeat,cornealChord} from "../../../base/model/optic-loops";
@@ -19,7 +21,7 @@ export function pilotFixedEyes(){
  const cache=new Map<string,number>();
  const front=(x:number,y:number)=>{const key=x.toFixed(7)+":"+y.toFixed(7),known=cache.get(key);if(known!==undefined)return known;let lo=.02,hi=.14;for(let k=0;k<19;k++){const mid=(lo+hi)/2;if(skull(x,y,mid)>0)hi=mid;else lo=mid;}const h=(lo+hi)/2;cache.set(key,h);return h;};
  const plane=orbitalPlane({...fit,eyeY:fit.eyeY+LIFT,depthJoin:fit.depthJoin as [number,number]});
- const a=fit.aperture,eye=makeFixedEyeStudy({...a,loops:opticLoops,innerY:a.innerY+LIFT,outerY:a.outerY+LIFT,irisY:a.irisY+LIFT,pigment:fit.pigment,irisBrush:fit.irisBrush,socketSeat:fit.seat,art:{...rim.front,floor:a.floor+LIFT,ceiling:a.ceiling+LIFT}},front,plane);
+ const a=fit.aperture,eye=makeFixedEyeStudy({...a,loops:opticLoops,innerY:a.innerY+LIFT,outerY:a.outerY+LIFT,irisY:a.irisY+LIFT,pigment:fit.pigment,irisBrush:fit.irisBrush,socketSeat:fit.seat,art:{...rim.fixed,floor:a.floor+LIFT,ceiling:a.ceiling+LIFT}},front,plane);
  const flare=lateralOrbit({...fit.lateral,eyeY:fit.eyeY+LIFT});
  function roll(g:BufferGeometry,accept?:(i:number,g:BufferGeometry)=>boolean){for(const a of [g.getAttribute('position'),...(g.morphAttributes.position??[])]){
   for(let i=0;i<a.count;i++)if(!accept||accept(i,g))a.setX(i,flare(a.getX(i),a.getY(i),a.getZ(i)));a.needsUpdate=true;}g.computeVertexNormals();g.computeBoundingSphere();}
@@ -36,6 +38,7 @@ export function pilotFixedEyes(){
    pos.setZ(i,old+fade*Math.max(0,skin+opticLoops.profileClearanceMm*.001-old));
   }}
   pos.needsUpdate=true;m.geometry.computeVertexNormals();m.geometry.computeBoundingSphere();}
+ const authoredGlobes=new Map<string,BufferGeometry>();for(const m of eye.group.children as Mesh[])if(m.name==='Sclera and fixed iris')authoredGlobes.set(m.userData.side,m.geometry.clone());
  const lateralSeat=opticSideSeat(sideSeat);
  for(const m of eye.group.children as Mesh[]){
   // The upper and lower tarsal margin and lashes already lie on skin. They
@@ -54,10 +57,15 @@ export function pilotFixedEyes(){
   }
   p.needsUpdate=true;uv.needsUpdate=true;
   g.computeVertexNormals();g.computeBoundingSphere();
-  if(m.name==='Sclera and fixed iris')cornealChord(g,opticLoops.rings,opticLoops.sectors,st.chord);
+  if(m.name==='Sclera and fixed iris'){
+   cornealChord(g,opticLoops.rings,opticLoops.sectors,st.chord);
+   // Pigment family is independent from the three-dimensional iris seat.
+   for(let k=0;k<uv.count;k++){const [u,v]=irisMeridian(uv.getX(k),uv.getY(k),fit.irisMeridian);uv.setXY(k,u,v);}uv.needsUpdate=true;
+  }
  }
- const {originY,browLift,browWeight,browSpan}=fit.facialInk;
- for(let i=0;i<3;i++){const points=strokes[0].curves[i],mid=(Math.min(...points.map(p=>p[0]))+Math.max(...points.map(p=>p[0])))/2;const coords=points.map(([x,y,r])=>[(i===0?x:mid+(x-mid)*browSpan)*.001,originY+y*.001+(i===0?0:browLift),r*.001*(i===0?1:browWeight)]);
+ for(const m of eye.group.children as Mesh[])if(m.name==='Sclera and fixed iris'){const rest=authoredGlobes.get(m.userData.side)!;wrapFinalCornea(rest,m.geometry,(eye.group.children as Mesh[]).filter(o=>o.userData.side===m.userData.side),opticLoops.sectors,{skinClearance:.00045,inkClearance:.00077,extrapolate:.0038});rest.dispose();}
+ const {originY,browLift,browWeight,browSpan,browCurve}=fit.facialInk;
+ for(let i=0;i<3;i++){const points=strokes[0].curves[i],mid=(Math.min(...points.map(p=>p[0]))+Math.max(...points.map(p=>p[0])))/2;const coords=points.map(([x,y,r])=>[(i===0?x:mid+(x-mid)*browSpan)*.001,originY+(i===0?y:points[0][1]+(y-points[0][1])*browCurve)*.001+(i===0?0:browLift),r*.001*(i===0?1:browWeight)]);
  eye.group.add(surfaceStroke(i===0?'Neutral nose ink':'Neutral brow '+i,coords,surface,i===0?0xba9488:0x39364e,.00030));}
  const m=PILOT_PROJECTION.mouth,h=m.halfWidthMm*.001,base=m.yMm*.001+LIFT,dy=m.curve*m.halfWidthMm**2*.001,th=m.halfStrokeMm*.001;
 

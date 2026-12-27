@@ -8,6 +8,7 @@ import { bottom, buildHarness } from "./harness";
 import { FLESH, Hang, attach, plain, quick } from "../model/kit";
 import { Rig } from "../pose/rig";
 import { Sculpt, mix, smoothstep } from "../../../base/model/sculpt";
+import neckline from "../profile/pilot-neckline.json";
 import { cut, hem, sheets } from "../../../base/model/seams";
 
 /**
@@ -28,8 +29,14 @@ function armhole(x: number, y: number, z: number): number {
     const edge = -melt(ax - reach(y), (1 - Math.sqrt(down * down + along * along)) * 0.055, 0.016);
     return Math.min(edge, 0.121 - ax);
 }
-/** The edge of the collar, higher at the back. */
-function collar(z: number): number { return 1.436 + (0.030 - z) * 0.20; }
+/** Intrinsic shirt hem in torso rest coordinates, not an extra neck shadow.
+ * The front cut and armholes are untouched. The same physical edge clips
+ * both cloth and its specifically exposed underlying skin at every pose. */
+function collar(z:number):number {
+    const n=neckline;
+    return n.frontHeightM+(n.frontZM-z)*n.slope-n.rearDropMm*.001*
+      smoothstep(n.posteriorBlendM[0],n.posteriorBlendM[1],n.frontZM-z);
+}
 
 /** Metres from her skin to the outside of the top. */
 const PROUD = 0.0022;

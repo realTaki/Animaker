@@ -43,7 +43,7 @@ async function start() {
     root.updateMatrixWorld(true);
     const painted = paintPilot(root);
     if(new URLSearchParams(location.search).has("basis")) {painted.draw.fitted.influence.value=painted.draw.hairFitted.influence.value=0;painted.draw.uBrowRepair.value=0;}
-    let groomVisible=true,skinVisible=true,bare=false,probedShade=painted.draw.uFringeShade.value;
+    let groomVisible=true,skinVisible=true,isolatedOptics=false,bare=false,probedShade=painted.draw.uFringeShade.value;
     let guide: ReturnType<typeof makeTurnGuide> | null = null;
     const mesh=painted.parts.face as T.SkinnedMesh,outline=painted.faceOutline;
     const surface = mesh.geometry;
@@ -195,7 +195,7 @@ async function start() {
         variant = v;
         style = mode;
         const ink = mode === "ink";
-        if(eyeStudy)eyeStudy.group.visible=ink&&skinVisible&&orbitControl===2;
+        if(eyeStudy)eyeStudy.group.visible=ink&&(skinVisible||isolatedOptics)&&orbitControl===2;
         for (const o of root.children) if (o instanceof T.Mesh) o.visible = ink || o === mesh;
         if(ink)headLayer(bare);
         keySculpt.visible = !ink;
@@ -297,12 +297,15 @@ async function start() {
     Object.assign(window, {
         pilotStudy: {
             geometryMode(n:number){geometryMode(n);dirty=true;},
+            // Diagnostic switch: isolate neutral head/neck lighting from the
+            // character rest-space shadow field, without changing the mesh.
+            napeField(on:boolean){for(const actor of [mesh,torso]){const u=(actor?.material as T.ShaderMaterial)?.uniforms?.uNapeEnabled;if(u)u.value=Number(on);}dirty=true;},
             detachGlobes(on:boolean){if(eyeStudy)eyeStudy.group.traverse(o=>{if(o instanceof T.Mesh && o.userData.side)o.visible=!on;});dirty=true;},
             lipPart(q:number){expressionLip=Math.max(0,Math.min(1,q));dirty=true;},
             bareHead(on:boolean){headLayer(on);dirty=true;},
             probe(groom:boolean,surface:number,shade:boolean,repair:boolean){groomVisible=groom;painted.draw.uBrowProbe.value=Number(surface);probedShade=shade?1:0;painted.draw.uFringeShade.value=bare?0:probedShade;painted.draw.uBrowRepair.value=repair?1:0;dirty=true;},
             blinkAmount(q:number|null){forcedBlink=q;dirty=true;},
-            skinVisible(on:boolean){skinVisible=on;dirty=true;},
+            skinVisible(on:boolean,inspectOptics=false){skinVisible=on;isolatedOptics=inspectOptics;dirty=true;},
             hairIDs(on:boolean|number){painted.draw.uGroomID.value=Number(on);dirty=true;},
             semantic(on:boolean){painted.draw.uSemantic.value=on?1:0;eyeStudy?.partIDs(on);dirty=true;},
             headYaw(a:number){

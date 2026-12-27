@@ -1,7 +1,7 @@
 import * as T from 'three';
 import profile from '../profile/pilot-ear-brush.json';
-import {chartStrokes} from '../../../base/drawing/chart-strokes';
-export const pilotEarBrush=chartStrokes(profile.paths);
+import {chartPaint} from '../../../base/drawing/chart-strokes';
+export const pilotEarBrush=chartPaint(profile.paths,profile.regions);
 export function paintEarMaterial(m:T.ShaderMaterial){
   const N=256,b=new Uint8Array(N*N*4),ext=profile.extent;
   for(let j=0;j<N;j++)for(let i=0;i<N;i++){const c=pilotEarBrush(((i+.5)/N*2-1)*ext,((j+.5)/N*2-1)*ext),k=(j*N+i)*4;

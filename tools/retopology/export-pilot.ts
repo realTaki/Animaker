@@ -5,6 +5,7 @@ import * as T from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
 import {readFile,writeFile} from 'node:fs/promises';
+import {bindLidSurface} from '../../base/model/lid-material';
 import {pilotEditableHead} from '../../reference/pilot/model/editable-head';
 class Reader {result:any;onloadend?:()=>void;readAsArrayBuffer(b:Blob){b.arrayBuffer().then(a=>{this.result=a;this.onloadend?.()})}readAsDataURL(b:Blob){b.arrayBuffer().then(a=>{this.result='data:'+b.type+';base64,'+Buffer.from(a).toString('base64');this.onloadend?.()})}}
 Object.defineProperty(globalThis,'FileReader',{value:Reader,configurable:true});
@@ -14,4 +15,7 @@ const source=face.geometry,{skin:g,ears,vertices:v,quads}=pilotEditableHead(sour
 if(ears){face.geometry=ears;face.name='Ear assemblies';face.updateMorphTargets();}
 const mesh=new T.SkinnedMesh(g,face.material);mesh.name='Face';mesh.userData.role='editable.head';mesh.frustumCulled=false;
 mesh.updateMorphTargets();mesh.bind(face.skeleton,face.bindMatrix.clone());mesh.bindMode=face.bindMode;mesh.position.copy(face.position);mesh.quaternion.copy(face.quaternion);mesh.scale.copy(face.scale);face.parent!.add(mesh);if(!ears)face.removeFromParent();
-scene.updateMatrixWorld(true);const b=await new GLTFExporter().parseAsync(scene,{binary:true,animations});await writeFile(out,Buffer.from(b as ArrayBuffer));console.log(JSON.stringify({level,vertices:v.length,quads:quads.length,bytes:(b as ArrayBuffer).byteLength,semantic:Object.keys(g.userData.realMeshEdgeLoops)}));
+// Rebinding a new head also replaces the surface that lights the lids:
+ // import-time relative normal targets must remain relative on re-export.
+ bindLidSurface(scene,g,mesh.material as T.Material,(i,h)=>h.getAttribute('position').getZ(i)>0&&h.getAttribute('uv').getX(i)<190);
+ scene.updateMatrixWorld(true);const b=await new GLTFExporter().parseAsync(scene,{binary:true,animations});await writeFile(out,Buffer.from(b as ArrayBuffer));console.log(JSON.stringify({level,vertices:v.length,quads:quads.length,bytes:(b as ArrayBuffer).byteLength,semantic:Object.keys(g.userData.realMeshEdgeLoops)}));

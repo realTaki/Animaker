@@ -5,7 +5,8 @@ import profile from '../profile/pilot-fixed-orbit.json';
 import form from '../profile/pilot-form.json';
 import pinna from '../profile/pilot-pinna-cage.json';
 import {pinnaRelief} from '../../../base/model/auricle';
-import {evaluateCage} from '../../../base/model/editable-cage';
+import earRest from '../profile/pilot-ear-rest-chart.json';
+import {controlField,evaluateCage} from '../../../base/model/editable-cage';
 import {surfaceTransfer,extractTriangles} from '../../../base/model/surface-transfer';
 /** Pilot adapter: authored neutral cage drives the skull, both physical
  * cavities, and the moving oral seam. The legacy witness supplies only joint
@@ -24,6 +25,8 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  const integral=!!realMeshEdgeLoops['Auricle.L'];
  // Integrated ear pigment belongs to its own cartilage chart. Copying a
  // detached witness ear crosses its back/front projections near the root.
+ const foot=form.ear,rest=new Map(Object.entries(earRest).map(([i,d])=>[+i,d]));
+ const chart=controlField(cage,level,cage.vertices.map((p,i)=>{const d=rest.get(i),h=p[1]+(d?.[0]??0)-(.038+foot.center[1]);return [(p[2]+(d?.[1]??0)-foot.center[2]+foot.lean*h)/foot.width,h/foot.height];}));
  const earSkin=new T.Color('#e8cec1'),earPool=new T.Color(pinna.paint.recess),earWall=new T.Color(pinna.paint.shadow);
  const rgb=new T.Color();
  const aur=new Uint8Array(v.length);if(regions)for(let i=0;i<quads.length;i++){const a=regions[i].split(':');if(a[0].startsWith('Auricle.')&&(a[1]==='floor'||Number(a[1])>=2))for(const id of quads[i])aur[id]=1;}
@@ -32,18 +35,18 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  for(let i=0;i<v.length;i++){const link=locate(v[i]);for(const [key,c] of channels){
   if(key==='skinIndex'){const id=link.ids[link.weights.indexOf(Math.max(...link.weights))];for(let j=0;j<c.a.itemSize;j++)c.values.push(c.a.getComponent(id,j));}
   else if(aur[i]&&key==='color'){
-   const foot=form.ear,up=v[i][1]-(.038+foot.center[1]),ey=up/foot.height,ex=(v[i][2]-foot.center[2]+foot.lean*up)/foot.width;
+   const [ex,ey]=chart[i];
    const normal=g.getAttribute('normal'),owner=T.MathUtils.smoothstep(normal.getX(i)*Math.sign(v[i][0])+.25*normal.getZ(i),-.34,.42);
    const a=pinnaRelief(ex,ey,pinna);
    // A single connected warm bowl and a raised, lighter antihelix. The
    // backwards-facing rim stays skin; no reprojected strokes or free ink.
    const cup=Math.exp(-1.18*(((ex-.03)/.52)**2+((ey+.06)/.55)**2));
-   rgb.copy(earSkin).lerp(earPool,owner*cup*.93).lerp(earWall,owner*cup*(1-.70*a.ridge)*.80);
+   rgb.copy(earSkin).lerp(earPool,owner*cup*pinna.paint.bowlUnderpaint).lerp(earWall,owner*cup*(1-.70*a.ridge)*pinna.paint.bowlEdgeUnderpaint);
    c.values.push(rgb.r,rgb.g,rgb.b);if(c.a.itemSize===4)c.values.push(.2);
   }else if(aur[i]&&key==='uv'){c.values.push(299+(v[i][2]-form.ear.center[2])*1000,(v[i][1]-.038)*1000);}
   else c.values.push(...link.sample(key));}}
  for(const [k,{values,a}] of channels)g.setAttribute(k,k==='skinIndex'?new T.Uint16BufferAttribute(values,a.itemSize):new T.Float32BufferAttribute(values,a.itemSize));
- const refEar=form.ear,coords=v.flatMap(pt=>{const h=pt[1]-.038-refEar.center[1];return [(pt[2]-refEar.center[2]+refEar.lean*h)/refEar.width,h/refEar.height].map(n=>Math.min(1.4,Math.max(-1.4,n)));});
+ const coords=chart.flatMap(p=>p.map(n=>Math.min(1.4,Math.max(-1.4,n))));
  g.setAttribute('uv1',new T.Float32BufferAttribute(coords,2));
  g.userData={restControlCount:cage.vertices.length,controlQuadCount:cage.faces.length,level,controlLandmarkLoops:cage.loops,realMeshEdgeLoops,semanticLoops:realMeshEdgeLoops,units:'metres'};
  return {skin:g,ears:integral?null:ears,vertices:v,quads};

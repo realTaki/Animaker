@@ -2,10 +2,42 @@
 
 The default accepted outer cranium and lower-face cage stays fixed as the head turns. R88 passed independent ordinary glTF rendering; the figure is not assumed to match every feature. A single rest camera was registered once. See [lower-face acceptance](acceptance-pilot-lower-face.md).
 
-The independently inspectable fixed-optics export now contains welded orbital walls on both sides, a lip opening and a pair of independently bound real eyes, brows and physical lashes. `npm run export:fixed` followed by `npm run verify:fixed` checks the file without loading a project shader or character code. The separate HTML study also supports diagnostic flat ink and optional camera-directed ink; these are not exported as a promise of identical engine shading.
+The **historical fixed-optics control** below (`export:fixed`, prior to replacing the head) contains welded orbital walls on both sides, a lip opening and a pair of independently bound real eyes, brows and physical lashes. `npm run export:fixed` followed by `npm run verify:fixed` checks the file without loading a project shader or character code. The separate HTML study also supports diagnostic flat ink and optional camera-directed ink; these are not exported as a promise of identical engine shading.
 
 - **Orbits:** 42 shared rim vertices on each side; three indexed wall rings reach a recessed floor 5.8 mm behind the skin. Removing the optical parts reveals real cavities, including at a three-quarter view. Mesh corners are still angular at this sampling density.
 - **Mouth:** one physical slot with 58 rim vertices, four wall rings and a 3.45 mm recess. The `Lips_part` morph acts on the perioral skin and inner lining. In an ordinary renderer neutral, half and full poses keep one continuous opening; no phoneme rig is implied.
 - **Blink:** the lower tarsal border rises through 38% of the aperture and the upper descends to meet it. Both skin caps use the neutral skin material, corresponding normals and correct mirrored winding. To play a continuous blink `q` in any glTF engine, set weights on every mesh with those keys, including lashes and waterline: for `Blink_1_3, Blink_2_3, Blink` respectively use `max(0,1-abs(3*q-k))` with `k=1,2,3`. Test both eyes under PBR at open, partial, closed. Independent front counts of blue pixels opened → partial → closed: 428/420 → 156/154 → 1/0; side 136 → 60 → 0. A few blue edge pixels remain near 120 degrees and a short outer lash remains at full closure.
 - **Ears:** character-authored helix, concha, crura and lobule controls evaluate through a generic closed subdivided patch. Each ear is a distinct 1,802-vertex rigid component mounted to the head. It is *not* a welded continuation of the skull. Inner ink remains somewhat elongated.
 - **Silhouette ink:** the NPR viewer distinguishes nasal marks inside the face from the actual outer silhouette, using the filled face as the stencil. Normal GLB lighting is intentionally a separate test. Source frames and private videos remain outside this repository.
+
+
+## Editable Pilot asset
+
+For the current character, follow `npm run export:fixed && npm run export:cage && npm run verify:cage`. The second step substitutes a single authored Catmull–Clark surface with *welded* ears and actual orbital/perioral rings; the first step alone does not contain this head. See [editable-head](editable-head.md) for the portable output, mesh editing and independent acceptance scope.
+
+The upper-lid neutral pose is an authored physical fraction of lid travel. Rest positions and all three glTF blink targets must be baked together: the zero-weight mesh is already relaxed; the final key still closes to the same seam. Lower lashes are optional, physically rooted tapered strips; they follow the lower tarsal edge throughout the blink. Both are ordinary geometry under standard glTF loaders. The iris is a stationary corneal chart; tapered strokes, coloration and catchlights accompany the physical globe rather than the viewer. The browser and the portable texture use the same role brush. These are rest-pose appearance refinements, not separately authored pictures from each direction.
+
+### Keeping a portable blink on the finished cornea
+
+If an authored globe is seated, reshaped or recentered after the eyelid rig was made,
+resample the authored cover onto the final corneal disk before exporting. Transport
+both the resting cover and its three shape targets; a retopologized head additionally
+requires resampling the lid's lit skin colour and normals from the final head surface.
+An independently loaded glTF uses **relative** position and normal morphs, unlike the
+absolute targets in the original authoring scene. The open, calligraphic upper lid
+has its own profile and meets the physical cover during closure. The mark contracts
+to the tarsal seam; there is no camera-dependent eye replacement.
+
+After exporting the editable head, run:
+
+    python tools/qa/check-optic-contact.py dist/anime-pilot-quad.glb --check
+
+This tests strict intersections of each real lid cap against its corneal surface at
+nine blink amounts, on both eyes. It does not prove that all other facial parts
+are collision-free. Independently render the actual file in a standard glTF viewer:
+compare shaded skin, feature IDs, and eyelash shape at rest, partial and full closure.
+At the verified milestone, visible eyeball-ID pixels at full closure were 0/1/0/0/0
+at 0/+40/+90/-40/-90 degrees in the independent test camera, down from 79/56/24
+at the first three earlier poses. That is not perfect occlusion for every view:
+open eyes at +/-120 degrees still expose narrow slivers, and the closed lid crease
+is stronger than a simple drawn line.

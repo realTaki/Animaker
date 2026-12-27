@@ -31,3 +31,12 @@ python -m base.fit.cage_io import reference/pilot/profile/pilot-neutral-quads.js
 ```
 
 After review, replace the role profile with the edited JSON and rebuild. The importer rejects a changed index layout; new cuts/loops require an explicit semantic rebind instead of silently breaking eyelids or morph targets. Use the renderer again to check the actual limit surface and both open/closed expressions.
+
+
+### Separate neck shape, shadow and clothing
+
+When a neck appears too short, inspect the same camera with (1) the fitted rest-space pigmentation enabled, (2) that pigmentation disabled with the real face lighting retained, and (3) a neutral surface shader. Check the outer skin-to-clothing boundary and the internal shadow-to-lit-skin boundary separately. For the Pilot the rear shadow transition was already within one pixel of the source on a 200-pixel crown-to-chin scale. The physically visible skin ended **nine** pixels too high. Repainting that boundary would therefore have been the wrong operation.
+
+Changing only the character's posterior collar drop by 0, 10 and 14 mm moved the visible rear skin edge from image row 199 to 205 to 209 (source: 208); the rear dark boundary stayed at row 182 (source: 181). Both rear obliques ended at row 211 rather than 201 (source: 212). This was a physical collar, edge and skin-cut adjustment with the front neckline retained; it does not fix all lateral neckline differences. These numbers describe this registered asset and camera, not another character's target proportions. `reference/pilot/profile/pilot-neckline.json` controls the cut. The private sources and registered plates stay outside Git.
+
+The nape calibration script consumes the original training pose table, a fixed registration, real source frames and geometry-position passes. Its weighted fit balances poses and bakes a continuous field sampled per fragment at rest XYZ; it does not relight or alter the portable PBR material. Ear pigment likewise uses its own rest chart transported by exactly the same subdivision weights as the edited ear. A narrow shape in front view may belong to the ear surface orientation rather than the occluding hair or scalp: compare head-on and isolated ears before editing.
