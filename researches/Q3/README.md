@@ -6,6 +6,6 @@
 
 **Metrics.** Held contour/depth/symmetric surface distance, observed hole false-fill, topology/active controls/exported triangles, tip/root semantics and actual seam/visibility; before/after real station curvature, frame/width/normal, strict layer/head/cloth contact on sampled poses, fixed roots and solver cost. Gate physically feasible shape plus visible quality; no new CC0 source or copied game geometry.
 
-- [e1](e1/README.md): side-lock row inversion and connected-vs-branch ablation — scoped row-fit pass, branch rejected; independent Keqing all-run visual hull fails topology; smooth selected ribbon resolves that failure mode but fails true held depth/surface gates.
+- [e1](e1/README.md): side-lock row inversion and connected-vs-branch ablation — scoped row-fit pass, branch rejected; independent Keqing all-run visual hull fails topology; smooth selected ribbon resolves that failure mode but fails true held depth/surface gates; on a separate strand, added calibrated image normals fail their incremental hypothesis against a strong mask-only baseline.
 - [e2](e2/README.md): radial cap domain and physical-boundary observability — rejected; atlas only proposal.
 - [e3](e3/README.md): continuous cross-layer clearance and constrained smoothness — actual-role source-stage diagnosis; local shape candidate rejected, no production update.

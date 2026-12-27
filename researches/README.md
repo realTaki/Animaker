@@ -10,7 +10,7 @@ A **Q** is a substantive falsifiable research question. An **e** is a formal con
 |---|---|---|
 | [Q1](Q1/README.md) | Camera/pose/reference viewing geometry and bidirectional coarse-3D reprojection | e1 actual-source calibration comparison; e2 private mechanism check; e4 actual-model & real-AI orbit MAP + LOVO calibration (completed) |
 | [Q2](Q2/README.md) | Recoverable semantically editable 3D head geometry | e1 actual known-mesh baselines; e2 measured isolated components; e3 actual iris-domain limits; e4 private identifiability check |
-| [Q3](Q3/README.md) | Hair geometry, topology and joint layer constraints | e1 actual side-lock inverse study and rejected independent Keqing all-run topology and smooth-ribbon depth follow-ups; e2 actual cap/fringe domain; e3 actual role clearance-operation diagnostic |
+| [Q3](Q3/README.md) | Hair geometry, topology and joint layer constraints | e1 actual side-lock inverse study and rejected independent Keqing all-run topology, smooth-ribbon depth and known-light multicue follow-ups; e2 actual cap/fringe domain; e3 actual role clearance-operation diagnostic |
 | [Q4](Q4/README.md) | End-to-end quality, editability and efficiency on separate concepts | Planned; no final benchmark |
 | [Q5](Q5/README.md) | Local semantic detail inconsistency, chirality, count/topology and visibility | Actual reference concern identified; e1 reserved historical internal mechanism check, real-data validation outstanding |
 | [Q6](Q6/README.md) | Coherent style drift and selecting mutually consistent reference clusters | Actual design alternatives identified; controlled real-data evaluation planned |
