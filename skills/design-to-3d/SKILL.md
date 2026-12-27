@@ -1,11 +1,13 @@
 ---
 name: design-to-3d
-description: Model, revise, or verify an editable 3D asset from concept art or multiview references. Use for characters, props and assemblies, turntable acquisition, measured sculpting, semantic topology, and independent export and deformation review.
+description: Model, revise, or verify an editable 3D asset from concept art or multiview references. Use for characters, props and assemblies, turntable acquisition, semantic topology, layered hair and clothing, sculpting, wireframe and shaded checkpoints, deformation and GLB review.
 ---
 
 # Design to usable 3D
 
-Deliver one editable 3D asset, not isolated illustrations that look right at selected angles. A drawn/toon look is a separate, optional rendering layer. When revising, start at the earliest failing stage rather than rebuilding parts already verified. Select the relevant [reusable brief](references/prompt-templates.md).
+Build one editable asset that holds up across views. Keep drawn or toon effects optional. For revisions, preserve verified work and start at the earliest failing stage. Select a [stage brief](references/prompt-templates.md) and use the [checkpoint protocol](references/checkpoints.md) to make the result reproducible.
+
+For an edited modeling video, distinguish visible changes, caption claims and proposed techniques. Use [the timecoded Cube to Sorin study](references/cube-to-sorin.md) as an example. A staged reveal can teach an order of operations even when it cannot supply registered views or source connectivity.
 
 ## 1. Turn the design into usable evidence
 
@@ -20,7 +22,9 @@ Record units, handedness, forward/up, rest transform and camera projection. Esti
 
 ## 3. Turn topology intent into a real low-poly object
 
-After calibration, generate or draw **reference topology diagrams** that mark physical openings, feature boundaries, deformation creases and proposed edge flow. Then author the **actual editable low-poly cage**. A topology illustration cannot prove real mesh connectivity. For props, prioritize wall thickness, openings, joins, hard creases, seams, hinge axes and relative part clearance. For characters, block the unclothed form and inspect the bald head independently; make real orbital/lip rims and ear folds where required. Use quads or another justified layout where it must bend, with poles away from deformation zones. Verify the actual wireframe, section cuts and a coarse turn before shading or detailing. See [character topology and deformation](references/topology-and-deformation.md).
+After calibration, generate or draw **reference topology diagrams** that mark physical openings, feature boundaries, deformation creases and proposed edge flow. Then author the **actual editable low-poly cage**. A topology illustration cannot prove real mesh connectivity. For props, prioritize wall thickness, openings, joins, hard creases, seams, hinge axes and relative part clearance. For characters, block the unclothed form and inspect the bald head independently. Make real orbital/lip rims and ear folds where required. Use quads or another justified layout where it must bend, with poles away from deformation zones. Verify the actual wireframe, section cuts and a coarse turn before shading or detailing. See [topology, layers and deformation](references/topology-and-deformation.md).
+
+Save the block, semantic cage, each evaluated sculpt, component layers and posed finish separately. At each applicable stage capture **actual visible mesh edges, neutral shading and current materials** on the same cameras. Keep authoring faces distinct from tessellated exports. Record what each capture omits. For a frozen Blender copy, the [optional capture helper](scripts/capture_checkpoint.py) and [usage notes](references/checkpoints.md#optional-capture-for-a-baked-blender-snapshot) provide one route.
 
 ## 4. Sculpt in locked, testable rounds
 
@@ -38,7 +42,7 @@ Export and hash the exact shipping model. Re-import with an independent standard
 
 Put reusable topology, fit operators, materials and rig contracts in `base/`; place the calibration instance and its measured/style parameters in `reference/` and use the same contracts for a new instance in `scratch/`. Keep units, frame axes, semantic geometry roles and art coordinates explicit. A second asset of the same class must not require changes to the core or copies of the first asset’s dimensions.
 
-Run `npm test` from the repository root. For a shape-only edit on a frozen skinned mesh, compare exported correspondence:
+Consult the [operator map](references/checkpoints.md#map-the-operation-to-the-repository) before adding code. Run `npm ci` on a fresh checkout and `npm test` from the repository root. For a shape-only edit on a frozen skinned mesh, compare exported correspondence with the relevant attributes.
 
 ```sh
 python base/qa/topology_gate.py old.glb new.glb --node "mesh name" --keep TEXCOORD_0 --keep JOINTS_0 --keep WEIGHTS_0
