@@ -1,6 +1,7 @@
 import controls from './face-sculpt-controls.json' with {type:'json'};
 import balancedControls from './face-sculpt-balanced-controls.json' with {type:'json'};
 import eyes from './eye-sculpt-controls.json' with {type:'json'};
+import {lateralCheekPoint} from './cheek-sculpt.mjs';
 import * as T from 'three';
 const sat=x=>Math.max(0,Math.min(1,x)),smooth=x=>{x=sat(x);return x*x*(3-2*x)};
 // Fixed role shape parameter field from actual calibrated source contours.
@@ -42,16 +43,17 @@ export function eyeSculptPoint(p,mode=true){
  }
  return q;
 }
-export function sculptBust(root,data,{face=true,eye=false}={}){
- const deform=p=>{const q=face?faceSculptPoint(p,face==='balanced'?'balanced':'local'):p.slice();return eye?eyeSculptPoint(q,eye):q};
+export function sculptBust(root,data,{face=true,eye=false,cheek=false}={}){
+ const deform=(p,allowCheek=true)=>{let q=face?faceSculptPoint(p,face==='balanced'?'balanced':'local'):p.slice();if(eye)q=eyeSculptPoint(q,eye);return cheek&&allowCheek?lateralCheekPoint(q):q};
+ const eyePart=/^(left|right) (sclera|iris rim|red iris pigment|pupil|lower catchlight|upper eyeliner|fine lower lash|tapered outer wing|shorter lash spike|brow|lid crease|lower lash)$/;
  // Use the original role-world positions of each actual skin and face
  // anchor mesh, preserving its existing local transform and topology.
  root.updateMatrixWorld(true);const v=new T.Vector3();
  root.traverse(o=>{
   if(!o.isMesh||!['head-neck','face-anchor'].includes(o.userData.region))return;
   const p=o.geometry.attributes.position,m=o.matrixWorld.clone(),inv=m.clone().invert();
-  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);v.fromArray(deform(v.toArray())).applyMatrix4(inv);p.setXYZ(i,v.x,v.y,v.z)}
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m);v.fromArray(deform(v.toArray(),!eyePart.test(o.name))).applyMatrix4(inv);p.setXYZ(i,v.x,v.y,v.z)}
   p.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere()
  });
- return {...data,low:{...data.low,vertices:data.low.vertices.map(deform)},high:{...data.high,vertices:data.high.vertices.map(deform)}}
+ return {...data,low:{...data.low,vertices:data.low.vertices.map(p=>deform(p))},high:{...data.high,vertices:data.high.vertices.map(p=>deform(p))}}
 }
