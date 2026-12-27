@@ -3,14 +3,17 @@ import {subdivideMesh} from '../../../base/neutral-study/subdivide-quad.mjs';
 import {geometryFromVertices} from '../../../base/neutral-study/indexed-surface.mjs';
 import cage from '../profile/head-expression-cage.json';
 import eyeSculpt from '../profile/eye-sculpt-deltas.json';
+import blinkSculpt from '../profile/blink-sculpt-deltas.json';
 
 export const JOY='Joy';
+export const BLINK='Blink';
 /** Explicit role cage, ordinary Catmull-Clark, and corresponding positions.
  * The original neutral cage is still the immutable hair-binding reference.
  * This intentional topology revision has a real third semantic face opening. */
-function endpoint(source:number[][],level:number){
+function endpoint(source:number[][],level:number,blink=false){
  let m={vertices:source.map(p=>p.slice()),faces:cage.faces.map(f=>f.slice())};
  for(const [i,dx,dy,dz] of eyeSculpt.deltas){m.vertices[i][0]+=dx;m.vertices[i][1]+=dy;m.vertices[i][2]+=dz;}
+ if(blink)for(const [i,dx,dy,dz] of blinkSculpt.deltas){m.vertices[i][0]+=dx;m.vertices[i][1]+=dy;m.vertices[i][2]+=dz;}
  for(let i=0;i<level;i++)m=subdivideMesh(m);
  const idx:number[]=[];for(const f of m.faces)for(let j=1;j+1<f.length;j++)idx.push(f[0],f[j],f[j+1]);
  const uv=Array.from({length:m.vertices.length},(_,i)=>[i%64/63,Math.floor(i/64)/Math.max(1,Math.ceil(m.vertices.length/64)-1)]).flat();
@@ -54,7 +57,7 @@ function bowlGeometry(rim:T.Vector3[],upperTeeth:boolean[],joy:boolean,kind:'rim
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(idx);g.computeVertexNormals();g.normalizeNormals();return g;
 }
 export function physicalExpressionHead(level=2){
- const g=endpoint(cage.neutral,level),happy=endpoint(cage.joy,level);
+ const g=endpoint(cage.neutral,level),happy=endpoint(cage.joy,level),blink=endpoint(cage.neutral,level,true);
  if(g.index!.count!==happy.index!.count||!g.index!.array.every((v,i)=>v===happy.index!.array[i]))throw Error('Expression changed face correspondence');
  const rim=actualMouthLoop(g,level);if(!rim.every(i=>happy.getAttribute('position').getY(i)>1.48&&happy.getAttribute('position').getY(i)<1.54))throw Error('Expression aperture left anatomical domain');
  const neutralRim=rimPoints(g.getAttribute('position') as T.BufferAttribute,rim),joyRim=rimPoints(happy.getAttribute('position') as T.BufferAttribute,rim);
@@ -68,8 +71,19 @@ export function physicalExpressionHead(level=2){
  });
  attachJoy(g,happy.getAttribute('position') as T.BufferAttribute);
  const normal=happy.getAttribute('normal').clone();normal.name=JOY;g.morphAttributes.normal=[normal];
- return {geometry:g,cavity};
+ attachBlink(g,blink);
+ return {geometry:g,cavity,blink};
 }
 export function setWillowJoy(root:T.Object3D,value:number){
  root.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary&&JOY in o.morphTargetDictionary)o.morphTargetInfluences![o.morphTargetDictionary[JOY]]=T.MathUtils.clamp(value,0,1)});
+}
+
+/** Same indexed geometry correspondence for an absolute physical blink endpoint. */
+export function attachBlink(g:T.BufferGeometry,blink:T.BufferGeometry){
+ const p=blink.getAttribute('position').clone();if(p.count!==g.getAttribute('position').count||g.index?.count!==blink.index?.count||!g.index?.array.every((v,i)=>v===blink.index!.array[i]))throw Error('Blink changed indexed identity');
+ p.name=BLINK;g.morphTargetsRelative=false;(g.morphAttributes.position??=[]).push(p);
+ const n=blink.getAttribute('normal').clone();n.name=BLINK;(g.morphAttributes.normal??=[]).push(n);
+}
+export function setWillowBlink(root:T.Object3D,value:number){
+ root.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary&&BLINK in o.morphTargetDictionary)o.morphTargetInfluences![o.morphTargetDictionary[BLINK]]=T.MathUtils.clamp(value,0,1)});
 }

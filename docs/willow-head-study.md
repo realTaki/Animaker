@@ -200,3 +200,64 @@ video above rendered neutral/Joy views below.
 The forthcoming blink is a separate physical sculpt/morph test; the source's
 closed 1.20 s expression and remaining softly rounded cheek, ear and hair
 shapes are not claimed to be solved by this open-eye candidate.
+
+### R37e — actual fixed 3D eyelid closure, independently composable with Joy
+
+The primary 1.20 s film frame shows closed eyelids with raised mouth ends;
+the 7.00 s and 0.10 s original frames provide the open-smile and neutral
+counterexamples. The private upper-reference / lower-render board uses
+one ordinary GLB and three actual animation states, at approximate matching
+views. This is not a reconstructed source camera. The small open mouth of
+the actual closed-eyes example still differs from the source's closed-lip
+smile; the rounded cheek, ear and hair art remain unfinished.
+
+- `tools/willow/sculpt-blink-cage.py` produces 72 authored low-cage eye
+  boundary/support XYZ offsets in `scratch/willow/profile/blink-sculpt-deltas.json`.
+  A fixed physical head target closes the two existing 72-point apertures;
+  the dark actual eyelid ribbon and upper crease follow the moved skin.
+  Brows are anchored to the corresponding physical target surface. The
+  six fixed optical meshes per eye (white, dark rim, iris, pupil, blush,
+  light) keep their previously sculpted geometry: no camera input, hidden
+  alternate head, transparent eye toggle or separate 2D eye sprite.
+- Earlier intermediate candidates exposed real moving eyebrow/skin and
+  folded terminal-rim intersections. The final nondegenerate closed skin
+  aperture remains 0.767 mm median / 0.928 mm maximum tall, from a 40.519 mm
+  initial median opening. The connected physical dark waterline contracts
+  the remaining optical opening to 0.0321 mm median / 0.0523 mm maximum,
+  while the physical skin indices retain their original correspondence.
+  The skin aperture remains 48.239 mm wide; the optical aperture is not
+  claimed to be a perfectly welded zero-area shape. At the actual 900-pixel
+  portrait views (0/35/60/90 degrees), the visible blue color-support pixel
+  count changes from 7,948/6,472/3,939/1,733 open to 0/0/2/1 closed; the
+  last two are tiny antialiased residuals, not a visible open iris.
+- The ordinary GLB has 208 skinned meshes / 198 bones / 182,224 vertices /
+  325,760 triangles, 8 actual clips, and named `Blink` targets on seven
+  primitives (the head, two physical eyelid inks, two folds, two eyebrows).
+  Its previous `Joy` remains on four physical components. An independently
+  evaluated ordinary Three.GLTFLoader seeks the `Natural blink` clip to
+  0.44 s, verifies all seven weights are one, finds 28.147 mm maximum
+  actual head displacement, and verifies all twelve rigid optical
+  geometries stay in place. `Eyes closed smile` samples Blink=1 and
+  Joy=0.045 at 1.50 s. `npm run blink:verify` uses that real export and
+  checks nine ordinary Blink weights (0..1, step 0.125) plus .5 and 1
+  combined with Joy=.045. All eleven sampled configurations have zero
+  strict head-self, optical-self, head/optic or same-eye inter-optic
+  penetration counts; the head is tested whole at endpoints, eye ROI
+  versus all head triangles at intermediate weights. This is a scoped
+  sampled test, not a proof over all combinations or continuous motion.
+- `python tools/willow/compare-blink-baseline.py R36b.glb dist/willow-wardrobe.glb`
+  asserts every one of the 208 pre-existing base geometry, UV, index,
+  skin and material-attribute arrays, the previous named morph deltas,
+  and all six pre-existing animation sampler semantics are exactly
+  unchanged. `npm test`, `npm run build`, ordinary head/expression/hair
+  export audits and the previous 10 sampled neutral visible-face/apparel
+  hair-contact gate also pass; the old other scalp-region contacts
+  (2,252–2,254) are retained and are not presented as zero whole-model
+  penetration. The original cloth/hair dynamic displacement and settling
+  gate is preserved (rear tip peak 200.277 mm, fixed root, near-zero
+  settle).
+- The accepted actual GLB was exported/re-exported from this source,
+  SHA-256 b45639e21de9bbcb4ce1f0a15d20cb0bdab8b722f4197fb7019d5ee1ab33ab9b,
+  16,290,668 bytes. The private actual multi-angle/outcome boards and
+  independent audit JSON are evidence outside the repository, not
+  reference assets or generated build products committed to source.

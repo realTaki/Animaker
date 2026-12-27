@@ -10,7 +10,7 @@ import topology from '../profile/head-cage-topology.json';
 import seatVertices from '../profile/head-seat-vertices.json';
 import seatTopology from '../profile/head-seat-topology.json';
 import {willow} from '../profile/wardrobe';
-import {physicalExpressionHead} from './expression';
+import {physicalExpressionHead,attachBlink} from './expression';
 
 const TAU=Math.PI*2;
 const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
@@ -44,6 +44,7 @@ export async function buildHeadStudy(level=2,optics=true){
  const closedSample=projectedSampler(neutralHead(level,false));
  const sample=projectedSampler(g),depth=(x:number,y:number)=>sample(x,y)??closedSample(x,y)??.07;
  const seat=(x:number,y:number)=>closedSample(x,y)??.07;
+ const blinkSample=projectedSampler(expression.blink),blinkDepth=(x:number,y:number)=>blinkSample(x,y)??closedSample(x,y)??.07;
  const ear: EarForm={center:[.100,1.545,.001],width:.0215,height:.026,depth:.0055,lean:.12,flare:.10,tilt:.12,lobeTaper:.22,lobeRake:.004,tragus:.003,helix:.0034,innerCup:.0045};
  for(const s of [1,-1]){
   const form=await carve((x,y,z)=>earField(ear,Math.abs(x),y,z),new T.Vector3(s>0?.077:-.122,1.506,-.032),new T.Vector3(s>0?.122:-.077,1.580,.039),.0028);
@@ -99,20 +100,45 @@ export async function buildHeadStudy(level=2,optics=true){
    for(let j=0;j<indices.length;j+=3){const t=[indices[j],indices[j+1],indices[j+2]];for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(',');const old=hits.get(key);if(old)old.n++;else hits.set(key,{a,b,n:1})}}
    const rimIDs=new Set<number>();
    for(const {a,b,n} of hits.values())if(n===1&&positions.getY(a)>1.540&&positions.getY(b)>1.540&&s*positions.getX(a)>0&&s*positions.getX(b)>0){rimIDs.add(a);rimIDs.add(b);}
-   const rim=Array.from(rimIDs).map(i=>new T.Vector3().fromBufferAttribute(positions,i)).sort((a,b)=>Math.atan2((a.y-ey)/.019,(s*a.x-cx)/.0205)-Math.atan2((b.y-ey)/.019,(s*b.x-cx)/.0205));
-   if(rim.length<24)throw Error('Missing real eyelid boundary');
-   const lashPositions:number[]=[],lashIndex:number[]=[];
-   for(let i=0;i<rim.length;i++){
-      const p=rim[i],d=new T.Vector2(s*p.x-cx,p.y-ey).normalize(),upper=Math.max(0,d.y),outer=Math.max(0,d.x);
-      const wide=.00016+.0057*Math.pow(upper,.57)+.0009*outer*upper;
-      const xx=p.x+s*d.x*wide,yy=p.y+d.y*wide,zz=sample(xx,yy)??p.z;
-      lashPositions.push(p.x,p.y,p.z+.0016,xx,yy,Math.max(p.z-.0015,zz)+.0017);
-      const a=i*2,b=2*((i+1)%rim.length);lashIndex.push(a,b,b+1,a,b+1,a+1);
+   const ordered=Array.from(rimIDs).map(i=>({i,p:new T.Vector3().fromBufferAttribute(positions,i)})).sort((a,b)=>Math.atan2((a.p.y-ey)/.019,(s*a.p.x-cx)/.0205)-Math.atan2((b.p.y-ey)/.019,(s*b.p.x-cx)/.0205));
+   if(ordered.length<24)throw Error('Missing real eyelid boundary');
+   function lid(endpoint:T.BufferAttribute,project:(x:number,y:number)=>number|null,closed=false){
+    const lashPositions:number[]=[],lashIndex:number[]=[];
+    for(let i=0;i<ordered.length;i++){
+     const q=ordered[i],p=new T.Vector3().fromBufferAttribute(endpoint,q.i),d=new T.Vector2(s*q.p.x-cx,q.p.y-ey).normalize(),upper=Math.max(0,d.y),outer=Math.max(0,d.x);
+     const openWidth=.00016+.0057*Math.pow(upper,.57)+.0009*outer*upper,wide=closed?.58*openWidth:openWidth;
+     const xx=p.x+s*d.x*wide,yy=p.y+d.y*wide,zz=project(xx,yy)??p.z;
+     let inner=p.clone();
+     if(closed){
+      // The underlying skin slit stays safely nondegenerate. The actual
+      // dark waterline follows the center of the two real aperture edges
+      // and extends inward, resting physically above the skin/iris.
+      const yz:number[][]=[];
+      for(let j=0;j<ordered.length;j++){
+       const a=new T.Vector3().fromBufferAttribute(endpoint,ordered[j].i),b=new T.Vector3().fromBufferAttribute(endpoint,ordered[(j+1)%ordered.length].i);
+       if(p.x<Math.min(a.x,b.x)-1e-9||p.x>Math.max(a.x,b.x)+1e-9)continue;
+       if(Math.abs(a.x-b.x)<1e-10){yz.push([a.y,a.z],[b.y,b.z]);continue;}
+       const t=T.MathUtils.clamp((p.x-a.x)/(b.x-a.x),0,1);yz.push([T.MathUtils.lerp(a.y,b.y,t),T.MathUtils.lerp(a.z,b.z,t)]);
+      }
+      if(yz.length>=2){
+       yz.sort((a,b)=>a[0]-b[0]);const lo=yz[0],hi=yz[yz.length-1];
+       inner.y=.5*(lo[0]+hi[0])+.035*(p.y-.5*(lo[0]+hi[0]));
+       inner.z=.5*(lo[1]+hi[1])+.035*(p.z-.5*(lo[1]+hi[1]))+.00035;
+      }
+     }
+     lashPositions.push(inner.x,inner.y,inner.z+.0016,xx,yy,Math.max(p.z-.0015,zz)+.0017);
+     const a=i*2,b=2*((i+1)%ordered.length);lashIndex.push(a,b,b+1,a,b+1,a+1);
+    }
+    const lashGeo=new T.BufferGeometry();lashGeo.setAttribute('position',new T.Float32BufferAttribute(lashPositions,3));lashGeo.setIndex(lashIndex);lashGeo.computeVertexNormals();return lashGeo;
    }
-   const lashGeo=new T.BufferGeometry();lashGeo.setAttribute('position',new T.Float32BufferAttribute(lashPositions,3));lashGeo.setIndex(lashIndex);lashGeo.computeVertexNormals();root.add(mesh('Physical eyelid ink '+s,lashGeo,0x251e21,true));
-   // One real dark upper lid rather than overlapping separate lash ribbons.
-   root.add(surfaceStroke('Upper lid fold '+s,[[sx(cx-.016),ey+.024,.00015],[sx(cx-.005),ey+.031,.00065],[sx(cx+.010),ey+.027,.00055],[sx(cx+.017),ey+.023,.00015]],depth,0x97796d,.00065,28));
-   root.add(surfaceStroke('Warm eyebrow '+s,[[sx(.028),1.598,.00035],[sx(.043),1.608,.00075],[sx(.059),1.607,.00065],[sx(.067),1.600,.0002]],depth,0x9e876c,.0008,32));
+   const lashGeo=lid(positions as T.BufferAttribute,sample),closedLid=lid(expression.blink.getAttribute('position') as T.BufferAttribute,blinkSample,true);
+   attachBlink(lashGeo,closedLid);root.add(mesh('Physical eyelid ink '+s,lashGeo,0x251e21,true));
+   const foldControls=[[sx(cx-.016),ey+.024,.00015],[sx(cx-.005),ey+.031,.00065],[sx(cx+.010),ey+.027,.00055],[sx(cx+.017),ey+.023,.00015]];
+   const fold=surfaceStroke('Upper lid fold '+s,foldControls,depth,0x97796d,.00065,28),closedFold=surfaceStroke('closed upper crease',foldControls.map(([x,y,w])=>[x,y-.012,w]),blinkDepth,0x97796d,.00065,28);
+   attachBlink(fold.geometry,closedFold.geometry);root.add(fold);closedFold.geometry.dispose();(closedFold.material as T.Material).dispose();
+   const browControls=[[sx(.028),1.598,.00035],[sx(.043),1.608,.00075],[sx(.059),1.607,.00065],[sx(.067),1.600,.0002]];
+   const brow=surfaceStroke('Warm eyebrow '+s,browControls,depth,0x9e876c,.0008,32),closedBrow=surfaceStroke('closed seated brow',browControls,blinkDepth,0x9e876c,.0016,32);
+   attachBlink(brow.geometry,closedBrow.geometry);root.add(brow);closedBrow.geometry.dispose();(closedBrow.material as T.Material).dispose();
  }
  root.add(surfaceStroke('Tiny nose shade',[[.001,1.543,.0002],[.002,1.5426,.0004],[.0018,1.5414,.0004],[.001,1.541,.0002]],depth,0xc59a86,.00065,20));
  return root;

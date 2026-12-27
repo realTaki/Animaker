@@ -29,7 +29,8 @@
     "hair:layers": "npm run hair:verify && python -B tools/willow/hair-layer-audit.py dist/willow-wardrobe.glb dist/hair-audit/standing.json dist/hair-audit/layers-standing.json && python -B tools/willow/hair-layer-audit.py dist/willow-wardrobe.glb dist/hair-audit/Cloth-turn-and-rest-0.85.json dist/hair-audit/layers-turn085.json",
     "check:rest-coordinate-map": "node tools/qa/check-rest-coordinate-map.mjs",
     "expression:verify": "npm run export:glb && node tools/web/check-expression-export.mjs",
-    "optics:verify": "npm run export:glb && python -B tools/willow/check-optics-export.py dist/willow-wardrobe.glb dist/optics-audit.json"
+    "optics:verify": "npm run export:glb && python -B tools/willow/check-optics-export.py dist/willow-wardrobe.glb dist/optics-audit.json",
+    "blink:verify": "npm run export:glb && node tools/web/check-blink-export.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
