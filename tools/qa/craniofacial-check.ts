@@ -154,3 +154,17 @@ import './check-supported-travel';
 
 import './check-cage-anchors';
 import './check-pilot-malar-binding';
+
+import {rootReliefGain} from '../../base/model/shape-forms';
+for (const scale of [.001,1,1000]) {
+ const gain=(h:number,c:number,t:number)=>rootReliefGain(scale*h,scale*c,-.4,1.65,.16,t,[.32,.62]);
+ const thin=gain(2,3,.1),wide=gain(10,3,.1);
+ assert(thin>0&&thin<wide&&wide<1);
+ assert(thin*3*1.65/(2*(1-.4))<=.16);
+ assert(gain(2,3,.45)>thin&&gain(2,3,.45)<1);
+ assert.equal(gain(2,3,.62),1);assert.equal(gain(0,3,.1),0);
+ assert.equal(gain(10,0,.1),1);assert.equal(gain(0,0,.1),1);
+ assert.throws(()=>rootReliefGain(2,3,1,1.65,.16,.1,[.32,.62]));
+ assert.throws(()=>rootReliefGain(2,3,.4,1.65,.16,.1,[.6,.3]));
+}
+console.log('Ribbon root relief bounds physical transverse slope until the free section at three scales.');

@@ -51,6 +51,21 @@ export function combLeaf(c:number,t:number,split:number,p:LeafSection){
   advance:.001*offset[2]*free,sweep:.001*((p.tipSweepMm+offset[0])*free+p.rootSweepMm*Math.sin(Math.PI*t)**2*Math.max(1-Math.abs(c),free)),drop:.001*(p.tipDropMm-offset[1])*free};
 }
 
+/** A narrow root must not inherit the full crest of the wider free ribbon.
+ * Limits the transverse relief slope for a polynomial ridge, releasing it
+ * continuously over the supplied along-curve interval. Width and relief use
+ * the same positive length unit; there is no head, camera or texture binding. */
+export function rootReliefGain(halfWidth:number,crest:number,ridgeBias:number,power:number,maxSlope:number,
+                              t:number,release:readonly number[]){
+ if (![halfWidth,crest,ridgeBias,power,maxSlope,t,...release].every(Number.isFinite)||halfWidth<0||crest<0||
+     Math.abs(ridgeBias)>=1||power<1||!(maxSlope>0)||release.length!==2||!(release[0]<release[1])||
+     release[0]<0||release[1]>1||t<0||t>1)throw Error("Invalid ribbon root profile");
+ if(t>=release[1])return 1;
+ const budget=halfWidth*maxSlope*(1-Math.abs(ridgeBias))/power;
+ const bounded=budget===0?(crest===0?1:0):budget/Math.hypot(budget,crest);
+ return bounded+(1-bounded)*ramp(release[0],release[1],t);
+}
+
 /** Inverse sample coordinates for a neutral cranial volume. Shape the vault
  * independently from the lower face, pinning the original eye/nose/jaw band.
  * All axes, signed front/back and dimensions are authored in rest metres.

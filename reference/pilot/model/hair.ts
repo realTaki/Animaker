@@ -2,7 +2,7 @@ import {stationaryTranslation} from '../../../base/model/stationary-translation'
 import {ribbonDepthShell} from '../../../base/model/ribbon-depth-shell';
 import form from "../profile/pilot-form.json";
 import headCage from "../profile/pilot-neutral-quads.json";
-import { taperLock, fringeLift, combLeaf, ribbonDepthOffset, rimEnvelope } from "../../../base/model/shape-forms";
+import { taperLock, fringeLift, combLeaf, rootReliefGain, ribbonDepthOffset, rimEnvelope } from "../../../base/model/shape-forms";
 import { BufferGeometry, Float32BufferAttribute, Color, Vector3 } from "three";
 import { compressSurfaceClearance } from "../../../base/model/surface-transfer";
 import { task } from "clay";
@@ -604,8 +604,20 @@ export async function buildHair(rig: Rig, to: Sculpt): Promise<void> {
         const left=cut(i,"right"),right=cut(i+1,"left");
         const face = (c:number,t:number):Vector3=>{
             const leaf=combLeaf(c,t,.56,form.hair.leaves[i]);
-            const p=onHead(curve(left,t).lerp(curve(right,t),(leaf.across+1)/2),leaf.ridge);
-            p.x+=leaf.sweep;p.y-=leaf.drop;p.z+=leaf.advance;
+            const l=curve(left,t),r=curve(right,t);
+            // Preserve the actual parent crown tangent where narrow roots merge.
+            // A fixed millimetre crest on a 2mm-wide root creates a much steeper
+            // fold than on the full-width free leaf. Limit the pre-split ridge
+            // by the root's physical half-width, never by camera angle.
+            const root=form.hair.centralRootSection;
+            let gain=1;
+            if(root.leafIds.includes(i+1)&&t<root.release[1]){
+                const half=onHead(l,0).distanceTo(onHead(r,0))*.5;
+                const section=form.hair.leaves[i],crest=section.ridgeMm*.001*Math.sin(Math.PI*t)**1.3;
+                gain=rootReliefGain(half,crest,section.ridgeBias,1.65,root.maxSlope,t,root.release);
+            }
+            const p=onHead(l.lerp(r,(leaf.across+1)/2),leaf.ridge*gain);
+            p.x+=leaf.sweep*gain;p.y-=leaf.drop;p.z+=leaf.advance;
             p.y+=fringeLift(t,form.hair.fringeLiftMm);
             // The outer lock is one connected surface from its actual parting.
             // Vary the same strip, not an extra intersecting ribbon. Its centre

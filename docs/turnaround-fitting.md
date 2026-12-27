@@ -380,3 +380,40 @@ faces, peak 2.49mm. Left/right eye rings (392 points each), ear rings (748
 each), mouth rings (308), all morph deltas and all 1,171 animation channels
 remained identical. Nine sampled mouth poses had no strict intersections or
 new degeneracy in the changed region; nose ink against skin also had zero.
+
+### Central fringe roots: shape follows ribbon width (R212)
+
+The author's front crown sweeps across a broad surface; the old narrow strip
+roots each carried a full ridge and converged into a fan of dark spokes.
+`rootReliefGain` bounds a polynomial crest using physical strip half-width,
+ridge bias, exponent and allowable transverse slope. Only Pilot's five inner
+leaves opt in; the original free section returns over length fractions .32–.62.
+The same gain also fades each opted-in root's sideways offset. This isn't a
+whole-skull resize, a change in lighting, or a camera-dependent hair shape.
+
+Run the normal renderer above for the two real GLBs (angles 0,26,90) and use
+the same two 480×520 RGB-camera directories for colour and registration:
+```sh
+python -B -m reference.pilot.calibration.measure_crown_section DESIGN.webp ORIGINAL_NORMAL_STUDY.webp BEFORE_RGB AFTER_RGB BEFORE_PASSES AFTER_PASSES
+```
+The output keeps the central and lateral bands separate. It reports the angle
+between normal colours five horizontal pixels apart and angular image error,
+not geometric distance to the Drawing. Across the central band, the frontal
+author / old / new mean changes were 3.73 / 11.33 / 2.55 degrees, and the
+withheld 26° view was 4.70 / 10.54 / 3.05. The new central crown is slightly
+flatter than the study; the original lateral highlights remain more layered.
+
+At a per-coordinate change threshold of 1e−8 m the GLB edit moves 1,370 hair
+points on 3,190 triangles, with no new degeneracy or flipped face (minimum
+old/new normal dot .521). Inside the changed region strict hair-to-hair
+intersections go 714→466 (180 new, 428 removed), not zero. Changed hair
+against the face, temporal roots, torso and coat remains 0→0. The role
+pigment is baked again from the new static drawing coordinates; only 2,319
+of 4,194,304 RGB texels change, with alpha unchanged. The pigment is
+intrinsic, not illumination baked into the mesh.
+
+Each opted-in leaf has two indexed shell sections (10 of the 76 components
+move). All 180 added explicit intersection pairs are within previously
+intersecting component pairs at the central roots, not new free-tip contact;
+four existing component pairs increase their triangle-pair counts. This
+component-level result and the per-triangle reconciliation are distinct.
