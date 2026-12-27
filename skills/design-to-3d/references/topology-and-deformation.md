@@ -40,6 +40,80 @@ Use two concentric counterclockwise squares at z = 0 with half-widths 2 and 1. B
 
 Treat zero as a valid hit. On a full head a ray through the rim may hit the skull behind it. Restrict this test to the front patch, inspect depth and use the wall adjacency test for a recessed socket.
 
+## Independent ocular depth and closed-expression QA
+
+A local eye-part intersection result of zero is not proof that the eye is
+covered, that the face wall correctly occludes it at rear-oblique angles,
+or that the projected shape matches the design. Use this procedure for
+actual physical eye assemblies or an analogous supported moving aperture.
+
+1. **Freeze the evidence.** Bind the real baseline and candidate asset hashes,
+   fixed camera matrices, framing, pose, side correspondence and material
+   visibility rules. Load ordinary GLB independently. Compare bare head,
+   hair-on, and actual head turn under fixed camera. Keep neutral standard
+   material and depth-tested semantic IDs for the real optical shell/back
+   and walls, upper/lower lids and lash. Record any parts deliberately
+   hidden for a bare diagnostic. Generated backing views are inferred and
+   need their own registration; they are not the original turnout camera.
+2. **Reproduce actual visibility numerically.** Decode real indexed triangles
+   and evaluate node-world, skin/inverse-bind, weights and requested
+   morphs. For an upright horizontal orthographic camera with +Z forward,
+   looking towards the subject, yaw θ and lateral x/anterior z give screen
+   right `u = x cos θ − z sin θ` and view depth
+   `d = x sin θ + z cos θ`. Intersect the actual triangles with each
+   physical horizontal row, project their segments to (u,d), and choose
+   the nearest visible depth at the sampled ray (larger d for camera on
+   +Z). Use the actual pixel centers, scale, culling and material sides;
+   if the ID shader is double-sided but standard material is not,
+   document that difference. For perspective or tilted cameras, use the
+   actual camera ray/plane basis, not this axis-aligned formula. An empty
+   row gives no eye information.
+3. **Prove the depth diagnosis before editing.** Require acceptable
+   rendered-versus-computed visibility agreement. Then attribute exposed
+   fragments to actual optical triangle IDs and test the responsible
+   head-wall segments at corresponding posterior depths. Preserve signed
+   ray direction, physical scale, side, pose and triangle provenance.
+   A selected section endpoint or nearest point approximation is not a
+   proof of a global clearance or an anatomical minimum.
+4. **Edit one fixed source.** For a low-cage intervention, propagate the
+   control influence through the same subdivision stencil and actual
+   triangle barycentrics. Protect the appropriate previously established
+   nonorbital boundaries and attachment IDs for that local edit; check
+   mirrored ordering rather than assuming it. Preserve high-detail
+   correspondence, test every registered view without changing camera
+   or hiding a component to pass.
+5. **Measure shape as well as visibility.** Compare both sides from front,
+   oblique, profile and rear-oblique directions. Report visible optical
+   ID area at both declared segmentation thresholds, bounding boxes,
+   full-frame standard captures and consistent source crops. Treat the
+   inner/outer eye corners, iris center and temporal white wedge as
+   distinct observations; exposed pixel count alone is not anatomical
+   width. Inspect forehead/temple silhouette, reverse-shell lines and
+   actual lash/head contacts, both with hair and without.
+6. **Test actual expression sequences and global geometry.** Sample full
+   blink from open through closed and reopening, using at least 19
+   discrete weights for initial eye-specific diagnostics, both sides,
+   and actual AnimationMixer controls. Include actual keyframe/extremal
+   states, coupled expressions and densely sample around closest
+   approaches or discontinuities. These samples do not certify a
+   continuous sweep. In a closed physical globe design, verify actual
+   closed topology, winding and positive volume; separately check
+   lid/globe, lash/its lid, and neighboring head skin against every
+   eye primitive. Report true corneal residual pixels including
+   full closure, and added/removed real triangle intersection IDs
+   relative to baseline even if total does not change. Keep intended
+   root/inserted contacts explicit. Use the existing [strict crossing
+   gate](../../../base/qa/triangle-crossings.md) on actual common-space
+   posed arrays; test coplanar overlaps, near-clearance, and swept
+   contacts separately when relevant.
+
+A real local correction can improve several frontal/rear visibility
+metrics and still create a source-visible oblique mismatch, a closed-eye
+light leak or new lash-to-head intersections outside the original test
+region. Reject that candidate instead of using a smaller visible-ID area
+or a group-local zero count as the whole-model approval. Retain the
+previous accepted source and document the measured trade-off.
+
 ## Hair and other layered strips
 
 Work from a fitted bare support. Define the cap boundary, part and exposed ears. Fit the close underlayer before broad outer masses, then add fringe, side pieces, rear overlaps and small accents as the design requires. Apply the same approach to feathers, overlapping leaves or plated skirts using their own attachment surfaces.
