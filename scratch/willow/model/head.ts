@@ -10,6 +10,7 @@ import topology from '../profile/head-cage-topology.json';
 import seatVertices from '../profile/head-seat-vertices.json';
 import seatTopology from '../profile/head-seat-topology.json';
 import {willow} from '../profile/wardrobe';
+import {physicalExpressionHead} from './expression';
 
 const TAU=Math.PI*2;
 const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
@@ -39,7 +40,7 @@ function patch(name:string,nu:number,nv:number,fn:(u:number,v:number)=>T.Vector3
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setIndex(idx);g.computeVertexNormals();return mesh(name,g,color,basic);
 }
 export async function buildHeadStudy(level=2,optics=true){
- const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,g=neutralHead(level),skin=mesh('Explicit low polygon head',g,P.skin);root.add(skin);
+ const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,g=neutralHead(level),expression=physicalExpressionHead(level),skin=mesh('Explicit low polygon head',expression.geometry,P.skin);root.add(skin,...expression.cavity);
  const closedSample=projectedSampler(neutralHead(level,false));
  const sample=projectedSampler(g),depth=(x:number,y:number)=>sample(x,y)??closedSample(x,y)??.07;
  const seat=(x:number,y:number)=>closedSample(x,y)??.07;
@@ -111,7 +112,6 @@ export async function buildHeadStudy(level=2,optics=true){
    for(const [i,z] of [.065,.069].entries())root.add(surfaceStroke('Outer lash '+s+i,[[sx(z-.004),ey+.006,.0018],[sx(z),ey+.008,.0014],[sx(z+.004),ey+.010,.0006],[sx(z+.007),ey+.012,.0001]],(x,y)=>depth(x,y)+.0008,0x30292a,.0013,16));
    root.add(surfaceStroke('Warm eyebrow '+s,[[sx(.025),1.604,.00045],[sx(.043),1.618,.0010],[sx(.061),1.617,.0010],[sx(.070),1.609,.0003]],depth,0x9e876c,.0011,32));
  }
- root.add(surfaceStroke('Small smiling mouth',[[-.012,1.516,.0002],[-.004,1.511,.00075], [.004,1.511,.00075],[.012,1.516,.0002]],depth,0x9e6854,.0014,28));
  root.add(surfaceStroke('Tiny nose shade',[[.001,1.545,.0002],[.003,1.543,.0006],[.002,1.541,.0007],[.001,1.541,.0002]],depth,0x99756a,.0011,20));
  return root;
 }

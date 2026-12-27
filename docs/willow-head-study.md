@@ -87,3 +87,58 @@ A visibly observed outer rear contour in the original film at 0.10 s is stored a
 - Exact selected R34 ordinary GLB: **15,826,000 bytes** SHA256 `0fcbd2759f2726ae505e70f11f38cda92b527f9f87e662bb2f98468d8402aed6`; independent import verifies 216 skinned meshes, 198 bones, 20 actual hair volumes, the same 12,039-vertex/23,808-triangle face and two authored eye apertures, no invalid normals. All 21 head/hair solids × four real pose samples = 84 individual strict self-crossings checks pass. Ten actual whole-pose samples yield zero anterior-face/hair and zero hair/apparel strict crossings; raw head/hair totals 2,252–2,254 are retained.
 - Standing all 190 distinct physical hair pair diagnostics: raw14,163, both-root8,271, one-root765, both-free5,127, outward angular free candidates415. Relative R28 14,161/8,270/766/5,125/415: no new intersecting component pair (58 remain), outward count exactly unchanged; +2 raw/free within established component pairs (inner layer3/4 +2, undercurtain/side long +2, side long/curtain6 −2), not claimed a total crossing reduction. Relative R33 it eliminates two free crossings and restores the unchanged near-front curl. No exceptions removed.
 - Fixed one-view diagnostic mean absolute horizontal difference **21.827 → 18.090 pixels** (approximately 17.1% reduction); final 12 observed lower rows 26.167 → 18.083px. This is not IoU or exact 360-degree fit. Real two front tips move 32.767/14.885 mm independently relative to Head and settle at 4.8s around .000003 mm; rear peak remains 200.277 mm; garment/body/face source geometry untouched. Real nine camera angles and 8 turn/settle timestamps from the ordinary GLB were rendered. The observed source's larger free return curl, moving rear silhouette and expressive face remain distinct artistic objectives. Do not trade away layer and garment gates to simply improve this one-view contour.
+
+### R35c — the physical neutral-to-joyful mouth
+
+Observed primary film at 0.10 s (near-oblique, tiny neutral mouth), 7.00 s
+(front, joyful open mouth), and 11.00 s (close joyful). The video is external
+reference media, not repository content; the actual source/model visual boards
+are private review evidence. The source camera is not reconstructed, and
+these are expressions and approximate view matches rather than a calibrated
+whole-face likeness score. The earlier small curve on a closed skin has been
+replaced by a real third facial aperture, not a texture/plane toggle.
+
+- `python tools/willow/cage-mouth-expression.py` reconstructs the authored
+  810-vertex / 755-face low cage from the preceding immutable anatomical
+  cage. Two concentric mouth edge-flow bands terminate in an 18-point
+  anatomical aperture. Neutral and Joy are explicit vertex arrays sharing
+  the exact same connectivity; conventional two-level Catmull–Clark yields
+  a 12,362-vertex, 24,384-triangle face with a 72-point mouth boundary.
+  Ear, eye and portrait features still use R34 data. Hair instead samples
+  the frozen preceding anatomical surface so its actual 3D pose is unchanged.
+- `scratch/willow/model/expression.ts` attaches a continuous material-
+  partitioned physical cavity: a thin dark lip rim, pink inner lining,
+  and a narrow upper tooth band. The actual subdivided edge is the anchor.
+  The neutral slit is deliberately nondegenerate; compared with neutral
+  the actual headed/skinned lip width goes from 17.464 to 61.705 mm and
+  height from 3.522 to 40.367 mm (the open aspect is 1.529). The earlier
+  R35b open aspect was 2.005, visibly too flat relative to the reference.
+- The role-specific head binder preserves each endpoint's vertex correspondence
+  and applies physical head scale before recalculating its endpoint normals.
+  The ordinary standard GLB includes the new named `Joy` morph on four
+  primitives and the `Joyful smile` animation clip, independently composable
+  with the previously exported body/cloth motion. The standalone browser
+  study provides a smile slider using the same 3D target.
+- `npm run expression:verify` freshly exports the ordinary asset, uses
+  standard Three.GLTFLoader to seek the actual animation and evaluate
+  nine true weights (0 to 1 in steps of 0.125), and checks the real vertices
+  and indices. All ten within-/cross-primitive strict non-coplanar categories
+  pass at every sampled weight; entire head at 0/0.5/1, mouth ROI against
+  all head triangles at other weights. Both physical material seams measure
+  zero separation in the tested posed coordinates. Minimum actual doubled
+  triangle area 4.8198e-8 m². Full Joy combined with greet and actual moving
+  cloth turns at 0.85 and 1.20s shows zero exact mouth-region vs 20 physical
+  hair entities. These are sampled checks, not continuous-path proofs or
+  clearance guarantees at arbitrary simultaneous poses.
+- `python tools/willow/compare-expression-baseline.py R34.glb dist/willow-wardrobe.glb`
+  verifies every previously shared primitive. All 214 other common meshes'
+  actual POSITION/NORMAL/TEXCOORD/index/JOINTS/WEIGHTS bytes and all five
+  previous animation sampler values are unchanged. Only the face's intentional
+  topology revision and old mouth stroke replacement differ; eyes, actual
+  hair, garment geometry, rig and body animations are retained.
+
+The final standard GLB (SHA-256 daccd86d3da647764f84a26d53485a924d73211da6fadc311bc42cfdd60af65f, 16,199,908 bytes) was rebuilt byte-identically. The complete prior neutral hair gate still passes: ten actual visible-face/apparel contact samples zero, unchanged 2,252–2,254 raw existing scalp-region contacts, all 84 head/hair physical-solid posed self checks zero. The actual standalone browser slider changed 760 RGBA pixels for neutral→Joy in the tested front view (zero page errors or network calls).
+
+The physical mouth is not yet a complete facial-expression system. The
+source's more vertical eye openings and iris, natural eyelid closure and
+softer lower face are subsequent independent geometry iterations.

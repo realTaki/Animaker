@@ -14,7 +14,7 @@ function semanticInk(mesh:T.Mesh){
  const n=mesh.name.replaceAll('_',' ');
  // Fine ink is already geometry. Give its host the same ID to avoid making
  // eyelashes, iris gleams, stitch and painted hair grooves into black bands.
- if(/Explicit low polygon head|Shoulders and nape|Bare leg|Hands - articulated|Auricle|Inner ear|White of eye|Iris|Pupil|Lower eye light|Upper specular|Physical eyelid|Swept outer eyeliner|Upper lid fold|Outer lash|Warm eyebrow|Small smiling mouth|Tiny nose shade/.test(n))return 'skin and facial drawing';
+ if(/Explicit low polygon head|Shoulders and nape|Bare leg|Hands - articulated|Auricle|Inner ear|White of eye|Iris|Pupil|Lower eye light|Upper specular|Physical eyelid|Swept outer eyeliner|Upper lid fold|Outer lash|Warm eyebrow|Small smiling mouth|Mouth inner lip|Mouth pink cavity|Mouth upper tooth band|Tiny nose shade/.test(n))return 'skin and facial drawing';
  // The source's continuous blonde mass should not advertise every
  // overlapping construction root as a closed ink island. Existing physical
  // ruled strand strokes and real depth discontinuities separate the ends.

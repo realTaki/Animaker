@@ -8,6 +8,7 @@ import { makeWillow } from '../../scratch/willow/model/character';
 import { wardrobePoser, wardrobePoses } from '../../scratch/willow/pose/poser';
 import { writeFile } from 'node:fs/promises';
 import {GLTFExporter} from 'three/addons/exporters/GLTFExporter.js';
+import {JOY,setWillowJoy} from '../../scratch/willow/model/expression';
 const original=await makeWillow(),{root,rig}=original,pose=wardrobePoser(rig);
 const baking=process.argv.includes('--willow-export')?wardrobeMotion(root,rig):undefined;
 if(process.argv.includes('--willow-test')){await profileCheck(original);await motionCheck();}
@@ -53,12 +54,16 @@ if(process.argv.includes('--willow-export')){
   ...rig.joints.map((b,i)=>new T.QuaternionKeyframeTrack(b.name+'.quaternion',timeline,samples[i])),
   new T.QuaternionKeyframeTrack(root.uuid+'.quaternion',timeline,worldTurns),
   new T.VectorKeyframeTrack(root.uuid+'.position',timeline,worldMoves)]);
- clips.push(clip);root.position.set(0,0,0);root.quaternion.identity();pose('standing');
+ clips.push(clip);
+ const face=meshes.filter(m=>m.morphTargetDictionary&&JOY in m.morphTargetDictionary);
+ assert.equal(face.length,4,'Expected connected face + physical lip, cavity and upper tooth band');
+ clips.push(new T.AnimationClip('Joyful smile',3,face.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[Joy]',[0,.6,1.5,2.4,3],[0,0,1,1,0]))));
+ setWillowJoy(root,0);root.position.set(0,0,0);root.quaternion.identity();pose('standing');
  class Reader{result:any;onloadend:any;readAsArrayBuffer(b:Blob){b.arrayBuffer().then(a=>{this.result=a;this.onloadend?.()})}}
  Object.defineProperty(globalThis,'FileReader',{value:Reader,configurable:true});
  const b=Buffer.from(await new GLTFExporter().parseAsync(root,{binary:true,animations:clips}) as ArrayBuffer);
  assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
- const h=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.equal(h.animations.length,wardrobePoses.length+1);
+ const h=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.equal(h.animations.length,wardrobePoses.length+2);
  const motion=h.animations.find(a=>a.name==='Cloth turn and rest');assert(motion&&motion.channels.length>=rig.joints.length+2);assert(h.skins.length>=1);assert(h.meshes.length>=meshes.length);assert(h.meshes.every(m=>m.primitives.every(p=>p.attributes.COLOR_0===undefined)));
  await writeFile('dist/willow-wardrobe.glb',b);console.log('Validated GLB',b.length,'bytes,',h.animations.length,'pose clips');
 }

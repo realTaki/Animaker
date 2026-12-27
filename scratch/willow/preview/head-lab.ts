@@ -1,7 +1,8 @@
 import * as T from 'three';
-import {buildHeadStudy,neutralHead} from '../model/head';
-import cageVertices from '../profile/head-cage-vertices.json';
-import cageTopology from '../profile/head-cage-topology.json';
+import {buildHeadStudy} from '../model/head';
+import {physicalExpressionHead,setWillowJoy} from '../model/expression';
+import cageTopology from '../profile/head-expression-cage.json';
+const cageVertices=cageTopology.neutral;
 import {buildHair} from '../model/hair';
 import {penPass,illustratedFill} from '../../../base/drawing/illustration';
 async function main(){
@@ -12,7 +13,7 @@ async function main(){
  head.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial)o.material=illustratedFill(o.material.color,o.name.includes('crown')||o.name.includes('lock')||o.name.includes('fringe')||o.name.includes('solid')?[.91,.88,.80]:[.93,.89,.88]);});
  scene.add(new T.HemisphereLight(0xffffff,0xe6ccd0,2.0));const lamp=new T.DirectionalLight(0xffffff,1.0);lamp.position.set(2,4,3);scene.add(lamp);
  const cage=new T.Group();
- const cageBody=new T.Mesh(neutralHead(0,true),new T.MeshBasicMaterial({color:0xffdec4,side:T.DoubleSide}));cage.add(cageBody);
+ const cageBody=new T.Mesh(physicalExpressionHead(0).geometry,new T.MeshBasicMaterial({color:0xffdec4,side:T.DoubleSide}));cage.add(cageBody);
  const segments:number[]=[],seen=new Set<string>();for(const f of cageTopology.faces)for(let i=0;i<f.length;i++){
   const a=f[i],b=f[(i+1)%f.length],key=[a,b].sort((a,b)=>a-b).join(',');if(seen.has(key))continue;seen.add(key);
   segments.push(...cageVertices[a],...cageVertices[b]);
@@ -20,7 +21,7 @@ async function main(){
  const cageLines=new T.BufferGeometry();cageLines.setAttribute('position',new T.Float32BufferAttribute(segments,3));
  const wire=new T.LineSegments(cageLines,new T.LineBasicMaterial({color:0x51413e,depthTest:true,depthWrite:false}));cage.add(wire);
  cage.visible=false;scene.add(head,cage);const ink=penPass(r,scene,cam);ink.size(720,720);
- const cap=(yaw:number,pitch=0,withHair=false,withCage=false)=>{hair.visible=withHair;head.visible=!withCage;cage.visible=withCage;const y=yaw*Math.PI/180,p=pitch*Math.PI/180;const target=new T.Vector3(0,withHair?1.445:1.575,-.005);const span=withHair?.43:.22;cam.left=cam.bottom=-span;cam.right=cam.top=span;cam.position.copy(target).add(new T.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)).multiplyScalar(2));cam.lookAt(target);cam.updateProjectionMatrix();ink.render();return r.domElement.toDataURL('image/png')};
+ const cap=(yaw:number,pitch=0,withHair=false,withCage=false,joy=0)=>{setWillowJoy(head,joy);hair.visible=withHair;head.visible=!withCage;cage.visible=withCage;const y=yaw*Math.PI/180,p=pitch*Math.PI/180;const target=new T.Vector3(0,withHair?1.445:1.575,-.005);const span=withHair?.43:.22;cam.left=cam.bottom=-span;cam.right=cam.top=span;cam.position.copy(target).add(new T.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)).multiplyScalar(2));cam.lookAt(target);cam.updateProjectionMatrix();ink.render();return r.domElement.toDataURL('image/png')};
  (window as any).headLab={cap};cap(0);
 }
 main().catch(e=>{console.error(e);throw e});

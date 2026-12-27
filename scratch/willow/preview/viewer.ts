@@ -4,6 +4,7 @@ import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {makeWillow} from '../model/character';
 import {wardrobePoser,type Pose} from '../pose/poser';
 import {wardrobeMotion,demoDuration} from '../motion/demo';
+import {setWillowJoy} from '../model/expression';
 async function studio(){
  const canvas=document.querySelector('canvas')!,r=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  r.setClearColor(0xffffff,0);r.setPixelRatio(1);const scene=new T.Scene();
@@ -19,6 +20,7 @@ async function studio(){
  const sin=Math.sin,cos=Math.cos;
  size();view(0);orbit.addEventListener('change',render);
  window.addEventListener('resize',()=>{size();render()});
+ const smile=document.querySelector<HTMLInputElement>('#smile')!;smile.oninput=()=>{setWillowJoy(root,+smile.value);render()};
  const sel=document.querySelector('select')!,play=document.querySelector<HTMLButtonElement>('#play')!,time=document.querySelector<HTMLInputElement>('#time')!,air=document.querySelector<HTMLInputElement>('#wind')!;
  let anim=0,start=0,playing=false,moving=false;
  const stop=()=>{playing=false;cancelAnimationFrame(anim);play.textContent='Play cloth study'};
