@@ -14,7 +14,7 @@ Replace bracketed inputs with the asset specifics. A brief is not proof of acqui
 
 ## 3 · Propose edge flow; construct the actual topology
 
-> Draw proposed low-poly flow on neutral front, three-quarter and profile guides, marking openings, bends and feature lines. This is a proposal, not a wireframe of a real mesh. Author the actual cage with stable semantic boundaries. For a prop identify hard edges, thickness, recesses, joints and seams. For a character identify lid/lip openings, ear cartilage, jaw and folds; route loops around moving apertures. Expose the real mesh IDs, adjacent faces, sections and coarse neutral turn. Mark what remains inferred.
+> Draw proposed low-poly flow on neutral front, three-quarter and profile guides, marking openings, bends and feature lines. This is a proposal, not a wireframe of a real mesh. Author the actual cage with stable semantic boundaries. For a prop identify hard edges, thickness, recesses, joints and seams. For a character identify lid/lip openings, ear cartilage, jaw and folds; route loops around moving apertures. Expose the real mesh IDs, adjacent faces, sections and coarse neutral turn. Mark what remains inferred. Set the [exported triangle budget](checkpoints.md#triangle-budget-and-density-gate), overlay actual low-cage wire in locked cameras, and stop before refinement if the [whole-form artistic gate](checkpoints.md#whole-form-artistic-gate) fails.
 
 ## 4 · Sculpt → overlay → decide, every round
 
@@ -34,11 +34,11 @@ Use the relevant brief with [the capture and acceptance protocol](checkpoints.md
 
 ### Face before and after subdivision
 
-> At [views] show the bare block, connected low-poly face without optical parts, and evaluated level [n] under identical lighting. Walk upper/lower lid and lip cycles by ID. Show the bridge, nose base, corner redirects, ear return and jaw sections. Check for buried fill and pinching. Add optical components, then lashes, folds, brows, mouth and ear marks separately. Compare neutral/half/closed blink on each side and jaw plus smile with ink off and on. Report the worst aperture or profile change after refinement.
+> At [views] show the bare block, connected low-poly face without optical parts, and evaluated level [n] under identical lighting. Walk upper/lower lid and lip cycles by ID. Show the bridge, nose base, corner redirects, ear return and jaw sections. Check for buried fill and pinching. Add optical components, then lashes, folds, brows, mouth and ear marks separately. Compare neutral/half/closed blink on each side and jaw plus smile with ink off and on. Report the worst aperture or profile change after refinement. Use the [triangle budget](checkpoints.md#triangle-budget-and-density-gate) and registered actual low-cage wire from the first bare block; stop detailing until the [whole-form gate](checkpoints.md#whole-form-artistic-gate) passes.
 
 ### Locks, feathers or overlapping plates
 
-> On [support], assign an ID to every designed element. Give each a root footprint, local direction, paired rails, width/depth and roll samples, end treatment, crossing neighbors, visibility and confidence. Render the cap alone, each layer alone and cumulatively, then the assembly with each ID isolatable. Show root/middle/tip sections and profile/back views. Report which ends were measured, inferred or intentionally open. Test attachment, gap changes, reversed normals and collisions through [motion]. No camera corrections during the geometry check.
+> On [support], assign an ID to every designed element. Give each a root footprint, local direction, paired rails, width/depth and roll samples, end treatment, crossing neighbors, visibility and confidence. Render the cap alone, each layer alone and cumulatively, then the assembly with each ID isolatable. Show root/middle/tip sections and profile/back views. Report which ends were measured, inferred or intentionally open. Test attachment, gap changes, reversed normals and collisions through [motion]. No camera corrections during the geometry check. For hair, start only after the [bare-head whole-form gate](checkpoints.md#whole-form-artistic-gate). When the opt-in [flat-backed tapered lock](../../../base/neutral-study/tapered-lock.md) suits the design, its closed single-tip topology budgets 2 × positive stations × section edges export triangles per lock; verify the actual GLB rather than generalizing this formula to other meshes.
 
 ### Body, contact and finish
 
