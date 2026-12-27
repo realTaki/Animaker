@@ -1,3 +1,4 @@
+import {refineFringeFlow} from './fringe-flow-sculpt.mjs';
 import * as T from 'three';
 import guides from './layered-hair-guides.json' with {type:'json'};
 import {garmentBackSampler,separateContactingTail} from './garment-clearance.mjs';
@@ -143,7 +144,8 @@ function crownGlints(q,d,ordinal){
  const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
  m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
 }
-export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null,sideHeadGeometry=null}={}){
+export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true,fringeStudy=null,garmentRoot=null,poseHeads=null,sideHeadGeometry=null,fringeFlow=null}={}){
+ if(fringeFlow&&fringeStudy!=='observed67')throw Error('Fringe flow refinement requires the frozen observed67 hair');
  if(repair&&!headGeometry)headGeometry=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false}).root.children.find(o=>o.name==='head').geometry;
  const front=repair?projectedSampler(headGeometry):null;let poseFront=null;
  if(['observed47','observed48','observed51','observed52','observed53','observed54','observed55','observed56','observed57','observed65' ,'observed67'].includes(fringeStudy)&&repair){
@@ -175,6 +177,7 @@ export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sha
   if(['observed56','observed57','observed65' ,'observed67'].includes(fringeStudy)&&['principal sweep','central thin blade'].includes(r.name))d.vertices=flattenFringeSections(d,fringeStudy!=='observed56');
   if(['observed65' ,'observed67'].includes(fringeStudy)&&/^rear mantle lock (0|9)$/.test(r.name)){const sign=r.name.endsWith('0')?1:-1,skin=projectedSampler(sideHeadGeometry??garmentRoot?.children.find(o=>o.name==='head'||o.userData.semanticName==='head')?.geometry??headGeometry,[2,1,0],sign);d.vertices=drawRearSideCurtain(d,sign,skin);}
   if(fringeStudy==='observed67'&&['slim returning fork','splayed far fringe','last right narrow wisp'].includes(r.name))d.vertices=refineFringeForm(d,r.name);
+  if(fringeFlow)d.vertices=refineFringeFlow(d,r.name,fringeFlow);
   if(['observed48','observed51','observed52','observed53','observed54','observed55','observed56','observed57','observed65' ,'observed67'].includes(fringeStudy)&&r.name==='rose central fine return')d.vertices=d.vertices.map(tuckRoseRoot);
   let signed=0;const ix=d.indices||d.faces.flatMap(f=>f.slice(1,-1).flatMap((_,k)=>[f[0],f[k+1],f[k+2]]));for(let k=0;k<ix.length;k+=3)signed+=new T.Vector3(...d.vertices[ix[k]]).dot(new T.Vector3(...d.vertices[ix[k+1]]).cross(new T.Vector3(...d.vertices[ix[k+2]])))
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
