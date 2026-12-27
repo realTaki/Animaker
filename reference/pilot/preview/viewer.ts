@@ -1,3 +1,6 @@
+import {paintEarMaterial} from '../drawing/ear-paint';
+import {bindNape,napeProgram} from '../drawing/nape-field';
+import {combinedPilotHead} from '../model/editable-head';
 import {bindRigidPart} from "../../../base/model/rigid-part";
 import {pilotFixedEyes,pilotFaceSkin} from "../model/fixed-optics";
 import { makeContourGuide, type ContourGuide } from "../../../base/drawing/face-shape";
@@ -28,7 +31,7 @@ async function start() {
     scene.add(key, new T.HemisphereLight(0xf5f5ff, 0x807c8b, 1.2));
     // A repeatable, undistorted orthographic measurement camera independent of viewport.
 
-    const query=new URLSearchParams(location.search),study=query.has("plate"),bustStudy=study&&query.has("bust");
+    const query=new URLSearchParams(location.search),editable=query.has("cage"),study=query.has("plate"),bustStudy=study&&query.has("bust");
     const ar=innerWidth/innerHeight, span=bustStudy?.81:0.340;
     const camera = study ? new T.OrthographicCamera(-span*ar/2,span*ar/2,span/2,-span/2,0.01,100) : new T.PerspectiveCamera(28,ar,0.01,100);
     const orbit = new OrbitControls(camera, renderer.domElement);
@@ -64,7 +67,7 @@ async function start() {
         for(const i of changed)a.array[i]=rest[i]+q*delta[i];a.needsUpdate=true;}};
     }
     function geometryMode(n:number){orbitControl=n===2?2:n===1?1:0;painted.face.staticStudy.value=orbitControl;
-      if(n===2&&!eyeStudy){eyeStudy=pilotFixedEyes();socket=eyeStudy.carve(surface,pilotFaceSkin);applyLip=prepareLip(socket);// Authoring positions are inverse-bind coordinates. Parenting on
+      if(n===2&&!eyeStudy){eyeStudy=pilotFixedEyes();const physical=eyeStudy.carve(surface,pilotFaceSkin);socket=editable?combinedPilotHead(physical):physical;if(editable)bindNape(socket,true);applyLip=prepareLip(socket);// Authoring positions are inverse-bind coordinates. Parenting on
        // the currently scaled skull with attach() would cancel the character's
        // 1.12 head scale, shifting the globes down and under the real sockets.
        bindRigidPart(eyeStudy.group,mesh,painted.parts.head as T.Bone);}
@@ -75,7 +78,8 @@ async function start() {
     function headLayer(uncovered:boolean){
        if(tc&&tu&&bare!==uncovered){for(let i=0;i<tc.count;i++)tc.setW(i,uncovered?tu.getX(i):td[i]);tc.needsUpdate=true;}
        if(neutralTone&&bare!==uncovered){for(let i=0;i<colors.count;i++)colors.setW(i,uncovered?neutralTone.getX(i):dressedTone[i]);colors.needsUpdate=true;}
-       if(socket&&socket!==surface){const dst=socket.getAttribute("color"),raw=socket.getAttribute("skinToneUncovered");
+       if(socket?.userData.editablePreview){const dst=socket.getAttribute('color'),raw=socket.getAttribute('skinToneUncovered');if(!socket.userData.dressed)socket.userData.dressed=Float32Array.from({length:dst.count},(_,i)=>dst.getW(i));for(let i=0;i<dst.count;i++)dst.setW(i,uncovered&&raw?raw.getX(i):socket.userData.dressed[i]);dst.needsUpdate=true;}
+       else if(socket&&socket!==surface){const dst=socket.getAttribute("color"),raw=socket.getAttribute("skinToneUncovered");
           for(let i=0;i<dst.count;i++){if(i<colors.count)dst.setW(i,colors.getW(i));else if(uncovered&&raw)dst.setW(i,raw.getX(i));}dst.needsUpdate=true;}
        bare=uncovered;painted.parts.hair.visible=painted.hairOutline.visible=groomVisible&&!bare;
        if(painted.parts.undercoat)painted.parts.undercoat.visible=!bare;
@@ -83,6 +87,7 @@ async function start() {
        painted.draw.uFringeShade.value=bare?0:probedShade;
     }
 
+    if(editable){geometryMode(2);bindNape(surface,true);paintEarMaterial(mesh.material as T.ShaderMaterial);napeProgram(mesh.material as T.ShaderMaterial);if(torso){bindNape(torso.geometry,false);napeProgram(torso.material as T.ShaderMaterial);}}
     let contour: ReturnType<typeof makeContourGuide> | null = null;
     const inkSkin = mesh.material;
     // Recompute actual geometric normals, without the authored anime lighting normals.

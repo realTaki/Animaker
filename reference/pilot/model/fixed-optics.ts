@@ -19,7 +19,7 @@ export function pilotFixedEyes(){
  const cache=new Map<string,number>();
  const front=(x:number,y:number)=>{const key=x.toFixed(7)+":"+y.toFixed(7),known=cache.get(key);if(known!==undefined)return known;let lo=.02,hi=.14;for(let k=0;k<19;k++){const mid=(lo+hi)/2;if(skull(x,y,mid)>0)hi=mid;else lo=mid;}const h=(lo+hi)/2;cache.set(key,h);return h;};
  const plane=orbitalPlane({...fit,eyeY:fit.eyeY+LIFT,depthJoin:fit.depthJoin as [number,number]});
- const a=fit.aperture,eye=makeFixedEyeStudy({...a,loops:opticLoops,innerY:a.innerY+LIFT,outerY:a.outerY+LIFT,irisY:a.irisY+LIFT,pigment:fit.pigment,socketSeat:fit.seat,art:{...rim.front,floor:a.floor+LIFT,ceiling:a.ceiling+LIFT}},front,plane);
+ const a=fit.aperture,eye=makeFixedEyeStudy({...a,loops:opticLoops,innerY:a.innerY+LIFT,outerY:a.outerY+LIFT,irisY:a.irisY+LIFT,pigment:fit.pigment,irisBrush:fit.irisBrush,socketSeat:fit.seat,art:{...rim.front,floor:a.floor+LIFT,ceiling:a.ceiling+LIFT}},front,plane);
  const flare=lateralOrbit({...fit.lateral,eyeY:fit.eyeY+LIFT});
  function roll(g:BufferGeometry,accept?:(i:number,g:BufferGeometry)=>boolean){for(const a of [g.getAttribute('position'),...(g.morphAttributes.position??[])]){
   for(let i=0;i<a.count;i++)if(!accept||accept(i,g))a.setX(i,flare(a.getX(i),a.getY(i),a.getZ(i)));a.needsUpdate=true;}g.computeVertexNormals();g.computeBoundingSphere();}

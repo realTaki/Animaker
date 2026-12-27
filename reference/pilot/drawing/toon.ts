@@ -1,3 +1,4 @@
+import {toonVertex,toonFragment} from '../../../base/drawing/toon-program';
 import {makeInkStrokes} from "../../../base/drawing/ink-strokes";
 import strokePoses from "../profile/pilot-ink-strokes.json";
 import boundaryGrid from "../profile/pilot-hair-boundary.json";
@@ -132,32 +133,7 @@ const FIT_BEND=`float leafID=floor(uv.x/100.);float orientedID=uTurnBasis.x>=0.?
 function lit(): Light { return { ...lightUniforms(), uAura: { value: new Color(0, 0, 0) }, uKey: light.uKey, uKeyTint: light.uKeyTint, uAir: light.uAir, uDusk: light.uDusk }; }
 
 /** `bend` is GLSL that may still move `at`. */
-const vertex = (head: string, bend: string): string => `
-#include <common>
-${skinHeader}
-#include <lights_pars_begin>
-#include <shadowmap_pars_vertex>
-${LAMPS}
-varying vec4 vPaint;
-varying vec2 vArt;
-varying vec3 vN;
-varying vec3 vWorld;
-varying vec3 vLamp;
-${head}
-void main() {
-    vPaint = color; vArt = uv;
-    ${prepareVertex}
-    vec4 at = modelMatrix * vec4(${positionExpr}, 1.0);
-    ${bend}
-    vWorld = at.xyz;
-    vN = normalize((modelMatrix * vec4(${normalExpr}, 0.0)).xyz);
-    vec3 transformedNormal = normalize((viewMatrix * vec4(vN, 0.0)).xyz);
-    vec4 mvPosition = viewMatrix * at;
-    vLamp = lamplight(mvPosition.xyz, transformedNormal);
-    gl_Position = projectionMatrix * mvPosition;
-    ${shadowPosition}
-    #include <shadowmap_vertex>
-}`;
+const vertex = toonVertex;
 
 /**
  * A part's own drawing. `paint` is GLSL with two functions, both in linear light:
@@ -223,79 +199,9 @@ vec3 finish(vec3 c, vec3 base, float kind, float lit, vec3 n, vec3 v) {
     });
 }
 
-function fragment(paint: string,faceIDs=false,groomIDs=false): string {
-    return `
-#include <common>
-#include <lights_pars_begin>
-#include <shadowmap_pars_fragment>
-#include <shadowmask_pars_fragment>
-uniform vec3 uAura;
-uniform vec3 uKey;
-uniform vec3 uKeyTint;
-uniform vec3 uAir;
-uniform vec3 uDusk;
-varying vec4 vPaint;
-varying vec2 vArt;
-varying vec3 vN;
-varying vec3 vWorld;
-varying vec3 vLamp;
-/** How far a spot may shine past the limit below: the whites of her eyes a little, the lights in them a lot. */
-float gBright;
-${groomIDs?'uniform float uGroomID;':''}
-${paint}
-void main() {
-    ${groomIDs?"if(uGroomID>2.5){gl_FragColor=vec4(clamp(floor(vArt.x/100.)/8.,0.,1.),mod(floor(vArt.x/10.),5.)/5.,clamp((vArt.y-1.40)*2.,0.,1.),1.);return;}if(uGroomID>1.5){float z=clamp(fract(-(viewMatrix*vec4(vWorld,1.)).z)*65535.,0.,65534.);gl_FragColor=vec4(floor(z/256.)/255.,mod(floor(z),256.)/255.,0.,1.);return;}if(uGroomID>.5){gl_FragColor=vec4((mod(floor(vArt.x/10.),10.)+.5)/10.,(mod(vArt.x,10.)-3.)/4.,(vArt.y-1.45)*4.,1.);return;}":""}
-    float code = clamp(vPaint.a, 0.0, 0.999) * 4.0, kind = floor(code), open = code - kind;
-    float skin = step(kind, 0.5), gear = step(1.5, kind) * step(kind, 2.5), hair = step(2.5, kind), cloth = 1.0 - skin - gear - hair;
-    float drawn;
-    gBright = 0.0;
-    vec3 paint = decorate(vPaint.rgb, kind, drawn), n = normalize(vN), v = normalize(cameraPosition - vWorld);
-    // One tone of shade. The world's shadows join it instead of darkening it twice.
-    float turned = dot(n, uKey) * 0.5 + 0.5 + (open - 0.5) * mix(0.9, 0.45, cloth);
-    // Where things lie close together the model is painted less open (\`models/shade.ts\`): that shade stays, whichever way the light falls.
-    float deep = smoothstep(0.50, 0.08, open);
-    float lit = smoothstep(mix(0.47, 0.495, cloth), mix(0.57, 0.525, cloth), turned) * mix(1.0, smoothstep(0.15, 0.85, getShadowMask()), mix(0.75, 0.90, cloth));
-    lit *= 1.0 - 0.75 * deep * cloth;
-    // White cloth is shaded in lavender, black things in deep blue.
-    float dark = smoothstep(0.30, 0.10, dot(paint, vec3(0.2126, 0.7152, 0.0722)));
-    // Her face, painted with the most open tone, is lit from wherever it is seen.
-    lit = mix(lit, max(lit, 0.92), skin * step(0.76, open));
-    vec3 shade = skin * vec3(0.93, 0.76, 0.73) + cloth * mix(vec3(0.640, 0.620, 0.780), vec3(0.50, 0.50, 0.62), dark) + gear * vec3(0.52, 0.52, 0.64) + hair * vec3(0.60, 0.60, 0.74);
-    // Painted eyes and lips stay clear when her face turns from the light.
-    shade = mix(shade, vec3(0.97, 0.93, 0.94), skin * drawn * 0.8);
-    // Shaded cloth is lighter where it faces the viewer and darker round the sides, so that it never goes flat.
-    shade *= mix(1.0, mix(0.90, 1.12, smoothstep(0.45, 0.90, dot(n, v))), cloth);
-    shade *= 0.92 + 0.12 * n.y;
-    vec3 c = paint * mix(shade, uKeyTint, lit) * mix(vec3(1.0), mix(vec3(1.14, 1.17, 1.19), vec3(1.24, 1.22, 1.24), step(0.76, open)), skin * (1.0 - 0.7 * drawn));
-    // Shade between things that touch: warm and faint on skin.
-    c *= mix(vec3(1.0), cloth * vec3(0.66, 0.64, 0.74) + skin * vec3(0.90, 0.80, 0.77) + gear * vec3(0.66, 0.66, 0.72) + hair * vec3(0.80, 0.80, 0.86), deep);
-    float facing = max(0.0, dot(n, v)), edge = smoothstep(0.60, 0.80, 1.0 - facing);
-    // A thin rim of light keeps black things clear of a dark room.
-    c += (paint * (0.10 + 0.30 * lit) + vec3(0.020, 0.024, 0.036) * dark) * edge * (1.0 - 0.80 * skin);
-    // Hard things catch a crisp band of light.
-    float shine = dot(n, normalize(v + uKey));
-    c += gear * (paint * 0.9 + 0.035) * smoothstep(0.90, 0.95, shine) * (0.35 + 0.65 * lit);
-    c = finish(c, paint, kind, lit, n, v);
-    // The room's own light. Her skin takes on less of it and stays warm.
-    vec3 air = mix(uDusk, uAir, lit);
-    c *= mix(air, mix(vec3(1.0), vec3(1.05, 1.0, 0.95) * dot(air, vec3(0.333)), 0.6), skin);
-    // Paint stays below the brightness where things start to glow (a bloom pass from 0.92 up).
-    float most = mix(0.87, 0.88, skin);
-    c *= most / max(most, dot(c, vec3(0.2126, 0.7152, 0.0722)));
-    // Coloured light tints white cloth; it never pushes it past white, where it would start to glow.
-    float ceiling_ = max(0.93, max(c.r, max(c.g, c.b)));
-    c += paint * vLamp * (0.22 + 0.75 * edge) + uAura * (0.30 + 0.70 * edge) * mix(vec3(1.0), paint, 0.5);
-    c *= min(1.0, ceiling_ / max(0.001, max(c.r, max(c.g, c.b))));
-    // No light may push her skin over that brightness.
-    c *= mix(1.0, 0.89 / max(0.89, dot(c, vec3(0.2126, 0.7152, 0.0722))), skin);
-    c *= 1.0 + gBright;
-    ${faceIDs?"if(uBrowProbe>3.5){gl_FragColor=vArt.x>200.&&vArt.x<400.&&vArt.y>1400.&&vArt.y<1580.?vec4(0.,1.,1.,1.):vec4(1.,0.,0.,1.);return;}if(uBrowProbe>2.5){float z=clamp(fract(-(viewMatrix*vec4(vWorld,1.)).z)*65535.,0.,65534.);gl_FragColor=vec4(floor(z/256.)/255.,mod(floor(z),256.)/255.,0.,1.);return;}if(uBrowProbe>1.5){gl_FragColor=vec4(clamp(.5+vArt.x/240.,0.,1.),clamp((vArt.y-1400.)/300.,0.,1.),clamp(.25+dot(vWorld-uMiddle,normalize(uAhead))/length(uAhead)/220.,0.,1.),1.);return;}if(uBrowProbe>.5){vec3 gn=normalize(cross(dFdx(vWorld),dFdy(vWorld)));vec3 a=normalize(uAcross),f=normalize(uAhead),u=normalize(cross(f,a));vec3 g=vec3(dot(gn,a),dot(gn,u),dot(gn,f));float l=clamp(.55+.42*dot(g,normalize(vec3(-.65,.42,.70))),0.,1.);gl_FragColor=vec4(vec3(l),1.);return;}if(uSemantic>.5){gl_FragColor=eyeIDs.y>.5?vec4(0.,0.,1.,1.):eyeIDs.x>.5?vec4(0.,1.,0.,1.):vec4(1.,0.,0.,1.);return;}":""}
-    gl_FragColor = vec4(c, 1.0);
-    #include <tonemapping_fragment>
-    #include <colorspace_fragment>
-}`;
+function fragment(paint:string,faceIDs=false,groomIDs=false){
+ return toonFragment(paint,{declarations:groomIDs?'uniform float uGroomID;':'',beforePaint:groomIDs?"if(uGroomID>2.5){gl_FragColor=vec4(clamp(floor(vArt.x/100.)/8.,0.,1.),mod(floor(vArt.x/10.),5.)/5.,clamp((vArt.y-1.40)*2.,0.,1.),1.);return;}if(uGroomID>1.5){float z=clamp(fract(-(viewMatrix*vec4(vWorld,1.)).z)*65535.,0.,65534.);gl_FragColor=vec4(floor(z/256.)/255.,mod(floor(z),256.)/255.,0.,1.);return;}if(uGroomID>.5){gl_FragColor=vec4((mod(floor(vArt.x/10.),10.)+.5)/10.,(mod(vArt.x,10.)-3.)/4.,(vArt.y-1.45)*4.,1.);return;}":"",beforeOutput:faceIDs?"if(uBrowProbe>3.5){gl_FragColor=vArt.x>200.&&vArt.x<400.&&vArt.y>1400.&&vArt.y<1580.?vec4(0.,1.,1.,1.):vec4(1.,0.,0.,1.);return;}if(uBrowProbe>2.5){float z=clamp(fract(-(viewMatrix*vec4(vWorld,1.)).z)*65535.,0.,65534.);gl_FragColor=vec4(floor(z/256.)/255.,mod(floor(z),256.)/255.,0.,1.);return;}if(uBrowProbe>1.5){gl_FragColor=vec4(clamp(.5+vArt.x/240.,0.,1.),clamp((vArt.y-1400.)/300.,0.,1.),clamp(.25+dot(vWorld-uMiddle,normalize(uAhead))/length(uAhead)/220.,0.,1.),1.);return;}if(uBrowProbe>.5){vec3 gn=normalize(cross(dFdx(vWorld),dFdy(vWorld)));vec3 a=normalize(uAcross),f=normalize(uAhead),u=normalize(cross(f,a));vec3 g=vec3(dot(gn,a),dot(gn,u),dot(gn,f));float l=clamp(.55+.42*dot(g,normalize(vec3(-.65,.42,.70))),0.,1.);gl_FragColor=vec4(vec3(l),1.);return;}if(uSemantic>.5){gl_FragColor=eyeIDs.y>.5?vec4(0.,0.,1.,1.):eyeIDs.x>.5?vec4(0.,1.,0.,1.):vec4(1.,0.,0.,1.);return;}":""});
 }
-
 /** The outline: the model's back, swollen a little and painted nearly black, warmer round skin. */
 const inkOf = (face: number, bend = "", outerRim=false) => new ShaderMaterial({
     uniforms: { ...(face>0.5?paired:bend?{...hairFitted.uniforms,...scalpBindings}:fitted.uniforms), uBrowRepair,uFrozenGeometry:rig.staticStudy,uPixel: light.uPixel, uTurned: TURNED, uSide: SIDE, uAhead: AHEAD, uMiddle: MIDDLE, uAcross: ACROSS, uFaceProjection: FACE_TURN, uFace: { value: face } }, side: BackSide, ...colorFlags,

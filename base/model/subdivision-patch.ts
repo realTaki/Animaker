@@ -1,13 +1,13 @@
 import type {Stamp} from './sculpt';
 export type PatchPoint=[number,number,number];
-export type Patch={vertices:PatchPoint[];faces:number[][];labels?:Record<string,number>};
+export type Patch={vertices:PatchPoint[];faces:number[][];labels?:Record<string,number>;regions?:string[];loops?:Record<string,number[][]>};
 const mean=(pts:PatchPoint[]):PatchPoint=>[0,1,2].map(k=>pts.reduce((a,p)=>a+p[k],0)/pts.length) as PatchPoint;
 /** Catmull-Clark on a local closed feature. Existing control IDs remain at the
  * beginning of every level; new face/edge IDs are appended deterministically.
  * Edit one character's source controls, not this evaluator. */
 export function subdividePatch(mesh:Patch,levels:number){
  if(!Number.isInteger(levels)||levels<0||levels>4)throw Error('Unsupported subdivision level');
- let vs=mesh.vertices.map(p=>[...p] as PatchPoint),faces=mesh.faces.map(f=>[...f]);const labels={...mesh.labels};
+ let vs=mesh.vertices.map(p=>[...p] as PatchPoint),faces=mesh.faces.map(f=>[...f]);const labels={...mesh.labels};let regions=mesh.regions?.slice();if(regions&&regions.length!==faces.length)throw Error("Unbound face regions");let loops:Record<string,number[][]>=Object.fromEntries(Object.entries(mesh.loops??{}).map(([k,rs])=>[k,rs.map(r=>[...r])]));
  for(let step=0;step<levels;step++){
   const centres=faces.map(f=>mean(f.map(i=>vs[i]))),incident=vs.map(()=>[] as number[]),edgeList=vs.map(()=>[] as number[]);
   const edges:{a:number,b:number,faces:number[]}[]=[],lookup=new Map<string,number>();const edge=(a:number,b:number)=>a<b?a+':'+b:b+':'+a;
@@ -19,9 +19,12 @@ export function subdividePatch(mesh:Patch,levels:number){
    const f=mean(incident[i].map(k=>centres[k])),r=mean(edgeList[i].map(k=>mean([vs[edges[k].a],vs[edges[k].b]])));return [0,1,2].map(k=>(f[k]+2*r[k]+(n-3)*p[k])/n) as PatchPoint;});
   const ei=nv.length;nv.push(...edges.map(e=>mean([vs[e.a],vs[e.b],centres[e.faces[0]],centres[e.faces[1]]])));const ci=nv.length;nv.push(...centres);
   const nf:number[][]=[];for(let fi=0;fi<faces.length;fi++){const f=faces[fi];for(let j=0;j<f.length;j++)nf.push([f[j],ei+lookup.get(edge(f[j],f[(j+1)%f.length]))!,ci+fi,ei+lookup.get(edge(f[(j+f.length-1)%f.length],f[j]))!]);}
-  vs=nv;faces=nf;
+  const refined:typeof loops={};
+  for(const [key,rings] of Object.entries(loops))refined[key]=rings.map(r=>r.flatMap((a,i)=>{
+   const e=lookup.get(edge(a,r[(i+1)%r.length]));if(e===undefined)throw Error('Loop is not a cage edge: '+key);return [a,ei+e];}));
+  if(regions)regions=faces.flatMap((f,i)=>f.map(()=>regions![i]));loops=refined;vs=nv;faces=nf;
  }
- return {vertices:vs,faces,labels};
+ return {vertices:vs,faces,labels,loops,regions};
 }
 export function meshPatch(mesh:Patch):Stamp{
  const p=mesh.vertices,idx:number[]=[],norm=p.map(()=>[0,0,0]);

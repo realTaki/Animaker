@@ -33,7 +33,7 @@ export function temporalUndercoat(e:EarForm,side:number,style:{inset:number,span
 }
 
 import {meshPatch,subdividePatch,type PatchPoint} from './subdivision-patch';
-export type AuricleCage={outline:(string|number)[][];rings:(string|number)[][];centre:number[];levels:number;ridges?:{path:number[][];radius:number;liftMm:number}[];cup?:{center:number[];radii:number[];recessMm:number}};
+export type AuricleCage={outline:(string|number)[][];rings:(string|number)[][];centre:number[];levels:number;postSculpt?:number;ridges?:{path:number[][];radius:number;liftMm:number}[];cup?:{center:number[];radii:number[];recessMm:number}};
 /** Relief painted and sculpted on the very same rest-space ear chart. Returns
  * physical ridge/cup displacement in mm and two pigment weights. */
 export function pinnaRelief(u:number,v:number,c:AuricleCage){
@@ -50,16 +50,23 @@ export function pinnaRelief(u:number,v:number,c:AuricleCage){
 export function auriclePatch(e:EarForm,c:AuricleCage,side:1|-1){
  const vs:PatchPoint[]=[],faces:number[][]=[],labels:Record<string,number>={},N=c.outline.length;
  const put=(u:number,v:number,lift:number)=>{const up=e.height*v,dz=e.width*u-e.lean*up;return [side*(e.center[0]-e.flare*dz+e.tilt*up+lift*.001),e.center[1]+up,e.center[2]+dz] as PatchPoint;};
- vs.push(put(c.centre[0],c.centre[1],1.2+pinnaRelief(c.centre[0],c.centre[1],c).mm));labels.concha=0;
+ vs.push(put(c.centre[0],c.centre[1],1.2+(1-(c.postSculpt??0))*pinnaRelief(c.centre[0],c.centre[1],c).mm));labels.concha=0;
  for(let i=0;i<c.rings.length;i++){const [region,scale,depth]=c.rings[i],q=Number(scale);for(let j=0;j<N;j++){
   const [id,u0,v0,lift0]=c.outline[j],u=c.centre[0]+q*(Number(u0)-c.centre[0]),v=c.centre[1]+q*(Number(v0)-c.centre[1]),isFront=i<=4;
-  const lift=Number(depth)+Number(lift0)*q*(isFront?1:.48)+(isFront?pinnaRelief(u,v,c).mm:0);const vid=vs.length;labels[region+':'+id]=vid;vs.push(put(u,v,lift));
+  const lift=Number(depth)+Number(lift0)*q*(isFront?1:.48)+(isFront?(1-(c.postSculpt??0))*pinnaRelief(u,v,c).mm:0);const vid=vs.length;labels[region+':'+id]=vid;vs.push(put(u,v,lift));
   const next=1+i*N+(j+1)%N;if(i===0)faces.push([0,vid,next]);else faces.push([vid-N,vid,next,next-N]);
  }}
  const lastStart=1+(c.rings.length-1)*N,back=vs.length;vs.push(put(c.centre[0],c.centre[1],-3.6));labels.rear=back;
  for(let j=0;j<N;j++)faces.push([lastStart+j,back,lastStart+(j+1)%N]);
  if(side<0)for(const f of faces)f.reverse();
- return meshPatch(subdividePatch({vertices:vs,faces,labels},c.levels));
+ const sub=subdividePatch({vertices:vs,faces,labels},c.levels);
+ // Keep the coarse ring basis editable. Fine bifurcating cartilage belongs
+ // across the evaluated conchal wall, not averaged into an oval by CC.
+ if(c.postSculpt){const rest=meshPatch(sub);
+  for(let i=0;i<sub.vertices.length;i++){const p=sub.vertices[i],v=(p[1]-e.center[1])/e.height,u=(p[2]-e.center[2]+e.lean*(p[1]-e.center[1]))/e.width;
+   const t=Math.max(0,Math.min(1,(side*rest.normal[i*3]+e.flare*rest.normal[i*3+2]-.16)/.58)),f=t*t*(3-2*t);
+   p[0]+=side*f*c.postSculpt*.001*pinnaRelief(u,v,c).mm;}}
+ return meshPatch(sub);
 }
 
 /** Narrow tapered folds bound to the *subdivided* pinna. A line disappears

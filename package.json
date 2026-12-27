@@ -17,7 +17,9 @@
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
     "check:hand": "node tools/qa/check-hand.mjs",
     "check:body": "node tools/qa/check-body.mjs",
-    "check:craniofacial": "node tools/qa/check-craniofacial.mjs"
+    "check:craniofacial": "node tools/qa/check-craniofacial.mjs",
+    "export:cage": "node tools/retopology/build.mjs",
+    "verify:cage": "node tools/qa/check-cage-asset.mjs"
   },
   "dependencies": {
     "three": "0.179.1",

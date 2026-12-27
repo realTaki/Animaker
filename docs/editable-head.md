@@ -1,0 +1,33 @@
+# Editable character head: one cage, two useful outputs
+
+The pilot branch keeps the already-tested fixed head for comparison. To inspect the **editable quad candidate** in the actual character, run `npm run build`, open `dist/anime-pilot.html?cage=1` and select the fixed three-dimensional eyes. Removing the URL option returns to the old study. No Clay, network service, image stack or eye-facing-camera effect is needed. To inspect independent engine output:
+
+1. `npm run export:fixed` generates the existing character rig, body, hair and optical parts.
+2. `npm run export:cage` builds the subdivided head and embeds fixed lens pigments in `dist/anime-pilot-quad.glb`. Open this directly with a standard glTF loader. The reference game shader isn't required; a normal PBR renderer will shade it differently.
+3. `node tools/retopology/build.mjs --levels=0` exports the editable control surface to the same output path. Preserve the two products under distinct names if you want both. `--levels=1` makes the one-step Catmull–Clark result; `--levels=2` is available for offline inspection.
+
+## What is real geometry?
+
+The Pilot authoring record is `reference/pilot/profile/pilot-neutral-quads.json`: 2,240 editable rest vertices, 2,238 quads, in metres. The orbital openings and walls, perioral opening and lining, nasal tip, cranial vault and two rooted auricles share one continuous mesh. Forty-seven named chart rings survive subdivision. The eye globes/lids and brow/nose ink are separate mounted parts; the eyes must remain removable for diagnostics. The body and hair currently keep their working construction, not a whole-character retopology. The GLB has ordinary joint weights, eye blink targets, a lip-part target and body animation clips; it is not a complete talking-face system.
+
+Edit character controls, not evaluator code. Keep the vertex index and ordered rings when substituting a compatible shape. `controlLandmarkLoops` refers to coarse controls; `realMeshEdgeLoops` refers to actual adjacent edges of the exported mesh. Every subdivision inserts the true edge-point ID between each original pair. The original control ID *labels* survive, but control vertex positions and their evaluated limit positions are not identical. `base/model/editable-cage.ts` and `subdivision-patch.ts` are independent of these role dimensions. The 2,240-point input is not created anew from a high-resolution level set when a designer changes it. For this pilot conversion, the historical surface is still a witness for skin colour/weight transfer; the native ear chart and iris pigment do not copy old-ear or per-angle images.
+
+## Fitting a role and checking it
+
+Use a full-turn video where possible. With only pictures, use at least eight distinct angles and treat unobserved regions as uncertain. Separate bare-head, full-hair head and clothed-body stages. Register one shared rest pose, camera and scale from dependable landmarks; estimate nonuniform yaw, reject cuts and do not change cameras between shape comparisons. Fit coarse control regions using the training angles, then compare the evaluated Catmull–Clark surface, not merely its control polygon, against that target. Preserve unrelated features and their semantic indices during local grafts. Pin the asset before independent checks. For this character the initial subdivision shrank the vault even when the polygon shape seemed correct; fitting the fixed subdivision operator restored the measured outside contour without warping pictures or changing test cameras.
+
+Render positive and negative yaw, rear obliques and turned-head poses, plus closed/half/open eyelids and mouth. Compare source above / actual asset below and overlay full and internal feature contours. Keep shader/camera ablations separate from geometry. A watertight mesh may still intersect itself: for each edited feature, test the **coarse and subdivided physical surfaces** for reversed normals and strict nonadjacent triangle crossings. Strict tests ignore coplanar/tangent contacts and are not a blanket guarantee of full-character clearance. Local patch acceptance is separate from likeness. Raw videos, reference frames and fitted camera manifests are not included in this repository.
+
+The one project workflow is [design-to-3d](../skills/design-to-3d/SKILL.md). Pilot's historically useful notes about its existing construction remain [role design notes](../reference/pilot/design/upstream-notes), not a second active skill. For the editable candidate, the slight `Lips_part` pose is intentionally bounded in the exported shape key, not the viewer slider. The uncapped experimental maximum caused lip-wall crossings. Use `python -m base.qa.strict_crossing_gate <asset.glb> --node Face --loop 'Auricle.*' --check` to check a real exported neutral head. For nape light studies, the NPR comparison samples one fitted material field in rest space across both head and torso. This calibrated light-study is not baked as a photographed shadow into the ordinary PBR asset.
+
+### Edit the real quads in Blender or another DCC
+
+The game GLB is triangulated, as glTF requires. For direct vertex editing use the original quads instead:
+
+```sh
+python -m base.fit.cage_io export reference/pilot/profile/pilot-neutral-quads.json dist/pilot-control.obj
+# In the DCC, keep the metre coordinate system and vertex/face order.
+python -m base.fit.cage_io import reference/pilot/profile/pilot-neutral-quads.json dist/pilot-control-edited.obj --out dist/pilot-edited.json
+```
+
+After review, replace the role profile with the edited JSON and rebuild. The importer rejects a changed index layout; new cuts/loops require an explicit semantic rebind instead of silently breaking eyelids or morph targets. Use the renderer again to check the actual limit surface and both open/closed expressions.

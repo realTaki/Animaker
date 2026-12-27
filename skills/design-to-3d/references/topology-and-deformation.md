@@ -1,0 +1,74 @@
+# Topology and deformation
+
+## Authoring cage first
+
+Start with volumes visible in the front, both profiles and three-quarters. Use symmetry only where the design supports it. Keep asymmetric fringe and ornaments separate. Mark brow, inner and outer canthus, lid margins, nose base and tip, lip corners, chin, ear root and jaw hinge. The character defines the depths and proportions. Transfer the edge flow without copying measurements.
+
+Prefer quads aligned with motion and keep poles away from eyelid folds, mouth corners and critical silhouettes. Edit the broad form first. Add local support only where a lower resolution cannot represent the bend. Pin landmarks, seams and creases during optional edge redistribution. Check foldovers, asymmetry and silhouette changes. Preserve intentional angular features. Keep deterministic correspondence from the source cage to exported triangles, UV splits, weights and morphs.
+
+## Counterexamples that must fail review
+
+| Claim | Falsification check |
+|---|---|
+| “We added socket loops.” | Hide the eye and hair. Inspect the bare mesh, named loops, shared boundary indices and a cross-section. Reject a depressed closed sheet or a disconnected lid patch. |
+| “The new skull fits better.” | Hold camera, rig rest pose, projection, scale, outline pass and source registration fixed **across both assets**. Score fresh real captures in held-out angular intervals, separating width from centre drift and visible cheek from collar/neck. Compare real rendered silhouettes with the reference. |
+| “The eye problem is fixed.” | Test front, both sides, posterior transition, in-between angles and half-blink. Hide hair. Compare depth/part IDs and the ink/material pass separately. Verify gradual occlusion by the cheek and temple. Reject a recolored sclera sliver, abrupt loss of the far iris or broken mirrored winding. |
+| “This exports.” | Load the exact GLB in an independent viewer without the project runtime. Articulate the jaw, blink and turn the head while the camera stays still. Verify topology, normals/material side, UV/weights, animation and optional render-layer dependencies. |
+
+When source drawings contradict one another, choose one stationary 3D structure, record the trade-off, and add only narrowly scoped, explicitly optional view-dependent ink. Never correct each source frame independently merely to improve overlap.
+
+## From section bands to moving apertures
+
+These are implementation choices. For the visual evidence and its limits, see [the timecoded study](cube-to-sorin.md).
+
+1. **Section the block.** Lay out midline and depth, eye band, brow, cheek, jaw, temple, back of skull, nose base and mouth heights. Move whole rows to set forehead projection, cheek turns and jaw taper. Save this faceted object. A subdivided box can supply volume while still having no semantic loops.
+2. **Replace a patch.** Mark a skin perimeter around each future opening. Delete the spanned faces, build a smaller cyclic rim through the landmarks and bridge corresponding samples with quads. Align corners first, then resample the intervening arcs. Distribute count changes in flatter regions. Mirror only intended symmetry, weld the center seam once, correct reflected winding and test each side. Reject duplicate or buried faces across holes.
+3. **Direct the flow.** Widen the upper orbital bands into the brow and lower bands toward the cheek. Run narrow columns between inner corners down the bridge, wrap around the nose base and leave room between it and the upper lip. Carry a second circuit around both mouth corners into cheek and chin. Turn rims inward for lid thickness and lip depth. Seat separate optical parts behind the rim. For speech, connect both lip rims to an interior and preserve the corners as the jaw rotates. Keep lash, iris, catchlight, fold and ear ink independently visible for diagnosis.
+4. **Give the ear depth.** Place its root using the profile. Extrude a rim, inset a bowl, shape the forward notch and taper the lobe. Inspect the back return, attachment and the gap behind the ear with hair off. Declare a welded junction or a separate embedded part. Test clearance with hair on.
+5. **Prove adjacency.** On the authoring mesh walk each named cycle by vertex ID. Each vertex has two neighbors *within the cycle*. An exposed boundary edge has one incident face. An interior edge has two oppositely oriented uses. After turning in a wall, its outer rim is interior. Check the wall's far boundary separately. Inspect vertex fans, duplicate faces, nonzero area and declared seams, including at poles. A UV split in exported triangles needs a map back to authoring IDs before evaluating connectivity.
+6. **Subdivide and test.** Record the actual rule, support edges, crease weights and level. Save the evaluated result separately. Compare aperture area, corner positions, profile depths and chin curvature against the cage under identical cameras. Correct shrinkage at the coarsest responsible level. Blink each side along the corneal surface at rest, halfway, closed and reopening. Check lid contact and lash clearance in section, then asymmetric smile, jaw open and combined motion. Fail on light leaks, buried pupils at rest or lip corners pinching shut.
+
+### Small control for an aperture test
+
+Use two concentric counterclockwise squares at z = 0 with half-widths 2 and 1. Bridge corresponding edges with four quads and duplicate the fixture, filling the duplicate's center with a fifth quad. Run `subdivideMesh` zero, one and two times. At each level walk the one-face edges and sample a triangulated copy along +Z using `projectedSampler`.
+
+| Test | Open patch | Filled control |
+|---|---|---|
+| Boundary cycles | Outer and inner | Outer only |
+| Depth at (0, 0) | `null` | 0 |
+| Depth at (1.5, 0) | 0 | 0 |
+
+Treat zero as a valid hit. On a full head a ray through the rim may hit the skull behind it. Restrict this test to the front patch, inspect depth and use the wall adjacency test for a recessed socket.
+
+## Hair and other layered strips
+
+Work from a fitted bare support. Define the cap boundary, part and exposed ears. Fit the close underlayer before broad outer masses, then add fringe, side pieces, rear overlaps and small accents as the design requires. Apply the same approach to feathers, overlapping leaves or plated skirts using their own attachment surfaces.
+
+- **One record per lock.** Assign a stable ID, layer, side, neighboring IDs and over/under relationships at named crossings. Record root footprint on the support (triangle ID, barycentrics and signed offset per root edge), emergence tangent, ordered left/right rail samples, bend and widest section, twist, thickness, tip position and tangent, observed views and hidden intervals. Give even inferred locks IDs. A missing measurement stays unknown. Rebind on support topology changes.
+- **Shape a surface.** Parameterize both rails by matching landmarks and normalized arc length between them. Use extra rows at turns. For row `s` let `C=(L+R)/2` and `W=(R-L)/2`. Sweep the section `C + W cos θ + N h(s) sin θ` where `N` is a unit normal to the tangent and width. Transport the previous frame along the path, reproject across the tangent and apply authored roll consistently to the section. Avoid a second rotation if roll is already in the rails. Keep normal signs continuous. Reject a zero tangent or crossing rails. A curved open ribbon can use just one arc.
+- **Finish the ends.** Plant the root under the cap or at its intended visible seam. Let it leave tangentially, then lift for overlap. Vary width and depth independently, turn the tip through its last sections and terminate a pointed solid with **one** apex connected to the last positive-area ring. Join the longitudinal seam and cap any other open end. Avoid collapsing a whole quad row onto one point. For an intended sheet, specify its boundaries, backside material and edge treatment.
+- **Inspect every ID.** Save isolated wire and shaded views, root/middle/near-tip sections, then cumulative layers and an assembled ID pass. Check attachment distance, gaps at the part, taper, twist flips, face orientation, exposed underside and section area. Confirm crossing order by depth before scoring visible tips. Inspect eye windows, cheek hooks, ear exposure, nape spacing and rear silhouette from both directions. With motion, constrain roots and test lag, reversal, return to rest and collisions. Derive ink and glints last. Changing the camera must leave the neutral vertices fixed.
+
+## Branches, joints and extremities
+
+- **Trunk.** Extrude successive cross sections through neck, collar, shoulder girdle, ribs, waist and pelvis. Measure width, front and back depth, center and tilt separately. Open lateral patches for arms, redirect shoulder rows over the deltoid into the armpit and bridge the pelvis between two thigh roots. Continue through elbow, wrist, palm and a temporary finger block, then hip, knee, calf, ankle, heel and forefoot. Check both profiles, negative spaces and balance before increasing resolution.
+- **Bends.** Place support rows on both sides of the flexion axis. Space the outside for stretch and leave room for compression inside. Redirect twists gradually along the limb. In bind, half and full flexion, compare cross sections perpendicular to the local bone just above and below the bend. Inspect the crease itself for inversion, self-contact, lost volume or a sharp kink. Try shoulder elevation plus elbow flexion, hip flexion plus knee bend and a wrist twist. Fix the pivot and topology before compensating with weights or correctives.
+- **Hands.** Flatten the palm into an arch, split the distal row into finger roots, bridge webs at staggered depths and branch the thumb from the side on an opposition axis. Place knuckle and phalanx supports and round the pads. Check mirrored normals, finger spacing, thumb-to-fingertip contact, open spread, curl, fist and two raised fingers from palm, back and edge. Check a partial curl for webbing that stretches like a sheet.
+- **Feet.** Turn ankle sections into heel, arch, ball and toe box. Separate toes where exposed or independently moving. Inspect from the sole and side. Test heel and forefoot contact, ankle flexion, toe roll, shoe clearance and foot sliding in stance. Document intentional simplifications under permanent covers.
+
+## Skins, shells and detail
+
+1. Freeze the accepted support. Draw panel boundaries in its local coordinates, sample the underlying layer and offset along continuous normals by the designed ease. Relax tangentially with seam anchors fixed. At concavities test for crossed offsets and intersections. Fit each new layer over the actual layer below.
+2. Keep distinct entry points for base layer, sleeves, outer garment, closures and accessories. Bridge inner and outer rims at visible hems, armholes, lapels and cuffs. Separate the shoe sole, upper, tongue and crossing laces when they affect silhouette or contact. Cut real holes through buckles that must thread a belt.
+3. Reserve mesh relief for visible profiles, parallax, contact or moving parts. Carry fine ribbing, stitches, paint and highlight shapes in surface coordinates when appropriate. Inspect UV seams, distortion and texel scale on a bent sleeve with a checker and with final paint. Toggle relief, contact shade and ink separately.
+4. Transfer weights from corresponding support triangles only as a starting point. Normalize, then adjust around joints, hems and separate moving panels. Parent rigid hardware in bind space. Test layer-by-layer and assembled with arms raised, crossed and behind the back, a crouch and a head turn. Check triangle intersections and signed gaps along seams and under straps. Record intended contacts separately from penetrations.
+
+## Transfer to noncharacters
+
+For a **hinged housing**, trace sections of the base and lid separately. Inset the opening, remove its fill and bridge to the inner wall. Measure wall thickness through corners. Bevel only supported edges, preserving the mating plane and hinge bore. Seat a separate pin and align the lid pivot with the bore in local space. Inspect the section with the pin hidden. Sweep from closed to open, sample the closest approach more densely and test the reverse path. Compare minimum gap against the specified clearance, allowing only intended stops or contact. Recheck the axis, aperture and swept volume after export. A static shell needs no pose pass.
+
+For a **flexible cable or handle**, sweep measured sections along the centerline, anchor both sockets, then test for frame flips, flattening and self-intersection at the tightest bend. Compare the negative space under the handle as an interior contour. Use articulation or flex tests only where the design requires them.
+
+## A worked production study: head first, then layers and motion
+
+The [frame-by-frame case notes](cube-to-sorin.md) separate the visible stages of *Cube to Sorin* from possible implementations. Use the [checkpoint protocol](checkpoints.md) independently on the calibration character and each of the two new character studies. Keep measured inputs and outputs local to each role.

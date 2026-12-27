@@ -1,10 +1,11 @@
+import {irisGLSL,irisPaint,type IrisBrush} from '../drawing/iris-paint';
 import {depthBrush,opticDisk,type OpticLoops} from './optic-loops';
 import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,ShaderMaterial,ShapeUtils,Vector2,SRGBColorSpace} from "three";
 /** Camera-independent fixed globe and lids bound to a measured neutral facial
  * surface. Every parameter is in this character's physical rest coordinates.
  * The visible opening is a curved almond, with a closed solid behind it and
  * raised, joined upper/lower rims. No camera matrix controls any feature. */
-export type FixedEyeSpec={blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];floor:number;ceiling:number}};
+export type FixedEyeSpec={irisBrush?:IrisBrush;blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];floor:number;ceiling:number}};
 export type FrontSkin=(x:number,y:number)=>number;
 export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalDepth:(x:number,y:number,z:number)=>number=()=>0){
  const plain:FrontSkin=(x,y)=>{const z=naturalFront(x,y);return z-orbitalDepth(x,y,z);};
@@ -43,7 +44,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  const colors=s.pigment??{upper:[.24,.20,.19],lower:[.57,.42,.31],limbus:[.13,.10,.10],pupil:[.087,.080,.09],sclera:[.97,.968,.96],scleraShade:[.76,.75,.75]};
  const gl=(v:number[])=>{if(v.length!==3||!v.every(k=>Number.isFinite(k)&&k>=0&&k<=1))throw Error('Invalid eye pigment');return 'vec3('+v.map(x=>x.toFixed(5)).join(',')+')';};
  const partIDs={value:0};
- const sclera=new ShaderMaterial({side:DoubleSide,uniforms:{uOpticPart:partIDs},vertexShader:`varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uOpticPart;varying vec2 q;void main(){float d=length(q);if(uOpticPart>.5){gl_FragColor=d<=1.?vec4(0.,0.,1.,1.):vec4(0.,1.,0.,1.);return;}float aa=max(.008,fwidth(d));vec3 c=mix(${gl(colors.sclera)},${gl(colors.scleraShade)},.55*smoothstep(.47,.97,q.y));vec3 blue=mix(${gl(colors.lower)},${gl(colors.upper)},smoothstep(-.75,.55,q.y));blue=mix(${gl(colors.limbus)},blue,1.-smoothstep(.79,1.,d));float core=length((q-vec2(0.,.10))/vec2(.33,.41));blue=mix(blue,${gl(colors.pupil)},1.-smoothstep(.89,1.09,core));float light=length((q-vec2(-.37,.38))/vec2(.19,.15));blue=mix(blue,vec3(.99),1.-smoothstep(.78,1.16,light));c=mix(c,blue,1.-smoothstep(1.-aa,1.+aa,d));gl_FragColor=vec4(c,1.);}`});
+ const sclera=new ShaderMaterial({side:DoubleSide,uniforms:{uOpticPart:partIDs},vertexShader:`varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uOpticPart;varying vec2 q;void main(){float d=length(q);if(uOpticPart>.5){gl_FragColor=d<=1.?vec4(0.,0.,1.,1.):vec4(0.,1.,0.,1.);return;}float aa=max(.008,fwidth(d));${irisGLSL(colors,s.irisBrush)}gl_FragColor=vec4(c,1.);}`});
  const backShell=new MeshBasicMaterial({color:0x7b5351,side:DoubleSide});
  const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:new Color(.25,.17,.18),side:DoubleSide});
  function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}if(side<0)for(let k=0;k<tri.length;k+=3)[tri[k+1],tri[k+2]]=[tri[k+2],tri[k+1]];const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
@@ -84,9 +85,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  // the same stationary pigment in vertex space; no painted camera plates.
  function portable(){const mix=(a:number[],b:number[],k:number)=>a.map((v,i)=>v+(b[i]-v)*k),ramp=(a:number,b:number,x:number)=>smooth((x-a)/(b-a));
   for(const m of group.children as Mesh[]){if(m.material!==sclera)continue;const g=m.geometry,uv=g.getAttribute('uv'),c:number[]=[],color=new Color();
-   for(let i=0;i<uv.count;i++){const x=uv.getX(i),y=uv.getY(i),d=Math.hypot(x,y),core=Math.hypot(x/.33,(y-.10)/.41),light=Math.hypot((x+.37)/.19,(y-.38)/.15);
-    let blue=mix(colors.lower,colors.upper,ramp(-.75,.55,y));blue=mix(colors.limbus,blue,1-ramp(.79,1,d));blue=mix(blue,colors.pupil,1-ramp(.89,1.09,core));blue=mix(blue,[.99,.99,.99],1-ramp(.78,1.16,light));
-    const scl=mix(colors.sclera,colors.scleraShade,.55*ramp(.47,.97,y)),rgb=mix(scl,blue,1-ramp(.97,1.03,d));
+   for(let i=0;i<uv.count;i++){const rgb=irisPaint(uv.getX(i),uv.getY(i),colors,s.irisBrush);
     color.setRGB(rgb[0],rgb[1],rgb[2],SRGBColorSpace);c.push(color.r,color.g,color.b);}
    g.setAttribute('color',new Float32BufferAttribute(c,3));m.material=new MeshBasicMaterial({vertexColors:true,side:DoubleSide});}
   for(const side of ['L','R']){const parts=group.children.filter(p=>p.userData.side===side);if(parts.length){const eye=new Group();eye.name='Eye.'+side;eye.userData={role:'eye',side};group.add(eye);for(const p of parts)eye.add(p);}}
