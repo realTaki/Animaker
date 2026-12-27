@@ -371,7 +371,7 @@ space triangle coordinates, `2` a depth-tested visible-part ID, `3` ordinary
 GLB PBR. No reference PNGs, hidden pixels, or normal maps ship in the model.
 
 On a common 412px-high head, the held-out 26° visible-skin normal *image*
-error (mean degrees) went 25.99→25.14 for smooth and 26.68→25.78 for
+error (mean degrees) went 18.97→18.03 for smooth and 19.58→18.61 for
 triangle normals. Direct 90° colour-profile MAE went 8.75→6.74px over 61
 rows, or 1.82→0.82 after separating the existing 7px shared lower-face shift.
 The latter figure is not a whole-head score. Illumination and front-colour
@@ -400,7 +400,7 @@ The output keeps the central and lateral bands separate. It reports the angle
 between normal colours five horizontal pixels apart and angular image error,
 not geometric distance to the Drawing. Across the central band, the frontal
 author / old / new mean changes were 3.73 / 11.33 / 2.55 degrees, and the
-withheld 26° view was 4.70 / 10.54 / 3.05. The new central crown is slightly
+withheld 26° view was 4.70 / 8.35 / 3.10. The new central crown is slightly
 flatter than the study; the original lateral highlights remain more layered.
 
 At a per-coordinate change threshold of 1e−8 m the GLB edit moves 1,370 hair
@@ -417,3 +417,26 @@ move). All 180 added explicit intersection pairs are within previously
 intersecting component pairs at the central roots, not new free-tip contact;
 four existing component pairs increase their triangle-pair counts. This
 component-level result and the per-triangle reconciliation are distinct.
+
+
+### R214: distinguish a camera roll from an image rotation
+
+A former diagnostic independently reconstructed the fourth authored camera with **+3.5° local camera roll**. The actual RGB viewer uses **−3.5° local camera roll** at yaw 26°, pitch −2.3°. That 7° difference invalidated its claimed same-camera registration. This correction supersedes the obsolete 26° normal/semantic measurements, not the published NPR colour comparisons. Original head GLBs were kept fixed; nothing was resculpted, relit or refitted to repair the score.
+
+The shared Pilot camera implementation is `reference/pilot/calibration/author-camera.ts`. For the authored sheet, capture the live viewer with `pilotStudy.captureAuthor(yaw)`, not a hand-interpreted roll. To confirm a separate GLTFLoader capture against the actual preview, run:
+
+```sh
+npm run build
+python -B -m reference.pilot.calibration.capture_author_cameras dist/anime-pilot.html camera-receipt.json --angles=0,26,90
+python -B -m reference.pilot.calibration.render_rest_normals MODEL.glb NORMAL-OUTPUT --angles=0,26,90 --expected-cameras camera-receipt.json
+python -B -m unittest reference.pilot.calibration.test_author_camera
+```
+
+The gate compares the viewport and all 16 entries of **both world and projection** matrices before saving a frame. Sharing a yaw label, matching focals, comparing just projected widths, or eyeballing an iris line is insufficient. For unrelated illustrations recalibrate pose and scale. These pre-existing source poses were not re-estimated.
+
+* R211 (nose): old, withdrawn 26° image normal error **25.99→25.14° / 26.68→25.78°** (interpolated / triangle). Corrected 7,591 visible pixels: **18.97→18.03° / 19.58→18.61°**. The front reference, profile colour constraint and physical intersections do not depend on this view.
+* R212 (central hair root): former author / before / after 5-px normal variation **4.70 / 10.54 / 3.05°** is withdrawn; **4.70 / 8.35 / 3.10°** on the calibrated 26° plane. Absolute smooth-normal image error **13.17→11.65°**. At 0°, unchanged **3.73 / 11.33 / 2.55°**. The illustrated normal colours are visual direction, not a measured ground-truth geometry.
+* Separate, default-off light research: the incorrect 26° skin mask had 704 pixels in its inner (4–9 px) band. Correct camera: 687. One suggested lamp produces median **226/181/171** instead of the former **223/178/168**; author **222/177/170**. Farther out (9–15 px) the corrected value is **236/195/182**, versus author **249/231/218**, and the opposite lamp gives **216/167/160**. Neither source luminance nor this shadow was baked into the asset; keeping the default unchanged remains appropriate. Ordinary PBR and custom NPR were checked separately; their material colours are not interchangeable.
+* Three actual immutable models used the corrected ordinary loader. The discrepancy from the live 26° camera was below 9×10⁻¹⁶ in its world matrix and zero in its projection. Independent of shader colour, the two visible iris-pigment centres in the 480×520 ordinary render then lay within 0.8 px of their NPR counterparts; the old far iris was displaced by roughly 14 px vertically. A fresh readback of the archived RGB viewer at six views reproduced its published colour images pixel for pixel. 0° and ±90° were never assigned the 26° roll.
+
+Retrospective scope: 21 earlier private normal, PBR, and shadow diagnostic scripts copied this sign convention. A previous before/after or blink pair produced by the same script is still a pair from the same physical camera. A claim that its single oblique PBR frame is pixel-registered to the original or to the published oblique NPR frame is **withdrawn**. The other camera poses and direct mesh/animation tests are unaffected. Private historical outputs were retained, not overwritten; only acceptance-critical 26° diagnostics were re-rendered.

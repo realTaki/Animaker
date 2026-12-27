@@ -1,3 +1,4 @@
+import {applyStudyPose,authorPose,cameraReceipt} from '../calibration/author-camera';
 import {reseatNasalInk} from '../model/nasal-rest';
 import {removeWitnessInk} from '../model/oral-rest';
 import {paintEarMaterial} from '../drawing/ear-paint';
@@ -301,6 +302,11 @@ async function start() {
     // Deterministic test/inspection entry: rest pose and fixed lens for both versions.
     Object.assign(window, {
         pilotStudy: {
+            currentCamera(){return cameraReceipt(camera,renderer.domElement.width,renderer.domElement.height);},
+            captureAuthor(yaw:number) {
+                const p=authorPose(yaw);
+                return this.capture(yaw,"refined","ink",false,true,p.pitch,p.roll);
+            },
             geometryMode(n:number){geometryMode(n);dirty=true;},
             // Diagnostic switch: isolate neutral head/neck lighting from the
             // character rest-space shadow field, without changing the mesh.
@@ -337,7 +343,8 @@ async function start() {
                 apply(v, mode);
                 preset(yaw, full,pitch);
                 // Calibration rotates the *camera*. Character and ink geometry stay fixed.
-                if(roll)camera.rotateZ(T.MathUtils.degToRad(roll));
+                if(study)applyStudyPose(camera,orbit.target,{yaw,pitch,roll});
+                else if(roll)camera.rotateZ(T.MathUtils.degToRad(roll));
                 if(mode==="ink")headLayer(bare);
                 mesh.visible=skinVisible;outline.visible = mode === "ink" && withInk && skinVisible;
                 draw(0);
