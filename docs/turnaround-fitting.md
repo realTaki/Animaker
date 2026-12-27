@@ -170,3 +170,25 @@ measured baseline offsets**, retaining prior fitting instead of overwriting or
 double-adding it. Replaying the same numeric record is idempotent.
 
 An invisible mask column splits the contour; a gap between two visible regions is not a tip. Coincident reference candidates are one observation. A forbidden match stays forbidden regardless of a caller’s rejection cost. 3D fitting rejects an ill-conditioned confidence-weighted camera Jacobian before imposing its optional regularizer: a nearly parallel view that technically supplies a third singular direction is not useful depth evidence. `max_condition` is explicit (default 1000), `max_displacement` is a finite per-axis rest bound, and a failed solver is not a measurement.
+
+For the two lateral leaves whose tips are occluded, use an outer-silhouette
+measurement rather than substituting an inferred endpoint. Render the baseline
+in normal light and in leaf-ID mode; render the candidate in normal light.
+Keep the projection and baseline crop fixed. The Pilot adapter checks the
+reference's navy exterior and the actual leaf ID two pixels inside each
+baseline row. A missing eligible candidate edge invalidates the score; no
+measured row means unobserved, not zero error.
+
+```sh
+python reference/pilot/calibration/score_outer_fringe.py /local/film-frames \
+  /local/baseline/fixed-3d-dressed /local/baseline-ids/fixed-3d-dressed \
+  /local/candidate/fixed-3d-dressed /tmp/outer-silhouette.json
+```
+
+One symmetric 11 mm rearward movement of the distal controls (roots fixed)
+reduced mean absolute outer-edge error from 5.00 to 3.94 pixels across seven
+observable fit poses and 4.30 to 2.10 across three frozen check poses, at
+201 px front head height. Both near-front ±19° views regressed by about one
+pixel. The exact front did not expose either leaf on the silhouette. Equal
+weight is given to each pose, not each row. This measures those two leaves
+only; recheck fringe-over-eye and ear-root overlaps on real colour renders.
