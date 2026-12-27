@@ -1,18 +1,19 @@
 import * as T from 'three';
 import {makeBust} from './model.mjs';
+import {makeExplicitBust} from './direct-mesh.mjs';
 const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,alpha:false,preserveDrawingBuffer:true});
 const scene=new T.Scene();scene.background=new T.Color('#ede8e2');
 scene.add(new T.AmbientLight(0xfffaf9,1.79));const sun=new T.DirectionalLight(0xfff4ec,1.55);sun.position.set(-2,4,4);scene.add(sun);
 const cam=new T.OrthographicCamera(-.65,.65,.65,-.65,.02,50);
 const stages={},characterRoots={};
-for(const shape of ['seed','sculpt','sculpt-connected']){
- const stage=new T.Group(),root=makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
+for(const shape of ['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt']){
+ const stage=new T.Group(),root=shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
  root.position.y=-.5;stage.add(root);scene.add(stage);stages[shape]=stage;characterRoots[shape]=root;
 }
 const deg=q=>q*Math.PI/180;
-let bakedPose='';
+const bakedPose=new WeakMap();
 function bakePhysicalHeadPose(root,q,roll,pitch){
- const key=roll+':'+pitch;if(key===bakedPose)return;bakedPose=key;
+ const key=roll+':'+pitch;if(key===bakedPose.get(root))return;bakedPose.set(root,key);
  const pivot=new T.Vector3(0,.5,0),mat=new T.Matrix4().makeTranslation(0,.5,0).multiply(new T.Matrix4().makeRotationFromQuaternion(q)).multiply(new T.Matrix4().makeTranslation(0,-.5,0));
  const p=new T.Vector3(),posed=new T.Vector3();
  for(const o of root.children){
@@ -22,7 +23,7 @@ function bakePhysicalHeadPose(root,q,roll,pitch){
    const b=o.userData.initialPosition;
    for(let i=0;i<a.count;i++){
     p.fromArray(b,i*3);posed.copy(p).sub(pivot).applyQuaternion(q).add(pivot);
-    let t=Math.max(0,Math.min(1,(p.y+.34)/.49));t=t*t*(3-2*t);
+    let t=Math.max(0,Math.min(1,(p.y+.34)/.36));t=t*t*(3-2*t);
     p.lerp(posed,t);a.setXYZ(i,p.x,p.y,p.z);
    }
    a.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.computeBoundingSphere();
@@ -38,7 +39,7 @@ function draw(shape,roll,pitch,scale,yaw,dx,dy,size=560,span=1.30,vertical=0){
  // Exactly the common rigid physical pose used by the contour fitting.
  const q=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),deg(roll));
  q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),deg(pitch)));
- if(shape==='sculpt-connected'){stage.quaternion.identity();bakePhysicalHeadPose(characterRoots[shape],q,roll,pitch)}else stage.quaternion.copy(q);
+ if(shape==='sculpt-connected'||shape.startsWith('direct-')){stage.quaternion.identity();bakePhysicalHeadPose(characterRoots[shape],q,roll,pitch)}else stage.quaternion.copy(q);
  stage.scale.setScalar(scale);
  const a=deg(yaw),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),viewOrigin=right.multiplyScalar(-dx).add(new T.Vector3(0,-dy+vertical,0));
  cam.position.set(5*Math.sin(a),0,5*Math.cos(a)).add(viewOrigin);cam.lookAt(viewOrigin);cam.left=-span/2;cam.right=span/2;cam.top=span/2;cam.bottom=-span/2;cam.updateProjectionMatrix();
