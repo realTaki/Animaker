@@ -17,16 +17,25 @@ export function faceSculptPoint(p,mode='local'){
 }
 // Actual fixed ocular region field; no projected eye or camera blending.
 // Move the true eyelid/iris/sclera/ink and the neighboring skin together.
-export function eyeSculptPoint(p){
+export function eyeSculptPoint(p,mode=true){
  const [x,y,z]=p,ax=Math.abs(x),w=smooth((ax-.045)/.046)*smooth((.37-ax)/.04)*smooth((y-.20)/.052)*smooth((.49-y)/.065)*smooth((z-.07)/.16),q=p.slice();
  const [dx,dy,dz]=eyes.offset_H;
  q[0]+=Math.tanh(x/.04)*w*dx;
  q[1]+=w*(dy+(y-.357)*(eyes.vertical_scale-1));
  q[2]+=w*dz;
+ if(mode==='aperture'){
+  // Compress the peripheral eyelid/socket rather than the iris diameter,
+  // and adjust the actual fixed eye-surface tangent. The source showed
+  // overwide eye whites and premature visibility of the far eye.
+  const t=w*(1-smooth((Math.abs(y-.35)-.058)/.095)),d=ax-.192;
+  q[0]-=Math.sign(x)*.155*d*t*smooth((Math.abs(d)-.043)/.080);
+  q[1]-=.15*d*t;
+  q[2]-=.16*d*t;
+ }
  return q;
 }
 export function sculptBust(root,data,{face=true,eye=false}={}){
- const deform=p=>{const q=face?faceSculptPoint(p,face==='balanced'?'balanced':'local'):p.slice();return eye?eyeSculptPoint(q):q};
+ const deform=p=>{const q=face?faceSculptPoint(p,face==='balanced'?'balanced':'local'):p.slice();return eye?eyeSculptPoint(q,eye):q};
  // Use the original role-world positions of each actual skin and face
  // anchor mesh, preserving its existing local transform and topology.
  root.updateMatrixWorld(true);const v=new T.Vector3();
