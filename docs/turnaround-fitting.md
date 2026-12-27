@@ -113,7 +113,7 @@ Private input schema: frame ID, signed yaw, confidence, usability, frozen fit/ho
 
 ### Editable apertures and local cartilage
 
-An exported neutral mesh is not validated by its wireframe appearance. Remove central skin faces and reuse **the same boundary indices** on the skin and the first wall ring. Connect successive inward rings to form a cavity; a recessed tissue floor is a separate, deeper surface, not a card placed over the rim. Keep optical and lid parts independently inspectable and replaceable. The authoring operator in `base/model/anatomical-opening.ts` preserves the original external indices and mapped attributes, rejects unsupported joint seams and requires exactly one manifold contour per aperture. Reuse semantic rest coordinates rather than camera-projected measurements. `base/model/subdivision-patch.ts` refines a character-authored closed quad cage while preserving the identities of the coarse controls. Pilot's pinna is independent of its skull and has distinct superior helix, concha and lobule controls, not an ear disk shaded in screen space.
+An exported neutral mesh is not validated by its wireframe appearance. Remove central skin faces and reuse **the same boundary indices** on the skin and the first wall ring. Connect successive inward rings to form a cavity; a recessed tissue floor is a separate, deeper surface, not a card placed over the rim. Keep optical and lid parts independently inspectable and replaceable. The authoring operator in `base/model/anatomical-opening.ts` preserves the original external indices and mapped attributes, rejects unsupported joint seams and requires exactly one manifold contour per aperture. Reuse semantic rest coordinates rather than camera-projected measurements. `base/model/subdivision-patch.ts` refines a character-authored closed quad cage while preserving the identities of the coarse controls. Pilot’s editable quad head joins its pinna to the skull: the shared boundary feeds distinct helix, concha and lobule rings. The same indices survive fitting; the subdivided asset names its actual refined edges separately from the authoring controls.
 
 Inspect the true depth with eyes and lids removed, relight the bare surface, and render the restored assembly through the whole turn. For a mouth, check a nearly closed neutral seam **and** a half-open/open lip pose; small corner folds or floating inner ink will be more evident there. Verify with an ordinary GLB loader, not only the authoring scene. Paired feedback can establish physical ring topology without demonstrating the final look, transfer to a different character, or motion quality.
 
@@ -141,3 +141,30 @@ training tips averaged 5.64 → 2.11 pixels and seven tips from three withheld
 video views 4.29 → 1.82 pixels. At −60° the only reliable match regressed from
 1.41 to 3.00 px. These numbers measure visible tip locations, not the entire
 fringe, the eyes underneath it, or agreement with an independent film.
+
+
+To reproduce the measurements themselves with your own local copies of the
+reference film frames and baseline role profile (Python: NumPy, SciPy, Pillow):
+
+```sh
+python tools/turnaround/fixed_study.py baseline.html /tmp/fringe-ids \
+  --cage --hair-ids --modes=2 --grooms=dressed \
+  --angles=0,-19,-26,-34,-42,-52,-60,19,32,44,55
+python reference/pilot/calibration/measure_fringe.py \
+  /local/pilot-film-frames /tmp/fringe-ids/fixed-3d-dressed /tmp/observations.json \
+  --baseline-profile /local/exact-profile-used-for-baseline.json \
+  --overlay-dir /tmp/fringe-matches
+```
+
+Film frames in this adapter are the original 4 fps extraction, numbered from
+001. Pilot’s mapping from nonuniform motion to signed yaw and its palette are
+role data. An unrelated role supplies its own stations, scale and palette;
+`base.fit.visible_handles` provides shared registration, visible mesh-handle
+extraction, contour peaks and one-to-one assignment. Inspect every overlay.
+Use `--candidate-id-frames /local/candidate/fixed-3d-dressed --scores
+/tmp/fringe-scores.json` to measure movement under the **baseline crop**, with
+frozen correspondences and explicit entries for newly missing handles. Missing
+matches are not zero error. For an original blueprint without offsets, the
+captured origin is zero; for a fitted role, compile a correction **from its
+measured baseline offsets**, retaining prior fitting instead of overwriting or
+double-adding it. Replaying the same numeric record is idempotent.
