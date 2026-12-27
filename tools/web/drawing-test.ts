@@ -106,3 +106,36 @@ assert(Math.abs(cover.geometry.getAttribute('position').getX(0)-.002)<1e-7);
 assert(Math.abs(cover.geometry.morphAttributes.position[0].getZ(0)-.00145)<1e-7);
 assert.equal(pen.geometry.getAttribute('position').getX(0),0);
 assert(Math.abs(pen.geometry.morphAttributes.position[0].getZ(0)-.0017)<1e-7);
+
+// A small raised carrier passes through the *interior* of a large brush
+// triangle. No brush vertex overlaps it, so point-only "clearance" fails.
+const {seatProjectedPatch}=await import('../../base/model/projected-clearance');
+const geometry=(numbers:number[])=>{const h=new BufferGeometry();h.setAttribute('position',new Float32BufferAttribute(numbers,3));return h;};
+for(const scale of [.001,1,100]){
+ const pa=geometry([0,0,0,2,0,0,0,2,0, 0,0,0,0,-2,0,2,0,0].map(x=>x*scale));
+ const ca=geometry([.4,.4,.03,.4,.6,.03,.6,.4,.03].map(x=>x*scale));
+ const original=Array.from(pa.getAttribute('position').array);
+ assert.throws(()=>seatProjectedPatch(pa,ca,{clearance:.01*scale,maximumLift:.02*scale}));
+ assert.deepEqual(Array.from(pa.getAttribute('position').array),original);
+ const r=seatProjectedPatch(pa,ca,{clearance:.01*scale,maximumLift:.05*scale});
+ assert(r.correctedOverlaps===1 && Math.abs(r.maximum-.04*scale)<scale*1e-6);
+ const ap=pa.getAttribute('position');for(const i of [0,1,2,3,5])assert(Math.abs(ap.getZ(i)-.04*scale)<scale*1e-6);
+ assert.equal(ap.getZ(4),0);for(let i=0;i<ap.count;i++)assert.equal(ap.getX(i),original[3*i]);
+ pa.dispose();ca.dispose();
+}
+// A sketched stroke and its underlying cap move in opposite directions.
+// Endpoints do not overlap, while the ordinary interpolated player pose
+// puts the carrier through the stroke interior halfway through the turn.
+const {seatProjectedMotion}=await import('../../base/model/projected-clearance');
+for(const units of [.001,1,100]){
+ const p=geometry([0,0,0,.2,0,0,0,.2,0].map(a=>a*units)),c=geometry([1,0,.02,1.2,0,.02,1,.2,.02].map(a=>a*units));
+ const move=(g:BufferGeometry,dx:number)=>{const q=g.getAttribute('position').clone();for(let i=0;i<q.count;i++)q.setX(i,q.getX(i)+dx*units);g.morphAttributes.position=[q];};
+ move(p,1);move(c,-1);
+ const a=p.getAttribute('position'),b=p.morphAttributes.position[0],before=[Array.from(a.array),Array.from(b.array)];
+ assert.throws(()=>seatProjectedMotion(p,c,{substeps:8,clearance:.005*units,maximumLift:.006*units}),/more than/);
+ assert.deepEqual([Array.from(a.array),Array.from(b.array)],before);
+ const stat=seatProjectedMotion(p,c,{substeps:8,clearance:.005*units,maximumLift:.10*units});
+ assert(stat.raised>0&&stat.poses===9);assert((a.getZ(0)+b.getZ(0))/2>=.02499*units);
+ assert.equal(a.getX(0),0);assert.equal(b.getX(0),Math.fround(units));
+ p.dispose();c.dispose();
+}

@@ -63,7 +63,7 @@ export function pilotFixedEyes(){
    for(let k=0;k<uv.count;k++){const [u,v]=irisMeridian(uv.getX(k),uv.getY(k),fit.irisMeridian);uv.setXY(k,u,v);}uv.needsUpdate=true;
   }
  }
- for(const m of eye.group.children as Mesh[])if(m.name==='Sclera and fixed iris'){const rest=authoredGlobes.get(m.userData.side)!;wrapFinalCornea(rest,m.geometry,(eye.group.children as Mesh[]).filter(o=>o.userData.side===m.userData.side),opticLoops.sectors,{skinClearance:.00045,inkClearance:.00077,extrapolate:.0038,motionEnvelope:fit.lidEnvelope});rest.dispose();}
+ for(const m of eye.group.children as Mesh[])if(m.name==='Sclera and fixed iris'){const rest=authoredGlobes.get(m.userData.side)!;wrapFinalCornea(rest,m.geometry,(eye.group.children as Mesh[]).filter(o=>o.userData.side===m.userData.side),opticLoops.sectors,{skinClearance:.00045,inkClearance:.00077,extrapolate:.0038,motionEnvelope:fit.lidEnvelope,restInkContact:fit.restInkContact});rest.dispose();}
  const {originY,browLift,browWeight,browSpan,browCurve}=fit.facialInk;
  for(let i=0;i<3;i++){const points=strokes[0].curves[i],mid=(Math.min(...points.map(p=>p[0]))+Math.max(...points.map(p=>p[0])))/2;const coords=points.map(([x,y,r])=>[(i===0?x:mid+(x-mid)*browSpan)*.001,originY+(i===0?y:points[0][1]+(y-points[0][1])*browCurve)*.001+(i===0?0:browLift),r*.001*(i===0?1:browWeight)]);
  eye.group.add(surfaceStroke(i===0?'Neutral nose ink':'Neutral brow '+i,coords,surface,i===0?0xba9488:0x39364e,.00030));}

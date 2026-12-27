@@ -1,5 +1,6 @@
 import {BufferGeometry,Mesh} from 'three';
 import {guardMorphEnvelope,type MorphEnvelope} from './morph-envelope';
+import {seatProjectedMotion,seatProjectedPatch} from './projected-clearance';
 import {triangleAnchor} from './triangle-surface';
 
 /** Transport tarsal skin/ink in the eye's authored rest chart onto the *final*
@@ -8,7 +9,7 @@ import {triangleAnchor} from './triangle-surface';
  * This operation edits the real morph positions offline, not their draw order.
  * Two positive-length clearance values are in local scene units. */
 export function wrapFinalCornea(authored:BufferGeometry,finished:BufferGeometry,parts:Mesh[],sectors:number,
-  cfg:{skinClearance:number;inkClearance:number;extrapolate:number;motionEnvelope?:MorphEnvelope}){
+  cfg:{skinClearance:number;inkClearance:number;extrapolate:number;motionEnvelope?:MorphEnvelope;restInkContact?:{clearance:number;maximumLift:number;substeps?:number}}){
  const rest=authored.getAttribute('position'),surf=finished.getAttribute('position'),norm=finished.getAttribute('normal');
  if(!rest||!surf||!norm||rest.count!==surf.count||sectors<8||rest.count<sectors+1||Math.min(cfg.skinClearance,cfg.inkClearance,cfg.extrapolate)<=0)
   throw Error('Incompatible corneal rest/surface charts');
@@ -47,5 +48,15 @@ export function wrapFinalCornea(authored:BufferGeometry,finished:BufferGeometry,
   }
   if(skin&&cfg.motionEnvelope)mesh.userData.morphClearance=guardMorphEnvelope(g,finished,cfg.motionEnvelope);
   g.computeBoundingSphere();
+ }
+
+ // The lashes are authored on a drawing surface. If the final settled
+ // upper lid actually passes through an open pen, move only the overlapping
+ // portion outward. Never project the entire pen onto the eyeball.
+ if(cfg.restInkContact){
+  const upper=parts.find(m=>m.userData.role==='Upper eyelid skin'),pen=parts.find(m=>m.userData.role==='Physical tapered upper lash');
+  if(!upper||!pen)throw Error('Missing upper-lid resting contact pair');
+  const contact=cfg.restInkContact;
+  pen.userData.lidInkContact=contact.substeps===undefined?seatProjectedPatch(pen.geometry,upper.geometry,contact):seatProjectedMotion(pen.geometry,upper.geometry,{...contact,substeps:contact.substeps});
  }
 }

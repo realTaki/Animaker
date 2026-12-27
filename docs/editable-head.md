@@ -66,3 +66,36 @@ visible eyeball-mask pixels at full closure in front, +40, +90, −40, −90
 degrees. At rest, ±120 still show a narrow edge (18/19 ID pixels at this
 test resolution); this is not exact source matching. These tests neither
 prove continuous-time nonintersection nor replace a shaded visual review.
+
+### Check the lash against the moving eyelid too
+
+A clean eyelid/globe test does not prove the lash lies on the cover. On the
+previous Pilot, the drawn upper lash intersected the lid in **54 triangle
+pairs per eye at rest, and 217 at one-sixth blink**. Testing only existing
+brush vertices missed crossings through triangle interiors. The correction
+is offline on the real mesh: clip pairs of local chart triangles in two
+dimensions, evaluate their relative depths at every corner of the overlap,
+and seat the affected paint vertices above the eyelid. Identical brush seam
+vertices share their correction. Sample both moving surfaces under the same
+linear morph interpolation as a glTF client and constrain both adjacent
+keys. Put the depth axis and displacement limit in the asset's local
+coordinate convention. Reject corrections that would detach the pen.
+
+`base/model/projected-clearance.ts` handles static or matching absolute
+morph tracks. It does not retarget different animations, linearly
+interpolate camera corrections, promise continuous collision freedom or
+replace a standard loader review. The Pilot profile opts in. To check the
+actual portable asset and both sides with the shared triangle-intersection
+test, run:
+
+```sh
+python tools/qa/check-optic-contact.py dist/anime-pilot-quad.glb --ink --check \
+  --poses 0,.041667,.083333,.125,.166667,.208333,.25,.291667,.333333,.375,.416667,.5,.583333,.666667,.75,.833333,.916667,1
+```
+
+At these 18 poses, the tested Pilot asset had zero strict crossings for
+both lids against the globe, and for the upper lash against either the upper
+lid or the globe. An independent normal glTF render showed a connected
+upper line and retained covered eyes during closure; a very thin rear-oblique
+eye edge remains visible. This is a local physical/drawing fix rather than
+a claim that all views match the reference.

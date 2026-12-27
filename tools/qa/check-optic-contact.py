@@ -10,7 +10,8 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from base.qa.strict_crossing_gate import exact
 
-def audit(path, poses):
+def audit(path, poses, ink=False):
+    if not poses or any(not np.isfinite(t) or not 0 <= t <= 1 for t in poses):raise ValueError("Blink samples must be finite and in [0,1]")
     raw=path.read_bytes();n=struct.unpack_from('<I',raw,12)[0];j=json.loads(raw[20:20+n]);start=28+n
     def acc(k):
         a=j['accessors'][k];v=j['bufferViews'][a['bufferView']];nd={'VEC3':3,'SCALAR':1}[a['type']];dtype=np.dtype({5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}[a['componentType']])
@@ -20,7 +21,7 @@ def audit(path, poses):
     roles={}
     for i,node in enumerate(j['nodes']):
         e=node.get('extras',{});role=e.get('role')
-        if role not in ['Sclera and fixed iris','Upper eyelid skin','Lower eyelid skin']:continue
+        if role not in ['Sclera and fixed iris','Upper eyelid skin','Lower eyelid skin']+(['Physical tapered upper lash'] if ink else []):continue
         if set(node)&{'translation','rotation','scale','matrix','skin'}:raise ValueError('Expected relative rest-frame eye siblings')
         m=j['meshes'][node['mesh']];p=m['primitives'][0]
         if len(m['primitives'])!=1 or p.get('mode',4)!=4:raise ValueError('Expected a single triangle surface')
@@ -28,20 +29,25 @@ def audit(path, poses):
         keys=[acc(t['POSITION']).astype(float) for t in p.get('targets',[])]
         if role!='Sclera and fixed iris' and (m.get('extras',{}).get('targetNames',[])!=['Blink_1_3','Blink_2_3','Blink'] or len(keys)!=3):raise ValueError('Expected the three anatomical blink targets')
         roles[(e['side'],role)]=(P,F,keys,parent[i])
+    pairs=[('Sclera and fixed iris',r,r) for r in ('Upper eyelid skin','Lower eyelid skin')]
+    if ink:pairs += [('Upper eyelid skin','Physical tapered upper lash','Upper lash vs lid cap'),('Sclera and fixed iris','Physical tapered upper lash','Upper lash vs globe')]
+    def posed(surface,q):
+        points,faces,keys,host=surface
+        moved=points.copy()
+        for i,key in enumerate(keys,1):moved+=key*max(0,1-abs(3*q-i))
+        return moved,faces,host
     out={}
-    for side in ['L','R']:
-        P,F,_,host=roles[(side,'Sclera and fixed iris')];out[side]={}
+    for side in ('L','R'):
+        out[side]={}
         for pose in poses:
             tally={}
-            for role in ('Upper eyelid skin','Lower eyelid skin'):
-                V,T,keys,h=roles[(side,role)]
+            for role_a,role_b,label in pairs:
+                P,F,host=posed(roles[side,role_a],pose);V,T,h=posed(roles[side,role_b],pose)
                 if host!=h:raise ValueError('Optic surfaces do not share a rest frame')
-                V=V.copy()
-                for ix,key in enumerate(keys,1):V+=key*max(0,1-abs(3*pose-ix))
                 ff=np.vstack([F,T+len(P)]);sel=np.arange(len(ff))>=len(F);hit=exact(np.vstack([P,V]),ff,sel);hit=hit[(hit[:,0]<len(F))&(hit[:,1]>=len(F))]
-                tally[role]=len(hit)
+                tally[label]=len(hit)
             out[side][str(pose)]=tally
     return out
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('glb',type=Path);ap.add_argument('--poses',default='0,.083333,.166667,.25,.333333,.5,.666667,.833333,1');ap.add_argument('--check',action='store_true');args=ap.parse_args();data=audit(args.glb,[float(x) for x in args.poses.split(',')]);print(json.dumps(data,indent=2));sys.exit(1 if args.check and any(count for p in data.values() for roles in p.values() for count in roles.values()) else 0)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('glb',type=Path);ap.add_argument('--poses',default='0,.083333,.166667,.25,.333333,.5,.666667,.833333,1');ap.add_argument('--check',action='store_true');ap.add_argument('--ink',action='store_true',help='Also check real animated upper ink against moving cover and cornea');args=ap.parse_args();data=audit(args.glb,[float(x) for x in args.poses.split(',')],ink=args.ink);print(json.dumps(data,indent=2));sys.exit(1 if args.check and any(count for p in data.values() for roles in p.values() for count in roles.values()) else 0)
