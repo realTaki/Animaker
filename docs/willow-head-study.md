@@ -738,3 +738,70 @@ the upper lock still bends outward more sharply than the hand-drawn
 source, its lower end retains a previously visible gap near the body,
 and the ear ink remains too pale. Neither the ear shape nor the overall
 art is claimed complete. No original frame, render, or GLB is in Git.
+
+### R46b — compact forward-facing physical auricle and inner ear art
+
+The ear reveal exposed a previously smooth drooping side plate. The source
+shows a readable curved inner rim and shorter visually separated ear contour.
+Preserve all other character parameters and the physical old hair/cloth
+assembly. Reuse the common `earField` and `surfaceStroke` implementations.
+The role profile specifies the physical ear shape, yaw (39 degrees forwards),
+fixed local chart (52 degrees oblique anterior/lateral), pigmented cubic
+strokes and sample height. The ear host is an actual carved solid, not a
+decal or view-dependent billboard. Sampling the actual triangulated parent
+from a fixed anatomical chart places two tapered C-shaped 3D ink surfaces
+on each auricle without the previous near-invisible side-facing projection.
+A missing parent surface sample is rejected, not replaced by a default
+offset. The original host-head and host-scalp attachment overlap remains
+explicitly counted, rather than treating the ear as part of a welded head.
+
+Actual R46b ordinary GLB SHA-256
+`d930176e28ffb34fb78e628639938a0ff1d427bd4bb19ab6347f75052de478c4`.
+Both true carved auricles have all edges of incidence 2 (2754 and 2796),
+oppositely oriented along each shared edge, with nondegenerate real
+triangles. The old ear self crossing counts 2 and 6 become zero; two old
+nonmanifold edges of incidence 4 on each ear are absent. The previous inner
+helix/cup crossing counts 16 per ear become zero; each actual ink strip
+also has zero strict self and parent crossings. Both body auricles and
+all four physically attached ink pieces are pure Head-bound, with the
+same old inverse bind matrices; the rest of the asset is unchanged.
+All 209 other meshes preserve geometry/UV/material/skin/morph attributes
+and used inverse bind matrices; every existing node transform and all
+1,074 old animation track values are exact.
+
+Use `npm run ear:art-verify -- OLD.glb PRIOR_HAIR_POSES` after the prior
+accepted asset has its actual dense hair-pose receipt. The matched old/new
+ordinary GLTFLoader test `tools/web/ear-art-motion.ts` checks all 31 large actual old
+head, physical hair and apparel arrays (rest/indices and evaluated
+world-space positions) before reusing them in each of ten articulated
+poses, then separately captures each new physical ear part. It also
+captures five actual face expression endpoints (neutral, Joy, Blink,
+ClosedSmile and CalmGaze+ClosedSmile). Run `tools/willow/check-ear-art.py`
+with the two exact ordinary old/new assets, previous old full hair-pose
+directory, two ear-art pose directories, and output JSON. At every
+sampled articulated pose the combined ear-self count 8→0, ear-part
+pair count 32→0; the ear-root vs head raw count 458→342; the scalp-only
+hair contacts 269→228, with no new partner names; apparel stays zero.
+The five expression states likewise give new left/right auricle-to-head
+root counts 182/160 with zero ink/head crossing. The previous actual
+10-pose visible face/cloth and hair-layer evidence remains applicable to
+the identical loaded head/body/hair geometry, not to a supposed globally
+welded/collision-free character. Two raw scalp/ear-root regions retain
+real overlap and the right helix has six existing scalp triangle pairs.
+
+The source/actual three-time comparison and ordinary PBR views show more
+readable compact ears and visible curved ink, but the approximate manually
+read source-visible bounding boxes at 5.5 and independent 4.5 seconds
+have small regressions in the four edge mean absolute errors
+(1.70→1.77, 1.43→2.07, 2.75→3.15, 1.46→2.14 source px).
+Manual boxes on the low-resolution source are uncertain by roughly 1–2 px;
+the same old fixed approximate camera is used, not refitted per candidate.
+The physical old ear height was about 63.35 mm and the candidate is about
+53.54 mm. The source visible ear lengths would sometimes favor the older
+shape even though the candidate's readable graphic form is better.
+An attempted height correction R46c reached 60.23 mm, but introduced
+four open-boundary edges in the right ear and increased right ink/scalp
+strict contacts 7→9. Reject it, rather than trade sound geometry for a
+small image-box gain. This R46b is a scoped structural/art candidate,
+not a complete face/ear silhouette match. Actual private comparison
+imagery, hashes and raw pose evidence remain outside Git.

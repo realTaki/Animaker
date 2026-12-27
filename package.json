@@ -35,7 +35,8 @@
     "check:hair-pose-manifest": "python -B tools/willow/check-hair-pose-manifest.py",
     "jaw:verify": "npm run export:glb && node tools/web/check-hair-export.mjs && node tools/web/check-jaw-export.mjs",
     "calm:verify": "npm run export:glb && node tools/web/check-calm-export.mjs",
-    "ear:verify": "npm run hair:verify && node tools/web/check-ear-export.mjs"
+    "ear:verify": "npm run hair:verify && node tools/web/check-ear-export.mjs",
+    "ear:art-verify": "npm run export:glb && node tools/web/check-ear-art-export.mjs"
   },
   "dependencies": {
     "three": "0.179.1",

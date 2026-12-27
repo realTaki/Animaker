@@ -14,6 +14,7 @@ import {physicalExpressionHead,attachBlink} from './expression';
 import {willowMandibularInk,willowNeckTone} from './jaw-rim';
 import eyeStyle from '../profile/eye-style-profile.json';
 import {attachCalmGaze} from './calm-gaze';
+import {willowEarArt} from '../profile/ear-art';
 
 const TAU=Math.PI*2;
 const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
@@ -49,21 +50,24 @@ export async function buildHeadStudy(level=2,optics=true){
  const sample=projectedSampler(g),depth=(x:number,y:number)=>sample(x,y)??closedSample(x,y)??.07;
  const seat=(x:number,y:number)=>closedSample(x,y)??.07;
  const blinkSample=projectedSampler(expression.blink),blinkDepth=(x:number,y:number)=>blinkSample(x,y)??closedSample(x,y)??.07;
- const ear: EarForm={center:[.100,1.545,.001],width:.0215,height:.026,depth:.0055,lean:.12,flare:.10,tilt:.12,lobeTaper:.22,lobeRake:.004,tragus:.003,helix:.0034,innerCup:.0045};
+ const ear: EarForm=willowEarArt.form;
  for(const s of [1,-1]){
-  const form=await carve((x,y,z)=>earField(ear,Math.abs(x),y,z),new T.Vector3(s>0?.077:-.122,1.506,-.032),new T.Vector3(s>0?.122:-.077,1.580,.039),.0028);
+  const rot=willowEarArt.bodyYawDegrees*Math.PI/180,cr=Math.cos(rot),sr=Math.sin(rot);
+  const field=(x:number,y:number,z:number)=>{const dx=Math.abs(x)-ear.center[0],dz=z-ear.center[2];return earField(ear,ear.center[0]+cr*dx+sr*dz,y,ear.center[2]-sr*dx+cr*dz)};
+  const form=await carve(field,new T.Vector3(s>0?.066:-.134,1.515,-.038),new T.Vector3(s>0?.134:-.066,1.583,.043),.0025);
   const eg=new T.BufferGeometry();eg.setAttribute('position',new T.Float32BufferAttribute(form.position,3));eg.setAttribute('normal',new T.Float32BufferAttribute(form.normal,3));eg.setIndex(form.index);root.add(mesh('Auricle '+s,eg,P.skin));
-  // The helix and inner bowl are on the actual side surface, not a
-  // front-facing painted ear disk. The same anatomically fixed side sample
-  // works when shown at a completely different camera yaw.
-  const earSample=projectedSampler(eg,[2,1,0],s);
-  for(const [name,controls] of [
-    ['Inner ear helix',[[.009,1.536,.00035],[-.001,1.567,.0009],[-.013,1.558,.00085],[-.009,1.540,.00045]]],
-    ['Inner ear cup',[[.010,1.542,.00035],[-.002,1.553,.00075],[-.009,1.544,.0008],[.004,1.534,.00035]]]
-  ] as [string,number[][]][]){
-    const ink=surfaceStroke(name+' '+s,controls,(z,y)=>s*(earSample(z,y)??s*.095),0xb98a7b,.0006,28);
-    const p=ink.geometry.getAttribute('position');for(let i=0;i<p.count;i++){const z=p.getX(i),y=p.getY(i),x=s*p.getZ(i);p.setXYZ(i,x,y,z)}ink.geometry.computeVertexNormals();root.add(ink);
+  // Fixed anatomical oblique chart on the actual auricle. Unlike the old
+  // outer-X-only lines this material feature follows an anterior/lateral
+  // ear surface and is not invisible in a frontal view. No camera state.
+  const a=willowEarArt.chartDegrees*Math.PI/180,c=Math.cos(a),d=Math.sin(a),ec=new T.Vector3(s*ear.center[0],0,ear.center[2]);
+  const u=new T.Vector3(s*d,0,-c),n=new T.Vector3(s*c,0,d);
+  const toChart=new T.Matrix4().set(u.x,0,u.z,-u.dot(ec),0,1,0,0,n.x,0,n.z,-n.dot(ec),0,0,0,1);
+  const chart=eg.clone().applyMatrix4(toChart),earSample=projectedSampler(chart);
+  for(const item of willowEarArt.curves){
+    const ink=surfaceStroke(item.name+' '+s,item.controls,(x,y)=>{const z=earSample(x,y);if(z===null)throw Error('Ear art outside actual parent surface: '+item.name+' '+x+' '+y);return z;},willowEarArt.tone,willowEarArt.lift,40);
+    ink.geometry.applyMatrix4(toChart.clone().invert());ink.geometry.computeVertexNormals();root.add(ink);
   }
+  chart.dispose();
 
  }
  if(!optics)return root;
