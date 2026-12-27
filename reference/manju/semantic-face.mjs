@@ -9,6 +9,7 @@ import {closeSurfaceVolume} from '../../base/neutral-study/closed-volume.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
 import {sculptBust} from './face-sculpt.mjs';
 import {refineEyeInk} from './eye-ink-sculpt.mjs';
+import {earLobePoint,addConformalEarInk} from './ear-detail-sculpt.mjs';
 const mix=(a,b,t)=>a+(b-a)*t,sat=v=>Math.max(0,Math.min(1,v));
 const oldGeom=explicitGeometry(dense,2,'dense'),oldP=oldGeom.attributes.position.array,oldL1=subdivideMesh(dense),oldL2=subdivideMesh(oldL1);
 const labels=oldL1.vertices.map((_,i)=>String(i)),accepted=new Map(subdivisionLabels({...oldL1,labels}).map((k,i)=>[k,Array.from(oldP.slice(i*3,i*3+3))]));
@@ -118,7 +119,7 @@ function earRings(boundary,side,earOffset=[0,0],earFork=0,earRetopo=false){
  }));
 }
 
-export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false}={}){
+export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,earLobeStudy=false}={}){
  // The original L1 is an editable cage. Use its actual accepted L2 surviving
  // vertex positions to prevent coarse prior mismatch while re-topologizing.
  let m={vertices:oldL1.vertices.map((_,i)=>Array.from(oldP.slice(i*3,i*3+3))),faces:oldL1.faces.map(f=>f.slice()),labels:labels.slice()};
@@ -157,6 +158,7 @@ export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1
    if(hits.length)p[2]=Math.max(p[2],Math.max(...hits)-.006+.008);
   }
  }
+ if(earLobeStudy){m.vertices=m.vertices.map((p,i)=>earLobePoint(p,m.labels[i],earLobeStudy));hi.vertices=hi.vertices.map((p,i)=>earLobePoint(p,hi.labels[i],earLobeStudy))}
  let report=topologyReport(hi);
  if(report.components!==1||report.nonManifold||report.misoriented||report.boundaryLoops.length!==(withMouth?4:3))throw Error('Invalid subdivided orbital mesh');
  return {low:m,high:hi,lowReport,report,restored};
@@ -204,8 +206,11 @@ export function meshGeometry(data){
  for(const [i,p] of data.vertices.entries()){const c=vertexColor(p),label=data.labels?.[i]||'';if(label.includes('ear')){let k=/ring([0-4])/.exec(label),level=k?Number(k[1]):4;c.lerp(new T.Color(0xdf9294),[.01,.07,.02,.36,.52][level]);}if(label.includes('mouth')&&label.includes('ring3'))c.lerp(new T.Color(0xb87577),.45);col.push(c.r,c.g,c.b)}
  g.setAttribute('position',new T.Float32BufferAttribute(data.vertices.flat(),3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
-export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false}={}){
- const root=makeExplicitBust('dense',{clothes});let data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen,earOffset,earFork,earRetopo});const g=meshGeometry(data.high);
+export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false,earLobeStudy=false,earInkStudy=false}={}){
+ if((earLobeStudy||earInkStudy)&&(!withEars||!earRetopo))throw Error('Ear detail requires existing connected retopologized ear patches');
+ if(earLobeStudy&&![true,'out','balanced','rim'].includes(earLobeStudy))throw Error('Unknown ear lobe study');
+ if(earInkStudy&&![true,'topology'].includes(earInkStudy))throw Error('Unknown ear ink study');
+ const root=makeExplicitBust('dense',{clothes});let data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen,earOffset,earFork,earRetopo,earLobeStudy});const g=meshGeometry(data.high);
  const before=root.children.find(o=>o.name==='head'),oldOutline=root.children.find(o=>o.name==='head / silhouette');
  const obj=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));obj.name='head';obj.userData.region='head-neck';
  // Use the actual new head geometry for the outside ink silhouette.
@@ -267,6 +272,7 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
   // painted pinna replaces the connected skin. Thin stylized ridges are
   // fixed anatomical 3D paths on the existing helix and antihelix.
   for(const side of [-1,1]){
+   if(earInkStudy){addConformalEarInk(root,data,g,side,earOffset,earInkStudy);continue}
    for(const spec of [{ring:1,a0:55,a1:304,r:.0024,c:0x68414b},{ring:2,a0:75,a1:242,r:.0016,c:0x95636a},{ring:3,a0:105,a1:220,r:.0012,c:0x9e686e}]){
     const prefix='v/ear'+side+'/ring'+spec.ring+'/',pts=[];
     for(const [i,label] of data.high.labels.entries())if(label.startsWith(prefix)){
