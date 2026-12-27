@@ -8,6 +8,7 @@ The frozen algorithm estimates orientation in a complete level orthographic orbi
 - [Actual known-model results](actual-summary.json): three configurations from two HJT sources, 18 cases/144 views; 18 TP, one FP and no FN, mean yaw MAE 15.52° → 3.05°. Original known-geometry evaluation driver has not been recovered, so these are recorded results rather than a reproducible known-model run. Inputs and ownership are in the [HJT catalog](../../../references/hjt/README.md).
 - [Original AI-sheet receipt](public-sheets-receipt.json): frozen actual decisions used to check replay; diagnostic-only figures from earlier revisions are available in Git history.
 - [Confidence weighting](confidence-weighting/run.py) is a subsequent actual-source test in this same notebook. The [protocol](confidence-weighting/protocol.md), [external input schema](confidence-weighting/config.example.json), [candidate freeze](confidence-weighting/recorded-candidate-freeze.json) and [result](confidence-weighting/recorded-result.json) preserve a replayable controlled failure: graded face-shell mean IoU .60927 → .50137; Keqing tail weights saturate and exactly match uniform votes. Both complete gates fail. The author verified all 16 occupancy archives and scientific results exactly on a clean original CPU replay; the notebook shows aggregate inspection unless the authorized external inputs are supplied.
+- [Local antipodal-axis experiment](local-axis/run.py) tests a separate genuinely generated Fischl hair-only sheet against strict/global/local support. It improves mean held IoU .65713 → .75647 but fails the locked missed-foreground non-regression gate (5/6 pass). The [actual source comparison](local-axis/actual-held-comparison.jpg) shows the trade-off. The exact original solver, shared confidence core, freeze and [recorded result](local-axis/recorded-result.json) are available.
 - The current downstream test is [Q3/e4](../../Q3/e4/experiment.ipynb); it finds no net held silhouette improvement.
 
 ## Reproduce
@@ -39,3 +40,16 @@ python verify_replay.py /tmp/confidence-replay
 ```
 
 The original frozen preregistration identifies its historical source bytes; the current manifest checks the path-portable source files and exact recorded numerical artifacts. Original handoff archive SHA256 04b74775468dd1e083ad1fb72bf752fefdb13076f0460c7e8e71f047cbe2b0fa; its redundant summary and figure have been consolidated into the notebook.
+
+### Local-axis actual replay
+
+Generated fitting needs only the exact repository [Fischl input](../../../references/hjt/generated/fischl-hair-eight-view-ai.png). Held evaluation requires the external authorized source directory identified by [source-preflight.json](local-axis/source-preflight.json), containing the exact private geometry and component receipt. The notebook executes fitting and candidate freeze if the image is present, and executes the actual held evaluation only with ANIMAKER_FISCHL_SOURCE_DIR set. CLI equivalents:
+
+```bash
+python researches/Q1/e4/local-axis/run.py fit --image references/hjt/generated/fischl-hair-eight-view-ai.png --output-dir /tmp/local-axis-replay
+python researches/Q1/e4/local-axis/run.py freeze --output-dir /tmp/local-axis-replay
+python researches/Q1/e4/local-axis/run.py evaluate --source-dir /private/authorized/fischl --output-dir /tmp/local-axis-replay
+python researches/Q1/e4/local-axis/verify_replay.py /tmp/local-axis-replay
+```
+
+Exact preregistration [protocol](local-axis/protocol.md) and [generation receipt](local-axis/generation-receipt.json) record the original input and fixed experiment. The original author path-portable actual fit on PHX reproduced all three compressed candidate archives and training numbers (fit receipt 38227f34…, freeze 99b8492c…). Independent portable held replay on the authorized cloud source reproduced every per-view metric, gate and candidate hash (held receipt SHA-256 11975cfd2b0ba998686c4a9dd610cdb906c97742b53d8df9920f04b944ae0714). The notebook's new generated-only fit independently matches all three candidate bytes. Original source package SHA-256 28bd9892057dc97b7b5746e7d79c6999fc79ed986c7fcd936a56f0be1a8f6e4d; standalone summary consolidated into the current entry, source and receipts unchanged.
