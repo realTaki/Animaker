@@ -14,4 +14,4 @@ From the repository root after `npm ci`:
 
 Generated files are untracked in `dist/manju/`. Input illustrations and video remain independent reference evidence, not our own model renders or known exact camera geometry. Missing/repeated views are listed in the manifest.
 
-Frozen prior role-source Git commit: `eddf0b159dbad0dc18681c24f4c8196acbe8e128`; original tree: `2ade14aa36fdec8749f3156d943931787b6855a4`. The historical full snapshot including legacy scripts and prior documentation can be recovered by that exact identity. See main research gate before making new model changes.
+Prior role-source snapshot: `19d4f2c6f67cb0b16e7dafa8ca2a27e18d5b3902`, exact original tree `2ade14aa36fdec8749f3156d943931787b6855a4`. The [history provenance map](../../docs/history-provenance.md) resolves its original recorded commit ID. See main research gate before making new model changes.

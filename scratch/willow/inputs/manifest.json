@@ -223,9 +223,10 @@
       "original_sha256": "a6c9b30b2d6bda991fb55584e7d95d47ca4f47497981359a4e9c5a7f99b5bb86",
       "original_bytes": 8798608,
       "original_git": {
-        "commit": "52102f852c6b36d0e5d3754a4ca92ca1c7e80f1c",
+        "commit": "28a1614db2a3acaad10d0067af39570b061af1a6",
         "path": "scratch/willow/inputs/turntables/willow-gemini-turntable-original.mp4",
-        "blob": "cba057beb75a60b46424284fcb3c42a6ce43399e"
+        "blob": "cba057beb75a60b46424284fcb3c42a6ce43399e",
+        "pre_rewrite_commit": "52102f852c6b36d0e5d3754a4ca92ca1c7e80f1c"
       },
       "coverage": "Three genuine sequential AI reference turns: bald head/shoulders, head and hair, clothed-body turn. Each visibly shows front, both lateral directions and rear before returning toward front; exact yaw, rigid identity and calibrated camera not established. The clothed turn does not cover the lower legs/feet fully. Some hair tips are cropped in the close-up.",
       "notes": "All original video frames retained in actual order, including discontinuities, occlusions, style changes, apparent detail births/deaths and framing changes. Do not infer a one-to-one rigid 3D camera angle from time, mirror missing evidence, or discard disagreements. The sword appears on the character’s left in both near-frontal body views, but opposite-side visibility alone is not proof of a side switch. The original already exists in the exact historical commit and user’s source archive; only the visual stream is repeated in the current input directory.",
@@ -368,9 +369,9 @@
     "temporal_identity_and_view_registration": "Actual whole-turn rendering is not a known rigid 3D solution. f568→569 body segment exhibits abrupt cowlick/lock and coat/cuff appearance changes; visible and unobservable parts must be handled separately. Preserve source order and all disputed frames for final role evaluation."
   },
   "archive_root": "scratch/willow/inputs",
-  "historical_role_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
-  "historical_role_tree": "5519bff5e658556362b623d080708a61af032ce3",
-  "path_resolution": "Every assets[].path is relative to this manifest directory; design_inspiration.archived_git identifies historical private provenance rather than a live input path. Source and original filenames preserve provenance, not live paths.",
+  "historical_role_commit": "8a6d2738085e32a52b145c35bbcd20067a726668",
+  "historical_role_tree": "c154abff45202b5bcbea6464c3b1e5805be1c6d6",
+  "path_resolution": "Every assets[].path is relative to this manifest directory; design_inspiration.former_git preserves the historical identity of a film removed from main history rather than a live file or input. Source and original filenames preserve provenance.",
   "design_inspiration": {
     "kind": "historical-design-inspiration",
     "source": "https://x.com/nbykos/status/2133852341086699979",
@@ -397,11 +398,14 @@
     "bytes": 14566644,
     "source_creator": "@nbykos",
     "generation": "Kling AI (creator-generated film; identified by the project owner)",
-    "archived_git": {
+    "former_git": {
       "commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
       "path": "inputs/design/original-source-film.mp4",
       "blob": "7108cdaf8404cc314f73a6356815c96987a8ba59",
-      "scope": "Historical private silent archive only; not a current file or required modeling input."
+      "scope": "Original silent-copy provenance; its bytes are excluded from reachable main history and are not a modeling input.",
+      "removed_from_main_history": true
     }
-  }
+  },
+  "original_historical_role_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
+  "original_historical_role_tree": "5519bff5e658556362b623d080708a61af032ce3"
 }

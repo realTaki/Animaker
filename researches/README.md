@@ -26,3 +26,5 @@ Evaluate viewing geometry, local semantic details and coherent style shifts sepa
 The [research protocol](../skills/design-to-3d/references/inverse-modeling-research.md) defines data, provenance and metrics. The [known-geometry catalog](../references/hjt/README.md) describes methodological exercises. [Pilot, Manju and Willow](../scratch/README.md) form the eventual examination set. Git contains shareable research summaries and methods; restricted source assets, render pixels, fitted character arrays and diagnostics stay in the private research record.
 
 Use English for repository research summaries, protocols, figures and reproduction reports. Preserve original frozen evidence; label translated presentation variants separately.
+
+The [history provenance map](../docs/history-provenance.md) resolves originally recorded experiment revision IDs to their current reachable equivalents.

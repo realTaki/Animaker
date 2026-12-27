@@ -33,7 +33,7 @@ The optional private reference visual evaluation is generated using `scratch/man
 R21 is a separate frozen commit. A real visible-part diagnostic raster identifies the too broad right temple blade; the R22/24 role-specific fixes narrow this actual ribbon, preserve rooted assembly, refine four long inward-fanning side curls and adjust the first left root from observed strict intersections. The exact guide coordinates can be reproduced with the committed role scripts against R21. Neither the shared sweep nor the semantic face is replaced:
 
 ```sh
-git show f20f5e76f2773c3664d7683e5204dc8c54f28e22:scratch/manju/layered-hair-guides.json > /tmp/manju-R21-guides.json
+git show 34d68137c3a5b9ff3ea141a3be26b21eb6351444:reference/manju/layered-hair-guides.json > /tmp/manju-R21-guides.json
 python scratch/manju/tools/manju/shape-temples.py /tmp/manju-R21-guides.json /tmp/manju-R22-guides.json
 python scratch/manju/tools/manju/shape-front-hair.py /tmp/manju-R22-guides.json /tmp/manju-R24-guides.json
 ```
@@ -58,7 +58,7 @@ R25 is frozen independently. A real visible-part raster located the two too-stra
 The role data can be reproduced from frozen R25:
 
 ```sh
-git show 3b75749e85d4590aa462dfda6870da3239293b0b:scratch/manju/layered-hair-guides.json > /tmp/manju-R25-guides.json
+git show 7dfbc495f70c5622e9a3292e978eb13bdf5e2a86:reference/manju/layered-hair-guides.json > /tmp/manju-R25-guides.json
 python scratch/manju/tools/manju/shape-hair-joins.py /tmp/manju-R25-guides.json /tmp/manju-R32-guides.json
 node tools/qa/check-root-extension.mjs
 node scratch/manju/tools/manju/check-root-extension.mjs

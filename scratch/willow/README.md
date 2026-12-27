@@ -14,4 +14,4 @@ From the repository root after `npm ci`:
 
 Generated files are untracked in `dist/willow/`. Input illustrations and video remain independent reference evidence, not our own model renders or known exact camera geometry. Missing/repeated views are listed in the manifest.
 
-Frozen prior role-source Git commit: `86bcd6867034ca76678cfe8dcd93c88dc806ff89`; original tree: `5519bff5e658556362b623d080708a61af032ce3`. The historical full snapshot including legacy scripts and prior documentation can be recovered by that exact identity. See main research gate before making new model changes.
+Prior role-source successor: `8a6d2738085e32a52b145c35bbcd20067a726668`, tree `c154abff45202b5bcbea6464c3b1e5805be1c6d6`. This preserves the role snapshot except the historical creator-film file. The [history provenance map](../../docs/history-provenance.md) and migration receipt record the original measured snapshot. See main research gate before making new model changes.

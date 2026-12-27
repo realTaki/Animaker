@@ -23,7 +23,7 @@ No agent-produced model/GLB, OpenCV mask, fitted coordinates, QA overlay, render
 
 ## Historical design inspiration (not a modeling input)
 
-The original [@nbykos Kling AI film](https://x.com/nbykos/status/2133852341086699979) inspired Willow's visual design; it is a moving/posing scene, not a calibrated turntable. It is not a current input. The manifest's separate `design_inspiration` record preserves source attribution, original SHA-256 and the verified silent archival copy's SHA-256, byte size and 361 decoded frames. That copy remains in the private historical commit recorded there. All formal modeling views and turntable sequences are independently generated references.
+The original [@nbykos Kling AI film](https://x.com/nbykos/status/2133852341086699979) inspired Willow's visual design; it is a moving/posing scene, not a calibrated turntable. It is not a current input. The manifest's separate `design_inspiration` record preserves source attribution, original SHA-256 and the verified silent archival copy's SHA-256, byte size and 361 decoded frames. The creator-film bytes were removed from reachable main history; the manifest retains their former provenance and original public source link. The separately supplied Gemini reference video remains an input. All formal modeling views and turntable sequences are independently generated references.
 
 ## New user-supplied Gemini alternatives (2026-12-27)
 
