@@ -265,3 +265,24 @@ the same bounded field moves every affected original fringe sheet, with
 inverse-transpose normals. Roots and tips are pinned. A safety check rejects
 a field whose vertical derivative could reverse. No renderer angle or alpha
 mask enters the geometry.
+
+**Physical thickness versus ordered re-meshing.** Pilot's default fringe extrudes
+its sculpted relief and reverse surface along one head-local drawing direction.
+The two layers keep the same lateral footprint. This is actual glTF geometry:
+ordinary viewers need no corresponding shader. The implementation accepts a
+different rest axis for another ribbon. This does not make a pre-existing
+folded sheet globally injective, and it cannot prevent collisions between
+different overlapping locks or their underlayers.
+
+```sh
+python tools/qa/check-pilot-fringe.py /local/physical-candidate.glb
+```
+
+On the archived comparison before/after, the seven leaves were measured from
+the same 55,456-triangle hair primitive with unchanged indices and bone layout.
+Strict same-leaf interior triangle crossings (front and reverse together) went
+from 1,101 to 14, all left in one tip; between neighbouring leaves from 7 to 6;
+and against all other hair layers from 1,361 to 1,497. Fringe/skin remained
+0. A chart remeshing trial reached zero within each lock but raised the
+neighbouring count to 94 without a visible advantage, so it is not used. Do
+not cite the first measure by itself as proof of clean hair topology.

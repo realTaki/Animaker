@@ -1,3 +1,4 @@
+import {ribbonDepthShell} from '../../../base/model/ribbon-depth-shell';
 import form from "../profile/pilot-form.json";
 import headCage from "../profile/pilot-neutral-quads.json";
 import { taperLock, fringeLift, combLeaf, ribbonDepthOffset, rimEnvelope } from "../../../base/model/shape-forms";
@@ -246,6 +247,8 @@ function webDrop(x:number,y:number):number {
     const [root,tip]=forkWeb.anchorYpx;
     return -BUST*delta*smoothstep(root,yc,py)*(1-smoothstep(yc,tip,py));
 }
+const fringeShell=ribbonDepthShell(new Vector3(0,0,1));
+
 /** Gives a strand its body and hangs it on the bones. */
 function build(rig: Rig, to: Sculpt, o: Strand): void {
     const n = o.along.length, m = o.across.length, s: Stamp = { position: [], normal: [], uv: [], index: [] }, joints: number[] = [], weights: number[] = [], data: number[] = [], load = new Load();
@@ -269,7 +272,11 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
             // At its very point it has no width left to tell which way it faces.
             if (w < 0.0004 && j > 0) { f.copy(out[(j - 1) * m + i]); du.copy(side[(j - 1) * m + i]); } else { if(f.lengthSq()<1e-16&&o.kind===CAP) f.copy(p).sub(MID).normalize().multiplyScalar(outward<0?-1:1); f.normalize(); if (outward < 0) { f.negate(); } du.normalize(); }
             const e = free(c, t), deep = Math.min(bend, w * 0.5) * e * Math.pow(Math.abs(c), 2.6), body = Math.min(o.thick, w * 0.7) * mix(1, Math.sqrt(Math.max(0, 1 - c * c)), e), up = o.lift === undefined ? 0 : o.lift(c, t);
-            top.push(p.clone().addScaledVector(f, up - deep)); low.push(p.clone().addScaledVector(f, up - deep - body));
+            if(o.kind===FRINGE){
+                const [outer,inner]=fringeShell(p,up-deep,body);top.push(outer);low.push(inner);
+            }else{
+                top.push(p.clone().addScaledVector(f, up-deep));low.push(p.clone().addScaledVector(f, up-deep-body));
+            }
             out.push(f); side.push(du); loose.push(e);
             const [open, , end] = o.part[c < 0 ? 0 : 1], [over, , stop] = o.part[c < 0 ? 1 : 0], from = o.line === undefined ? open : o.line, other = o.line === undefined ? over : o.line, near = (t - from) / (end - from);
             own.push(mix(near, (t - other) / (stop - other), 0.5 * (1 - Math.abs(c))));

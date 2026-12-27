@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {PlaneGeometry,Float32BufferAttribute,Uint16BufferAttribute} from 'three';
+import {Vector3,PlaneGeometry,Float32BufferAttribute,Uint16BufferAttribute} from 'three';
 import {anatomicalOpening} from '../../base/model/anatomical-opening';
 import {subdividePatch,type Patch} from '../../base/model/subdivision-patch';
 // Invented planar source, normal UV, no Pilot labels, transforms, dimensions or model assets.
@@ -21,3 +21,15 @@ assert.deepEqual(test(.017).userData.anatomicalOpenings,[map]);assert.equal(skin
 const cube:Patch={vertices:[[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]],faces:[[3,2,1,0],[4,5,6,7],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],labels:{editable:4}};
 const CC=subdividePatch(cube,2);assert.equal(CC.faces.length,96);assert.equal(CC.labels.editable,4);assert(CC.faces.every(q=>q.length===4));
 console.log('Synthetic mixed-size orbital openings: indexed skin preserved; all wall edges welded; adjustable physical depth; two subdivision levels keep coarse semantic IDs.');
+
+import {ribbonDepthShell} from '../../base/model/ribbon-depth-shell';
+for(const depth of [new Vector3(0,0,3),new Vector3(1,-2,4)]){
+ const axis=depth.clone().normalize(),shell=ribbonDepthShell(depth),point=new Vector3(.7,-.2,.3);
+ for(const scale of [.001,1,100]){const [outer,inner]=shell(point,.12*scale,.08*scale);
+  assert(Math.abs(outer.clone().sub(inner).dot(axis)-.08*scale)<1e-12);
+  assert(outer.clone().sub(inner).cross(axis).length()<1e-12);
+  assert(Math.abs(outer.clone().sub(point).dot(axis)-.12*scale)<1e-12);}
+ assert.throws(()=>shell(point,0,-1));
+}
+assert.throws(()=>ribbonDepthShell(new Vector3()));
+console.log('Rigid-axis ribbon shell preserves footprint and physical thickness with a rotated frame at three scales.');
