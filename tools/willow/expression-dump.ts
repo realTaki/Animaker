@@ -6,10 +6,11 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const out=process.argv[2];if(!out)throw Error('Private artifact destination required');
 await mkdir(out,{recursive:true});
 const b=await readFile('dist/willow-wardrobe.glb'),a=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),'');
-const meshes:T.SkinnedMesh[]=[];a.scene.traverse(o=>{if(o instanceof T.SkinnedMesh&&o.morphTargetDictionary&&'Joy' in o.morphTargetDictionary)meshes.push(o)});
+const allTargets:T.SkinnedMesh[]=[];a.scene.traverse(o=>{if(o instanceof T.SkinnedMesh&&o.morphTargetDictionary&&'Joy' in o.morphTargetDictionary)allTargets.push(o)});
+const meshes=allTargets.filter(m=>m.name!=='Fixed_mandibular_ink');assert.equal(allTargets.length,5);
 assert.equal(meshes.length,4);assert(meshes.every(m=>m.geometry.morphAttributes.position?.length===(m.name==='Explicit_low_polygon_head'?3:2)&&m.geometry.morphAttributes.normal?.length===(m.name==='Explicit_low_polygon_head'?3:2)));
 const mix=new T.AnimationMixer(a.scene),clip=a.animations.find(c=>c.name==='Joyful smile')!;assert(clip);
-const action=mix.clipAction(clip).reset().play();mix.setTime(1.5);assert(meshes.every(m=>Math.abs(m.morphTargetInfluences![m.morphTargetDictionary!.Joy]-1)<1e-6),'Actual animation clip did not open all cavities');
+const action=mix.clipAction(clip).reset().play();mix.setTime(1.5);assert(allTargets.every(m=>Math.abs(m.morphTargetInfluences![m.morphTargetDictionary!.Joy]-1)<1e-6),'Actual animation clip did not open all cavities');
 mix.stopAllAction();mix.clipAction(a.animations.find(c=>c.name==='standing')!).reset().play();mix.setTime(0);a.scene.updateMatrixWorld(true);
 const q=new T.Vector3();
 for(let k=0;k<=8;k++){

@@ -3,6 +3,7 @@ import {subdivideMesh} from '../../../base/neutral-study/subdivide-quad.mjs';
 import {geometryFromVertices} from '../../../base/neutral-study/indexed-surface.mjs';
 import cage from '../profile/head-expression-cage.json';
 import eyeSculpt from '../profile/eye-sculpt-deltas.json';
+import jawSculpt from '../profile/jaw-sculpt-deltas.json';
 import blinkSculpt from '../profile/blink-sculpt-deltas.json';
 import closedSmileSculpt from '../profile/closed-smile-profile.json';
 
@@ -14,6 +15,7 @@ export const CLOSED_SMILE='ClosedSmile';
  * This intentional topology revision has a real third semantic face opening. */
 function endpoint(source:number[][],level:number,blink=false){
  let m={vertices:source.map(p=>p.slice()),faces:cage.faces.map(f=>f.slice())};
+ for(const [i,dx,dy,dz] of jawSculpt.deltas){m.vertices[i][0]+=dx;m.vertices[i][1]+=dy;m.vertices[i][2]+=dz;}
  for(const [i,dx,dy,dz] of eyeSculpt.deltas){m.vertices[i][0]+=dx;m.vertices[i][1]+=dy;m.vertices[i][2]+=dz;}
  if(blink)for(const [i,dx,dy,dz] of blinkSculpt.deltas){m.vertices[i][0]+=dx;m.vertices[i][1]+=dy;m.vertices[i][2]+=dz;}
  for(let i=0;i<level;i++)m=subdivideMesh(m);

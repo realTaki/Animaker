@@ -64,7 +64,7 @@ export async function bindHeadStudy(P:Patterns,headScale=willowHeadProportion.he
   const g=o.name==='Explicit low polygon head'?source:prepareDetail(source);
   if(!g.getAttribute('normal'))g.computeVertexNormals();
   const material=o.material as T.MeshStandardMaterial|T.MeshBasicMaterial,color=material.color.getHex();
-  const isCranium=o.name==='Explicit low polygon head',isHair=/crown|curtain|curl|lock|fringe|temple rim|cowlick/i.test(o.name);
+  const isCranium=o.name==='Explicit low polygon head'||o.name==='Fixed mandibular ink',isHair=/crown|curtain|curl|lock|fringe|temple rim|cowlick/i.test(o.name);
   const p=g.getAttribute('position'),ids:number[]=[],weights:number[]=[],uv=g.getAttribute('uv');
   const strand=facts.find(k=>o.name===k.label+' solid'||o.name===k.label+' parting ink'||o.name===k.label+' strand ink');
   for(let i=0;i<p.count;i++){
@@ -93,9 +93,9 @@ export async function bindHeadStudy(P:Patterns,headScale=willowHeadProportion.he
   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(ids,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
   // P.skin strips the generic packed glove-color channel. Explicit authored
   // portable facial pigment is an actual, separately opted-in vertex COLOR_0.
-  const pigment=material instanceof T.MeshBasicMaterial&&material.vertexColors?g.getAttribute('color'):undefined;
+  const pigment=material.vertexColors&&(material instanceof T.MeshBasicMaterial||o.name==='Explicit low polygon head')?g.getAttribute('color'):undefined;
   const m=P.skin(o.name,g,color,!(material instanceof T.MeshBasicMaterial));
-  if(pigment)g.setAttribute('color',pigment);
+  if(pigment){g.setAttribute('color',pigment);(m.material as T.MeshStandardMaterial).vertexColors=true;}
   if(material instanceof T.MeshBasicMaterial)m.material=new T.MeshBasicMaterial({color,side:T.DoubleSide,vertexColors:!!pigment});
   m.frustumCulled=false;
  });

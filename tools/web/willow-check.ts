@@ -56,12 +56,12 @@ if(process.argv.includes('--willow-export')){
   new T.VectorKeyframeTrack(root.uuid+'.position',timeline,worldMoves)]);
  clips.push(clip);
  const face=meshes.filter(m=>m.morphTargetDictionary&&JOY in m.morphTargetDictionary);
- assert.equal(face.length,4,'Expected connected face + physical lip, cavity and upper tooth band');
+ assert.equal(face.filter(m=>m.name!=='Fixed mandibular ink').length,4,'Expected connected face + physical lip, cavity and upper tooth band');assert(face.some(m=>m.name==='Fixed mandibular ink'),'Mandibular ink must share real expression correspondence');
  clips.push(new T.AnimationClip('Joyful smile',3,face.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[Joy]',[0,.6,1.5,2.4,3],[0,0,1,1,0]))));
- const lids=meshes.filter(m=>m.morphTargetDictionary&&BLINK in m.morphTargetDictionary);assert.equal(lids.length,7);
+ const lids=meshes.filter(m=>m.morphTargetDictionary&&BLINK in m.morphTargetDictionary);assert.equal(lids.filter(m=>m.name!=='Fixed mandibular ink').length,7);assert(lids.some(m=>m.name==='Fixed mandibular ink'));
  clips.push(new T.AnimationClip('Natural blink',1,lids.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[Blink]',[0,.24,.44,.57,.77,1],[0,0,1,1,0,0]))));
  clips.push(new T.AnimationClip('Eyes closed smile',3,[...face.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[Joy]',[0,.6,1.5,2.4,3],[0,0,.045,.045,0])),...lids.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[Blink]',[0,.6,1.5,2.4,3],[0,0,1,1,0]))]));
- const closed=meshes.filter(m=>m.morphTargetDictionary&&CLOSED_SMILE in m.morphTargetDictionary);assert.equal(closed.length,4);
+ const closed=meshes.filter(m=>m.morphTargetDictionary&&CLOSED_SMILE in m.morphTargetDictionary);assert.equal(closed.filter(m=>m.name!=='Fixed mandibular ink').length,4);assert(closed.some(m=>m.name==='Fixed mandibular ink'));
  const closedTracks=closed.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[ClosedSmile]',[0,.6,1.5,2.4,3],[0,0,1,1,0]));
  clips.push(new T.AnimationClip('Closed-lip smile',3,closedTracks));
  clips.push(new T.AnimationClip('Closed-lip eye smile',3,[...closedTracks,...lids.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[Blink]',[0,.6,1.5,2.4,3],[0,0,1,1,0]))]));
@@ -71,6 +71,6 @@ if(process.argv.includes('--willow-export')){
  const b=Buffer.from(await new GLTFExporter().parseAsync(root,{binary:true,animations:clips}) as ArrayBuffer);
  assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
  const h=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.equal(h.animations.length,wardrobePoses.length+6);
- const motion=h.animations.find(a=>a.name==='Cloth turn and rest');assert(motion&&motion.channels.length>=rig.joints.length+2);assert(h.skins.length>=1);assert(h.meshes.length>=meshes.length);const pigments=h.nodes.filter(n=>n.mesh!==undefined&&h.meshes[n.mesh].primitives.some(p=>p.attributes.COLOR_0!==undefined)).map(n=>n.name).sort();assert.deepEqual(pigments,['Iris blue -1','Iris blue 1']);
+ const motion=h.animations.find(a=>a.name==='Cloth turn and rest');assert(motion&&motion.channels.length>=rig.joints.length+2);assert(h.skins.length>=1);assert(h.meshes.length>=meshes.length);const pigments=h.nodes.filter(n=>n.mesh!==undefined&&h.meshes[n.mesh].primitives.some(p=>p.attributes.COLOR_0!==undefined)).map(n=>n.name).sort();assert.deepEqual(pigments,['Explicit low polygon head','Iris blue -1','Iris blue 1']);
  await writeFile('dist/willow-wardrobe.glb',b);console.log('Validated GLB',b.length,'bytes,',h.animations.length,'pose clips');
 }

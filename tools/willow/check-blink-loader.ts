@@ -5,7 +5,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const raw=await readFile('dist/willow-wardrobe.glb'),gltf=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
 const meshes:T.SkinnedMesh[]=[];gltf.scene.traverse(o=>{if(o instanceof T.SkinnedMesh)meshes.push(o)});
 const blink=meshes.filter(m=>m.morphTargetDictionary&&'Blink' in m.morphTargetDictionary);
-const joy=meshes.filter(m=>m.morphTargetDictionary&&'Joy' in m.morphTargetDictionary);assert.equal(blink.length,7);assert.equal(joy.length,4);
+const joy=meshes.filter(m=>m.morphTargetDictionary&&'Joy' in m.morphTargetDictionary);assert.equal(blink.filter(m=>m.name!=='Fixed_mandibular_ink').length,7);assert.equal(joy.filter(m=>m.name!=='Fixed_mandibular_ink').length,4);assert(blink.some(m=>m.name==='Fixed_mandibular_ink')&&joy.some(m=>m.name==='Fixed_mandibular_ink'));
 const h=meshes.find(m=>m.name==='Explicit_low_polygon_head')!;
 const fixed=meshes.filter(m=>/^(White_of_eye|Iris_dark_limbus|Iris_blue|Pupil|Lower_iris_blush|Upper_specular_light)/.test(m.name));assert.equal(fixed.length,12);
 const mix=new T.AnimationMixer(gltf.scene),v=new T.Vector3();

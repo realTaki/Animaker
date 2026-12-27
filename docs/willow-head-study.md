@@ -447,3 +447,72 @@ Inner layered lock 0 / Back curling curtain 0 component pair:
 reported, not exempted. The net reduction is entirely pinned-root
 contact; this is not a proof that all layers or continuous motion
 are intersection-free. No reference images or built assets stored in Git.
+
+## R41c: actual source-observed lower jaw and fixed chin-edge definition
+
+The video has a narrower, rounded lower cheek and a readable chin/neck
+boundary. On the primary frontal 11.0 s frame, manually measured dark
+jaw edges in six visible rows (480–530 px, above the neck-contiguous
+portion) are registered with the two eye centers. Two independent
+ordinary GLTFLoader evaluations of the actual 1.5 s Joyful smile clip
+under the same fixed camera give a mean absolute jaw width error of
+51.746 → 26.746 registered pixels (48.3% reduction, same six rows).
+This is an approximate frontal registration, not a calibrated 3D scan.
+Side/oblique reference crops remain distinct actual poses.
+
+The physical edit is 80 explicit low-cage x deltas, away from two graph
+rings of the real mouth/eye openings and the neck attachment. It does
+not edit the scalp guide used to bind hair. The corresponding subdivided
+head changes 2,552 actual position vertices, at most 10.33 mm, x only;
+its affected triangle normals retain orientation. All 344 actual
+open-boundary vertices (neck, 144 eye and 72 mouth) and their three
+POSITION morph deltas remain bit-exact, as do old topology, UV, weights
+and all other 207 meshes. ClosedSmile is re-evaluated against the new
+lower face, so not all interior head morph delta values are unchanged.
+An actual independent comparison found 464 interior ClosedSmile delta
+rows changed (max 3.27 mm), 92 Joy rows changed by Float32 rounding,
+Blink POSITION fully exact. The old 1,027 animation track values remain
+exact; five new tracks animate only the lower jaw ink with its host.
+
+Separately a narrow foreground chin-edge ribbon is anchored by
+triangle IDs and barycentric coordinates on the actual head surface,
+not a flat overlay or yaw-dependent deformation. Each of its 226
+vertices and 224 triangles has the corresponding three real facial
+morph positions. After an overly long stroke / dark neck-tone trial,
+the final stroke tapers before the ear and the neck pigment is reduced.
+The 1,677 localized vertex-color values are ordinary portable skin
+material data (untouched upper face is white multiplicative tint).
+The ordinary asset review recognizes the new physical mark and
+preserves that color in its optional drawing material. The separate
+standard-only review imports only Three's GLTFLoader, renders
+front/oblique/side/back plus real expression clips under two lights,
+and confirms the ink and skin pigment exist outside the project
+shader. The standard PBR shadows remain much more volumetric/dark
+than the intended illustrated look.
+
+The actual final GLB has 209 meshes, ten clips and 16,800,316 bytes,
+SHA-256
+`76d77f86d5e429245ec93ee2e6610547703ff23450a11b52218e9f93214d89b0`.
+Run `python -B tools/willow/compare-jaw-baseline.py OLD.glb NEW.glb`
+for source scope. `npm run jaw:verify` re-exports the role, binds the
+ten actual hair poses, and checks jaw head/self and all 43 other
+anatomical/hair components in nine decoded morph states, then eight
+ordinary-loader actually posed head/jaw states including the actual
+five moving hair samples. All these tested strict gates are zero.
+The old actual expression regression (9 Joy + three moving facial
+cavity checks, 11 closed-smile states, 11 blink states and three
+hair-vs-expression checks) passes, with zero true mouth seams.
+The actual ten face/cloth sampled poses and 84 physical head/hair
+self checks stay zero. Both actual inter-hair domains retain their
+R40c totals (14,083 / 15,319) and exact both-free corresponding IDs
+(5,121 / 6,347); previous localized overlaps are not reclassified
+as permissible or claimed solved.
+
+For the independent portable material view use
+`node tools/web/build-head-asset-preview.mjs dist/willow-wardrobe.glb
+dist/willow-standard-review.html --standard-jaw`; it is not the
+illustrated preview. Actual source/same-asset rendered boards, private
+registered traces and 14 report digests bound to the verified asset
+are retained outside the source tree. No original images or built
+assets are committed. The art still needs fuller frontal/temple
+fringe and smoother long layered hair, natural ears and eye taper.

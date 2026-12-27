@@ -11,6 +11,7 @@ import seatVertices from '../profile/head-seat-vertices.json';
 import seatTopology from '../profile/head-seat-topology.json';
 import {willow} from '../profile/wardrobe';
 import {physicalExpressionHead,attachBlink} from './expression';
+import {willowMandibularInk,willowNeckTone} from './jaw-rim';
 
 const TAU=Math.PI*2;
 const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
@@ -41,7 +42,8 @@ function patch(name:string,nu:number,nv:number,fn:(u:number,v:number)=>T.Vector3
 }
 export async function buildHeadStudy(level=2,optics=true){
  const closedSample=projectedSampler(neutralHead(level,false));
- const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,expression=physicalExpressionHead(level,closedSample),g=expression.geometry,skin=mesh('Explicit low polygon head',g,P.skin);root.add(skin,...expression.cavity);
+ const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,expression=physicalExpressionHead(level,closedSample),g=expression.geometry,skin=mesh('Explicit low polygon head',g,P.skin);willowNeckTone(g);(skin.material as T.MeshStandardMaterial).vertexColors=true;
+ root.add(skin,...expression.cavity,willowMandibularInk(g));
  const sample=projectedSampler(g),depth=(x:number,y:number)=>sample(x,y)??closedSample(x,y)??.07;
  const seat=(x:number,y:number)=>closedSample(x,y)??.07;
  const blinkSample=projectedSampler(expression.blink),blinkDepth=(x:number,y:number)=>blinkSample(x,y)??closedSample(x,y)??.07;

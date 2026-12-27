@@ -10,7 +10,7 @@ async function main(){
  const scene=new T.Scene(),cam=new T.OrthographicCamera(-.22,.22,.22,-.22,.01,20);
  const head=await buildHeadStudy(2,true), hair=buildHair();head.add(hair);
  // Fixed geometry and surface fills, not an image quad.
- head.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial)o.material=illustratedFill(o.material.color,o.name.includes('crown')||o.name.includes('lock')||o.name.includes('fringe')||o.name.includes('solid')?[.91,.88,.80]:[.93,.89,.88]);});
+ head.traverse(o=>{if(o instanceof T.Mesh&&o.material instanceof T.MeshStandardMaterial){const m=illustratedFill(o.material.color,o.name.includes('crown')||o.name.includes('lock')||o.name.includes('fringe')||o.name.includes('solid')?[.91,.88,.80]:[.93,.89,.88]);m.vertexColors=o.material.vertexColors;o.material=m;}});
  scene.add(new T.HemisphereLight(0xffffff,0xe6ccd0,2.0));const lamp=new T.DirectionalLight(0xffffff,1.0);lamp.position.set(2,4,3);scene.add(lamp);
  const cage=new T.Group();
  const cageBody=new T.Mesh(physicalExpressionHead(0).geometry,new T.MeshBasicMaterial({color:0xffdec4,side:T.DoubleSide}));cage.add(cageBody);

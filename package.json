@@ -32,7 +32,8 @@
     "optics:verify": "npm run export:glb && python -B tools/willow/check-optics-export.py dist/willow-wardrobe.glb dist/optics-audit.json",
     "blink:verify": "npm run export:glb && node tools/web/check-blink-export.mjs",
     "closed-smile:verify": "npm run export:glb && node tools/web/check-closed-smile-export.mjs",
-    "check:hair-pose-manifest": "python -B tools/willow/check-hair-pose-manifest.py"
+    "check:hair-pose-manifest": "python -B tools/willow/check-hair-pose-manifest.py",
+    "jaw:verify": "npm run export:glb && node tools/web/check-hair-export.mjs && node tools/web/check-jaw-export.mjs"
   },
   "dependencies": {
     "three": "0.179.1",

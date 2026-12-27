@@ -12,7 +12,7 @@ async function studio(){
  const size=()=>{const w=canvas.clientWidth,h=canvas.clientHeight;r.setSize(w,h,false);cam.top=.94;cam.bottom=-.94;const extend=Math.max(.94,.88*h/w);cam.top=extend;cam.bottom=-extend;cam.left=-extend*w/h;cam.right=extend*w/h;cam.updateProjectionMatrix();};
  const {root,rig}=await makeWillow(),pose=wardrobePoser(rig),motion=wardrobeMotion(root,rig);
  const meshes:T.SkinnedMesh[]=[];root.traverse(o=>{if(o instanceof T.SkinnedMesh)meshes.push(o)});
- for(const m of meshes){const a=m.material as T.MeshStandardMaterial;if(!(a instanceof T.MeshBasicMaterial))m.material=illustratedFill(a.color,m.name);}
+ for(const m of meshes){const a=m.material as T.MeshStandardMaterial;if(!(a instanceof T.MeshBasicMaterial))m.material=illustratedFill(a.color,m.name,a.vertexColors);}
  scene.add(root);const pp=penPass(r,scene,cam);
  const render=()=>{const size=r.getDrawingBufferSize(new T.Vector2());pp.size(size.x,size.y);pp.render();};
  const still=(fit:Pose)=>{root.position.set(0,0,0);root.rotation.set(0,0,0);pose(fit);};
