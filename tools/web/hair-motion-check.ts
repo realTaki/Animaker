@@ -7,7 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 const raw=await readFile('dist/willow-wardrobe.glb'),gltf=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
 const head=gltf.scene.getObjectByName('Head')!,motion=gltf.animations.find(x=>x.name==='Cloth turn and rest')!;
 assert(head&&motion);const meshes:T.SkinnedMesh[]=[];gltf.scene.traverse(o=>{if(o instanceof T.SkinnedMesh&&/^(Long_side_curl|Back_curling_curtain|Front_cheek_lock|Front_drape_lock|Inner_layered_lock).*_solid$/.test(o.name))meshes.push(o)});
-assert.equal(meshes.length,18);const mixer=new T.AnimationMixer(gltf.scene);const action=mixer.clipAction(motion);action.reset().play();
+assert.equal(meshes.length,17);const mixer=new T.AnimationMixer(gltf.scene);const action=mixer.clipAction(motion);action.reset().play();
 const world=new T.Vector3(),inv=new T.Matrix4();
 function capture(time:number){
  mixer.setTime(time);gltf.scene.updateMatrixWorld(true);inv.copy(head.matrixWorld).invert();const out:{root:T.Vector3[],tip:T.Vector3[]}[]=[];

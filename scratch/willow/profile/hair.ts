@@ -41,7 +41,9 @@ for(const s of [-1,1]){
  [[.111,1.480,-.023],[.126,1.478,-.043]],
  [[.126,1.501,-.015],[.1264,1.501,-.015]]];
  longLocks.push({name:'Long side curl '+s,rails:arm.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.65,0,-.28],depth:.018,edge:s>0?'right':'left',color:gold});
- longLocks.push({name:'Front cheek lock '+s,rails:front.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.66,.06,.74],depth:.0065,edge:s>0?'left':'right',color:Y});
+ // The near-side short ear curl is now one physical body with its own
+ // rig, instead of stacking a second free strip over this cheek lock.
+ if(s<0)longLocks.push({name:'Front cheek lock '+s,rails:front.map(r=>r.map(k) as [XYZ,XYZ]),normal:[s*.66,.06,.74],depth:.0065,edge:'right',color:Y});
  // Source frames 0.10 and 1.20s show substantially different visible
  // volumes: the far shoulder supports a broad long curved blond clump,
  // while the near auricle has a short curl and the largest hair mass is
@@ -52,30 +54,30 @@ for(const s of [-1,1]){
  [[.055,1.665,.066],[.084,1.652,.043]],
  [[.073,1.615,.061],[.108,1.608,.016]],
  [[.086,1.549,.055],[.139,1.541,.012]],
- [[.089,1.478,.048],[.157,1.468,.061]],
- [[.096,1.403,.069],[.177,1.397,.108]],
- [[.109,1.329,.145],[.173,1.325,.171]],
- [[.105,1.257,.156],[.167,1.250,.186]],
- [[.118,1.186,.134],[.177,1.183,.159]],
- [[.147,1.127,.126],[.195,1.136,.151]],
- [[.166,1.109,.131],[.208,1.129,.146]],
- [[.195,1.129,.135],[.221,1.148,.145]],
- [[.212,1.152,.137],[.222,1.159,.141]],
- [[.218,1.174,.140],[.2184,1.174,.140]]]:[
+ [[.093,1.478,.043],[.151,1.468,.052]],
+ [[.101,1.403,.061],[.159,1.397,.088]],
+ [[.106,1.329,.127],[.151,1.325,.151]],
+ [[.106,1.257,.145],[.148,1.250,.167]],
+ [[.119,1.186,.134],[.163,1.183,.151]],
+ [[.143,1.127,.126],[.181,1.136,.145]],
+ [[.159,1.109,.131],[.198,1.129,.142]],
+ [[.182,1.129,.135],[.210,1.148,.140]],
+ [[.199,1.152,.137],[.213,1.159,.139]],
+ [[.209,1.174,.138],[.2094,1.174,.138]]]:[
  // A genuinely shorter side curl passes beside (not over) the ear,
  // around the collarbone and back up. This preserves the exposed ear
  // and separates the short, near shoulder volume from the long rear.
  [[.059,1.664,.055],[.087,1.652,.019]],
- [[.085,1.615,.033],[.111,1.610,-.020]],
- [[.102,1.548,-.019],[.128,1.541,-.056]],
- [[.111,1.488,-.010],[.142,1.482,-.047]],
- [[.116,1.448,.019],[.149,1.437,-.009]],
- [[.126,1.419,.038],[.155,1.411,.017]],
- [[.141,1.397,.043],[.168,1.402,.023]],
- [[.159,1.412,.043],[.176,1.425,.029]],
- [[.174,1.442,.037],[.1744,1.442,.037]]];
+ [[.087,1.615,.016],[.109,1.610,-.022]],
+ [[.109,1.558,-.032],[.131,1.551,-.059]],
+ [[.116,1.520,-.032],[.140,1.514,-.064]],
+ [[.121,1.484,-.016],[.145,1.479,-.044]],
+ [[.125,1.464,.004],[.146,1.458,-.020]],
+ [[.142,1.451,.016],[.157,1.456,-.003]],
+ [[.156,1.464,.020],[.169,1.475,.007]],
+ [[.167,1.488,.010],[.1674,1.488,.010]]];
 
- longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:s<0?[s*.32,.10,1]:[.62,.09,.78],depth:s<0?.025:.011,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
+ longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:s<0?[s*.32,.10,1]:[.62,.09,.78],depth:s<0?.019:.009,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
 
 }
 /** Short inner layer provides continuous body and staggered visible slivers,
