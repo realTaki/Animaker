@@ -673,3 +673,68 @@ against the actual 20 physical hair volumes with zero specified visible
 face/eye/mouth strict crossings. These do not pronounce the entire hair
 layering free of contact. See `npm run calm:verify` and
 `tools/willow/compare-calm-baseline.py` for actual regression.
+
+### R45b — diagnose and physically reveal the observed left ear
+
+The real film shows a near-side exposed ear where the previous full standard
+GLB hides it. Use the existing approximate source registrations, rather
+than forcing a 60-degree reference angle or varying mesh geometry with the
+camera. The numeric source-only `scratch/willow/profile/ear-view-observations.json`
+records the source instants and the same held-fit cameras; 4.5 s is an
+independent view, 9.0 s has the previously documented weak camera fit.
+An actual ordinary GLTFLoader RGB entity-ID capture with hair hidden only
+for diagnosis identifies Front drape lock -1 as the occluding volume.
+`tools/web/ear-occlusion-viewer.ts` emits those actual IDs and asset hash.
+`tools/willow/measure-ear-coverage.py` binds both old/new actual assets,
+matched registration metadata and exact PNG hashes before counting.
+In the **full** actual ordinary asset left-ear visible pixels change
+0→4548/5070 (5.5 s), 0→5747/6447 (held-out 4.5 s), and 0→7723/9145
+(weak-fit 9.0 s), versus a diagnostic no-hair pixel count. At 0.1 s
+they change 2314→2336/2336. All four registered right-ear visible
+pixel counts remain exact. These are diagnostic actual 3D visibility
+counts, not an inferred source-ear size or a final likeness score.
+
+The relocated upper drape preserves the existing longitudinal sections,
+indices, UV and skin. Its sampled station map contracts each section
+slightly and moves it laterally then rearward around the original ear.
+The same operation affects the two existing attached ink strips. The
+free lower rest tail (station t≥.43) remains exact. Four corresponding
+secondary hair-bone rotation tracks are recalculated, preserving the other
+old channels; the actual moving free tail differs by at most 11.05 mm
+across ten sampled poses. It remains distinct from the stationary ear.
+An earlier R45a attempt exposed the ear but failed physical visible-face
+clearance and introduced new scalp crossings; it is not the chosen asset.
+
+Actual R45b standard GLB SHA-256
+`9ceab96b58852c3559e44080a06639c37f0578b58c879e6f34fb89253ee7736f`.
+`tools/willow/compare-ear-tuck-baseline.py` verifies 212 of 215 meshes
+retain every geometry attribute, material and used skin; the other three
+change only POSITION/NORMAL. Existing facial morph attributes, head/ear
+surfaces, cloth, and unrelated animation channels remain exact. It binds
+the R44b actual old mesh/animation state to the R43b old physical
+hair-pose receipt where those evaluated poses are identical; the other
+30 sampled hair/body geometry arrays remain identical in all ten poses.
+
+`npm run ear:verify` re-exports the real asset, runs the existing ten
+dense actual hair-motion face/apparel gates, then binds a separate
+ordinary-loader ear/drape dump to those same poses and GLB. At each pose,
+all 9 combinations of the 3 ear parts against the drape and its 2 inks
+have zero strict crossings; all 3 responsible physical self checks
+are zero. The existing 84 head/hair self checks and all sampled
+visible-face/apparel checks remain zero; seven old/new expressions
+against twenty actual hair bodies also remain zero. The same-domain
+full physical layer totals at standing and Cloth turn and rest .85 s
+improve 14,110→14,050 and 15,348→15,288. Only the existing crown/drape
+partner count changes, 248→188. Both-free exact IDs 5,121/6,347 and outer
+candidate IDs/counts 415/601 remain exact; the previous unrelated 56
+scalp-outside-root contacts still remain. These are sampled physical
+checks, not a global continuous collision-free assurance or a promise
+of perfect overlap removal.
+
+Source-above/actual-below comparison, ordinary material portraits (0,
+-35, 90 degrees) and same actual cloth .85 s frame comparisons are
+retained privately with image hashes. The left ear is now clearly visible;
+the upper lock still bends outward more sharply than the hand-drawn
+source, its lower end retains a previously visible gap near the body,
+and the ear ink remains too pale. Neither the ear shape nor the overall
+art is claimed complete. No original frame, render, or GLB is in Git.

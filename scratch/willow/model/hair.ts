@@ -3,7 +3,7 @@ import {sweptRibbon,sweptRibbonData} from '../../../base/neutral-study/swept-rib
 import {mapUnboundRestGroup} from '../../../base/neutral-study/rest-coordinate-map.mjs';
 import {projectedSampler} from '../../../base/neutral-study/projected-anchor.mjs';
 import {shell,table} from '../../../base/model/form';
-import {cowlick,longLocks,innerLocks,fitNearRearGroom,willowFringe,willowRootInlay,type WillowHairLock,type Rails} from '../profile/hair';
+import {cowlick,longLocks,innerLocks,fitNearRearGroom,willowFringe,willowRootInlay,willowLeftEarTuck,type WillowHairLock,type Rails} from '../profile/hair';
 const fill=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
 /** The physical crown and coiffure are independent of the skin cage and
  * camera. All leaf guides in character profile are ordinary 3D landmarks. */
@@ -137,7 +137,7 @@ export function buildHair(skin?:T.BufferGeometry){
   // Physical closed loft and both authored ink ribbons retain exactly the
   // same station and section transform. Only the pinned attachment tapers.
   // No change to a guide's arc length, topology, free tail or camera.
-  if(['Back curling curtain 0','Back curling curtain 6','Long side curl 1'].includes(k.name)){
+  if(['Back curling curtain 0','Back curling curtain 6','Long side curl 1','Front drape lock -1'].includes(k.name)){
    lock.traverse(o=>{
     if(!(o instanceof T.Mesh))return;
     const p=o.geometry.getAttribute('position'),u=o.geometry.getAttribute('uv');
@@ -150,8 +150,13 @@ export function buildHair(skin?:T.BufferGeometry){
      const j=solid?(i<57*22?Math.floor(i/22):i===57*22?0:56):
        parting?1+Math.floor(i/2):from+Math.floor(i/2);
      if(u&&Math.abs(u.getY(i)-j/56)>1e-6)throw Error('Actual longitudinal root UV differs from section '+j);
-     const t=j/56,q=willowRootInlay(k.name,t);if(q.radius===1&&q.recess===0)continue;
+     const t=j/56;
      const c=d.sections[j].center,x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+     if(k.name==='Front drape lock -1'){
+      const q=willowLeftEarTuck(t);if(q.radius===1&&q.dx===0&&q.dz===0)continue;
+      p.setXYZ(i,c[0]+q.radius*(x-c[0])+q.dx,c[1]+q.radius*(y-c[1]),c[2]+q.radius*(z-c[2])+q.dz);changed=true;continue;
+     }
+     const q=willowRootInlay(k.name,t);if(q.radius===1&&q.recess===0)continue;
      // Radial center shift only towards the skull, preserve local contour
      // and fixed cross-section plane; ink is scaled with its solid.
      p.setXYZ(i,c[0]+q.radius*(x-c[0])-q.recess*c[0],c[1]+q.radius*(y-c[1]),

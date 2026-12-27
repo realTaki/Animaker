@@ -216,3 +216,13 @@ export function willowRootInlay(name:string,t:number):{radius:number,recess:numb
  }
  return {radius:1,recess:0};
 }
+
+/** R45 observed left ear exposure: same longitudinal station on the real
+ * swept body and its ink. Keep the crown attachment and long tip unchanged;
+ * the upper drape curves out and back around the auricle, then joins the
+ * original long shoulder lock. Coordinates are rest-space metres. */
+export function willowLeftEarTuck(t:number):{radius:number,dx:number,dz:number}{
+ const wx=ease(.028,.125,t)*(1-ease(.270,.43,t));
+ const wz=ease(.105,.170,t)*(1-ease(.225,.310,t));
+ return {radius:1-.20*wx,dx:-.038*wx,dz:-.048*wz};
+}
