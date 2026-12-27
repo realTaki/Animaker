@@ -215,3 +215,46 @@ node tools/manju/export-semantic-morph.mjs /private/r47-portable --ear-retopo --
 python tools/manju/check-observed-portable.py /private/r47-portable/semantic-rig.glb /private/r47 /private/r47/portable-exact.json
 python tools/manju/check-hair-front-poses.py /private/r47-portable/semantic-rig.glb /private/r47/mesh-audit-input.json /private/r47/front-poses.json
 ```
+
+## Isolated pink root (R48)
+
+After the R47 sampled-expression and garment checks, three actual rear
+views (150°,180°,210°) showed one small isolated rose-colored opening in
+the upper dark hair. This is not garment clipping. Physical render-part
+IDs identify `rose central fine return` behind the intended root
+coverage of `rear mantle lock 5` and `rear central plication`.
+Real fixed-coordinate rear ray samples at the opening put the rose
+surface .002–.008H behind (closer to the rear viewing ray than) the dark
+hair coverage, with dark physical surface already present immediately
+under it. Apply a single baked anatomical inward-depth field up to
+.025H at the rose root and smoothly taper it to zero by y −.2H.
+Do not resample the spline (which would shift unrelated distal vertices),
+repaint a pixel, add an angle-specific patch, or hide the whole pink
+part. The actual only changed physical strand has 350 vertices; 277
+distal vertices are exact, all original indices and UVs preserved,
+all 72 other hair entities unchanged. Exact real part-ID upper-rear
+visible pixels for this strand drop 65/62/41→0 at the three test angles.
+Its lower visible tip pixels remain exactly 3773/3963/3320 on the same
+cameras. The unrelated outer black hair and lower pink tail remain
+actual 3D surfaces. Back/side source video still lacks a precisely
+registered opposite-face camera; these three angles are model-only
+rotation inspection, not a source similarity score.
+
+Neutral actual 73 closed pieces internal strict zero, anterior head
+contact zero, original 165 exact posterior root contact tuples retained,
+rear shoulder/body named-primary-garment strict zero, and all 72 roots
+remain within .03H. Other intentionally layered hair surfaces are not a
+global self-contact proof. No new pose/eye or garment parameters change.
+The real standard GLB readback matches all 73 physical hair, 13 named
+primary garment arrays and 16952 head triangles exactly; compared to
+R47 binary, all 73 original hair indices, UVs and vertex colors are exact.
+All nine sampled actual POSITION expression-weight hair/front-head
+strict-contact tests remain zero. No geometry source, image, or video is
+embedded in the repository.
+
+```sh
+node tools/manju/check-layered-hair.mjs /private/r48 --fringe=observed48
+node tools/manju/export-semantic-morph.mjs /private/r48-portable --ear-retopo --face-balanced --eye-sculpt --layered-hair --fringe=observed48
+python tools/manju/check-observed-portable.py /private/r48-portable/semantic-rig.glb /private/r48 /private/r48/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r48-portable/semantic-rig.glb /private/r48/mesh-audit-input.json /private/r48/front-poses.json
+```
