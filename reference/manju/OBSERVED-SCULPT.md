@@ -523,3 +523,29 @@ python tools/manju/check-hair-front-poses.py /private/r61b-portable/semantic-rig
 STUDY_FRINGE=observed57 STUDY_INK=1 STUDY_APERTURE=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
 python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r61b-dressed-views
 ```
+
+## Wider dark outer side curtain, anatomical ear clearance (R65)
+
+The calibrated source shows dark hair extending forward behind the near ear, not the large exposed pink panel of the prior mesh. Four reliable fitted cameras and two held-out same-side cameras show the same difference; the unobserved side is not claimed as source truth. R62 (two short temple rim sections narrowed) changed very little visually. The rejected R63 widened the existing two outer rear locks and visibly restored dark coverage, but introduced 206 new full-head/ear triangle crossings. R64 constrained each section against the actual lateral head surface, restored zero strict head/ear intersections, but increased total layer contacts and partly obscured the ear. R65 retains this genuinely anatomical axis projection, contours a smooth ear-height notch, and thins the **inside** face of each swept side curtain rather than adding an external painted panel. There is no camera variable in its geometry. The unchanged original roots, endcaps, outer surface extrema for the thickness pass, indices and UV topology remain usable.
+
+Actual audit: the two 446-vertex / 888-triangle ribbons `rear mantle lock 0` and `rear mantle lock 9` each change 276 position rows; their first and last rings, root/tip caps, the other 71 physical hair meshes, head and actual garment geometry are identical to the preceding frozen model. No true strict crossing within either changed ribbon or between it and the complete head or 13 primary garments. The full-head posterior named ROI retains the exact prior 165 intentional contact tuples; the previously zero static primary back-body garment test stays zero. All cross pairs involving either edited ribbon (other physical layers) decrease 3812→3108; the defined side subregion decreases 2517→1813. The exact pair table still records increases between certain crown, mantle and shoulder-flip strands: this is not a global inter-layer clearance or dynamic cloth proof.
+
+The actual calibrated dark outer rear boundary has full measured row coverage (44 fitted, 22 held-out; no omitted rows), mean absolute pixel boundary gap 66.386→42.045 and 66.136→44.545 respectively within the 520-square cropped rendering. This is a local silhouette diagnostic, not a whole-face quality score. The remaining side curtain contour and pink interior still differ; the near ear is partly occluded in the side view and its shape/position is not a finished likeness. The previous R63/64 intermediate directions are not offered as final model choices.
+
+Reproduce the existing frozen R61b baseline and selected candidate, without including external reference files in version control:
+
+```sh
+node tools/manju/check-layered-hair.mjs /private/r61b-audit --fringe=observed57 --eye-aperture --eye-ink --ear-lobe=rim --ear-ink-topology
+node tools/manju/check-layered-hair.mjs /private/r65-audit --fringe=observed65 --eye-aperture --eye-ink --ear-lobe=rim --ear-ink-topology
+python tools/manju/check-side-curtain-contacts.py /private/r61b-audit /private/r65-audit --check
+python tools/manju/check-posterior-contact.py /private/r65-audit/mesh-audit-input.json /private/r65-audit/head-geometry.json /private/r65-audit/posterior-after.json
+python tools/manju/check-garment-contact.py /private/r65-audit/mesh-audit-input.json /private/r65-audit/garment-geometry.json /private/r65-audit/cloth.json
+node tools/manju/export-semantic-morph.mjs /private/r65-portable --ear-retopo --face-balanced --eye-sculpt --eye-aperture --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed65
+python tools/manju/check-observed-portable.py /private/r65-portable/semantic-rig.glb /private/r65-audit /private/r65-audit/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r65-portable/semantic-rig.glb /private/r65-audit/mesh-audit-input.json /private/r65-audit/front-poses.json
+STUDY_FRINGE=observed65 STUDY_INK=1 STUDY_APERTURE=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r65-view
+python tools/manju/measure-side-curtain.py /private/hair-cameras.json /private/r61b-view /private/r65-view /private/r65-view/side-edge.json
+```
+
+Actual standard GLB 8,372,484 bytes, SHA-256 `ea551a332f98d116d04aebb47c8b78bc527fbfb134d8afdf5fba9e11ede60432`. Full binary accessors: 1191 total, 1183 identical to R61b; the eight differences are POSITION/NORMAL for the two changed physical ribbons and their two derived fixed outlines. All actual topology, UV, color, face morphs and transforms are unchanged. Stock loader verifies all 73 physical and 92 detail meshes and 28 driven mesh targets in two clips. The actual exported 73/13/16952 audit arrays match exactly; nine declared expression combinations with the fixed hair all have zero strict anterior face/physical-hair crossings.
