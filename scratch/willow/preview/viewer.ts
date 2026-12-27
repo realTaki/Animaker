@@ -6,6 +6,7 @@ import {wardrobePoser,type Pose} from '../pose/poser';
 import {wardrobeMotion,demoDuration} from '../motion/demo';
 import {setWillowJoy,setWillowBlink,setWillowClosedSmile} from '../model/expression';
 import {setWillowCalm} from '../model/calm-gaze';
+import {setWillowGazeUp} from '../model/gaze-up';
 async function studio(){
  const canvas=document.querySelector('canvas')!,r=new T.WebGLRenderer({canvas,antialias:true,alpha:true,preserveDrawingBuffer:true});
  r.setClearColor(0xffffff,0);r.setPixelRatio(1);const scene=new T.Scene();
@@ -22,6 +23,7 @@ async function studio(){
  size();view(0);orbit.addEventListener('change',render);
  window.addEventListener('resize',()=>{size();render()});
  const smile=document.querySelector<HTMLInputElement>('#smile')!,blink=document.querySelector<HTMLInputElement>('#blink')!,closedSmile=document.querySelector<HTMLInputElement>('#closedSmile')!,calm=document.querySelector<HTMLInputElement>('#calm')!;smile.oninput=()=>{closedSmile.value='0';calm.value='0';setWillowCalm(root,0);setWillowClosedSmile(root,0);setWillowJoy(root,+smile.value);render()};closedSmile.oninput=()=>{smile.value='0';setWillowJoy(root,0);setWillowClosedSmile(root,+closedSmile.value);render()};blink.oninput=()=>{calm.value='0';setWillowCalm(root,0);setWillowBlink(root,+blink.value);render()};calm.oninput=()=>{blink.value='0';smile.value='0';setWillowBlink(root,0);setWillowJoy(root,0);setWillowCalm(root,+calm.value);render()};
+ const gaze=document.querySelector<HTMLInputElement>('#gazeUp')!;gaze.oninput=()=>{setWillowGazeUp(root,+gaze.value);render()};
  const sel=document.querySelector('select')!,play=document.querySelector<HTMLButtonElement>('#play')!,time=document.querySelector<HTMLInputElement>('#time')!,air=document.querySelector<HTMLInputElement>('#wind')!;
  let anim=0,start=0,playing=false,moving=false;
  const stop=()=>{playing=false;cancelAnimationFrame(anim);play.textContent='Play cloth study'};

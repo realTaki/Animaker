@@ -33,7 +33,7 @@ assert.deepEqual(low.faces.flatMap(f=>f.slice(1,-1).flatMap((_,i)=>[f[0],f[i+1],
 const lowBase=Float64Array.from(low.vertices.flat());
 for(const name of ['Joy','Blink']){const v=l.morphAttributes.position.find(a=>a.name===name)!;assert(v);assert.deepEqual(B(Float32Array.from(applySparseDelta(lowBase,record.lowEndpoints[name]))),B(v.array));}
 const inv=authoredHeadInventory();assert.equal(inv.lowVertexIds.length,810);assert.equal(inv.highVertexIds.length,12362);assert.equal(inv.partIds.length,30);
-assert.deepEqual(inv.poseIds,['neutral','Joy','Blink','ClosedSmile','CalmGaze']);
+assert.deepEqual(inv.poseIds,['neutral','Joy','Blink','ClosedSmile','CalmGaze','GazeUp']);
 const source=await readFile('scratch/willow/profile/head-authoring-r46b.json');
 const report={origin:inv.origin,parts:parts.length,typedArrays:arrays,scalarCount,morphTypedArrays:morphs,actualLowVertices:inv.lowVertexIds.length,actualHighVertices:inv.highVertexIds.length,actualLowEndpoints:['Joy','Blink'],highOnlyEndpoints:record.profile.highOnlyEndpointControls,sourceRecordSHA256:H(source),partReceipts:parts};
 await writeFile('dist/authoring-raw-equivalence.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({...report,partReceipts:undefined},null,2));

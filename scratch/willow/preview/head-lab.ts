@@ -2,6 +2,7 @@ import * as T from 'three';
 import {buildAuthoredHead,authoredLowCage} from '../model/authored-head';
 import {setWillowJoy,setWillowBlink,setWillowClosedSmile} from '../model/expression';
 import {setWillowCalm} from '../model/calm-gaze';
+import {setWillowGazeUp} from '../model/gaze-up';
 import {buildHair} from '../model/hair';
 import {penPass,illustratedFill} from '../../../base/drawing/illustration';
 async function main(){
@@ -21,7 +22,7 @@ async function main(){
  const cageLines=new T.BufferGeometry();cageLines.setAttribute('position',new T.Float32BufferAttribute(segments,3));
  const wire=new T.LineSegments(cageLines,new T.LineBasicMaterial({color:0x51413e,depthTest:true,depthWrite:false}));cage.add(wire);
  cage.visible=false;scene.add(head,cage);const ink=penPass(r,scene,cam);ink.size(720,720);
- const cap=(yaw:number,pitch=0,withHair=false,withCage=false,joy=0,blink=0,closedSmile=0,calm=0)=>{if(calm&&(joy||blink))throw Error("Calm gaze combines with closed-lip smile, not Joy or Blink.");setWillowJoy(head,closedSmile?0:joy);setWillowBlink(head,blink);setWillowClosedSmile(head,closedSmile);setWillowCalm(head,calm);hair.visible=withHair;head.visible=!withCage;cage.visible=withCage;const y=yaw*Math.PI/180,p=pitch*Math.PI/180;const target=new T.Vector3(0,withHair?1.445:1.575,-.005);const span=withHair?.43:.22;cam.left=cam.bottom=-span;cam.right=cam.top=span;cam.position.copy(target).add(new T.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)).multiplyScalar(2));cam.lookAt(target);cam.updateProjectionMatrix();ink.render();return r.domElement.toDataURL('image/png')};
+ const cap=(yaw:number,pitch=0,withHair=false,withCage=false,joy=0,blink=0,closedSmile=0,calm=0,gaze=0)=>{if(calm&&(joy||blink))throw Error("Calm gaze combines with closed-lip smile, not Joy or Blink.");setWillowJoy(head,closedSmile?0:joy);setWillowBlink(head,blink);setWillowClosedSmile(head,closedSmile);setWillowCalm(head,calm);setWillowGazeUp(head,gaze);hair.visible=withHair;head.visible=!withCage;cage.visible=withCage;const y=yaw*Math.PI/180,p=pitch*Math.PI/180;const target=new T.Vector3(0,withHair?1.445:1.575,-.005);const span=withHair?.43:.22;cam.left=cam.bottom=-span;cam.right=cam.top=span;cam.position.copy(target).add(new T.Vector3(Math.sin(y)*Math.cos(p),Math.sin(p),Math.cos(y)*Math.cos(p)).multiplyScalar(2));cam.lookAt(target);cam.updateProjectionMatrix();ink.render();return r.domElement.toDataURL('image/png')};
  (window as any).headLab={cap};cap(0);
 }
 main().catch(e=>{console.error(e);throw e});

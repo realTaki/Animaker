@@ -1,3 +1,4 @@
+import {GAZE_UP,setWillowGazeUp} from '../../scratch/willow/model/gaze-up';
 import {CALM_GAZE,setWillowCalm} from '../../scratch/willow/model/calm-gaze';
 import {wardrobeMotion,demoDuration} from '../../scratch/willow/motion/demo';
 import {motionCheck} from './willow-motion-check';
@@ -70,12 +71,14 @@ if(process.argv.includes('--willow-export')){
  const calmTracks=calm.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[CalmGaze]',[0,.6,1.5,2.4,3],[0,0,1,1,0]));
  clips.push(new T.AnimationClip('Calm gaze',3,calmTracks));
  clips.push(new T.AnimationClip('Calm closed-lip smile',3,[...calmTracks,...closedTracks]));
- setWillowJoy(root,0);setWillowBlink(root,0);setWillowClosedSmile(root,0);setWillowCalm(root,0);root.position.set(0,0,0);root.quaternion.identity();pose('standing');
+ const gaze=meshes.filter(m=>m.morphTargetDictionary&&GAZE_UP in m.morphTargetDictionary);assert.equal(gaze.length,10);
+ clips.push(new T.AnimationClip('Upward gaze',3,gaze.map(m=>new T.NumberKeyframeTrack(m.uuid+'.morphTargetInfluences[GazeUp]',[0,.6,1.5,2.4,3],[0,0,1,1,0]))));
+ setWillowGazeUp(root,0);setWillowJoy(root,0);setWillowBlink(root,0);setWillowClosedSmile(root,0);setWillowCalm(root,0);root.position.set(0,0,0);root.quaternion.identity();pose('standing');
  class Reader{result:any;onloadend:any;readAsArrayBuffer(b:Blob){b.arrayBuffer().then(a=>{this.result=a;this.onloadend?.()})}}
  Object.defineProperty(globalThis,'FileReader',{value:Reader,configurable:true});
  const b=Buffer.from(await new GLTFExporter().parseAsync(root,{binary:true,animations:clips}) as ArrayBuffer);
  assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
- const h=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.equal(h.animations.length,wardrobePoses.length+8);
+ const h=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.equal(h.animations.length,wardrobePoses.length+9);
  const motion=h.animations.find(a=>a.name==='Cloth turn and rest');assert(motion&&motion.channels.length>=rig.joints.length+2);assert(h.skins.length>=1);assert(h.meshes.length>=meshes.length);const pigments=h.nodes.filter(n=>n.mesh!==undefined&&h.meshes[n.mesh].primitives.some(p=>p.attributes.COLOR_0!==undefined)).map(n=>n.name).sort();assert.deepEqual(pigments,['Explicit low polygon head','Iris blue -1','Iris blue 1']);
  await writeFile('dist/willow-wardrobe.glb',b);console.log('Validated GLB',b.length,'bytes,',h.animations.length,'pose clips');
 }

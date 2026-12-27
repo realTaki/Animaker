@@ -17,13 +17,14 @@ async function main(){
  const actualHairSolids=roles.filter(a=>a.name==='Cream crown'||a.name==='Inner scalp curtain'||a.name.endsWith(' solid'));
  if(roles.filter(x=>x.head).length<24||actualHairSolids.length!==20||actualHairSolids.some(x=>!x.hair))throw Error('Missing exported independent head/optics or physical coiffure in review modes');
  const mixer=new T.AnimationMixer(gltf.scene),pp=penPass(r,scene,cam);pp.size(900,900);
- function capture(mode:'bare'|'hair'|'full'|'portrait',yaw:number,pose='standing',t=0,drawn=true,headReferenceScale=1,joy:number|null=null,blink:number|null=null,closedSmile:number|null=null,calm:number|null=null){
+ function capture(mode:'bare'|'hair'|'full'|'portrait',yaw:number,pose='standing',t=0,drawn=true,headReferenceScale=1,joy:number|null=null,blink:number|null=null,closedSmile:number|null=null,calm:number|null=null,gaze:number|null=null){
    mixer.stopAllAction();const clip=gltf.animations.find(a=>a.name===pose);if(!clip)throw Error('Missing imported animation '+pose);if((calm||pose.includes('Calm'))&&(joy||blink))throw Error('Unsupported Calm gaze and Joy/Blink mixture');
    mixer.clipAction(clip).reset().play();mixer.setTime(t);gltf.scene.traverse(o=>{
     if(!(o instanceof T.Mesh)||!o.morphTargetDictionary)return;
     if('Joy' in o.morphTargetDictionary&&(joy!==null||!['Joyful smile','Eyes closed smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.Joy]=joy??0;
     if('Blink' in o.morphTargetDictionary&&(blink!==null||!['Natural blink','Eyes closed smile','Closed-lip eye smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.Blink]=blink??0;
     if('CalmGaze' in o.morphTargetDictionary&&(calm!==null||!['Calm gaze','Calm closed-lip smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.CalmGaze]=calm??0;
+    if('GazeUp' in o.morphTargetDictionary&&(gaze!==null||pose!=='Upward gaze'))o.morphTargetInfluences![o.morphTargetDictionary.GazeUp]=gaze??0;
     if('ClosedSmile' in o.morphTargetDictionary&&(closedSmile!==null||!['Closed-lip smile','Closed-lip eye smile','Calm closed-lip smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.ClosedSmile]=closedSmile??0;
    });
    gltf.scene.updateMatrixWorld(true);
@@ -37,12 +38,12 @@ async function main(){
    if(drawn)pp.render();else r.render(scene,cam);return r.domElement.toDataURL('image/png');
  }
  // Registered diagnostic uses the same actual imported meshes. IDs identify visible optical fill and skin, not source annotations.
- function captureRegistered(p:number[],crop:number[],drawn=true,blink=0,calm=0,closedSmile=0,id=false){
- if(p.length!==6||crop.length!==4||!p.every(Number.isFinite)||!crop.every(Number.isFinite)||p[3]<=0||crop[2]-crop[0]!==crop[3]-crop[1]||crop[2]<=crop[0]||[blink,calm,closedSmile].some(w=>!Number.isFinite(w)||w<0||w>1)||(blink&&calm))throw Error("Invalid registered camera or overlapping expression request");
- mixer.stopAllAction();mixer.clipAction(gltf.animations.find(a=>a.name==='standing')!).reset().play();mixer.setTime(0);gltf.scene.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary){for(const [key,w] of [['Blink',blink],['CalmGaze',calm],['ClosedSmile',closedSmile]] as const) if(key in o.morphTargetDictionary)o.morphTargetInfluences![o.morphTargetDictionary[key]]=w;}});gltf.scene.updateMatrixWorld(true);
+ function captureRegistered(p:number[],crop:number[],drawn=true,blink=0,calm=0,closedSmile=0,id=false,gaze=0,idPupil=false){
+ if(p.length!==6||crop.length!==4||!p.every(Number.isFinite)||!crop.every(Number.isFinite)||p[3]<=0||crop[2]-crop[0]!==crop[3]-crop[1]||crop[2]<=crop[0]||[blink,calm,closedSmile,gaze].some(w=>!Number.isFinite(w)||w<0||w>1)||(blink&&calm))throw Error("Invalid registered camera or overlapping expression request");
+ mixer.stopAllAction();mixer.clipAction(gltf.animations.find(a=>a.name==='standing')!).reset().play();mixer.setTime(0);gltf.scene.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary){for(const [key,w] of [['Blink',blink],['CalmGaze',calm],['ClosedSmile',closedSmile],['GazeUp',gaze]] as const) if(key in o.morphTargetDictionary)o.morphTargetInfluences![o.morphTargetDictionary[key]]=w;}});gltf.scene.updateMatrixWorld(true);
  const ids:T.Material[]=[];
  for(const a of roles){a.mesh.visible=a.head||a.hair;a.mesh.material=drawn?a.ink:a.original;a.mesh.skeleton.update();if(id&&a.mesh.visible){
- const key=a.name==='Explicit low polygon head'?0x40231E:/^(White of eye|Iris dark limbus|Iris blue|Pupil|Lower iris blush|Upper specular light) -1$/.test(a.name)?0xCC5577:/^(White of eye|Iris dark limbus|Iris blue|Pupil|Lower iris blush|Upper specular light) 1$/.test(a.name)?0x55CC77:0xA8A8A8;
+ const key=idPupil?(a.name==='Pupil -1'?0xCC5577:a.name==='Pupil 1'?0x55CC77:0xA8A8A8):a.name==='Explicit low polygon head'?0x40231E:/^(White of eye|Iris dark limbus|Iris blue|Pupil|Lower iris blush|Upper specular light) -1$/.test(a.name)?0xCC5577:/^(White of eye|Iris dark limbus|Iris blue|Pupil|Lower iris blush|Upper specular light) 1$/.test(a.name)?0x55CC77:0xA8A8A8;
  const mat=new T.MeshBasicMaterial({color:key,side:T.DoubleSide,toneMapped:false});a.mesh.material=mat;ids.push(mat);
  }}
  const [yaw,pitch,roll]=p.slice(0,3).map(T.MathUtils.degToRad),[scale,tx,ty]=p.slice(3),[x0,y0,x1,y1]=crop;

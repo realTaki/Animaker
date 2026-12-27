@@ -5,7 +5,7 @@ import * as T from 'three';
 import asset from '../profile/head-authoring-r46b.json';
 import {unpackArray,applySparseDelta,validateAssetTopology} from '../../../base/neutral-study/editable-asset.mjs';
 import {bindCageEditIdentity} from '../../../base/neutral-study/cage-edit-propagation.mjs';
-const controls=['neutral','Joy','Blink','ClosedSmile','CalmGaze'];
+const controls=['neutral','Joy','Blink','ClosedSmile','CalmGaze','GazeUp'];
 const copy=<A>(a:A):A=>JSON.parse(JSON.stringify(a));
 const triples=(a:Float32Array|Float64Array)=>Array.from({length:a.length/3},(_,i)=>[a[3*i],a[3*i+1],a[3*i+2]]);
 const finite=(v:any,n:number)=>Array.isArray(v)&&v.length===n&&v.every(Number.isFinite);
