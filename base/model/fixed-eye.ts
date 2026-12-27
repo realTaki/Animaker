@@ -110,7 +110,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
    grid("Sclera and fixed iris",48,24,(t,v)=>point(t,v,side),sclera,side);
    grid("Globe rear",48,24,(t,v)=>point(t,1-v,side,true),backShell,side);}
 
-  for(const v of [0,1])grid('Scleral rim wall',s.loops?s.loops.sectors/2:48,2,(t,k)=>{if(s.loops)t=.5-.5*Math.cos(Math.PI*t);const a=point(t,v,side),b=point(t,v,side,true);return a.map((x,j)=>x+(b[j]-x)*k);},backShell,side);
+  for(const v of [0,1])grid('Scleral rim wall',s.loops?s.loops.sectors/2:48,2,(t,k)=>{if(s.loops)t=.5-.5*Math.cos(Math.PI*t);const a=point(t,v,side),b=point(t,v,side,true);return a.map((x,j)=>x+(b[j]-x)*k);},backShell,side).userData.rimHalf=v===1?'upper':'lower';
   for(const top of (s.art?[false]:[false,true])){const rimMesh=grid(top?"Raised upper lid":"Lower waterline",55,3,(t,u)=>{const p=point(t,top?1:0,side),a=Math.pow(Math.max(0,Math.sin(Math.PI*t)),.69),th=(top?s.lash*(.43+1.1*t):s.lash*(s.lowerRimBrush?s.lowerRimBrush[0]+(s.lowerRimBrush[1]-s.lowerRimBrush[0])*smooth((t-s.lowerRimBrush[2])/(s.lowerRimBrush[3]-s.lowerRimBrush[2])):.15))*a,sgn=top?1:-1;p[1]+=sgn*th*u;p[2]=support(Math.abs(p[0]),p[1])+.00047+.00038*a*Math.sin(Math.PI*u)+.0001*a;return p;},top?upperInk:lowerInk,side);
    if(!top&&seam)shapeKeys(rimMesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lowerY(ax,y,q);return[x,ny,lidZ(ax,ny,.00077)];});
    if(top)shapeKeys(rimMesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lidY(ax,y,q);return[x,ny,lidZ(ax,ny,.00138)];},true);}

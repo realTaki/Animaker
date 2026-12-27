@@ -97,3 +97,15 @@ missing. In this profile both left and right passed at 19 blink samples,
 with 228 lower-stroke/other-surface pairs checked. This checks strict triangle
 crossings, not whether every pen is seen in every view. Ordinary depth-tested
 front and three-quarter renders were inspected separately.
+
+### A truly closed optical housing
+
+The finished caps can differ from their authoring chart after the corneal shape and socket seating have been applied. Re-evaluating the material sidewalls from an iris UV produced a 1.168 mm crack in the historical portable asset. Bind each sidewall to the *finished 3D boundary positions* of its two caps, checking every edge has opposite incidence. Independent pigment/normal charts may have separate indices; their material seams have bit-identical positions. Both exported Pilot globe shells then have Euler characteristic 2, zero boundary/nonmanifold/misoriented edges, positive volume and zero observed strict interior triangle intersections.
+
+The role's posterior annular bevel thins just the temporal shell edge along actual back-to-front chords. The front cornea, iris pigment, lash curves and eyelid morphs stay fixed. In the matched profile observation, a thick brown lower-outer crescent becomes a narrow visible margin; the illustrated upper lash and iris still have a different shape.
+
+The following checks read the exported geometry; no project viewer is loaded. Run the first on the editable asset, then the second at the blink amounts you need. Use more samples for a release: the measured role check used 19 equally spaced amounts, inclusive of 0 and 1. Discrete strict triangle tests do not certify continuous or coplanar separation.
+```
+python -m reference.pilot.calibration.globe_solid dist/anime-pilot-quad.glb --check
+python tools/qa/check-optic-contact.py dist/anime-pilot-quad.glb --ink --lower-ink --housing --poses 0,.25,.5,.75,1 --check
+```

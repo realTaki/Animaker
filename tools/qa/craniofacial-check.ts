@@ -33,3 +33,33 @@ for(const depth of [new Vector3(0,0,3),new Vector3(1,-2,4)]){
 }
 assert.throws(()=>ribbonDepthShell(new Vector3()));
 console.log('Rigid-axis ribbon shell preserves footprint and physical thickness with a rotated frame at three scales.');
+
+// Tabs of two independently warped fan caps. No head units, labels or UVs.
+// The first wall starts incorrectly wound: its face normals must actually flip.
+import {BufferGeometry} from 'three';
+import {bindFinalRingWall} from '../../base/model/ring-bridge';
+for(const scale of [.001,1,40]){
+ const fan=(z:number,back:boolean)=>{const g=new BufferGeometry(),coords=[0,0,z,1,0,z+.1,0,1,z+.3,-1,0,z-.1,0,-1,z+.2].map(t=>t*scale);
+  g.setAttribute('position',new Float32BufferAttribute(coords,3));g.setIndex([0,1,2,0,2,3,0,3,4,0,4,1].map((v,i,A)=>back&&i%3?A[i+(i%3===1?1:-1)]:v));return g;};
+ const wall=()=>{const g=new BufferGeometry();g.setAttribute('position',new Float32BufferAttribute(new Float32Array(27),3));
+   g.setIndex([0,1,4,0,4,3,1,2,5,1,5,4,3,4,7,3,7,6,4,5,8,4,8,7]);return g;};
+ const front=fan(2,false),rear=fan(-1,true),w=wall(),ids=[1,2,3];
+ bindFinalRingWall(w,front,rear,ids,ids);assert.deepEqual(Array.from(w.index!.array.slice(0,3)),[0,4,1]);
+ const wp=w.getAttribute('position'),ap=front.getAttribute('position'),bp=rear.getAttribute('position');
+ for(let i=0;i<3;i++)for(let k=0;k<3;k++){const lo=ap.getComponent(i+1,k),hi=bp.getComponent(i+1,k);assert.equal(wp.getComponent(i,k),lo);assert.equal(wp.getComponent(i+6,k),hi);assert(Math.abs(wp.getComponent(i+3,k)-(lo+hi)/2)<1e-6*scale);}
+ assert.throws(()=>bindFinalRingWall(wall(),front,front,ids,ids));assert.throws(()=>bindFinalRingWall(wall(),front,rear,[1,2,0],ids));
+ assert.throws(()=>bindFinalRingWall(wall(),front,rear,[1,2,2],ids));assert.throws(()=>bindFinalRingWall(wall(),front,rear,[1,2],ids));
+}
+console.log('Final cap-wall bridges preserve actual seam coordinates, reject internal or twisted paths, and correct winding at all scales.');
+
+import {opticDisk,bevelPosteriorAnnulus} from '../../base/model/optic-loops';
+for(const side of [-1,1]){
+ const fan=(back=false)=>opticDisk(side,4,16,[0,0],f=>[-Math.cos(f*2*Math.PI),.6*Math.sin(f*2*Math.PI)],(x,y)=>(back?-1:1)+.1*y,()=>[0,0],back);
+ const f=fan(),r=fan(true),get=(g:BufferGeometry)=>Array.from(g.getAttribute('position').array),oldFront=get(f),oldRear=get(r);
+ const s={fraction:.2,radialRange:[.5,1],temporalRange:[.15,.8]};bevelPosteriorAnnulus(f,r,4,16,s);
+ assert.deepEqual(get(f),oldFront);const b=r.getAttribute('position'),a=f.getAttribute('position'),temple=1+3*16+8,nose=1+3*16;
+ assert(Math.abs((a.getZ(temple)-b.getZ(temple))/(a.getZ(temple)-oldRear[temple*3+2])-.2)<1e-6);
+ assert.equal(b.getZ(nose),oldRear[nose*3+2]);assert.equal(b.getZ(0),oldRear[2]);assert.throws(()=>bevelPosteriorAnnulus(f,r,4,15,s));
+ assert.throws(()=>bevelPosteriorAnnulus(f,r,4,16,{...s,fraction:0}));
+}
+console.log('Posterior temporal bevel preserves both optical disks\' front position, neutral nose and centre, and positive thickness.');

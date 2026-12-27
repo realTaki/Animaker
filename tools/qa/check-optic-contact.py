@@ -10,7 +10,7 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
 from base.qa.strict_crossing_gate import exact
 
-def audit(path, poses, ink=False, lower_ink=False):
+def audit(path, poses, ink=False, lower_ink=False, housing=False):
     if not poses or any(not np.isfinite(t) or not 0 <= t <= 1 for t in poses):raise ValueError("Blink samples must be finite and in [0,1]")
     raw=path.read_bytes();n=struct.unpack_from('<I',raw,12)[0];j=json.loads(raw[20:20+n]);start=28+n
     def acc(k):
@@ -18,17 +18,23 @@ def audit(path, poses, ink=False, lower_ink=False):
         if 'sparse' in a or v.get('buffer',0):raise ValueError('Unsupported compressed or external accessor')
         return np.ndarray((a['count'],nd),dtype,buffer=raw,offset=start+v.get('byteOffset',0)+a.get('byteOffset',0),strides=(v.get('byteStride',dtype.itemsize*nd),dtype.itemsize)).copy()
     parent={c:i for i,x in enumerate(j['nodes']) for c in x.get('children',[])}
+    fixed={'Sclera and fixed iris','Globe rear','Scleral rim wall'}
     roles={};lower_pens={'L':[],'R':[]}
     for i,node in enumerate(j['nodes']):
         e=node.get('extras',{});role=e.get('role')
-        if role not in ['Sclera and fixed iris','Upper eyelid skin','Lower eyelid skin']+(['Physical tapered upper lash'] if ink else [])+(['Tapered lower lash'] if lower_ink else []):continue
+        if role not in ['Sclera and fixed iris','Upper eyelid skin','Lower eyelid skin']+(['Physical tapered upper lash'] if ink else [])+(['Tapered lower lash'] if lower_ink else [])+(['Globe rear','Scleral rim wall','Lower waterline'] if housing else []):continue
         if set(node)&{'translation','rotation','scale','matrix','skin'}:raise ValueError('Expected relative rest-frame eye siblings')
         m=j['meshes'][node['mesh']];p=m['primitives'][0]
         if len(m['primitives'])!=1 or p.get('mode',4)!=4:raise ValueError('Expected a single triangle surface')
         P=acc(p['attributes']['POSITION']).astype(float);F=acc(p['indices']).reshape(-1,3).astype(int) if 'indices' in p else np.arange(len(P)).reshape(-1,3)
         keys=[acc(t['POSITION']).astype(float) for t in p.get('targets',[])]
-        if role!='Sclera and fixed iris' and (m.get('extras',{}).get('targetNames',[])!=['Blink_1_3','Blink_2_3','Blink'] or len(keys)!=3):raise ValueError('Expected the three anatomical blink targets')
+        if role in fixed and keys:raise ValueError('Physical optical housing must stay fixed during a blink')
+        if role not in fixed and (m.get('extras',{}).get('targetNames',[])!=['Blink_1_3','Blink_2_3','Blink'] or len(keys)!=3):raise ValueError('Expected the three anatomical blink targets')
         bound=(P,F,keys,parent[i]);side=e['side']
+        if role=='Scleral rim wall':
+            half=e.get('rimHalf')
+            if half not in ('upper','lower'):raise ValueError('Missing unambiguous upper/lower wall tag')
+            role+=' '+half
         if role=='Tapered lower lash':
             lower_pens[side].append(bound)
         else:
@@ -52,6 +58,11 @@ def audit(path, poses, ink=False, lower_ink=False):
                 pen=f'Lower lash {i+1}';roles[side,pen]=bound
                 checks.extend((target,pen,f'{pen} vs {label}') for target,label in
                               [('Lower eyelid skin','lid cap'),('Sclera and fixed iris','globe')])
+        if housing:
+            structures=['Globe rear','Scleral rim wall upper','Scleral rim wall lower']
+            movers=['Upper eyelid skin','Lower eyelid skin','Lower waterline']+(['Physical tapered upper lash'] if ink else [])+([f'Lower lash {i+1}' for i in range(len(lower_pens[side]))] if lower_ink else [])
+            checks.append(('Sclera and fixed iris','Lower waterline','Lower waterline vs cornea'))
+            checks.extend((r,m,f'{m} vs {r}') for r in structures for m in movers)
         for pose in poses:
             tally={}
             for role_a,role_b,label in checks:
@@ -63,4 +74,4 @@ def audit(path, poses, ink=False, lower_ink=False):
     return out
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('glb',type=Path);ap.add_argument('--poses',default='0,.083333,.166667,.25,.333333,.5,.666667,.833333,1');ap.add_argument('--check',action='store_true');ap.add_argument('--ink',action='store_true',help='Also check real animated upper ink against moving cover and cornea');ap.add_argument('--lower-ink',action='store_true',help='Check every real lower lash against its moving lid and cornea');args=ap.parse_args();data=audit(args.glb,[float(x) for x in args.poses.split(',')],ink=args.ink,lower_ink=args.lower_ink);print(json.dumps(data,indent=2));sys.exit(1 if args.check and any(count for p in data.values() for roles in p.values() for count in roles.values()) else 0)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('glb',type=Path);ap.add_argument('--poses',default='0,.083333,.166667,.25,.333333,.5,.666667,.833333,1');ap.add_argument('--check',action='store_true');ap.add_argument('--ink',action='store_true',help='Also check real animated upper ink against moving cover and cornea');ap.add_argument('--lower-ink',action='store_true',help='Check every real lower lash against its moving lid and cornea');ap.add_argument('--housing',action='store_true',help='Additionally test actual rear cap, upper/lower physical sidewalls, and waterline');args=ap.parse_args();data=audit(args.glb,[float(x) for x in args.poses.split(',')],ink=args.ink,lower_ink=args.lower_ink,housing=args.housing);print(json.dumps(data,indent=2));sys.exit(1 if args.check and any(count for p in data.values() for roles in p.values() for count in roles.values()) else 0)

@@ -51,3 +51,23 @@ export function cornealChord(g:BufferGeometry,rings:number,sectors:number,p:{str
     const dz=Math.max(-p.limitMm*.001,Math.min(p.limitMm*.001,z0+scale*u-a.getZ(i)));a.setZ(i,a.getZ(i)+p.strength*w*dz);}
  a.needsUpdate=true;g.computeVertexNormals();g.computeBoundingSphere();
 }
+
+/** Bevel the outside of an indexed pair of pupil-centred ocular disks in
+ * rest space. Each posterior point moves along its own posterior→anterior
+ * chord, never past the anterior point; the eye's visible optical surface
+ * and iris stay fixed. The cap rim is bridged only after this operation. */
+export function bevelPosteriorAnnulus(front:BufferGeometry,back:BufferGeometry,rings:number,sectors:number,
+    profile:{fraction:number;radialRange:readonly number[];temporalRange:readonly number[]}){
+    const f=front.getAttribute('position'),b=back.getAttribute('position');
+    const span=(p:readonly number[])=>p.length===2&&p.every(Number.isFinite)&&p[0]>=0&&p[0]<p[1]&&p[1]<=1;
+    if(!Number.isInteger(rings)||!Number.isInteger(sectors)||rings<2||sectors<4||f.count!==1+rings*sectors||
+       b.count!==f.count||!(profile.fraction>0&&profile.fraction<=1)||!span(profile.radialRange)||!span(profile.temporalRange))throw Error('Invalid paired annulus or posterior bevel');
+    const smooth=(t:number,s:readonly number[])=>{const x=Math.max(0,Math.min(1,(t-s[0])/(s[1]-s[0])));return x*x*(3-2*x);};
+    for(let i=1;i<=rings;i++)for(let j=0;j<sectors;j++){
+        // Sectors start at the nose, traverse upper margin, then come back on the lower lid.
+        const t=.5-.5*Math.cos(2*Math.PI*j/sectors),w=(1-profile.fraction)*smooth(i/rings,profile.radialRange)*smooth(t,profile.temporalRange);
+        if(!w)continue;
+        const k=1+(i-1)*sectors+j;for(let h=0;h<3;h++){const base=b.getComponent(k,h);b.setComponent(k,h,base+w*(f.getComponent(k,h)-base));}
+    }
+    b.needsUpdate=true;back.computeVertexNormals();back.computeBoundingBox();back.computeBoundingSphere();
+}

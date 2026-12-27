@@ -1,3 +1,5 @@
+import {bindFinalRingWall} from '../../../base/model/ring-bridge';
+import {bevelPosteriorAnnulus} from '../../../base/model/optic-loops';
 import {wrapFinalCornea} from '../../../base/model/corneal-wrap';
 import {irisMeridian} from '../../../base/drawing/iris-paint';
 import {anatomicalOpening} from "../../../base/model/anatomical-opening";
@@ -61,6 +63,20 @@ export function pilotFixedEyes(){
    cornealChord(g,opticLoops.rings,opticLoops.sectors,st.chord);
    // Pigment family is independent from the three-dimensional iris seat.
    for(let k=0;k<uv.count;k++){const [u,v]=irisMeridian(uv.getX(k),uv.getY(k),fit.irisMeridian);uv.setXY(k,u,v);}uv.needsUpdate=true;
+  }
+ }
+ // Both disk pigments and cardinal morphology may modify sagittal depth
+ // after an eye was made. Reattach the actual wall to the final 3D rings;
+ // UV-based re-evaluation can open a physical seam along the temporal canthus.
+ for(const side of ['L','R']){
+  const parts=(eye.group.children as Mesh[]).filter(m=>m.userData.side===side);
+  const front=parts.find(m=>m.name==='Sclera and fixed iris')!.geometry,rear=parts.find(m=>m.name==='Globe rear')!.geometry;
+  const ns=opticLoops.sectors,bottom=front.getAttribute('position').count-ns,other=rear.getAttribute('position').count-ns;
+  bevelPosteriorAnnulus(front,rear,opticLoops.rings,ns,opticLoops.rearCanthalBevel);
+  for(const wall of parts.filter(m=>m.name==='Scleral rim wall')){
+   const sign=wall.userData.rimHalf==='upper'?1:-1;
+   const ring=Array.from({length:ns/2+1},(_,j)=>(sign*j+ns)%ns);
+   bindFinalRingWall(wall.geometry,front,rear,ring.map(j=>bottom+j),ring.map(j=>other+j));
   }
  }
  for(const m of eye.group.children as Mesh[])if(m.name==='Sclera and fixed iris'){const rest=authoredGlobes.get(m.userData.side)!;wrapFinalCornea(rest,m.geometry,(eye.group.children as Mesh[]).filter(o=>o.userData.side===m.userData.side),opticLoops.sectors,{skinClearance:.00045,inkClearance:.00077,extrapolate:.0038,motionEnvelope:fit.lidEnvelope,restInkContact:fit.restInkContact});rest.dispose();}
