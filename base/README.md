@@ -14,3 +14,9 @@ The base must have no imports into `reference` or `scratch`. The common module g
 - **hand**: parameterized implicit hand surface, wrist edge, mirrored winding and joint weight blending. Each role supplies palm/finger dimensions, bind and rest pose, finish and sheet coordinates.
 
 - **body**: measured torso/arm/leg cross sections, neutral volume, garment rim/settle and blended upper-body skinning; role profiles own anatomical anchors, chest relief and proportions.
+
+- **toon-program**: the original vertex-color material/shadow, paint and skinning pipeline, with typed tint palettes, role-supplied decoration, optional deformation and diagnostic hooks.
+- **illustration**: role-independent soft cel fill and post-process pen contour; the role supplies its shadow tint.
+- **contact-shade**: the original cloth/skin proximity bake with configurable radius, sampling, smoothing and portable no-Clay host.
+
+- **explicit neutral-study surface**: Manju's real Catmull–Clark quad refinement, open boundaries and explicit position/topology separation, plus fixed anatomical-axis surface projection. Reused without changes by Willow's two genuine eye openings and optical seating. Neither API consumes a role or camera.

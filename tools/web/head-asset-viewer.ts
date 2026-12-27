@@ -1,0 +1,30 @@
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {illustratedFill,penPass} from '../../scratch/willow/preview/ink';
+/** A separate standard GLTFLoader path. No procedural character builder
+ * imported. The optional illustration pass changes materials only. */
+async function main(){
+ const bytes=Uint8Array.from(atob((window as any).assetBytes),c=>c.charCodeAt(0));delete (window as any).assetBytes;
+ const gltf=await new GLTFLoader().parseAsync(bytes.buffer,'');
+ const scene=new T.Scene();scene.add(gltf.scene);
+ const r=new T.WebGLRenderer({canvas:document.querySelector('canvas')!,alpha:true,antialias:true,preserveDrawingBuffer:true});r.setSize(900,900);r.setClearColor(0xffffff,0);
+ const cam=new T.OrthographicCamera(-.94,.94,.94,-.94,.01,20);
+ const light=new T.HemisphereLight(0xffffff,0xc1b2a4,1.7);scene.add(light);const key=new T.DirectionalLight(0xffffff,2);key.position.set(-2,4,4);scene.add(key);
+ const meshes:T.SkinnedMesh[]=[];gltf.scene.traverse(o=>{if(o instanceof T.SkinnedMesh)meshes.push(o);});
+ const skin=(n:string)=>/Explicit low polygon head|Auricle|Inner ear|White of eye|Iris (dark|blue|upper)|Pupil|Upper specular|Lower eye light|Lower iris|Physical eyelid|Swept outer eyeliner|Upper lid fold|Outer lash|Warm eyebrow|Small smiling mouth|Tiny nose shade/.test(n);
+ const hair=(n:string)=>/Cream crown|scalp curtain|Back curling curtain|Long side curl|Front cheek lock|fringe|temple rim|cowlick/i.test(n);
+ const roles=meshes.map(m=>{const name=m.name.replaceAll('_',' ');return {mesh:m,name,head:skin(name),hair:hair(name),original:m.material,ink:(m.material instanceof T.MeshBasicMaterial?m.material:illustratedFill((m.material as T.MeshStandardMaterial).color,name))}});
+ if(roles.filter(x=>x.head).length<24||roles.filter(x=>x.hair).length<15)throw Error('Missing exported independent head/optics or coiffure');
+ const mixer=new T.AnimationMixer(gltf.scene),pp=penPass(r,scene,cam);pp.size(900,900);
+ function capture(mode:'bare'|'hair'|'full',yaw:number,pose='standing',t=0,drawn=true){
+   mixer.stopAllAction();const clip=gltf.animations.find(a=>a.name===pose);if(!clip)throw Error('Missing imported animation '+pose);
+   mixer.clipAction(clip).reset().play();mixer.setTime(t);gltf.scene.updateMatrixWorld(true);
+   for(const a of roles){a.mesh.visible=mode==='full'||a.head||(mode==='hair'&&a.hair);a.mesh.material=drawn?a.ink:a.original;}
+   const y=mode==='full'?.89:mode==='hair'?1.445:1.575,span=mode==='full'?.94:mode==='hair'?.43:.22;
+   cam.left=cam.bottom=-span;cam.right=cam.top=span;cam.position.set(Math.sin(yaw*Math.PI/180)*3,y,Math.cos(yaw*Math.PI/180)*3);cam.lookAt(0,y,0);cam.updateProjectionMatrix();
+   if(drawn)pp.render();else r.render(scene,cam);return r.domElement.toDataURL('image/png');
+ }
+ Object.assign(window,{assetReview:{capture,meshes:meshes.length,head:roles.filter(x=>x.head).length,hair:roles.filter(x=>x.hair).length,clips:gltf.animations.map(a=>a.name)}});
+ capture('full',0);
+}
+main().catch(e=>{console.error(e);throw e});

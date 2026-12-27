@@ -5,6 +5,7 @@ import { figureOf, flesh, rim } from '../model/figure';
 import { carve, table } from '../../../base/model/form';
 import { Sculpt } from '../../../base/model/sculpt';
 import { buildHands } from '../model/hands';
+import {bindHeadStudy} from '../model/head-bind';
 import { willow as defaultWillow,MANTLE_RIBS,type WillowProfile } from '../profile/wardrobe';
 import { V, TAU, mix, sat, smooth, path, Patterns, type Carry } from '../../../base/garments/pattern';
 
@@ -28,7 +29,7 @@ function drapeShape(W:WillowProfile,a:number,v:number) {
   return V(sin(a)*(sample(r,v,1)+spread+gather+curl)+lean*t*cos(a),y,
     sample(r,v,4)+cos(a)*(sample(r,v,cos(a)>0?2:3)+.027+gather+curl)-.024*t*t*back);
 }
-export async function makeWillow(W:WillowProfile=defaultWillow) {
+export async function makeWillow(W:WillowProfile=defaultWillow,withHead=true) {
   const C=W.palette,coatShape=(a:number,v:number)=>drapeShape(W,a,v);
   const {root,bones}=skeleton();
   const angles=MANTLE_RIBS;
@@ -267,6 +268,7 @@ export async function makeWillow(W:WillowProfile=defaultWillow) {
     }
     P.cord('Instep stitching '+side,path(22,v=>boot(mix(-1.39,1.39,v),.049+.040*(1-sin(Math.PI*v)),.0015)),.00165,C.cuff,foot);
   }
-  root.name='Willow wardrobe';root.userData.character=W.id;root.userData.headSocket=W.headSocket;
+  if(withHead)await bindHeadStudy(P);
+  root.name='Willow character';root.userData.character=W.id;root.userData.headSocket=W.headSocket;
   root.updateMatrixWorld(true);return {root,rig,patterns:P};
 }
