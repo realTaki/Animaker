@@ -27,8 +27,8 @@ export function explicitGeometry(mesh,level=2,refinedKey=null){
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.setIndex(ix);
  g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
-export function makeExplicitBust(kind='sculpt',{clothes=true}={}){
- const root=makeBust({shape:'sculpt',hair:false,clothes,connected:true});
+export function makeExplicitBust(kind='sculpt',{clothes=true,eyeStyle='default'}={}){
+ const root=makeBust({shape:'sculpt',hair:false,clothes,connected:true,eyeStyle});
  const old=root.children.find(o=>o.name==='head'),oldOutline=root.children.find(o=>o.name==='head / silhouette');
  const g=explicitGeometry(kind==='seed'?seed:kind==='dense'?dense:sculpt,2,kind==='seed'?'seed':kind==='relaxed'?'relaxed':kind==='dense'?'dense':'direct');
  const name='head';

@@ -2,18 +2,26 @@
 Raw color mask is evidence of visible skin only; no pixel warp or inferred missing views.
 The fit set and independent angular holdout set are drawn separately.
 """
-import argparse,base64,os,json,sys
+import argparse,base64,os,json,sys,hashlib,struct
 from PIL import Image,ImageDraw,ImageFont
 from pathlib import Path
 import numpy as np
 from scipy import ndimage
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('calibrated',type=Path);p.add_argument('out',type=Path);p.add_argument('--baseline',default='direct-dense');p.add_argument('--candidate',default='semantic-full');a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
+p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('calibrated',type=Path);p.add_argument('out',type=Path);p.add_argument('--baseline',default='direct-dense');p.add_argument('--candidate',default='semantic-full');p.add_argument('--baseline-audit',type=Path);p.add_argument('--candidate-audit',type=Path);a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
 root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(root/'base/fitting'));from multiview import decode_local_video
 f=json.loads(a.calibrated.read_text());cfg=f['config'];pose=f['common_pose'];views=f['fit']+f['holdout'];size=460;span=1.75;vertical=-.235
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
  page=browser.new_page(viewport={'width':size,'height':size});page.goto((root/'dist/manju/calibrated.html').as_uri(),timeout=150000,wait_until='domcontentloaded');page.wait_for_function('!!window.cageStudy',timeout=150000)
+ receipts={}
+ for kind,audit in [(a.baseline,a.baseline_audit),(a.candidate,a.candidate_audit)]:
+  if audit:
+   q=page.evaluate('(kind)=>cageStudy.geometryReceipt(kind)',kind);H=json.loads((audit/'head-geometry.json').read_text());n=b'HEAD';P=np.asarray(H['vertices'],dtype='<f4').reshape(-1);F=np.asarray(H['faces'],dtype='<u4').reshape(-1);z=struct.pack('<III',len(n),len(P),len(F))+n+P.tobytes()+F.tobytes()
+   if q['sha256']!=hashlib.sha256(z).hexdigest() or q['bytes']!=len(z) or q['shape']!=kind:raise RuntimeError(f'Actual neutral head mismatch for {kind}: {q}')
+   receipts[kind]=q
+ if receipts:
+  (a.out/'render-geometry-receipt.json').write_text(json.dumps(dict(heads=receipts,html_sha256=hashlib.sha256((root/'dist/manju/calibrated.html').read_bytes()).hexdigest()),indent=2))
  for kind in [a.baseline,a.candidate]:
   for v in views:
    payload=[kind,pose['roll_deg'],pose['pitch_deg'],pose['scale'],v['yaw_deg'],*v['offset'],size,span,vertical]

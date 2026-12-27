@@ -19,12 +19,12 @@ function rewriteStrip(mesh,nx,ny,skin,factor,center=false){
  }
  p.needsUpdate=true;mesh.geometry.computeVertexNormals();mesh.geometry.computeBoundingSphere();
 }
-export function refineEyeInk(root,skin){
+export function refineEyeInk(root,skin,mode=true){
  for(const part of root.children){
   if(!part.isMesh)continue;
-  if(/^(left|right) upper eyeliner$/.test(part.name))rewriteStrip(part,44,3,skin,u=>.86+.10*sq(u));
-  else if(/^(left|right) tapered outer wing$/.test(part.name))rewriteStrip(part,42,5,skin,u=>.84+.06*u);
-  else if(/^(left|right) shorter lash spike$/.test(part.name))rewriteStrip(part,25,3,skin,()=>.80,true);
+  if(/^(left|right) upper eyeliner$/.test(part.name))rewriteStrip(part,44,3,skin,u=>(mode==='faceted'?1.00:.86)+.10*sq(u));
+  else if(/^(left|right) tapered outer wing$/.test(part.name))rewriteStrip(part,42,5,skin,u=>(mode==='faceted'?.99:.84)+.06*u);
+  else if(/^(left|right) shorter lash spike$/.test(part.name))rewriteStrip(part,25,3,skin,()=>mode==='faceted'?.90:.80,true);
   else if(/^(left|right) brow$/.test(part.name)){
    // The bare source reliably places the brow higher in front and
    // oblique views. Lift its original narrow true 3D surface along the

@@ -1,3 +1,4 @@
+import {renderGeometryBytes} from './render-receipt.mjs';
 import * as T from 'three';
 import {makeBust} from './model.mjs';
 import {makeOrbitalBust} from './semantic-face.mjs';
@@ -7,10 +8,10 @@ const scene=new T.Scene();scene.background=new T.Color('#ede8e2');
 scene.add(new T.AmbientLight(0xfffaf9,1.79));const sun=new T.DirectionalLight(0xfff4ec,1.55);sun.position.set(-2,4,4);scene.add(sun);
 const cam=new T.OrthographicCamera(-.65,.65,.65,-.65,.02,50);
 const stages={},characterRoots={};
-const kinds=new Set(['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt','direct-relaxed','direct-dense','semantic-full','semantic-ear-shift','semantic-ear-fork','semantic-ear-retopo','semantic-ear-retopo-fork','semantic-face-sculpt-retopo-fork','semantic-face-sculpt-eye-retopo-fork','semantic-eye-retopo-fork','semantic-face-sculpt-balanced-retopo-fork','semantic-face-sculpt-balanced-eye-retopo-fork','semantic-face-sculpt-balanced-eye-ink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-earink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-balanced-earink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-ear-topology-retopo-fork']);
+const kinds=new Set(['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt','direct-relaxed','direct-dense','semantic-full','semantic-ear-shift','semantic-ear-fork','semantic-ear-retopo','semantic-ear-retopo-fork','semantic-face-sculpt-retopo-fork','semantic-face-sculpt-eye-retopo-fork','semantic-eye-retopo-fork','semantic-face-sculpt-balanced-retopo-fork','semantic-face-sculpt-balanced-eye-retopo-fork','semantic-face-sculpt-balanced-eye-ink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-earink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-balanced-earink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-retopo-fork','semantic-face-sculpt-balanced-eye-aperture-ink-earlobe-ear-rim-earink-ear-topology-retopo-fork','semantic-face-sculpt-balanced-eye-faceted-aperture-ink-earlobe-ear-rim-earink-ear-topology-retopo-fork']);
 function ensureStage(shape){
  if(stages[shape])return;if(!kinds.has(shape))throw Error('Unknown study state '+shape);
- const stage=new T.Group(),root=shape.startsWith('semantic-')?makeOrbitalBust({withMouth:true,withEars:true,earOffset:shape==='semantic-full'?[0,0]:[.038,-.020],earFork:shape.endsWith('fork')?1:0,earRetopo:shape.includes('retopo'),faceSculpt:shape.includes('balanced')?'balanced':shape.includes('face-sculpt'),eyeSculpt:shape.includes('-aperture-')?'aperture':shape.includes('-eye-'),eyeInkStudy:shape.includes('-ink-'),earLobeStudy:shape.includes('-ear-rim-')?'rim':shape.includes('-ear-balanced-')?'balanced':shape.includes('-earlobe-'),earInkStudy:shape.includes('-ear-topology-')?'topology':shape.includes('-earink-')}).root:shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
+ const stage=new T.Group(),root=shape.startsWith('semantic-')?makeOrbitalBust({withMouth:true,withEars:true,earOffset:shape==='semantic-full'?[0,0]:[.038,-.020],earFork:shape.endsWith('fork')?1:0,earRetopo:shape.includes('retopo'),faceSculpt:shape.includes('balanced')?'balanced':shape.includes('face-sculpt'),eyeSculpt:shape.includes('-faceted-')?'faceted':shape.includes('-aperture-')?'aperture':shape.includes('-eye-'),eyeInkStudy:shape.includes('-faceted-')?'faceted':shape.includes('-ink-'),earLobeStudy:shape.includes('-ear-rim-')?'rim':shape.includes('-ear-balanced-')?'balanced':shape.includes('-earlobe-'),earInkStudy:shape.includes('-ear-topology-')?'topology':shape.includes('-earink-')}).root:shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
  root.position.y=-.5;stage.add(root);scene.add(stage);stages[shape]=stage;characterRoots[shape]=root;
 }
 const deg=q=>q*Math.PI/180;
@@ -49,4 +50,8 @@ function draw(shape,roll,pitch,scale,yaw,dx,dy,size=560,span=1.30,vertical=0,wir
  cam.position.set(5*Math.sin(a),0,5*Math.cos(a)).add(viewOrigin);cam.lookAt(viewOrigin);cam.left=-span/2;cam.right=span/2;cam.top=span/2;cam.bottom=-span/2;cam.updateProjectionMatrix();
  renderer.setSize(size,size,false);renderer.render(scene,cam);return renderer.domElement.toDataURL('image/png');
 }
-window.cageStudy={draw};draw('sculpt',0,0,1,0,0,0);
+async function geometryReceipt(shape){
+ ensureStage(shape);const root=characterRoots[shape],head=root.children.find(x=>x.name==='head'),data=renderGeometryBytes(head,[]),q=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ return {shape,meshCount:1,bytes:data.length,sha256:[...q].map(x=>x.toString(16).padStart(2,'0')).join('')}
+}
+window.cageStudy={draw,geometryReceipt};draw('sculpt',0,0,1,0,0,0);
