@@ -10,16 +10,35 @@ def clean(x):
  return x
 def verify(work,orig_keqing=None,orig_ayaka=None):
  W=Path(work)/'code';R=json.loads((HERE/'receipts/aggregate-results.json').read_text());allout={}
- for name,asset,sub in [('cluster','keqing','q3-cluster-real-v1'),('correspondence','keqing','q3-correspondence-real-v1'),('oracle-ids','keqing','q3-oracle-ids-real-v1'),('visible-ridges','keqing','q3-visible-ridges-real-v1'),('adaptive','ayaka','q3-adaptive-camera-real-v1')]:
+ studies=[('cluster','keqing','q3-cluster-real-v1'),('correspondence','keqing','q3-correspondence-real-v1'),('oracle-ids','keqing','q3-oracle-ids-real-v1'),('visible-ridges','keqing','q3-visible-ridges-real-v1'),('adaptive','ayaka','q3-adaptive-camera-real-v1')]
+ receipt_path=Path(work)/'replay-receipt.json'
+ if not receipt_path.is_file():
+  raise ValueError('Completed replay-receipt.json required; run the actual experiment first.')
+ declared=json.loads(receipt_path.read_text())
+ if not isinstance(declared,dict) or not declared or set(declared)-{name for name,_,_ in studies}:
+  raise ValueError('Replay receipt must declare a nonempty known study subset.')
+ for name,asset,sub in studies:
   rep=W/asset/sub;result_filename='result.json'if name=='cluster'else 'receipt.json';path=rep/'evaluation'/result_filename
-  if not path.exists():continue
-  b=json.loads(path.read_text());stored=R[name];assert b['gate']==stored['gate'],(name,'gate')
+  if name not in declared:
+   if path.exists():raise ValueError(f'{name}: undeclared evaluation exists.')
+   continue
+  if not path.is_file():raise ValueError(f'{name}: declared evaluation is missing.')
+  stored=R[name]; recorded=declared[name]
+  if not isinstance(recorded,dict) or recorded.get('replayResultSHA256')!=sha(path) or recorded.get('historicalResultSHA256')!=stored['resultSHA256']:
+   raise ValueError(f'{name}: replay or historical result hash mismatch.')
+  b=json.loads(path.read_text())
+  if recorded.get('gate')!=b.get('gate') or b.get('gate')!=stored['gate']:
+   raise ValueError(f'{name}: gate mismatch.')
   if name=='cluster':
+   if not isinstance(b.get('results'),dict) or set(b['results'])!={m['method'] for m in stored['methods']}:
+    raise ValueError(f'{name}: method set mismatch.')
    for m in stored['methods']:
     x=b['results'][m['method']];g=x['geometry']
     assert m['meanIoU']==x['meanIoU'] and m['meanDepthMAE_mm']==x['meanDepthMAE']*1000 and m['surfaceRMS_mm']==x['surfaceRMS']*1000
     assert m['strictPairs']==g['strictTotal'] and m['gapFalseFill']==x['gapFill'] and m['gapSourcePixels']==x['gapPixels']
   else:
+   if not isinstance(b.get('methods'),list) or len(b['methods'])!=len(stored['methods']):
+    raise ValueError(f'{name}: method count mismatch.')
    for x,m in zip(b['methods'],stored['methods']):
     for k,v in clean(m).items():
      if k=='acceptedPerComponent':
@@ -49,6 +68,7 @@ def verify(work,orig_keqing=None,orig_ayaka=None):
     info['sixteenActualCameraObservationsAndDecisionScoresExact']=True
    info.update(deterministicFullActualResultExactExceptTimingAndReplayManifest=True,allActualTrainingPNGsByteExact=f'{identical}/{len(train_png)}',candidateMeshArrayBitExactCount=candidate_meshes,candidateRecordSemanticExactCount=candidate_json)
   allout[name]=info
+ if set(allout)!=set(declared):raise ValueError('All declared studies must be verified.')
  return allout
 if __name__=='__main__':
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--workdir',required=True,type=Path);p.add_argument('--private-original-keqing',type=Path);p.add_argument('--private-original-ayaka',type=Path);a=p.parse_args()
