@@ -1,5 +1,7 @@
 # Q2/e1 — Whole visible hull and semantic chart baseline
 
+**Current experiment:** [Reader notebook with methods, actual inline figure, recorded results and replay entry](experiment.ipynb).
+
 **Status:** completed baseline (insufficient for clean editable head reconstruction on its own).
 
 ![Actual source and candidate semantic chart overlays; cyan candidate, orange missed source](../actual-workflow/e1-actual-semantics.jpg)

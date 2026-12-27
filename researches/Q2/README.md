@@ -6,9 +6,9 @@
 
 **Metrics.** Exported topology/triangles, visible-region coverage, held IoU and depth MAE, 3D surface/normal error, strict crossings, one-control edit response, and runtime.
 
-- [e1](e1/README.md): visual hull and semantic-chart baseline (mixed; whole hull insufficient for clean head topology).
-- [e2](e2/README.md): independent thin EyeStar plane and curved eyelid crease (completed positive).
-- [e3](e3/README.md): iris-base outline, interior marker, and multi-axis domain ablations (negative for full rear coverage).
+- [e1](e1/experiment.ipynb): visual hull and semantic-chart baseline (mixed; whole hull insufficient for clean head topology).
+- [e2](e2/experiment.ipynb): independent thin EyeStar plane and curved eyelid crease (completed positive).
+- [e3](e3/experiment.ipynb): iris-base outline, interior marker, and multi-axis domain ablations (negative for full rear coverage).
 - [e4](e4/README.md): fixed-camera identifiability mechanism note (archived synthetic check).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.

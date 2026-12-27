@@ -1,5 +1,7 @@
 # Q2/e2 — Independent planar and curved thin optical layers
 
+**Current experiment:** [Reader notebook with methods, actual inline figure, recorded results and replay entry](experiment.ipynb).
+
 **Status:** completed positive on isolated optical components.
 
 ![Actual eye ornament and eyelid crease controls in scene and isolated views](../actual-workflow/e2-actual-optical-layers.jpg)

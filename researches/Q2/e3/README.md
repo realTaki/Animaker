@@ -1,5 +1,7 @@
 # Q2/e3 — Iris-base identifiability: outline, interior markers, and multi-axis domain
 
+**Current experiment:** [Reader notebook with methods, actual inline figure, recorded results and replay entry](experiment.ipynb).
+
 **Status:** completed negative (depth and crossings improved, but full rear-surface coverage remained incomplete).
 
 ![Actual iris outline, marker and depth-error comparisons across held views](../actual-workflow/e3-actual-iris-observability.jpg)
