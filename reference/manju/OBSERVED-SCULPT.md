@@ -79,7 +79,11 @@ R43 full standard GLB exact position/index, pigment, UV and four morph
 targets roundtrip, 28 dynamic meshes, two animation clips. Source-side
 similarity substantially improved, but frontal gap, iris line/shape,
 ear cartilage and rear-layer detail remain incomplete. Do not call the
-whole model a faithful reproduction.
+whole model a faithful reproduction. The independent 72-frame portable
+turntable exposes several isolated pink lower hair fragments through the
+back garment in R43 that were less prominent in R32; the R43 head/strand
+contacts therefore do not prove whole clothing clearance. Keep R43 an
+optional scoped research checkpoint, not final appearance.
 
 ## Reproduction
 
