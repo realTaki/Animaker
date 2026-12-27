@@ -216,3 +216,12 @@ edge remains visible even at full closure; the enlarged opening increases
 that residual. The source's outer upper-lid brush shape is also not
 fully reproduced. Do not interpret the sampled tests as a proof of zero
 visible contact in every pose.
+
+### Fixed alar plane and nose nib
+
+Pilot's original front and oblique drawings leave a small warm facet above
+a short, tapered nose mark. The offline model assigns that tint to 19
+existing skin vertices and seats a single physical pen on the surface
+using the dimensions in `pilot-form.json:nasalPlane`. No skin positions,
+indices, facial motion or camera logic change. The profile silhouette is
+unchanged. The oblique facet is still paler than the source.

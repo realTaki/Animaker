@@ -1,3 +1,4 @@
+import {nosePlane} from './nasal-plane';
 import {artOrbitPoint} from './optical-rest';
 import {authoredTemple} from './temporal-rest';
 import * as T from 'three';
@@ -48,6 +49,11 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
    const cup=Math.exp(-1.18*(((ex-.03)/.52)**2+((ey+.06)/.55)**2));
    rgb.copy(earSkin).lerp(earPool,owner*cup*pinna.paint.bowlUnderpaint).lerp(earWall,owner*cup*(1-.70*a.ridge)*pinna.paint.bowlEdgeUnderpaint);
    c.values.push(rgb.r,rgb.g,rgb.b);if(c.a.itemSize===4)c.values.push(.2);
+  }else if(key==='color'){
+   // Intrinsic local colour on the actual indexed nasal surface. No decal,
+   // alpha sort, turning logic or view-specific substitute for the nose.
+   const color=link.sample(key),mult=nosePlane(v[i][0],v[i][1],v[i][2]);
+   c.values.push(color[0]*mult[0],color[1]*mult[1],color[2]*mult[2],...color.slice(3));
   }else if(aur[i]&&key==='uv'){c.values.push(299+(v[i][2]-form.ear.center[2])*1000,(v[i][1]-.038)*1000);}
   else c.values.push(...link.sample(key));}}
  for(const [k,{values,a}] of channels)g.setAttribute(k,k==='skinIndex'?new T.Uint16BufferAttribute(values,a.itemSize):new T.Float32BufferAttribute(values,a.itemSize));
