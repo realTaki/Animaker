@@ -16,3 +16,5 @@ const ball=new T.Mesh(new T.SphereGeometry(.36,24,18),illustratedFill(new T.Colo
 ball.position.set(0,0,.8);
 function capture(which:string){ball.visible=which==='pen';if(ball.visible)scene.add(ball);else scene.remove(ball);if(which==='pen')pass.render();else render.render(scene,camera);return render.domElement.toDataURL();}
 Object.assign(window,{materialFixture:{capture}});
+import {physicalPenFixture} from './physical-pen-fixture';
+Object.assign(window,{physicalPenFixture});
