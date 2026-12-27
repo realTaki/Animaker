@@ -31,7 +31,10 @@ async function start() {
     scene.add(key, new T.HemisphereLight(0xf5f5ff, 0x807c8b, 1.2));
     // A repeatable, undistorted orthographic measurement camera independent of viewport.
 
-    const query=new URLSearchParams(location.search),editable=query.has("cage"),study=query.has("plate"),bustStudy=study&&query.has("bust");
+    const query=new URLSearchParams(location.search), study=query.has("plate"), bustStudy=study&&query.has("bust");
+    // Plain file/resource URLs must open the accepted, portable fixed model.
+    // Old calibration scripts explicitly requested a plate without a cage.
+    const editable=!query.has("legacy") && (query.has("cage") || !study);
     const ar=innerWidth/innerHeight, span=bustStudy?.81:0.340;
     const camera = study ? new T.OrthographicCamera(-span*ar/2,span*ar/2,span/2,-span/2,0.01,100) : new T.PerspectiveCamera(28,ar,0.01,100);
     const orbit = new OrbitControls(camera, renderer.domElement);
