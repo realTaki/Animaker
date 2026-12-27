@@ -29,11 +29,11 @@ The source roles retain prior technical milestones, not final likeness acceptanc
 
 ### Current role entry points
 
-From the repository root, use `npm run pilot:build`, `npm run manju:build` or `npm run willow:build`; `<role>:export` and `<role>:test` have the corresponding scoped meaning. `npm run build:roles` and `npm run test:roles` run all three. Shared `npm test` remains separate from role-specific checks.
+From the repository root, use `npm run pilot:build`, `npm run manju:build` or `npm run willow:build`; `<role>:export` and `<role>:test` have the corresponding scoped meaning. `npm run build:roles` and `npm run test:roles` run all three. Shared `npm test` runs independently of character and reference assets. In a complete private checkout, run `npm run check:role-inputs` for the exact reference inventory and `npm run test:roles` for role-specific code and exports; these remain separate required private checks.
 
 ## Test
 
-Node 20+ and Python 3.12: python -m pip install -r base/qa/requirements.txt; npm ci; npm test. The base graph must resolve without a role, and asset-free topology and strict crossing regression fixtures must pass. For two neutral-rest GLB exports:
+Node 20+ and Python 3.12: python -m pip install -r base/qa/requirements.txt; npm ci; npm test. The base graph must resolve without a role, and asset-free topology and strict crossing regression fixtures must pass. CI runs this command from a sparse checkout containing only root package files, `base/` and `tools/`; no `scratch/`, `references/` or `researches/` are required. Private CI independently runs the unchanged complete input hash check and role suite. For two neutral-rest GLB exports:
     python base/qa/topology_gate.py OLD.glb NEW.glb --node Face --keep JOINTS_0 --keep WEIGHTS_0
 When stable UVs are frozen also use --keep TEXCOORD_0. The gate checks decoded indices and selected attributes, rather than vertex counts.
 
@@ -41,4 +41,4 @@ For an optional real WebGL material regression, install Python Playwright/Pillow
 
 ## Origin
 
-Original upstream project: Andrew DiZenzo's [anime-pilot](https://github.com/andrewtdiz/anime-pilot), MIT; LICENSE retained. Base from accepted Pilot 6a98a361bf20509a19c96150eb280b2be99cb9fe, independently tested garment and neutral-study methods, and the generic topology QA. Private credentials, caches, original HJT assets and generated model/QA artifacts do not belong in the repository. Authorized role-reference media live only in their individual private role directories; the main HJT catalog includes only approved metadata and independently generated reference images. Each role carries source commit and tree provenance in its migration receipt.
+Original upstream project: Andrew DiZenzo's [anime-pilot](https://github.com/andrewtdiz/anime-pilot), MIT; [LICENSE](LICENSE) retains the upstream notice and credits original Animaker software contributions to Taki Wang. See the [licensing and provenance policy](docs/licensing-and-provenance.md) for separate asset rights, source attribution and release scope. Base from accepted Pilot 6a98a361bf20509a19c96150eb280b2be99cb9fe, independently tested garment and neutral-study methods, and the generic topology QA. Private credentials, caches, original HJT assets and generated model/QA artifacts do not belong in the repository. Authorized role-reference media live only in their individual private role directories; the main HJT catalog includes only approved metadata and independently generated reference images. Each role carries source commit and tree provenance in its migration receipt.
