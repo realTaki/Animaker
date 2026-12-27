@@ -143,3 +143,7 @@ belongs in this directory.
 - [Interior marker ablation: improved depth, but still missing rear surface](iris-observability-followup.md)
 
 These are aggregate observations only; all private source meshes, actual renders and fitted role-specific parameters remain outside Git.
+
+## Hair topology and observability follow-up
+
+- [Rejected side-lock bifurcation and cap/fringe disk fits; next observation gate](hair-reconstruction-negative-method-note.md). These controlled negative results do not establish a reusable cap generator or a successful artistic model.
