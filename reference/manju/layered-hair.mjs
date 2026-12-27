@@ -1,5 +1,6 @@
 import * as T from 'three';
 import guides from './layered-hair-guides.json' with {type:'json'};
+import {extendClosedRoot} from '../../base/neutral-study/extend-root.mjs';
 import {sweptRibbonData} from '../../base/neutral-study/swept-ribbon.mjs';
 import {topologyReport} from '../../base/neutral-study/semantic-patch.mjs';
 import {makeOrbitalBust} from './semantic-face.mjs';
@@ -10,6 +11,9 @@ function ribbonGeometry(data,pigment=null){
  const g=new T.BufferGeometry(),ix=data.indices?data.indices.slice():[],colors=[];
  if(!data.indices)for(const f of data.faces)for(let j=1;j<f.length-1;j++)ix.push(f[0],f[j],f[j+1]);
  g.setAttribute('position',new T.Float32BufferAttribute(data.vertices.flat(),3));g.setIndex(ix);
+ // Role records store [longitudinal t, angular u]. Keep actual
+ // conventional [u,t] UVs on the portable mesh for future texturing.
+ g.setAttribute('uv',new T.Float32BufferAttribute(data.uv.flatMap(([t,u])=>[u,t]),2));
  if(pigment)for(const [i,p] of data.vertices.entries()){const c=pigment(data.uv[i],p,i);colors.push(c.r,c.g,c.b)}
  if(pigment)g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
@@ -47,7 +51,7 @@ function mesh(data,name,layer,base,index=0,accent=false){
   const width=.037+.011*Math.sin(index*2.3+u*28);
   const patch=.44+.44*Math.sin(u*23+index*1.8);
   const highlight=(accent||layer==='inner')&&Math.sin(2*Math.PI*u)>.05&&patch>.08?Math.pow(sat(1-Math.abs(p[1]-band)/width),.60)*(.05+.08*patch):0;
-  if(rose)return c0.clone().lerp(new T.Color(0x8e4c66),.23*edge+.16*(1-t)+.10);
+  if(rose)return c0.clone().lerp(new T.Color(0x8e4c66),.23*edge+.16*(1-t)+.10+(/inner rose curtain ribbon (0|11)$/.test(name)?.24*sat((p[1]-.02)/.40):0));
   return c0.clone().lerp(dark,.43*edge+.08*(.5+.5*Math.sin(t*7+index))).lerp(shine,highlight)
  });
  const mat=new T.MeshBasicMaterial({vertexColors:true,side:T.FrontSide}),m=new T.Mesh(g,mat);m.name=name;m.userData={region:'hair',layer};return m;
@@ -94,8 +98,12 @@ function physicalStroke(q,d){
   const c=V.slice(j*N,(j+1)*N).reduce((z,z1)=>z.add(new T.Vector3(...z1)),new T.Vector3()).multiplyScalar(1/N);
   return p.addScaledVector(p.clone().sub(c).normalize(),.0020)
  };
- for(let j=Math.ceil(lo*R);j<=Math.floor(hi*R);j++){
-  const t=(j/R-lo)/(hi-lo),r=.011*Math.pow(Math.sin(Math.PI*sat(t)),.7)+.00015,angle=u+.008*Math.sin(5*t);
+ // Original authored t UV remains unchanged even when extra root rings
+ // are attached. Anchor the decorative ink to this persisted surface
+ // coordinate, not the new total ring count.
+ for(let j=0;j<=R;j++){
+  const originalT=d.uv[j*N][0];if(originalT<lo||originalT>hi)continue;
+  const t=(originalT-lo)/(hi-lo),r=.011*Math.pow(Math.sin(Math.PI*sat(t)),.7)+.00015,angle=u+.008*Math.sin(5*t);
   ps.push(...point(j,angle-r).toArray(),...point(j,angle+r).toArray());
   const a=ps.length/3-2;if(a>0)ix.push(a-2,a-1,a,a-1,a+1,a);
  }
@@ -131,7 +139,7 @@ function crownGlints(q,d,ordinal){
  const mat=new T.MeshBasicMaterial({color:q.layer==='inner'?0x746578:ordinal%3===0?0x7b6c7e:0x736579,side:T.FrontSide}),m=new T.Mesh(g,mat);
  m.name=q.name+' / surface pigment glint';m.userData={region:'hair',layer:q.layer,decoration:true};return m;
 }
-export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon}={}){
+export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sharedRibbon,extendRoots=true}={}){
  if(repair&&!headGeometry)headGeometry=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false}).root.children.find(o=>o.name==='head').geometry;
  const front=repair?projectedSampler(headGeometry):null;
  const root=new T.Group();root.name='Manju explicit layered hair';const groups={};for(const k of ['scalp','inner','lining','outer']){groups[k]=new T.Group();groups[k].name=k;root.add(groups[k])}
@@ -140,7 +148,7 @@ export function makeLayeredHair({headGeometry=null,repair=true,ribbonFactory=sha
  const cap=mesh(sc,'closed scalp root cap','scalp',0x4a4250);groups.scalp.add(cap);records.push({name:cap.name,data:sc,mesh:cap,layer:'scalp'});
  stats.push({name:cap.name,layer:'scalp',vertices:sc.vertices.length,faces:sc.faces.length,volume:sc.volume,boundary:0});
  for(const [j,r] of guides.ribbons.entries()){
-  const s=r.layer==='outer'?36:r.layer==='inner'?26:28,d=ribbonFactory(r.rows,r.normal,{stations:s,around:12,depth:r.depth});const clearance=front?repairFrontClearance(d,front):{rings:0,maximumH:0};if(front){const c=repairFrontClearance(d,front);clearance.secondPass=c}
+  const s=r.layer==='outer'?36:r.layer==='inner'?26:28;let d=ribbonFactory(r.rows,r.normal,{stations:s,around:12,depth:r.depth});const clearance=front?repairFrontClearance(d,front):{rings:0,maximumH:0};if(front){const c=repairFrontClearance(d,front);clearance.secondPass=c}if(extendRoots&&r.rootExtension)d=extendClosedRoot(d,r.rootExtension.centers,r.rootExtension.scales);
    let signed=0;const ix=d.indices||d.faces.flatMap(f=>f.slice(1,-1).flatMap((_,k)=>[f[0],f[k+1],f[k+2]]));for(let k=0;k<ix.length;k+=3)signed+=new T.Vector3(...d.vertices[ix[k]]).dot(new T.Vector3(...d.vertices[ix[k+1]]).cross(new T.Vector3(...d.vertices[ix[k+2]])))
    d.volume=signed/6;if(d.volume<=0)throw Error('Physical strand signed volume not positive '+r.name);const rep=topologyReport(d);
   if(rep.components!==1||rep.misoriented||rep.nonManifold||rep.boundaryLoops.length||d.volume<=1e-10)throw Error('Unclosed ribbon '+r.name);
