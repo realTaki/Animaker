@@ -1,0 +1,3 @@
+# Q1 source-only reproducibility delivery
+
+This package provides e1 and e2 experiment source, preregisters, actual compact receipt summaries, and the single shared exact solver source. The experiments are original synthetic geometry and source-only mathematical audits; no user role/source data, private donor geometry, reference pixels, credentials or generated binary models are included. Each experiment can regenerate its actual synthetic geometry/observations locally in a fresh writable copy. Integrate beneath the existing researches/Q1 ledger without replacing its index or touching e3. e1 prior role calibration remains private, with only role-neutral method explanation in the existing shared skill.
