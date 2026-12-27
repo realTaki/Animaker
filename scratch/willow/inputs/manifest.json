@@ -167,15 +167,89 @@
       "transform": "Independent generated image copied byte-for-byte",
       "sha256": "4dc3202362db3a17823d1a1ec0c5af435e790db2a9b1b872b15be7bc49590de0",
       "bytes": 2218437
+    },
+    {
+      "path": "views/body/gemini-four-view-alternative-a.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_1b3e573b.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "f48551bdbfea91e282535c25a77d11c0d560922c9d5e31e44a5d6d910da2072b",
+      "coverage": "Four nominal full-body drawings: front, side facing image-left, back, side facing image-right; cameras not calibrated.",
+      "notes": "Alternative A: relatively rounder eyes and shorter proportions compared with B; cape folds and hair masses differ. Front/back depict sword at wearer left; one opposite profile shows hilt without clear full scabbard, so visibility is uncertain rather than a verified mirrored sword.",
+      "image": {
+        "width": 2688,
+        "height": 1512,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "f48551bdbfea91e282535c25a77d11c0d560922c9d5e31e44a5d6d910da2072b",
+      "bytes": 712050
+    },
+    {
+      "path": "views/body/gemini-four-view-alternative-b.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_de2fb332.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "5a5eca5ac4466902f75e4c75f3448d49ca041b5657188490bcea14d254527708",
+      "coverage": "Four nominal full-body drawings: front, side facing image-left, back, side facing image-right; cameras not calibrated.",
+      "notes": "Alternative B: narrower eyes, relatively different length/width proportions, simplified cape shape and distinct hair/cape details compared with A. Front/back depict sword at wearer left; opposite profile has uncertain or occluded sword visibility. Do not assume a metric match or mirror it to fill missing evidence.",
+      "image": {
+        "width": 2688,
+        "height": 1512,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "5a5eca5ac4466902f75e4c75f3448d49ca041b5657188490bcea14d254527708",
+      "bytes": 635872
+    },
+    {
+      "path": "views/head-bald/gemini-bald-front-seed.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_e4a9dc90.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "coverage": "One nominal frontal bare-head-and-shoulders image; no independent sides/rear or calibrated camera.",
+      "notes": "New alternate front design seed for future reference generation, not a recovered head or multi-view observation. The actual original target film and existing inferred sheets remain separate.",
+      "image": {
+        "width": 2048,
+        "height": 2048,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "bytes": 256073
+    },
+    {
+      "path": "views/head-with-hair/gemini-with-hair-front-seed.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_2753731c.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "939cd1268b930b75d0142440513a58cbf54d4e66aeb8d6b9cf03557445f44830",
+      "coverage": "One nominal frontal head-and-hair image; no independent sides/rear or calibrated camera.",
+      "notes": "New alternate front design seed for future reference generation, not a reconstructed hairstyle or multi-view observation. Preserve the separate bare-head seed and existing inferred views.",
+      "image": {
+        "width": 2048,
+        "height": 2048,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "939cd1268b930b75d0142440513a58cbf54d4e66aeb8d6b9cf03557445f44830",
+      "bytes": 443152
     }
   ],
   "missing_or_unresolved": {
     "independent_original_static_concept": "No independent artist-authored static design located. Original film, directly selected source seed, and new independently generated front concept present.",
-    "full_body_four_view_coverage": "Existing inferred four-view shows front/oblique/profile/back; opposite profile not independently observed.",
+    "full_body_four_view_coverage": "Prior GPT inferred four-view has front/oblique/profile/back, not independent opposite profile; two new Gemini alternative sheets depict front, both nominal profiles and back. All are generated, with differing style/proportions and possible chirality/visibility inconsistencies; none is a calibrated camera or confirmed same-shape multiview.",
     "head_with_hair_turntable": "Missing.",
     "head_bald_turntable": "Missing.",
     "full_body_turntable": "Missing.",
-    "head_bald_view_coverage": "New and historical inferred sheets have nonuniform / repeated rear-oblique labels; 225 may repeat 135 in latest sheet, not calibrated."
+    "head_bald_view_coverage": "Generated eight-view sheets have uncertain/repeated rear-oblique labels (225 may repeat 135); new user-supplied frontal seed is a single view, not new side/rear observations. No calibrated camera.",
+    "head_with_hair_view_coverage": "Existing generated sheets have nominal angles only; new Gemini frontal seed is one frontal image, not a new matched orbit.",
+    "alternative_design_registration": "Retain all alternatives without cross-sheet metric fusion. Body proportions, head/eyes, cape and hair details vary; verify actual chirality, overlap and viewing direction per frame. Earlier GPT sheet has inconsistent apparent near-side scabbard between front and one profile. New Gemini sheets show wearer-left sword in front/back; opposite profile visibility is uncertain, not grounds for automatic mirroring."
   },
   "archive_root": "scratch/willow/inputs",
   "historical_role_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
