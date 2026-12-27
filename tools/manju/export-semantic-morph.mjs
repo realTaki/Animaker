@@ -48,6 +48,19 @@ const animate=(name,times,weights)=>{
 };
 const zero=[0,0,0,0],half=[1,0,0,0],near=[0,1,0,0],small=[0,0,1,0],wide=[0,0,0,1];
 const clips=[animate('Blink',[0,.12,.23,.34,.46],[zero,half,near,half,zero]),animate('Mouth',[0,.18,.34,.5,.68],[zero,small,wide,small,zero])];
+// Hair is an optional actual physical role assembly, not a new expression
+// target or a camera-facing layer. Attach to the shared head coordinate root.
+const hairReference=new Map();let hairShells=0;
+if(process.argv.includes('--layered-hair')){
+ if(!defaults.earRetopo)throw Error('Layered hair is validated against --ear-retopo neutral head');
+ const {makeLayeredHair}=await import('../../reference/manju/layered-hair.mjs');
+ const L=makeLayeredHair({headGeometry:neutral.find(x=>x.userData.semanticName==='head').geometry});
+ for(const [i,h] of L.records.entries()){
+  const name='hair_'+String(i).padStart(2,'0')+'_'+h.name.replace(/[^A-Za-z0-9_]/g,'_');h.mesh.name=name;hairReference.set(name,h.mesh.geometry);
+ }
+ let i=0;L.root.traverse(o=>{if(o.isMesh&&o.userData.outline)o.name='hair_ink_'+String(i++).padStart(2,'0')});
+ hairShells=bakePortableBackfaces(L.root);source.add(L.root);
+}
 const scene=new T.Scene();source.name='Animaker_Manju_Semantic';scene.add(source);
 const glb=await new GLTFExporter().parseAsync(scene,{binary:true,animations:clips,onlyVisible:true});
 const loaded=await new GLTFLoader().parseAsync(glb,'');let matched=0,max=0;loaded.scene.traverse(o=>{
@@ -55,8 +68,15 @@ const loaded=await new GLTFLoader().parseAsync(glb,'');let matched=0,max=0;loade
  assert.deepEqual(o.geometry.index?.array,d.m.geometry.index?.array);assert.deepEqual(o.geometry.attributes.position.array,d.m.geometry.attributes.position.array);
  for(let j=0;j<4;j++){const a=o.geometry.morphAttributes.position[o.morphTargetDictionary[keys[j]]].array,b=d.delta[j];assert.deepEqual(a,b);for(let k=0;k<a.length;k++)max=Math.max(max,Math.abs(a[k]-b[k]))}
 });
+let hairReadback=0;loaded.scene.traverse(o=>{
+ const g=hairReference.get(o.name);if(!g)return;
+ assert.deepEqual(o.geometry.attributes.position.array,g.attributes.position.array);
+ assert.deepEqual(Array.from(o.geometry.index.array),Array.from(g.index.array));
+ assert.deepEqual(o.geometry.attributes.color.array,g.attributes.color.array);
+ hairReadback++;
+});assert.equal(hairReadback,hairReference.size);
 assert.equal(matched,targets);assert.equal(loaded.animations.length,2);assert.deepEqual(loaded.animations.map(a=>a.name).sort(),['Blink','Mouth']);
 const mixer=new T.AnimationMixer(loaded.scene);const blink=mixer.clipAction(loaded.animations.find(x=>x.name==='Blink'));blink.play();mixer.setTime(.23);let driven=0;loaded.scene.traverse(o=>{if(reference.has(o.name)&&o.morphTargetInfluences[o.morphTargetDictionary.blinkNear]>.95)driven++});assert.equal(driven,targets,'Actual standard animation mixer did not drive all target meshes');
 const header=new DataView(glb);const jsonLen=header.getUint32(12,true),json=JSON.parse(new TextDecoder().decode(new Uint8Array(glb,20,jsonLen)));const count=json.meshes.flatMap(m=>m.primitives).filter(p=>p.targets?.length===4).length;assert.equal(count,targets);
-await writeFile(join(path,'semantic-rig.glb'),Buffer.from(glb));await writeFile(join(path,'morph-manifest.json'),JSON.stringify({targets:keys,meshes:manifest,affected_mesh_count:targets,exported_primitives_with_targets:count,backside_shells_converted:portableShells,animations:loaded.animations.map(a=>({name:a.name,duration:a.duration,tracks:a.tracks.length})),max_position_delta_readback_error:max,mixer_driven_count:driven,glb_bytes:glb.byteLength},null,2));
-console.log({targets:keys,meshes:targets,animation:loaded.animations.map(a=>a.name),max_position_delta_readback_error:max,mixer_driven:driven,backside_shells_converted:portableShells,bytes:glb.byteLength})
+await writeFile(join(path,'semantic-rig.glb'),Buffer.from(glb));await writeFile(join(path,'morph-manifest.json'),JSON.stringify({targets:keys,meshes:manifest,affected_mesh_count:targets,exported_primitives_with_targets:count,backside_shells_converted:portableShells,animations:loaded.animations.map(a=>({name:a.name,duration:a.duration,tracks:a.tracks.length})),max_position_delta_readback_error:max,mixer_driven_count:driven,glb_bytes:glb.byteLength,physical_hair_meshes:hairReference.size,exact_hair_geometry_readback:hairReadback,hair_outline_shells_baked:hairShells},null,2));
+console.log({targets:keys,meshes:targets,animation:loaded.animations.map(a=>a.name),max_position_delta_readback_error:max,mixer_driven:driven,backside_shells_converted:portableShells,bytes:glb.byteLength,physical_hair:hairReadback,hair_shells:hairShells})
