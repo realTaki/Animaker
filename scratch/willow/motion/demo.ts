@@ -10,7 +10,7 @@ const dt=1/120;
  * rotations, step and arm gestures drive the same forward-only textile solver
  * used for live animation. Rewind starts from the original bind transforms. */
 export function wardrobeMotion(root:T.Object3D,rig:Rig,W:WillowProfile=willow){
- const ordered=rig.joints.filter(b=>!/^mantle\d+_|^sleeve_/.test(b.name));
+ const ordered=rig.joints.filter(b=>!/^mantle\d+_|^sleeve_|^hairstrand/.test(b.name));
  const original=rig.joints.map(b=>b.quaternion.clone());
  const poser=wardrobePoser(rig);
  const snapshots=['standing','stride','greet','offer'].map((p:any)=>{poser(p);return ordered.map(b=>b.quaternion.clone())});

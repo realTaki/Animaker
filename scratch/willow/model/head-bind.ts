@@ -1,7 +1,9 @@
 import * as T from 'three';
 import {Patterns,smooth} from '../../../base/garments/pattern';
 import {buildHeadStudy} from './head';
+import {type Chain} from '../pose/rig';
 import {buildHair} from './hair';
+import {willowHeadProportion} from '../profile/proportions';
 /** Attach a genuine fixed-topology cranium, optical cavities and separate
  * hair volumes to the same physical rest skeleton as the clothing. */
 /** Fresh secondary geometry may contain collapsed loft-tip triangles.
@@ -24,8 +26,31 @@ function prepareDetail(g:T.BufferGeometry){
  }
  out.setIndex(keep.map(i=>map.get(i)!));out.computeVertexNormals();out.normalizeNormals();return out;
 }
-export async function bindHeadStudy(P:Patterns){
- const head=await buildHeadStudy(2,true);head.add(buildHair());head.updateMatrixWorld(true);
+function physicalHeadPoint(p:T.Vector3,headScale:number,isCranium:boolean,isHair:boolean){
+ const restY=p.y,pivot=willowHeadProportion.neckPivotY;
+ const rooting=isCranium?smooth(1.424,1.472,restY):isHair?(.40+.60*smooth(1.10,1.470,restY)):1;
+ const xz=1+(headScale-1)*rooting,yGain=isHair?(1+(headScale-1)*(willowHeadProportion.freeHairGain+(1-willowHeadProportion.freeHairGain)*smooth(1.10,1.470,restY))):xz;
+ return p.set(p.x*xz,pivot+(restY-pivot)*yGain,p.z*xz);
+}
+const hairStations=[.27,.44,.63,.82,1];
+export type HairChain={chain:Chain;label:string;front:boolean;stations:number[];restCenters:T.Vector3[]};
+/** Derive armature centers from the actual real closed-ribbon rings rather than
+ * a different approximation of the authored curve. The upper comb stays on Head. */
+export async function createHeadAssembly(headScale=willowHeadProportion.headScale){
+ const head=await buildHeadStudy(2,true);head.add(buildHair((head.getObjectByName('Explicit low polygon head') as T.Mesh).geometry));head.updateMatrixWorld(true);
+ const facts:HairChain[]=[];
+ head.traverse(o=>{
+  if(!(o instanceof T.Mesh)||!(/^(Long side curl|Back curling curtain|Front cheek lock|Inner layered lock).* solid$/.test(o.name)))return;
+  const p=o.geometry.attributes.position,uv=o.geometry.attributes.uv,centers=hairStations.map(t=>{
+   const best=Math.round(t*56)/56,a=new T.Vector3();let n=0;
+   for(let i=0;i<p.count;i++)if(Math.abs(uv.getY(i)-best)<1e-5){a.add(new T.Vector3().fromBufferAttribute(p,i));n++}if(!n)throw Error('Missing true ribbon ring '+o.name);return physicalHeadPoint(a.multiplyScalar(1/n),headScale,false,true);
+  });
+  const name='hairstrand'+facts.length,label=o.name.replace(/ solid$/,'');facts.push({chain:{name,parent:'Head',points:centers},label,front:label.startsWith('Front cheek lock'),stations:hairStations,restCenters:centers});
+ });
+ return {head,facts,headScale};
+}
+export async function bindHeadStudy(P:Patterns,headScale=willowHeadProportion.headScale,assembly?:Awaited<ReturnType<typeof createHeadAssembly>>){
+ const {head,facts}=assembly??await createHeadAssembly(headScale);
  const headID=P.joint('Head'),neckID=P.joint('neck_01');
  head.traverse(o=>{
   if(!(o instanceof T.Mesh))return;
@@ -33,11 +58,23 @@ export async function bindHeadStudy(P:Patterns){
   const g=o.name==='Explicit low polygon head'?source:prepareDetail(source);
   if(!g.getAttribute('normal'))g.computeVertexNormals();
   const material=o.material as T.MeshStandardMaterial|T.MeshBasicMaterial,color=material.color.getHex();
-  const p=g.getAttribute('position'),ids:number[]=[],weights:number[]=[];
+  const isCranium=o.name==='Explicit low polygon head',isHair=/crown|curtain|curl|lock|fringe|temple rim|cowlick/i.test(o.name);
+  const p=g.getAttribute('position'),ids:number[]=[],weights:number[]=[],uv=g.getAttribute('uv');
+  const strand=facts.find(k=>o.name===k.label+' solid'||o.name===k.label+' parting ink');
   for(let i=0;i<p.count;i++){
-   const w=o.name==='Explicit low polygon head'?smooth(1.424,1.466,p.getY(i)):1;
-   ids.push(headID,neckID,0,0);weights.push(w,1-w,0,0);
+   const restY=p.getY(i),w=isCranium?smooth(1.424,1.466,restY):1;
+   if(strand&&assembly){
+    const time=uv?uv.getY(i):((Math.floor(i/2)+1)/56),stations=strand.stations;
+    let k=0;while(k<stations.length-2&&time>stations[k+1])k++;
+    const blend=smooth(stations[k],stations[k+1],time),free=smooth(.20,.42,time);
+    ids.push(headID,P.joint(strand.chain.name+'_'+k),P.joint(strand.chain.name+'_'+(k+1)),0);weights.push(1-free,free*(1-blend),free*blend,0);
+   }else{ids.push(headID,neckID,0,0);weights.push(w,1-w,0,0);}
+   // Role-wide physical size adjustment, pin the base of the neck and retain
+   // the cranium's pre-edit attachment weights exactly.
+   const q=physicalHeadPoint(new T.Vector3().fromBufferAttribute(p,i),headScale,isCranium,isHair);
+   p.setXYZ(i,q.x,q.y,q.z);
   }
+  p.needsUpdate=true;g.computeVertexNormals();g.normalizeNormals();g.computeBoundingSphere();
   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(ids,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
   const m=P.skin(o.name,g,color,!(material instanceof T.MeshBasicMaterial));
   if(material instanceof T.MeshBasicMaterial)m.material=new T.MeshBasicMaterial({color,side:T.DoubleSide});

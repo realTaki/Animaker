@@ -63,7 +63,7 @@ export async function buildHeadStudy(level=2,optics=true){
  if(!optics)return root;
  // A surface-following, fixed optical iris/eyelid set; every mark is
  // anchored on the actual posed neutral head. No sprite or yaw correction.
- const ey=1.5718,cx=.0467,ex=.0285;
+ const ey=1.5658,cx=.0467,ex=.0263;
  const uvEye=(s:number,u:number,v:number,extra=0)=>{
   const t=2*u-1,x=s*(cx+ex*t),arch=Math.pow(Math.max(0,1-t*t),.75),mid=ey+.003*t;
   const y=mid+(-.0155+.037*v)*arch,z=seat(x,y)-.0045+.0020*arch*Math.sin(Math.PI*v)+extra;
@@ -94,8 +94,8 @@ export async function buildHeadStudy(level=2,optics=true){
    const hits=new Map<string,{a:number,b:number,n:number}>();
    for(let j=0;j<indices.length;j+=3){const t=[indices[j],indices[j+1],indices[j+2]];for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(',');const old=hits.get(key);if(old)old.n++;else hits.set(key,{a,b,n:1})}}
    const rimIDs=new Set<number>();
-   for(const {a,b,n} of hits.values())if(n===1&&positions.getY(a)>1.550&&positions.getY(b)>1.550&&s*positions.getX(a)>0&&s*positions.getX(b)>0){rimIDs.add(a);rimIDs.add(b);}
-   const rim=Array.from(rimIDs).map(i=>new T.Vector3().fromBufferAttribute(positions,i)).sort((a,b)=>Math.atan2((a.y-ey)/.017,(s*a.x-cx)/.026)-Math.atan2((b.y-ey)/.017,(s*b.x-cx)/.026));
+   for(const {a,b,n} of hits.values())if(n===1&&positions.getY(a)>1.540&&positions.getY(b)>1.540&&s*positions.getX(a)>0&&s*positions.getX(b)>0){rimIDs.add(a);rimIDs.add(b);}
+   const rim=Array.from(rimIDs).map(i=>new T.Vector3().fromBufferAttribute(positions,i)).sort((a,b)=>Math.atan2((a.y-ey)/.017,(s*a.x-cx)/.0238)-Math.atan2((b.y-ey)/.017,(s*b.x-cx)/.0238));
    if(rim.length<24)throw Error('Missing real eyelid boundary');
    const lashPositions:number[]=[],lashIndex:number[]=[];
    for(let i=0;i<rim.length;i++){
@@ -109,7 +109,7 @@ export async function buildHeadStudy(level=2,optics=true){
    root.add(surfaceStroke('Swept outer eyeliner '+s,[[sx(cx+.010),ey+.015,.0012],[sx(cx+.021),ey+.009,.0038],[sx(cx+.028),ey+.001,.0036],[sx(cx+.036),ey+.006,.0002]],(x,y)=>Math.max(seat(x,y)-.0008,depth(x,y)),0x251e21,.0011,28));
    root.add(surfaceStroke('Upper lid fold '+s,[[sx(cx-.018),ey+.023,.00015],[sx(cx-.006),ey+.034,.00065],[sx(cx+.011),ey+.028,.00065],[sx(cx+.021),ey+.021,.00015]],depth,0x97796d,.0009,28));
    for(const [i,z] of [.065,.069].entries())root.add(surfaceStroke('Outer lash '+s+i,[[sx(z-.004),ey+.006,.0018],[sx(z),ey+.008,.0014],[sx(z+.004),ey+.010,.0006],[sx(z+.007),ey+.012,.0001]],(x,y)=>depth(x,y)+.0008,0x30292a,.0013,16));
-   root.add(surfaceStroke('Warm eyebrow '+s,[[sx(.025),1.611,.00055],[sx(.043),1.625,.00125],[sx(.061),1.624,.0013],[sx(.070),1.616,.00035]],depth,0x8e7457,.0014,32));
+   root.add(surfaceStroke('Warm eyebrow '+s,[[sx(.025),1.604,.00045],[sx(.043),1.618,.0010],[sx(.061),1.617,.0010],[sx(.070),1.609,.0003]],depth,0x9e876c,.0011,32));
  }
  root.add(surfaceStroke('Small smiling mouth',[[-.012,1.516,.0002],[-.004,1.511,.00075], [.004,1.511,.00075],[.012,1.516,.0002]],depth,0x9e6854,.0014,28));
  root.add(surfaceStroke('Tiny nose shade',[[.001,1.545,.0002],[.003,1.543,.0006],[.002,1.541,.0007],[.001,1.541,.0002]],depth,0x99756a,.0011,20));

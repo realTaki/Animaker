@@ -9,7 +9,7 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface",
+    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify",
     "build": "node tools/web/willow-build.mjs",
     "export:glb": "node tools/web/willow-build.mjs --willow-export",
     "willow:build": "node tools/web/willow-build.mjs",
@@ -21,7 +21,10 @@
     "head:lab": "node tools/web/head-lab.mjs",
     "head:verify": "npm run export:glb && node tools/web/check-head-export.mjs",
     "head:asset-preview": "node tools/web/build-head-asset-preview.mjs",
-    "check:explicit-surface": "node tools/qa/check-explicit-surface.mjs"
+    "check:explicit-surface": "node tools/qa/check-explicit-surface.mjs",
+    "check:swept-ribbon": "node tools/qa/check-swept-ribbon.mjs",
+    "hair:motion-verify": "npm run export:glb && node tools/web/check-hair-export.mjs --motion",
+    "hair:verify": "npm run export:glb && node tools/web/check-hair-export.mjs"
   },
   "dependencies": {
     "three": "0.179.1",

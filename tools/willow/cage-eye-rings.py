@@ -9,9 +9,10 @@ from collections import Counter
 p=Path(__file__).resolve().parents[2]/'scratch/willow/profile'
 verts=json.loads((p/'head-seat-vertices.json').read_text()); seed=json.loads((p/'head-seat-topology.json').read_text())
 faces=seed['faces']; out=faces.copy(); ids=[]
-N=32; cx=.0467; cy=1.5718; ex=.0262
-# The measured iris centers of the inferred frontal design are approximately
-# +/-46.7 mm from the midline and 1.572 m high. Move the first medial
+N=32; cx=.0467; cy=1.5658; ex=.0238
+# The inferred frontal centers are +/-46.7 mm and 1.572 m high;
+# the observed film's near-frontal frames place the eyes lower, so the
+# same R4 connectivity is sculpted toward y=1.566 m. Move the first medial
 # edge row inward, sampling the existing surface rather than reshaping the
 # external cheek or skull. This makes room for the true smaller eye aperture.
 for r in range(10,16):
@@ -42,7 +43,7 @@ for sign in [1,-1]:
     for i in order:
         x,y,z=verts[i]
         th=math.atan2((y-cy)/.032,(abs(x)-cx)/.036)
-        X=sign*(cx+ex*math.cos(th));Y=cy+.003*math.cos(th)+(.019 if math.sin(th)>0 else .0135)*math.copysign(abs(math.sin(th))**(0.78 if math.sin(th)>0 else 1.15),math.sin(th))
+        X=sign*(cx+ex*math.cos(th));Y=cy+.003*math.cos(th)+(.020 if math.sin(th)>0 else .0145)*math.copysign(abs(math.sin(th))**(0.78 if math.sin(th)>0 else 1.15),math.sin(th))
         # Two distinct edge-flow bands converge into the aperture; the inner band
         # holds the lid rim just in front of the real optical surface.
         for frac,dz,loop in [(0.52,-.0010,loopA),(1.0,-.0010,loopB)]:

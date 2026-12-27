@@ -16,11 +16,15 @@ async function main(){
  const roles=meshes.map(m=>{const name=m.name.replaceAll('_',' ');return {mesh:m,name,head:skin(name),hair:hair(name),original:m.material,ink:(m.material instanceof T.MeshBasicMaterial?m.material:illustratedFill((m.material as T.MeshStandardMaterial).color,name))}});
  if(roles.filter(x=>x.head).length<24||roles.filter(x=>x.hair).length<15)throw Error('Missing exported independent head/optics or coiffure');
  const mixer=new T.AnimationMixer(gltf.scene),pp=penPass(r,scene,cam);pp.size(900,900);
- function capture(mode:'bare'|'hair'|'full',yaw:number,pose='standing',t=0,drawn=true){
+ function capture(mode:'bare'|'hair'|'full',yaw:number,pose='standing',t=0,drawn=true,headReferenceScale=1){
    mixer.stopAllAction();const clip=gltf.animations.find(a=>a.name===pose);if(!clip)throw Error('Missing imported animation '+pose);
    mixer.clipAction(clip).reset().play();mixer.setTime(t);gltf.scene.updateMatrixWorld(true);
    for(const a of roles){a.mesh.visible=mode==='full'||a.head||(mode==='hair'&&a.hair);a.mesh.material=drawn?a.ink:a.original;}
-   const y=mode==='full'?.89:mode==='hair'?1.445:1.575,span=mode==='full'?.94:mode==='hair'?.43:.22;
+   let y=mode==='full'?.91:mode==='hair'?1.445:1.575,span=mode==='full'?1.03:mode==='hair'?.48:.22;
+   // An explicit shape-only reference camera may use the independently
+   // chosen whole-head physical scale. Full body and standard asset are not
+   // normalized: label the resulting head-match view separately.
+   if(mode==='bare'&&headReferenceScale!==1){y=1.446+(y-1.446)*headReferenceScale;span*=headReferenceScale;}
    cam.left=cam.bottom=-span;cam.right=cam.top=span;cam.position.set(Math.sin(yaw*Math.PI/180)*3,y,Math.cos(yaw*Math.PI/180)*3);cam.lookAt(0,y,0);cam.updateProjectionMatrix();
    if(drawn)pp.render();else r.render(scene,cam);return r.domElement.toDataURL('image/png');
  }

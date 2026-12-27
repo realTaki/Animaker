@@ -5,7 +5,7 @@ import { figureOf, flesh, rim } from '../model/figure';
 import { carve, table } from '../../../base/model/form';
 import { Sculpt } from '../../../base/model/sculpt';
 import { buildHands } from '../model/hands';
-import {bindHeadStudy} from '../model/head-bind';
+import {bindHeadStudy,createHeadAssembly} from '../model/head-bind';
 import { willow as defaultWillow,MANTLE_RIBS,type WillowProfile } from '../profile/wardrobe';
 import { V, TAU, mix, sat, smooth, path, Patterns, type Carry } from '../../../base/garments/pattern';
 
@@ -29,7 +29,7 @@ function drapeShape(W:WillowProfile,a:number,v:number) {
   return V(sin(a)*(sample(r,v,1)+spread+gather+curl)+lean*t*cos(a),y,
     sample(r,v,4)+cos(a)*(sample(r,v,cos(a)>0?2:3)+.027+gather+curl)-.024*t*t*back);
 }
-export async function makeWillow(W:WillowProfile=defaultWillow,withHead=true) {
+export async function makeWillow(W:WillowProfile=defaultWillow,withHead=true,headScale?:number) {
   const C=W.palette,coatShape=(a:number,v:number)=>drapeShape(W,a,v);
   const {root,bones}=skeleton();
   const angles=MANTLE_RIBS;
@@ -41,7 +41,9 @@ export async function makeWillow(W:WillowProfile=defaultWillow,withHead=true) {
     const center=a.clone().lerp(b,.55);
     return {name:'sleeve_'+part+'_'+side,parent,points:[center,center.clone().add(V(0,-.065,0))]};
   }));
-  const rig=buildRig(root,bones,[...kneeChains(),...chains,...sleeveChains]), fig=figureOf(rig), P=new Patterns(root,rig);
+  const headAssembly=withHead?await createHeadAssembly(headScale):undefined;
+  const hairChains=headAssembly?.facts.map(f=>f.chain)??[];
+  const rig=buildRig(root,bones,[...kneeChains(),...chains,...sleeveChains,...hairChains]), fig=figureOf(rig), P=new Patterns(root,rig);
   const f=flesh(rig,fig);const skin:Carry=(p,add)=>f(p.x,p.y,p.z,add);
   const torso:Carry=(p,add)=>f(p.x*.83,p.y,p.z*.82,add);
   const hip=P.rigid('pelvis');
@@ -268,7 +270,7 @@ export async function makeWillow(W:WillowProfile=defaultWillow,withHead=true) {
     }
     P.cord('Instep stitching '+side,path(22,v=>boot(mix(-1.39,1.39,v),.049+.040*(1-sin(Math.PI*v)),.0015)),.00165,C.cuff,foot);
   }
-  if(withHead)await bindHeadStudy(P);
+  if(headAssembly){await bindHeadStudy(P,headScale,headAssembly);root.userData.hairChains=headAssembly.facts.map(f=>({name:f.chain.name,front:f.front,centers:f.restCenters.map(p=>p.toArray())}));}
   root.name='Willow character';root.userData.character=W.id;root.userData.headSocket=W.headSocket;
   root.updateMatrixWorld(true);return {root,rig,patterns:P};
 }
