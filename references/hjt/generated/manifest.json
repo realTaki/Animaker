@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "scope": "authorized private known-geometry research reference generation only; no rights inferred for publication/training",
+  "original_actual_source_images_in_repository": false,
+  "actual_models_or_meshes_in_repository": false,
+  "images": [
+    {
+      "path": "head-with-hair-eight-view-ai.png",
+      "kind": "eight-view reference",
+      "source_model_id": "10000007",
+      "generator": "OpenAI ImageGen (Dot, 2026-12-27; exact model version and stochastic seed not recorded)",
+      "generation_source_filename": "exec-5510c3ab-5ac4-420f-bee8-8a2ef4b37ae6.png",
+      "source_anchor_variants": [
+        "head_hair"
+      ],
+      "source_anchors": [
+        {
+          "variant": "head_hair",
+          "kind": "private actual frontal clay render",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 640,
+          "height": 640,
+          "sha256": "4d530beaf89f328aa2646a43a8a0db53fb61d4c2701a6fa421a39ef14dc702dc"
+        }
+      ],
+      "generator_intent": "Expand one frontal clay head-with-hair anchor into eight nominal orbital views without changing the identity; no other actual angle supplied.",
+      "nominal_yaw_degrees_row_major": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "nominal_elevation_degrees": 0,
+      "crop_rules": "Archive original generated panel sheet unchanged; no registration or measured camera.",
+      "limitations": "Both profile directions are visible, but the final nominal 315 panel appears to favor the same side as 45; inferred volume, side locks and occlusion can drift. Not calibrated.",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "bytes": 1135205,
+      "sha256": "c94af686a32ea15d40eb8d6808f033d203427752041f234351e25335f669a40c"
+    },
+    {
+      "path": "face-shell-eight-view-ai.png",
+      "kind": "eight-view reference",
+      "source_model_id": "10000007",
+      "generator": "OpenAI ImageGen (Dot, 2026-12-27; exact model version and stochastic seed not recorded)",
+      "generation_source_filename": "exec-ea2cb3e8-0c74-4e80-a2e4-007fc091a0d1.png",
+      "source_anchor_variants": [
+        "face_bare"
+      ],
+      "source_anchors": [
+        {
+          "variant": "face_bare",
+          "kind": "private actual frontal clay render of open face shell",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 640,
+          "height": 640,
+          "sha256": "d4410baceba087c483a6cd783202681396260b20bccc64143d555955827c35b5"
+        }
+      ],
+      "generator_intent": "Expand one frontal clay face-shell anchor to eight nominal orbital views; explicitly request an open-back face shell, not an imagined closed bald skull.",
+      "nominal_yaw_degrees_row_major": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "nominal_elevation_degrees": 0,
+      "crop_rules": "Archive original generated panel sheet unchanged; no registration or measured camera.",
+      "limitations": "The generated interior/backface and thickness are imaginary, and may contradict actual one-sided source visibility. Never treat rear panel or shell thickness as measured geometry.",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "bytes": 1007872,
+      "sha256": "c499edaa3e95936c402fca1e0a6c2ec69d36e482d24d82aa61e32766bcc9cf16"
+    },
+    {
+      "path": "topology-ai-inferred.png",
+      "kind": "topology planning illustration",
+      "source_model_id": "10000007",
+      "generator": "OpenAI ImageGen (Dot, 2026-12-27; exact model version and stochastic seed not recorded)",
+      "generation_source_filename": "exec-0b43bc98-1d01-4e83-a23e-da26e43d5a4a.png",
+      "source_anchor_variants": [
+        "head_hair",
+        "face_bare"
+      ],
+      "source_anchors": [
+        {
+          "variant": "head_hair",
+          "kind": "private actual frontal clay render",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 640,
+          "height": 640,
+          "sha256": "4d530beaf89f328aa2646a43a8a0db53fb61d4c2701a6fa421a39ef14dc702dc"
+        },
+        {
+          "variant": "face_bare",
+          "kind": "private actual frontal clay render of open face shell",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 640,
+          "height": 640,
+          "sha256": "d4410baceba087c483a6cd783202681396260b20bccc64143d555955827c35b5"
+        }
+      ],
+      "generator_intent": "Use only the two frontal clay variant anchors to propose a face shell, eye component separation, edge flow and layered hair/lock schematic.",
+      "nominal_yaw_degrees_row_major": null,
+      "nominal_elevation_degrees": null,
+      "crop_rules": "Archive original generated panel sheet unchanged; no registration or measured camera.",
+      "limitations": "Labels explicitly AI-inferred, not source mesh. Lines are design hypotheses, not original connectivity, counts, source normals or validated topology.",
+      "image": {
+        "width": 1254,
+        "height": 1254,
+        "format": "PNG"
+      },
+      "bytes": 1822049,
+      "sha256": "28e94fa6c651d134b33a3d7beba0833b1e34a2196153fe745b62bfeb6d2fb62b"
+    }
+  ]
+}
