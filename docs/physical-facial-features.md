@@ -250,3 +250,9 @@ pen no longer floats above the upper margin. `measure_tarsal_seam.py`
 reports remaining visible gap columns from a labelled semantic image.
 The outer stroke is still somewhat thick and square in profile. The
 small, pre-existing rear-oblique globe edge remains at full closure.
+
+### Distinguishing the dark pupil from the visible iris
+
+The dark core and the visible blue iris are different things to fit. In the authored front and oblique Pilot drawings, at a common 412px head height, the visible near iris is about 30–31px wide by 32px high. The earlier open-eye rendering already had that outer extent, yet the inner pupil looked vertically elongated. Over three independent dark-blue intensity thresholds the original front core spans 8–9 by 9–12px and the oblique core 7–9 by 10–12px. The earlier render on both angles was about 10–11 by 17–18px. An intrinsic compact core (both the base edge and its internal fill) gives 8–10 by 11px front and 9 by 11px oblique, without moving an eyeball, enlarging eye white or making a camera-dependent swap. The source oblique iris is positioned farther toward the ear; this is a separate residual.
+
+Run `python -m reference.pilot.calibration.measure_authored_eyes SHEET FRONT OBLIQUE SIDE`. By default these current model cameras have 382px crown-to-chin versus 322px for the original sheet. Select `--model-head 391` for the older camera registration. A dark core connected to another dark feature or clipped by the optical safety margin is not counted: no supported profile measurement is better than an invented narrow pupil. Judge the 90° eyelid and temple independently from the fixed poster and ordinary GLB; a different iris paint alone cannot correct their geometry.
