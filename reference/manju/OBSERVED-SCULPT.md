@@ -1027,3 +1027,29 @@ python tools/manju/check-observed-portable.py /private/r77-portable/semantic-rig
 python tools/manju/check-continuous-glint.py /private/r76-portable/semantic-rig.glb /private/r77-portable/semantic-rig.glb /private/r76-audit /private/r77-audit /private/r77-portable/glint-full-check.json
 python tools/manju/capture-glint-preview.py /private/r77-portable/semantic-rig.glb /private/r77-satin-prototype.json /private/hair-cameras.json /private/r76-view /private/r77-final --final --preview-render /private/r77-preview
 ```
+
+### Rejected R86 independent right posterior curtain (technical evidence only)
+
+A new isolated 81-point/64-quad low cage, two actual Catmull subdivision
+levels and a 2,178-point/4,352-triangle closed outer curtain were tested
+against real retained surfaces. The initial thin shell failed (12 strict
+self and 18 actual other-ribbon crossings). Matching the outer and reversed
+inner triangle diagonals and adding true triangle-midpoint physical-support
+checks corrected the independent sheet to zero strict self/cross-piece
+pairs with the full remaining assembly. However older four proximal pieces
+were actually truncated and closed: the whole selected physical domain
+8205→3953 contains 364 real **new** cut-cap contacts, even as 4616 old
+contact IDs disappear and 3589 existing mapped IDs remain. Old head contact
+54 stays unchanged; zero new sheet/head/cloth pair is not a global clearance
+certificate.
+
+The actual ordinary-loader six-angle source/old/experimental visual
+comparison rejected this as a character shape. The abrupt horizontal cap
+transition exposes more upper pink layer and the independent sheet appears
+as an awkward plate. Common visible side outer silhouette MAE regressed on
+three fit views (9.66→14.77, 12.57→20.37, 7.46→13.95 pixels) and a fully
+measurable held view (6.75→14.80 pixels). More dark lower pixels do not mean
+a better coherent character shape. The role remains R85 unchanged; the
+lesson is to design natural shared root/outer-layer topology from the
+start, not attach a separate external sheet to crudely severed existing
+intersecting ribbons. The experiment has no official GLB/source promotion.

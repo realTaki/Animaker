@@ -3,30 +3,85 @@
 **Question.** How far can we get using a single camera-independent 3D head and
 hair assembly, before adding any camera-specific corrections? This is a
 head-and-shoulders study, not a full-body production asset. No source video
-frames, painted face textures, finished meshes or audio are distributed.
+frames, painted face textures, generated ordinary meshes or audio are distributed. The authored editable geometry is role source.
 
-## Current verified portable R77 (no Clay dependency)
+## Current verified role: R85, one canonical entry (no Clay dependency)
 
-The latest selected fixed model is the `observed67` assembly plus
-`groom-safe` front-flow, `observed75` crown-envelope, and `shifted` lower splayed-fringe refinements. The `satin` style replaces only the old forty sharp pigment patches with continuous opaque surface-attached RGB geometry. It retains the validated semantic
-eye/mouth/ear head, four genuine shape targets and two clips, physical
-neck tone and the attached jaw line. Select this explicit configuration,
-not the early experimental browser demo below:
+The one current role selection is `current-profile.mjs`. It builds the
+accepted explicit R77 face/neck asset and fixed multi-layer hair with the
+R84b collar-clearance and R85 short posterior lining edit. It is not the
+historical `makeBust` demo. From the repository root:
 
 ```sh
 npm ci
-node tools/manju/export-semantic-morph.mjs dist/manju/current --ear-retopo --face-balanced --eye-sculpt --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=shifted --glint-study=satin --cheek-fit --jaw-fit --neck-tone=short --jaw-ink
-node tools/manju/build-morph-readback.mjs
-python tools/manju/capture-portable-hair.py dist/manju/current/semantic-rig.glb /path/to/private/current-views --steps 12 --still-only
+npm run build
+npm run preview
 ```
 
-The generated ordinary `dist/manju/current/semantic-rig.glb` loads in a
-standard GLTFLoader or usual glTF tool, with no private source videos.
-These commands generate the asset locally; do not commit generated meshes
-or reference frames. Current experiments, exact hash receipts, optical
-limitations, fit/holdout, and the rejected five-lock and first crown proposals are described
-in [observed sculpt milestones](OBSERVED-SCULPT.md). The character remains
-a head-and-shoulders reference, not a finished production/full-body asset.
+Open `http://127.0.0.1:4173/` on the computer running that preview. Use the
+ordinary loader to drag/rotate the actual 3D model, change camera pitch,
+zoom, hide hair, select one of the actual facial morphs, or play the two
+original `Blink` and `Mouth` glTF animations. The current viewer renders
+only the verified ordinary asset; it never falls back to the legacy model.
+If opening `dist/manju/index.html` directly from a file browser, choose
+`dist/manju/current/semantic-rig.glb` using its file picker instead of HTTP.
+
+To create the same verified ordinary asset without the viewer, or the
+same actual geometry audit without an export, use the same canonical
+selector rather than assembling historical options:
+
+```sh
+npm run export -- /path/to/new-output
+npm run audit:current -- /path/to/new-audit
+```
+
+`npm run build` produces `dist/manju/current/semantic-rig.glb`, its morph
+manifest and verified current receipt, plus lightweight `dist/manju/index.html`.
+`npm run export` defaults to the same GLB path. The commands read the
+actual generated GLB with a standard GLTFLoader and refuse a different
+SHA-256/ordered physical geometry receipt rather than silently showing an
+older or unverified model. Previously differing generated output is
+preserved under its checksum before replacement. Audit refuses to overwrite
+an existing audit destination. Private references and generated GLB are not
+committed to the repository.
+
+The currently verified ordinary asset is 8,419,408 bytes, SHA-256
+`2121a8fd1813666699f9509f17d73209c525271c51ff18cab6d98ec6bb475742`
+and its ordered actual head + 73 physical hair P/I receipt is
+`86966e25921b167be33551a63b582284995fd67d930c7533af1c7ba7724f6319`.
+It contains 28 animated meshes and the two real glTF clips, with no Clay
+or view-dependent geometry. It is a head-and-shoulders role, not a full-body
+production game character and does not yet have hair/cloth dynamics. The
+source resemblance, facial styling, dark outer hair coverage, and existing
+physical layer contacts remain incomplete. R84b and R85 improve specific
+verified regions and do not show all-hair collision clearance.
+
+### Working from new character references to an editable current model
+
+Keep reusable, character-agnostic subdivision, surface, exact collision and
+geometry-receipt functions under `base/`. Character measurements, the
+actual explicit authoring low/high geometry (`head-authoring-r77.json` here),
+semantic labels, saved true shape endpoints, garment/hair source, and
+verified role selectors belong under `reference/<role>/`. New role
+experiments belong under `scratch/<role>/` until verified; private source
+videos/render evidence stay outside Git. Prefer a coherent 360-degree
+reference; otherwise use at least eight real reference angles, keep a
+common camera/pose convention, distinguish AI-image disagreement from
+geometry, and hold out source views. Start from a small explicit semantic
+cage, refine locally with actual source-contour overlays, preserve the
+ordered indexed topology and morph identity, and check actual full mesh
+crossing, attachment, real portable export and real rendered holdout/poses
+before selecting a new single current role. Use true fixed geometry rather
+than solving each image by changing the character with camera yaw.
+
+An existing role should use its explicit verified asset and typed high/low
+semantic edit tools, not regenerate it from several competing parameter
+sets. Final ordinary GLB and actual geometry receipts belong to the chosen
+role version; change `current-profile.mjs` only as part of an independently
+qualified new-role promotion. Explicit previous research flags are retained
+for reproducibility in the linked historical studies, not as an alternate
+default. See [observed sculpt milestones](OBSERVED-SCULPT.md),
+[front-lock-shape.md](front-lock-shape.md), and [rear-return-shape.md](rear-return-shape.md).
 
 ## Historical browser prototype (no Clay dependency)
 
@@ -36,10 +91,10 @@ From the repository root, use Node 20 or later:
 npm ci
 node tools/manju/check.mjs
 node tools/manju/check-joins.mjs
-node tools/manju/build.mjs
+npm run build:legacy
 ```
 
-Open `dist/manju/index.html` in a WebGL2-capable browser. It is self-contained
+Open `dist/manju/legacy/index.html` in a WebGL2-capable browser. It is self-contained
 after building. Drag the angle slider, play a full orbit, or remove the hair.
 The browser only changes the camera. Cranial sections, nose/lip relief, ear
 pinnae, curved whites, irises, lashes, solid locks, fringe and inner rose
