@@ -402,3 +402,48 @@ strict-zero in the declared front-head/hair region. Actual
 standard-loader rendering independently reviews eye closure against
 the new fringe. The role-specific source candidate is stored without
 embedding third-party image or video references.
+
+## Compact true central fringe section thinning (R56–R57)
+
+The strong-side original frontal fringe is less forward of the forehead
+than the current role, and the central two pieces read too thick.
+Using each existing physical sweep's transported section normal,
+reduce only the normal-axis radius, not its lateral axis, and translate
+the middle arc .020H toward the head. R56 applied the field more widely;
+R57 tapers it to zero above .76H for a less invasive upper crown.
+At the measured mid/lower station band (center y .53–.63H), the new
+normal thickness is .550/.544 of the original two pieces, measured by
+actual section covariance; lateral dimensions keep ratio 1.00. Only
+204 / 216 vertices move (maximum .02542/.02544H), both root and tip
+positions remain bitwise identical, all indices retained, and the
+remaining 71 solid hair arrays are unchanged. Positional editing uses
+the actual same true sweep's frame, not a camera-dependent width.
+No change to the previous R50 head, wardrobe or morph definitions.
+
+True local physical pair counts improve R55→R57: anterior region
+166→133; principal/central pair 37→4 in ROI, full 186→156. Both
+modified solid self counts remain zero; all declared other full
+strand pair counts unchanged (0,266), and inner underlayer full 170
+and visible 37 unchanged. These are still nonzero layer overlaps.
+R57 same source-side 54 row observations (3 fitted cameras between
+49°–95°, actual dark boundary) improve 9.80→8.41 px MAE and 18 rows
+(1 separately held camera) 13.33→12.44. The weak nine-camera
+forehead patch's visible-skin area MAE improves 1782→1727 fitted,
+1742→1694 held, but remains slightly worse than R50 (1703.5/1644).
+An existing thin temple slit at 82° has the identical 52 classified
+skin pixels in the same ROI for R55, R56 and R57; earlier visual
+suspicion of a new defect was incorrect. The source does not show
+the slit and the broad ear-overlying hair and ear inner shape are
+still visibly different. Store as a local, verifiable candidate,
+not global aesthetic completion.
+
+```sh
+node tools/manju/check-layered-hair.mjs /private/r57-audit --fringe=observed57 --eye-aperture --eye-ink
+python tools/manju/check-fringe-contacts.py /private/r55-audit/mesh-audit-input.json /private/r57-audit/mesh-audit-input.json /private/r57-audit/front-lock-contact.json --check
+STUDY_FRINGE=observed57 STUDY_INK=1 STUDY_APERTURE=1 node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r57-views
+python tools/manju/measure-fringe-front-edge.py /private/hair-cameras.json /private/r55-views /private/r57-views /private/r57-views/front-edge-report.json
+node tools/manju/export-semantic-morph.mjs /private/r57-portable --ear-retopo --face-balanced --eye-sculpt --eye-aperture --eye-ink --layered-hair --fringe=observed57
+python tools/manju/check-observed-portable.py /private/r57-portable/semantic-rig.glb /private/r57-audit /private/r57-audit/portable-exact.json
+python tools/manju/check-hair-front-poses.py /private/r57-portable/semantic-rig.glb /private/r57-audit/mesh-audit-input.json /private/r57-audit/front-poses.json
+```
