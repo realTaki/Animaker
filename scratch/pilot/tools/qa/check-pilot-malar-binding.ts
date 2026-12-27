@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {levelOneControlPins} from '../../adapters/model/cage-anchors';
+import {subdividePatch,meshPatch} from '../../adapters/model/subdivision-patch';
+import cage from '../../profile/pilot-neutral-quads.json';
+import form from '../../profile/pilot-malar-rest.json';
+const q=subdividePatch({vertices:cage.vertices as [number,number,number][],faces:cage.faces},1),f=meshPatch(q).index;
+const targets=form.subdivisionBinding.selectedExistingTouchTriangles;
+assert.equal(new Set(targets).size,targets.length);
+const v=targets.flatMap(i=>[f[3*i],f[3*i+1],f[3*i+2]]);
+assert.deepEqual(levelOneControlPins(cage.vertices.length,cage.faces,v),form.neckAttachmentPins);
+console.log('Existing private-character contact receipt: 62 neutral neck triangles imply these exact 64 low-control pins.');

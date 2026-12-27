@@ -1,0 +1,2 @@
+import {build} from 'esbuild';import {spawnSync} from 'node:child_process';
+await build({entryPoints:['scratch/willow/tools/web/head-character-check.ts'],outfile:'dist/willow/head-character-check.mjs',bundle:true,platform:'node',format:'esm',target:'node20',tsconfigRaw:{compilerOptions:{target:'ES2022'}}});process.exitCode=spawnSync(process.execPath,['dist/willow/head-character-check.mjs'],{stdio:'inherit'}).status??1;

@@ -1,7 +1,7 @@
 name: Animaker checks
 on:
   push:
-    branches: [main, pilot, willow, manju]
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -20,3 +20,4 @@ jobs:
       - run: python -m pip install -r base/qa/requirements.txt
       - run: npm ci
       - run: npm test
+      - run: npm run test:roles

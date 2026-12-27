@@ -1,0 +1,26 @@
+{
+  "source_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
+  "source_tree": "5519bff5e658556362b623d080708a61af032ce3",
+  "runtime": "Linux aarch64 / Node.js 22.22.1 / Three 0.179.1 / esbuild 0.28.2",
+  "test": "Independent export of exact original branch and relocated worktree on same PHX runtime; full-file cmp byte identical. Original prior x86 profile left intact when available. Generated GLB not committed.",
+  "original_branch_same_runtime_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "relocated_same_runtime_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "identical_bytes": 17491472,
+  "prior_frozen_profile_sha256": null,
+  "prior_frozen_profile_bytes": null,
+  "inventory": {
+    "ordinaryMeshes": 215,
+    "skinnedMeshes": 215,
+    "bones": 198,
+    "clips": 13
+  },
+  "scope": "layout/compatibility preservation; not artistic likeness acceptance",
+  "source_authoring_cross_runtime_test": {
+    "same_host_unified_vs_original_complete_JSON_byte_identical": true,
+    "actual_maximum_material_color_delta": 1.1102230246251565e-16,
+    "material_color_Float32_exact": true,
+    "geometry_typed_arrays_exact": 182,
+    "geometry_scalar_count_exact": 667264,
+    "scope": "Only numeric RGB source conversion allows <=4 epsilon with Float32 exact; all other materials, geometry, pose and identities exact. No source geometry edit."
+  }
+}
