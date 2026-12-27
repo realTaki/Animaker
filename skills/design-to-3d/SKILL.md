@@ -28,7 +28,7 @@ Save the block, semantic cage, each evaluated sculpt, component layers and posed
 
 ## 4. Sculpt in locked, testable rounds
 
-Before local refinement, require the [whole-form artistic gate](references/checkpoints.md#whole-form-artistic-gate) on the real bare head/body, then the major hair masses. Technical passes are not visual likeness approval; return to the earliest failing stage.
+Before local refinement, require the [whole-form artistic gate](references/checkpoints.md#whole-form-artistic-gate) on the real bare head/body, then the major hair masses. Use the [registered multiview diagnostic board](../../base/qa/multiview-diagnostics.md) from the first true cage, including its visible projected wire. Technical passes are not visual likeness approval; return to the earliest failing stage.
 
 Shape major volumes on the low-poly cage. Subdivide locally and sculpt only where a lower resolution cannot express the measured turn. Pin landmarks, seams, openings and creases if using optional constrained slide/relax. For a previously accepted mesh, keep versioned [editable numeric source](../../base/neutral-study/editable-asset.md) and trusted topology/part identity; [bounded cage edits](../../base/neutral-study/cage-edit-propagation.md) preserve the existing high-detail residual but do not guarantee nonlocal or cross-part clearance. Independently run whole-mesh intersection checks, affected physical attachments and real expression/motion tests. Actual exported relative morph arrays must be preserved explicitly, not assumed recoverable from rounded endpoint sums. Keep the form stationary across cameras. Revisions that change connectivity require an explicit topology version and binding remap; preserving vertex count alone does not preserve correspondence.
 
