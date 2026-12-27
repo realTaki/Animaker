@@ -29,7 +29,7 @@ to build and are not redistributed.
   default, change its palette, skirt widths/depths, sleeve sections, neckline or
   boot/shorts proportions, and pass it to `makeWillow(profile)`. Keep heights
   in the Pilot rig's metre-based bind space. For a new stature, recalibrate
-  both the rig and its anatomical fields; this is not a full auto-fitter.
+  both the rig and its anatomical fields; role-specific fitting remains explicit.
 - `base/garments/pattern.ts`: skinning, shell thickness and cord construction
   independent of this character. Physics is not required for the static check poses.
 - `scratch/willow/cloth/wardrobe.ts`: front-gathered chemise, eight-panel stays, joined
@@ -93,7 +93,7 @@ npm run willow:build
 CHROMIUM_PATH=/path/to/chromium python scratch/willow/tools/web/willow-motion-capture.py
 ```
 
-The same top-level role layout is used for the reference and working characters: `profile` owns parameters, `pose` the authored skeleton and hand measurements, `model/character.ts` the entry point, `cloth` the garment construction and spring associations, `motion` the demonstration, and `preview` the individual presentation. The Willow body measurements begin with the already accepted silhouette; they are independently owned, so editing the reference girl's proportions or glove maps cannot silently alter Willow. Reusable shape, weight, skeleton and spring primitives are imported from `base`. Neither the shared base nor the Willow bundle imports Pilot assets.
+The same top-level role layout is used for the reference and working characters: `profile` owns parameters, `pose` the authored skeleton and hand measurements, `model/character.ts` the entry point, `cloth` the garment construction and spring associations, `motion` the demonstration, and `preview` the individual presentation. The Willow body measurements begin with the already accepted silhouette; they are independently owned, so reference proportions and glove maps stay independent of Willow. Reusable shape, weight, skeleton and spring primitives are imported from `base`. Neither the shared base nor the Willow bundle imports Pilot assets.
 
 
 ## Standalone acceptance

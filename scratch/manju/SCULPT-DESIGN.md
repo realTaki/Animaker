@@ -1,21 +1,17 @@
 # From procedural seed to editable mesh
 
 The original R7 (9835951) model remains the default and its exact position
-hash survives this experiment. The scaffold is useful as an initializer,
-not a claim that a few profile parameters can encode anime anatomy.
+hash survives this experiment. The scaffold serves as an editable initializer.
 
 ## Observation protocol
 
 A genuine full turn of the generated reference is the preferred input;
 otherwise request at least eight views, including both sides, obliques and
-rear. Truly unavailable angles are reported rather than synthesized by
-mirroring. Identify the pose from observable landmarks, silhouettes and
+rear. Record missing angles as unobserved. Identify the pose from observable landmarks, silhouettes and
 camera geometry. Fit a single 3D head and one coherent physical tilt;
-an independently de-rolled picture is diagnostic, not independent
-per-view ground truth. Eye-line roll in frame 0 was -6.262° in image
+A de-rolled picture is a registration diagnostic. Eye-line roll in frame 0 was -6.262° in image
 coordinates. Rigid rotation produced residual -0.060°, but the central
-nose, mouth and chin are offset from the eye midpoint. This generated
-image is not a calibrated projection.
+nose, mouth and chin are offset from the eye midpoint. The generated image has approximate calibration.
 
 The raw-video fit uses frames 0, 42, 63, 78, 138 and holds out 30, 48, 90.
 The fit estimates one pitch, roll and scale, plus plausible yaw and small
@@ -35,7 +31,7 @@ solutions were ambiguous and their lower errors are not accepted.
 
 H is observed crown-to-chin length. These are mean absolute edge position
 errors, not likeness percentages and unlike the earlier width metric.
-The back view is worse, so there is no claim of an all-view match.
+The back view regresses.
 Holdout angles use the same fixed shape and common pose; their framing/yaw
 alone are estimated.
 
@@ -43,18 +39,17 @@ alone are estimated.
 
 1. **Base topology.** Store/version an indexed mesh with semantic edge loops
    and shared vertex slots. Production topology should have actual eye,
-   nose/lip, jaw, ear-root and neck loops. The dense periodic R7 grid is
-   deliberately not production topology. The new lower skin forms a single
+   nose/lip, jaw, ear-root and neck loops. The dense periodic R7 grid provides baseline geometry. The new lower skin forms a single
    physical head-neck surface with distinct connection stations.
 2. **Character mesh data.** Explicit low-poly vertex coordinates and faces,
    rather than one generator per character. The file head-neck-coarse-seed.json
    is an original editable starting asset, independent of the seed generator.
-   Stable semantic slots make jaw/neck edits transferable, not identical.
+   Stable semantic slots support corresponding jaw/neck edits.
 3. **Refinement.** Generic Catmull-Clark on explicit vertices (open basal
    neck boundary, closed crown), then coarse-to-fine vertex sculpt constraints.
    Re-render actual fixed geometries from the same calibrated view throughout;
    preserve held-out observations and compare silhouette overlays plus facial
-   landmarks. Each stage is an editable mesh, not a camera compensation.
+   landmarks. Save each editable mesh stage.
 4. **Parts/anchors.** Ears, eyelids, curved whites, iris, mouth marks, hair,
    cloth and neck/shoulder rig are independent physical parts. Their roots
    must attach to the current mesh. V2 check found a floating-ear defect
@@ -70,7 +65,7 @@ alone are estimated.
 6. **History and limitations.** Source images and videos remain private and
    out of Git. The R7 seed and connected sculpt remain separate opt-in
    experimental states. Garment fit, ear shape, especially gaze/eyelids
-   still require artistic refinement; no likeness guarantee is implied.
+   still require artistic refinement.
 
 ## Reproduce
 

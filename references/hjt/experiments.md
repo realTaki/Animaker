@@ -32,8 +32,7 @@ visibility. Original 9 held cameras sealed until controls froze.
 | side-lock 2 | .72483 | .33940 | .66365 | .65943 |
 
 Local observations recover some failed global optimizer behavior but
-do NOT beat the simple mask-only cardinal initializer. Preserve this
-negative result. Do not imply more controls/faces necessarily improve fit.
+perform worse than the mask-only cardinal initializer. This negative result favors the simpler control family on this test.
 
 ## C. Dense row-conditioned fit: controlled component improvement
 
@@ -86,7 +85,7 @@ unknown rays are not negative evidence. Conservative strip-union
 heuristic detected unsupported single section for first lock (3
 consecutive heights), second inconclusive (2). Local topology must remain independently checked; unknown occlusion and contradictory evidence are not reliable gap witnesses. No validated branch-aware real haircut yet.
 
-## D. EyeStar isolated observation receipt (not a fit result)
+## D. EyeStar isolated observation receipt
 
 Part4 actual source 32T per world-X instance. 640² common framing;
 11 fit views (5 primary,6 sensitivity) and unchanged 11 held cameras;

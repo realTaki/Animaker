@@ -22,8 +22,7 @@ real local obstacle triangles, a conservative isotropic section radius plus
 0.005 H margin, a connected ordered candidate path, and closest-triangle
 measurements. Transport the existing authoring section by the shortest
 rotation between its old and new local spine tangent. This is a local
-fixed 3D geometry edit, not a camera-facing deformation. The sampled
-obstacle-envelope screen is not a collision certificate: the actual
+fixed rest-space geometry edit. After the sampled obstacle-envelope screen, the actual
 complete physical triangle gate below is required after the solve.
 
 `rear-return-distal-edit.json` is the explicit 133 changed position slots
@@ -61,8 +60,7 @@ audit. The terminal goes from `[.142612,-1.094502,-.555866]` to
   coverage rows are not counted as matching. The isolated actual visible
   pink return pixel counts fall 742→188, 906→306, 944→486 and 937→463,
   respectively. Small upper outward curl and insufficient overall dark
-  mantle coverage remain visible. The probe only shows bounded improvement
-  of the isolated strand, not a complete source hair silhouette fit.
+  mantle coverage remain visible. The probe shows a bounded improvement to the isolated strand.
 
 ## Reproduce
 

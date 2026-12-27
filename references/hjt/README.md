@@ -85,7 +85,7 @@ Use the SAME world target/scale and pixel framing for all head variants.
 +Z up, -Y front. Target = midpoint of whole head_hair world bbox.
 640×640 pixels; scale = 640×0.83 / head_hair Z extent. The measured
 scale for the precise source is 1459.7141683089435 px / imported world metre.
-Do not recompute target/scale from a part or hair-off subset.
+Use the same full-assembly target and scale for part-isolated and hair-off views.
 
 For yaw a and elevation e (radians):
 - right = (cos(a), sin(a), 0)
@@ -147,11 +147,11 @@ These are aggregate observations only; all private source meshes, actual renders
 
 ## Hair topology and observability follow-up
 
-- [Rejected side-lock bifurcation and cap/fringe disk fits; next observation gate](hair-reconstruction-negative-method-note.md). These controlled negative results do not establish a reusable cap generator or a successful artistic model.
+- [Rejected side-lock bifurcation and cap/fringe disk fits; next observation gate](hair-reconstruction-negative-method-note.md). Both candidate families failed their controlled acceptance gates.
 
 
 ## Cross-style catalogue scope
 
 The [HJT Studio homepage](https://hjtstudio.com/) was inspected on 2026-12-27 (Edmonton local date). Nine listed game links were not marked coming soon: Genshin Impact, Honkai: Star Rail, Honkai Impact 3, Zenless Zone Zero, Wuthering Waves, Arknights: Endfield, Neverness to Everness, Punishing: Gray Raven, and AFK Journey. Five links were marked files coming soon: Girls' Frontline 2, Nexus Anima, Ananta, Silver Palace and Azur Promilia. NPC browsing was also listed; other categories were marked coming soon.
 
-This breadth suggests a useful cross-style actual-model study opportunity if legitimate access and usage rights permit. The homepage states that the archive is fan-made and art belongs to its publishers. A listing is not verification that a particular model/file exists or is licensed for a purpose. Do not infer redistribution or training authorization, bulk-scrape, copy raw HJT meshes/textures/materials/renders into Git, or treat AI reference generation as rights clearance. Record exact source, version, actual model/component availability and rights at acquisition.
+This breadth suggests a useful cross-style actual-model study opportunity if legitimate access and usage rights permit. The homepage states that the archive is fan-made and art belongs to its publishers. Verify exact model/component availability, source/version and usage rights at acquisition. Keep HJT originals and source-render data within the approved study; redistribution and training require separate authorization. See [licensing and provenance](../../docs/licensing-and-provenance.md).

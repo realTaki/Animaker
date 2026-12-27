@@ -47,14 +47,12 @@ full visible head skin edges retain nearly the same alignment. Previous
 dense skin vs new semantic structure:
 fit 1.7845% vs 1.8172% H; held 1.7975% vs 1.8159% H. The small
 residual increase corresponds to ~0.17/0.10 original source pixels,
-not a new silhouette improvement. This is structural progress, not an
-identity match. Excluded angular bins remain unobserved, including
+a small silhouette regression during semantic topology improvement. Excluded angular bins remain unobserved, including
 roughly +15°–70°; the independent canonical +40° render is a model-only
 turntable inspection. Real reference feature overlays at frame 44
 (-38.6°) and frames 86/90 (+84.3°/+85.5°) reveal the ear is still rearward
 and slightly high, concha fold too simple, and brow/neck differences.
-The source is an AI-generated sequence; missing or inconsistent
-observations must not be treated as true geometry.
+Generated-source gaps and inconsistencies remain unknown.
 
 The portable GLB export has four actual morph targets on 28 affected
 mesh primitives: blinkHalf, blinkNear, mouthSmall, mouthWide. Actual

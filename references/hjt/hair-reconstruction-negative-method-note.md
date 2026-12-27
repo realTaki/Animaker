@@ -1,10 +1,6 @@
 # Mature-anime hair inverse modeling: negative results and next observation gate
 
-Private known-3D technical study of a single source identity, two side-lock
-parts and one main cap/fringe island. This note contains only independent
-method descriptions and aggregate metrics, not original game geometry,
-textures, images, source coordinates, fitted parameters, or hidden depth.
-The results do not establish generalization to an original character.
+Known-geometry study of two side-lock parts and one cap/fringe island from a single source identity. The site and source rights are recorded in the [HJT catalog](README.md).
 
 ## 1. Bifurcation hypothesis: rejected
 
@@ -12,7 +8,7 @@ A single connected cross-section projects to one interval; this cannot
 exactly describe a verified isolated silhouette with separated runs at a
 fixed height. In actual level masks, the first side-lock had two
 3-height confirmed gap intervals; second lock had only 2 consecutive
-and was not forced into a branch. First lock experiment froze the
+and was not forced into a branch. The first lock experiment froze the
 26-control cardinal/row baseline. Both connected-tail and branched-tail
 arms added 12 active controls. Branch mesh used a shared trunk ring and
 two topological loops with separate tips, not floating extra tubes.
@@ -33,7 +29,7 @@ shared edges; nevertheless fails conservative section-separation gate
 (5/100 sampled rows >.003H potential axis overlap, max .00566H).
 Branch fails validation improvement and actually worsens tail IoU.
 Connected refinement misses held preregistered +.02 IoU and −10% RMS.
-Keep verified baseline. No extra reserved holdout consumed, no retuning.
+Keep verified baseline. The additional reserved holdout remains unused.
 Frozen candidate receipt SHA256:
 29974f5b514ebd72afebe85d81c25ba8cad6820592c978bf933b2db4f8c8f03b
 Retrospective receipt:
@@ -43,13 +39,11 @@ Retrospective receipt:
 
 Actual main cap/fringe source island 1,702T, 1,164 raw vertex indices,
 862 exact-position diagnostic vertices, 2,563 edges, 20 open boundary
-edges, Euler1, no nonmanifold edge. Raw mesh-index seam graph has 16
-components but positional graph is one connected open disk; this does
-NOT establish separately modeled fringe strands.
+edges, Euler1, no nonmanifold edge. Raw mesh-index seams form 16 components, while positional connectivity forms
+one open disk. The source’s strand construction is unknown.
 
 Initial isolated front mask 96,783 occupied pixels, 12,258 interior
-hole pixels; +45° has 5,072 hole pixels. Negative opening is real but
-not a complete solid-volume target. Fit six level isolated masks,
+hole pixels; +45° has 5,072 hole pixels. These openings define visible support for an open surface. Fit six level isolated masks,
 validation (+45,-25),(-90,+25), using only camera and masks, single-sided
 raster. Two independent editable radial disk model classes with equal
 16 active controls and 865V/1,680T; fixed hem angle plus radial Fourier
@@ -81,11 +75,9 @@ triangle-edge hit depths clustered:
   inward relative to these respective centers.
 
 A single-valued radial graph cannot reproduce multiple layers at
-these centers; the source's global disk topology itself is not the
-failure. This is not proof no other center or parameterization could
-work; both fits stopped at their optimizer budget, so optimizer
-limitations also remain plausible. Do not copy the source or fit a
-new center using hidden evaluation geometry.
+these centers. The disk topology itself is compatible; other centers,
+parameterizations and optimization limits remain possible explanations. Keep
+source geometry evaluation-only in a fresh comparison.
 
 Frozen candidate receipt:
 55dcad82c72e1fb95b22edbb9b9bc1ad9bc1ca3760519a87a8eb7105cf486dbb
@@ -98,33 +90,31 @@ Held aggregate result:
 
 Posterior technical census on the same eight already observed cameras.
 Of 20 original physical open edges, sample 21 events per edge (420 total,
-including duplicate shared endpoints; NOT 420 independent landmarks).
+including duplicate shared endpoints, so events are correlated).
 86 visible events across 6 edges occur in ≥2 yaw-separated (30°) views.
 82 events across 5 edges lie on the hole rim in two such views;
 76 events across those 5 edges also have ≥2 pitch-separated (15°)
 visible observations. Stable physical rim correspondence is thus
-available for a small local part, NOT the whole cap.
+available for a small local part of the cap.
 
 Proximity of observed interior hole-rim pixels (2.5 px tolerance)
 to visible true open boundary vs apparent front/back orientation edges:
 front 27.53% vs 73.97%; yaw +45 30.21% vs 81.28%; yaw -45 42.11% vs
 70.26%; (+45,-25) 29.06% vs 77.72%. Categories overlap; depth and sampling
-make these approximate. A view-dependent apparent contour is NOT a
-fixed cross-view 3D seam. Do not equate silhouette pixel positions at
-different angles. No new fitting or source landmark coordinates exported.
+make these approximate. Distinguish view-dependent apparent contours from persistent cross-view material
+boundaries. This census is evaluation-only.
 Aggregate observability receipt:
 f1be18fecf5489da3a51b85a08fd6988215e27562814af9427a503f4284df625
 
-## 4. Next falsifiable research direction (proposal, not implemented)
+## 4. Proposed research direction
 
 Use a low-control piecewise parametric surface atlas (e.g. crown/back
 patch, two lateral/front hem patches) joined into one editable open
 disk with shared seam control nodes and continuous tangents. Allow
 local folds relative to global radial rays instead of enforcing a
 single-valued radial shell. Bound total active controls and final
-triangles to matched budgets; never infer separate strand identities
-from UV/index seams. Start from independent coarse geometry and only
-observed masks/cameras, not original source vertex samples.
+triangles to matched budgets; identify strand continuity from physical observations. Initialize original coarse
+geometry with observed masks and cameras.
 
 Before running a new fit, verify fixed visible 2D boundary/landmark
 correspondences exist across nonparallel calibrated views and mark
@@ -134,10 +124,9 @@ true open edges reliably constrained at the hole; more useful evidence
 would be calibrated underside/oblique pitch views or manually verified
 surface landmarks for omitted boundary/undercut regions. A genuine
 known-source isolated rim-wireframe observation is a richer private
-oracle, not data ordinarily available from generated art. In ordinary
+oracle; generated art requires estimated visible correspondence. In ordinary
 image/video workflow use tracked human/AI-annotated visible anchors
-with uncertainty; never give synthetic view labels the status of exact
-3D camera truth. Do not force hidden edge or depth evidence.
+with uncertainty, estimated cameras and explicit unknown edge/depth regions.
 
 If authorized observations pass an explicit availability/distribution
 gate, compare matched-control, matched-face atlas and radial model using
@@ -146,5 +135,4 @@ against atlas+landmarks to separate geometric class from extra information.
 Freeze candidate and model choice on observed validation only. Report
 actual visible hole false-fill and boundary errors, held per-view IoU,
 3D normalized surface distance where allowed, topology and intersection
-checks. Require meaningful improvements on both opening and geometry,
-not whole IoU alone. No new fit or claim of artist-ready cap yet.
+checks. Require meaningful improvement in both opening and geometry alongside whole IoU.

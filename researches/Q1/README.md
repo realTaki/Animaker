@@ -2,7 +2,7 @@
 
 **Question.** Can we infer a consistent camera/pose from uncertain AI-generated multi-view images/video, identify which directions or correspondences are inconsistent, and use actual coarse-model reprojection to guide reference correction rather than baking camera error into fitted shape?
 
-**Hypotheses.** Stable independently visible features and nonparallel angles may improve pose estimation. Feature drift and flexible silhouette support can compensate and falsely support incorrect camera. Sector sensitivity, explicit unknowns and independent reprojection may detect conflict or support abstention; test against actual calibrated game-model views and AI-generated alternatives rather than assume nominal angles are true. Coarse geometry→image comparison is a bidirectional diagnostic, not permission to independently warp each reference.
+**Hypotheses.** Stable independently visible features and nonparallel angles may improve pose estimation. Feature drift and flexible silhouette support can compensate and falsely support incorrect camera. Sector sensitivity, explicit unknowns and independent reprojection may detect conflict or support abstention; test against actual calibrated game-model views and AI-generated alternatives with nominal angles treated as estimates. Coarse geometry→image comparison tests shared registration in both directions.
 
 **Metrics.** True camera/pose error where known, independent held reprojection/masks, false acceptance/rejection, decision coverage, missing directions, localization and computational cost. Separate viewing geometry from local semantic details ([Q5](../Q5/README.md)) and coherent style variation ([Q6](../Q6/README.md)). Match evidence and budgets.
 

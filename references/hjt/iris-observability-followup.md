@@ -4,8 +4,7 @@ Same one authorized private HJT known-geometry reference. No new asset,
 source geometry, textures, marker images, camera/shape parameter files
 or private reports included. Game rights and site metadata already
 recorded in the HJT catalog. This is an oracle-assisted controlled
-measurement, not a method that can yet extract these marker identities
-from arbitrary generated videos.
+measurement with oracle marker identities; extraction from arbitrary generated videos remains untested.
 
 ## Fixed single ablation
 
@@ -15,9 +14,7 @@ calibrated training camera masks (0, +/-45, +/-90) and eleven unchanged
 held views. Actual synthetic fiducials on the known source surface:
 nine source-front pixel locations per component selected by a fixed
 3x3 normalized mask-interior grid, only truly visible quantized marker
-pixel centers and identities exposed to the fit. Source truth used in
-the separate observation renderer to establish visibility, never as a
-3D fitting target or hidden parameter. There are 18 and 21 actual
+pixel centers and identities exposed to the fit. The separate observation renderer uses source truth to establish visibility. The estimator receives visible 2D pixels and IDs only. There are 18 and 21 actual
 nonfrontal marker observations on 8 and 9 retained identities. Marker
 groups share total weight across views; total marker objective group
 weight equals the outer contour endpoint group weight. No change in

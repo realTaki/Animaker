@@ -3,7 +3,7 @@
 Same authorized private known-geometry HJT study, source site ID 10000007
 and disclaimer already recorded in the reference catalog. No new game
 asset downloaded, no game meshes/textures/images/parameters distributed.
-This is a private analytical example, not a public model or training set.
+This study uses isolated known-geometry observations.
 
 - Actual Face_Eye 1,430-triangle region contains a 1,390-triangle primary
   connected region and two separate 20-triangle entities (positional
@@ -14,9 +14,9 @@ This is a private analytical example, not a public model or training set.
 - Same 5 actual registered training cameras (0, ±45, ±90), 11 held camera
   angles, two independent component category masks. At front, the
   scene-visible masks have 2 and 3 unobserved columns; isolated-part
-  masks only 0 and 1, respectively. Do not conflate missing visible
-  pixels with geometric absence. The continuous strip was an explicit
-  component-identity hypothesis; raw mask holes/gaps were never filled
+  masks only 0 and 1, respectively. Distinguish missing visible
+  pixels from geometric absence. The continuous strip was an explicit
+  component-identity hypothesis; raw mask holes/gaps were retained
   for fitting.
 - Original independent candidate uses 34 vertices / 32 triangles per
   strip, same front centerline profile and topology for plane (3
@@ -51,5 +51,5 @@ This is a private analytical example, not a public model or training set.
   surface for all eye components is not supported. All true source 3D
   and held views used only after the fit freeze. Known semantic category
   isolation and exact camera calibration are strong oracle observation
-  assumptions, not a demonstrated arbitrary RGB/video process or
-  whole-head/eye reconstruction.
+  assumptions. General RGB/video observation and whole-head/eye reconstruction
+  require separate validation.

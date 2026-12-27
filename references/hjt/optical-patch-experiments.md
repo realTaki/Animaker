@@ -3,33 +3,25 @@
 **Reference identifier:** HJT Wardrobe / Genshin, index 10000007 (Lumine),
 public reference page https://hjtstudio.com/gi/10000007 . Source provenance
 and the site's fan-archive disclaimer: https://hjtstudio.com/sources .
-The user authorized one private technical exercise, including isolation of
-individual layers. This is a fan-made archive of publisher-owned game
-material; no open-source asset license was established. No game source
-mesh, texture, renderer-specific shader, derived mesh, image, original
-numeric parameters, model weights or dataset are included here. Do not
-treat this experiment as permission for public asset distribution, bulk
-ingestion or learned-model training.
+The study isolates individual layers from a publisher-owned asset in a fan archive.
+Source rights and publication scope follow the [HJT catalog](README.md) and
+[licensing policy](../../docs/licensing-and-provenance.md).
 
 ## Physical observations
 
-The sampled head subset is an original layered visible surface, not a
-complete closed bald skull: Face front shell, Face_Eye surround (a distinct
+The sampled head subset is an open layered visible surface: Face front shell, Face_Eye surround (a distinct
 surface region), Brow, EyeStar, iris-glint-related details, upper neck/body,
 and separate hair pieces. Source head subset inspected: 4,190 vertices /
 5,633 triangles. Each of the two thin EyeStar study pieces has 32 source
-triangles. This is a **star-shaped optical decoration**, not a whole iris,
-eyeball or eyelid. Its planarity is observed on this sample only. Do not
-infer its original DCC construction workflow from final geometry.
+triangles. These are **star-shaped optical decorations**, approximately planar in this sample.
+The original authoring workflow is unknown.
 
 ## Controlled aggregate results
 
 All quantities below are from one known-mesh private experiment with
-registered real orthographic rendered observations, not arbitrary generated
-photos. Fit/holdout rosters fixed in advance. Exact source depth/mesh is
+registered orthographic rendered observations. Fit/holdout rosters fixed in advance. Exact source depth/mesh is
 held outside 2D fitting unless explicitly noted as an oracle. Semantic
-raster IDs are known observation classes, not a demonstrated real-image
-segmentation algorithm.
+raster IDs provide known observation classes.
 
 - General hull: six horizontal vs six mixed-elevation training views,
   eleven held views. Whole visible head/hair held mask IoU 0.9068 vs
@@ -40,7 +32,7 @@ segmentation algorithm.
 - Wide Face_Eye front chart (205 V / 321 T) with known true correspondence
   oracle: held region coverage 66.71%, common visible depth error
   1.261 mm and directed visible source-to-surface nearest mean 1.290 mm.
-  This is a scientific correspondence upper bound, not RGB inference.
+  This uses oracle correspondence as an upper bound.
 - Direct RGB LK across 45/90 degrees: 5 retained correspondences,
   post-fit true reprojection MAE 92.58 px and none within 3 px. Consecutive
   35 training-frame chain (5–10 degree intervals, held angles excluded)
@@ -56,7 +48,7 @@ segmentation algorithm.
   More localized 12 controls fit training curves better but regress held
   geometry (nearest 8.12 mm); adding internal optical-layer attachment
   boundaries to the skin chart also regresses overall visible coverage
-  and depth. Do not force separate optical surfaces onto one skin chart.
+  and depth. Evaluate separate optical surfaces independently.
 - Independent thin EyeStar patch with two separate 3-parameter planes,
   five training camera masks (0, ±45, ±90) and eleven held cameras,
   true source depth excluded from fitting: scene-visible semantic
@@ -80,11 +72,8 @@ segmentation algorithm.
 Represent and fit semantically meaningful layers with a shape family
 appropriate to their actual geometry. This sample demonstrates that a
 small independent planar patch can be recovered much more precisely
-than a large weakly constrained face chart. It does not show a universal
-plane model, recover the whole face, establish a reasonable triangle
-count for arbitrary assets, or infer unknown camera orientations,
-segmentation, glints, eye rotation, expression or texture. Original
-character design/exam inputs remain separate from this known-geometry
-exercise. The shared procedure is original code tested on synthetic
-role-free fixtures only for release; private sample data/renderings stay
-outside the repository.
+than a large weakly constrained face chart. The result supports a planar family for these isolated decorations. Whole-face
+reconstruction, camera/segmentation estimation, optical appearance, eye motion,
+expressions and complexity trade-offs require their own studies. The original
+implementation has role-neutral numerical fixtures. Examine actual character
+designs separately.

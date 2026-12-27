@@ -1,9 +1,7 @@
 # Observed-video fixed 3D sculpt, R33–43
 
 The role retains the R32 fixed model as its default. These are optional
-experiments built on its connected explicit legal topology and shared swept
-hair, not new engines or an angle-dependent character. No video, image, frame
-or external author's mesh is distributed here. Supply the two source videos
+experiments on its connected topology and shared swept hair. Supply the two source videos
 privately to reproduce calibration. These are separate potentially
 AI-inconsistent source clips; the creator's separate result video was only
 an aesthetic observation and never contributed to fit scores.
@@ -17,7 +15,7 @@ The lower-face anatomical RBF fit and eye landmarks preserve all 8602
 actual head vertices and 16952 triangles in fixed coordinates. The local
 R33 mask improves the real lower-face boundary MAE, fit 1.696→1.457%H
 and holdout 1.630→1.386%H, but full-head boundary regresses from
-1.801→1.846%H and 1.790→1.812%H. Do not describe it as globally better.
+1.801→1.846%H and 1.790→1.812%H.
 The balanced R33d plus fixed ocular field gives actual full head contour
 1.80107→1.79581%H fit, 1.78992→1.77363%H held, and lower face
 1.69620→1.61243, 1.63043→1.51186%H. Five full head poses independently
@@ -31,7 +29,7 @@ R39 whole lateral-ear soft shaping was rejected despite zero strict
 self-crossings in all five poses: full-head fit 1.7958→2.0148%, held
 1.7736→1.9466%. It stretched the side cranium. Next ear revisions should
 locally sculpt the connected helix and antihelix, not pull adjacent cheek.
-This rejected mesh is not a new default or active generator variant.
+Keep the prior default.
 
 ## Hair-side reference
 
@@ -51,7 +49,7 @@ strict self-crossing zero; the tested anterior face/skin region zero;
 independent checkpoint. It uses the same shared sweep and root extension
 and still does not fully reproduce the target hairstyle. In particular
 many forehead aperture IoUs are mediocre and worsened despite improved
-tip positions. The result should not be described as a complete match.
+tip positions.
 
 A whole posterior compression (R41) greatly improved actual observed dark
 rear-edge pixels but was rejected: posterior head/hair strict pairs in
@@ -61,8 +59,7 @@ posterior vertices on the actual rear skin ray sampler and rebuilt hair
 against the fitted R33d head, restoring anterior zero and lowering the
 posterior count to 184. This still introduced 19 additional posterior
 pairs. R43 uses a stronger whole-cross-section cap and freezes originally
-attached sections and adjacent rings. Root/scalp attachment is intentionally
-overlapped; this is not a full inter-hair collision- or dynamics gate.
+attached sections and adjacent rings. Root/scalp attachment is intentionally overlapped; inter-hair contacts and dynamics are separate tests.
 Every candidate uses fixed world-space guide/mesh data with no camera
 state in shape generation.
 
@@ -70,20 +67,17 @@ R43 retains all 165 original exact (named ribbon, original ribbon
 triangle, original head triangle) posterior contact tuples, 0 added and
 0 removed against the same fitted head. It keeps 73 physical hair
 entities individually strict-zero, anterior-face contact strict-zero,
-and all 72 roots within .03H. The still-existing 165 contacts are **not**
-a global collision-free claim. Actual observed dark posterior-edge MAE
+and all 72 roots within .03H. The 165 posterior contacts remain. Actual observed dark posterior-edge MAE
 at 132 fit rows across four observed angles improves 16.14→6.44 crop
 pixels; the 66 held rows across two angles improve 15.30→8.61. The four
 actual source-visible tips are 21.76→4.89px fit and 20.26→4.94px held.
 R43 full standard GLB exact position/index, pigment, UV and four morph
 targets roundtrip, 28 dynamic meshes, two animation clips. Source-side
 similarity substantially improved, but frontal gap, iris line/shape,
-ear cartilage and rear-layer detail remain incomplete. Do not call the
-whole model a faithful reproduction. The independent 72-frame portable
+ear cartilage and rear-layer detail remain incomplete. The independent 72-frame portable
 turntable exposes several isolated pink lower hair fragments through the
 back garment in R43 that were less prominent in R32; the R43 head/strand
-contacts therefore do not prove whole clothing clearance. Keep R43 an
-optional scoped research checkpoint, not final appearance.
+contacts therefore do not prove whole clothing clearance. Retain R43 as an optional local research checkpoint.
 
 ## Reproduction
 
@@ -205,9 +199,8 @@ blink/mouth) have zero true hair-to-front-head strict pairs. The head
 retains its previously validated real expressions; no camera or runtime
 visibility switch was added. Actual prior posterior 165 contact tuples
 are identically retained, specified garment region zero, 72/72 roots
-contact, all 73 internal strict-zero. This remains finite sampled
-position-morph verification, not proof for arbitrary weights, motion,
-skinning, free hair simulation or coplanar contact.
+contact, all 73 internal strict-zero. This verifies sampled position morphs; arbitrary weights, motion, skinning, free
+hair simulation and coplanar contact remain outside the test.
 
 ```sh
 node scratch/manju/tools/manju/check-layered-hair.mjs /private/r47 --fringe=observed47
@@ -369,9 +362,7 @@ principal sweep / central thin blade 312→186, slim returning fork /
 splayed far fringe 0→0 (intermediate R53 76), splayed far fringe /
 last right narrow wisp 266→266. The intentionally embedded inner
 crown overlap 2 / splayed far fringe full count 162→170; its
-visible ROI count remains 37. These nonzero overlaps are disclosed,
-not asserted collision-free. We do not claim arbitrary layer or
-dynamic hair/cloth separation. The source forehead's visible-skin
+visible ROI count remains 37. Those nonzero overlaps remain; dynamic hair/cloth separation requires separate tests. The source forehead's visible-skin
 area is still substantially different: R50 area MAE 1703.5px fit /
 1644 held, R51 2322.2/2243, R52 2029.3/1989.7, R53 1739/1682.7,
 R54 1912.8/1862.3, R55 1782/1742. The weak color-mask overlap IoU
@@ -526,7 +517,7 @@ python scratch/manju/tools/manju/capture-hair-calibrated.py /private/hair.mp4 /p
 
 ## Wider dark outer side curtain, anatomical ear clearance (R65)
 
-The calibrated source shows dark hair extending forward behind the near ear, not the large exposed pink panel of the prior mesh. Four reliable fitted cameras and two held-out same-side cameras show the same difference; the unobserved side is not claimed as source truth. R62 (two short temple rim sections narrowed) changed very little visually. The rejected R63 widened the existing two outer rear locks and visibly restored dark coverage, but introduced 206 new full-head/ear triangle crossings. R64 constrained each section against the actual lateral head surface, restored zero strict head/ear intersections, but increased total layer contacts and partly obscured the ear. R65 retains this genuinely anatomical axis projection, contours a smooth ear-height notch, and thins the **inside** face of each swept side curtain rather than adding an external painted panel. There is no camera variable in its geometry. The unchanged original roots, endcaps, outer surface extrema for the thickness pass, indices and UV topology remain usable.
+The calibrated source shows dark hair extending forward behind the near ear, not the large exposed pink panel of the prior mesh. Four reliable fitted cameras and two held-out same-side cameras show the same difference; the opposite side is unobserved. R62 (two short temple rim sections narrowed) changed very little visually. The rejected R63 widened the existing two outer rear locks and visibly restored dark coverage, but introduced 206 new full-head/ear triangle crossings. R64 constrained each section against the actual lateral head surface, restored zero strict head/ear intersections, but increased total layer contacts and partly obscured the ear. R65 retains this genuinely anatomical axis projection, contours a smooth ear-height notch, and thins the **inside** face of each swept side curtain rather than adding an external painted panel. The geometry remains fixed across cameras. The unchanged original roots, endcaps, outer surface extrema for the thickness pass, indices and UV topology remain usable.
 
 Actual audit: the two 446-vertex / 888-triangle ribbons `rear mantle lock 0` and `rear mantle lock 9` each change 276 position rows; their first and last rings, root/tip caps, the other 71 physical hair meshes, head and actual garment geometry are identical to the preceding frozen model. No true strict crossing within either changed ribbon or between it and the complete head or 13 primary garments. The full-head posterior named ROI retains the exact prior 165 intentional contact tuples; the previously zero static primary back-body garment test stays zero. All cross pairs involving either edited ribbon (other physical layers) decrease 3812→3108; the defined side subregion decreases 2517→1813. The exact pair table still records increases between certain crown, mantle and shoulder-flip strands: this is not a global inter-layer clearance or dynamic cloth proof.
 
@@ -780,8 +771,7 @@ validated 165 posterior-head contacts/zero static back-garment scope. The
 actual nine standard morph weights remain zero for the tested anterior face
 against all 73 hair solids. Independent direct ordinary-GLB readback of
 higher-risk blinkNear and blinkMouth also shows zero affected crown triangles
-against the whole real posed head. This is not a claim of no cross-layer,
-coplanar, continuous motion or global garment collisions.
+against the whole real posed head. Cross-layer, coplanar, continuous-motion and global garment contacts require separate checks.
 
 Actual registered browser local geometry is independently hash-bound to the
 same indexed audit (74 meshes, 1,400,619 B, SHA256

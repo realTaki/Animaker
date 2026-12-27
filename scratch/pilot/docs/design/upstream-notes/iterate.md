@@ -14,7 +14,7 @@ If the user has only one picture, ask for these. If they use an image generator,
 
 > Head and shoulders turnaround of the same character: front, three-quarter, side, back. Eyes level on one line. Same style and background.
 
-Generated views never agree fully. Use the front to constrain widths/heights and the side for the centreline depth; scale and align the three-quarter view using the same landmarks, then use it to constrain intermediate cheek/orbit/jaw depth. Do not treat a generated normal-map image as ground-truth geometry. Expect the coat, hair length and small parts to differ, and choose one.
+Generated views may disagree. Use the front to constrain widths/heights and the side for the centreline depth; scale and align the three-quarter view using the same landmarks, then use it to constrain intermediate cheek/orbit/jaw depth. Treat generated normal maps as estimated observations. Expect the coat, hair length and small parts to differ, and choose one.
 
 Save the pictures in the project (`reference/`) and note for each: millimetres per pixel, the middle line, the line of the soles, the chin.
 

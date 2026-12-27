@@ -1,8 +1,6 @@
 # Experimental mask-only inverse patch fitting / cross-section check
 
-Small CPU-only **research baseline**, not a complete hair generator or facial
-anatomy model. The source and tests are independent of character assets and
-target geometry. Dependencies: Python 3.10+, NumPy, SciPy (includes
+CPU-only mask fitting baseline for isolated tapered patches with independent tests. Dependencies: Python 3.10+, NumPy, SciPy (includes
 `BSpline.design_matrix`); no renderer, GPU, downloaded models or credentials.
 
 ## API and provenance
@@ -27,9 +25,8 @@ target geometry. Dependencies: Python 3.10+, NumPy, SciPy (includes
   at least 0.01 mean mask IoU. Final unseen views are evaluation-only.
 * `continuous_patch` / `tessellate_patch`: continuous control function +
   independently editable mesh (385 vertices, 756 triangles by default,
-  32 axial rings ×12 sides, open root, single-vertex tip). Increase control
-  expressivity only as justified by observability; do not substitute dense
-  tetrahedral/triangle count for shape evidence. Width/depth control coefficients must be positive, all controls/coordinates finite, and the frame height positive. Config integers, positive tolerances, ordered finite blend grid, and bounded mesh/support budgets are checked before numerical operations. Shape supports/tessellation
+  32 axial rings ×12 sides, open root, single-vertex tip). Choose control
+  expressivity and tessellation from observed shape support. Width/depth control coefficients must be positive, all controls/coordinates finite, and the frame height positive. Config integers, positive tolerances, ordered finite blend grid, and bounded mesh/support budgets are checked before numerical operations. Shape supports/tessellation
   are separate from appearance, rigging, or hair-root attachment.
 * `mask_section_topology.SectionObservation(view,known)`:
   observed binary positive pixels + optional per-pixel certainty; unknown
@@ -40,14 +37,11 @@ target geometry. Dependencies: Python 3.10+, NumPy, SciPy (includes
   union, conservative pixel+grid slack, component-area threshold and repeated
   nonparallel known gap witnesses (two directions separated ≥30°, ≥3 adjacent
   heights by default). Return an unsupported-single-section warning or
-  explicit inconsistent/empty/unobserved/clipped status. It does not return an
-  invented branch mesh. Use this check before promoting a single-section
-  candidate even when aggregate IoU improves.
+  explicit inconsistent/empty/unobserved/clipped status. Use the diagnostic to decide whether a single-section candidate is supported.
 * `fit_patch` does **not** accept unknown/occluded source rows as negative
   silhouettes: repair masks, isolate a part, or implement a separate
   visibility-aware fit first. The topology diagnostics accepts explicit
-  unknown pixels. Missing or cropped cameras and inconsistent masks are not
-  ground truth. No claim of unique inverse geometry.
+  unknown pixels. Report ambiguous, missing and inconsistent observations explicitly; the inverse may be nonunique.
 
 ## Mathematical example
 
@@ -75,6 +69,5 @@ Run from the repository root:
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v base.qa.test_mask_row_inverse base.qa.test_mask_section_topology
 ```
-The role-neutral regression fixtures check coherent connected sections, split-section diagnostics, held observations, validation-only selection, unknown/occluded pixels, one-view contradictions, and empty versus unobserved support. These are engineering checks rather than actual model performance. Synthetic-only research metrics stay private.
-Additional malformed-input tests reject unknown/non-binary/NaN masks, invalid frames, nonfinite samples, nonpositive width/depth, invalid configurations and oversized grids. Extreme camera projection is checked for finiteness, offscreen samples are kept unknown before integer conversion, and large row-dilation radii use an exact bounded all-row shortcut rather than allocate a physical-scale kernel. No result demonstrates generality to full hair, head, uncalibrated images,
-perspective cameras, or artist-approved final models.
+The role-neutral regression fixtures check coherent connected sections, split-section diagnostics, held observations, validation-only selection, unknown/occluded pixels, one-view contradictions, and empty versus unobserved support. These fixtures validate the numerical and input contracts.
+Additional malformed-input tests reject unknown/non-binary/NaN masks, invalid frames, nonfinite samples, nonpositive width/depth, invalid configurations and oversized grids. Extreme camera projection is checked for finiteness, offscreen samples are kept unknown before integer conversion, and large row-dilation radii use an exact bounded all-row shortcut rather than allocate a physical-scale kernel. Full hair, head, uncalibrated/perspective views and final artistic quality require separate evaluation.

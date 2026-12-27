@@ -41,7 +41,7 @@ selects the optional role variant only on the frozen R77 option chain.
   measured relative face flips or degeneracies; the existing head geometry,
   all four expression targets, actual garments and animations are unchanged.
   At nine specified true standard-asset facial weight combinations the four
-  lock surfaces do not cross the full head. This is not cloth/hair dynamics.
+  lock surfaces do not cross the full head. This verifies sampled head morphs; cloth/hair dynamics remain separate.
 * In the original predeclared common-pose private source camera fit (six) and
   held-out (three), the actual visible physical hair ID components extending
   from above y=260 reach 43–52 pixels lower for all 16 measurable side/view

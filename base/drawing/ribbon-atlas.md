@@ -18,21 +18,16 @@ position, UV, index, morph, normal or skin attribute is edited by
 this function. The caller owns authored intrinsic values, resolution,
 swatch classifications, separate UV-set binding, image painting,
 gutters/filtering, glTF validation and ordinary-loader appearance.
-This is not a generic arbitrary-mesh unwrap, a closed-volume UV seam
-generator or a portable texture encoder. An existing welded periodic
-tube needs an explicit UV seam strategy first. Flat swatch mode does
-not certify arbitrary component topology.
+Use rectangular strip charts and flat swatches. A welded periodic tube needs
+an explicit UV seam first; validate topology separately.
 
 Run `npm run check:ribbon-atlas` for neutral synthetic exact-cover,
 packing and rejection tests. The original Pilot integration uses this
 same algorithm to generate the UVs of 76 islands (51 non-flat,
 55,456 triangles); an independent replay matched its complete returned
 UV bytes. Its role-specific materials, rendered texture and format
-packager stay in the role, not the common library.
+packager stay in the role.
 
-For asset QA, don't infer portable strand pigment from a rendered
-custom viewer. Standard GLTFLoader must decode the exact exported
-file and show the correct baseColor texture UV set, rest and real
-posed motion, and at least front/oblique/side/back under a second
-light. Keep project-shader and independent standard material evidence
-separate; geometry receipt alone doesn't prove appearance.
+Verify portable pigment with standard GLTFLoader on the exact export:
+correct baseColor UV set, rest and posed motion, front/oblique/side/back
+under a second light. Record custom-shader and standard appearance separately.

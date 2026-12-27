@@ -1,6 +1,6 @@
 # Q2/e2 — Independent planar and curved thin optical layers
 
-**Status:** completed; constrained, isolated known-geometry component gates pass in these cases. Not a complete eye, whole face, animation or art pass.
+**Status:** completed; constrained, isolated known-geometry component gates pass in these cases. Results cover isolated optical components.
 
 **Design.** Two separate observed EyeStar decorations, same five training and eleven held calibrated masks, compare a three-control plane versus six-control quadratic, and coarse/split planar mesh with shape fixed. Then test two separately observed eyelid creases with matched front topology, shallow plane versus cubic-X plus linear-Y depth, explicit fragmented-mask continuity hypothesis. Distinguish scene-visible and isolated-part masks; unknown covered pixels not forced background, true source depth only for evaluation. Preserve actual empty-view false-positive, boundary and host-contact gates.
 

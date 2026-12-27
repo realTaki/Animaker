@@ -56,5 +56,4 @@ unchanged. Sixteen equal steps plus endpoints (17 samples) are tested. On the
 2,960 potentially affected faces versus the whole head no strictly crossing
 pair was found, and there were no newly degenerate or inverted faces. The
 profile corner still reaches too little into the cheek relative to the artist
-drawing. Do not infer study-to-study agreement from a single drawing, or
-mistake a change in mouth colour for a further whole-face improvement.
+drawing. Compare multiple registered views, and evaluate mouth color separately from entire-face shape.

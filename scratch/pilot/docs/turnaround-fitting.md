@@ -98,7 +98,7 @@ python tools/turnaround/cranial_source.py path/to/neutral-turn.mp4 poses.json pr
 python tools/turnaround/fit_cranium.py baseline.glb private/frames/curves.json scratch/pilot/profile/pilot-cranial-cage.json poses.json private/fit
 ```
 
-Use a baseline GLB exported **before** the proposed cage change. The fitted grid describes the correction to that baseline. In the Pilot experiment the input had zero cage displacement; do not fit an already-modified mesh and apply its new correction as if it were the original absolute cage. Keep source material out of the code repository, and give training/holdout views disjoint membership before optimizing.
+Use a baseline GLB exported **before** the proposed cage change. The fitted grid describes the correction to that baseline. In the Pilot experiment the input had zero cage displacement; bind each correction to its actual baseline cage. Preserve source provenance and establish disjoint training/holdout views before optimizing.
 
 ### Dense video and a frozen camera
 

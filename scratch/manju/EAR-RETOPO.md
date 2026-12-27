@@ -3,8 +3,7 @@
 The originally accepted semantic rig f96ecba remains available. Independent
 strict triangle intersection QA later found 40 self-crossing pairs on that
 otherwise correctly connected/exported neutral skin, around both inferior
-ear roots. This is not a failure of eye or mouth morph structure;
-their sampled moving skin regions were independent. The new optional
+ear roots. The sampled eye and mouth motion regions were separate from these crossings. The new optional
 state is explicitly a different local ear topology and does not overwrite
 that checkpoint.
 
@@ -16,8 +15,7 @@ to 1.7927% H. The strict intersection repair then expanded the inferior
 ear face region from 35 to 56 quads per side before subdivision, maintained
 the measured local pinna silhouette and ensured concentric ring radii
 decrease inside the true side-plane root region. An antihelix fork is
-sculpted into the actual connected skin rather than a floating painted
-ear. Source evidence supports placement, not exact inner-ear aesthetics;
+sculpted into the connected skin. Source evidence supports placement;
 its helix/lobe/tragus shape, neckline and brows remain imperfect.
 
 The actual full new rigid mesh has 16,952 triangles, with the same
@@ -25,9 +23,7 @@ semantic four boundary loops 96 neck, 64/64 eyes, 32 lips and one
 connected oriented component. Strict independent triangle tests over
 the entire head (not restricted or exempted) go from 40 crossings to 0
 with this expanded actual topology, and also give 0 on the optional
-variant with the sculpted fork. No claim is made about near-tangencies,
-coplanar overlap, other primitive interactions or untested animation
-poses.
+variant with the sculpted fork. Near-tangencies, coplanar overlaps, other primitives and untested poses require separate checks.
 
 Actual 64 WebGL captures at the same 32 frozen calibrated bare-head
 observations (23/36 angle bins, missing +15°–70°) show whole visible

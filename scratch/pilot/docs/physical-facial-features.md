@@ -214,8 +214,7 @@ contact pairs remain present (532 to 510, including 258 newly touching
 triangle pairs). At a bare, rear-oblique 120-degree camera a thin globe
 edge remains visible even at full closure; the enlarged opening increases
 that residual. The source's outer upper-lid brush shape is also not
-fully reproduced. Do not interpret the sampled tests as a proof of zero
-visible contact in every pose.
+fully reproduced. The contact results cover the 18 sampled blink values.
 
 ### Fixed alar plane and nose nib
 

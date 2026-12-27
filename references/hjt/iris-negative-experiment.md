@@ -12,7 +12,7 @@ are occlusion by other optical layers, not necessarily physical holes.
 The two base surfaces deviate from a best plane by about 1.584 mm maximum.
 Each has 56 of 60 original triangles facing the front camera; only 47/50
 triangle IDs are actually visible from the isolated front. Some real rear
-views still show 4–96 source pixels. Do not cap or invent missing surfaces.
+views still show 4–96 source pixels. Retain actual missing-surface coverage.
 
 Same fixed five real calibrated 2D training camera masks (0, +/-45,
 +/-90), eleven actual held camera angles, same independently reconstructed
@@ -48,4 +48,4 @@ perimeter/back-facing geometry, actual attachment, or a complete lens.
 This negative is preserved alongside the positive planar EyeStar and
 curved fine-crease results. Separately identifiable actual layer
 correspondences and sufficiently observable surface domains matter;
-arbitrary additional complexity is not a demonstrated remedy.
+Test additional informative observations before increasing complexity.

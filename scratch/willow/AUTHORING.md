@@ -40,12 +40,11 @@ head assembly and head lab do not generate a replacement full face.
   Unsupported authored coordinate, identity, or index shape rejects.
 - Both levels' explicit coordinate values remain numeric in the same
   record. JSON `-0` is written literally where an existing true low
-  scalar had that bit, rather than silently collapsing signed zero or
-  duplicating the low array in a second encoding. Numeric attributes
+  scalar had that bit, preserving signed zero within the same numeric array. Numeric attributes
   use canonical typed little-endian records and sparse exact endpoints.
   The actual relative deltas in the final GLB are produced by the
   unchanged exporter and verified against the prior actual export;
-  a rounded endpoint is not claimed sufficient to recover an
+  a rounded endpoint may lose precision needed to recover an
   arbitrary previously stored relative delta.
 - For future small interior low edits, use the common stable
   `bindCageEditIdentity` and `propagateSmallCageEdit` with source identity
@@ -73,8 +72,7 @@ The offline `scratch/willow/tools/willow/freeze-authored-head.ts` builds the his
 accepted head solely as a provenance check. Bundle it with esbuild for
 Node (same role dependency graph as regular tools), and execute with a
 **separate** fresh output JSON path and the verified prior ordinary GLB.
-It rejects any other prior asset hash. Never silently regenerate formal
-source during normal production.
+It rejects any other prior asset hash. Production consumes the frozen authored record; use the offline tool only for explicit migration or provenance checks.
 
 The actual prebind comparison passes 30 parts / 162 typed arrays /
 643,744 scalars, including 68 actual raw absolute morph attributes,

@@ -5,7 +5,7 @@
 - **motion**: spring chains and a loop clock. Character poses, colliders and authored hair rest lengths belong to a character.
 - **fit**: numerical registration, regularized cage fitting, eyelid fitting and structured validation. These tools consume measured point JSON, not source bitmaps at runtime.
 - **web**: Three.js/CSG modeling host, texture catalogue and shader adapters.
-The base must have no imports into `reference` or `scratch`. The common module graph builds on its own, without character texture aliases or Clay. Only character-specific adapters use legacy specifiers.
+The common module graph builds independently of role data, character texture aliases and Clay. Character adapters handle legacy specifiers.
 
 - garments: reusable skinned pattern construction and textile parameters.
 - neutral-study: transitional object-space surface and swept hair-lock methods.

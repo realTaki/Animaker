@@ -1,22 +1,19 @@
-# Testing surface observability, not just silhouette fit
+# Testing surface observability
 
 A single front-visible 2.5D chart with a fixed parameter model can fit outer
 silhouette support and still infer incorrect interior depth or omit
-unobserved rear-facing surface. The following is a controlled research
-method, not an accepted universal reconstruction operator.
+unobserved rear-facing surface. Use the following controlled experiment to isolate those observability limits.
 
 ## Shape/observability experiment
 
 1. **Freeze the observation and evaluation split.** Record common camera
    matrices/scale/image origin and true allowed component identities.
-   Do not infer per-image scale or yaw from a filename. Separate real
+   Use calibrated scale and yaw. Separate real
    visible observations from isolated-component oracle observations;
    record truly missing/occluded regions. Use separate known-geometry
-   exercises from design/exam images. Do not choose parameters using held
-   or hidden ground truth.
+   exercises from design/exam images. Fit using designated training observations.
 2. Construct an independent finite front-domain mesh, chosen component
-   primitive and explicit small parameter family. A graph in front
-   image coordinates is not a complete closed volume. Record topology,
+   primitive and explicit small parameter family. A front-coordinate graph covers a single open surface. Record topology,
    shape assumptions, parameter bounds and initial guesses. Use the
    same vertex/index topology across competing families whenever possible.
 3. With registered horizontal orthographic yaw, intersect the actual
@@ -25,23 +22,21 @@ method, not an accepted universal reconstruction operator.
    interpolation. Project the endpoints. Keep only triangle portions
    facing the given camera (in an x-monotone graph this is positive
    projected x derivative). Compare the union's visible horizontal
-   extent with observed nonempty silhouette intervals. Do not force a
-   hidden boundary to a zero surface or add unknown backfaces. Penalize
+   extent with observed nonempty silhouette intervals. Treat unseen boundaries and backfaces as unknown. Penalize
    an observed row with no visible candidate, preserve actual row support
    counts, and test the actual exported triangle mesh separately.
 4. **Discriminating ablation:** compare the same parameter family on the
    same fit views with and without independently identified *interior*
    2D feature correspondences. Use calibrated 2D reprojection of source
    barycentric positions for the candidate; marker IDs must refer to the
-   same physical surface. Do not equate neighboring optical-layer marks
-   with features on the underlying surface. When using a known 3D
+   same physical surface. Identify neighboring optical-layer features separately. When using a known 3D
    renderer to create synthetic markers, only the quantized visible
    pixel centers and IDs may enter the estimator; true depth/geometry
    stay in the observation-generation and independent evaluation
-   stage. Missing or occluded identities are not created or revived.
+   stage. Keep missing or occluded identities unknown.
 5. Use a fixed robust loss and per-track correlation-aware confidence.
    One feature observed across many neighboring frames is still one
-   identity, not independent new spatial evidence. Predeclare any
+   identity; account for correlated observations. Predeclare any
    objective group weighting and numerical initializations, use train
    observations only to solve, and retain rejected candidates.
 6. Verify fitted and original topology, actual projections, coverage
@@ -50,21 +45,16 @@ method, not an accepted universal reconstruction operator.
    true visible points to candidate surface error, missing/excess
    visibility, separate actual empty views, and all true observable
    rear/novel-elevation coverage. Report strict source-neighbor
-   intersection scopes separately; zero strict crossings are not a
-   minimum-clearance or animation proof. A true-depth oracle fit of the
-   same parameter family is a separate upper-bound diagnosis, never a
-   claim of real 2D inference.
+   intersection scopes separately; test clearance and animation separately. A true-depth oracle fit of the
+   same parameter family is an evaluation-only upper-bound diagnostic.
 
 Example stopping criterion: on the predeclared held split, adding
 internal observations must reduce actual common-visible depth MAE by
 at least 50% without additional strict intersections, while maintaining
-required real sightlines and acceptable coverage. Passing only the depth
-or physical condition does not certify shape. A controlled result with
-better depth but missing actual rear surface is still a rejected full
-component and evidence for improving the observable domain, not for
-increasing parameter count or picking another radius on the held set.
+required real sightlines and acceptable coverage. Require both depth and physical criteria as well as coverage. If rear surface
+is missing, reject the complete component and gather additional observations
+for a separately frozen follow-up.
 
 This protocol relates to [orthographic patch fitting](orthographic-patch.md)
-and [registered visual diagnostics](../qa/multiview-diagnostics.md). It does not replace the whole-character
-artistic gate or imply actual RGB segmentation, feature extraction,
-matching, camera recovery, unknown-surface completion or animation.
+and [registered visual diagnostics](../qa/multiview-diagnostics.md). Evaluate RGB segmentation, feature extraction/matching, camera recovery,
+hidden-surface completion, animation and artistic quality separately.

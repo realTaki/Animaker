@@ -20,14 +20,14 @@ Open **dist/anime-pilot.html** by double-clicking it in a WebGL2 browser. No ser
 
 ## Fidelity & validation
 
-The web port implements the CAD subset this pilot needs using Three geometry and mesh CSG. Rounded polygon corners, profile offsets and some sweeps are approximations. Native edge finishing (chamfer, fillet and softening) is not reproduced. It is a character viewer, not a reimplementation of Clay's world. The viewer runs in the browser; it doesn't send models or camera input anywhere. Credits and the bundled libraries' license notices are in the HTML.
+The web port implements the CAD subset this pilot needs using Three geometry and mesh CSG. Rounded polygon corners, profile offsets and some sweeps are approximations. Native edge finishing (chamfer, fillet and softening) is not reproduced. The viewer covers the needed character workflow. The viewer runs in the browser; it doesn't send models or camera input anywhere. Credits and the bundled libraries' license notices are in the HTML.
 
 The geometry test bakes the full character, validates attribute/index ranges and clips, verifies the original topology and joint bindings. `scratch/pilot/tools/web/capture.py` optionally renders both variants at 0, ±30, ±45, ±60 and ±90 degrees with Playwright in an installed Chromium. The untextured views recompute surface normals rather than using the authored anime normals; they are identical across modes. Inspect the eyes at oblique angles and both sides, and check that the front and profile views stay unchanged.
 
 
 ## Calibrate a new face
 
-The front, side and three-quarter drawing are all needed. Use the model's actual camera silhouette, not its triangle count, to choose the shape. A drawing may not be calibrated to a precise yaw; the pilot's drawn three-quarter appears closer to 30° than 45° from eye spacing. Start by aligning one eye and head height with a **similarity** transform (uniform scale, eye-line roll, translation). Do not stretch the reference until it fits. Trace visible borders only. Treat skin/hair occlusions as such and do not invent a hidden cheek.
+The front, side and three-quarter drawing are all needed. Use the model's actual camera silhouette, not its triangle count, to choose the shape. A drawing may not be calibrated to a precise yaw; the pilot's drawn three-quarter appears closer to 30° than 45° from eye spacing. Start by aligning one eye and head height with a **similarity** transform (uniform scale, eye-line roll, translation). Use the shared similarity transform. Trace visible borders and mark occluded skin/cheek regions unknown.
 
 An editable annotation for the supplied pilot reference is `scratch/pilot/tools/web/pilot-calibration.json`. Once `scratch/pilot/tools/web/capture.py` has produced the fixed-pose WebGL views:
 
@@ -117,7 +117,7 @@ Pilot lid/ink profiles, and `scratch/pilot/model/fixed-optics.ts`.
 The physical profile pins both eyelid corners in front and side projection;
 it does not require optically inconsistent drawings to agree exactly. Both
 rest scalp volume and physical ear placement are shared between studies.
-Static and directed results are not claimed to be identical.
+Static and directed rendering are separate variants.
 
 `npm run export:legacy:fixed` writes a third, separate neutral GLB. The fixed rig
 includes true scleral geometry, standard materials with vertex-sampled iris

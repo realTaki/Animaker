@@ -4,8 +4,8 @@
 
 ## Authoring another character
 
-- `base/drawing/ribbon-atlas.ts` packs actual connected, indexed strip grids into padded charts. Supply a consistent cross-strip column label per vertex, a longitudinal hint (larger at the root), density per chart and an explicit predicate only for uniform swatches. It preserves source indices. Non-rectangular, ambiguous or folded strips must be corrected or author-unwrapped instead. It is not a general mesh unwrap.
-- `scratch/pilot/tools/portable/pilot-groom-atlas.ts` binds **this** role's mesh and drawing channels, identifies genuinely solid domains and chooses texel density. A different groom needs its own binding and paint, not a copy of Pilot's colors in the base library. The PNG and manifest under `scratch/pilot/texture/` are generated from the role's authored rest-space GLSL. No concept image, video or render is used by the bake.
+- `base/drawing/ribbon-atlas.ts` packs actual connected, indexed strip grids into padded charts. Supply a consistent cross-strip column label per vertex, a longitudinal hint (larger at the root), density per chart and an explicit predicate only for uniform swatches. It preserves source indices. Non-rectangular, ambiguous or folded strips must be corrected or author-unwrapped instead. Use rectangular strip topology.
+- `scratch/pilot/tools/portable/pilot-groom-atlas.ts` binds **this** role's mesh and drawing channels, identifies genuinely solid domains and chooses texel density. Each groom supplies its own binding and paint. The PNG and manifest under `scratch/pilot/texture/` are generated from the role's authored rest-space GLSL. No concept image, video or render is used by the bake.
 - `scratch/pilot/tools/portable/bake-ribbon-pigment.py` rasterizes interpolated drawing coordinates in the second atlas, performs linear-to-sRGB conversion, and extends island colors into gutters. Differences in renderers' lighting remain intentional.
 
 ### Rebuild a changed painting

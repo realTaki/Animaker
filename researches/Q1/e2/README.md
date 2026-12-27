@@ -1,6 +1,6 @@
 # Q1/e2 — Sector-sensitive camera abstention
 
-**Repository status:** retained experiment identifier; controlled mechanism evidence is internal, not a published model-performance result. Actual-data evaluation outstanding.
+**Repository status:** historical controlled mechanism study; actual-data evaluation outstanding.
 
 **Question.** Does checking camera sensitivity to missing independent semantic/angle regions help prevent harmful corrections where reference features move or disagree?
 
