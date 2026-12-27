@@ -44,3 +44,17 @@ The final GLB's ring-4 projected area increases 7.53 → 37.34 → 67.15 mm² at
 weights 0, .5, 1. Head/eye/ear/hair and rig topology stay in place. The
 ordinary asset retains all 29 body clips. The source-only release contains
 neither reference media nor exported models.
+
+### R195: correct the depth and pigment of the cavity
+
+A modest stationary commissure sweep and explicit colouring of the inner floor
+retain the R194 front and oblique contact. At full opening, the bright fleck
+on the lower interior in a standard glTF renderer is replaced by a connected
+dark, warm cavity. The ring's neutral sagittal range is 7.37 mm (previously
+5.33 mm); its frontal projected area, opening height and timing remain
+unchanged. Sixteen equal steps plus endpoints (17 samples) are tested. On the
+2,960 potentially affected faces versus the whole head no strictly crossing
+pair was found, and there were no newly degenerate or inverted faces. The
+profile corner still reaches too little into the cheek relative to the artist
+drawing. Do not infer study-to-study agreement from a single drawing, or
+mistake a change in mouth colour for a further whole-face improvement.
