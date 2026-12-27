@@ -102,3 +102,149 @@ export function sweptRibbon(label,rows,normal,mat,{depth=.024,ink,edge='left',sa
  }
  return group;
 }
+
+// Opt-in authored centreline and flat-backed section. This deliberately does
+// not change the established sweptRibbonData or its role-specific profiles.
+// Three.js' existing MIT-licensed curve/vector primitives are used; no role art.
+const lockTriplet=p=>Array.isArray(p)&&p.length===3&&Array.from(p).every(Number.isFinite);
+const lockError=why=>{throw new Error('Invalid tapered lock: '+why)};
+const lockUnit=(v,why)=>{const l=v.length();if(!Number.isFinite(l)||l<=0)lockError(why);return v.multiplyScalar(1/l)};
+const finiteVec=v=>v.toArray().every(Number.isFinite);
+function lockGuide(guide){
+ if(!guide||typeof guide!=='object')lockError('guide');
+ if(guide.kind==='cubic-bezier'){
+  const raw=guide.segments;if(!Array.isArray(raw)||raw.length<1||raw.length>32||!Array.from(raw).every(x=>Array.isArray(x)&&x.length===4&&Array.from(x).every(lockTriplet)))lockError('need 1–32 cubic four-point segments');
+  const q=raw.map(s=>s.map(V));
+  const curves=q.map(s=>new T.CubicBezierCurve3(...s));
+  for(let i=0;i<q.length;i++){
+   const [a,b,c,d]=q[i],out=lockUnit(b.clone().sub(a),'zero root handle'),end=lockUnit(d.clone().sub(c),'zero end handle');
+   if(a.distanceTo(d)<=0)lockError('coincident cubic segment anchors');
+   if(i){const prior=q[i-1],previous=lockUnit(prior[3].clone().sub(prior[2]),'zero prior end handle');
+    if(!prior[3].equals(a)||previous.dot(out)<.99999)lockError('cubic joins must share the identical anchor and aligned forward tangents');
+   }
+   if(!finiteVec(out)||!finiteVec(end))lockError('nonfinite cubic tangent');
+  }
+  const at=t=>{const x=t*q.length,i=Math.min(q.length-1,Math.floor(x)),v=x-i,[a,b,c,d]=q[i],u=1-v;
+   const derivative=b.clone().sub(a).multiplyScalar(3*u*u).addScaledVector(c.clone().sub(b),6*u*v).addScaledVector(d.clone().sub(c),3*v*v);
+   return {center:curves[i].getPoint(v),tangent:lockUnit(derivative,'zero interior cubic tangent')};};
+  return {at,segments:q.length};
+ }
+ if(!['uniform-catmull-rom','centripetal-catmull-rom'].includes(guide.kind))lockError('unknown curve kind');
+ const raw=guide.points;if(!Array.isArray(raw)||raw.length<3||raw.length>33||!Array.from(raw).every(lockTriplet))lockError('need 3–33 Catmull-Rom anchors');
+ const q=raw.map(V);if(q.some((p,i)=>i&&p.equals(q[i-1])))lockError('coincident spline anchors');
+ const c=new T.CatmullRomCurve3(q,false,guide.kind==='uniform-catmull-rom'?'catmullrom':'centripetal',.5);
+ return {segments:q.length-1,at:t=>({center:c.getPoint(t),tangent:lockUnit(c.getTangent(t),'zero spline tangent')})};
+}
+// Use the same dense, segment-aware arc-length lookup for every guide family.
+// Equal arc stations are approximate, not a mathematically exact inversion.
+function lockStations(guide,samples){
+ if(!Number.isInteger(samples)||samples<4||samples>256)lockError('samples must be an integer in [4,256]');
+ const {at,segments}=lockGuide(guide),steps=segments*256,arc=[0];let prev=null,previousTangent=null,minDenseTangentDot=1;
+ for(let i=0;i<=steps;i++){
+  const {center,tangent}=at(i/steps);if(!finiteVec(center)||!finiteVec(tangent))lockError('nonfinite path');
+  if(prev){const dist=center.distanceTo(prev);if(!Number.isFinite(dist)||dist<=0)lockError('stationary or unrepresentable guide segment');arc.push(arc.at(-1)+dist);}
+  if(previousTangent)minDenseTangentDot=Math.min(minDenseTangentDot,previousTangent.dot(tangent));
+  prev=center;previousTangent=tangent;
+ }
+ const length=arc.at(-1);if(!Number.isFinite(length)||length<=0)lockError('zero or overflowing arc length');
+ const stations=[];
+ for(let i=0;i<=samples;i++){
+  const u=i/samples,want=u*length;let lo=0,hi=steps;
+  while(hi-lo>1){const mid=(lo+hi)>>1;if(arc[mid]<want)lo=mid;else hi=mid;}
+  const t=i===0?0:i===samples?1:(lo+(want-arc[lo])/(arc[hi]-arc[lo]))/steps;
+  const {center,tangent}=at(t);stations.push({u,t,center,tangent});
+ }
+ return {length,stations,minDenseTangentDot};
+}
+/** Role-free centreline diagnostic, without any section or frame assumptions. */
+export function sampleTaperedLockGuide(guide,samples=24){
+ const r=lockStations(guide,samples);return {arcLength:r.length,minDenseTangentDot:r.minDenseTangentDot,stations:r.stations.map(s=>({u:s.u,parameter:s.t,center:s.center.toArray(),tangent:s.tangent.toArray()}))};
+}
+function validateLockProfile(profile){
+ if(!Array.isArray(profile)||profile.length<2||profile.length>64||!Array.from(profile).every(lockTriplet))lockError('profile rows are [normalized arc,halfWidth,totalThickness]');
+ if(profile[0][0]!==0||profile.at(-1)[0]!==1||profile.at(-1)[1]!==0||profile.at(-1)[2]!==0)lockError('profile must start at 0 and finish at [1,0,0]');
+ for(let i=0;i<profile.length-1;i++){const [u,w,h]=profile[i];if(u<0||u>=1||w<=0||h<=0||h>w||i&&u<=profile[i-1][0])lockError('positive thin sections, increasing stations, thickness <= halfWidth');}
+ return profile;
+}
+function lockProfileAt(p,u){let i=0;while(i+1<p.length-1&&p[i+1][0]<u)i++;const a=p[i],b=p[i+1],v=(u-a[0])/(b[0]-a[0]);return [lerp(a[1],b[1],v),lerp(a[2],b[2],v)];}
+function lockFrames(stations,hint,frame){
+ let prior=null;const outward=lockUnit(V(hint),'zero frame hint');
+ return stations.map(s=>{
+  const t=s.tangent;
+  if(prior&&prior.tangent.dot(t)<-0.99999)lockError('antipodal tangent jump has no unique minimal rotation');
+  let n;
+  if(prior&&frame==='rmf')n=prior.normal.clone().applyQuaternion(new T.Quaternion().setFromUnitVectors(prior.tangent,t));
+  else n=outward.clone();
+  n.addScaledVector(t,-n.dot(t));
+  if(n.lengthSq()<1e-12)lockError('normal hint parallel to tangent');
+  n.normalize();let side=lockUnit(t.clone().cross(n),'undefined section side');n=lockUnit(side.clone().cross(t),'undefined section normal');
+  if(prior&&frame==='fixed-normal'&&n.dot(prior.normal)<0)lockError('fixed-normal frame flips sign');
+  if(![t,n,side].every(finiteVec))lockError('nonfinite section frame');
+  prior={...s,side,normal:n};return prior;
+ });
+}
+function lockSection(s,j,arch,back,shape){
+ const {halfWidth:w,thickness:h}=s;
+ if(shape==='ellipse'){
+  // Sample each quadrant including its axis endpoint so the actual polygon
+  // reaches the authored width AND total thickness at the same ring budget.
+  const count=arch+back,base=Math.floor(count/4),extra=count%4;let k=j,quadrant=0,steps=base+(quadrant<extra?1:0);
+  while(k>=steps){k-=steps;quadrant++;steps=base+(quadrant<extra?1:0)}
+  const angle=Math.PI-(quadrant+k/steps)*Math.PI/2;return [w*Math.cos(angle),h*.5*Math.sin(angle)];
+ }
+ if(j<=arch){const x=-1+2*j/arch;return [w*x,h*(1-x*x)];}
+ return [w*(1-2*(j-arch)/back),0]; // the back is an exact flat chord
+}
+/** One closed strip with actual authored quads, a root cap and one true 3-D
+ * apex. Same mesh construction for all guide types, no width clipping or
+ * per-view adjustment. Local orientation checks reject invalid folds; an
+ * independent strict whole-solid and assembly contact gate is still required. */
+export function taperedLockData(guide,normalHint,{profile,samples=24,archSteps=8,backSteps=2,section='crescent',frame='rmf'}={}){
+ if(!lockTriplet(normalHint)||!['crescent','ellipse'].includes(section)||!['rmf','fixed-normal'].includes(frame)||
+    !Number.isInteger(archSteps)||archSteps<4||archSteps>32||archSteps%2!==0||!Number.isInteger(backSteps)||backSteps<1||backSteps>16)lockError('section/frame/resolution');
+ validateLockProfile(profile);
+ const {stations,length,minDenseTangentDot}=lockStations(guide,samples);
+ // Do not let coarse mesh stations skip a near-cusp/abrupt reversal in the
+ // dense centre guide. A continuous tight turn may still require more rows.
+ if(minDenseTangentDot<0)lockError('abrupt dense guide tangent reversal; correct handles or resample before lofting');
+ const ss=lockFrames(stations,normalHint,frame).map(s=>{const [halfWidth,thickness]=lockProfileAt(profile,s.u);return {...s,halfWidth,thickness};});
+ const around=archSteps+backSteps,vertices=[],indices=[],faces=[],uv=[],check=[];
+ // No final collapsed ring, duplicate seam, or independent tip cap disc.
+ const push=(p,u,v)=>{const q=p.toArray().map(Math.fround);if(!q.every(Number.isFinite))lockError('Float32 vertex overflow');vertices.push(q);uv.push(u,v);return vertices.length-1;};
+ for(let i=0;i<samples;i++)for(let j=0;j<around;j++){
+  const s=ss[i],[x,z]=lockSection(s,j,archSteps,backSteps,section);
+  push(s.center.clone().addScaledVector(s.side,x).addScaledVector(s.normal,z),j/around,s.u);
+ }
+ const inside=s=>s.center.clone().addScaledVector(s.normal,section==='crescent'?s.thickness*.25:0);
+ const rootIndex=push(inside(ss[0]),.5,0),tipIndex=push(ss.at(-1).center,.5,1);
+ const tri=(a,b,c,center,direction=null)=>{indices.push(a,b,c);check.push({center,direction});};
+ for(let i=0;i<samples-1;i++)for(let j=0;j<around;j++){
+  const a=i*around+j,b=i*around+(j+1)%around,c=a+around,d=b+around,center=inside(ss[i]).lerp(inside(ss[i+1]),.5);
+  faces.push([a,b,d,c]);tri(a,b,c,center);tri(b,d,c,center);
+ }
+ for(let j=0;j<around;j++){
+  const a=j,b=(j+1)%around;faces.push([rootIndex,b,a]);tri(rootIndex,b,a,inside(ss[0]),ss[0].tangent.clone().negate());
+  const c=(samples-1)*around+j,d=(samples-1)*around+(j+1)%around;
+  faces.push([c,d,tipIndex]);tri(c,d,tipIndex,inside(ss[samples-1]).lerp(inside(ss.at(-1)),1/3));
+ }
+ // Validate the actual Float32 mesh, not the unrounded parametric ideal.
+ if(new Set(vertices.map(v=>v.join(','))).size!==vertices.length)lockError('coincident Float32 mesh vertices');
+ const verts=vertices.map(V);let minArea=Infinity,minNormalDot=Infinity,volume6=0;
+ for(let i=0;i<check.length;i++){
+  const [a,b,c]=indices.slice(3*i,3*i+3).map(k=>verts[k]);const cross=b.clone().sub(a).cross(c.clone().sub(a)),area=cross.length()*.5;
+  if(!Number.isFinite(area)||area<=Math.max(Number.MIN_VALUE,length*length*1e-12))lockError('degenerate or unrepresentably thin actual triangle');
+  const {center,direction}=check[i];let hint=direction??a.clone().add(b).add(c).divideScalar(3).sub(center);
+  const nd=lockUnit(cross,'zero triangle').dot(lockUnit(hint,'zero expected outward direction'));
+  if(!Number.isFinite(nd)||nd<=1e-7)lockError('actual facet folds against section orientation');
+  minArea=Math.min(minArea,area);minNormalDot=Math.min(minNormalDot,nd);
+  const origin=ss[0].center;volume6+=a.clone().sub(origin).dot(b.clone().sub(origin).cross(c.clone().sub(origin)));
+ }
+ if(!Number.isFinite(volume6)||volume6<=0)lockError('actual solid has nonpositive signed volume');
+ return {vertices,faces,indices,uv,tipIndex,rootIndex,ringVertices:around,ringCount:samples,arcLength:length,
+  section,frame,sections:ss.map(s=>({u:s.u,center:s.center.toArray(),tangent:s.tangent.toArray(),side:s.side.toArray(),normal:s.normal.toArray(),halfWidth:s.halfWidth,thickness:s.thickness})),
+  diagnostics:{minTriangleArea:minArea,minOutwardDot:minNormalDot,signedVolume:volume6/6,minDenseTangentDot}};
+}
+export function taperedLock(label,guide,normalHint,material,options={}){
+ const d=taperedLockData(guide,normalHint,options),g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(d.vertices.flat(),3));g.setAttribute('uv',new T.Float32BufferAttribute(d.uv,2));g.setIndex(d.indices);g.computeVertexNormals();g.normalizeNormals();g.computeBoundingSphere();
+ const mesh=new T.Mesh(g,material);mesh.name=label;return mesh;
+}
