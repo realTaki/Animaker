@@ -19,7 +19,14 @@ for(const q of L.records){
  report.push({name,layer,vertices:data.vertices.length,faces:data.faces.length,minimumTriangleArea:areaMin,degenerate:deg,visibleTest,facingClip,clipMax_H:clipMax,stations:data.stations??0,around:data.around??0,volume:data.volume});
 }
 assert.equal(degenerate,0,'Degenerate solid ribbon geometry');
+const owned=new Set(L.records.map(q=>q.mesh));let details=0,detailTri=0,detailMinimum=Infinity,detailBad=0;
+L.root.traverse(o=>{
+ if(!o.isMesh||owned.has(o))return;
+ details++;const p=o.geometry.attributes.position,ix=o.geometry.index?.array??Array.from({length:p.count},(_,i)=>i);
+ for(let i=0;i<ix.length;i+=3){const a=new T.Vector3().fromBufferAttribute(p,ix[i]),b=new T.Vector3().fromBufferAttribute(p,ix[i+1]),c=new T.Vector3().fromBufferAttribute(p,ix[i+2]);const ar=b.sub(a).cross(c.sub(a)).length()/2;detailMinimum=Math.min(detailMinimum,ar);if(!Number.isFinite(ar)||ar<=1e-12)detailBad++;detailTri++}
+});assert.equal(detailBad,0,'Degenerate hair surface decoration');
+
 // The same hair data is independent of camera longitude.
 const sha=L.records.map(q=>q.mesh.geometry.attributes.position.array.slice());let camera=new T.OrthographicCamera(-1,1,1,-1,.02,50);for(let yaw=0;yaw<360;yaw+=5){let a=yaw*Math.PI/180;camera.position.set(5*Math.sin(a),0,5*Math.cos(a));camera.lookAt(0,0,0);camera.updateMatrixWorld();for(const [i,q] of L.records.entries())assert.deepEqual(q.mesh.geometry.attributes.position.array,sha[i])}
-const path=process.argv[2];if(path){await mkdir(path,{recursive:true});await writeFile(join(path,'mesh-audit-input.json'),JSON.stringify({names:L.records.map(q=>q.name),P,F,report}));const hp=head.geometry.attributes.position,hi=head.geometry.index.array;await writeFile(join(path,'head-geometry.json'),JSON.stringify({vertices:Array.from({length:hp.count},(_,i)=>[hp.getX(i),hp.getY(i),hp.getZ(i)]),faces:Array.from({length:hi.length/3},(_,i)=>[hi[3*i],hi[3*i+1],hi[3*i+2]])}));await writeFile(join(path,'hair-geometry-audit.json'),JSON.stringify({meshCount:report.length,minTriArea:min,degenerates:degenerate,report},null,2))}
-console.log({meshes:report.length,minTriArea:min,degenerate,visibleFrontCollisionCandidates:report.filter(x=>x.facingClip).map(q=>[q.name,q.facingClip,q.clipMax_H])})
+const path=process.argv[2];if(path){await mkdir(path,{recursive:true});await writeFile(join(path,'mesh-audit-input.json'),JSON.stringify({names:L.records.map(q=>q.name),P,F,report}));const hp=head.geometry.attributes.position,hi=head.geometry.index.array;await writeFile(join(path,'head-geometry.json'),JSON.stringify({vertices:Array.from({length:hp.count},(_,i)=>[hp.getX(i),hp.getY(i),hp.getZ(i)]),faces:Array.from({length:hi.length/3},(_,i)=>[hi[3*i],hi[3*i+1],hi[3*i+2]])}));await writeFile(join(path,'hair-geometry-audit.json'),JSON.stringify({meshCount:report.length,minTriArea:min,degenerates:degenerate,details,detailTri,detailMinimum,report},null,2))}
+console.log({meshes:report.length,minTriArea:min,degenerate,details,detailTri,detailMinimum,visibleFrontCollisionCandidates:report.filter(x=>x.facingClip).map(q=>[q.name,q.facingClip,q.clipMax_H])})
