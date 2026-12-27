@@ -50,6 +50,9 @@ export function toonFragment(paint: string, hooks: ToonHooks={}, palette: ToonPa
     return `
 #include <common>
 #include <lights_pars_begin>
+#ifdef USE_SHADOWMAP
+#include <packing>
+#endif
 #include <shadowmap_pars_fragment>
 #include <shadowmask_pars_fragment>
 uniform vec3 uAura;

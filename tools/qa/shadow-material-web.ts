@@ -1,0 +1,10 @@
+import * as T from 'three';
+import {createToonMaterial} from '../../base/drawing/toon-program';
+const rdr=new T.WebGLRenderer({preserveDrawingBuffer:true}); rdr.setSize(224,224);rdr.setClearColor(0x151823);
+document.body.appendChild(rdr.domElement);rdr.shadowMap.type=T.PCFShadowMap;
+const scene=new T.Scene();const camera=new T.OrthographicCamera(-1,1,1,-1,.01,10);camera.position.set(0,0,4);camera.lookAt(0,0,0);
+const g=new T.PlaneGeometry(1.85,1.85,2,2);const cs=[];for(let i=0;i<g.attributes.position.count;i++)cs.push(.65,.44,.34,.14);
+g.setAttribute('color',new T.Float32BufferAttribute(cs,4));const receiver=new T.Mesh(g,createToonMaterial());receiver.receiveShadow=true;scene.add(receiver);
+const caster=new T.Mesh(new T.BoxGeometry(.27,.54,.04),new T.MeshBasicMaterial({color:0x405473}));caster.position.set(-.05,.12,.40);caster.castShadow=true;scene.add(caster);
+const key=new T.DirectionalLight(0xffffff,2);key.castShadow=true;Object.assign(key.shadow.camera,{left:-1.3,right:1.3,top:1.3,bottom:-1.3,near:.1,far:7});key.shadow.camera.updateProjectionMatrix();key.shadow.mapSize.set(256,256);key.shadow.bias=-.0001;scene.add(key,key.target);
+Object.assign(window,{shot:(enabled:boolean,direction:number,hair:boolean)=>{rdr.shadowMap.enabled=enabled;key.position.set(direction*1.3,1,2.1);caster.visible=hair;receiver.material.needsUpdate=true;rdr.render(scene,camera);return rdr.domElement.toDataURL();}});
