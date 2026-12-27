@@ -225,3 +225,28 @@ existing skin vertices and seats a single physical pen on the surface
 using the dimensions in `pilot-form.json:nasalPlane`. No skin positions,
 indices, facial motion or camera logic change. The profile silhouette is
 unchanged. The oblique facet is still paler than the source.
+
+### Bind an indexed ink ribbon to the moving upper lid
+
+An outline alone is not a safely deformable brush: a triangulation can
+span several regions of changing support depth. `base/model/ribbon-chart`
+cuts the outline at ordered stations, gives adjacent sections the same
+boundary vertices, and triangulates the resulting short strips. It
+supports concave and forked nibs. `brush-margin` takes the owner's signed
+rest axes and actual lid margin vertex IDs; it seats the lower ink edge
+with bounded travel and a smooth taper at each end. Pilot supplies its
+measurements under `reference/pilot`. The export contains physical
+geometry and ordinary glTF blink targets, not a camera-driven effect.
+
+In the verified level-one asset each upper brush is one indexed disk
+(458 vertices, 764 triangles, one 150-edge boundary). Ordinary glTF
+readback found no strict self-intersections, flips or degenerate faces
+on either brush at nine sampled rest-to-closed poses; the previous pen,
+even after welding identical positions, had 52, 260 and 542 strict
+self-crossings per side at rest, half and full closure. The 18-pose,
+1,152-comparison lid / globe / housing / ink suite remained clear.
+Paired source and fixed-camera images separately show the open oblique
+pen no longer floats above the upper margin. `measure_tarsal_seam.py`
+reports remaining visible gap columns from a labelled semantic image.
+The outer stroke is still somewhat thick and square in profile. The
+small, pre-existing rear-oblique globe edge remains at full closure.

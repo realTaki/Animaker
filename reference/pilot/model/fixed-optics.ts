@@ -1,3 +1,4 @@
+import {seatTarsalBrush} from './tarsal-brush';
 import form from '../profile/pilot-form.json';
 import {applyArtOrbit} from './optical-rest';
 import {bindFinalRingWall} from '../../../base/model/ring-bridge';
@@ -138,9 +139,15 @@ export function pilotFixedEyes(){
  }dstN.needsUpdate=true;
  const rimHit=triangleFront(opened,accept),lipSeat=(x:number,y:number)=>rimHit(x,y+.00032)??surface(x,y);
  eye.group.add(surfaceStroke('Continuous neutral mouth',[[-h,base-dy,.00013],[-h/3,base+dy/3,th*.95],[h/3,base+dy/3,th*.95],[h,base-dy,.00013]],lipSeat,0x65483f,.00015));
- // Register the eye and every lid/ink morph to the authored three views. The
- // same camera-independent rest mapping is evaluated on the editable cage.
- applyArtOrbit(opened);
- for(const m of eye.group.children as Mesh[])applyArtOrbit(m.geometry);
+ // One fixed coordinate map registered to the primary front, oblique and
+ // profile. Globe, its physical margins, blink samples and skin move together.
+ // The same map is evaluated on editable cage points before subdivision.
+ applyArtOrbit(opened);for(const m of eye.group.children as Mesh[])applyArtOrbit(m.geometry);
+ for(const side of ['L','R'] as const){
+   const parts=(eye.group.children as Mesh[]).filter(o=>o.userData.side===side);
+   const pen=parts.find(o=>o.name==='Physical tapered upper lash'),cap=parts.find(o=>o.name==='Upper eyelid skin');
+   if(!pen||!cap)throw Error('Missing tarsal assembly');
+   seatTarsalBrush(pen.geometry,cap.geometry,side);
+ }
  return opened;}};
 }

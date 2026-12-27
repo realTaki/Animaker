@@ -1,3 +1,4 @@
+import {ribbonChart} from './ribbon-chart';
 import {assertSimpleBrush} from './brush-polygon';
 import {irisGLSL,irisPaint,irisMarks,irisBrushForSide,type IrisBrush} from '../drawing/iris-paint';
 import {depthBrush,opticDisk,type OpticLoops} from './optic-loops';
@@ -6,7 +7,7 @@ import {BufferGeometry,Color,DataTexture,RGBAFormat,LinearFilter,DoubleSide,Floa
  * surface. Every parameter is in this character's physical rest coordinates.
  * The visible opening is a curved almond, with a closed solid behind it and
  * raised, joined upper/lower rims. No camera matrix controls any feature. */
-export type FixedEyeSpec={irisBrush?:IrisBrush;restUpperPose?:number;temporalLidRest?:{start:number;end:number;pose:number};closedLash?:{middleMm:number;outerMm:number;tailScale:number;tailRiseMm:number};lowerRimBrush?:number[];lowerLidInk?:number;lowerLashInk?:number;blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];lowerLashes?:number[][];floor:number;ceiling:number}};
+export type FixedEyeSpec={brushCell?:{along:number;across:number};irisBrush?:IrisBrush;restUpperPose?:number;temporalLidRest?:{start:number;end:number;pose:number};closedLash?:{middleMm:number;outerMm:number;tailScale:number;tailRiseMm:number};lowerRimBrush?:number[];lowerLidInk?:number;lowerLashInk?:number;blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];lowerLashes?:number[][];floor:number;ceiling:number}};
 export type FrontSkin=(x:number,y:number)=>number;
 export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalDepth:(x:number,y:number,z:number)=>number=()=>0){
  const plain:FrontSkin=(x,y)=>{const z=naturalFront(x,y);return z-orbitalDepth(x,y,z);};
@@ -65,11 +66,14 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:s.lowerLidInk===undefined?new Color(.25,.17,.18):s.lowerLidInk,side:DoubleSide});
  const lowerLashInk=s.lowerLashInk===undefined?lowerInk:new MeshBasicMaterial({color:s.lowerLashInk,side:DoubleSide});
  function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}if(side<0)for(let k=0;k<tri.length;k+=3)[tri[k+1],tri[k+2]]=[tri[k+2],tri[k+1]];const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
- function brushPoly(points:number[][],side:number){assertSimpleBrush(points);const outline=points.map(([t,v])=>new Vector2(s.nasal+t*w,artY(v)));const faces=ShapeUtils.triangulateShape(outline,[]),xyz:number[]=[];
+ function brushPoly(points:number[][],side:number){assertSimpleBrush(points);const outline=points.map(([t,v])=>new Vector2(s.nasal+t*w,artY(v)));const xyz:number[]=[];
   const V=(v:Vector2)=>{const dz=v.x>s.temporal&&s.lashMaxDepthSlope!==undefined?Math.max(support(v.x,v.y),support(s.temporal,v.y)-(v.x-s.temporal)*s.lashMaxDepthSlope):support(v.x,v.y);return[side*v.x,v.y,dz+.00085];};
   function tri(a:Vector2,b:Vector2,c:Vector2,depth:number){if(depth&&Math.max(a.distanceToSquared(b),a.distanceToSquared(c),b.distanceToSquared(c))>9e-6){const ab=a.clone().lerp(b,.5),bc=b.clone().lerp(c,.5),ca=c.clone().lerp(a,.5);tri(a,ab,ca,depth-1);tri(ab,b,bc,depth-1);tri(ca,bc,c,depth-1);tri(ab,bc,ca,depth-1);}else xyz.push(...V(a),...V(b),...V(c));}
-  for(const [a,b,c] of faces)tri(outline[a],outline[b],outline[c],6);
-  const geo=new BufferGeometry();geo.setAttribute('position',new Float32BufferAttribute(xyz,3));geo.computeVertexNormals();const mesh=new Mesh(geo,upperInk);mesh.name="Physical tapered upper lash";group.add(mesh);
+  const geo=new BufferGeometry();
+  if(s.brushCell){const chart=ribbonChart(outline.map(v=>[v.x,v.y]),s.brushCell.along*w,s.brushCell.across*w);
+   for(const [x,y] of chart.vertices)xyz.push(...V(new Vector2(x,y)));geo.setIndex(chart.indices);
+  }else for(const [a,b,c] of ShapeUtils.triangulateShape(outline,[]))tri(outline[a],outline[b],outline[c],6);
+  geo.setAttribute('position',new Float32BufferAttribute(xyz,3));geo.computeVertexNormals();const mesh=new Mesh(geo,upperInk);mesh.name="Physical tapered upper lash";group.add(mesh);
   const closed=s.closedLash;
   if(closed&&(!(closed.middleMm>0&&closed.outerMm>0&&closed.tailScale>0&&closed.tailScale<=1&&Number.isFinite(closed.tailRiseMm))))throw Error('Invalid closed-lash taper');
   function lane(x:number,y:number){

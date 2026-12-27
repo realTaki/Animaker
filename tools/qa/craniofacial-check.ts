@@ -107,3 +107,45 @@ for(const rel of [false,true])for(const scale of [.001,1,20]){
  assert.deepEqual(Array.from(g.index!.array),dummy);assert.deepEqual(Array.from(g.getAttribute('uv').array),uv);
 }
 console.log('Stationary nonlinear geometry maps preserve all absolute and relative morph endpoints/normals, IDs and UVs at three scales.');
+import {ribbonChart} from '../../base/model/ribbon-chart';
+// A corrugated strip and a forked pen (some stations have two disjoint
+// intervals). This fixture knows no eye, character, eyelid count or camera.
+for(const size of [.001,1,200])for(const source of [
+ [[0,0],[2,.12],[3,.8],[4,.4],[4,.7],[3,1.2],[2,.42],[0,.3]],
+ [[0,0],[3,0],[3,.4],[1.1,.35],[2.9,.92],[2.9,1.25],[0,.5]]
+]){
+ const path=source.map(([x,y])=>[x*size,y*size] as [number,number]);
+ const {vertices:v,indices:f}=ribbonChart(path,.27*size,.12*size),ends=new Map<string,number>();
+ const cross=(x:number[],y:number[],z:number[])=>(y[0]-x[0])*(z[1]-x[1])-(y[1]-x[1])*(z[0]-x[0]);
+ let total=0;for(let i=0;i<f.length;i+=3){
+  const tri=f.slice(i,i+3),area=cross(v[tri[0]],v[tri[1]],v[tri[2]]);
+  assert(area>0);total+=area/2;for(let k=0;k<3;k++){const a=tri[k],b=tri[(k+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(':');ends.set(key,(ends.get(key)??0)+1);}
+ }
+ const area=Math.abs(path.reduce((a,p,j)=>a+cross([0,0],p,path[(j+1)%path.length])/2,0));
+ assert(Math.abs(total-area)<area*1e-9);assert.equal(v.length-ends.size+f.length/3,1);
+ assert([...ends.values()].every(i=>i===1||i===2));
+ const boundary=new Map<number,number>();for(const [k,n] of ends)if(n===1)for(const id of k.split(':').map(Number))boundary.set(id,1+(boundary.get(id)??0));
+ assert([...boundary.values()].every(n=>n===2));assert.equal(new Set(v.map(p=>p.join(':'))).size,v.length);
+}
+assert.throws(()=>ribbonChart([[0,0],[1,0],[0,1]],1e-20,.1));
+console.log('Two painted outlines, three scales: connected welded disks, exact outline areas and positive ribbon cells.');
+
+import {alignBrushToMargin} from '../../base/model/brush-margin';
+// Rest-space only: axis, signed direction and actual leading-edge IDs are
+// supplied by the owner. A translated, mirrored fixture is the same problem.
+for(const size of [.001,1,7])for(const sign of [-1,1] as const){
+ const band=new PlaneGeometry(2*size,.32*size,4,1),lid=new PlaneGeometry(2*size,.1*size,4,1);
+ band.translate(3*size,2*size,0);lid.translate(3*size,1.7*size,0);
+ const p=band.getAttribute('position'),idx=Array.from(band.index!.array);
+ const old=Array.from(p.array),uv=Array.from(band.getAttribute('uv').array);
+ const options={horizontal:0 as const,vertical:1 as const,horizontalSign:sign,rim:[0,1,2,3,4],
+  maximumPull:.3*size,underlap:.01*size,upperFollow:.25,fade:[.05,.25,.75,.95] as const,stations:16};
+ alignBrushToMargin(band,lid,options);
+ assert(Math.abs(p.getY(7)/size-1.74)<1e-5);
+ assert(Math.abs(p.getY(2)/size-2.135)<1e-5);
+ for(const i of [0,4,5,9])assert.equal(p.getY(i),old[i*3+1]);
+ assert.deepEqual(Array.from(band.index!.array),idx);assert.deepEqual(Array.from(band.getAttribute('uv').array),uv);
+ assert.throws(()=>alignBrushToMargin(band,lid,{...options,rim:[0,0]}));
+ assert.throws(()=>alignBrushToMargin(band,lid,{...options,vertical:0}));
+}
+console.log('Physical ribbon leading-edge binding respects translated signed rest axes, endpoint anchors, UVs and indices at three scales.');
