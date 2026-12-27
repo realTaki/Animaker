@@ -61,6 +61,31 @@ assert.equal(irisMarks(ib),null);assert.equal(irisMarks(marked),irisMarks(marked
 const cleanRGB=irisPaint(.35,0,ip,ib), markedRGB=irisPaint(.35,0,ip,marked);
 assert(markedRGB.every((v,i)=>v<cleanRGB[i]));assert.deepEqual(irisPaint(1.3,0,ip,ib),irisPaint(1.3,0,ip,marked));
 
+// The optional inner pupil patch is an iris-local, stationary pigment. It must
+// never recolour the sclera (even if a role supplies an oversized paint ellipse).
+const core={...ib,pupilFill:{shape:[0,0,.2,.18],color:[.3,.4,.5],strength:.8}};
+assert.throws(()=>irisPaint(0,0,ip,{...core,pupilFill:{...core.pupilFill,shape:[0,0,0,.1]}}),/pupil fill/);
+const inner=irisPaint(0,0,ip,core);
+assert(inner[2]>inner[1]&&inner[1]>inner[0]&&inner[0]>.1);
+for(const [u,v] of [[.35,0],[1.3,0]])assert.deepEqual(irisPaint(u,v,ip,ib),irisPaint(u,v,ip,core));
+
+const {assertSimpleBrush}=await import('../../base/model/brush-polygon');
+for(const scale of [.001,1,1000]){
+ const P=(r:number[][])=>r.map(q=>q.map(x=>x*scale));
+ assert.doesNotThrow(()=>assertSimpleBrush(P([[0,0],[2,.5],[.9,.7],[1.4,1.8],[0,1]])));
+ assert.throws(()=>assertSimpleBrush(P([[0,0],[1,1],[0,1],[1,0]])),/intersect/);
+ assert.throws(()=>assertSimpleBrush(P([[0,0],[1,0],[1,.6],[0,1],[.8,0]])),/intersect/);
+}
+// Both endpoints initially clear this convex, piecewise-linear surface. The
+// straight trajectory crosses its summit at half pose; the bounded guard
+// moves only the near patch and leaves a remote disconnected patch pinned.
+const {guardMorphEnvelope}=await import('../../base/model/morph-envelope');
+const bump=new BufferGeometry();bump.setAttribute('position',new Float32BufferAttribute([-.01,-.01,0,.01,-.01,0,.01,.01,0,-.01,.01,0,0,0,.003],3));bump.setIndex([0,1,4,1,2,4,2,3,4,3,0,4]);
+const travel=new BufferGeometry(),start=[-.007,-.001,.0013,-.006,.001,.0013,-.008,.001,.0013,.03,0,.001,.031,0,.001,.03,.001,.001];travel.setAttribute('position',new Float32BufferAttribute(start,3));travel.setIndex([0,1,2,3,4,5]);const end=start.map((q,i)=>i<9&&i%3===0?q+.014:q);travel.morphAttributes.position=[new Float32BufferAttribute(end,3)];
+const guard=guardMorphEnvelope(travel,bump,{clearance:.0001,maximumLift:.003,substeps:4});assert(guard.changed>0&&guard.deepest>.001);
+const midz=(travel.getAttribute('position').getZ(0)+travel.morphAttributes.position[0].getZ(0))*.5;
+assert(midz>.0027);assert(Math.abs(travel.getAttribute('position').getZ(4)-.001)<1e-8);
+
 // A sculpt is allowed to move the finished globe. The neutral skin and every
 // closure key must move with it, but an open calligraphic mark is not restamped.
 const {opticDisk}=await import('../../base/model/optic-loops');

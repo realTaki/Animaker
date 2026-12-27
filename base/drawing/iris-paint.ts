@@ -3,11 +3,18 @@ import {chartPaint,type CurveBrush,type CelRegion} from './chart-strokes';
  * in iris radii). No view vector, camera frame, or 2D character reference is
  * used here. RGB inputs/outputs are display-referred sRGB, per glTF color map. */
 export type IrisPigment=Record<'upper'|'lower'|'limbus'|'pupil'|'sclera'|'scleraShade',number[]>;
-export type IrisBrush={glints:number[][];pool:number[];poolColor:number[];pupil:number[];wash?:number[];markings?:{paths:CurveBrush[];regions:CelRegion[]}};
+export type IrisBrush={glints:number[][];pool:number[];poolColor:number[];pupil:number[];pupilFill?:{shape:number[];color:number[];strength:number};wash?:number[];markings?:{paths:CurveBrush[];regions:CelRegion[]}};
 // The same authored cubic pen/wash works on corneal, ear and other surface
 // charts. Compile once per authored brush, never once per rendered texel.
 const markCache=new WeakMap<IrisBrush,(x:number,y:number)=>number[]>();
-export function irisMarks(b:IrisBrush){if(!b.markings)return null;let f=markCache.get(b);
+const checkedBrushes=new WeakSet<IrisBrush>();
+function checkBrush(b:IrisBrush){
+ if(checkedBrushes.has(b))return;
+ const f=b.pupilFill;
+ if(f&&(f.shape.length!==4||!f.shape.every(Number.isFinite)||!(f.shape[2]>0&&f.shape[3]>0)||f.color.length!==3||!f.color.every(x=>Number.isFinite(x)&&x>=0&&x<=1)||!(f.strength>=0&&f.strength<=1)))throw Error('Invalid pupil fill in optical chart');
+ checkedBrushes.add(b);
+}
+export function irisMarks(b:IrisBrush){checkBrush(b);if(!b.markings)return null;let f=markCache.get(b);
  if(!f){f=chartPaint(b.markings.paths,b.markings.regions);markCache.set(b,f);}return f;}
 const DEFAULT:IrisBrush={glints:[[-.37,.38,.19,.15,1]],pool:[0,0,1,1,0],poolColor:[1,1,1],pupil:[0,.1,.33,.41]};
 /** Invert a fixed meridional pigment chart. Positive scale preserves the
@@ -22,13 +29,13 @@ export function irisPaint(x:number,y:number,c:IrisPigment,brush:IrisBrush=DEFAUL
  const mix=(a:number[],b:number[],t:number)=>a.map((u,i)=>u+(b[i]-u)*t);
  const ramp=(a:number,b:number,v:number)=>{const t=Math.min(1,Math.max(0,(v-a)/(b-a)));return t*t*(3-2*t);};
  const ellipse=(p:number[])=>Math.hypot((x-p[0])/p[2],(y-p[1])/p[3]);const d=Math.hypot(x,y),core=ellipse(brush.pupil);
- const w=brush.wash??[-.75,.55,.79];let iris=mix(c.lower,c.upper,ramp(w[0],w[1],y));iris=mix(iris,brush.poolColor,brush.pool[4]*(1-ramp(.23,1.,ellipse(brush.pool))));const draw=irisMarks(brush);if(draw&&d<1){const k=draw(x,y);iris=iris.map((v,i)=>v*k[i]);}iris=mix(c.limbus,iris,1-ramp(w[2],1,d));iris=mix(iris,c.pupil,1-ramp(.89,1.09,core));for(const p of brush.glints)iris=mix(iris,[.99,.99,.99],p[4]*(1-ramp(.75,1.13,ellipse(p))));
+ const w=brush.wash??[-.75,.55,.79];let iris=mix(c.lower,c.upper,ramp(w[0],w[1],y));iris=mix(iris,brush.poolColor,brush.pool[4]*(1-ramp(.23,1.,ellipse(brush.pool))));const draw=irisMarks(brush);if(draw&&d<1){const k=draw(x,y);iris=iris.map((v,i)=>v*k[i]);}iris=mix(c.limbus,iris,1-ramp(w[2],1,d));iris=mix(iris,c.pupil,1-ramp(.89,1.09,core));if(brush.pupilFill){const f=brush.pupilFill;iris=mix(iris,f.color,f.strength*(1-ramp(.70,1.,ellipse(f.shape)))*(1-ramp(.89,1.09,core)));}for(const p of brush.glints)iris=mix(iris,[.99,.99,.99],p[4]*(1-ramp(.75,1.13,ellipse(p))));
  return mix(mix(c.sclera,c.scleraShade,.55*ramp(.47,.97,y)),iris,1-ramp(.99,1.01,d));
 }
 
 /** Same stationary brush for true per-fragment NPR and offline asset. */
-export function irisGLSL(c:IrisPigment,brush:IrisBrush=DEFAULT){
+export function irisGLSL(c:IrisPigment,brush:IrisBrush=DEFAULT){checkBrush(brush);
  const num=(x:number)=>{if(!Number.isFinite(x))throw Error('Nonfinite iris parameter');return x.toFixed(6);},rgb=(p:number[])=>'vec3('+p.map(num).join(',')+')';
  const e=(p:number[])=>'length((q-vec2('+num(p[0])+','+num(p[1])+'))/vec2('+num(p[2])+','+num(p[3])+'))';
- const w=brush.wash??[-.75,.55,.79];return 'vec3 blue=mix('+rgb(c.lower)+','+rgb(c.upper)+',smoothstep('+num(w[0])+','+num(w[1])+',q.y));blue=mix(blue,'+rgb(brush.poolColor)+','+num(brush.pool[4])+'*(1.-smoothstep(.23,1.,'+e(brush.pool)+')));'+(brush.markings?'if(d<1.)blue*=texture2D(uIrisMarks,clamp(q*.5+.5,0.,1.)).rgb;':'')+'blue=mix('+rgb(c.limbus)+',blue,1.-smoothstep('+num(w[2])+',1.,d));blue=mix(blue,'+rgb(c.pupil)+',1.-smoothstep(.89,1.09,'+e(brush.pupil)+'));'+brush.glints.map(p=>'blue=mix(blue,vec3(.99),'+num(p[4])+'*(1.-smoothstep(.75,1.13,'+e(p)+')));').join('')+'vec3 c=mix('+rgb(c.sclera)+','+rgb(c.scleraShade)+',.55*smoothstep(.47,.97,q.y));c=mix(c,blue,1.-smoothstep(1.-aa,1.+aa,d));';
+ const w=brush.wash??[-.75,.55,.79];return 'vec3 blue=mix('+rgb(c.lower)+','+rgb(c.upper)+',smoothstep('+num(w[0])+','+num(w[1])+',q.y));blue=mix(blue,'+rgb(brush.poolColor)+','+num(brush.pool[4])+'*(1.-smoothstep(.23,1.,'+e(brush.pool)+')));'+(brush.markings?'if(d<1.)blue*=texture2D(uIrisMarks,clamp(q*.5+.5,0.,1.)).rgb;':'')+'blue=mix('+rgb(c.limbus)+',blue,1.-smoothstep('+num(w[2])+',1.,d));blue=mix(blue,'+rgb(c.pupil)+',1.-smoothstep(.89,1.09,'+e(brush.pupil)+'));'+(brush.pupilFill?'blue=mix(blue,'+rgb(brush.pupilFill.color)+','+num(brush.pupilFill.strength)+'*(1.-smoothstep(.70,1.,'+e(brush.pupilFill.shape)+'))*(1.-smoothstep(.89,1.09,'+e(brush.pupil)+')));':'')+brush.glints.map(p=>'blue=mix(blue,vec3(.99),'+num(p[4])+'*(1.-smoothstep(.75,1.13,'+e(p)+')));').join('')+'vec3 c=mix('+rgb(c.sclera)+','+rgb(c.scleraShade)+',.55*smoothstep(.47,.97,q.y));c=mix(c,blue,1.-smoothstep(1.-aa,1.+aa,d));';
 }

@@ -1,4 +1,5 @@
 import {BufferGeometry,Mesh} from 'three';
+import {guardMorphEnvelope,type MorphEnvelope} from './morph-envelope';
 import {triangleAnchor} from './triangle-surface';
 
 /** Transport tarsal skin/ink in the eye's authored rest chart onto the *final*
@@ -7,7 +8,7 @@ import {triangleAnchor} from './triangle-surface';
  * This operation edits the real morph positions offline, not their draw order.
  * Two positive-length clearance values are in local scene units. */
 export function wrapFinalCornea(authored:BufferGeometry,finished:BufferGeometry,parts:Mesh[],sectors:number,
-  cfg:{skinClearance:number;inkClearance:number;extrapolate:number}){
+  cfg:{skinClearance:number;inkClearance:number;extrapolate:number;motionEnvelope?:MorphEnvelope}){
  const rest=authored.getAttribute('position'),surf=finished.getAttribute('position'),norm=finished.getAttribute('normal');
  if(!rest||!surf||!norm||rest.count!==surf.count||sectors<8||rest.count<sectors+1||Math.min(cfg.skinClearance,cfg.inkClearance,cfg.extrapolate)<=0)
   throw Error('Incompatible corneal rest/surface charts');
@@ -44,6 +45,7 @@ export function wrapFinalCornea(authored:BufferGeometry,finished:BufferGeometry,
    }
    v.needsUpdate=true;
   }
+  if(skin&&cfg.motionEnvelope)mesh.userData.morphClearance=guardMorphEnvelope(g,finished,cfg.motionEnvelope);
   g.computeBoundingSphere();
  }
 }

@@ -40,3 +40,29 @@ When a neck appears too short, inspect the same camera with (1) the fitted rest-
 Changing only the character's posterior collar drop by 0, 10 and 14 mm moved the visible rear skin edge from image row 199 to 205 to 209 (source: 208); the rear dark boundary stayed at row 182 (source: 181). Both rear obliques ended at row 211 rather than 201 (source: 212). This was a physical collar, edge and skin-cut adjustment with the front neckline retained; it does not fix all lateral neckline differences. These numbers describe this registered asset and camera, not another character's target proportions. `reference/pilot/profile/pilot-neckline.json` controls the cut. The private sources and registered plates stay outside Git.
 
 The nape calibration script consumes the original training pose table, a fixed registration, real source frames and geometry-position passes. Its weighted fit balances poses and bakes a continuous field sampled per fragment at rest XYZ; it does not relight or alter the portable PBR material. Ear pigment likewise uses its own rest chart transported by exactly the same subdivision weights as the edited ear. A narrow shape in front view may belong to the ear surface orientation rather than the occluding hair or scalp: compare head-on and isolated ears before editing.
+
+### Check between the optical poses, not just at their keys
+
+The Pilot upper-lash brush is a simple rest-space polygon, not a camera
+decal. Reject self-intersections (including a vertex touching an unrelated
+edge) before triangulating it. The upper cover can have an authored, local
+temporal rest offset while the central iris remains open. Apply that rest,
+the fixed seated cornea, and the three blink keys in the same coordinates.
+The ordinary GLB plays those shapes by linear interpolation.
+
+A pair of keyframes individually clear of the cornea need not have a
+collision-free interpolation. Sample each physical moving triangle's
+interior, edges and vertices over each interval; apply bounded lift only to
+the implicated vertices on the two surrounding keys. Reject a new look if
+the exported geometry still cuts through the eye, or if clearing it spoils
+an actual pose. Pilot's stationary iris supports small, layered pupil colour,
+independent of its lid poses and camera.
+
+On the seated character, an early candidate had 34 and 32 upper-lid/corneal
+triangle intersections per eye at 1/12 and 1/6 blink. The revised surface
+tested at 18 poses on both sides with no strict crossing of upper or lower
+cover against the globe. A separate ordinary GLB viewer found 0/1/0/0/0
+visible eyeball-mask pixels at full closure in front, +40, +90, −40, −90
+degrees. At rest, ±120 still show a narrow edge (18/19 ID pixels at this
+test resolution); this is not exact source matching. These tests neither
+prove continuous-time nonintersection nor replace a shaded visual review.

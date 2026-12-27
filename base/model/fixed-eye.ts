@@ -1,3 +1,4 @@
+import {assertSimpleBrush} from './brush-polygon';
 import {irisGLSL,irisPaint,irisMarks,type IrisBrush} from '../drawing/iris-paint';
 import {depthBrush,opticDisk,type OpticLoops} from './optic-loops';
 import {BufferGeometry,Color,DataTexture,RGBAFormat,LinearFilter,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,ShaderMaterial,ShapeUtils,Vector2,SRGBColorSpace} from "three";
@@ -5,7 +6,7 @@ import {BufferGeometry,Color,DataTexture,RGBAFormat,LinearFilter,DoubleSide,Floa
  * surface. Every parameter is in this character's physical rest coordinates.
  * The visible opening is a curved almond, with a closed solid behind it and
  * raised, joined upper/lower rims. No camera matrix controls any feature. */
-export type FixedEyeSpec={irisBrush?:IrisBrush;restUpperPose?:number;closedLash?:{middleMm:number;outerMm:number;tailScale:number;tailRiseMm:number};lowerRimBrush?:number[];blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];lowerLashes?:number[][];floor:number;ceiling:number}};
+export type FixedEyeSpec={irisBrush?:IrisBrush;restUpperPose?:number;temporalLidRest?:{start:number;end:number;pose:number};closedLash?:{middleMm:number;outerMm:number;tailScale:number;tailRiseMm:number};lowerRimBrush?:number[];lowerLidInk?:number;blinkSeam?:{lowerTravel:number;overlapMm:number;tipRelaxation:number};loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];lowerLashes?:number[][];floor:number;ceiling:number}};
 export type FrontSkin=(x:number,y:number)=>number;
 export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalDepth:(x:number,y:number,z:number)=>number=()=>0){
  const plain:FrontSkin=(x,y)=>{const z=naturalFront(x,y);return z-orbitalDepth(x,y,z);};
@@ -39,12 +40,17 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  function lidY(x:number,restY:number,q:number){const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t),d=Math.max(0,s.nasal-x,x-s.temporal),f=1-smooth(d/(w*.19));return restY-((hi-lo)*(1-(seam?.lowerTravel??0))+(seam?.overlapMm??0)*.0005*Math.sin(Math.PI*t))*q*f;}
  function lidZ(x:number,y:number,raised:number){const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t);if(x<s.nasal||x>s.temporal||y<lo||y>hi)return support(x,y)+raised;
   return Math.max(support(x,y),point(t,clamp((y-lo)/Math.max(1e-9,hi-lo)),1)[2])+raised;}
+ // In an authored eye, a partly lowered outer lid can guard the temporal
+ // sclera while the central iris remains open. Both are one physical blink.
+ const baseRest=s.restUpperPose??0,outerRest=s.temporalLidRest;
+ if(!(baseRest>=0&&baseRest<.65)||outerRest&&!(outerRest.start>=0&&outerRest.end>outerRest.start&&outerRest.end<=1&&outerRest.pose>=0&&outerRest.pose<.65))throw Error('Invalid local upper lid rest');
+ function restAt(x:number){if(!outerRest)return baseRest;const t=(Math.abs(x)-s.nasal)/w;
+  return baseRest+(outerRest.pose-baseRest)*smooth((t-outerRest.start)/(outerRest.end-outerRest.start));}
  function shapeKeys(m:Mesh,fn:(x:number,y:number,z:number,q:number,i:number)=>number[],upper=false){const g=m.geometry,a=g.getAttribute('position');
-  const rest=upper?(s.restUpperPose??0):0;
-  if(!(rest>=0&&rest<.65))throw Error('Unsupported neutral upper-lid pose');
-  const state=(q:number)=>{const p:number[]=[];for(let i=0;i<a.count;i++)p.push(...fn(a.getX(i),a.getY(i),a.getZ(i),q,i));return new Float32BufferAttribute(p,3);};
-  g.morphAttributes.position=blinkKeys.map((q,k)=>{const b=state(rest+(1-rest)*q);b.name=['Blink_1_3','Blink_2_3','Blink'][k];return b;});
-  if(rest){g.setAttribute('position',state(rest));g.computeVertexNormals();}m.updateMorphTargets();mobile.push(m);}
+  const activeRest=upper&&(baseRest>0||(outerRest?.pose??0)>0);
+  const state=(q:number)=>{const p:number[]=[];for(let i=0;i<a.count;i++){const x=a.getX(i),t=upper?restAt(x):0;p.push(...fn(x,a.getY(i),a.getZ(i),t+(1-t)*q,i));}return new Float32BufferAttribute(p,3);};
+  g.morphAttributes.position=blinkKeys.map((q,k)=>{const b=state(q);b.name=['Blink_1_3','Blink_2_3','Blink'][k];return b;});
+  if(activeRest){g.setAttribute('position',state(0));g.computeVertexNormals();}m.updateMorphTargets();mobile.push(m);}
  const lidSkin=new MeshBasicMaterial({color:s.lidSkin??0xffe2ce,side:DoubleSide});
  const colors=s.pigment??{upper:[.24,.20,.19],lower:[.57,.42,.31],limbus:[.13,.10,.10],pupil:[.087,.080,.09],sclera:[.97,.968,.96],scleraShade:[.76,.75,.75]};
  const gl=(v:number[])=>{if(v.length!==3||!v.every(k=>Number.isFinite(k)&&k>=0&&k<=1))throw Error('Invalid eye pigment');return 'vec3('+v.map(x=>x.toFixed(5)).join(',')+')';};
@@ -55,9 +61,9 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
   markMap=new DataTexture(px,N,N,RGBAFormat);markMap.magFilter=markMap.minFilter=LinearFilter;markMap.needsUpdate=true;}
  const sclera=new ShaderMaterial({side:DoubleSide,uniforms:{uOpticPart:partIDs,uIrisMarks:{value:markMap}},vertexShader:`varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,fragmentShader:`uniform float uOpticPart;uniform sampler2D uIrisMarks;varying vec2 q;void main(){float d=length(q);if(uOpticPart>.5){gl_FragColor=d<=1.?vec4(0.,0.,1.,1.):vec4(0.,1.,0.,1.);return;}float aa=max(.008,fwidth(d));${irisGLSL(colors,s.irisBrush)}gl_FragColor=vec4(c,1.);}`});
  const backShell=new MeshBasicMaterial({color:0x7b5351,side:DoubleSide});
- const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:new Color(.25,.17,.18),side:DoubleSide});
+ const upperInk=new MeshBasicMaterial({color:new Color(.012,.009,.018),side:DoubleSide}),lowerInk=new MeshBasicMaterial({color:s.lowerLidInk===undefined?new Color(.25,.17,.18):s.lowerLidInk,side:DoubleSide});
  function grid(name:string,U:number,V:number,fn:(u:number,v:number)=>number[],mat:MeshBasicMaterial|ShaderMaterial,side:number){const xyz:number[]=[],uv:number[]=[],tri:number[]=[];for(let j=0;j<=V;j++)for(let i=0;i<=U;i++){const p=fn(i/U,j/V);xyz.push(...p);uv.push((side*p[0]-s.irisX)/s.irisWidth,(p[1]-s.irisY)/s.irisHeight);if(i&&j){const c=j*(U+1)+i,a=c-U-2;tri.push(a,a+1,c,a,c,c-1);}}if(side<0)for(let k=0;k<tri.length;k+=3)[tri[k+1],tri[k+2]]=[tri[k+2],tri[k+1]];const g=new BufferGeometry();g.setIndex(tri);g.setAttribute('position',new Float32BufferAttribute(xyz,3));g.setAttribute('uv',new Float32BufferAttribute(uv,2));g.computeVertexNormals();const m=new Mesh(g,mat);m.name=name;group.add(m);return m;}
- function brushPoly(points:number[][],side:number){const outline=points.map(([t,v])=>new Vector2(s.nasal+t*w,artY(v)));const faces=ShapeUtils.triangulateShape(outline,[]),xyz:number[]=[];
+ function brushPoly(points:number[][],side:number){assertSimpleBrush(points);const outline=points.map(([t,v])=>new Vector2(s.nasal+t*w,artY(v)));const faces=ShapeUtils.triangulateShape(outline,[]),xyz:number[]=[];
   const V=(v:Vector2)=>{const dz=v.x>s.temporal&&s.lashMaxDepthSlope!==undefined?Math.max(support(v.x,v.y),support(s.temporal,v.y)-(v.x-s.temporal)*s.lashMaxDepthSlope):support(v.x,v.y);return[side*v.x,v.y,dz+.00085];};
   function tri(a:Vector2,b:Vector2,c:Vector2,depth:number){if(depth&&Math.max(a.distanceToSquared(b),a.distanceToSquared(c),b.distanceToSquared(c))>9e-6){const ab=a.clone().lerp(b,.5),bc=b.clone().lerp(c,.5),ca=c.clone().lerp(a,.5);tri(a,ab,ca,depth-1);tri(ab,b,bc,depth-1);tri(ca,bc,c,depth-1);tri(ab,bc,ca,depth-1);}else xyz.push(...V(a),...V(b),...V(c));}
   for(const [a,b,c] of faces)tri(outline[a],outline[b],outline[c],6);
@@ -74,7 +80,7 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
     // An open lash wing is a broad triangular brush. Compress its real
     // transverse section onto one tarsal seam as it closes; retaining the
     // full open wing creates dangling spikes beyond the two physical lids.
-    const q0=s.restUpperPose??0,mix=smooth((q-q0)/(1-q0)),tail=Math.max(0,u-1),nasal=Math.max(0,-u);
+    const q0=restAt(ax),mix=smooth((q-q0)/(1-q0)),tail=Math.max(0,u-1),nasal=Math.max(0,-u);
     const seamY=lo+(hi-lo)*(seam?.lowerTravel??0)+.001*closed.tailRiseMm*(smooth(tail/.14)-.25*smooth(nasal/.15));
     const span=(closed.middleMm+(closed.outerMm-closed.middleMm)*smooth((t-.45)/.52))*.001*
       smooth((u+.14)/.25)*(1-smooth((u-.94)/.24));
