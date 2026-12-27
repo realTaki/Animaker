@@ -93,23 +93,30 @@ function earTarget(side,angle){
  }
  if(p===null)throw Error('No ear boundary ray intersection');return p;
 }
-function earRings(boundary,side){
- const cy=.312,cz=-.048;
+function earRings(boundary,side,earOffset=[0,0],earFork=0,earRetopo=false){
+ const [dz,dy]=earOffset,cy=.312+dy,cz=-.048+dz;
  return [1,2,3,4,5].map(r=>boundary.map(v=>{
-  const a=Math.atan2(v[1]-cy,v[2]-cz),u=Math.sin(a),b=Math.cos(a),target=earTarget(side,a);
+  const a=Math.atan2(v[1]-cy,v[2]-cz),u=Math.sin(a),b=Math.cos(a),target=earTarget(side,a);target[1]+=dy;target[2]+=dz;
   const scale=[0,1.06,1,.78,.44,.19][r],t=[0,.66,1,1,1,1][r];
-  const pz=cz+scale*(target[2]-cz),py=cy+scale*(target[1]-cy);
+  const repair=earOffset.some(x=>x!==0);
+  // The connected annulus's first ring must lie inside its actual root
+  // disk in the side anatomical plane. A longer lobe is allowed only as
+  // a physically outboard overhang; otherwise its neighboring triangles
+  // can cross the unmodified cheek/neck surface (strict QA finding).
+  const rb=Math.hypot(v[2]-cz,v[1]-cy),rt=Math.hypot(target[2]-cz,target[1]-cy);
+  const fitScale=earRetopo?Math.min(1,.82*rb/Math.max(rt,1e-8)):1;
+  const rootScale=earRetopo?scale*fitScale:repair&&r===1?Math.min(scale,.70*rb/Math.max(rt,1e-8)):scale;
+  const pz=cz+rootScale*(target[2]-cz),py=cy+rootScale*(target[1]-cy);
   const z=mix(v[2],pz,t),y=mix(v[1],py,t),sx=sideSkin[side](z,y);
   if(sx===null)throw Error('Ear root outside side surface');
-  // Explicit rim with natural rolled edge, depressed ear bowl and a
-  // raised fork on the antihelix, all part of one indexed connected skin.
-  const absx=Math.abs(sx),old=Math.abs(target[0]),fork=.017*Math.exp(-((a-2.25)**2)/.15)+.010*Math.exp(-((a+1.72)**2)/.14);
-  const X=r===1?absx+.004:r===2?Math.max(absx+.005,old):r===3?Math.max(absx+.019,old+.008):r===4?Math.max(absx+.012,old-.043)+fork:absx+.006;
+  const absx=Math.abs(sx),old=Math.abs(target[0]),fork=.017*Math.exp(-((a-2.25)**2)/.15)+.010*Math.exp(-((a+1.72)**2)/.14)+earFork*.019*Math.exp(-((a+.65)**2)/.12);
+  const overhang=repair&&!earRetopo?Math.max(0,rt-rb):0;
+  const X=r===1?absx+(earRetopo?.007:repair?.009:.004):r===2?Math.max(absx+.005+(repair&&!earRetopo?.017+overhang*.65:0),old):r===3?Math.max(absx+.019,old+.008):r===4?Math.max(absx+.012,old-.043)+fork:absx+.006;
   return [side*X,y,z]
  }));
 }
 
-export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1}={}){
+export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false}={}){
  // The original L1 is an editable cage. Use its actual accepted L2 surviving
  // vertex positions to prevent coarse prior mismatch while re-topologizing.
  let m={vertices:oldL1.vertices.map((_,i)=>Array.from(oldP.slice(i*3,i*3+3))),faces:oldL1.faces.map(f=>f.slice()),labels:labels.slice()};
@@ -124,10 +131,10 @@ export function buildOrbitalGeometry({withMouth=false,withEars=false,mouthOpen=1
   m=insertRingPatch(m,sel,'mouth',b=>mouthRings(b,mouthOpen));
  }
  if(withEars)for(const side of [-1,1]){
-  const sel=findPatch(m,rolePatchSelection((u,v)=>{let x=side>0?u:24-u;return x>5.5&&x<8&&v>8&&v<11.5}));
-  if(sel.length!==35)throw Error('Unexpected ear patch face count '+sel.length);
-  const c=sideSkin[side](-.050,.311)+side*.008;
-  m=insertRingPatch(m,sel,'ear'+side,b=>earRings(b,side),{cap:[c,.311,-.050]});
+  const sel=findPatch(m,rolePatchSelection((u,v)=>{let x=side>0?u:24-u;return earRetopo?x>5&&x<8.5&&v>7.5&&v<11.5:x>5.5&&x<8&&v>8&&v<11.5}));
+  if(sel.length!==(earRetopo?56:35))throw Error('Unexpected ear patch face count '+sel.length);
+  const [dz,dy]=earOffset,c=sideSkin[side](-.050+dz,.311+dy)+side*.008;
+  m=insertRingPatch(m,sel,'ear'+side,b=>earRings(b,side,earOffset,earFork,earRetopo),{cap:[c,.311+dy,-.050+dz]});
  }
  m=compactMesh(m);let lowReport=topologyReport(m);
  if(lowReport.components!==1||lowReport.nonManifold||lowReport.misoriented||lowReport.boundaryLoops.length!==(withMouth?4:3))throw Error('Invalid semantic cage');
@@ -164,9 +171,9 @@ function explicitSemanticNeutral(){
  neutralAsset={low,high,lowReport,report,restored:6156};return neutralAsset
 }
 export function makeOrbitalGeometry(opts={}){
- const {withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1}=opts;
- if(!withMouth||!withEars)return buildOrbitalGeometry(opts);
- const A=explicitSemanticNeutral();if(mouthOpen===1&&eyeOpen===1)return A;
+ const {withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0}=opts;
+ if(!withMouth||!withEars||opts.earRetopo)return buildOrbitalGeometry(opts);
+ const A=explicitSemanticNeutral();if(mouthOpen===1&&eyeOpen===1&&earOffset.every(x=>x===0)&&earFork===0)return A;
  // The actual neutral cage and authored refined positions remain editable
  // asset data. Procedural pose changes are deltas on stable topology slots,
  // rather than rebuilding identity or changing geometry by viewing angle.
@@ -195,8 +202,8 @@ export function meshGeometry(data){
  for(const [i,p] of data.vertices.entries()){const c=vertexColor(p),label=data.labels?.[i]||'';if(label.includes('ear')){let k=/ring([0-4])/.exec(label),level=k?Number(k[1]):4;c.lerp(new T.Color(0xdf9294),[.01,.07,.02,.36,.52][level]);}if(label.includes('mouth')&&label.includes('ring3'))c.lerp(new T.Color(0xb87577),.45);col.push(c.r,c.g,c.b)}
  g.setAttribute('position',new T.Float32BufferAttribute(data.vertices.flat(),3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
-export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1}={}){
- const root=makeExplicitBust('dense',{clothes}),data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen}),g=meshGeometry(data.high);
+export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false}={}){
+ const root=makeExplicitBust('dense',{clothes}),data=makeOrbitalGeometry({withMouth,withEars,mouthOpen,eyeOpen,earOffset,earFork,earRetopo}),g=meshGeometry(data.high);
  const before=root.children.find(o=>o.name==='head'),oldOutline=root.children.find(o=>o.name==='head / silhouette');
  const obj=new T.Mesh(g,new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide}));obj.name='head';obj.userData.region='head-neck';
  // Use the actual new head geometry for the outside ink silhouette.
@@ -260,7 +267,7 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
    for(const spec of [{ring:1,a0:55,a1:304,r:.0024,c:0x68414b},{ring:2,a0:75,a1:242,r:.0016,c:0x95636a},{ring:3,a0:105,a1:220,r:.0012,c:0x9e686e}]){
     const prefix='v/ear'+side+'/ring'+spec.ring+'/',pts=[];
     for(const [i,label] of data.high.labels.entries())if(label.startsWith(prefix)){
-     const p=data.high.vertices[i],a=(Math.atan2((p[1]-.311)/.114,(p[2]+.050)/.076)*180/Math.PI+360)%360;
+     const p=data.high.vertices[i],a=(Math.atan2((p[1]-.311-earOffset[1])/.114,(p[2]+.050-earOffset[0])/.076)*180/Math.PI+360)%360;
      if(a>=spec.a0&&a<=spec.a1)pts.push({a,p:[p[0]+side*.0017,p[1],p[2]]})
     }
     pts.sort((a,b)=>a.a-b.a);

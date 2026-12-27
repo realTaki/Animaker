@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 from scipy import ndimage
 from playwright.sync_api import sync_playwright
-p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('calibrated',type=Path);p.add_argument('out',type=Path);a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
+p=argparse.ArgumentParser();p.add_argument('video',type=Path);p.add_argument('calibrated',type=Path);p.add_argument('out',type=Path);p.add_argument('--baseline',default='direct-dense');p.add_argument('--candidate',default='semantic-full');a=p.parse_args();a.out.mkdir(exist_ok=True,parents=True)
 root=Path(__file__).resolve().parents[2];sys.path.insert(0,str(root/'base/fitting'));from multiview import decode_local_video
 f=json.loads(a.calibrated.read_text());cfg=f['config'];pose=f['common_pose'];views=f['fit']+f['holdout'];size=460;span=1.75;vertical=-.235
 with sync_playwright() as pw:
  browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'),headless=True,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
  page=browser.new_page(viewport={'width':size,'height':size});page.goto((root/'dist/manju/calibrated.html').as_uri(),timeout=150000,wait_until='domcontentloaded');page.wait_for_function('!!window.cageStudy',timeout=150000)
- for kind in ['direct-dense','semantic-full']:
+ for kind in [a.baseline,a.candidate]:
   for v in views:
    payload=[kind,pose['roll_deg'],pose['pitch_deg'],pose['scale'],v['yaw_deg'],*v['offset'],size,span,vertical]
    b=page.evaluate('(v)=>cageStudy.draw(...v)',payload);(a.out/(kind+'-'+str(v['frame'])+'.png')).write_bytes(base64.b64decode(b.split(',')[1]))
@@ -38,7 +38,7 @@ def row_to_px(y):return round((y-cy+span*head/2)/step)
 font=lambda s:ImageFont.truetype('DejaVuSans.ttf',s)
 records=[];tiles={}
 for v in views:
- n=v['frame'];imgs=[raw(n),*[Image.open(a.out/f'{k}-{n}.png').convert('RGB') for k in ['direct-dense','semantic-full']]];ms=list(map(skin,imgs))
+ n=v['frame'];imgs=[raw(n),*[Image.open(a.out/f'{k}-{n}.png').convert('RGB') for k in [a.baseline,a.candidate]]];ms=list(map(skin,imgs))
  ay=abs((v['yaw_deg']+180)%360-180);st=170
  ghost=Image.blend(imgs[0],Image.new('RGB',(size,size),'white'),.54);gd=ImageDraw.Draw(ghost)
  err=[[],[]]
@@ -78,7 +78,7 @@ for g in ['fit','holdout']:
  sel=[uv[i] for i in np.linspace(0,len(uv)-1,min(6,len(uv)),dtype=int)]
  W=226;out=Image.new('RGB',((W+7)*len(sel)+12,3*(W+25)+65),'#f6f2ef');d=ImageDraw.Draw(out)
  d.text((10,8),f'{g.upper()} / source video and actual fixed-mesh renders',font=font(18),fill='#262438')
- for j,l in enumerate(['RAW SOURCE / camera calibrated jointly','DENSE FROZEN BASELINE','SEMANTIC FACE / physical eyes, lips and ears']):
+ for j,l in enumerate(['RAW SOURCE / camera calibrated jointly','BASELINE / '+a.baseline,'ACTUAL CANDIDATE / '+a.candidate]):
   d.text((8,31+j*(W+25)),l,font=font(12),fill='#5c5666')
  for i,v in enumerate(sel):
   x=8+i*(W+7);n=v['frame'];imgs=tiles[n][0]
