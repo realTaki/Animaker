@@ -12,6 +12,7 @@ import seatTopology from '../profile/head-seat-topology.json';
 import {willow} from '../profile/wardrobe';
 import {physicalExpressionHead,attachBlink} from './expression';
 import {willowMandibularInk,willowNeckTone} from './jaw-rim';
+import eyeStyle from '../profile/eye-style-profile.json';
 
 const TAU=Math.PI*2;
 const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
@@ -67,7 +68,7 @@ export async function buildHeadStudy(level=2,optics=true){
  if(!optics)return root;
  // A surface-following, fixed optical iris/eyelid set; every mark is
  // anchored on the actual posed neutral head. No sprite or yaw correction.
- const ey=1.5658,cx=.0467,ex=.0227;
+ const ey=1.5658,cx=.0467,ex=.0227,opts=eyeStyle.parameters;
  const uvEye=(s:number,u:number,v:number,extra=0)=>{
   const t=2*u-1,x=s*(cx+ex*t),arch=Math.pow(Math.max(0,1-t*t),.75),mid=ey+.003*t;
   const y=mid+(-.0174+.0418*v)*arch,z=seat(x,y)-.0045+.0020*arch*Math.sin(Math.PI*v)+extra;
@@ -83,15 +84,15 @@ export async function buildHeadStudy(level=2,optics=true){
  }
  for(const s of [1,-1]){
    root.add(patch('White of eye '+s,36,10,(u,v)=>uvEye(s,u,v),P.white));
-   root.add(disc('Iris dark limbus '+s,s,cx,ey+.001,.0141,.0200,0x445f79,.0007));
+   root.add(disc('Iris dark limbus '+s,s,cx,ey+.001,opts.limbusRx,opts.limbusRy,opts.limbusColor,.0007));
    // Actual portable vertex pigment on a stationary iris mesh, not a pair
    // of flat horizontal paint discs and not a camera-based shader.
-   const iris=disc('Iris blue '+s,s,cx,ey+.0002,.0129,.0187,0xffffff,.0011);
-   const irisP=iris.geometry.getAttribute('position'),pigment:number[]=[],bottom=new T.Color(0xb4cddd),top=new T.Color(0x506f91);
+   const iris=disc('Iris blue '+s,s,cx,ey+.0002,opts.irisRx,opts.irisRy,0xffffff,.0011);
+   const irisP=iris.geometry.getAttribute('position'),pigment:number[]=[],bottom=new T.Color(opts.bottomRGB),top=new T.Color(opts.topRGB);
    for(let i=0;i<irisP.count;i++){const t=T.MathUtils.smoothstep(irisP.getY(i),ey-.015,ey+.017),c=bottom.clone().lerp(top,t);pigment.push(c.r,c.g,c.b);}
    iris.geometry.setAttribute('color',new T.Float32BufferAttribute(pigment,3));(iris.material as T.MeshBasicMaterial).vertexColors=true;root.add(iris);
-   root.add(disc('Pupil '+s,s,cx,ey+.004,.00145,.0058,0x31445d,.0016));
-   root.add(disc('Lower iris blush '+s,s,cx,ey-.012,.0055,.0041,0xe6b6c9,.0015));
+   root.add(disc('Pupil '+s,s,cx,ey+.004,.00145,.0058,opts.pupilColor,.0016));
+   root.add(disc('Lower iris blush '+s,s,cx,ey+opts.blushY,opts.blushRx,opts.blushRy,opts.blushColor,.0015));
    root.add(disc('Upper specular light '+s,s,cx-.0038,ey+.009,.0008,.0013,0xf8f9fe,.00195));
    const sx=(x:number)=>s*x;
    // The actual subdivided open boundary is the eyelid anchor. Draw a
@@ -108,7 +109,7 @@ export async function buildHeadStudy(level=2,optics=true){
     const lashPositions:number[]=[],lashIndex:number[]=[];
     for(let i=0;i<ordered.length;i++){
      const q=ordered[i],p=new T.Vector3().fromBufferAttribute(endpoint,q.i),d=new T.Vector2(s*q.p.x-cx,q.p.y-ey).normalize(),upper=Math.max(0,d.y),outer=Math.max(0,d.x);
-     const openWidth=.00016+.0057*Math.pow(upper,.57)+.0009*outer*upper,wide=closed?.58*openWidth:openWidth;
+     const openWidth=opts.lidMin+opts.lidUpper*Math.pow(upper,opts.lidUpperExponent)+opts.lidOuter*outer*Math.pow(upper,opts.lidOuterExponent),wide=closed?.58*openWidth:openWidth;
      const xx=p.x+s*d.x*wide,yy=p.y+d.y*wide,zz=project(xx,yy)??p.z;
      let inner=p.clone();
      if(closed){

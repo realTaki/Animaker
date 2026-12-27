@@ -516,3 +516,43 @@ registered traces and 14 report digests bound to the verified asset
 are retained outside the source tree. No original images or built
 assets are committed. The art still needs fuller frontal/temple
 fringe and smoother long layered hair, natural ears and eye taper.
+
+## R42a: original-film pastel optical pigment and physical lid taper
+
+The source anterior iris is much less saturated/dark than the previous
+standard GLB iris. Connected visible blue and pink pigment components
+in a manual left-eye ROI of the original 11.0 s frame versus the same
+1.5 s Joyful smile evaluation of the actual R41c and R42a GLBs give
+blue median RGB source 164/189/202, R41c 121/148/173, R42a
+148/167/182; the upper blue bin improves from 81/112/146 to
+135/151/167 versus source 143/159/173. The visible pink accent
+increases from 26×15 to 34×20 px toward the observed source
+24×18 px (~37×28 px with the approximate eye-spacing registration).
+Its median becomes the observed 245/201/223. These are measured
+appearance masks, not calibrated scene illumination or exact full iris
+edge geometry.
+
+The role profile changes actual blue and limbus disc radii, lower tint
+disc radius/height, pigment, pupil material, and the existing physical
+lid rim's tapered upper thickness. The pupil geometry remains exact.
+The open/closed eyelid continues to follow the same actual skin rim,
+and retains actual closed aperture and waterline metrics (median
+0.767 mm / 0.032 mm). Whole lower face/cage/mouth/jaw/hair and cloth
+are unchanged. The ordinary standard GLB stores the material pigments;
+there is no angle-specific iris size or baked-view replacement.
+The source upper lash sweep, oblique eye size and rim silhouette still
+differ: this is a scoped improvement, not a finished eye reconstruction.
+
+R42a actual GLB SHA-256
+`9f686b1b17bb9166014bf8daf373935fc348be46a59646ff595739a8755348b6`.
+`python -B tools/willow/compare-iris-style-baseline.py OLD.glb NEW.glb`
+confirms 199 of 209 mesh attributes and material definitions exactly
+unchanged; only two iris blue, two limbus, two lower accent, two
+physical eyelid ink (including their Blink targets) and two pupil
+materials change. All indices, weights, UV, head geometry, facial/jaw
+morphs and old 1,032 animation channel values remain exact.
+Actual 18 optical parts in neutral and Joy have zero strict crossings,
+all 11 actual blink/joy states zero, and all three tested face/eye/mouth
+versus hair expression configurations zero. No old raw hair-layer
+contacts are claimed to disappear. Actual source/old/new crop renders
+and numeric measurements remain private outside Git.
