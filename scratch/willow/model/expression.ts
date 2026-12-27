@@ -4,9 +4,11 @@ import {geometryFromVertices} from '../../../base/neutral-study/indexed-surface.
 import cage from '../profile/head-expression-cage.json';
 import eyeSculpt from '../profile/eye-sculpt-deltas.json';
 import blinkSculpt from '../profile/blink-sculpt-deltas.json';
+import closedSmileSculpt from '../profile/closed-smile-profile.json';
 
 export const JOY='Joy';
 export const BLINK='Blink';
+export const CLOSED_SMILE='ClosedSmile';
 /** Explicit role cage, ordinary Catmull-Clark, and corresponding positions.
  * The original neutral cage is still the immutable hair-binding reference.
  * This intentional topology revision has a real third semantic face opening. */
@@ -56,8 +58,8 @@ function bowlGeometry(rim:T.Vector3[],upperTeeth:boolean[],joy:boolean,kind:'rim
  }
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));g.setIndex(idx);g.computeVertexNormals();g.normalizeNormals();return g;
 }
-export function physicalExpressionHead(level=2){
- const g=endpoint(cage.neutral,level),happy=endpoint(cage.joy,level),blink=endpoint(cage.neutral,level,true);
+export function physicalExpressionHead(level=2,seatDepth?:(x:number,y:number)=>number|null){
+ const g=endpoint(cage.neutral,level),happy=endpoint(cage.joy,level),blink=endpoint(cage.neutral,level,true),smile=closedSmileGeometry(g,seatDepth);
  if(g.index!.count!==happy.index!.count||!g.index!.array.every((v,i)=>v===happy.index!.array[i]))throw Error('Expression changed face correspondence');
  const rim=actualMouthLoop(g,level);if(!rim.every(i=>happy.getAttribute('position').getY(i)>1.48&&happy.getAttribute('position').getY(i)<1.54))throw Error('Expression aperture left anatomical domain');
  const neutralRim=rimPoints(g.getAttribute('position') as T.BufferAttribute,rim),joyRim=rimPoints(happy.getAttribute('position') as T.BufferAttribute,rim);
@@ -66,12 +68,14 @@ export function physicalExpressionHead(level=2){
  const cavity=(['rim','pink','teeth'] as const).map(kind=>{
   const a=bowlGeometry(neutralRim,upperTeeth,false,kind),b=bowlGeometry(joyRim,upperTeeth,true,kind);
   attachJoy(a,b.getAttribute('position') as T.BufferAttribute);
+  const closed=closedSmileGeometry(a,seatDepth);appendClosedSmile(a,closed,false);
   const colors={rim:0x895c51,pink:0xe4aa9f,teeth:0xffede0},names={rim:'Mouth inner lip rim',pink:'Mouth pink cavity',teeth:'Mouth upper tooth band'};
   const m=new T.Mesh(a,new T.MeshBasicMaterial({color:colors[kind],side:T.DoubleSide}));m.name=names[kind];return m;
  });
  attachJoy(g,happy.getAttribute('position') as T.BufferAttribute);
  const normal=happy.getAttribute('normal').clone();normal.name=JOY;g.morphAttributes.normal=[normal];
  attachBlink(g,blink);
+ appendClosedSmile(g,smile,true);
  return {geometry:g,cavity,blink};
 }
 export function setWillowJoy(root:T.Object3D,value:number){
@@ -86,4 +90,33 @@ export function attachBlink(g:T.BufferGeometry,blink:T.BufferGeometry){
 }
 export function setWillowBlink(root:T.Object3D,value:number){
  root.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary&&BLINK in o.morphTargetDictionary)o.morphTargetInfluences![o.morphTargetDictionary[BLINK]]=T.MathUtils.clamp(value,0,1)});
+}
+
+/** One spatial parameter map sampled on the same indexed head and every
+ * connected mouth material partition. Identical seam positions are mapped
+ * identically, including the hidden inner cavity. This is a fixed physical
+ * deformation target, not an independent lip re-construction or raster patch. */
+function closedSmileGeometry(g:T.BufferGeometry,seatDepth?:(x:number,y:number)=>number|null){
+ const p=closedSmileSculpt.parameters,out=g.clone(),a=out.getAttribute('position');
+ const fade=(v:number,inner:number,outer:number)=>1-T.MathUtils.smoothstep(v,inner,outer);
+ for(let i=0;i<a.count;i++){
+  const x=a.getX(i),y=a.getY(i),z=a.getZ(i),dy=y-p.centerY;
+  const w=fade(Math.abs(x),p.innerX,p.outerX)*fade(Math.abs(dy),p.innerY,dy>0?p.outerYAbove:p.outerY)*T.MathUtils.smoothstep(z,p.backZ,p.frontZ);
+  const xx=x*(1+w*(p.widthScale-1)),curve=p.cornerRise*Math.min(1.5,Math.abs(x/p.cornerX)**p.curvePower);
+  const yy=y+w*((p.gapScale-1)*dy+curve);
+  // Move along the same physically measured closed anatomical seat. The
+  // original signed depth of every skin/lip/interior point is maintained.
+  // The orbit is outside this mouth-local upper transition.
+  const a0=seatDepth&&w>0?seatDepth(x,y):null,a1=seatDepth&&w>0?seatDepth(xx,yy):null;
+  const zz=z+(a0!==null&&a1!==null?p.depthFollow*(a1-a0):0);
+  a.setXYZ(i,xx,yy,zz);
+ }out.computeVertexNormals();out.normalizeNormals();return out;
+}
+function appendClosedSmile(g:T.BufferGeometry,target:T.BufferGeometry,withNormals:boolean){
+ const p=target.getAttribute('position').clone();if(p.count!==g.getAttribute('position').count||g.index?.count!==target.index?.count||!g.index?.array.every((v,i)=>v===target.index!.array[i]))throw Error('ClosedSmile changed indexed identity');
+ p.name=CLOSED_SMILE;g.morphTargetsRelative=false;(g.morphAttributes.position??=[]).push(p);
+ if(withNormals){const n=target.getAttribute('normal').clone();n.name=CLOSED_SMILE;(g.morphAttributes.normal??=[]).push(n);}
+}
+export function setWillowClosedSmile(root:T.Object3D,value:number){
+ root.traverse(o=>{if(o instanceof T.Mesh&&o.morphTargetDictionary&&CLOSED_SMILE in o.morphTargetDictionary)o.morphTargetInfluences![o.morphTargetDictionary[CLOSED_SMILE]]=T.MathUtils.clamp(value,0,1)});
 }

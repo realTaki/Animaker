@@ -17,12 +17,13 @@ async function main(){
  const actualHairSolids=roles.filter(a=>a.name==='Cream crown'||a.name==='Inner scalp curtain'||a.name.endsWith(' solid'));
  if(roles.filter(x=>x.head).length<24||actualHairSolids.length!==20||actualHairSolids.some(x=>!x.hair))throw Error('Missing exported independent head/optics or physical coiffure in review modes');
  const mixer=new T.AnimationMixer(gltf.scene),pp=penPass(r,scene,cam);pp.size(900,900);
- function capture(mode:'bare'|'hair'|'full'|'portrait',yaw:number,pose='standing',t=0,drawn=true,headReferenceScale=1,joy:number|null=null,blink:number|null=null){
+ function capture(mode:'bare'|'hair'|'full'|'portrait',yaw:number,pose='standing',t=0,drawn=true,headReferenceScale=1,joy:number|null=null,blink:number|null=null,closedSmile:number|null=null){
    mixer.stopAllAction();const clip=gltf.animations.find(a=>a.name===pose);if(!clip)throw Error('Missing imported animation '+pose);
    mixer.clipAction(clip).reset().play();mixer.setTime(t);gltf.scene.traverse(o=>{
     if(!(o instanceof T.Mesh)||!o.morphTargetDictionary)return;
     if('Joy' in o.morphTargetDictionary&&(joy!==null||!['Joyful smile','Eyes closed smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.Joy]=joy??0;
-    if('Blink' in o.morphTargetDictionary&&(blink!==null||!['Natural blink','Eyes closed smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.Blink]=blink??0;
+    if('Blink' in o.morphTargetDictionary&&(blink!==null||!['Natural blink','Eyes closed smile','Closed-lip eye smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.Blink]=blink??0;
+    if('ClosedSmile' in o.morphTargetDictionary&&(closedSmile!==null||!['Closed-lip smile','Closed-lip eye smile'].includes(pose)))o.morphTargetInfluences![o.morphTargetDictionary.ClosedSmile]=closedSmile??0;
    });
    gltf.scene.updateMatrixWorld(true);
    for(const a of roles){a.mesh.visible=mode==='full'||a.head||((mode==='hair'||mode==='portrait')&&a.hair);a.mesh.material=drawn?a.ink:a.original;}

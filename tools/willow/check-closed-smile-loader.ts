@@ -1,0 +1,13 @@
+import * as T from 'three';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+const raw=await readFile('dist/willow-wardrobe.glb'),g=await new GLTFLoader().parseAsync(raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength),'');
+const mm:T.SkinnedMesh[]=[];g.scene.traverse(o=>{if(o instanceof T.SkinnedMesh)mm.push(o)});
+const parts=(name:string)=>mm.filter(m=>m.morphTargetDictionary&&name in m.morphTargetDictionary),active=(m:T.SkinnedMesh,name:string)=>m.morphTargetInfluences![m.morphTargetDictionary![name]],mouth=parts('ClosedSmile'),eyes=parts('Blink'),joy=parts('Joy');
+assert.equal(mouth.length,4);assert.equal(eyes.length,7);assert.equal(joy.length,4);assert.equal(g.animations.length,10);
+const mix=new T.AnimationMixer(g.scene),seek=(name:string,t:number)=>{mix.stopAllAction();const clip=g.animations.find(c=>c.name===name);assert(clip);mix.clipAction(clip).reset().play();mix.setTime(t);g.scene.updateMatrixWorld(true);for(const m of mm)m.skeleton.update()};
+const lid=mouth.find(m=>m.name==='Mouth_inner_lip_rim')!;assert(lid);const v=new T.Vector3(),span=()=>{const p=Array.from({length:72},(_,i)=>lid.getVertexPosition(i,v).clone().applyMatrix4(lid.matrixWorld));return Math.max(...p.map(q=>q.x))-Math.min(...p.map(q=>q.x))};
+seek('Closed-lip smile',0);const before=span();assert(mouth.every(m=>Math.abs(active(m,'ClosedSmile'))<1e-6));seek('Closed-lip smile',1.5);const after=span();assert(mouth.every(m=>Math.abs(active(m,'ClosedSmile')-1)<1e-6)&&eyes.every(m=>Math.abs(active(m,'Blink'))<1e-6));assert(after>before*1.5);
+seek('Closed-lip eye smile',1.5);assert(mouth.every(m=>Math.abs(active(m,'ClosedSmile')-1)<1e-6)&&eyes.every(m=>Math.abs(active(m,'Blink')-1)<1e-6)&&joy.every(m=>Math.abs(active(m,'Joy'))<1e-6));
+console.log({ordinaryClips:g.animations.length,physicalMouthTargets:mouth.length,physicalBlinkTargets:eyes.length,actualMouthSpanMm:[before*1000,after*1000],combinedActualTargetWeights:true});

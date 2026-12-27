@@ -261,3 +261,70 @@ smile; the rounded cheek, ear and hair art remain unfinished.
   16,290,668 bytes. The private actual multi-angle/outcome boards and
   independent audit JSON are evidence outside the repository, not
   reference assets or generated build products committed to source.
+
+### R38f — physically curved closed-lip smile on the same face
+
+The primary observed 1.20 s frame shows an upward-curved closed-lip
+stroke accompanying closed eyes, rather than the small opening of the
+earlier combined eye-smile clip. The actual R38f asset adds an independent
+named `ClosedSmile` target; the earlier `Joy` / `Blink` mouth and eye
+states and all previous skeletal motion remain available.
+
+The fixed role profile `scratch/willow/profile/closed-smile-profile.json`
+defines one smooth mouth-local spatial deformation. Every existing mouth
+skin/cavity/rim/tooth position is mapped through the same coordinates, so
+shared material edges are exact. The x width increases 1.7×, the local
+aperture height factor is .35, the raised corner curve is 3.9 mm before the
+role head scaling, and the upper support transition ends below the
+existing orbit. The 92% signed-depth following uses the loaded closed
+anatomical seat's real projected surface, retaining the local depth of
+each existing physical mouth component. It is sampled on the already
+subdivided indexed geometry, not a painted lip or an independent mesh
+reconstruction; `tools/willow/sculpt-closed-smile.py` checks the same XY
+parameter map on the editable 810-point / 755-quad low cage. The final
+body/head/eye topology and previous base attributes remain untouched.
+Earlier independently rebuilt lip rings produced up to 110 true head/rim
+contacts; a shared XY-only map passed the mouth gate but introduced a
+visible facial shading band and small visible blue residual in the
+combined eye smile. Full-depth following subsequently exposed four
+actual head-self pairs at the endpoint. The final small margin corrects
+these in the actual GLB while preserving the cleaner appearance.
+
+- `npm run closed-smile:verify` freshly exports and imports the actual
+  standard GLB via ordinary Three.GLTFLoader: 208 skinned meshes, 198
+  bones, 10 actual clips. Four physical mouth components share
+  `ClosedSmile`, and the additional actual `Closed-lip smile` and
+  `Closed-lip eye smile` clips retain the old eight. At 1.50 s the new
+  combined clip activates all four physical mouth targets and all seven
+  previous Blink targets together, with Joy zero. The standalone preview
+  keeps Joy and ClosedSmile controls mutually exclusive; Blink remains
+  independently composable.
+- Nine ordinary smile weights and two combined Blink/ClosedSmile states
+  pass all ten within/cross physical mouth-component strict tests (whole
+  head at 0/.5/1, mouth ROI for intermediate samples). The head vs all
+  eighteen optical surfaces also has zero strict crossings at these
+  eleven actual samples. All 144 actual eye aperture boundary positions
+  are byte-exact in the new smile endpoint. Both skin/cavity seams remain
+  exactly coincident; minimum actual doubled triangle area
+  2.55737e-8 m². Width 17.464 → 29.688 mm; projected corner height relative
+  to the center 1.836 → 3.891 mm; median / maximum physical aperture
+  2.892 → 1.012 mm / 1.151 mm at full smile. This is visibly a narrow
+  curved closed-lip expression, not a claim of welded/zero-area lips.
+- The actual exported final asset SHA-256 is
+  1d04e99c6508077ecc2317ad14f55e6823a9e777d607a88a5f7b70036c4dafee
+  (16,603,996 bytes), rebuilt byte-identically. All 208 prior geometry,
+  normal, UV, index, skin and attribute arrays, previous named Joy and
+  Blink targets, and the previous eight actual clip sampler semantics
+  match R37e exactly, as checked by
+  `python tools/willow/compare-blink-baseline.py R37e.glb dist/willow-wardrobe.glb ClosedSmile`.
+  Full npm test, build, previous real Joy nine-weight checks and three
+  previous simultaneous Joy/moving-hair contacts pass. Only the
+  newly authored closed-lip smile was added. The gate is sampled, not
+  evidence of all possible simultaneous arbitrary morphs or a completely
+  intersection-free whole character.
+
+Private actual reference-versus-render and fixed multi-angle expression
+boards show the smile under the same model/camera conditions. The original
+reference is not a calibrated recovered camera. The fringe, hair tips,
+cheek silhouette and ear art still visibly differ from the source and
+remain independent subsequent geometry studies.

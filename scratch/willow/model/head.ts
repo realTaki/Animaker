@@ -40,8 +40,8 @@ function patch(name:string,nu:number,nv:number,fn:(u:number,v:number)=>T.Vector3
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setIndex(idx);g.computeVertexNormals();return mesh(name,g,color,basic);
 }
 export async function buildHeadStudy(level=2,optics=true){
- const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,expression=physicalExpressionHead(level),g=expression.geometry,skin=mesh('Explicit low polygon head',g,P.skin);root.add(skin,...expression.cavity);
  const closedSample=projectedSampler(neutralHead(level,false));
+ const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,expression=physicalExpressionHead(level,closedSample),g=expression.geometry,skin=mesh('Explicit low polygon head',g,P.skin);root.add(skin,...expression.cavity);
  const sample=projectedSampler(g),depth=(x:number,y:number)=>sample(x,y)??closedSample(x,y)??.07;
  const seat=(x:number,y:number)=>closedSample(x,y)??.07;
  const blinkSample=projectedSampler(expression.blink),blinkDepth=(x:number,y:number)=>blinkSample(x,y)??closedSample(x,y)??.07;
