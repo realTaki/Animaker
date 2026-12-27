@@ -10,21 +10,25 @@ Reusable briefs for delegating specific stages to an AI agent or image generator
 
 ## 2 · Audit and register references
 
-> Inspect the generated views for mirrored/repeated angles, direction reversals, scale drift, and occluded features. Estimate shared scale, origin, and view angles across frames, flag low-confidence or conflicting panels, and reserve held-out angles for evaluation before fitting.
+> Inspect the generated views for mirrored/repeated angles, direction reversals, scale drift, and occluded features. Estimate shared scale, origin, and view angles across frames, flag low-confidence or conflicting panels, and before fitting reserve whole held-out angle ranges with guard frames for evaluation.
 
 ## 3 · Semantic topology and coarse base
 
-> Plan low-poly edge flow on front, three-quarter, and profile views, marking openings (eye sockets, mouth), bends, and feature lines (brow, nose bridge, ear, jaw). Build an editable coarse cage with clean opening loops, verify proportions and wireframe in clay across views, and confirm whole-form silhouette before subdividing.
+> Plan low-poly edge flow on front, three-quarter, and profile views, marking openings (eye sockets, mouth), bends, and feature lines (brow, nose bridge, ear, jaw). Build an editable coarse cage with clean opening loops, verify proportions and wireframe in clay across views, and settle the overall silhouette in the [whole-form visual review](checkpoints.md#4-whole-form-visual-review) before subdividing.
 
 ## 4 · Iterative sculpt / optimization round
 
-> Adjust [target region] of the shared 3D surface; add local subdivision only where coarser topology cannot match the form. Render candidate and baseline under identical registered cameras, overlay reference outer silhouettes and visible interior features (eye rims, ear, lips, hair gaps) with a clear color legend, and report signed discrepancies (separating width error from center shift). Compare neutral clay separately from toon shading/ink.
+> Adjust [target region] of the shared 3D surface; add local subdivision where the coarser topology needs more resolution to match the form. Render candidate and baseline under identical registered cameras, overlay reference outer silhouettes and visible interior features (eye rims, ear, lips, hair gaps) with a clear color legend, and report signed discrepancies (separating width error from center shift). Compare neutral clay separately from toon shading/ink.
 
 ## 5 · Assembly, articulation, and export
 
-> Fit hair layers, optical parts, or removable accessories with clean roots and clearances; rig and test key motions (rest, half/full blink, jaw, smile, head turn). Export GLB, reload it in a standard viewer without custom shaders, and check held-out views, backface culling, UVs, weights, and collisions. Compare standard material vs. optional stylized shading separately.
+> Fit hair layers, optical parts, or removable accessories with clean roots and clearances; rig and test key motions (rest, half/full blink, jaw, smile, head turn). Export GLB, reload it in a standard viewer with custom shaders off, and check held-out views, backface culling, UVs, weights, and collisions. Compare standard material vs. optional stylized shading separately.
 
 ## Targeted briefs
+
+### Study a process clip
+
+> Review [process video] end to end. Note the extraction method, sampled ranges, and enlarged transition frames. At [frame/time], separate visible geometry from captions and hypotheses, and identify wipes, disappearing grid patches, camera changes, and occluded roots or contacts. Turn each uncertain claim into a test you can run on your own object. See the [Cube to Sorin study](cube-to-sorin.md) for a worked example.
 
 ### Face & eye topology refinement
 
@@ -32,11 +36,15 @@ Reusable briefs for delegating specific stages to an AI agent or image generator
 
 ### Layered hair (or feathers / overlapping plates)
 
-> Starting from the fitted bare head, build the scalp cap, inner underlayer, and outer fringe/side/rear locks with clear IDs and over/under ordering. Check root attachment, part gaps, twist continuity, tip convergence (single apex rather than degenerate zero-area rings), ear exposure, and nape spacing from front, profile, and rear views. Add highlights and ink last.
+> Starting from the fitted bare head, build the scalp cap, inner underlayer, and outer fringe/side/rear locks with clear IDs and over/under ordering. Check root attachment, part gaps, twist continuity, tip convergence (single apex rather than degenerate zero-area rings), ear exposure, and nape spacing from front, profile, and rear views. When the [flat-backed tapered lock](../../../base/neutral-study/tapered-lock.md) suits the design, budget `2 × positive stations × section edges` export triangles per lock for its closed single-tip topology, and confirm the count in the exported GLB. Add highlights and ink last.
 
 ### Body, garments, and props
 
 > Block trunk, limbs, hands, and feet with clean joint support loops; test key bends (elbow, knee, shoulder, finger curl/fist) before garment layering. Build garments over the accepted body with hem/cuff thickness and check clearances in raised-arm and crouch poses. For mechanical props, verify wall thickness, pivot alignment, and swept clearance across the full motion range.
+
+### Object with a moving cover
+
+> Preserve [mount planes, opening dimensions, pivot axis, and clearance]. Show the aperture and wall in section with the cover removed, and compare base, lid, and hardware alone and assembled. Sweep through [range] in both directions. Report the minimum gap, angle, and part IDs at closest approach, plus any intended stop contact. Verify the same pivot and visible inner contour after an independent reload. For a static item, use support and thickness checks instead.
 
 ### Lighting and delivery check
 

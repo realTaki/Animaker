@@ -1,6 +1,7 @@
 """Capture one trusted, baked Blender snapshot. See references/checkpoints.md."""
 import hashlib
 import json
+import shutil
 import sys
 from pathlib import Path
 
@@ -32,7 +33,9 @@ def main(out, overwrite=False):
     if not any(len(o.data.polygons) for o in meshes):
         raise ValueError("No mesh faces to capture")
 
-    out.mkdir(parents=True, exist_ok=overwrite)
+    if overwrite and out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
     r.engine = "CYCLES"
     scene.cycles.device = "CPU"
     scene.cycles.seed = 0

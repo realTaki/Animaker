@@ -9,7 +9,7 @@ Build an editable 3D asset that holds up across views. Animaker currently focuse
 
 **Tooling note:** This skill provides a concrete **template route** designed for general AI agents and non-expert 3D workflows (defaulting to static multiview AI images + CPU scripts, with optional 360° video or GPU priors). The repository includes Python, Three.js, and optional Blender helpers, but you are free to adapt these stages to any modeling engine or toolchain (Blender, Python/trimesh/Open3D, Three.js, Houdini, etc.) as long as the geometric checks and export quality hold.
 
-For a revision, keep verified work and restart at the earliest failing stage. See [prompt templates](references/prompt-templates.md), [stage checklists](references/checkpoints.md), [topology and deformation](references/topology-and-deformation.md), and the [research protocol](references/inverse-modeling-research.md).
+For a revision, keep verified work and restart at the earliest failing stage. See [prompt templates](references/prompt-templates.md), [stage checklists](references/checkpoints.md), [topology and deformation](references/topology-and-deformation.md), [source-camera calibration](references/rigid-source-calibration.md), and the [research protocol](references/inverse-modeling-research.md). The timecoded [Cube to Sorin study](references/cube-to-sorin.md) is a useful reference for choosing a construction order.
 
 ## 1. Turn the design into usable references
 
@@ -21,32 +21,36 @@ For a revision, keep verified work and restart at the earliest failing stage. Se
 ## 2. Register cameras and separate evaluation views
 
 - Establish explicit conventions upfront: units, handedness, forward/up axes, rest transform, and projection (orthographic vs. perspective).
-- Estimate shared scale, origin, and camera angles from stable visible features across views. Keep pixel aspect ratio and relative feature proportions fixed, and compare baseline vs. candidate under identical camera registration so shape changes are not confused with camera shifts.
-- Keep separate held-out angles (not used during fitting) whenever benchmarking or comparing algorithms; previously inspected angles remain useful as regression checks.
+- Estimate shared scale, origin, and camera angles from stable visible features across views. Keep pixel aspect ratio and relative feature proportions fixed, and compare baseline vs. candidate under identical camera registration so shape changes stay distinct from camera shifts.
+- Before fitting, set aside whole contiguous angle ranges with guard bands on either side. These reserved views give an honest check of how well the shared shape generalizes. Previously inspected angles remain useful as regression checks.
 
 ## 3. Author an editable semantic base
 
-- Decide target complexity from the quality–cost frontier rather than an arbitrary triangle ceiling, distinguishing authoring polygons (quads/control cages) from exported triangles.
+- Choose target complexity from the quality–cost frontier, distinguishing authoring polygons (quads/control cages) from exported triangles. See [triangle complexity and density](references/checkpoints.md#3-triangle-complexity-and-density) for how to count them.
 - Plan semantic edge flow before detailing: physical openings (eye sockets, mouth), feature boundaries (brow, nose bridge, jaw, ear attachment), and deformation loops. Place poles away from eyelid folds, mouth corners, and critical silhouettes.
 - For characters, build and verify the **bare head** before adding major hair masses. Inspect the actual wireframe, cross-sections, and a coarse turnaround before subdividing. See [topology and deformation](references/topology-and-deformation.md) for socket cutting, ocular depth, and layered hair construction.
-- Keep coarse cages, refined surfaces, individual layers, and posed states modular so later edits do not force a full rebuild.
+- Keep coarse cages, refined surfaces, individual layers, and posed states modular so later edits stay local.
+- At each stage, save the visible-edge wireframe, neutral shading, and current material from the same cameras. In Blender, the [capture helper](scripts/capture_checkpoint.py) renders this set from a baked snapshot ([usage notes](references/checkpoints.md#optional-blender-snapshot-helper)).
 
 ## 4. Iterate in testable rounds
 
-- **Whole-form before fine detail**: Verify overall head proportions (cranium, cheek/jaw/neck, brow/eye recess, nose–lip–chin profile, ear placement) first, then major hair silhouette and layering (cap -> underlayer -> outer fringe/side/rear masses), and add small locks, pigment, and ink last.
+- **Whole-form before fine detail**: Use the [whole-form visual review](references/checkpoints.md#4-whole-form-visual-review) to verify overall head proportions (cranium, cheek/jaw/neck, brow/eye recess, nose–lip–chin profile, ear placement) first, then major hair silhouette and layering (cap -> underlayer -> outer fringe/side/rear masses), and add small locks, pigment, and ink last.
 - Compare candidate and baseline at identical registered cameras. Overlay reference outer contours and visible interior lines (eye rims, ear, lips, hair gaps) onto the actual mesh projection:
   - Distinguish **width error** (`dR - dL`) from **center shift** (`(dR + dL) / 2`) — a uniform shift usually indicates camera registration offset rather than shape error.
-  - Exclude occluded/unknown regions from foreground/background mismatch so hidden surfaces are not carved away.
-  - Compare neutral clay geometry separately from toon shading, shadow ramps, and ink outlines so lighting tricks do not hide 3D flaws.
+  - Score foreground/background mismatch on observable pixels only, and leave occluded or unknown regions out so hidden surfaces keep their shape.
+  - Compare neutral clay geometry separately from toon shading, shadow ramps, and ink outlines, so 3D flaws stay visible.
 - Use residuals across views to edit **one shared stationary 3D surface** rather than per-view hacks.
 - When editing high-detail geometry through a coarse cage, preserve fine residuals (e.g., via `base/neutral-study/cage-edit-propagation.mjs` or equivalent subdivision delta transfer) and recheck attachments and intersections.
+- Store the actual exported relative morph arrays as they are. Summing endpoints and rounding the result can lose their original precision.
+- When connectivity changes, create a new topology version and remap the rig and bindings onto it.
 
 ## 5. Assemble, articulate, shade, and export
 
 - Seat eyeballs, eyelids, brows, and hair roots cleanly. Test rest, half-blink, full-blink, jaw open, and key expressions/head turns for light leaks, clipping, and reversed normals.
 - Keep neutral geometry, base color, contact shading, stylized face-shadow maps, rim lighting, and ink outlines independently toggleable so geometry errors stay easy to isolate.
 - Test unseen intermediate angles and full rotation in both directions to catch popping, backface artifacts, or abrupt occlusion of the far eye.
-- **Export verification**: Reload the exported GLB in an independent standard viewer/loader (without custom project shaders) to check transforms, axes, units, material slots, UVs, normals, skin weights, and animations.
+- For delivery, once form and rig are approved, you can trim permanently covered faces on the delivery model. Keep the complete editable authoring geometry and wardrobe variants, and use coverage masks or switchable parts where visibility changes.
+- **Export verification**: Reload the exported GLB in an independent standard viewer/loader (with custom project shaders off) to check transforms, axes, units, material slots, UVs, normals, skin weights, and animations.
 
 ## Shared repository operators & QA
 

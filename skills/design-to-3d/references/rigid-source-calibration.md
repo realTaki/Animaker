@@ -8,8 +8,9 @@ For unsupervised 8-view sheet auditing (flip detection + leave-one-view-out visu
 
 - Record basic conventions: handedness, scale, image origin, projection (orthographic vs. perspective), and nominal yaw order.
 - Check for coverage gaps, direction reversals, duplicate sides, and apparent expression/hair changes before fitting.
-- **Anti-pitfall**: Silhouette extrema are moving tangent points, not fixed 3D landmarks. Track rigid interior anatomical features (eyebrow terminals, nose tip/ink, lip corners, ear cartilage marks) using forward/backward checks, and drop tracks that drift onto outer silhouettes or across occlusions. Deduplicate clustered tracks on the same small feature so one ear does not dominate the solve.
+- **Landmark choice**: Silhouette extrema are moving tangent points. Prefer fixed interior features as landmarks. Track rigid interior anatomical features (eyebrow terminals, nose tip/ink, lip corners, ear cartilage marks) using forward/backward checks, and drop tracks that drift onto outer silhouettes or across occlusions. Deduplicate clustered tracks on the same small feature so each feature counts once in the solve.
 - Mark occluded features and hidden regions as unknown rather than forcing background/boundary penalties.
+- **Plan the split before fitting**: Choose spaced training angle bins, reserve whole contiguous angle bands with guard angles, and hold out a separate marker class or cluster. An excluded marker can still use its own training-view observations to estimate its 3D location while staying independent of the camera fit.
 
 ## 2. Compact orthographic orbit model
 
@@ -22,20 +23,30 @@ where `Pi` projects to 2D image coordinates, `X_j` is the shared 3D rest positio
 Useful nested candidates to compare:
 1. Nominal / existing yaw with fixed upright axis.
 2. Small, smooth periodic yaw correction with bounded sparse phase controls.
-3. Optional single constant axis tilt `Q` (avoiding unconstrained per-frame roll/pitch that overfits noise).
+3. Optional single constant axis tilt `Q`. A shared tilt is more stable than per-frame roll/pitch, which tends to fit noise.
 
 Use variable projection (solve `X_j` by weighted linear least squares inside the outer camera solve) with robust residuals, balanced per-region weights, and held-out views + excluded landmark classes for validation. Check conditioning and region diversity—a well-conditioned cluster on a single ear still leaves overall head pose poorly constrained.
 
+Report source-marker reprojection separately for:
+- camera-fitting markers at the held angle views;
+- excluded marker tracks at those same views, reconstructed from their training observations under the candidate camera;
+- each body region, alongside the pooled error.
+
 ## 3. Independent silhouette consistency check
 
-Before updating a role's shared camera registration, check whether the candidate cameras also improve (or preserve) geometry-free silhouette consistency on held-out views:
+Before updating a role's shared camera registration, check whether the candidate cameras also improve (or preserve) geometry-free silhouette consistency on held-out views. Evaluate with source silhouette masks kept separate from the camera-selection step, and apply the same mask extraction, known/unknown regions, unit scale, view list, and reconstruction settings to every candidate:
 
 - For an upright orthographic orbit, each occupied mask row defines a horizontal slab `l_i(y) <= n_i · (x, z) <= r_i(y)`. Intersect training half-planes per height row (omitting unknown/occluded rows) and project the resulting convex support polygon into held views. (Use a general visual hull when pitch or perspective is present.)
 - Compare left/right signed boundary errors and worst views across macro-regions.
-- **Why both checks matter**: In `Q1/e1` (Pilot turnaround), a smooth yaw correction improved held landmark reprojection yet degraded held silhouette support across every macro-region (`3.358 -> 4.370 px`), catching a misleading camera shift before it corrupted the 3D fit.
+- A visual hull constrains occupancy. Concave eye, mouth, and ear geometry benefits from additional observations.
+
+**Decision rule**: Accept a candidate calibration when it improves held excluded-marker error and preserves or improves independently held silhouette consistency across the important regions. When the two checks disagree, keep the prior camera and record the negative evidence. Setting the thresholds before the comparison keeps this decision consistent.
+
+- **Why both checks matter**: In `Q1/e1` (Pilot turnaround), a smooth yaw correction improved held landmark reprojection yet degraded held silhouette support across every macro-region (`3.358 -> 4.370 px`), catching a misleading camera shift before it corrupted the 3D fit. The corrected angles were set aside. Adding a shared tilt brought no further gain in held marker accuracy.
 
 ## 4. Sensitivity and missing-view diagnostics
 
 - Perturbing a single view's yaw against the fixed training visual hull gives a quick local sensitivity measure (pixels of contour shift per degree).
+- Remaining silhouette residuals can come from inaccurate masks, camera registration, source inconsistency, or a restrictive occupancy model. Sort out which of these is responsible before treating the residual as non-rigid shape.
 - If a rear oblique view only shows an ear with no other landmarks, treat its angle as low-confidence or add a clearer reference view rather than overfitting the same noisy clip.
 - For near-repeated front poses at the start and end of a loop, short-baseline direct patch matching helps distinguish accumulated tracking drift from genuine start/end inconsistency.
