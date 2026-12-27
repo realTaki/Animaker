@@ -13,6 +13,7 @@ import {willow} from '../profile/wardrobe';
 import {physicalExpressionHead,attachBlink} from './expression';
 import {willowMandibularInk,willowNeckTone} from './jaw-rim';
 import eyeStyle from '../profile/eye-style-profile.json';
+import {attachCalmGaze} from './calm-gaze';
 
 const TAU=Math.PI*2;
 const material=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
@@ -144,5 +145,6 @@ export async function buildHeadStudy(level=2,optics=true){
    attachBlink(brow.geometry,closedBrow.geometry);root.add(brow);closedBrow.geometry.dispose();(closedBrow.material as T.Material).dispose();
  }
  root.add(surfaceStroke('Tiny nose shade',[[.001,1.543,.0002],[.002,1.5426,.0004],[.0018,1.5414,.0004],[.001,1.541,.0002]],depth,0xc59a86,.00065,20));
+ attachCalmGaze(root);
  return root;
 }

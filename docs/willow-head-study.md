@@ -607,3 +607,69 @@ closed-smile / 9 joyful-mouth / 3 coupled moving-mouth, and 9 morph / 8
 posed jaw gates are also re-executed successfully, including the physical
 hair/eye/mouth joint poses. The asset and actual pose manifests plus 15
 report hashes are bound in the private R43b final receipt.
+
+### R44b — a separate calm-gaze physical expression, not a new default eye
+
+Reviewing the real original film across 25 sampled instants shows materially
+different eyes: neutral or relaxed at 0.1, 4.5, 5.5 s; tilted soft smile at
+9.0 s; wide-open joyful expression at 7 and 11 s. A single fixed eye
+aperture cannot be inferred from those different expressions. A 60-degree
+comparison had also been misleading: the same R43b asset's independently
+fit approximate orthographic cameras for 0.1, 5.5 and 9.0 s have yaw
+approximately 18, -4.4 and -10.7 degrees. These are pose registrations of
+a hand-drawn source, not true camera extrinsics. The 9.0 s close view has
+much larger anchor residuals (13.12 px fit, 11.16 px held-out); do not
+reshape the base head on that estimate.
+
+Keep all 215 old meshes' base attributes/materials and old morph delta
+values, named joints/inverse binds and node transforms exactly. The ten
+old animation clips retain semantic weights/tracks (new glTF morph-vector
+columns are zero). Add one named physically deforming CalmGaze endpoint to
+the skin and eighteen optical parts, using a local map on an intermediate
+physical lid state: less high, slightly narrower and a flatter upper arc.
+All maps use fixed rest coordinates, not viewing angles. The actual
+standard GLTFLoader has two new clips, Calm gaze and Calm closed-lip smile.
+The preview offers Calm gaze independently; it can combine with ClosedSmile
+but not simultaneously with the previously separate Blink or Joy morph.
+The previous fully open and Joy images remain exactly the same; actual
+front and 35-degree Joyful smile renders were PNG-byte-identical to R43b.
+
+Use the numeric source-only observations in
+`scratch/willow/profile/calm-view-observations.json`.
+`tools/willow/fit-calm-views.py` accepts the frozen previous GLB, observation
+profile and output JSON, with source images deliberately external. Fit
+anchors are distinct from held-out ear labels and source jaw silhouette
+rows. Do not refit the camera for comparison candidates. Use
+`tools/web/head-asset-viewer.ts`'s actual `captureRegistered` mode for
+normal/illustrated/ID render under the same fitted camera. The raw asset
+digest and exact image receipts permit `tools/willow/measure-calm-views.py`
+to verify the actual visible fill and independent jaw measurements.
+
+R44b actual GLB SHA-256
+`19aa81c7fd5c57d7daa5cb96468e6781fec500f68c6b8cc7a76ba6c2fbd302ec`.
+Visible eye width/height mean absolute error (approximate source boxes,
+in normalized 644×804 source-frame pixels) compared to the previous
+actual partial-blink pose:
+0.1s 1.778→1.118; 5.5s 1.250→1.450; 9.0s 6.981→7.235.
+A fourth held-out 4.5s source view, outside shape-parameter selection,
+2.074→1.421. Prior fully open poses are retained, not replaced.
+A small camera sensitivity at 0.1s (yaw 15.6,17.2,18.3) shows improvement
+0.625–0.660 px on each; at 5.5s (-8,-4.4,0) shows a small regression
+0.033–0.300 px on each. The central actual visible upper fill edge fits
+a line more closely in the candidates, consistent with the relaxed lid
+style, but sizing is not universally better. Held-out lower jaw contours
+are unchanged under this expression; the remaining face and hair
+mismatch is not hidden.
+
+All eleven sampled CalmGaze/ClosedSmile eye states have zero strict
+head-region self, head-vs-optics and optical pair/self crossings. At full
+calm the two actual eye apertures change median opening 40.52→26.25 mm
+and width 48.24→43.41 mm (not a collapsing slit). The 72 original mouth
+and 128 neck boundary vertices have zero CalmGaze delta, their positions
+remain exact compared to the same ClosedSmile-only weight in three
+tested combinations; the actual mouth partitions/jaw line/head crossing
+checks are zero. Seven old/new expression configurations are verified
+against the actual 20 physical hair volumes with zero specified visible
+face/eye/mouth strict crossings. These do not pronounce the entire hair
+layering free of contact. See `npm run calm:verify` and
+`tools/willow/compare-calm-baseline.py` for actual regression.

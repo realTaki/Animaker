@@ -30,6 +30,6 @@ def run(w):
    n=len(cross_exact(x,f,y,g,selected_a=ix,selected_b=iy))
    if n:out[a+' | '+b]=n
  r={'weights':w,'strictVisibleFaceEyeMouthPairs':out};print(json.dumps(r),flush=True);return r
-with ThreadPoolExecutor(max_workers=2)as pool:rows=list(pool.map(run,[{}, {'Joy':1}, {'Blink':1,'ClosedSmile':1}]))
+with ThreadPoolExecutor(max_workers=2)as pool:rows=list(pool.map(run,[{}, {'Joy':1}, {'Blink':1,'ClosedSmile':1},{'CalmGaze':.5},{'CalmGaze':1},{'CalmGaze':.5,'ClosedSmile':.5},{'CalmGaze':1,'ClosedSmile':1}]))
 Path(sys.argv[2]).write_text(json.dumps(rows,indent=2)+'\n')
 assert not any(r['strictVisibleFaceEyeMouthPairs']for r in rows)
