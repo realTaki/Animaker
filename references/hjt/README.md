@@ -140,5 +140,6 @@ belongs in this directory.
 - [Independent thin optical patch](optical-patch-experiments.md)
 - [Curved upper-eyelid crease](crease-experiment.md)
 - [Negative iris-base fit and visibility limitation](iris-negative-experiment.md)
+- [Interior marker ablation: improved depth, but still missing rear surface](iris-observability-followup.md)
 
 These are aggregate observations only; all private source meshes, actual renders and fitted role-specific parameters remain outside Git.

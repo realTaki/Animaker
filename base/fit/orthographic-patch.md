@@ -99,3 +99,6 @@ clearance, off-plane rotations and expressions all need independent tests.
 nonplanar strip against a held yaw, planes versus curve, explicit gap
 hypothesis, invalid gaps/bands/station counts. Use enough stations for the
 observed curvature and quality; the default is not a global triangle cap.
+
+For related controlled experiments on missing interior depth, rear visibility,
+and feature identity, see [surface observability](orthographic-observability.md).
