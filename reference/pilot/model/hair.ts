@@ -1,3 +1,4 @@
+import {stationaryTranslation} from '../../../base/model/stationary-translation';
 import {ribbonDepthShell} from '../../../base/model/ribbon-depth-shell';
 import form from "../profile/pilot-form.json";
 import headCage from "../profile/pilot-neutral-quads.json";
@@ -249,6 +250,16 @@ function webDrop(x:number,y:number):number {
     const [root,tip]=forkWeb.anchorYpx;
     return -BUST*delta*smoothstep(root,yc,py)*(1-smoothstep(yc,tip,py));
 }
+// The artist's unequal brush tips frame the eyes, unlike the height of the
+// undressed centre-line handles from the auxiliary video. Retarget the finished
+// rest shape (including each underside and rim), not UVs or a view-time pose.
+const brushRest=new Map(form.hair.forelockBrushRest.map(b=>{
+    const [high,low]=b.axialTopBottomMm,[left,right]=b.lateralStartEndMm;
+    if(!(low<high&&left<right&&b.rootSideFraction>=0&&b.rootSideFraction<=1&&b.dropMm>=0))
+        throw Error('Invalid authored brush section');
+    return [b.leafId,stationaryTranslation({axis:1,distance:-.001*b.dropMm,derivativeStep:.00005,
+        weight:(x,y)=>smoothstep(high,low,y*1000)*mix(b.rootSideFraction,1,smoothstep(left,right,1000*x))})] as const;
+}));
 const fringeShell=ribbonDepthShell(new Vector3(0,0,1));
 
 /** Gives a strand its body and hangs it on the bones. */
@@ -309,6 +320,9 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                     const eps=.00004,dx=(webDrop(p.x+eps,p.y)-webDrop(p.x-eps,p.y))/(2*eps),dy=(webDrop(p.x,p.y+eps)-webDrop(p.x,p.y-eps))/(2*eps);
                     r.y+=webDrop(p.x,p.y)/HEAD;
                     const yy=nor.y/(1+dy);nor.set(nor.x-dx*yy,yy,nor.z).normalize();
+                    const sculpt=brushRest.get(o.guideId??0);
+                    if(sculpt){const [P,N]=sculpt.frame(r.x,r.y,r.z,nor.x,nor.y,nor.z);r.set(...P);nor.set(...N);}
+
                 }
                 if(o.kind===SIDE){
                     // The anterior curtain sweeps in front of the concha;
