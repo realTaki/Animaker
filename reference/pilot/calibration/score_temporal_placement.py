@@ -131,16 +131,20 @@ def main():
     parser.add_argument('right_render', type=Path)
     parser.add_argument('left_render', type=Path)
     parser.add_argument('--aux-film', type=Path, help='4fps auxiliary Pilot turntable frame folder')
+    # Expose scale for historical exports (321/391) vs the current calibrated
+    # camera (322/382); never silently refit each rendered angle separately.
+    parser.add_argument('--author-head', type=float, default=322.)
+    parser.add_argument('--model-head', type=float, default=382.)
     args = parser.parse_args()
     with Image.open(args.author_sheet) as im:
         if im.size != (2000, 1125):
             raise ValueError('Expected the uncropped authored Pilot character sheet')
-        out = {'primary-author': quantify(im.crop((535, 177, 1020, 840)), 321)}
+        out = {'primary-author': quantify(im.crop((535, 177, 1020, 840)), args.author_head)}
     for key, path, mirror in [('model-right', args.right_render, False), ('model-left', args.left_render, True)]:
         with Image.open(path) as im:
             if im.size != (480, 520):
                 raise ValueError('Expected fixed 480×520 model camera')
-            out[key] = quantify(im, 391, mirror)
+            out[key] = quantify(im, args.model_head, mirror)
         out[key]['visibleLockVsAuthor'] = compare_lock_curves(out['primary-author']['visibleLockRows'],
                                                               out[key]['visibleLockRows'])
     if args.aux_film:

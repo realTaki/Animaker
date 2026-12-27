@@ -322,6 +322,23 @@ function build(rig: Rig, to: Sculpt, o: Strand): void {
                     // falls forward by the cheek. Both limits are part of this
                     // physical strand, not a separate patch stuck on the ear.
                     r.z+=ribbonDepthOffset(o.frontLock ? st.frontLockRimDepthMm : st.lockRimDepthMm,(r.y-LIFT-e.center[1])*1000,c);
+                    if(o.frontLock) {
+                        // Rotate the upper margin around the actual temple; the
+                        // lower free border turns inward only where the final
+                        // skin section has room. Negative X offsets at the crest
+                        // would instead drive the strip beneath the cheek.
+                        const Y=(r.y-LIFT-e.center[1])*1000, rows=st.frontLockWrapXMm, sign=Math.sign(r.x);
+                        // Only the posterior margin turns back toward the helix. The
+                        // front lip keeps its measured clearance over the cheek.
+                        const off=(h:number,w:number)=>ribbonDepthOffset(rows,h,w)+.001*table(st.frontLockEarReturnMm,h,1)*smoothstep(-.48,.92,w);
+                        const dx=off(Y,c),dy=(off(Y+.1,c)-off(Y-.1,c))*5000;
+                        const dc=(off(Y,c+.002)-off(Y,c-.002))*250;
+                        const grad=side[q].clone().multiplyScalar(HEAD*dc/Math.max(half[j],.001));grad.y+=dy;grad.multiplyScalar(sign);
+                        const det=1+grad.x;
+                        if(det<.35)throw Error('Front lock wraps over its own cross-section');
+                        nor.addScaledVector(grad,-nor.x/det).normalize();
+                        r.x+=sign*dx;
+                    }
                 }
                 if(o.kind===CAP || o.kind===CURTAIN){
                     // The roots grow behind the pinna. Recess this *mesh*, rather
