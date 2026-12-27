@@ -7,7 +7,7 @@ A **Q** is a substantive falsifiable research question. An **e** is a formal con
 | Question | Focus | Current status |
 |---|---|---|
 | [Q1](Q1/README.md) | Camera/pose/reference viewing geometry and bidirectional coarse-3D reprojection | e1 complete, including false acceptance; e2 independently verified limited replication with trade-off |
-| [Q2](Q2/README.md) | Recoverable semantically editable 3D head geometry | e1 mixed/rejected whole-shape baselines; e2 scoped thin-component positives; e3 iris rejection; e4 original synthetic identifiability test under review |
+| [Q2](Q2/README.md) | Recoverable semantically editable 3D head geometry | e1 mixed/rejected whole-shape baselines; e2 scoped thin-component positives; e3 iris rejection; e4 independently verified scoped synthetic identifiability result |
 | [Q3](Q3/README.md) | Hair geometry, topology and joint layer constraints | e1 scoped row-fit success, branch rejected; e2 radial-domain rejection; e3 independently verified scoped synthetic clearance pass |
 | [Q4](Q4/README.md) | End-to-end quality, editability and efficiency on separate concepts | Planned; no final controlled benchmark yet |
 | [Q5](Q5/README.md) | Local semantic detail inconsistency, chirality, count/topology and visibility | e1 initial controlled negative, pending independent review (original frozen label Q1/e3) |

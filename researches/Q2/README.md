@@ -9,4 +9,4 @@
 - [e1](e1/README.md): hull and semantic-chart observability/complexity baseline — mixed, whole reconstruction rejected.
 - [e2](e2/README.md): independent thin optical star and curved crease — scoped controlled positives.
 - [e3](e3/README.md): iris outline, interior marker and multi-axis domain ablations — full component rejected.
-- [e4](e4/README.md): original fixed-camera coefficient identifiability — initial controlled result, pending independent review.
+- [e4](e4/README.md): original fixed-camera coefficient identifiability — independently verified controlled synthetic result.
