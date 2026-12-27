@@ -1,2 +1,29 @@
 # Animaker
-Reusable procedural character modelling, multi-view reconstruction and fitting
+
+Private procedural 3D anime character modelling and multi-view fitting library.
+
+## Canonical workflow
+
+1. From the character design, prefer a controlled 360-degree reference video. Otherwise collect at least eight distinct views around the character. Include useful close-ups. Record provenance or external source paths, source hashes, frame/time selection, camera, pose and scale metadata. Raw private/copyrighted references stay outside Git.
+2. Calibrate camera and pose before measuring. Start with the neutral fully 3D bare head and bare body, then add hair, clothing and expressive components separately. Compare the reference against actual rendered geometry from matching cameras; overlay silhouettes, visible feature outlines and occlusion.
+3. Begin with a low-polygon controllable cage and progressively refine/sculpt. Freeze stable vertex correspondence, triangle winding, UVs and skin weights once topology is accepted. A vertex count match is not correspondence. Intentional remeshing creates a new version with fresh correspondence validation.
+4. Iterate across registered views, retain held-out angles, and render continuous turns. Accept improvements in geometry only after unseen views and motion confirm the fit. Keep optional stylized drawing separate from the physical neutral geometry.
+5. Use shared shape, rig, material, weight and cloth functions for subsequent characters. Layer hair, garments and other components on the neutral model. Check layered fit and collisions under motion. Record role parameters, exact source identifiers and runnable evidence; do not hard-code a reference character's dimensions or artwork into base.
+
+## Layout
+- base/: reusable geometry, rig, drawing and materials, motion, fitting, runtime and QA. No role imports/assets.
+- reference/: independent calibration roles and measured profiles.
+- scratch/: independent new characters, with analogous model/profile/pose/cloth/motion/preview layout.
+- tools/: offline build and verification.
+
+Main is role-independent. Branches pilot, willow and manju retain separate accepted development snapshots. Transitional overlapping neutral-study helpers will be consolidated only after verifying reuse.
+
+## Test
+
+Node 20+ and Python 3: npm ci; npm test. The base graph must resolve without a role, and four asset-free topology regression fixtures must pass. For two neutral-rest GLB exports:
+    python base/qa/topology_gate.py OLD.glb NEW.glb --node Face --keep JOINTS_0 --keep WEIGHTS_0
+When stable UVs are frozen also use --keep TEXCOORD_0. The gate checks decoded indices and selected attributes, rather than vertex counts.
+
+## Origin
+
+Original upstream project: Andrew DiZenzo's [anime-pilot](https://github.com/andrewtdiz/anime-pilot), MIT; LICENSE retained. Base from accepted Pilot 6a98a361bf20509a19c96150eb280b2be99cb9fe, independently tested garment and neutral-study methods, and the generic topology QA. Raw reference media, private credentials, caches and generated model artifacts are not in this repository. Each role carries source commit and tree provenance in MIGRATION.md.

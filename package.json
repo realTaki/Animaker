@@ -1,0 +1,21 @@
+{
+  "name": "animaker",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "check:base": "node tools/web/check-layout.mjs",
+    "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
+    "test": "npm run check:base && npm run check:topology"
+  },
+  "dependencies": {
+    "three": "0.179.1",
+    "three-bvh-csg": "0.0.19"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
