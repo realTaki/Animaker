@@ -830,3 +830,98 @@ node tools/manju/build-morph-readback.mjs
 python tools/manju/capture-portable-hair.py /private/r75-portable/semantic-rig.glb /private/r75-turntable --steps 12 --still-only
 python tools/manju/capture-morph-readback.py /private/r75-portable/semantic-rig.glb /private/r75-morph-view
 ```
+
+## Fixed lower splayed fringe taper and centerline (R76)
+
+The real physical hair-ID render in R75 identifies the conspicuous bulbous
+strand next to the eyebrow as **hair_35 / splayed far fringe**, rather than
+an eye geometry problem. Inspect actual indexed section rings 29–36. Their
+largest transverse radius was .05149, .03436, .03890, .04642, .04882,
+.03397, .03611, .000396 H: a clear secondary enlargement immediately above
+the tip in a strand that ought to taper. Hold the actual ring center and
+minor cross-sectional direction while changing only the major axis width
+at six lower rings; derive the axis by covariance power iteration of the
+actual physical section vertices. A 0.8 power taper created 21 new strict
+hair-layer intersections and is rejected. Both linear and 1.25 power
+candidate shapes are actually collision-free in the changed faces, but the
+linear candidate's true registered lower-front dark mismatch improved only
+24,782→24,634 fit and regressed 11,945→11,964 held. The more natural tapered
+shape alone is not selected simply by the fit score.
+
+Perform one further bounded measurement using the **actual** linear
+candidate's lower visible strand ID and source dark-mask mismatch. Estimate
+an object-space tip direction from the six fit views only (actual inverse
+mask-warp approximation; not the final geometry). In that proxy, the
+fixed direction [−.030,−.013,+.030] H improves 3,794→3,113.7543 fit and
+2,070→1,661.5357 held. Apply that one measured fixed 3D displacement with
+smooth lower-ring fade, moving the actual last ring and tip cap together.
+No output pixels, cameras, or reference masks determine the actual shape
+at runtime. Stop the single-strand study at this selected `shifted` result.
+
+Only 97 real POSITION rows on one physical solid change against R75,
+204 affected triangles, maximum displacement .05752954 H. All original
+indices and actual physical UV/color arrays, the first 29 complete
+12-point section rings and root cap, 72 other physical solids and their
+attachment geometry remain exact. The twelve points of the last ring and
+the actual tip cap do **move** with the specified rigid fixed terminal
+translation (actual cap delta [−.030,−.01300001,+.030] H). The true revised
+major radii become .05149, .04414, .03678, .02942, .02207, .01471, .01115,
+.000396 H, strictly monotonic. The actual selected solid has minimum triangle
+area 2.15989e−8 H², minimum corresponding old/new normal dot .411679,
+zero flipped/degenerate and self-intersecting triangles in the strict gate.
+The same 204 affected real assembly faces against all 116,988 actual
+triangles have zero strict contacts both before and after, without hiding
+hair layers; therefore existing exact head/garment and unchanged layer
+contact tuples remain untouched. Author and independent QA re-read the real
+R76 GLB and actual head weights; all nine samples (neutral, four end weights,
+partial, blink/mouth mixed and combined) have zero changed-face crossings
+against the complete real head. The separately scoped existing whole-hair
+anterior guard also passes all nine. Do not extrapolate to untested dynamic
+cloth, continuous poses, coplanar, tangency, or all-layer clearance.
+
+The actual registered browser vertex/index receipt is 74 meshes/
+1,400,619 B, SHA256 25045096010266550861a4c890474b59fa2e89ad7f6c180f50a9e241d022f7d4;
+true before/after images use the identical nine already accepted source
+cameras and shared rigid calibration. Actual fixed-render dark mismatch
+x100..419,y175..294 improves 24,782→23,890 fit (3.60%) and
+11,945→11,674 held (2.27%). Seven of nine improve, with two explicit side
+regressions: frame 192 2,259→2,313 and held frame 198 3,884→3,943. The original
+and true candidate images show the repeated swelling on the near eyebrow
+strand becomes a smooth sharp taper, visually closer on the frontal and
+oblique views. It is still sharper than the source's naturally curved
+strand and the side coverage is not matched; the entire character is not
+accepted on these local results alone.
+
+The actual standard exported GLB is 8,400,332 B, SHA256
+1d93b1eb1ab0e6019cf94902986872b65090f513df42a67d13d2fb21c7598850. Independent
+binary readback finds only six changed attributes of the 1,195 old exact
+attribute keys: hair_35 POSITION/NORMAL and actual derived outline033 and
+stroke034 POSITION/NORMAL. The other 1,189, all 73 physical indices, UV and
+COLOR_0, head/ear/eye/mouth/jaw shapes, actual 13 garments, labels and 56
+actual animation channels/streams and node transforms remain exact.
+The two changed derived shapes are truly attached to the actual physical
+parent within .002500042 H (outline, 446 V/888 tri) and .001305466 H (ink,
+46 V/44 tri), exactly the old maximum, with zero strict self before/after
+and zero points over .005 H. Glint035 attrs remain entirely exact, including
+its already documented 16 strict nonadjacent decoration intersections;
+these are neither repaired here nor included in solid clearance claims.
+Actual independent stock GLTFLoader renders at 0/40/75 neutral and actual
+near-blink are inspected and preserve the established facial operation.
+No entire-turntable duplicate is necessary for this localized unchanged
+-topology milestone.
+
+```sh
+# Reproduce the measured linear-stage and selected fixed direction.
+node tools/manju/check-layered-hair.mjs /private/r76-linear-audit --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=linear --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --cheek-fit --jaw-fit
+STUDY_FRINGE=observed67 STUDY_FRINGE_FLOW=groom-safe STUDY_CROWN_FORM=observed75 STUDY_FRINGE_TAPER=linear STUDY_INK=1 STUDY_APERTURE=1 STUDY_FACETED=1 STUDY_CHEEK=1 STUDY_JAW=1 STUDY_NECK_TONE=short STUDY_JAW_INK=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r76-linear-view --expected-audit /private/r76-linear-audit --variant observed67
+python tools/manju/fit-fringe-tip.py /private/hair-cameras.json /private/r76-linear-audit /private/r76-linear-view /private/r75-view /private/r76-tip-direction.json
+node tools/manju/check-layered-hair.mjs /private/r76-audit --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=shifted --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --cheek-fit --jaw-fit
+node tools/manju/export-semantic-morph.mjs /private/r76-portable --ear-retopo --face-balanced --eye-sculpt --eye-faceted --eye-ink --ear-lobe=rim --ear-ink-topology --layered-hair --fringe=observed67 --fringe-flow=groom-safe --crown-form=observed75 --fringe-taper=shifted --cheek-fit --jaw-fit --neck-tone=short --jaw-ink
+python tools/manju/check-observed-portable.py /private/r76-portable/semantic-rig.glb /private/r76-audit /private/r76-portable/portable-exact.json
+python tools/manju/check-fringe-taper.py /private/r75-audit /private/r76-audit /private/r75-portable/semantic-rig.glb /private/r76-portable/semantic-rig.glb /private/r76-portable/fringe-taper-full-check.json
+python tools/manju/check-hair-front-poses.py /private/r76-portable/semantic-rig.glb /private/r76-audit/mesh-audit-input.json /private/r76-portable/front-poses.json
+STUDY_FRINGE=observed67 STUDY_FRINGE_FLOW=groom-safe STUDY_CROWN_FORM=observed75 STUDY_FRINGE_TAPER=shifted STUDY_INK=1 STUDY_APERTURE=1 STUDY_FACETED=1 STUDY_CHEEK=1 STUDY_JAW=1 STUDY_NECK_TONE=short STUDY_JAW_INK=1 STUDY_EAR=rim STUDY_EAR_INK=topology node tools/manju/build-hair-calibrated.mjs
+python tools/manju/capture-hair-calibrated.py /private/hair.mp4 /private/hair-cameras.json /private/r76-view --expected-audit /private/r76-audit --variant observed67
+python tools/manju/measure-fringe-form.py /private/hair-cameras.json /private/r75-view /private/r76-view
+```
