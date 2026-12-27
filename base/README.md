@@ -18,3 +18,5 @@ The base must have no imports into `reference` or `scratch`. The common module g
 - **toon-program**: the original vertex-color material/shadow, paint and skinning pipeline, with typed tint palettes, role-supplied decoration, optional deformation and diagnostic hooks.
 - **illustration**: role-independent soft cel fill and post-process pen contour; the role supplies its shadow tint.
 - **contact-shade**: the original cloth/skin proximity bake with configurable radius, sampling, smoothing and portable no-Clay host.
+
+- **explicit neutral-study surface**: Manju's real Catmull–Clark quad refinement, open boundaries and explicit position/topology separation, plus fixed anatomical-axis surface projection. Reused without changes by Willow's two genuine eye openings and optical seating. Neither API consumes a role or camera.

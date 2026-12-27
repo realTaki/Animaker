@@ -9,11 +9,12 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run check:hand && npm run check:body && npm run check:material",
+    "test": "npm run check:base && npm run check:topology && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface",
     "check:hand": "node tools/qa/check-hand.mjs",
     "check:body": "node tools/qa/check-body.mjs",
     "check:material": "node tools/qa/check-material.mjs",
-    "build:material-preview": "node tools/qa/build-material-preview.mjs"
+    "build:material-preview": "node tools/qa/build-material-preview.mjs",
+    "check:explicit-surface": "node tools/qa/check-explicit-surface.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
