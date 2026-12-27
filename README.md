@@ -22,3 +22,7 @@ Open **`dist/index.html`** to inspect the accepted Pilot GLB with the ordinary T
 See [the Pilot character layout](reference/pilot/README.md), [migration notes](MIGRATION.md) and the shared workflow on main. Andrew DiZenzo’s MIT license is retained.
 
 For portable hair color and the offline rebake recipe, see [Hair paint in a standard glTF viewer](docs/portable-strand-pigment.md).
+
+## Evaluation reference inputs
+
+The role’s private [reference input archive](inputs/README.md) separates original creator visuals, generated reference sheets, turntable footage and topology illustrations from modeling and QA outputs. All media have provenance, hashes and angle limitations in [the manifest](inputs/manifest.json). Existing source code remains under `reference/pilot/`; reusable code under `base/`; scratch experiments and diagnostics are separate. This historical role implementation is not an artistic-likeness acceptance or a training dataset. Current research focuses on editable head and hair; full-body inputs are archived for later work.
