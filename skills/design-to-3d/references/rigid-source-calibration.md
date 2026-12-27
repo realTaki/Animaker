@@ -164,4 +164,4 @@ landmarks versus silhouettes, occluded and missing supports, and ill-conditioned
 single-region tracks. Known-shape fixtures test numerical recovery; they do not
 establish accuracy on a generated unknown-shape reference.
 
-See also [the controlled known-camera counterexample](known-camera-veto-counterexample.md): a feature plus silhouette gate can falsely accept a harmful camera correction; a sensitivity-based abstention is a hypothesis for prospective validation, not a demonstrated fix.
+A feature plus silhouette gate can still be insufficient when source evidence is inconsistent. Assess sensitivity, abstention and actual real reference data before accepting any corrected camera; do not infer role performance from a mathematical fixture.

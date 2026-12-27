@@ -75,14 +75,6 @@ Run from the repository root:
 ```sh
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest -v base.qa.test_mask_row_inverse base.qa.test_mask_section_topology
 ```
-Test truth is procedurally created during tests, without external assets or
-role parameter values. The connected tapered-patch test uses independently
-deformed, higher-resolution continuous geometry as ground truth; held six
-views IoU 0.90069 → 0.94642. Validation-only selected 0.75 blend; a complete
-optimizer update was worse on val. Fork ground truth is a separate analytic
-union-of-circles shape: connected control gives zero robust disconnected
-rows, true fork gives 16 adjacent confirmed heights. The tests distinguish
-a deliberately masked/unknown stripe, a single-view conflicting gap,
-empty-vs-unobserved and contradictory known-empty-vs-positive observations.
+The role-neutral regression fixtures check coherent connected sections, split-section diagnostics, held observations, validation-only selection, unknown/occluded pixels, one-view contradictions, and empty versus unobserved support. These are engineering checks rather than actual model performance. Synthetic-only research metrics stay private.
 Additional malformed-input tests reject unknown/non-binary/NaN masks, invalid frames, nonfinite samples, nonpositive width/depth, invalid configurations and oversized grids. Extreme camera projection is checked for finiteness, offscreen samples are kept unknown before integer conversion, and large row-dilation radii use an exact bounded all-row shortcut rather than allocate a physical-scale kernel. No result demonstrates generality to full hair, head, uncalibrated images,
 perspective cameras, or artist-approved final models.

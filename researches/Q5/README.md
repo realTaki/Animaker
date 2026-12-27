@@ -6,4 +6,4 @@
 
 **Metrics.** Controlled conflict specificity, precision/recall and localization, side/chirality error, part topology/count agreement, false-positive corrections on valid coherent inputs, unknown/occluded case abstention, retained clean held geometry/semantic reprojection, and computational cost versus clean controls. A correct conflict diagnosis is not automatically a correct geometry edit.
 
-- [e1](e1/README.md): original controlled accessory-side/chirality localization under occlusion and benign variations — initial controlled result rejects promotion, independent review pending. Originally frozen under Q1/e3; canonical label Q5/e1. No separate duplicate experiment.
+- [e1](e1/README.md): original controlled accessory-side/chirality localization under occlusion and benign variations — historical private mechanism check; actual game/AI-reference evaluation outstanding. Originally frozen under Q1/e3; canonical label Q5/e1. No separate duplicate experiment.

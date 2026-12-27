@@ -84,10 +84,7 @@ by any one-connected-section model, regardless of polygon count.
 Open or occluded surfaces and uncertain AI images weaken the premise;
 unknown rays are not negative evidence. Conservative strip-union
 heuristic detected unsupported single section for first lock (3
-consecutive heights), second inconclusive (2). Independently generated
-synthetic connected and forked controls gave 0 and 16 consecutive
-confirmed heights; unknown occlusion and one-view conflict controls
-0 false positives. No validated branch-aware real haircut yet.
+consecutive heights), second inconclusive (2). Local topology must remain independently checked; unknown occlusion and contradictory evidence are not reliable gap witnesses. No validated branch-aware real haircut yet.
 
 ## D. EyeStar isolated observation receipt (not a fit result)
 
