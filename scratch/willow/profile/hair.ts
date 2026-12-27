@@ -6,11 +6,11 @@ export type WillowHairLock={name:string;rails:Rails;normal:XYZ;depth:number;edge
 const Y=0xf4e7c7;
 const gold=0xf0dfbc;
 /** One attached, physically curved crescent cowlick. */
-export const cowlick:WillowHairLock={name:'Spring cowlick',normal:[.12,0,1],depth:.008,edge:'left',color:0xf6e7c7,rails:(()=>{
+export const cowlick:WillowHairLock={name:'Spring cowlick',normal:[.12,0,1],depth:.0054,edge:'left',color:0xf6e7c7,rails:(()=>{
   // True crescent stations with sections perpendicular to the local path.
   // A small attached base and smooth radius avoid a blocky hook.
-  const c:XYZ[]=[[.008,1.724,.009],[-.003,1.744,.015],[-.008,1.767,.022],[.003,1.785,.030],[.020,1.790,.034],[.037,1.782,.039],[.045,1.766,.046]];
-  const w=[.006,.0085,.011,.010,.007,.0045,.0003];
+  const c:XYZ[]=[[.008,1.724,.009],[-.002,1.741,.015],[-.009,1.759,.021],[-.002,1.776,.027],[.014,1.782,.033],[.028,1.776,.038],[.035,1.760,.043]];
+  const w=[.0048,.0068,.0082,.0076,.0052,.0032,.0003];
   return c.map((p,i)=>{const a=c[Math.max(0,i-1)],b=c[Math.min(c.length-1,i+1)],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy);const u=dy/d*w[i],v=-dx/d*w[i];return [[p[0]-u,p[1]-v,p[2]],[p[0]+u,p[1]+v,p[2]]] as [XYZ,XYZ]});
  })()};
 /** Full broad back curtain; each long clump has two physical guide edges.
@@ -67,9 +67,9 @@ for(const s of [-1,1]){
  // A genuinely shorter side curl passes beside (not over) the ear,
  // around the collarbone and back up. This preserves the exposed ear
  // and separates the short, near shoulder volume from the long rear.
- [[.059,1.664,.055],[.087,1.652,.019]],
- [[.087,1.615,.016],[.109,1.610,-.022]],
- [[.109,1.558,-.032],[.131,1.551,-.059]],
+ [[.064,1.664,.044],[.079,1.654,.020]],
+ [[.077,1.615,.010],[.097,1.610,-.024]],
+ [[.105,1.558,-.032],[.127,1.551,-.059]],
  [[.116,1.520,-.032],[.140,1.514,-.064]],
  [[.121,1.484,-.016],[.145,1.479,-.044]],
  [[.125,1.464,.004],[.146,1.458,-.020]],
@@ -77,7 +77,7 @@ for(const s of [-1,1]){
  [[.156,1.464,.020],[.169,1.475,.007]],
  [[.167,1.488,.010],[.1674,1.488,.010]]];
 
- longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:s<0?[s*.32,.10,1]:[.62,.09,.78],depth:s<0?.019:.009,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
+ longLocks.push({name:'Front drape lock '+s,rails:drape.map(r=>r.map(k) as [XYZ,XYZ]),normal:s<0?[s*.32,.10,1]:[.62,.09,.78],depth:s<0?.019:.007,edge:s>0?'right':'left',color:s>0?0xf3e5c2:0xf4e7c7});
 
 }
 /** Short inner layer provides continuous body and staggered visible slivers,
@@ -172,3 +172,19 @@ export function fitNearRearGroom(x:number,y:number,z:number):XYZ{
  const scale=1-.26*nx*rear*(middle+tail-middle*tail);
  return [x*scale,raised,z];
 }
+
+/** Irregular front-lobe angular controls, measured in the primary observed
+ * frontal 11.0s and oblique .10/1.20s film frames. The hairline tips descend
+ * slightly farther over the forehead, separated by curved tapering grooves.
+ * Each ink guide follows the same connected 3D crown parameterization. */
+export const willowFringe={
+  tipDepth:[[-1.42,0],[-1.13,.018],[-.94,-.02],[-.76,-.12],[-.63,-.24],[-.50,-.37],[-.40,-.49],[-.33,-.34],[-.25,-.15],[-.12,.018],[.00,.067],[.12,.025],[.23,.061],[.35,.035],[.50,.071],[.67,.018],[.91,.045],[1.16,-.018],[1.42,0]],
+  strokes:[
+   {a:-1.24,b:-1.13,start:.28,end:.99,curve:-.05,width:.008},
+   {a:-.94,b:-.66,start:.18,end:.73,curve:-.12,width:.008},
+   {a:-.49,b:-.20,start:.19,end:.99,curve:-.18,width:.011},
+   {a:-.14,b:.14,start:.28,end:.99,curve:-.15,width:.010},
+   {a:.23,b:.44,start:.22,end:.95,curve:-.08,width:.009},
+   {a:.66,b:.91,start:.34,end:.96,curve:.10,width:.008}
+  ]
+} as const;

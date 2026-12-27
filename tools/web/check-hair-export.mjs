@@ -7,7 +7,7 @@ const run=(cmd,args)=>{const process=spawnSync(cmd,args,{stdio:'inherit'});if(pr
 run(process.execPath,['dist/hair-motion-check.mjs']);
 if(!onlyMotion){
  run(process.execPath,['dist/hair-contact-dump.mjs',out,'--dense']);
- run('python',['-B','tools/willow/hair-contact-report.py',out,'--check']);
- run('python',['-B','tools/willow/hair-pose-self.py',out]);
+ run('python',['-B','tools/willow/hair-contact-report.py',out,'--check','--asset','dist/willow-wardrobe.glb']);
+ run('python',['-B','tools/willow/hair-pose-self.py',out,'--asset','dist/willow-wardrobe.glb']);
  run('python',['-B','tools/willow/hair-root-audit.py','dist/willow-wardrobe.glb',out+'/standing.json',out+'/root-audit.json']);
 }

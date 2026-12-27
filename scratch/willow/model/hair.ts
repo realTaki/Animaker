@@ -3,7 +3,7 @@ import {sweptRibbon,sweptRibbonData} from '../../../base/neutral-study/swept-rib
 import {mapUnboundRestGroup} from '../../../base/neutral-study/rest-coordinate-map.mjs';
 import {projectedSampler} from '../../../base/neutral-study/projected-anchor.mjs';
 import {shell,table} from '../../../base/model/form';
-import {cowlick,longLocks,innerLocks,fitNearRearGroom,type WillowHairLock,type Rails} from '../profile/hair';
+import {cowlick,longLocks,innerLocks,fitNearRearGroom,willowFringe,type WillowHairLock,type Rails} from '../profile/hair';
 const fill=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
 /** The physical crown and coiffure are independent of the skin cage and
  * camera. All leaf guides in character profile are ordinary 3D landmarks. */
@@ -44,12 +44,14 @@ export function buildHair(skin?:T.BufferGeometry){
  // cardboard-like chips. Sculpt the same hairline as one connected closed
  // crown, with six independently parameterized soft curved crest channels.
  // One physical continuous front surface, not a painted patch or billboard.
+ const frontTips=willowFringe.tipDepth;
+ const tip=(a:number)=>{for(let i=1;i<frontTips.length;i++)if(a<frontTips[i][0]){const lo=frontTips[i-1],hi=frontTips[i],u=smooth(lo[0],hi[0],a);return lo[1]+(hi[1]-lo[1])*u;}return 0;};
  const capAt=(az:number,t:number,offset=0)=>{
   const a0=Math.atan2(Math.sin(az),Math.cos(az)),c=Math.cos(a0),front=smooth(.04,.62,c);
-  const wave=.045*Math.cos(12*a0+.5)+.035*Math.sin(4*a0-.5);
-  const end=1.58+.40*(1-c)/2-.36*Math.max(c,0)+front*(.332+wave);
-  const p=end*t,a=a0+.16*front*Math.sin(Math.PI*t)*(.6+.4*Math.cos(a0));
-  const flute=(.0016*Math.cos(7*a+.25*Math.cos(p*2))+.0030*front*Math.cos(12*a0+.5)*Math.sin(p))*Math.sin(p);
+  const irregular=tip(a0);
+  const end=1.58+.40*(1-c)/2-.36*Math.max(c,0)+front*(.362+irregular);
+  const p=end*t,a=a0+front*Math.sin(Math.PI*t)*(.11+.10*Math.sin(a0*2)-.05*Math.cos(a0*4));
+  const flute=(.0009*Math.cos(7*a+.25*Math.cos(p*2))+.0015*front*Math.cos(10*a0+.5)*Math.sin(p))*Math.sin(p);
   return new T.Vector3((.117+flute-offset)*Math.sin(p)*Math.sin(a),1.608+(.127-offset)*Math.cos(p),-.006+(.135+flute-offset)*Math.sin(p)*Math.cos(a));
  };
  // Two nested caps share the same angular guide and connected hairline rim.
@@ -81,10 +83,10 @@ export function buildHair(skin?:T.BufferGeometry){
  const ink=new T.MeshBasicMaterial({color:0x5d4937,side:T.DoubleSide});
  // Draw narrow tapered physical ribbons on the same crowned surface.
  // Their coordinates remain the same for every camera and fixed Head pose.
- for(const [i,aa] of [-1.28,-.83,-.36,.10,.56,1.02].entries()){
+ for(const [i,guide] of willowFringe.strokes.entries()){
    const p:number[]=[],uv:number[]=[],ix:number[]=[];
    for(let j=0;j<=48;j++){
-    const u=j/48,t=.13+.86*u,az=aa+.05*Math.sin(Math.PI*u),d=Math.max(.001,.0115*Math.sin(Math.PI*u)**.65);
+    const u=j/48,t=T.MathUtils.lerp(guide.start,guide.end,u),az=T.MathUtils.lerp(guide.a,guide.b,u)+guide.curve*Math.sin(Math.PI*u),d=Math.max(.0007,guide.width*Math.sin(Math.PI*u)**.78);
     for(const q of [az-d,az+d]){p.push(...capAt(q,t,-.0018).toArray());uv.push(q/(2*Math.PI),t);}
     if(j){const a=2*(j-1);ix.push(a,a+1,a+2,a+1,a+3,a+2);}
    }

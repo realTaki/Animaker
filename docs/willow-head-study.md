@@ -328,3 +328,84 @@ boards show the smile under the same model/camera conditions. The original
 reference is not a calibrated recovered camera. The fringe, hair tips,
 cheek silhouette and ear art still visibly differ from the source and
 remain independent subsequent geometry studies.
+
+### R39c — observed asymmetric 3D fringe and scoped root silhouette
+
+The original observed 11.00 s frontal frame shows a pronounced asymmetric
+opening on the left forehead between curved fringe clumps. The old broad
+evenly scalloped crown was not that silhouette. The actual hair/skin
+boundary was manually traced at a coordinate grid on the source and on
+both real rendered models. An approximate 2D similarity registers the
+two eye centers (source (255,407.5)/(397,407.5) pixels, actual model
+(342,521.5)/(563,521.5) pixels). On the same 189 visible boundary x
+samples, mean absolute registered pixel distance drops 29.25 → 16.83;
+the observed high opening is at registered y=307.5, old model 418.4,
+new 313.9. `tools/willow/measure-fringe-trace.py` reproduces the metric
+from caller-supplied private traces. This is manually traced local
+projection evidence, not a calibrated whole-face or 3D accuracy claim.
+The 0.10 s and 1.20 s oblique original frames remain independent visual
+checks. The source front cowlick curvature/direction, ears, cheek shape
+and layered rear hair still differ; do not present this as finished.
+
+- In `scratch/willow/profile/hair.ts`, the hairline now has explicit
+  irregular angular tip depths. The introduced high notch and staggered
+  longer tips are physically part of the same connected closed crown.
+  Six actual tapered ink trajectories have independently authored
+  start/end parameters and curvature on that same 3D surface. Reduce
+  the cowlick width/depth and height, and the near auricle short curl's
+  upper two guide widths and section depth. No billboard or camera-driven
+  shape. The common swept-ribbon and fixed-rest mapping remain unchanged.
+- Actual combined standard GLB SHA-256
+  962d6e6dcef9a8207af0b7985c07485564179d90879edd221082b64e3e4fd9b6
+  (16,603,976 bytes), rebuilt from the R38f face plus the independently
+  tested hairstyle. `tools/willow/compare-fringe-baseline.py` verifies
+  196/208 actual prior mesh arrays exactly unchanged. Twelve intentional
+  changed meshes: crown plus six real fringe inks, the cowlick solid
+  and its ink, and near-side Front drape lock 1 solid and two inks.
+  All ten previous clip names/channels and facial morph sampler values
+  are exact; only four rotations for hairstrand9 in the Cloth turn
+  animation differ. Actual standing/neutral, Joyful smile, and combined
+  Closed-lip eye smile remain available in the one portable asset.
+- The actual ten sampled skeletal poses have zero visible anterior
+  hair/head and apparel strict crossings. All 84 per-solid posed
+  self tests (21 actual head/hair solids × 4 poses) zero. Raw other
+  head/scalp crossing count drops to 2,238–2,240; these are not
+  exempted or called zero. The independent actual fixed-head-frame
+  neutral, Joyful smile and complete Blink+ClosedSmile endpoints also
+  have zero tested hair vs visible cranium, 18 physical eye components
+  and three mouth components. `tools/willow/check-fringe-expressions.py`
+  performs this separately from the moving hair/cloth test.
+- The same actual previous R38f asset and R39c asset were separately
+  decoded/sampled with the same pose, exact shared triangle gate and
+  classification. Between 20 physical hair solids (190 pairs), standing
+  raw total 14,163 → 14,110, both-free 5,127 → 5,121, both-free outer
+  candidate 415 → 415. Actual Cloth turn and rest at 0.85 s: raw
+  15,399 → 15,344, both-free 6,338 → 6,347 (nine added strict pairs
+  within the existing Inner scalp curtain / Front drape lock 1 pair),
+  both-free outer candidate 601 → 601. A new Long side curl 1 /
+  Front drape lock 1 pair has 16 strict encounters with both regions
+  root-classified in each of the sampled states. No new free-region
+  component pair. These overlaps are explicit unresolved contacts;
+  nothing is globally exempt and the outer candidate is UV-based,
+  not proof of visible occlusion. This scoped silhouette milestone
+  retains the older result as a rollback point.
+- The first repeated hair verification exposed that a sibling
+  `layers-standing.json` was accidentally interpreted as a pose input.
+  The actual standard GLTFLoader dump now invalidates the prior
+  manifest before export, and writes a completed ordered pose manifest
+  only after all true pose data are available. Each sample's exact
+  bytes, name/time and actual whole-GLB SHA-256 are bound together.
+  Formal contact/self checks require the actual GLB, and root/layer
+  checks verify the same actual asset and pose digest; unrelated
+  sibling summary JSON is not considered a pose. The focused
+  `npm run check:hair-pose-manifest` fixtures reject wrong asset,
+  changed bytes, incomplete/duplicate manifest or non-pose files;
+  a real pre-existing sibling result was ignored in the new actual
+  ten-pose run. For an explicit comparison asset, the same compiled
+  `hair-contact-dump.mjs OUTPUT --dense --asset BASELINE.glb` provides
+  its separate true-pose manifest. This is evidence provenance,
+  not a new collision algorithm.
+
+Private registered and real-render boards and exact raw reports are retained
+outside the source repository; no original source image/video or built GLB
+is included in this source checkpoint.

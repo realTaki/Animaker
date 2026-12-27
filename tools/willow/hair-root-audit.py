@@ -6,7 +6,8 @@ import sys,json,numpy as np,hashlib
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'base/qa'))
 from strict_crossing_gate import exact
 from topology_gate import GLB
-p=Path(sys.argv[1]);asset=GLB(p);d=json.loads(Path(sys.argv[2]).read_text());head=next(m for m in d['meshes'] if m['kind']=='head');locks=[m for m in d['meshes'] if m['kind']=='hair'];report={}
+from hair_pose_manifest import manifest,read_pose
+p=Path(sys.argv[1]);asset=GLB(p);pose_path=Path(sys.argv[2]);m,records=manifest(pose_path.parent,p);d=read_pose(pose_path,m,records);head=next(m for m in d['meshes'] if m['kind']=='head');locks=[m for m in d['meshes'] if m['kind']=='hair'];report={}
 def packed(m):
  v=np.asarray(m['positions'],float).reshape(-1,3);r=np.asarray(m['rest'],float).reshape(-1,3);f=np.asarray(m['indices'],int).reshape(-1,3);t=v[f];return v,r,f,t.min(1),t.max(1)
 v,r,f,lo,hi=packed(head)

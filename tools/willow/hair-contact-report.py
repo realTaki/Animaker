@@ -8,10 +8,11 @@ import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]/'base/qa'))
 # This gate is the only triangle crossing implementation.
 import strict_crossing_gate as gate
-root=Path(sys.argv[1]);out={}
-for path in sorted(root.glob('*.json')):
- if path.name in ('summary.json','posed-self.json','root-audit.json'):continue
- data=json.loads(path.read_text());pose=data['pose'];groups=data['meshes'];targets=[m for m in groups if m['kind'] in ('head','apparel')];locks=[m for m in groups if m['kind']=='hair']
+from hair_pose_manifest import manifest,read_pose
+if '--check' in sys.argv and '--asset' not in sys.argv:raise SystemExit('Formal pose check requires --asset CURRENT.glb')
+root=Path(sys.argv[1]);out={};m,records=manifest(root,sys.argv[sys.argv.index('--asset')+1]if '--asset'in sys.argv else None)
+for name in sorted(records):
+ path=root/name;data=read_pose(path,m,records);pose=data['pose'];groups=data['meshes'];targets=[m for m in groups if m['kind'] in ('head','apparel')];locks=[m for m in groups if m['kind']=='hair']
  # Head and hair are on the same joint at rest; other poses address actual
  # raised sleeves and bodice/shoulder contact. Record all raw pairs (no exemption).
  # Hair now has actual deforming bones: every pose must check head too.
@@ -48,7 +49,7 @@ for path in sorted(root.glob('*.json')):
  key=pose if data['t'] in (0,1.2) else pose+' @ '+str(data['t'])
  out[key]={'time':data['t'],'crossPartPairs':int(sum(totals.values())),'headVisibleBandPairs':headVisible,'headOtherPairs':headOther,'byPart':totals}
  print(pose,'raw cross-part',sum(totals.values()),'visible face',sum(headVisible.values()),'head elsewhere',sum(headOther.values()),flush=True)
-(root/'summary.json').write_text(json.dumps({'scope':'Real posed GLB. Exact nonadjacent strict crossings across hair/target primitives. No exempt contacts, no pose clearance proof, no coplanar contact proof. Region separates visible-front face from other head triangles and is reported in addition to raw totals.','poses':out},indent=2)+'\n')
+(root/'summary.json').write_text(json.dumps({'scope':'Real posed GLB. Exact nonadjacent strict crossings across hair/target primitives. No exempt contacts, no pose clearance proof, no coplanar contact proof. Region separates visible-front face from other head triangles and is reported in addition to raw totals.','assetSHA256':m['assetSHA256'],'poses':out},indent=2)+'\n')
 
 if '--check' in sys.argv:
  if len(out)!=10:raise SystemExit('Expected all ten actual pose samples')

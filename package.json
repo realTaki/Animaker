@@ -9,7 +9,7 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify && npm run check:root-extension && npm run check:rest-coordinate-map",
+    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:hair-pose-manifest",
     "build": "node tools/web/willow-build.mjs",
     "export:glb": "node tools/web/willow-build.mjs --willow-export",
     "willow:build": "node tools/web/willow-build.mjs",
@@ -31,7 +31,8 @@
     "expression:verify": "npm run export:glb && node tools/web/check-expression-export.mjs",
     "optics:verify": "npm run export:glb && python -B tools/willow/check-optics-export.py dist/willow-wardrobe.glb dist/optics-audit.json",
     "blink:verify": "npm run export:glb && node tools/web/check-blink-export.mjs",
-    "closed-smile:verify": "npm run export:glb && node tools/web/check-closed-smile-export.mjs"
+    "closed-smile:verify": "npm run export:glb && node tools/web/check-closed-smile-export.mjs",
+    "check:hair-pose-manifest": "python -B tools/willow/check-hair-pose-manifest.py"
   },
   "dependencies": {
     "three": "0.179.1",
