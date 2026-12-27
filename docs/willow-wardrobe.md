@@ -98,3 +98,6 @@ The same top-level role layout is used for the reference and working characters:
 
 ## Standalone acceptance
 Run npm test, npm run build and npm run export:glb. The role has no Pilot runtime dependency. Prior isolated integration proved both role builds and six image-identical static views. This branch contains only Willow and the reusable base.
+
+## Shared hand construction
+The measured palm, finger pose and material are independently owned by scratch/willow/profile/hand.ts. The role model calls base/model/hand.ts for actual implicit geometry, mirrored winding and joint weights. Regression on the original full skinned GLB (all five fitting/motion clips) was byte-identical across extraction. The asset-free fixture tests separate palm width and material changes.

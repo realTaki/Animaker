@@ -1,0 +1,2 @@
+import {build} from 'esbuild';import {mkdir} from 'node:fs/promises';import {spawnSync} from 'node:child_process';
+await mkdir('dist',{recursive:true});await build({entryPoints:['tools/qa/hand-profile-check.ts'],outfile:'dist/hand-profile-check.mjs',bundle:true,format:'esm',platform:'node',target:'node20',tsconfigRaw:{compilerOptions:{target:'ES2022'}}});process.exitCode=spawnSync(process.execPath,['dist/hand-profile-check.mjs'],{stdio:'inherit'}).status??1;

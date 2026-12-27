@@ -9,12 +9,13 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run willow:test",
+    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand",
     "build": "node tools/web/willow-build.mjs",
     "export:glb": "node tools/web/willow-build.mjs --willow-export",
     "willow:build": "node tools/web/willow-build.mjs",
     "willow:test": "node tools/web/willow-build.mjs --willow-test",
-    "willow:export": "node tools/web/willow-build.mjs --willow-export"
+    "willow:export": "node tools/web/willow-build.mjs --willow-export",
+    "check:hand": "node tools/qa/check-hand.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
