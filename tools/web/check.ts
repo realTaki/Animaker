@@ -123,3 +123,19 @@ const moved=cx.forward(.19,.45,.12),mirrored=cx.forward(-.19,.45,.12);
 assert(Math.abs(moved[0]+mirrored[0])<1e-9);assert(Math.abs(moved[2]-mirrored[2])<1e-9);
 assert(Math.hypot(...cx.inverse(...moved).map((x,i)=>x-[.19,.45,.12][i]))<1e-7);
 assert.deepEqual(cx.forward(0,1,0),[0,1,0]);assert.deepEqual(cx.forward(0,0,0),[0,0,0]);
+
+// Optical landmarks keep their IDs for depth sculpting and local subdivision:
+// lower/upper canthus in the outer ring, same UVs whatever the 3D depth.
+const {opticDisk,depthBrush}=await import('../../base/model/optic-loops');
+const rim=(s:number):[number,number]=>[-.021*Math.cos(2*Math.PI*s),.012*Math.sin(2*Math.PI*s)];
+for(const side of [-1,1]) {
+ const d=opticDisk(side,4,32,[0,0],rim,(x,y)=>.08+2*x-y,(x,y)=>[x/.009,y/.011]);
+ const t=opticDisk(side,4,32,[0,0],rim,(x,y)=>.07+x+y,(x,y)=>[x/.009,y/.011]);
+ assert.deepEqual(d.index!.array,t.index!.array);assert.deepEqual(d.getAttribute('uv').array,t.getAttribute('uv').array);
+ const p=d.getAttribute('position'),idx=d.index!;assert.equal(p.count,1+4*32);
+ for(let j=0;j<idx.count;j+=3){const a=idx.getX(j),b=idx.getX(j+1),c=idx.getX(j+2);
+  const area=(p.getX(b)-p.getX(a))*(p.getY(c)-p.getY(a))-(p.getY(b)-p.getY(a))*(p.getX(c)-p.getX(a));
+  assert(area>1e-12,'ordered front optical graph has no backward triangles');}
+}
+const brush=depthBrush(Array.from({length:4},()=>[2,2,2,2]));
+assert(Math.abs(brush(.3,.7)-.002)<1e-10);console.log('Explicit editable optical ring ID/UVs, projection orientation and control depth verified.');

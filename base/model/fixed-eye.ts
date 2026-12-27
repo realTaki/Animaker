@@ -1,13 +1,15 @@
+import {depthBrush,opticDisk,type OpticLoops} from './optic-loops';
 import {BufferGeometry,Color,DoubleSide,Float32BufferAttribute,Group,Mesh,MeshBasicMaterial,ShaderMaterial,ShapeUtils,Vector2,SRGBColorSpace} from "three";
 /** Camera-independent fixed globe and lids bound to a measured neutral facial
  * surface. Every parameter is in this character's physical rest coordinates.
  * The visible opening is a curved almond, with a closed solid behind it and
  * raised, joined upper/lower rims. No camera matrix controls any feature. */
-export type FixedEyeSpec={nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];floor:number;ceiling:number}};
+export type FixedEyeSpec={loops?:OpticLoops;nasal:number;temporal:number;innerY:number;outerY:number;upper:number;lower:number;bulge:number;recess:number;irisX:number;irisY:number;irisWidth:number;irisHeight:number;lash:number; socketSeat?:{depth:number;blend:number}; lidSkin?:number; lashMaxDepthSlope?:number; pigment?:{upper:number[],lower:number[],limbus:number[],pupil:number[],sclera:number[],scleraShade:number[]}; irisDepthSlope?:number; art?:{upper:number[][];lower:number[][];crease:number[][];ink:number[][];floor:number;ceiling:number}};
 export type FrontSkin=(x:number,y:number)=>number;
 export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalDepth:(x:number,y:number,z:number)=>number=()=>0){
  const plain:FrontSkin=(x,y)=>{const z=naturalFront(x,y);return z-orbitalDepth(x,y,z);};
  const support:FrontSkin=(x,y)=>plain(x,y)-seat(x,y);
+ const residual=s.loops?depthBrush(s.loops.depthMm):null;
  const group=new Group();group.name="Fixed globe and lids";const w=s.temporal-s.nasal;
  if(!(w>0&&s.upper>0&&s.lower>0&&s.bulge>0&&s.recess>0&&s.irisWidth>0&&s.irisHeight>0))throw Error("Invalid physical eye");
  const clamp=(x:number)=>Math.max(0,Math.min(1,x)),smooth=(x:number)=>{x=clamp(x);return x*x*(3-2*x)};
@@ -22,7 +24,8 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
    // Fixed iris seating plane inclines less than the temporal sclera. The
    // corneal form flattens over this surface with a continuous annular blend.
    const lens=support(s.irisX,s.irisY)+s.bulge+s.irisDepthSlope*(x-s.irisX)+.00025*(1-rho*rho);z+=(lens-z)*weight;}
-  return[side*x,y,z];}
+  if(residual&&!back){const edge=Math.max(0,Math.min(t,1-t,v,1-v)),blend=smooth(edge/s.loops!.rimBlend);
+    z+=residual(t,v)*blend;}return[side*x,y,z];}
  // A real upper-lid strip slides over the fixed cornea for a blink. Three
  // mesh keys follow its curvature; simply lerping two endpoints through the
  // cornea would clip the white/iris in partial poses. Neither eye nor targets
@@ -50,9 +53,17 @@ export function makeFixedEyeStudy(s:FixedEyeSpec,naturalFront:FrontSkin,orbitalD
  for(const side of [-1,1]){
   const panel=grid('Upper eyelid skin',48,12,(t,v)=>{const x=s.nasal+w*t,[lo,hi]=bounds(t),y=hi+(.00006+.00025*v)*Math.sin(Math.PI*t);return[side*x,y,support(x,y)+.0005];},lidSkin,side);
   shapeKeys(panel,(x,y,z,q,i)=>{const ax=Math.abs(x),v=Math.floor(i/49)/12,ny=lidY(ax,y,q*(1-v));return[x,ny,lidZ(ax,ny,.00068)];});
-  grid("Sclera and fixed iris",48,24,(t,v)=>point(t,v,side),sclera,side);
-  grid("Globe rear",48,24,(t,v)=>point(t,1-v,side,true),backShell,side);
-  for(const v of [0,1])grid('Scleral rim wall',48,2,(t,k)=>{const a=point(t,v,side),b=point(t,v,side,true);return a.map((x,j)=>x+(b[j]-x)*k);},backShell,side);
+  if(s.loops){
+   const spec=s.loops,ctr:[number,number]=[s.irisX,s.irisY];
+   const contour=(f:number):[number,number]=>{const t=.5-.5*Math.cos(2*Math.PI*f),[lo,hi]=bounds(t);return [s.nasal+w*t,f<=.5?hi:lo];};
+   const param=(x:number,y:number):[number,number]=>{const t=clamp((x-s.nasal)/w),[lo,hi]=bounds(t);return [t,clamp((y-lo)/Math.max(1e-8,hi-lo))];};
+   for(const back of [false,true]){const g=opticDisk(side,spec.rings,spec.sectors,ctr,contour,(x,y)=>{const [t,v]=param(x,y);return point(t,v,side,back)[2];},(x,y)=>[(x-spec.irisAnchorX)/s.irisWidth,(y-s.irisY)/s.irisHeight],back);
+    const m=new Mesh(g,back?backShell:sclera);m.name=back?'Globe rear':'Sclera and fixed iris';group.add(m);}
+  }else {
+   grid("Sclera and fixed iris",48,24,(t,v)=>point(t,v,side),sclera,side);
+   grid("Globe rear",48,24,(t,v)=>point(t,1-v,side,true),backShell,side);}
+
+  for(const v of [0,1])grid('Scleral rim wall',s.loops?s.loops.sectors/2:48,2,(t,k)=>{if(s.loops)t=.5-.5*Math.cos(Math.PI*t);const a=point(t,v,side),b=point(t,v,side,true);return a.map((x,j)=>x+(b[j]-x)*k);},backShell,side);
   for(const top of (s.art?[false]:[false,true])){const rimMesh=grid(top?"Raised upper lid":"Lower waterline",55,3,(t,u)=>{const p=point(t,top?1:0,side),a=Math.pow(Math.max(0,Math.sin(Math.PI*t)),.69),th=(top?s.lash*(.43+1.1*t):s.lash*.15)*a,sgn=top?1:-1;p[1]+=sgn*th*u;p[2]=support(Math.abs(p[0]),p[1])+.00047+.00038*a*Math.sin(Math.PI*u)+.0001*a;return p;},top?upperInk:lowerInk,side);
    if(top)shapeKeys(rimMesh,(x,y,z,q)=>{const ax=Math.abs(x),ny=lidY(ax,y,q);return[x,ny,lidZ(ax,ny,.00138)];});}
   if(s.art){brushPoly(s.art.ink,side);const a=s.art;grid('Fine raised lid crease',48,2,(u,v)=>{const t=.10+.74*u,x=s.nasal+t*w,y=artY(sample(a.crease,t))+(v-.5)*.00057*Math.sin(Math.PI*u);return[side*x,y,support(x,y)+.0007];},lowerInk,side);}
