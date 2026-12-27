@@ -5,7 +5,7 @@ description: Model, revise, or verify an editable 3D asset from concept art or m
 
 # Design to usable 3D
 
-Build one editable asset that holds up across views. Keep drawn or toon effects optional. For revisions, preserve verified work and start at the earliest failing stage. Select a [stage brief](references/prompt-templates.md) and use the [checkpoint protocol](references/checkpoints.md) to make the result reproducible.
+Build one editable asset that holds up across views. For comparative experiments on downstream inverse modeling, use the [multiview inverse-modeling research protocol](references/inverse-modeling-research.md) rather than treating a generated orbit as ground truth or a visual-hull score as likeness. Keep drawn or toon effects optional. For revisions, preserve verified work and start at the earliest failing stage. Select a [stage brief](references/prompt-templates.md) and use the [checkpoint protocol](references/checkpoints.md) to make the result reproducible.
 
 For an edited modeling video, distinguish visible changes, caption claims and proposed techniques. Use [the timecoded Cube to Sorin study](references/cube-to-sorin.md) as an example. A staged reveal can teach an order of operations even when it cannot supply registered views or source connectivity.
 
