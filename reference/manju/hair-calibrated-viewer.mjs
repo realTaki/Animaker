@@ -1,9 +1,10 @@
+import {renderGeometryBytes} from './render-receipt.mjs';
 import * as T from 'three';
 import {makeOrbitalBust} from './semantic-face.mjs';
 import {makeLayeredHair} from './layered-hair.mjs';
 const scene=new T.Scene();scene.background=new T.Color('#ede8e2');scene.add(new T.AmbientLight(0xfffaf9,1.79));const sun=new T.DirectionalLight(0xfff4ec,1.55);sun.position.set(-2,4,4);scene.add(sun);
 const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:true,preserveDrawingBuffer:true}),cam=new T.OrthographicCamera(-1,1,1,-1,.02,50);
-const stage=new T.Group(),useFace=['observed43','observed44','observed45','observed47','observed48','observed51','observed52','observed53','observed54','observed55','observed56','observed57','observed65'].includes(globalThis.STUDY_FRINGE),root=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,faceSculpt:useFace?'balanced':false,eyeSculpt:globalThis.STUDY_APERTURE?'aperture':useFace,eyeInkStudy:!!globalThis.STUDY_INK,earLobeStudy:globalThis.STUDY_EAR||false,earInkStudy:globalThis.STUDY_EAR_INK==='topology'?'topology':!!globalThis.STUDY_EAR_INK}).root,frozenHead=globalThis.STUDY_APERTURE?makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false,faceSculpt:'balanced',eyeSculpt:true}).root.children.find(x=>x.name==='head').geometry:null,L=makeLayeredHair({fringeStudy:globalThis.STUDY_FRINGE||null,headGeometry:frozenHead??root.children.find(x=>x.name==='head').geometry,garmentRoot:root});root.add(L.root);root.position.y=-.5;stage.add(root);scene.add(stage);
+const stage=new T.Group(),useFace=['observed43','observed44','observed45','observed47','observed48','observed51','observed52','observed53','observed54','observed55','observed56','observed57','observed65' ,'observed67'].includes(globalThis.STUDY_FRINGE),root=makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,faceSculpt:useFace?'balanced':false,eyeSculpt:globalThis.STUDY_APERTURE?'aperture':useFace,eyeInkStudy:!!globalThis.STUDY_INK,earLobeStudy:globalThis.STUDY_EAR||false,earInkStudy:globalThis.STUDY_EAR_INK==='topology'?'topology':!!globalThis.STUDY_EAR_INK}).root,frozenHead=globalThis.STUDY_APERTURE?makeOrbitalBust({withMouth:true,withEars:true,earOffset:[.038,-.020],earFork:1,earRetopo:true,clothes:false,faceSculpt:'balanced',eyeSculpt:true}).root.children.find(x=>x.name==='head').geometry:null,L=makeLayeredHair({fringeStudy:globalThis.STUDY_FRINGE||null,headGeometry:frozenHead??root.children.find(x=>x.name==='head').geometry,garmentRoot:root});root.add(L.root);root.position.y=-.5;stage.add(root);scene.add(stage);
 const deg=q=>q*Math.PI/180,pivot=new T.Vector3(0,.5,0);let key='';
 function pose(roll,pitch,scale){
  const k=roll+':'+pitch;if(k!==key){key=k;
@@ -40,4 +41,9 @@ function guidePoints(){
  const r=L.records.map(o=>{const p=o.data.vertices;if(o.layer==='scalp')return null;return {name:o.name,root:p.at(-2),tip:p.at(-1),stations:o.data.stations,around:o.data.around}}).filter(Boolean);
  return r
 }
-window.hairCalibrated={draw,guidePoints};
+async function geometryReceipt(){
+ const head=root.children.find(o=>o.name==='head');
+ const data=renderGeometryBytes(head,L.records),digest=new Uint8Array(await crypto.subtle.digest('SHA-256',data));
+ return {variant:globalThis.STUDY_FRINGE||null,eyeAperture:!!globalThis.STUDY_APERTURE,eyeInk:!!globalThis.STUDY_INK,ear:globalThis.STUDY_EAR||null,earInk:globalThis.STUDY_EAR_INK,meshCount:L.records.length+1,bytes:data.length,sha256:[...digest].map(x=>x.toString(16).padStart(2,'0')).join('')};
+}
+window.hairCalibrated={draw,guidePoints,geometryReceipt};
