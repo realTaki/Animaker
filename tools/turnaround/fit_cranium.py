@@ -6,7 +6,8 @@ from pathlib import Path
 import argparse,json,sys
 import numpy as np
 sys.path.insert(0,str(Path(__file__).resolve().parents[2]))
-from base.fit.head_cage import load_head,fit_cage
+from base.fit.head_cage import fit_cage
+from reference.pilot.calibration.rest_binding import load_head,LIFT
 def prepare(raw,cfg,poses):
  H=(cfg['restY'][1]-cfg['restY'][0])*1000;out=[];cam=poses['registration'];roll=np.radians(cam['sharedRollDeg']);c,s=np.cos(roll),np.sin(roll)
  for key,v in raw['views'].items():
@@ -32,7 +33,7 @@ def prepare(raw,cfg,poses):
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('mesh',type=Path);p.add_argument('curves',type=Path);p.add_argument('cage',type=Path);p.add_argument('poses',type=Path);p.add_argument('out',type=Path);a=p.parse_args()
  cfg=json.loads(a.cage.read_text());obs=prepare(json.loads(a.curves.read_text()),cfg,json.loads(a.poses.read_text()));tri=load_head(a.mesh)
- c,res=fit_cage(tri,cfg,obs,bound=5.5);a.out.mkdir(parents=True,exist_ok=True);(a.out/'cage.json').write_text(json.dumps({**cfg,'radialMm':c.round(3).tolist()},indent=2)+'\n')
+ c,res=fit_cage(tri,cfg,obs,lift=LIFT,bound=5.5);a.out.mkdir(parents=True,exist_ok=True);(a.out/'cage.json').write_text(json.dumps({**cfg,'radialMm':c.round(3).tolist()},indent=2)+'\n')
  (a.out/'residuals.json').write_text(json.dumps({'fit':res,'samples':obs},separators=(',',':')));print({k:v for k,v in res.items() if k not in ('predictedMm','beforeMm','iterations')})
  for v in sorted(set(o['yaw'] for o in obs)):
   ids=np.array([o['yaw']==v for o in obs]);before,after=[np.array(res[k])[ids] for k in ['beforeMm','predictedMm']];target=np.array([o['uMm'] for o in obs])[ids]

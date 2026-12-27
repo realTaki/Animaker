@@ -3,19 +3,8 @@ flow, per-frame warps or per-frame head pose correction. Camera angles and
 valid edge bands come from the acquisition, not image sequencing. Physical
 coordinates are metres, control offsets are millimetres.
 """
-import json, math, struct
-from pathlib import Path
 import numpy as np
 from scipy.optimize import least_squares
-
-def load_head(path,node='Face',feature=200):
- data=Path(path).read_bytes();n=struct.unpack_from('<I',data,12)[0];j=json.loads(data[20:20+n]);buf=data[28+n:]
- def a(i):
-  q=j['accessors'][i];v=j['bufferViews'][q['bufferView']];t={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}[q['type']];typ={5126:'<f4',5123:'<u2',5125:'<u4',5121:'u1'}[q['componentType']];dt=np.dtype(typ)
-  return np.ndarray((q['count'],t),dtype=dt,buffer=buf,offset=v.get('byteOffset',0)+q.get('byteOffset',0),strides=(v.get('byteStride',dt.itemsize*t),dt.itemsize))
- o=next(o for o in j['nodes'] if o.get('name')==node);m=j['meshes'][o['mesh']]['primitives'][0];p=a(m['attributes']['POSITION']).astype('f8');i=a(m['indices']).reshape(-1,3) if 'indices' in m else np.arange(len(p)).reshape(-1,3)
- if feature is not None:i=i[np.all(a(m['attributes']['TEXCOORD_0'])[i,0]<feature,axis=1)]
- return p[i]
 
 def section(tris,y):
  q=tris[(tris[:,:,1].min(1)<=y)&(tris[:,:,1].max(1)>y)];out=[]
@@ -37,7 +26,7 @@ def cage_rows(p,cfg,lift):
  weights=(v[:,:,None]*b[:,None,:]).reshape(-1,R*C)*(u*u*(3-2*u)*tip*tip*(3-2*tip))[:,None]
  return weights,xx/np.maximum(rr,1.e-8),zz/np.maximum(rr,1.e-8)
 
-def fit_cage(tri,cfg,observations,lift=.038,bound=6.0):
+def fit_cage(tri,cfg,observations,*,lift,bound=6.0,locked_origin=False):
  # Repeated IRLS updates of the true active silhouette points. Unlike fitting
  # the front outline and revolving it, ANY point can become the tangent.
  R,C=np.shape(cfg['radialMm']);K=R*C;lo,hi=cfg['restY']
@@ -64,12 +53,24 @@ def fit_cage(tri,cfg,observations,lift=.038,bound=6.0):
    u=rest+W@x[:K];idx=np.argmin(u) if side=='L' else np.argmax(u);vals.append(u[idx]);jac.append(W[idx])
   return np.array(vals)+views@x[K:],np.c_[np.array(jac),views]
  # First fix only a single projection origin across every view, then fit shape.
- base,J=tangent(x);x[K:]=np.linalg.lstsq(views[train],(target-base)[train],rcond=None)[0];baseline=tangent(x)[0]
+ base,J=tangent(x)
+ if locked_origin:
+  # Residual-domain observations were obtained using a pre-frozen camera.
+  # No form of per-candidate camera re-registration is permitted.
+  views=np.zeros_like(views)
+ else:x[K:]=np.linalg.lstsq(views[train],(target-base)[train],rcond=None)[0]
+ baseline=tangent(x)[0]
  for it in range(10):
   pred,J=tangent(x);i=train;res=pred-target;weight=np.sqrt(weights*np.minimum(1,2.5/np.maximum(.001,abs(res))))
   m=np.vstack([J[i]*weight[i,None],np.c_[D,np.zeros((len(D),3))]]);br=np.r_[(target-pred+J@x)[i]*weight[i],np.zeros(len(D))]
-  fit=least_squares(lambda v:m@v-br,x,jac=lambda v:m,bounds=(lb,ub),ftol=1.e-6,xtol=1.e-6,max_nfev=50)
-  dx=fit.x-x;x=x+(1 if it==0 else .78)*dx;hist.append(float(np.mean(abs(res[i]))))
+  if locked_origin:
+   # Remove these unknowns entirely; bounding unused columns in a rank-
+   # deficient solve permits arbitrary reported origins even at zero effect.
+   A=m[:,:K];fit=least_squares(lambda v:A@v-br,x[:K],jac=lambda v:A,bounds=(lb[:K],ub[:K]),ftol=1.e-6,xtol=1.e-6,max_nfev=50)
+   nxt=np.r_[fit.x,np.zeros(3)]
+  else:
+   fit=least_squares(lambda v:m@v-br,x,jac=lambda v:m,bounds=(lb,ub),ftol=1.e-6,xtol=1.e-6,max_nfev=50);nxt=fit.x
+  dx=nxt-x;x=x+(1 if it==0 else .78)*dx;hist.append(float(np.mean(abs(res[i]))))
   if np.max(abs(dx))<.006:break
- pred,J=tangent(x);res=lambda xs:[round(float(np.mean(abs(xs[k]-target[k]))),3) for k in [train,~train]]
+ pred,J=tangent(x);res=lambda xs:[round(float(np.mean(abs(xs[k]-target[k]))),3) if k.any() else None for k in [train,~train]]
  return x[:K].reshape(R,C),{'baselineMm':res(baseline),'fitMm':res(pred),'globalOriginMm':x[K:].round(4).tolist(),'iterations':hist,'predictedMm':pred.round(3).tolist(),'beforeMm':baseline.round(3).tolist(),'controlMaxMm':float(max(abs(x[:K])))}
