@@ -10,3 +10,5 @@ The base must have no imports into `reference` or `scratch`. The common module g
 - garments: reusable skinned pattern construction and textile parameters.
 - neutral-study: transitional object-space surface and swept hair-lock methods.
 - qa: correspondence/attribute gate and asset-free regression fixtures.
+
+- **hand**: parameterized implicit hand surface, wrist edge, mirrored winding and joint weight blending. Each role supplies palm/finger dimensions, bind and rest pose, finish and sheet coordinates.

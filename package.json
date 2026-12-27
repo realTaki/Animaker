@@ -9,7 +9,8 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology"
+    "test": "npm run check:base && npm run check:topology && npm run check:hand",
+    "check:hand": "node tools/qa/check-hand.mjs"
   },
   "dependencies": {
     "three": "0.179.1",
