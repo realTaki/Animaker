@@ -23,7 +23,7 @@ Main is role-independent. Branches pilot, willow and manju retain separate accep
 
 ## Test
 
-Node 20+ and Python 3: npm ci; npm test. The base graph must resolve without a role, and four asset-free topology regression fixtures must pass. For two neutral-rest GLB exports:
+Node 20+ and Python 3.12: python -m pip install -r base/qa/requirements.txt; npm ci; npm test. The base graph must resolve without a role, and asset-free topology and strict crossing regression fixtures must pass. For two neutral-rest GLB exports:
     python base/qa/topology_gate.py OLD.glb NEW.glb --node Face --keep JOINTS_0 --keep WEIGHTS_0
 When stable UVs are frozen also use --keep TEXCOORD_0. The gate checks decoded indices and selected attributes, rather than vertex counts.
 
