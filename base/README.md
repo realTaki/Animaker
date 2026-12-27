@@ -12,3 +12,5 @@ The base must have no imports into `reference` or `scratch`. The common module g
 - qa: correspondence/attribute gate and asset-free regression fixtures.
 
 - **hand**: parameterized implicit hand surface, wrist edge, mirrored winding and joint weight blending. Each role supplies palm/finger dimensions, bind and rest pose, finish and sheet coordinates.
+
+- **body**: measured torso/arm/leg cross sections, neutral volume, garment rim/settle and blended upper-body skinning; role profiles own anatomical anchors, chest relief and proportions.
