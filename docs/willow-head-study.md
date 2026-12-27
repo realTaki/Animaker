@@ -142,3 +142,61 @@ The final standard GLB (SHA-256 daccd86d3da647764f84a26d53485a924d73211da6fadc31
 The physical mouth is not yet a complete facial-expression system. The
 source's more vertical eye openings and iris, natural eyelid closure and
 softer lower face are subsequent independent geometry iterations.
+
+### R36b — fixed source-driven vertical eyes, with physically coherent ink
+
+The same original 11.00 s 644×804 frame provides a visible frontal eye
+observation, rather than using the generated blue-haired reference as the
+character's measurements. The manually traced left opening has an approximate
+64×60-pixel visible extent (aspect 1.067) and iris boundary 40×57 (0.702).
+After an approximate common inter-iris scale, R35c's actual rendered color-
+support hull is 106×77 (1.377), iris 59×70 (0.843); R36b's 90×85 (1.059),
+iris 64×82 (0.780). The source outline is a manual visible edge trace,
+render outlines are raster color-support hulls; this is not pixel-exact
+camera calibration, and R36b's absolute opening is still somewhat smaller
+relative to eye separation than the source. Private comparison boards show
+front, 35, 60 and 90 degrees of the actual same portable model and original
+video above rendered neutral/Joy views below.
+
+- `python tools/willow/sculpt-eye-aperture.py` derives 108 physically
+  editable role-specific low-cage XYZ offsets on the two existing true eye
+  rims, adjacent support bands and outside bands. Apply the same deltas
+  to both existing mouth endpoint cages (no camera input, no new index graph).
+  Decrease aperture width around its anatomical center by 14%, increase
+  height 12%, move lower supporting rows appropriately, and use the original
+  seat's signed depth offsets. The depth calculation is from actual source
+  numeric cage surfaces, not a second head generator. The earlier anatomical
+  hair-binding surface remains frozen.
+- The matching existing 3D sclera/iris primitives now occupy the taller
+  opening. The two actual iris meshes carry explicitly opted-in ordinary
+  glTF `COLOR_0` vertical pigment (not the generic packed glove color);
+  there is no view-dependent renderer or hard two-block iris overlay.
+  A narrow dark pupil and pink lower highlight follow the shape. The upper
+  ink is one continuous actual eyelid ribbon, replacing separate overlapping
+  outer lashes and the old bifurcated eyeliner; brow and tiny nose pigment
+  are softened. The upper lid crease remains a narrow physical surface stroke.
+- Standard GLB R36b SHA-256 06178c28f9c6eb10a11f34a9130e79af176805b4c6a649108378dba50cf88233,
+  15,966,216 bytes, 208 skinned mesh nodes, 198 skeleton bones, six prior
+  clips. The decoded real skin topology still has the identical 12,362 points,
+  24,384 triangles, index digest 141c58db83e19cbcd4281748badd5b8012f4e012d3cc30a418d30afbf9535ab4,
+  UV/JOINTS/WEIGHTS/morph slots unchanged; local fold/near-zero-area count
+  zero. Maximum actual shape edit 5.571 mm. The actual prior rigid eye
+  surfaces had 28 head/optic and 154 inter-optic strict crossing pairs.
+  R36 initially removed inter-optic but left 32 head-vs-separate-lash contact
+  pairs; the consolidated R36b has zero optical internal, head/optic, and
+  optic/optic crossings for both Joy endpoint appearances using the shared
+  exact gate. `npm run optics:verify` freshly exports and verifies all 18
+  optical primitives, pure Head attachment, actual portable pigment ranges,
+  neutral full head and Joy anterior eye-domain head checks. This is
+  specifically the fixed no-blink asset and sampled strict gate.
+- `python tools/willow/compare-eye-baseline.py R35c.glb dist/willow-wardrobe.glb`
+  compares all actual exported attributes, indices, morph deltas, and
+  previous clip sampler accessors. 188 original common mesh nodes unchanged,
+  20 changed solely eye/nose/cranium, ten obsolete eye overlays removed,
+  no new body/hair/wardrobe/physical mouth mesh. All three separate physical
+  mouth parts' base/target values and all six original animation clips are
+  exactly unchanged.
+
+The forthcoming blink is a separate physical sculpt/morph test; the source's
+closed 1.20 s expression and remaining softly rounded cheek, ear and hair
+shapes are not claimed to be solved by this open-eye candidate.

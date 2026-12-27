@@ -19,7 +19,7 @@ function prepareDetail(g:T.BufferGeometry){
  }
  const used=Array.from(new Set(keep)).sort((a,b)=>a-b),map=new Map(used.map((v,i)=>[v,i]));
  if(!used.length)throw Error('Collapsed procedural detail surface');
- const out=new T.BufferGeometry();for(const name of ['position','uv','normal']){
+ const out=new T.BufferGeometry();for(const name of ['position','uv','normal','color']){
   const attr=g.getAttribute(name);if(!attr)continue;
   const values=used.flatMap(i=>Array.from({length:attr.itemSize},(_,j)=>attr.getComponent(i,j)));
   out.setAttribute(name,new T.Float32BufferAttribute(values,attr.itemSize));
@@ -91,8 +91,12 @@ export async function bindHeadStudy(P:Patterns,headScale=willowHeadProportion.he
   }
   g.computeBoundingSphere();
   g.setAttribute('skinIndex',new T.Uint16BufferAttribute(ids,4));g.setAttribute('skinWeight',new T.Float32BufferAttribute(weights,4));
+  // P.skin strips the generic packed glove-color channel. Explicit authored
+  // portable facial pigment is an actual, separately opted-in vertex COLOR_0.
+  const pigment=material instanceof T.MeshBasicMaterial&&material.vertexColors?g.getAttribute('color'):undefined;
   const m=P.skin(o.name,g,color,!(material instanceof T.MeshBasicMaterial));
-  if(material instanceof T.MeshBasicMaterial)m.material=new T.MeshBasicMaterial({color,side:T.DoubleSide});
+  if(pigment)g.setAttribute('color',pigment);
+  if(material instanceof T.MeshBasicMaterial)m.material=new T.MeshBasicMaterial({color,side:T.DoubleSide,vertexColors:!!pigment});
   m.frustumCulled=false;
  });
 }

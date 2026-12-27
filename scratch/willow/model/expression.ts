@@ -2,6 +2,7 @@ import * as T from 'three';
 import {subdivideMesh} from '../../../base/neutral-study/subdivide-quad.mjs';
 import {geometryFromVertices} from '../../../base/neutral-study/indexed-surface.mjs';
 import cage from '../profile/head-expression-cage.json';
+import eyeSculpt from '../profile/eye-sculpt-deltas.json';
 
 export const JOY='Joy';
 /** Explicit role cage, ordinary Catmull-Clark, and corresponding positions.
@@ -9,6 +10,7 @@ export const JOY='Joy';
  * This intentional topology revision has a real third semantic face opening. */
 function endpoint(source:number[][],level:number){
  let m={vertices:source.map(p=>p.slice()),faces:cage.faces.map(f=>f.slice())};
+ for(const [i,dx,dy,dz] of eyeSculpt.deltas){m.vertices[i][0]+=dx;m.vertices[i][1]+=dy;m.vertices[i][2]+=dz;}
  for(let i=0;i<level;i++)m=subdivideMesh(m);
  const idx:number[]=[];for(const f of m.faces)for(let j=1;j+1<f.length;j++)idx.push(f[0],f[j],f[j+1]);
  const uv=Array.from({length:m.vertices.length},(_,i)=>[i%64/63,Math.floor(i/64)/Math.max(1,Math.ceil(m.vertices.length/64)-1)]).flat();

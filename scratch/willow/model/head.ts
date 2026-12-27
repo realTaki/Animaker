@@ -40,7 +40,7 @@ function patch(name:string,nu:number,nv:number,fn:(u:number,v:number)=>T.Vector3
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setIndex(idx);g.computeVertexNormals();return mesh(name,g,color,basic);
 }
 export async function buildHeadStudy(level=2,optics=true){
- const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,g=neutralHead(level),expression=physicalExpressionHead(level),skin=mesh('Explicit low polygon head',expression.geometry,P.skin);root.add(skin,...expression.cavity);
+ const root=new T.Group();root.name='Willow neutral head';const P=WILLOW_HEAD,expression=physicalExpressionHead(level),g=expression.geometry,skin=mesh('Explicit low polygon head',g,P.skin);root.add(skin,...expression.cavity);
  const closedSample=projectedSampler(neutralHead(level,false));
  const sample=projectedSampler(g),depth=(x:number,y:number)=>sample(x,y)??closedSample(x,y)??.07;
  const seat=(x:number,y:number)=>closedSample(x,y)??.07;
@@ -64,15 +64,15 @@ export async function buildHeadStudy(level=2,optics=true){
  if(!optics)return root;
  // A surface-following, fixed optical iris/eyelid set; every mark is
  // anchored on the actual posed neutral head. No sprite or yaw correction.
- const ey=1.5658,cx=.0467,ex=.0263;
+ const ey=1.5658,cx=.0467,ex=.0227;
  const uvEye=(s:number,u:number,v:number,extra=0)=>{
   const t=2*u-1,x=s*(cx+ex*t),arch=Math.pow(Math.max(0,1-t*t),.75),mid=ey+.003*t;
-  const y=mid+(-.0155+.037*v)*arch,z=seat(x,y)-.0045+.0020*arch*Math.sin(Math.PI*v)+extra;
+  const y=mid+(-.0174+.0418*v)*arch,z=seat(x,y)-.0045+.0020*arch*Math.sin(Math.PI*v)+extra;
   return new T.Vector3(x,y,z);
  };
  const zEye=(s:number,x:number,y:number)=>{
   const t=Math.max(-1,Math.min(1,(s*x-cx)/ex)),arch=Math.pow(Math.max(0,1-t*t),.75),mid=ey+.003*t;
-  const v=Math.max(0,Math.min(1,(y-mid+.0155*arch)/Math.max(.0001,.037*arch)));
+  const v=Math.max(0,Math.min(1,(y-mid+.0174*arch)/Math.max(.0001,.0418*arch)));
   return seat(x,y)-.0044+.0020*arch*Math.sin(Math.PI*v);
  };
  function disc(name:string,s:number,x0:number,y0:number,rx:number,ry:number,col:number,lift:number){
@@ -80,13 +80,16 @@ export async function buildHeadStudy(level=2,optics=true){
  }
  for(const s of [1,-1]){
    root.add(patch('White of eye '+s,36,10,(u,v)=>uvEye(s,u,v),P.white));
-   root.add(disc('Iris dark limbus '+s,s,cx,ey+.001,.0131,.0163,P.irisEdge,.0007));
-   root.add(disc('Iris blue '+s,s,cx,ey+.0002,.0118,.0148,P.irisBlue,.0011));
-   root.add(patch('Iris upper ink wash '+s,28,6,(u,v)=>{const th=Math.PI*u,x=s*(cx+.0116*v*Math.cos(th)),y=ey+.0006+.0144*v*Math.sin(th);return new T.Vector3(x,y,zEye(s,x,y)+.0013)},0x688aaf));
-   root.add(disc('Pupil '+s,s,cx,ey+.004,.00175,.0055,P.pupil,.0016));
-   root.add(disc('Lower iris blush '+s,s,cx,ey-.009,.0052,.0030,0xc3b8cc,.0015));
-   root.add(disc('Upper specular light '+s,s,cx-.0043,ey+.009,.0020,.0026,0xf8f9fe,.00195));
-   root.add(disc('Lower eye light '+s,s,cx+.0044,ey-.010,.0016,.0017,0xfff9ee,.0019));
+   root.add(disc('Iris dark limbus '+s,s,cx,ey+.001,.0141,.0200,0x445f79,.0007));
+   // Actual portable vertex pigment on a stationary iris mesh, not a pair
+   // of flat horizontal paint discs and not a camera-based shader.
+   const iris=disc('Iris blue '+s,s,cx,ey+.0002,.0129,.0187,0xffffff,.0011);
+   const irisP=iris.geometry.getAttribute('position'),pigment:number[]=[],bottom=new T.Color(0xb4cddd),top=new T.Color(0x506f91);
+   for(let i=0;i<irisP.count;i++){const t=T.MathUtils.smoothstep(irisP.getY(i),ey-.015,ey+.017),c=bottom.clone().lerp(top,t);pigment.push(c.r,c.g,c.b);}
+   iris.geometry.setAttribute('color',new T.Float32BufferAttribute(pigment,3));(iris.material as T.MeshBasicMaterial).vertexColors=true;root.add(iris);
+   root.add(disc('Pupil '+s,s,cx,ey+.004,.00145,.0058,0x31445d,.0016));
+   root.add(disc('Lower iris blush '+s,s,cx,ey-.012,.0055,.0041,0xe6b6c9,.0015));
+   root.add(disc('Upper specular light '+s,s,cx-.0038,ey+.009,.0008,.0013,0xf8f9fe,.00195));
    const sx=(x:number)=>s*x;
    // The actual subdivided open boundary is the eyelid anchor. Draw a
    // narrow tapered 3D ribbon over its upper rim instead of painting a
@@ -96,22 +99,21 @@ export async function buildHeadStudy(level=2,optics=true){
    for(let j=0;j<indices.length;j+=3){const t=[indices[j],indices[j+1],indices[j+2]];for(let k=0;k<3;k++){const a=t[k],b=t[(k+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(',');const old=hits.get(key);if(old)old.n++;else hits.set(key,{a,b,n:1})}}
    const rimIDs=new Set<number>();
    for(const {a,b,n} of hits.values())if(n===1&&positions.getY(a)>1.540&&positions.getY(b)>1.540&&s*positions.getX(a)>0&&s*positions.getX(b)>0){rimIDs.add(a);rimIDs.add(b);}
-   const rim=Array.from(rimIDs).map(i=>new T.Vector3().fromBufferAttribute(positions,i)).sort((a,b)=>Math.atan2((a.y-ey)/.017,(s*a.x-cx)/.0238)-Math.atan2((b.y-ey)/.017,(s*b.x-cx)/.0238));
+   const rim=Array.from(rimIDs).map(i=>new T.Vector3().fromBufferAttribute(positions,i)).sort((a,b)=>Math.atan2((a.y-ey)/.019,(s*a.x-cx)/.0205)-Math.atan2((b.y-ey)/.019,(s*b.x-cx)/.0205));
    if(rim.length<24)throw Error('Missing real eyelid boundary');
    const lashPositions:number[]=[],lashIndex:number[]=[];
    for(let i=0;i<rim.length;i++){
       const p=rim[i],d=new T.Vector2(s*p.x-cx,p.y-ey).normalize(),upper=Math.max(0,d.y),outer=Math.max(0,d.x);
-      const wide=.00023+.0052*Math.pow(upper,.52)+.0016*outer*upper;
+      const wide=.00016+.0057*Math.pow(upper,.57)+.0009*outer*upper;
       const xx=p.x+s*d.x*wide,yy=p.y+d.y*wide,zz=sample(xx,yy)??p.z;
       lashPositions.push(p.x,p.y,p.z+.0016,xx,yy,Math.max(p.z-.0015,zz)+.0017);
       const a=i*2,b=2*((i+1)%rim.length);lashIndex.push(a,b,b+1,a,b+1,a+1);
    }
    const lashGeo=new T.BufferGeometry();lashGeo.setAttribute('position',new T.Float32BufferAttribute(lashPositions,3));lashGeo.setIndex(lashIndex);lashGeo.computeVertexNormals();root.add(mesh('Physical eyelid ink '+s,lashGeo,0x251e21,true));
-   root.add(surfaceStroke('Swept outer eyeliner '+s,[[sx(cx+.010),ey+.015,.0012],[sx(cx+.021),ey+.009,.0038],[sx(cx+.028),ey+.001,.0036],[sx(cx+.036),ey+.006,.0002]],(x,y)=>Math.max(seat(x,y)-.0008,depth(x,y)),0x251e21,.0011,28));
-   root.add(surfaceStroke('Upper lid fold '+s,[[sx(cx-.018),ey+.023,.00015],[sx(cx-.006),ey+.034,.00065],[sx(cx+.011),ey+.028,.00065],[sx(cx+.021),ey+.021,.00015]],depth,0x97796d,.0009,28));
-   for(const [i,z] of [.065,.069].entries())root.add(surfaceStroke('Outer lash '+s+i,[[sx(z-.004),ey+.006,.0018],[sx(z),ey+.008,.0014],[sx(z+.004),ey+.010,.0006],[sx(z+.007),ey+.012,.0001]],(x,y)=>depth(x,y)+.0008,0x30292a,.0013,16));
-   root.add(surfaceStroke('Warm eyebrow '+s,[[sx(.025),1.604,.00045],[sx(.043),1.618,.0010],[sx(.061),1.617,.0010],[sx(.070),1.609,.0003]],depth,0x9e876c,.0011,32));
+   // One real dark upper lid rather than overlapping separate lash ribbons.
+   root.add(surfaceStroke('Upper lid fold '+s,[[sx(cx-.016),ey+.024,.00015],[sx(cx-.005),ey+.031,.00065],[sx(cx+.010),ey+.027,.00055],[sx(cx+.017),ey+.023,.00015]],depth,0x97796d,.00065,28));
+   root.add(surfaceStroke('Warm eyebrow '+s,[[sx(.028),1.598,.00035],[sx(.043),1.608,.00075],[sx(.059),1.607,.00065],[sx(.067),1.600,.0002]],depth,0x9e876c,.0008,32));
  }
- root.add(surfaceStroke('Tiny nose shade',[[.001,1.545,.0002],[.003,1.543,.0006],[.002,1.541,.0007],[.001,1.541,.0002]],depth,0x99756a,.0011,20));
+ root.add(surfaceStroke('Tiny nose shade',[[.001,1.543,.0002],[.002,1.5426,.0004],[.0018,1.5414,.0004],[.001,1.541,.0002]],depth,0xc59a86,.00065,20));
  return root;
 }

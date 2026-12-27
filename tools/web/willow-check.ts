@@ -64,6 +64,6 @@ if(process.argv.includes('--willow-export')){
  const b=Buffer.from(await new GLTFExporter().parseAsync(root,{binary:true,animations:clips}) as ArrayBuffer);
  assert.equal(b.toString('ascii',0,4),'glTF');assert.equal(b.readUInt32LE(8),b.length);
  const h=JSON.parse(b.toString('utf8',20,20+b.readUInt32LE(12)));assert.equal(h.animations.length,wardrobePoses.length+2);
- const motion=h.animations.find(a=>a.name==='Cloth turn and rest');assert(motion&&motion.channels.length>=rig.joints.length+2);assert(h.skins.length>=1);assert(h.meshes.length>=meshes.length);assert(h.meshes.every(m=>m.primitives.every(p=>p.attributes.COLOR_0===undefined)));
+ const motion=h.animations.find(a=>a.name==='Cloth turn and rest');assert(motion&&motion.channels.length>=rig.joints.length+2);assert(h.skins.length>=1);assert(h.meshes.length>=meshes.length);const pigments=h.nodes.filter(n=>n.mesh!==undefined&&h.meshes[n.mesh].primitives.some(p=>p.attributes.COLOR_0!==undefined)).map(n=>n.name).sort();assert.deepEqual(pigments,['Iris blue -1','Iris blue 1']);
  await writeFile('dist/willow-wardrobe.glb',b);console.log('Validated GLB',b.length,'bytes,',h.animations.length,'pose clips');
 }
