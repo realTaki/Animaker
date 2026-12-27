@@ -1,3 +1,4 @@
+import {fittedOralCage,oralRestPoint,paintIntegralLips} from './oral-rest';
 import {nosePlane} from './nasal-plane';
 import {artOrbitPoint} from './optical-rest';
 import {authoredTemple} from './temporal-rest';
@@ -20,13 +21,15 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  // Apply the role's stationary rest sculpt on the true low-poly control
  // points, before subdividing; the charts keep their pre-sculpt edit space.
  const fitted={...cage,vertices:cage.vertices.map(p=>artOrbitPoint(...authoredTemple.point(p[0],p[1],p[2])))};
- const ears=extractTriangles(source,earTri),{geometry:g,vertices:v,quads,realMeshEdgeLoops,regions}=evaluateCage(fitted,level);
+ const witness=evaluateCage(fitted,level),bound=witness.vertices;witness.geometry.dispose();
+ const oralRest={...fitted,vertices:fittedOralCage(fitted.vertices,cage.loops['Oral.seam'])};
+ const ears=extractTriangles(source,earTri),{geometry:g,vertices:v,quads,realMeshEdgeLoops,regions}=evaluateCage(oralRest,level);
  const lipDelta=new Map<number,number[]>(),group=cage.loops['Oral.seam'],mouth=profile.mouthTopology,h=mouth.radiusXmm*.001*.8515625,cy=1.4345+.038;
  for(let j=1;j<group.length;j++)for(let k=0;k<group[j].length;k++){
   const id=group[j][k],x=cage.vertices[id][0],night=cy-.00101*Math.min(1,(x/h)**2),orig=cage.vertices[group[0][k]];
   const lower=T.MathUtils.smoothstep(night-orig[1],-.002,.002),w=1-T.MathUtils.smoothstep(Math.abs(x)/h,.72,1.);
   lipDelta.set(id,[0,-mouth.editableMaximumOpeningMm*.001*lower*w*[0,.08,.26,.52,.94,1.,.94][j],0]);}
- const open=evaluateCage(fitted,level,lipDelta),mk=open.geometry.getAttribute('position') as T.BufferAttribute;mk.name='Lips_part';g.morphAttributes.position=[mk];g.morphAttributes.normal=[open.geometry.getAttribute('normal')];
+ const open=evaluateCage({...fitted,vertices:fitted.vertices.map(oralRestPoint)},level,lipDelta),mk=open.geometry.getAttribute('position') as T.BufferAttribute;mk.name='Lips_part';g.morphAttributes.position=[mk];g.morphAttributes.normal=[open.geometry.getAttribute('normal')];
  const locate=surfaceTransfer(source,(i,l)=>l.getAttribute('uv').getX(i)<200);
  const integral=!!realMeshEdgeLoops['Auricle.L'];
  // Integrated ear pigment belongs to its own cartilage chart. Copying a
@@ -38,7 +41,7 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  const aur=new Uint8Array(v.length);if(regions)for(let i=0;i<quads.length;i++){const a=regions[i].split(':');if(a[0].startsWith('Auricle.')&&(a[1]==='floor'||Number(a[1])>=2))for(const id of quads[i])aur[id]=1;}
  const channels=new Map<string,{a:T.BufferAttribute;values:number[]}>();
  for(const [key,av] of Object.entries(source.attributes))if(!['position','normal'].includes(key))channels.set(key,{a:av as T.BufferAttribute,values:[]});
- for(let i=0;i<v.length;i++){const link=locate(v[i]);for(const [key,c] of channels){
+ for(let i=0;i<v.length;i++){const link=locate(bound[i]);for(const [key,c] of channels){
   if(key==='skinIndex'){const id=link.ids[link.weights.indexOf(Math.max(...link.weights))];for(let j=0;j<c.a.itemSize;j++)c.values.push(c.a.getComponent(id,j));}
   else if(aur[i]&&key==='color'){
    const [ex,ey]=chart[i];
@@ -60,6 +63,7 @@ export function pilotEditableHead(source:T.BufferGeometry,level:number){
  const coords=chart.flatMap(p=>p.map(n=>Math.min(1.4,Math.max(-1.4,n))));
  g.setAttribute('uv1',new T.Float32BufferAttribute(coords,2));
  g.userData={restControlCount:cage.vertices.length,controlQuadCount:cage.faces.length,level,controlLandmarkLoops:cage.loops,realMeshEdgeLoops,semanticLoops:realMeshEdgeLoops,units:'metres'};
+ paintIntegralLips(g,cage,level);
  return {skin:g,ears:integral?null:ears,vertices:v,quads};
 }
 /** Preview-only concatenation, preserving separate editability at export. */

@@ -1,3 +1,4 @@
+import {removeWitnessInk} from '../../reference/pilot/model/oral-rest';
 // The reference GLB supplies only the currently verified rig, parts and
 // optics. Scalp vertices, lids/mouth control loops and skin topology come
 // from the editable role JSON; they are NOT remeshed per character edit.
@@ -12,6 +13,7 @@ Object.defineProperty(globalThis,'FileReader',{value:Reader,configurable:true});
 const [input,out,L]=process.argv.slice(2),level=Number(L),buf=await readFile(input);const {scene,animations}=await new GLTFLoader().parseAsync(buf.buffer.slice(buf.byteOffset,buf.byteOffset+buf.byteLength),'');
 const face=scene.getObjectByName('Face') as T.SkinnedMesh;if(!face)throw Error('Missing Pilot part binding');
 const source=face.geometry,{skin:g,ears,vertices:v,quads}=pilotEditableHead(source,level);
+removeWitnessInk(scene);
 if(ears){face.geometry=ears;face.name='Ear assemblies';face.updateMorphTargets();}
 const mesh=new T.SkinnedMesh(g,face.material);mesh.name='Face';mesh.userData.role='editable.head';mesh.frustumCulled=false;
 mesh.updateMorphTargets();mesh.bind(face.skeleton,face.bindMatrix.clone());mesh.bindMode=face.bindMode;mesh.position.copy(face.position);mesh.quaternion.copy(face.quaternion);mesh.scale.copy(face.scale);face.parent!.add(mesh);if(!ears)face.removeFromParent();
