@@ -29,11 +29,23 @@ No agent-produced model/GLB, OpenCV mask, fitted coordinates, QA overlay, render
 
 All four original JPEGs are stored byte-for-byte. Original film, historical role inputs and earlier AI design variants remain intact; the alternatives are not training data or true 3D camera measurements.
 
+## User-supplied Gemini turntable (2026-12-27)
+
+[One continuous visual-only MP4](turntables/willow-gemini-turntable-silent.mp4) contains all 720 actual video frames (1280 × 720, 24 fps, 30 s). The two genuine content cuts are at frame 239 (9.958 s) and 479 (19.958 s); the [manifest](manifest.json) records the precise half-open ranges and input provenance. Do not count time as calibrated yaw.
+
+- Frames **[0, 239)**: bare head and shoulders; both lateral directions, rear and approximate frontal return.
+- Frames **[239, 479)**: head with hair; front, both sides, rear and front return; some hair ends or top may be cropped.
+- Frames **[479, 720)**: clothed body turn; both sides and back are visible, but lower legs/feet are cropped. This is not complete foot coverage.
+
+The near-frontal body views initially and at the end depict the sword on the wearer’s left, but hair, body proportions, folds and framing drift. Adjacent frames 568–569 (23.667–23.708 s) show an abrupt cowlick/rear-lock silhouette change, coat-edge change and a button-like mark becoming visible on the cuff. These are actual observed AI temporal inconsistencies, not proof of a physical 3D mesh topology change. Preserve all frames including disputed details; treat visibility, shape/style drift and pose/camera changes separately.
+
+The original source bytes, including AAC audio, remain in the original private archive and exact historical Git commit recorded in the manifest. The canonical visual file uses lossless H.264 stream copy without audio, with identical video packet payloads, PTS/DTS, durations and all decoded frame bytes/timestamps (720/720). No frames were removed, synthesized, flipped, smoothed or selected away. No diagnostic boards are stored here.
+
 ## Missing or unresolved
 
 - **independent original static concept**: No independent artist-authored static design located. Original film, directly selected source seed, and new independently generated front concept present.
 - **full body four view coverage**: Historical inferred sheet is incomplete; the new alternatives provide both nominal profile directions, but shape/style and actual chirality/camera consistency are not established.
-- **head with hair turntable**: Missing.
-- **head bald turntable**: Missing.
-- **full body turntable**: Missing.
-- **head bald view coverage**: Generated multiview sheets have nonuniform/repeated rear-oblique labels; 225 may repeat 135. A new frontal seed does not add missing side/rear observations.
+- **head with hair turntable**: Present; nominal directions only and variable visibility.
+- **head bald turntable**: Present; nominal directions only.
+- **full body turntable**: Clothed turn present, but feet/lower-leg coverage is missing. The third study also has temporal detail and camera/framing inconsistencies.
+- **head bald view coverage**: The actual clip includes side/rear directions; earlier still sheets have nonuniform/repeated rear-oblique labels (225 may repeat 135). These remain uncalibrated and potentially inconsistent.

@@ -239,17 +239,158 @@
       "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
       "sha256": "939cd1268b930b75d0142440513a58cbf54d4e66aeb8d6b9cf03557445f44830",
       "bytes": 443152
+    },
+    {
+      "path": "turntables/willow-gemini-turntable-silent.mp4",
+      "kind": "user-provided-generated-video",
+      "source": "Gemini-generated Willow reference video supplied by Taki on 2026-12-27, then exact original recovered from the authorized Mac Downloads copy; exact model version and generation prompt not recorded",
+      "original_filename": "video.mp4",
+      "original_sha256": "a6c9b30b2d6bda991fb55584e7d95d47ca4f47497981359a4e9c5a7f99b5bb86",
+      "original_bytes": 8798608,
+      "original_git": {
+        "commit": "52102f852c6b36d0e5d3754a4ca92ca1c7e80f1c",
+        "path": "scratch/willow/inputs/turntables/willow-gemini-turntable-original.mp4",
+        "blob": "cba057beb75a60b46424284fcb3c42a6ce43399e"
+      },
+      "coverage": "Three genuine sequential AI reference turns: bald head/shoulders, head and hair, clothed-body turn. Each visibly shows front, both lateral directions and rear before returning toward front; exact yaw, rigid identity and calibrated camera not established. The clothed turn does not cover the lower legs/feet fully. Some hair tips are cropped in the close-up.",
+      "notes": "All original video frames retained in actual order, including discontinuities, occlusions, style changes, apparent detail births/deaths and framing changes. Do not infer a one-to-one rigid 3D camera angle from time, mirror missing evidence, or discard disagreements. The sword appears on the character’s left in both near-frontal body views, but opposite-side visibility alone is not proof of a side switch. The original already exists in the exact historical commit and user’s source archive; only the visual stream is repeated in the current input directory.",
+      "transform": "lossless H.264 video packet stream copy without audio, no resize, re-encode, trim, angle normalization or frame removal; MP4 container remux with PyAV 19.1.0",
+      "original_audio": {
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "duration_seconds": 30.037333333333333,
+        "packet_count": 1408,
+        "encoded_packet_payload_bytes": 480598,
+        "disposition": "removed from canonical research input; original retained privately without modification"
+      },
+      "decoded_frame_verification": {
+        "opencv_version": "4.11.0",
+        "frame_count": 720,
+        "frame_pts_indices": [
+          0,
+          719
+        ],
+        "all_decoded_bgr_frames_and_presentation_times_equal": true,
+        "ordered_decoded_bgr_frame_md5_sha256": "5c67da7b26aae1dc4dd0e704dd4002ff70ed15595224ebead536a5bfe55fd8d4",
+        "digest_definition": "SHA256 of newline-separated lowercase MD5 per sequential decoded BGR frame, including final newline",
+        "encoded_video_packet_verification": {
+          "packet_count": 720,
+          "all_payload_sha256_pts_dts_duration_keyflags_equal": true,
+          "ordered_packet_record_sha256": "72577f07865651cb9e327c785bbe6baf06a3812d24ba3161c123dd977bb99eb0",
+          "digest_definition": "SHA256 of compact JSON ordered arrays [PTS seconds (reduced fraction string), DTS seconds (reduced fraction string), duration seconds (reduced fraction string), packet size, packet payload SHA256, keyframe flag]"
+        }
+      },
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "30.000000",
+        "nb_frames": "720",
+        "time_base": "1/90000",
+        "video_track_duration_units": 2700000,
+        "container_duration_seconds": 30.0,
+        "audio_track_count": 0
+      },
+      "sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+      "bytes": 7195088,
+      "segments": [
+        {
+          "purpose": "head-bald",
+          "frames": [
+            0,
+            239
+          ],
+          "seconds": [
+            0,
+            9.958333333333334
+          ],
+          "coverage": "Near front at start/end; both profiles and rear head/neck visible. Not a calibrated angle sequence."
+        },
+        {
+          "purpose": "head-with-hair",
+          "frames": [
+            239,
+            479
+          ],
+          "seconds": [
+            9.958333333333334,
+            19.958333333333332
+          ],
+          "coverage": "Near front through rear and both sides, then near front. Close-up crops hair tips/top at some angles; actual no stable metrical correspondence guaranteed."
+        },
+        {
+          "purpose": "clothed-body-turn-incomplete-lower-legs",
+          "frames": [
+            479,
+            720
+          ],
+          "seconds": [
+            19.958333333333332,
+            30
+          ],
+          "coverage": "Clothed figure with hair and sword, near front -> both side directions and rear -> near front, but feet and lower legs cropped; shape, scale, texture details and garment folds drift."
+        }
+      ],
+      "temporal_observations": [
+        {
+          "frames": [
+            238,
+            239
+          ],
+          "seconds": [
+            9.916666666666666,
+            9.958333333333334
+          ],
+          "observation": "Actual content transition from bare head to head with hair."
+        },
+        {
+          "frames": [
+            478,
+            479
+          ],
+          "seconds": [
+            19.916666666666668,
+            19.958333333333332
+          ],
+          "observation": "Actual transition from close-up head with hair to clothed body."
+        },
+        {
+          "frames": [
+            568,
+            569
+          ],
+          "seconds": [
+            23.666666666666668,
+            23.708333333333332
+          ],
+          "observation": "Adjacent frames in the body study: cowlick changes curvature/width, posterior lock ends and gaps change abruptly, visible coat edge shifts, and a small button-like cuff mark becomes apparent. A local semantic-appearance discontinuity; actual 3D cause (shape, newly generated detail, occlusion or registration) is unresolved."
+        },
+        {
+          "frames": [
+            479,
+            719
+          ],
+          "seconds": [
+            19.958333333333332,
+            29.958333333333332
+          ],
+          "observation": "Two approximate frontal returns: sword remains depicted on wearer’s left, but head/body proportion, hair locks, garment folds and framing are not identical. Final frame shows boot tops but no complete feet. This is not a matched rigid-camera pair."
+        }
+      ]
     }
   ],
   "missing_or_unresolved": {
     "independent_original_static_concept": "No independent artist-authored static design located. Original film, directly selected source seed, and new independently generated front concept present.",
     "full_body_four_view_coverage": "Prior GPT inferred four-view has front/oblique/profile/back, not independent opposite profile; two new Gemini alternative sheets depict front, both nominal profiles and back. All are generated, with differing style/proportions and possible chirality/visibility inconsistencies; none is a calibrated camera or confirmed same-shape multiview.",
-    "head_with_hair_turntable": "Missing.",
-    "head_bald_turntable": "Missing.",
-    "full_body_turntable": "Missing.",
-    "head_bald_view_coverage": "Generated eight-view sheets have uncertain/repeated rear-oblique labels (225 may repeat 135); new user-supplied frontal seed is a single view, not new side/rear observations. No calibrated camera.",
-    "head_with_hair_view_coverage": "Existing generated sheets have nominal angles only; new Gemini frontal seed is one frontal image, not a new matched orbit.",
-    "alternative_design_registration": "Retain all alternatives without cross-sheet metric fusion. Body proportions, head/eyes, cape and hair details vary; verify actual chirality, overlap and viewing direction per frame. Earlier GPT sheet has inconsistent apparent near-side scabbard between front and one profile. New Gemini sheets show wearer-left sword in front/back; opposite profile visibility is uncertain, not grounds for automatic mirroring."
+    "head_with_hair_turntable": "Present as actual decoded frames [239,479) of the supplied Gemini source; approximate directional coverage including both profiles and rear, with local style/camera ambiguity and occasional hair crop.",
+    "head_bald_turntable": "Present as actual decoded frames [0,239) of the supplied Gemini source; approximate directional coverage including both profiles and rear, but not calibrated rigid 3D truth.",
+    "full_body_turntable": "Clothed turn present as actual decoded frames [479,720); lower legs/feet are cropped, so full body coverage is incomplete. Local temporal appearance inconsistencies and framing changes are intentionally retained.",
+    "head_bald_view_coverage": "Actual Gemini turntable adds near-front/rear/both lateral contexts. Earlier generated still sheets still have uncertain/repeated oblique labels; neither provides calibrated physical camera truth.",
+    "head_with_hair_view_coverage": "Actual Gemini turntable adds near-front/rear/both lateral contexts; hair tips/top may crop and hairstyle can drift. Existing generated still sets retain nominal angles only.",
+    "alternative_design_registration": "Retain all alternatives without cross-sheet metric fusion. Body proportions, head/eyes, cape and hair details vary; verify actual chirality, overlap and viewing direction per frame. Earlier GPT sheet has inconsistent apparent near-side scabbard between front and one profile. New Gemini sheets show wearer-left sword in front/back; opposite profile visibility is uncertain, not grounds for automatic mirroring.",
+    "temporal_identity_and_view_registration": "Actual whole-turn rendering is not a known rigid 3D solution. f568→569 body segment exhibits abrupt cowlick/lock and coat/cuff appearance changes; visible and unobservable parts must be handled separately. Preserve source order and all disputed frames for final role evaluation."
   },
   "archive_root": "scratch/willow/inputs",
   "historical_role_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
