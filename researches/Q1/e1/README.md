@@ -1,0 +1,11 @@
+# Q1/e1 — Independent camera/feature versus silhouette validation
+
+**Status:** completed; camera correction rejected on the observed role comparison, and original controlled synthetic data reveal a false acceptance by the initial rule.
+
+**Design.** Compare shared-axis phase/ bounded smooth yaw and optional fixed tilt against existing registration, using excluded marker classes and angular holdouts alongside independently constructed silhouette support. Separate feature matching, camera and unknown shape. An original known-camera solid holds true geometry, camera sequence, outer masks, topology and sampling fixed while varying marker consistency (rigid, one sliding sector, three sliding sectors). True camera/geometry does not enter the inverse estimator. Thresholds and train/validation/logically held/guard splits were fixed before decisions.
+
+**Evidence.** On the previous Pilot generated turntable, held independent marker prediction improved but measured macro-region silhouette supports all regressed (aggregate 3.358 → 4.370 px); shared tilt adds no independent improvement. Retain the prior camera. This is observed-source comparison, not known true camera or blind character validation.
+
+On the known-camera control, nominal-angle MAE 2.154° improved to 0.140° (rigid) and 0.804° (one sector), but worsened to 4.636° under three-sector drift; original feature and silhouette rule still accepted all three. This disproves rule sufficiency in that fixture. Seven ±8° spline-knot bounds do not bound the interpolated correction. Leave-sector sensitivity and bound saturation were posterior diagnostics, not a newly passed gate. Candidate test files existed but were logically held, not physically inaccessible.
+
+**Sources.** [Rigid source-camera method](../../../skills/design-to-3d/references/rigid-source-calibration.md) (source note SHA256 b7a291883233833733454ec0cd869db178d314ab87b32243181bf6ff3cf4ce30; introduced 1a2a0f4), [known-camera counterexample](../../../skills/design-to-3d/references/known-camera-veto-counterexample.md) (exact reviewed SHA256 9661906a6e74da92dc612906670243c168359054eedb006855453b80097ddd5e). [Pilot input provenance](../../../scratch/pilot/inputs/manifest.json). No private marker positions, role-specific angles or dataset arrays are copied. Follow-up e2 must be prospective.

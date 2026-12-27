@@ -1,6 +1,6 @@
 # Animaker
 
-Private research on an AI-generated and algorithm-assisted modeling pipeline: expand one design image to multiple reference views or video, then reconstruct high-quality, editable stylized anime geometry. Current experiments focus on heads and hair. Classical geometry, optimization, learned models, neural or differentiable rendering, and hybrids are eligible; compare evidence, not method labels. The eventual AAAA-quality ambition is aspirational, assessed by practical modeling time, aesthetic fidelity, geometry, topology, appearance, deformation and editing. Complexity is an accuracy–cost trade-off, not a low-face-count contest. Body, clothing and full-character integration are explicitly deferred. See the [research protocol](skills/design-to-3d/references/inverse-modeling-research.md) for experiments, provenance and frozen final evaluation examples.
+Private research on an AI-generated and algorithm-assisted modeling pipeline: expand one design image to multiple reference views or video, then reconstruct high-quality, editable stylized anime geometry. Current experiments focus on heads and hair. Classical geometry, optimization, learned models, neural or differentiable rendering, and hybrids are eligible; compare evidence, not method labels. The eventual AAAA-quality ambition is aspirational, assessed by practical modeling time, aesthetic fidelity, geometry, topology, appearance, deformation and editing. Complexity is an accuracy–cost trade-off, not a low-face-count contest. Body, clothing and full-character integration are explicitly deferred. See the [research questions and controlled experiments](researches/README.md) for the original Q/e hierarchy, status and linked evidence; the [research protocol](skills/design-to-3d/references/inverse-modeling-research.md) defines scientific controls, provenance and frozen final evaluation examples.
 
 ## Canonical workflow
 
@@ -20,6 +20,7 @@ Private research on an AI-generated and algorithm-assisted modeling pipeline: ex
   - [Pilot](scratch/pilot/README.md) · [inputs](scratch/pilot/inputs/README.md)
   - [Manju](scratch/manju/README.md) · [inputs](scratch/manju/inputs/README.md)
   - [Willow](scratch/willow/README.md) · [inputs](scratch/willow/inputs/README.md)
+- [`researches/`](researches/README.md): substantive research questions (Q), controlled experiments (e), and transparent evidence/status links, not implementation probes or raw input/output data.
 - `skills/`: one canonical authoring workflow, topology guide and reusable acquisition/review prompt templates.
 - `tools/`: shared, role-independent build and verification. Current role-specific entry and verification tools live inside that role directory.
 - `dist/` (local, untracked): namespaced generated models, viewers, renders and audit outputs; not reference inputs. Agent-derived measurements, masks and overlays are diagnostic evidence, never substitute reference drawings.

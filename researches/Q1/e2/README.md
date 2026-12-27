@@ -1,0 +1,9 @@
+# Q1/e2 — Prospective sector-sensitive abstention replication
+
+**Status:** preregistered and initial 12-case controlled result available, pending independent review.
+
+**Design.** Four predeclared fresh original random geometry/camera/noise seeds (104729, 130363, 170141, 196613), each rigid/one-sector/three-sector marker drift; matched true masks and true camera. Use 32 training, 12 validation, 12 logically held and 16 guard views; camera-marker and independent marker tracks separated. The earlier feature/silhouette veto remains unchanged. New experimental abstention if leave-one-whole-sector training-only refit changes recovered yaw >4° or ≥2 knots reach the stated ±8° bounds (absolute knot ≥7.99°). This is an e1-derived hypothesis, not a universal confidence interval. Choose both decisions before held truth is opened.
+
+**Metrics.** True known-camera angular MAE, false accepts (including harmful corrections), false rejects, coverage and accepted-case conditional MAE, and independent held region support. Beneficial true improvement >0.05° in the locked protocol. Retain failures without retuning.
+
+**Evidence lock.** Original preregistration SHA256 ff2db69464241e5073502aa4c2d568f7203f0f4b73c67b398b65be44fb3e3ea, before generation; [e1 counterexample](../e1/README.md). Initial reported result: 3 harmful false acceptances → 0; two beneficial false rejections and 7/12 accepted under the new rule. This is a coverage/accuracy trade-off on the new controlled cases, not a final generalization claim. Initial frozen selection SHA256 db46c67f39ad08a33f8cc13d8abc717f189740b80400be36f984ca64e724891c and final result lock SHA256 4c16f3716ed74beecbdc3dba248a49cf1a9b236b3a25112a680446611342ea79 are reported by author; independent review of the actual result and source-free note is pending. No raw fixture data or role coefficients.
