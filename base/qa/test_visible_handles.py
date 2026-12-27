@@ -13,6 +13,12 @@ class VisibleHandles(unittest.TestCase):
         self.assertEqual(x(moved)-x(base),5)
         with self.assertRaises(ValueError):registered_box(base,0,100,(25,4),(50,65))
         with self.assertRaises(ValueError):registered_box(Image.new('RGB',(25,25)),25,25,(10,5),(20,20))
+    def test_malformed_registration_and_visibility(self):
+        im=Image.new('RGB',(80,80));anchor=(25,4);size=(50,65)
+        for args,kw in [((anchor,size),{'contrast':-1}),((anchor,size),{'cross_fraction':2}),(((1,),size),{}),((anchor,(50.5,65)),{})]:
+            with self.assertRaises(ValueError):registered_box(im,40,40,*args,**kw)
+        for sample,size0 in [(np.ones((2,2,3)),1),(np.ones((2,2)),-1),(np.array([[np.nan]]),0)]:
+            with self.assertRaises(ValueError):tip_from_mask(sample,size0)
     def test_visible_largest_component_only(self):
         m=np.zeros((30,40),bool);m[3:20,10:15]=True;m[26,33]=True
         self.assertEqual(tip_from_mask(m),[12,19])

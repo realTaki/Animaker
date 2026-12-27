@@ -11,7 +11,10 @@ from scipy.optimize import linear_sum_assignment
 
 def registered_box(image, head_pixels, target_pixels, anchor, size, *, cross_fraction=.23, contrast=30):
     a=np.asarray(image.convert('RGB'),dtype=float); h,w=a.shape[:2]
-    if len(size)!=2 or not np.isfinite([head_pixels,target_pixels,*size,*anchor,cross_fraction,contrast]).all() or min(head_pixels,target_pixels,*size)<=0: raise ValueError('Invalid registered image scale')
+    if (len(size)!=2 or len(anchor)!=2 or not all(isinstance(v,(int,np.integer)) and v>0 for v in size)
+        or not np.isfinite([head_pixels,target_pixels,*anchor,cross_fraction,contrast]).all()
+        or min(head_pixels,target_pixels,contrast)<=0 or not 0<=cross_fraction<=1):
+        raise ValueError('Invalid registered image geometry or foreground contrast')
     fg=np.linalg.norm(a-a[:3].mean((0,1)),axis=2)>contrast
     rows=np.where(fg[:,w//4:3*w//4].sum(1)>3)[0]
     if not len(rows):raise ValueError('No foreground crown found')
@@ -26,6 +29,9 @@ def read_box(image,box):
     return np.asarray(image.convert('RGB').transform(size,Image.Transform.AFFINE,affine,Image.Resampling.NEAREST),dtype='i2')
 
 def tip_from_mask(mask,min_pixels=15):
+    mask=np.asarray(mask)
+    if mask.ndim!=2 or not mask.size or not np.isfinite(mask).all() or not isinstance(min_pixels,(int,np.integer)) or min_pixels<0:
+        raise ValueError('Expected a finite 2D semantic mask and nonnegative size threshold')
     labels,count=nd.label(mask)
     if not count:return None
     areas=np.bincount(labels.ravel())[1:];largest=areas.argmax()
