@@ -7,10 +7,10 @@ const scene=new T.Scene();scene.background=new T.Color('#ede8e2');
 scene.add(new T.AmbientLight(0xfffaf9,1.79));const sun=new T.DirectionalLight(0xfff4ec,1.55);sun.position.set(-2,4,4);scene.add(sun);
 const cam=new T.OrthographicCamera(-.65,.65,.65,-.65,.02,50);
 const stages={},characterRoots={};
-const kinds=new Set(['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt','direct-relaxed','direct-dense','semantic-full','semantic-ear-shift','semantic-ear-fork','semantic-ear-retopo','semantic-ear-retopo-fork']);
+const kinds=new Set(['seed','sculpt','sculpt-connected','direct-seed','direct-sculpt','direct-relaxed','direct-dense','semantic-full','semantic-ear-shift','semantic-ear-fork','semantic-ear-retopo','semantic-ear-retopo-fork','semantic-face-sculpt-retopo-fork','semantic-face-sculpt-eye-retopo-fork','semantic-eye-retopo-fork','semantic-face-sculpt-balanced-retopo-fork','semantic-face-sculpt-balanced-eye-retopo-fork']);
 function ensureStage(shape){
  if(stages[shape])return;if(!kinds.has(shape))throw Error('Unknown study state '+shape);
- const stage=new T.Group(),root=shape.startsWith('semantic-')?makeOrbitalBust({withMouth:true,withEars:true,earOffset:shape==='semantic-full'?[0,0]:[.038,-.020],earFork:shape.endsWith('fork')?1:0,earRetopo:shape.includes('retopo')}).root:shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
+ const stage=new T.Group(),root=shape.startsWith('semantic-')?makeOrbitalBust({withMouth:true,withEars:true,earOffset:shape==='semantic-full'?[0,0]:[.038,-.020],earFork:shape.endsWith('fork')?1:0,earRetopo:shape.includes('retopo'),faceSculpt:shape.includes('balanced')?'balanced':shape.includes('face-sculpt'),eyeSculpt:shape.includes('-eye-')}).root:shape.startsWith('direct-')?makeExplicitBust(shape.slice(7)):makeBust({hair:false,clothes:shape==='sculpt-connected',shape:shape==='sculpt-connected'?'sculpt':shape,connected:shape==='sculpt-connected'});
  root.position.y=-.5;stage.add(root);scene.add(stage);stages[shape]=stage;characterRoots[shape]=root;
 }
 const deg=q=>q*Math.PI/180;

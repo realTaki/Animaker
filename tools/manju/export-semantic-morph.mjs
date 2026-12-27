@@ -9,7 +9,7 @@ globalThis.self=globalThis;globalThis.FileReader=class{
  readAsDataURL(b){b.arrayBuffer().then(x=>{this.result='data:'+b.type+';base64,'+Buffer.from(x).toString('base64');this.onloadend?.()},e=>this.onerror?.(e))}
 };
 const path=process.argv[2];if(!path)throw Error('Usage: export-semantic-morph.mjs OUTPUT_DIRECTORY');await mkdir(path,{recursive:true});
-const defaults={withMouth:true,withEars:true,clothes:true,...(process.argv.includes('--ear-retopo')?{earOffset:[.038,-.020],earFork:1,earRetopo:true}:{})},keys=['blinkHalf','blinkNear','mouthSmall','mouthWide'],controls=[{eyeOpen:.28},{eyeOpen:.10},{mouthOpen:1.4},{mouthOpen:2}];
+const defaults={withMouth:true,withEars:true,clothes:true,faceSculpt:process.argv.includes('--face-balanced')?'balanced':process.argv.includes('--face-sculpt'),eyeSculpt:process.argv.includes('--eye-sculpt'),...(process.argv.includes('--ear-retopo')?{earOffset:[.038,-.020],earFork:1,earRetopo:true}:{})},keys=['blinkHalf','blinkNear','mouthSmall','mouthWide'],controls=[{eyeOpen:.28},{eyeOpen:.10},{mouthOpen:1.4},{mouthOpen:2}];
 const source=makeOrbitalBust(defaults).root,poses=controls.map(c=>makeOrbitalBust({...defaults,...c}).root);
 const portableShells=bakePortableBackfaces(source);assert(portableShells>0);for(const p of poses)assert.equal(bakePortableBackfaces(p),portableShells);
 function flatten(r){r.updateMatrixWorld(true);const v=[];r.traverse(o=>{if(o.isMesh)v.push(o)});return v}
@@ -54,7 +54,10 @@ const hairReference=new Map(),hairDetailReference=new Map();let hairShells=0;
 if(process.argv.includes('--layered-hair')){
  if(!defaults.earRetopo)throw Error('Layered hair is validated against --ear-retopo neutral head');
  const {makeLayeredHair}=await import('../../reference/manju/layered-hair.mjs');
- const L=makeLayeredHair({headGeometry:neutral.find(x=>x.userData.semanticName==='head').geometry});
+ // Face-only sculpt candidates retain the independently frozen hair solid
+ // geometry and are collision-checked against the new true head separately.
+ const fringeStudy=process.argv.find(x=>x.startsWith('--fringe='))?.split('=')[1]||null;
+ const L=(defaults.faceSculpt||defaults.eyeSculpt)&&fringeStudy!=='observed43'?makeLayeredHair({fringeStudy}):makeLayeredHair({fringeStudy,headGeometry:neutral.find(x=>x.userData.semanticName==='head').geometry});
  for(const [i,h] of L.records.entries()){
   const name='hair_'+String(i).padStart(2,'0')+'_'+h.name.replace(/[^A-Za-z0-9_]/g,'_');h.mesh.name=name;hairReference.set(name,h.mesh.geometry);
  }
