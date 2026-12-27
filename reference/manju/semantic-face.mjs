@@ -9,6 +9,8 @@ import {closeSurfaceVolume} from '../../base/neutral-study/closed-volume.mjs';
 import {projectedSampler} from '../../base/neutral-study/projected-anchor.mjs';
 import {manjuEyeProfile} from './eye-profile.mjs';
 import {sculptBust} from './face-sculpt.mjs';
+import {applyNeckTone} from './neck-tone.mjs';
+import {applyJawInk} from './jaw-rim-ink.mjs';
 import {refineEyeInk} from './eye-ink-sculpt.mjs';
 import {earLobePoint,addConformalEarInk} from './ear-detail-sculpt.mjs';
 const mix=(a,b,t)=>a+(b-a)*t,sat=v=>Math.max(0,Math.min(1,v));
@@ -213,7 +215,9 @@ export function meshGeometry(data){
  for(const [i,p] of data.vertices.entries()){const c=vertexColor(p),label=data.labels?.[i]||'';if(label.includes('ear')){let k=/ring([0-4])/.exec(label),level=k?Number(k[1]):4;c.lerp(new T.Color(0xdf9294),[.01,.07,.02,.36,.52][level]);}if(label.includes('mouth')&&label.includes('ring3'))c.lerp(new T.Color(0xb87577),.45);col.push(c.r,c.g,c.b)}
  g.setAttribute('position',new T.Float32BufferAttribute(data.vertices.flat(),3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(ix);g.computeVertexNormals();g.computeBoundingSphere();return g;
 }
-export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false,earLobeStudy=false,earInkStudy=false,cheekStudy=false,jawStudy=false}={}){
+const neutralToneHeads=new Map();
+export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mouthOpen=1,eyeOpen=1,earOffset=[0,0],earFork=0,earRetopo=false,faceSculpt=false,eyeSculpt=false,eyeInkStudy=false,earLobeStudy=false,earInkStudy=false,cheekStudy=false,jawStudy=false,neckToneStudy=false,jawInkStudy=false}={}){
+ if((neckToneStudy||jawInkStudy)&&!jawStudy)throw Error("Fixed lower-face tone/ink requires fitted mandible");
  if(jawStudy&&!cheekStudy)throw Error("Mandible refinement requires the fitted lower cheek reference");
  if((earLobeStudy||earInkStudy)&&(!withEars||!earRetopo))throw Error('Ear detail requires existing connected retopologized ear patches');
  if(earLobeStudy&&![true,'out','balanced','rim'].includes(earLobeStudy))throw Error('Unknown ear lobe study');
@@ -297,6 +301,20 @@ export function makeOrbitalBust({clothes=true,withMouth=false,withEars=false,mou
  }
 
  if(faceSculpt||eyeSculpt||cheekStudy||jawStudy)data=sculptBust(root,data,{face:faceSculpt,eye:eyeSculpt,cheek:cheekStudy,jaw:jawStudy});
+ if(neckToneStudy){
+  // Use the very same neutral occluding head and position slots for
+  // every ordinary facial expression; vertex color is not a camera- or
+  // pose-dependent correction. Cache a clone before any preview pose.
+  const cfg={withMouth,withEars,earOffset,earFork,earRetopo,faceSculpt,eyeSculpt,eyeInkStudy,earLobeStudy,earInkStudy,cheekStudy,jawStudy},key=JSON.stringify(cfg);
+  let neutral=neutralToneHeads.get(key);
+  if(!neutral){
+   if(eyeOpen===1&&mouthOpen===1)neutral=g.clone();
+   else neutral=makeOrbitalBust({...cfg,clothes:false}).root.children.find(x=>x.name==='head').geometry.clone();
+   neutralToneHeads.set(key,neutral);if(neutralToneHeads.size>4){const k=neutralToneHeads.keys().next().value;neutralToneHeads.get(k).dispose();neutralToneHeads.delete(k)}
+  }
+  applyNeckTone(root,neckToneStudy,neutral)
+ }
+ if(jawInkStudy)applyJawInk(root,data);
  return {root,data};
 
 }
