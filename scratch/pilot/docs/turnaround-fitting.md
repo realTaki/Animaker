@@ -10,7 +10,9 @@ This Three.js path does not require Clay. It produces a rigged neutral mesh plus
 4. Build the **neutral mesh first**: jaw width changes continuously with height, side hair is a tapered section, outer fringe tips extend their actual crown-to-tip surfaces. Solve only differences for which static geometry is not enough. The two bounded, regularized residual grids are separate for groom and flesh. They move actual rigged surface vertices and their corresponding ink hulls. No floating image card or transparency trick is substituted for a missing eye. The eye rig interpolates curves across view: upper/lower lids enclose pigment and catchlights sampled on the visible head surface. A single connected lip stroke follows the face and can smile. The brow, mood, pigment and lighting style remain authored.
 5. Render first; verify top/upper/lower lid, pupil, nose/cheek/ear and hair intersections at real gameplay size as well as close-up. Test the direction and **speed** of eye travel and the frames between the reference poses; a beautiful isolated frame may still snap. Leave out at least two views. A good scalar score is not an art approval.
 
-## Reproduce Pilot's fit without a reference image
+## Reproduce Pilot's historical profile fit
+
+Run the profile-writing steps in a disposable checkout.
 
 ```sh
 npm ci
@@ -25,19 +27,10 @@ python base/fit/strands.py "$P/pilot-comb-observed.json" "$P/pilot-comb-basis.js
 python base/fit/boundary.py "$P/pilot-hair-boundary-observed.json" "$P/pilot-cage-config.json" "$P/pilot-hair-boundary.json"
 python base/fit/strokes.py "$P/pilot-ink-strokes-observed.json" "$P/pilot-basis.json" "$P/pilot-cage-config.json" "$P/pilot-ink-strokes.json" "$P/pilot-naked-brows.json"
 python base/fit/diagnostics.py scratch/pilot/profile/pilot-observed.json scratch/pilot/profile/pilot-turn.json scratch/pilot/profile/pilot-hair-turn.json
-npm test && npm run build
-# Use installed Chromium via CHROMIUM_PATH or playwright install chromium
-python tools/turnaround/capture.py dist/fit/check --angles=0,23,40,43,50,64,82,90
-python tools/turnaround/capture.py dist/fit/ids --id --angles=0,23,40,43,50,64,82,90
-python tools/turnaround/measure.py dist/fit/check dist/fit/check.json
-python tools/turnaround/masks.py dist/fit/ids dist/fit/check.json dist/fit/check.json
-# Optional for a guide you may use; the stock image reader assumes this pilot two-row layout.
-python tools/turnaround/plates.py MY_GUIDE.png scratch/pilot/profile/pilot-observed.json dist/fit/check dist/fit/report --cameras scratch/pilot/profile/pilot-cage-config.json
-npm run export:glb
-npm run export:portable
+npm test && npm run pilot:build && npm run pilot:audit
 ```
 
-To regenerate `pilot-basis.json`, capture the same camera roster with `--basis` and run `measure.py` on those stills. Supply manual points for a different palette, fringe, layout, or asymmetric character. Match the camera span in `scratch/pilot/preview/viewer.ts` to the actual drawing scale. `--pitch`, `--head` and `--perspective` are real camera/rig changes; their images are not synthesized from the frontal pose.
+Regenerate observations from the actual camera roster with the deterministic `pilotStudy.capture` API in `dist/pilot/anime-pilot.html`; [its current entry and controls](standalone.md) and the [registered diagnostics](../../../base/qa/multiview-diagnostics.md) describe captures, masks and common registration. Supply manual landmarks for another palette, fringe, layout or asymmetry. Pitch and head turns are real camera/rig changes. The `tools/turnaround/` recipes in subsequent historical experiment sections refer to archived prototype scripts from the earlier role snapshot; use current capture controls and these shared diagnostics for new work.
 
 ## Bind a different head
 

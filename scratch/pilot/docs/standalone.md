@@ -4,11 +4,11 @@ With Node 20+ and npm:
 
     npm ci
     npm test
-    npm run build
+    npm run pilot:build
 
-Open **dist/index.html** for the accepted physical Pilot in an ordinary glTF loader; optional `npm run export` builds only the asset. See [the current entry and verification](../README.md). The remainder of this note covers the project anime viewer and its older diagnostic stages.
+Open **dist/pilot/index.html** for the accepted physical Pilot in an ordinary glTF loader; optional `npm run pilot:export` builds only the asset. See [the current entry and verification](../README.md). The remainder of this note covers the project anime viewer and its older diagnostic stages.
 
-Open **dist/anime-pilot.html** by double-clicking it in a WebGL2 browser. No server, Clay install, or network connection is needed to **run** the built viewer. Use **Original / Anime correction** at a fixed angle: eye placement and the visible lower-face contour change with the character’s view angle. **Bare sculpt** hides the hair, eye/mouth drawings and ink, uses normals recomputed from the shared mesh, and applies the same studio light. Drag freely, pick a camera angle, or select **Full body** and an animation. In the historical drawing mode, the eye curves use the skinned surface, not a billboard. The current character instead has physical eye and eyelid geometry.
+Open **dist/pilot/anime-pilot.html** by double-clicking it in a WebGL2 browser. No server, Clay install, or network connection is needed to **run** the built viewer. Use **Original / Anime correction** at a fixed angle: eye placement and the visible lower-face contour change with the character’s view angle. **Bare sculpt** hides the hair, eye/mouth drawings and ink, uses normals recomputed from the shared mesh, and applies the same studio light. Drag freely, pick a camera angle, or select **Full body** and an animation. In the historical drawing mode, the eye curves use the skinned surface, not a billboard. The current character instead has physical eye and eyelid geometry.
 
 ## Where the change lives
 
@@ -16,24 +16,19 @@ Open **dist/anime-pilot.html** by double-clicking it in a WebGL2 browser. No ser
 - `base/drawing/{face-projection,view-eye,turn-lattice,ink-strokes,strand-guide}.ts` provides the reusable head-relative corrections. Each character supplies anchors, units, curves, materials and handles. Fill and outline see the same underlying surface. Eyes are painted on the head and disappear behind physical skin or hair; no far-eye billboard or per-camera painting is composited over the render.
 - `scratch/pilot/drawing/{face,toon}.ts` binds those primitives to this Pilot. It composes the jaw, orbital mask, temporal locks, ears and measured eye/nose/brow drawing. [Measure a different character](turnaround-fitting.md) describes extracting a profile, running a fit and comparing actual held-out views.
 - `scratch/pilot/tools/web/build.mjs` resolves the original Clay modules to `scratch/pilot/preview/compat.ts` for this character, with the portable modelling subset in `base/web/modeling.ts`. The shared library does not import the reference character. `npm test` checks that resolved graph.
-- The historical `dist/legacy/anime-pilot.glb` contains geometry, skin and animation with **neutral vertex-colour materials**. Standard GLB doesn't carry this app's live procedural eye drawings, directional strands, ink, or secondary-motion solver. The standalone HTML is the interactive, view-dependent result.
+- The historical `dist/pilot/legacy/anime-pilot.glb` contains geometry, skin and animation with **neutral vertex-colour materials**. Standard GLB doesn't carry this app's live procedural eye drawings, directional strands, ink, or secondary-motion solver. The standalone HTML is the interactive, view-dependent result.
 
 ## Fidelity & validation
 
 The web port implements the CAD subset this pilot needs using Three geometry and mesh CSG. Rounded polygon corners, profile offsets and some sweeps are approximations. Native edge finishing (chamfer, fillet and softening) is not reproduced. The viewer covers the needed character workflow. The viewer runs in the browser; it doesn't send models or camera input anywhere. Credits and the bundled libraries' license notices are in the HTML.
 
-The geometry test bakes the full character, validates attribute/index ranges and clips, verifies the original topology and joint bindings. `scratch/pilot/tools/web/capture.py` optionally renders both variants at 0, ±30, ±45, ±60 and ±90 degrees with Playwright in an installed Chromium. The untextured views recompute surface normals rather than using the authored anime normals; they are identical across modes. Inspect the eyes at oblique angles and both sides, and check that the front and profile views stay unchanged.
-
+The geometry test bakes the character, validates attribute/index ranges and clips, and checks topology and joint bindings. Run `npm run pilot:test` for the current guide and drawing regressions. The optional anime viewer exposes `pilotStudy.capture(yaw, variant, style)` at a fixed rest pose. Compare both variants at 0, ±30, ±45, ±60 and ±90 degrees; the neutral sculpt and accepted front/profile anchors are controls. Use the same renderer and camera when checking whether a change affects only its intended layer.
 
 ## Calibrate a new face
 
 The front, side and three-quarter drawing are all needed. Use the model's actual camera silhouette, not its triangle count, to choose the shape. A drawing may not be calibrated to a precise yaw; the pilot's drawn three-quarter appears closer to 30° than 45° from eye spacing. Start by aligning one eye and head height with a **similarity** transform (uniform scale, eye-line roll, translation). Use the shared similarity transform. Trace visible borders and mark occluded skin/cheek regions unknown.
 
-An editable annotation for the supplied pilot reference is `scratch/pilot/tools/web/pilot-calibration.json`. Once `scratch/pilot/tools/web/capture.py` has produced the fixed-pose WebGL views:
-
-    python scratch/pilot/tools/web/overlay.py --calibration scratch/pilot/tools/web/pilot-calibration.json --before dist/renders/ink-classic-30.png --after dist/renders/ink-refined-30.png --yaw 30 --output dist/pilot-trace-30.png
-
-The overlay tool needs Pillow and NumPy. Its reference tracing is hand annotated; its red render border uses a palette-specific skin mask. The comparison is a diagnostic, not measured proof of exact drawing pose. The 45° comparison is intentionally labelled angle-uncertain. Reuse the tool with your own image, crop, preset-landmark JSON and skin detector for a new character. Adjust one profile family at a time, inspect the clean picture and trace, and recheck 0°, ±30°, ±45°, ±52°, ±56°, ±60°, ±75°, ±90° and intermediate rotation. View-dependent corrections live only in the viewer. Both GLB export paths retain the neutral rest shape.
+Current observations and fit inputs live in `scratch/pilot/profile/pilot-observed.json`, `pilot-cage-config.json` and the role's [turnaround-fitting notes](turnaround-fitting.md). The [registered multiview diagnostics](../../../base/qa/multiview-diagnostics.md) produce a shared reference/actual contour comparison from explicit masks and a common camera. Treat the 30°/45° drawing registration as approximate; preserve the independent source observations and evaluate intermediate turns as well as accepted anchors. The older hand-traced palette-mask scripts were prototype measurements, superseded by these current tools.
 
 ## Calibrating intermediate views in the browser
 
@@ -79,13 +74,12 @@ pilotStudy.setContourGuide({
 Orbit in **Anime correction** mode. Compare both directions at a fixed
 angle. Restore with `pilotStudy.setTurnGuide([], 30)` and
 `pilotStudy.setContourGuide(null)`. The controls leave **Original** and
-**Bare sculpt** alone. The browser test covers reset, both turning directions,
-endpoints and returning to the same pose from different directions.
+**Bare sculpt** alone. The current `guide-test.ts` checks both directions, endpoints and repeated geometry evaluation. For visual validation, capture the rest pose at the same target yaw from both approach directions, restore both guides, and compare the actual PNG against its disabled baseline.
 
 ## Interoperable neutral GLB
 
-The historical `npm run export:legacy:portable` writes `dist/legacy/anime-pilot-portable.glb`.
-The raw predecessor `npm run export:legacy:raw` path preserves packed shader data in
+The historical `node scratch/pilot/tools/pilot/current.mjs legacy:portable` writes a separate legacy asset in `dist/pilot/legacy/`.
+The raw predecessor `npm run pilot:export:legacy:raw` path preserves packed shader data in
 vertex colours, including values outside the standard colour range. It can
 trigger validation errors in strict glTF readers. The portable export stores
 the original data in the custom `_DRAWING` attribute, emits opaque colours
@@ -119,24 +113,11 @@ it does not require optically inconsistent drawings to agree exactly. Both
 rest scalp volume and physical ear placement are shared between studies.
 Static and directed rendering are separate variants.
 
-`npm run export:legacy:fixed` writes a third, separate neutral GLB. The fixed rig
+`node scratch/pilot/tools/pilot/current.mjs legacy:fixed` writes a separate historical fixed-optics GLB in `dist/pilot/legacy/`. The fixed rig
 includes true scleral geometry, standard materials with vertex-sampled iris
 pigment, upper lash, and face strokes bound to the same physical head joint.
 Some real-time toon/hair shading remains a viewer feature. The physical entrance has its own rigid iris and real eyelid morphs. The viewer forwards blink amount (not camera yaw) to these meshes. The directed drawing’s expression pens remain a separate study.
 
-Capture a three-way comparison or an independent reverse-angle sweep:
-
-```sh
-CHROMIUM_PATH=/path/to/chromium python tools/turnaround/fixed_study.py \
-  dist/anime-pilot.html output/eyes --angles=0,40,64,90,105,120,145,180,-90,-40
-```
-
-Every PNG is rendered at the same physical angle and lens. Capture either
-groom independently; `bare` disables the back-of-ear undercoat and baked
-fringe shadow as well as the main hair mesh. `--head` rotates the bone under
-a stationary camera; `--pitch` changes physical elevation. Matched video
-frames are selected by pose, not by linear interpolation over clip length.
-
-Fixed optics optionally accept independent blink pose (0–1); movable physical lids and tapered lashes carry three mesh blend shapes in the portable glTF. Run `npm run verify:legacy:fixed` after `npm run export:legacy:fixed` to load the binary in the independent standard Three.js GLTFLoader and verify parts, real orbital spacing under head-bone rotation, standard materials, clips and blink keys.
+For a fixed-camera comparison, open `dist/pilot/anime-pilot.html` after `npm run pilot:build`. With the rest pose selected, capture the same yaw and lens using the viewer's `pilotStudy.geometryMode(0|1|2)`, `bareHead(boolean)`, and `capture(yaw, "refined", "ink", false, true, pitch, roll)` controls. The optional `headYaw` control instead turns the bone under a stationary camera; `blinkAmount(0…1)` sets the actual physical eyelid state. Source-film frames are selected by observed pose rather than linear time. Use `npm run pilot:audit` for the normal independently loaded physical GLB.
 
 Ordinary glTF runtimes can drive the three mesh morph weights in order as `max(0, 1 - abs(3*q-k))`, for `k=1,2,3` and blink amount `q` (0=open, 1=closed). These keys are controls, not an additional baked animation: all 29 existing motion clips remain present.

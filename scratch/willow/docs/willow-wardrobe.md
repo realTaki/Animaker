@@ -1,27 +1,19 @@
 # Willow: the travelling wardrobe
 
-This branch adds a second character using the same no-Clay Three.js host, the
-Pilot skeleton (including finger joints), anatomical fields and pattern tools.
-The blue Pilot still builds as before. Willow has **no finished head or hair**.
-A new head belongs at the existing `Head` joint; the current neck is the fitting
-socket. No weapon or scenery is included.
+The initial travelling-wardrobe study established a second character on the shared no-Clay Three.js host, skeleton, anatomical fields and pattern tools. It began with a fitting socket at the Head joint; subsequent Willow work added the editable head, hair, optics and expressions. The present research prioritizes head and hair; cloth work remains a preserved prior technical milestone.
 
 ## Try it
 
-From the branch root (Node 20+):
+From the repository root (Node 20+):
 
 ```sh
 npm ci
-npm run willow:build       # open dist/willow-wardrobe.html; offline orbit viewer
+npm run willow:build       # open dist/willow/willow-wardrobe.html; offline orbit viewer
 npm run willow:test        # weights, deformations and garment clearance samples
-npm run willow:export      # dist/willow-wardrobe.glb, four named fitting poses and one baked motion clip
+npm run willow:export      # dist/willow/willow-wardrobe.glb, current complete rig and clips
 ```
 
-Optional pictures, with Pillow, Playwright and compatible Chromium installed:
-`CHROMIUM_PATH=/path/to/chromium python scratch/willow/tools/web/willow-capture.py`.
-This runs the actual offline WebGL model and writes 24 images and two plates
-under `dist/wardrobe-fit/`. The source video and reference sheet are not needed
-to build and are not redistributed.
+Open the built viewer for registered static and motion comparisons. The [current role entry](../README.md) and [shared checkpoint workflow](../../../skills/design-to-3d/references/checkpoints.md) cover actual model capture, contours and independent reload. The build is independent of reference images or video.
 
 ## What to edit
 
@@ -50,7 +42,7 @@ screen-space pen edges; these live ink effects are not baked into the GLB.
 
 ## Visual checks
 
-Original video frames drove the low shoulder roll, bare collarbone, fitted
+In the original wardrobe study, source-film frames informed the low shoulder roll, bare collarbone, fitted
 dark bodice and gathered linen, shorts, crossed belts, long split/open blue-grey
 coat and soft turned-down boots. The secondary turnaround informed partly
 hidden back and seam construction. Check front, back, both three-quarters and
@@ -87,17 +79,13 @@ poses; arbitrary live wind requires the runtime solver. This is an
 art-directed bone-based cloth model, not a full finite-element fabric
 simulation. No new dependencies or baked reference images are required.
 
-To render a real multi-angle silent preview using Chromium and FFmpeg:
-```sh
-npm run willow:build
-CHROMIUM_PATH=/path/to/chromium python scratch/willow/tools/web/willow-motion-capture.py
-```
+Play the continuous cloth sequence in `dist/willow/willow-wardrobe.html` and inspect front, back and both obliques at the same sampled pose/time. `npm run willow:test` invokes the actual profile and motion checks. The prototype video-capture script belonged to the older fitting room; the current [checkpoint workflow](../../../skills/design-to-3d/references/checkpoints.md) provides the shared capture convention.
 
 The same top-level role layout is used for the reference and working characters: `profile` owns parameters, `pose` the authored skeleton and hand measurements, `model/character.ts` the entry point, `cloth` the garment construction and spring associations, `motion` the demonstration, and `preview` the individual presentation. The Willow body measurements begin with the already accepted silhouette; they are independently owned, so reference proportions and glove maps stay independent of Willow. Reusable shape, weight, skeleton and spring primitives are imported from `base`. Neither the shared base nor the Willow bundle imports Pilot assets.
 
 
 ## Standalone acceptance
-Run npm test, npm run build and npm run export:glb. The role has no Pilot runtime dependency. Prior isolated integration proved both role builds and six image-identical static views. This branch contains only Willow and the reusable base.
+Run `npm test`, `npm run willow:test`, `npm run willow:build` and `npm run willow:export` from the repository root. The Willow entry graph resolves shared base and this role, independently of Pilot. Prior isolated integration proved both role builds and six image-identical static views.
 
 ## Shared hand construction
 The measured palm, finger pose and material are independently owned by scratch/willow/profile/hand.ts. The role model calls base/model/hand.ts for actual implicit geometry, mirrored winding and joint weights. Regression on the original full skinned GLB (all five fitting/motion clips) was byte-identical across extraction. The asset-free fixture tests separate palm width and material changes.
