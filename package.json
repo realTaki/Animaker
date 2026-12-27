@@ -9,7 +9,7 @@
   "scripts": {
     "check:base": "node tools/web/check-layout.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
-    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify && npm run check:root-extension",
+    "test": "npm run check:base && npm run check:topology && npm run willow:test && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run hair:motion-verify && npm run check:root-extension && npm run check:rest-coordinate-map",
     "build": "node tools/web/willow-build.mjs",
     "export:glb": "node tools/web/willow-build.mjs --willow-export",
     "willow:build": "node tools/web/willow-build.mjs",
@@ -26,7 +26,8 @@
     "hair:motion-verify": "npm run export:glb && node tools/web/check-hair-export.mjs --motion",
     "hair:verify": "npm run export:glb && node tools/web/check-hair-export.mjs",
     "check:root-extension": "node tools/qa/check-root-extension.mjs",
-    "hair:layers": "npm run hair:verify && python -B tools/willow/hair-layer-audit.py dist/willow-wardrobe.glb dist/hair-audit/standing.json dist/hair-audit/layers-standing.json && python -B tools/willow/hair-layer-audit.py dist/willow-wardrobe.glb dist/hair-audit/Cloth-turn-and-rest-0.85.json dist/hair-audit/layers-turn085.json"
+    "hair:layers": "npm run hair:verify && python -B tools/willow/hair-layer-audit.py dist/willow-wardrobe.glb dist/hair-audit/standing.json dist/hair-audit/layers-standing.json && python -B tools/willow/hair-layer-audit.py dist/willow-wardrobe.glb dist/hair-audit/Cloth-turn-and-rest-0.85.json dist/hair-audit/layers-turn085.json",
+    "check:rest-coordinate-map": "node tools/qa/check-rest-coordinate-map.mjs"
   },
   "dependencies": {
     "three": "0.179.1",

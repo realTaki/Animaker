@@ -1,8 +1,9 @@
 import * as T from 'three';
 import {sweptRibbon,sweptRibbonData} from '../../../base/neutral-study/swept-ribbon.mjs';
+import {mapUnboundRestGroup} from '../../../base/neutral-study/rest-coordinate-map.mjs';
 import {projectedSampler} from '../../../base/neutral-study/projected-anchor.mjs';
 import {shell,table} from '../../../base/model/form';
-import {cowlick,longLocks,innerLocks,type WillowHairLock,type Rails} from '../profile/hair';
+import {cowlick,longLocks,innerLocks,fitNearRearGroom,type WillowHairLock,type Rails} from '../profile/hair';
 const fill=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
 /** The physical crown and coiffure are independent of the skin cage and
  * camera. All leaf guides in character profile are ordinary 3D landmarks. */
@@ -110,5 +111,7 @@ export function buildHair(skin?:T.BufferGeometry){
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const line=new T.Mesh(g,ink);line.name=k.name+' strand ink';lock.add(line);
  }
+ // One common fixed rest-coordinate map on every physical hair surface and detail, before their anatomical armature is attached.
+ mapUnboundRestGroup(h,fitNearRearGroom);
  return h;
 }

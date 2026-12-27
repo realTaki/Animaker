@@ -153,3 +153,22 @@ for(const lock of [...longLocks,...innerLocks]){
   }
  }
 }
+
+/** Shared one-to-one role-space groom map. The first triangular
+ * coordinate map lifts the lower hair consistently at fixed x,z; the
+ * second narrows the near-side positive x at fixed adjusted y,z.
+ * With fixed x,z the y derivative stays >=1-.032*1.5/.17 >0.
+ * With fixed y,z and .26 max strength the x derivative remains positive:
+ * x*ease' on [0,0.03] <= 1.5; 1-.26*(1+1.5)>0.
+ * The z coordinate stays physically BEHIND the garment instead of radial
+ * shrinkage pushing the animated long return forward into the sleeve.
+ * Same map on all layers/strokes, independent of camera and pose.
+ */
+export function fitNearRearGroom(x:number,y:number,z:number):XYZ{
+ const nx=ease(0,.03,x),rear=ease(.08,.13,-z);if(nx*rear===0)return [x,y,z];
+ const raised=y+.032*nx*rear*(1-ease(1.07,1.24,y));
+ const middle=ease(1.18,1.32,raised)*(1-ease(1.43,1.55,raised));
+ const tail=1-ease(1.07,1.24,raised);
+ const scale=1-.26*nx*rear*(middle+tail-middle*tail);
+ return [x*scale,raised,z];
+}

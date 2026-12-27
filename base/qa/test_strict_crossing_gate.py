@@ -55,5 +55,46 @@ class StrictCrossing(unittest.TestCase):
             with self.assertRaises(ValueError):g.mesh(f,'Skin',0,{'unknown':1})
             spec={'assetSha256':'s','primitive':0,'node':'Skin','pairs':[]}
             with self.assertRaises(ValueError):g.acknowledged(spec,'s','Skin',0,[],{'Bend':1})
+    def test_cross_primitive_pairs_keep_original_ids_and_ignore_internal_pairs(self):
+        f=self.f
+        # A has an internal true crossing at f[0]/f[1]; B is a separate copy
+        # of the crossing triangle. The new gate returns A/B pairs only.
+        for scale in (.001,1,1000):
+            b=self.v[f[1]]*scale
+            self.assertEqual(g.cross_exact(self.v*scale,f,b,np.array([[0,1,2]])).tolist(),[[0,0]])
+            mask=np.array([False,True,False,False])
+            self.assertEqual(g.cross_exact(self.v*scale,f,b,np.array([[0,1,2]]),selected_a=mask).shape,(0,2))
+        # Both domains cut: original triangle identifiers survive filtering.
+        a=self.v;f2=f[[1,3,0]]
+        self.assertEqual(g.cross_exact(a,f2,self.v,f,selected_a=np.array([False,False,True]),selected_b=np.array([False,True,False,False])).tolist(),[[2,1]])
+        with self.assertRaises(ValueError):g.cross_exact(a,f2,self.v,f,selected_b=np.zeros(len(f),bool))
+        with self.assertRaises(ValueError):g.cross_exact(a,f2,self.v,f,selected_b=np.ones(len(f),int))
+        with self.assertRaises(ValueError):g.cross_exact(a,f2,self.v,np.array([[0,1,len(self.v)]]))
+    def test_cross_primitive_real_gltf_morph_and_explicit_common_frame(self):
+        a=self.v[self.f[0]].astype('<f4');b=self.v[self.f[1]].astype('<f4');b[:,2]=1
+        delta=np.zeros_like(b);delta[:,2]=[-2.,0.,-2.];ix=np.array([0,1,2],'<u2')
+        # The GLB has distinct mesh nodes. No deformation at rest, real
+        # POSITION deltas at pose=1 cross the stationary primitive.
+        attrs=[a.tobytes(),b.tobytes(),delta.tobytes(),ix.tobytes()]
+        buf=b'';views=[]
+        for blob in attrs:views.append({'buffer':0,'byteOffset':len(buf),'byteLength':len(blob)});buf+=blob
+        d={'asset':{'version':'2.0'},'buffers':[{'byteLength':len(buf)}],'bufferViews':views,
+           'accessors':[{'bufferView':i,'componentType':5126,'count':3,'type':'VEC3'} for i in range(3)]+
+                       [{'bufferView':3,'componentType':5123,'count':3,'type':'SCALAR'}],
+           'nodes':[{'name':'Stationary','mesh':0},{'name':'Moved','mesh':1}],
+           'meshes':[{'primitives':[{'attributes':{'POSITION':0},'indices':3}]},
+                     {'extras':{'targetNames':['Bend']},'primitives':[{'attributes':{'POSITION':1},'indices':3,'targets':[{'POSITION':2}]}]}]}
+        js=json.dumps(d,separators=(',',':')).encode();js+=b' '*(-len(js)%4);buf+=bytes(-len(buf)%4)
+        chunks=struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(buf),bytes([66,73,78,0]))+buf
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'cross.glb';p.write_bytes(struct.pack('<4sII',b'glTF',2,12+len(chunks))+chunks)
+            _,A,fa,_=g.mesh(p,'Stationary',0);_,B,fb,_=g.mesh(p,'Moved',0)
+            _,C,_,_=g.mesh(p,'Moved',0,{'Bend':1})
+            self.assertEqual(g.cross_exact(A,fa,B,fb).size,0)
+            self.assertEqual(g.cross_exact(A,fa,C,fb).tolist(),[[0,0]])
+            # Frame alignment is deliberately caller-owned. If a trusted
+            # actual node transform places B elsewhere, the result changes.
+            self.assertEqual(g.cross_exact(A,fa,C+[4,0,0],fb).size,0)
+
 if __name__=='__main__':unittest.main()
 
