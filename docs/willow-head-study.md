@@ -409,3 +409,41 @@ and layered rear hair still differ; do not present this as finished.
 Private registered and real-render boards and exact raw reports are retained
 outside the source repository; no original source image/video or built GLB
 is included in this source checkpoint.
+
+## R40c: physically taper exposed roots, not the crown or free body
+
+The R39c actual object-ID turntable located elevated dorsal slabs on
+Back curling curtain 0 and 6, and a thick upper side-lock attachment.
+Two rejected coordinate-wide recess trials hid some silhouette spikes
+but made the ends blunt and added root/scalp crossings. R40c instead
+tapers the existing closed sweep's local radius within its pinned
+attachment stations. A small continuous center recession applies in
+the very same section frame. Both physical ink ribbons follow their
+actual section; all other hairs, crown, closed end topology and the
+free body remain fixed. The profile and source contain no camera rule.
+
+Actual exported Willow GLB SHA-256
+`372ee42e23652cbaceddfaf8f161360ae6ad42e869e3d67b6e23051f834b2acb`
+(16,603,980 bytes, 208 meshes, ten clips). The ordinary GLTFLoader
+five-angle review shows the upper contour improvement and finer attachment;
+some thick overlapping visible layered hair remains. The physical root
+position changes end at t=.142857 (rear pair) and .232143 (side).
+`python -B tools/willow/compare-root-baseline.py OLD.glb NEW.glb`
+checks seven changed physical/ink primitives only, 201 untouched meshes,
+all indices, UV, joint weights, previous morphs and all 1,027 animation
+tracks exact. Actual standard-asset motion is unchanged.
+
+The manifest-bound ten sampled real skeletal poses have zero tested
+visible-face and apparel strict crossings and 84 physical solid
+self checks zero. Standing raw head/scalp encounters 2,238→2,202;
+the rear pair's old head contacts disappear. The existing 56
+Front cheek lock -1 outside-root scalp encounters are unchanged.
+The same 190 pair layer domain at standing gives raw
+14,110→14,083 and at Cloth turn and rest .85s gives 15,344→15,319.
+Both-free strict face IDs are identical, not merely their totals:
+5,121/6,347 and outer candidates 415/601. There is one new
+Inner layered lock 0 / Back curling curtain 0 component pair:
+49 strict both-root encounters at each sampled state, explicitly
+reported, not exempted. The net reduction is entirely pinned-root
+contact; this is not a proof that all layers or continuous motion
+are intersection-free. No reference images or built assets stored in Git.

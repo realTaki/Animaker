@@ -3,7 +3,7 @@ import {sweptRibbon,sweptRibbonData} from '../../../base/neutral-study/swept-rib
 import {mapUnboundRestGroup} from '../../../base/neutral-study/rest-coordinate-map.mjs';
 import {projectedSampler} from '../../../base/neutral-study/projected-anchor.mjs';
 import {shell,table} from '../../../base/model/form';
-import {cowlick,longLocks,innerLocks,fitNearRearGroom,willowFringe,type WillowHairLock,type Rails} from '../profile/hair';
+import {cowlick,longLocks,innerLocks,fitNearRearGroom,willowFringe,willowRootInlay,type WillowHairLock,type Rails} from '../profile/hair';
 const fill=(color:number)=>new T.MeshStandardMaterial({color,roughness:1,side:T.DoubleSide});
 /** The physical crown and coiffure are independent of the skin cage and
  * camera. All leaf guides in character profile are ordinary 3D landmarks. */
@@ -112,6 +112,34 @@ export function buildHair(skin?:T.BufferGeometry){
    if(j>from){const a=2*(j-from-1);ix.push(a,a+1,a+2,a+1,a+3,a+2);}
   }
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const line=new T.Mesh(g,ink);line.name=k.name+' strand ink';lock.add(line);
+  // Physical closed loft and both authored ink ribbons retain exactly the
+  // same station and section transform. Only the pinned attachment tapers.
+  // No change to a guide's arc length, topology, free tail or camera.
+  if(['Back curling curtain 0','Back curling curtain 6','Long side curl 1'].includes(k.name)){
+   lock.traverse(o=>{
+    if(!(o instanceof T.Mesh))return;
+    const p=o.geometry.getAttribute('position'),u=o.geometry.getAttribute('uv');
+    const solid=o.name===k.name+' solid',parting=o.name===k.name+' parting ink',strand=o.name===k.name+' strand ink';
+    if(d.sections.length!==57||!(solid||parting||strand)||
+      (solid&&(p.count!==57*22+2||!u||u.count!==p.count))||
+      (parting&&p.count!==110)||(strand&&(p.count!==2*(to-from+1)||!u||u.count!==p.count)))throw Error('Unexpected root taper station correspondence: '+o.name);
+    let changed=false;
+    for(let i=0;i<p.count;i++){
+     const j=solid?(i<57*22?Math.floor(i/22):i===57*22?0:56):
+       parting?1+Math.floor(i/2):from+Math.floor(i/2);
+     if(u&&Math.abs(u.getY(i)-j/56)>1e-6)throw Error('Actual longitudinal root UV differs from section '+j);
+     const t=j/56,q=willowRootInlay(k.name,t);if(q.radius===1&&q.recess===0)continue;
+     const c=d.sections[j].center,x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+     // Radial center shift only towards the skull, preserve local contour
+     // and fixed cross-section plane; ink is scaled with its solid.
+     p.setXYZ(i,c[0]+q.radius*(x-c[0])-q.recess*c[0],c[1]+q.radius*(y-c[1]),
+       c[2]+q.radius*(z-c[2])-q.recess*(c[2]+.006));
+     changed=true;
+    }
+    if(changed){p.needsUpdate=true;o.geometry.computeVertexNormals();o.geometry.normalizeNormals();}
+   });
+  }
+
  }
  // One common fixed rest-coordinate map on every physical hair surface and detail, before their anatomical armature is attached.
  mapUnboundRestGroup(h,fitNearRearGroom);

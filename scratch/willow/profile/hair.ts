@@ -188,3 +188,20 @@ export const willowFringe={
    {a:.66,b:.91,start:.34,end:.96,curve:.10,width:.008}
   ]
 } as const;
+
+/** Taper only the actual scalp attachment sections which the R39c object-ID
+ * turntable identifies as projecting near the crown. The fixed free body
+ * beyond the first 16% (rear pairs) or 25% (side lock) is untouched.
+ * Radius and small center recession are continuous, in the existing
+ * section frame, not a new guide fit or a camera correction. */
+export function willowRootInlay(name:string,t:number):{radius:number,recess:number}{
+ if(name==='Back curling curtain 0'||name==='Back curling curtain 6'){
+  const w=1-ease(.00,.16,t);
+  return {radius:1-.58*w,recess:.13*w};
+ }
+ if(name==='Long side curl 1'){
+  const w=1-ease(.08,.25,t);
+  return {radius:1-.42*w,recess:.075*w};
+ }
+ return {radius:1,recess:0};
+}
