@@ -1,12 +1,12 @@
 # Animaker
 
-Private procedural 3D anime character modelling and multi-view fitting library.
+Private procedural 3D asset modeling and multi-view fitting library, with an anime-character workflow.
 
 ## Canonical workflow
 
-[Repository modeling skill](skills/anime-character-modeling/SKILL.md) · [Authoring topology and deformation](skills/anime-character-modeling/references/topology-and-deformation.md)
+[Repository modeling skill](skills/design-to-3d/SKILL.md) · [Authoring topology and deformation](skills/design-to-3d/references/topology-and-deformation.md)
 
-1. From the character design, prefer a controlled 360-degree reference video. Otherwise collect at least eight distinct views around the character. Include useful close-ups. Record provenance or external source paths, source hashes, frame/time selection, camera, pose and scale metadata. Raw private/copyrighted references stay outside Git.
+1. Start with one or two design images when needed. Generate a coherent multi-view reference, then prefer a controlled 360-degree reference video; otherwise collect at least eight distinct views around the asset. For a character isolate bare head, dressed head and whole body in A-pose. Use equivalent part or layer separation for other asset types. Include useful close-ups. Record provenance or external source paths, source hashes, frame/time selection, camera, pose and scale metadata. Raw private/copyrighted references stay outside Git.
 2. Calibrate camera and pose before measuring. Start with the neutral fully 3D bare head and bare body, then add hair, clothing and expressive components separately. Compare the reference against actual rendered geometry from matching cameras; overlay silhouettes, visible feature outlines and occlusion.
 3. Begin with a low-polygon controllable cage and progressively refine/sculpt. Freeze stable vertex correspondence, triangle winding, UVs and skin weights once topology is accepted. A vertex count match is not correspondence. Intentional remeshing creates a new version with fresh correspondence validation.
 4. Iterate across registered views, retain held-out angles, and render continuous turns. Accept improvements in geometry only after unseen views and motion confirm the fit. Keep optional stylized drawing separate from the physical neutral geometry.
