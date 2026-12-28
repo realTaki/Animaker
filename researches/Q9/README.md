@@ -14,6 +14,7 @@
 - [e5](e5/README.md): rig/weight stress and animation export/reimport (active).
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
 - [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
+- [e8](e8/README.md): actual official persistent Blender MCP versus repeated/batched CLI edits (planned/queued).
 
 ## Candidate Three.js agent tools
 
