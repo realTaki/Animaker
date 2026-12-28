@@ -1,0 +1,307 @@
+{
+  "scope": "Read-only independent ordinary GLB and source observation QA; no fit, control update, image rendering, or new source. Same previously inspected actual AI-generated design film, earlier baselines saw the film; shape-only holdout for this specific candidate, estimated marker yaws, not independently calibrated ground truth.",
+  "source_and_freeze": {
+    "source_video_sha256": "3704afe9090198e4706e040338104d42416a4579e2a8ede9308501d397c630b6",
+    "measured_camera_npz_sha256": "33786a8094ae96ea8c7c5a4bb3643dab238562bd0ad1f5a93351baa65976c4cf",
+    "exact_files": {
+      "protocol.md": "b2c50089e3f95c5067ea49aa893164ddf349cb984376dfc1e0f4e92c11433474",
+      "preflight.json": "b81ce19cd99c6faa201471e61f6a1ff8babb255a32f70d11024250f83102d8ca",
+      "preflight.py": "ad373887ef96ed87f87402756be07e4d6df63aac6dad3f01d693ef33f19e17b9",
+      "acquisition.npz": "d065f6616e40d88b3582a01c99a81873e6386ad0e04f5675ab7bc4b3ea04c327",
+      "fit-once.py": "f190d801a0392ced7fd410305412acb6e94fb168efa2a850c87f1dbbdb7226b4",
+      "fit-started.json": "d2bb80b55ccefaec930b116642f7e487b509b906ab03f344b6c276ca0d8dae57",
+      "fit-result.json": "bb2cf89dbe5ba12a19495e24c531a50dc3098f1078eeae04d3484ea6f6c05877",
+      "fit.log": "b9be433d153279446cff6cdc098cf26117ce309b47e6b9abcc446b9524c4c454",
+      "editable-controls.npz": "10b3eafc02a8c694a792fc81027f70f2625d96fef4590116ae61a1011cdea3ae",
+      "marker-head-joined.glb": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9",
+      "evaluate.py": "0e0397cde05bc25c643f5304d031430217e926b6b110e77ec77d785b189444bc",
+      "actual-evaluation.json": "c78d6533a8ac5a9fa552d518df51b8a676caa99860ed5a6122f47f0fdc92aded",
+      "actual-physical.json": "cdffcaf2170e38e03503bceda09b04ea095b8930aca870f4744a8b998bc5a85f",
+      "actual-marker-board.jpg": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+      "actual-legacy-board.jpg": "aeae9047e0eba8705818480e7c7501cf106ca40697491877236c3edda8de7d84"
+    },
+    "all_16_locked_source_files_match_recorded_sha_and_exact_git_blob": true,
+    "source_git_commits": [
+      "13e838003ec29e7d9b65454cd333fbc4415dcca3",
+      "bc788d5c90b3716518ab97450f881aae9d00f459"
+    ],
+    "actual_comparator_glb_sha256": {
+      "C1": "e3c8ae7f95babb8a7f80c65f81a76404fee3852cbd52410f57af17da8fd188ad",
+      "joined-old": "6459309ef01937d44e12a3c8cd2c19fa27ff412e4f101b71ebb11a9be6fedd6a",
+      "marker-new": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9"
+    }
+  },
+  "actual_source_review": {
+    "exact_independently_decoded_rgb_and_mask_pairs": 39,
+    "trusted_camera_frames": 166,
+    "train_frames": [
+      0,
+      5,
+      10,
+      15,
+      20,
+      25,
+      30,
+      35,
+      40,
+      45,
+      50,
+      55,
+      60,
+      65,
+      70,
+      75,
+      80,
+      85,
+      90,
+      95,
+      100
+    ],
+    "shape_only_held_frames": [
+      175,
+      180,
+      185,
+      190,
+      195,
+      200,
+      205,
+      210,
+      215,
+      220,
+      225,
+      230,
+      235
+    ],
+    "train_held_overlap": 0,
+    "registration_fit_only_train": true,
+    "global_alignment_independently_recomputed": {
+      "axis": 303.7568907222738,
+      "rigid_x_offset_px": -0.23175514134532077,
+      "surface_center_z_px": -1.5256669790652497,
+      "midpoint_train_rmse_px": 1.046316625813056,
+      "condition": 3.536653253503387,
+      "crown_raw_crop_y": 83,
+      "height_px": 520
+    },
+    "fixed_fit_source_interface": "21 filtered masks and fixed qualified yaw; no held masks passed to fit routines. Fit limit20, fixed move=None, coupled settle12; actual 8 support regrowth passes of read_neck separate. Candidate includes no feature apertures/ears/pigment."
+  },
+  "actual_geometry": {
+    "raw_vertices": 5329,
+    "welded_vertices": 5114,
+    "triangles": 10224,
+    "edges": 15336,
+    "components": 1,
+    "Euler": 2,
+    "signed_volume_H3": 0.3947940068181877,
+    "minimum_triangle_area_H2": 1.5171317825837047e-05,
+    "strict_noncoplanar_self_pairs": 0,
+    "wrong_directed_welded_edges": 0,
+    "boundary_edges": 0,
+    "overshared_edges": 0,
+    "degenerate_triangles": 0,
+    "stored_normal_unit_length_range": [
+      0.9999999588012924,
+      1.000000042735084
+    ],
+    "facet_angle_p95_degrees": 9.105230780445943,
+    "global_max_facet_angle_degrees": 137.90707702232282,
+    "global_edge_angles_above40": 84,
+    "above40_bottom_closure_rim": 72,
+    "above40_anterior_brow_nose": 6,
+    "above40_posterior_midline": 6,
+    "bottom_closure_triangles_negative_mean_stored_normal_dot_with_facet": 40,
+    "scope_of_cap_defect": "Bottom closure physical winding correct and outside observable source silhouette; its stored normals are unsuitable if that cap is ever visibly exposed.",
+    "common_anterior_throat_verified": {
+      "C1": {
+        "edges": 221,
+        "p95Degrees": 24.858394924294164,
+        "maxDegrees": 38.667477644172806,
+        "above40": 0,
+        "witnesses": []
+      },
+      "joined-old": {
+        "edges": 2326,
+        "p95Degrees": 9.430645950268822,
+        "maxDegrees": 59.10401647609581,
+        "above40": 5,
+        "witnesses": [
+          {
+            "edge": [
+              2501,
+              2802
+            ],
+            "positionH": [
+              0.013710240000915346,
+              0.01493177850418509,
+              0.31462184407494287
+            ],
+            "angle": 59.10401647609581
+          },
+          {
+            "edge": [
+              2802,
+              3036
+            ],
+            "positionH": [
+              0.04063928718537543,
+              0.015016660936949311,
+              0.3094309692581495
+            ],
+            "angle": 43.96554869961774
+          },
+          {
+            "edge": [
+              2077,
+              2311
+            ],
+            "positionH": [
+              -0.04063928718537543,
+              0.015016660936949311,
+              0.3094309692581495
+            ],
+            "angle": 50.067144478081175
+          },
+          {
+            "edge": [
+              2311,
+              2501
+            ],
+            "positionH": [
+              -0.013710240000915346,
+              0.01493177850418509,
+              0.31462184407494287
+            ],
+            "angle": 54.66736697211702
+          },
+          {
+            "edge": [
+              1872,
+              2105
+            ],
+            "positionH": [
+              -0.0625473867650285,
+              0.011096483769837073,
+              0.28226863479975495
+            ],
+            "angle": 42.02807171467266
+          }
+        ]
+      },
+      "marker-new": {
+        "edges": 2202,
+        "p95Degrees": 12.030333200672041,
+        "maxDegrees": 39.87064071206044,
+        "above40": 0,
+        "witnesses": []
+      }
+    }
+  },
+  "observed_silhouette": {
+    "all_39_marker_records_and_8_legacy_aggregates_verified": true,
+    "all_8_legacy_source_rgb_and_mask_hash_pairs_verified": true,
+    "independent_exact_metric_mask_recalculation": {
+      "marker_frames": [
+        70,
+        175,
+        210
+      ],
+      "legacy_frames": [
+        45,
+        115
+      ],
+      "arms": [
+        "C1",
+        "joined-old",
+        "marker-new"
+      ],
+      "actual_arm_camera_count": 15,
+      "scope": "Independent pixel-center geometric union mask with front-facing actual triangles; matches exact contour, p95, IoU and edge counts, no new color render; all aggregate rows arithmetically checked, only selected masks independently recomputed."
+    },
+    "marker_means": {
+      "train": {
+        "C1": {
+          "ear_omitted": {
+            "symmetricContourPx": 3.09337761759463,
+            "iouObservedROI": 0.9571019967018234
+          },
+          "all_observable_down_to_chin": {
+            "symmetricContourPx": 3.4586572319427726,
+            "iouObservedROI": 0.9528529384420278
+          }
+        },
+        "joined-old": {
+          "ear_omitted": {
+            "symmetricContourPx": 1.2213436524242947,
+            "iouObservedROI": 0.982765075889866
+          },
+          "all_observable_down_to_chin": {
+            "symmetricContourPx": 1.6406899282458767,
+            "iouObservedROI": 0.9763632725496756
+          }
+        },
+        "marker-new": {
+          "ear_omitted": {
+            "symmetricContourPx": 0.8670767748955551,
+            "iouObservedROI": 0.9878097876901347
+          },
+          "all_observable_down_to_chin": {
+            "symmetricContourPx": 1.1165643526395703,
+            "iouObservedROI": 0.9843303422762701
+          }
+        }
+      },
+      "shape-only-held": {
+        "C1": {
+          "ear_omitted": {
+            "symmetricContourPx": 3.1796521374916056,
+            "iouObservedROI": 0.9547959025793055
+          },
+          "all_observable_down_to_chin": {
+            "symmetricContourPx": 3.476832672796285,
+            "iouObservedROI": 0.9516407429101654
+          }
+        },
+        "joined-old": {
+          "ear_omitted": {
+            "symmetricContourPx": 1.3567102440364374,
+            "iouObservedROI": 0.9792735341795159
+          },
+          "all_observable_down_to_chin": {
+            "symmetricContourPx": 1.7568685625583766,
+            "iouObservedROI": 0.9733965766767133
+          }
+        },
+        "marker-new": {
+          "ear_omitted": {
+            "symmetricContourPx": 1.3339780134739139,
+            "iouObservedROI": 0.9802912186175419
+          },
+          "all_observable_down_to_chin": {
+            "symmetricContourPx": 1.5553210981122076,
+            "iouObservedROI": 0.9776141207674498
+          }
+        }
+      }
+    },
+    "legacy_means": {
+      "C1": {
+        "symmetricContourPx": 3.2629573735940784,
+        "iouObservedROI": 0.9548134674529565
+      },
+      "joined-old": {
+        "symmetricContourPx": 2.2957912071887616,
+        "iouObservedROI": 0.9671503434006363
+      },
+      "marker-new": {
+        "symmetricContourPx": 2.0008308749666726,
+        "iouObservedROI": 0.9709659036591329
+      }
+    }
+  },
+  "visual_review": {
+    "actual_marker_board_and_actual_legacy_board_personally_inspected": true,
+    "positive": "Closer external source profile, particularly front/oblique and jaw silhouette; actual joined surface closed and numerically sound.",
+    "remaining_defects": "Pinched and flared bow-tie-like neck, embossed horizontal orbital/muzzle relief, sharp central brow/nose and posterior midline kink, posterior outline mismatch in unqualified rear diagnostics. No modeled eye apertures or ears.",
+    "disposition": "Qualified local numerical geometry/contour evidence; whole-face aesthetic reject, not a finished role or blind test."
+  }
+}

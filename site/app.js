@@ -40,7 +40,7 @@ function renderRoles(){
   const key=r.id+':'+state.id,current=state.views.find(v=>v.id===roleViews.get(key))??state.views[0];
   const card=elt('article','role-card');card.id='role-'+r.id;card.dataset.stage=state.id;
   const top=elt('div','role-head'),h=elt('h3','',r.name);
-  h.prepend(elt('span','dot-role '+r.theme));top.append(h,elt('span','badge '+(state.id==='complete'?'mixed':'active'),translate(state.statusLabel)));card.append(top);
+  h.prepend(elt('span','dot-role '+r.theme));top.append(h,elt('span','badge '+(state.status==='negative'?'negative':state.id==='complete'?'mixed':'active'),translate(state.statusLabel)));card.append(top);
   const modes=elt('div','role-mode'),buttons=elt('div','mode-toggle');buttons.setAttribute('role','group');buttons.setAttribute('aria-label',r.name+' · '+t('roleVersion'));
   for(const mode of states){
    const b=elt('button','',translate(mode.label));b.type='button';b.dataset.mode=mode.id;b.setAttribute('aria-pressed',String(mode.id===state.id));

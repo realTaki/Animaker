@@ -26,3 +26,7 @@ Build outputs write to untracked `dist/manju/`. Historical snapshot commit: `edd
 ### Recent native head study checkpoint
 
 The [broad continuous carrier and same-cage C1](studies/broad-carrier/README.md) retains an editable 409 V / 400 Q cage. The [actual local follow-up](studies/broad-carrier/local-semantic-followup/README.md) improves all eight measured upper contours; throat and source shape still fail. The [previous complete native head study](studies/native-complete-head/README.md) and production role stay fixed.
+
+### Fixed-marker head and neck checkpoint (research)
+
+The [executed marker-head study](studies/marker-head-joined/experiment.ipynb) compares one actual fixed-marker carrier with C1 and the prior all-film joined head. With the same historical eight-camera registration, contour error improves from 3.263 / 2.296 to 2.001 px; qualified shape-only held ear-excluded error is 1.357→1.334 px against the prior joined shape. The 10,224-triangle shell is connected and strict-crossing free, but the embossed face, flared neck and cap normals remain artistically unsuitable. The prior joined fit had access to the same film. Read the [actual receipt and replay guard](studies/marker-head-joined/README.md); R3 and the complete role export remain unchanged.

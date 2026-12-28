@@ -634,6 +634,172 @@
               }
             }
           ]
+        },
+        {
+          "id": "marker-head-rejected",
+          "label": {
+            "en": "Marker clay",
+            "zh": "标记点灰模"
+          },
+          "revision": "Fixed-marker",
+          "dateUTC": "2026-12-28T11:22:00Z",
+          "status": "negative",
+          "statusLabel": {
+            "en": "Carrier · art rejected",
+            "zh": "载体 · 美术未通过"
+          },
+          "note": {
+            "en": "Closer external contour; the face and neck still miss the design.",
+            "zh": "外轮廓更接近；脸部与脖颈仍不符合设计。"
+          },
+          "detail": {
+            "en": "Actual 10,224-triangle carrier, 0 strict self crossings. Fixed eight-camera error 3.263 / 2.296 → 2.001 px; marker-held improvement versus prior joined is small (1.357 → 1.334 px). Historical clip, not a blind identity test. No eye/mouth/ear parts or rig; artistic rejection. R3 remains the selected default.",
+            "zh": "实际 10,224 三角面载体，自交严格交叉为 0。固定八相机误差 3.263 / 2.296 → 2.001 px；标记点留出误差较旧连接头模小幅改善（1.357 → 1.334 px）。同一历史影片，并非盲测新身份。无眼、嘴、耳部件或绑定；美术未通过。默认仍为 R3。"
+          },
+          "evidencePath": "tasks/manju/studies/marker-head-joined/experiment.ipynb",
+          "evidenceLabel": {
+            "en": "Actual checkpoint notebook",
+            "zh": "实际检查点 Notebook"
+          },
+          "provenance": {
+            "glbSHA256": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9",
+            "actualCaptureSHA256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+            "capturedSourceReceipt": "tasks/manju/studies/marker-head-joined/actual-evaluation.json"
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Front ≈+3°",
+                "zh": "正面 ≈+3°"
+              },
+              "referenceLabel": {
+                "en": "Paired video reference",
+                "zh": "同视角影片参考"
+              },
+              "renderLabel": {
+                "en": "Actual marker carrier clay",
+                "zh": "实际标记点载体灰模"
+              },
+              "sourceFrame": 0,
+              "estimatedYaw": 2.6923258530335192,
+              "sourceSplit": "train",
+              "cropProvenance": {
+                "reference": {
+                  "board": "tasks/manju/studies/marker-head-joined/actual-marker-board.jpg",
+                  "sha256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+                  "pixelBoxLTRB": [
+                    0,
+                    90,
+                    260,
+                    425
+                  ],
+                  "publicSHA256": "9fbedd56f91fa8c01f8074d37fb0b15c2fa80805c68ad97c82000efd74ed1506"
+                },
+                "render": {
+                  "board": "tasks/manju/studies/marker-head-joined/actual-marker-board.jpg",
+                  "sha256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+                  "pixelBoxLTRB": [
+                    0,
+                    1895,
+                    260,
+                    2230
+                  ],
+                  "publicSHA256": "7d9553d00b0aa8d72588aed42fcc7d9c03100c147c7b8732368acbcba3b854d6"
+                }
+              },
+              "reference": "assets/manju-marker-front-source.webp",
+              "render": "assets/manju-marker-front-clay.webp"
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "Oblique ≈−47°",
+                "zh": "斜侧 ≈−47°"
+              },
+              "referenceLabel": {
+                "en": "Paired video reference",
+                "zh": "同视角影片参考"
+              },
+              "renderLabel": {
+                "en": "Actual marker carrier clay",
+                "zh": "实际标记点载体灰模"
+              },
+              "sourceFrame": 45,
+              "estimatedYaw": -46.66259116633965,
+              "sourceSplit": "train",
+              "cropProvenance": {
+                "reference": {
+                  "board": "tasks/manju/studies/marker-head-joined/actual-marker-board.jpg",
+                  "sha256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+                  "pixelBoxLTRB": [
+                    260,
+                    90,
+                    520,
+                    425
+                  ],
+                  "publicSHA256": "1f35eb121fcd9d99704bcbaed09856ac2c3199aeda4fabd3acb0e8362ab61a98"
+                },
+                "render": {
+                  "board": "tasks/manju/studies/marker-head-joined/actual-marker-board.jpg",
+                  "sha256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+                  "pixelBoxLTRB": [
+                    260,
+                    1895,
+                    520,
+                    2230
+                  ],
+                  "publicSHA256": "ddd665f216bf5bc8e8fc528ce42f9511674cee8f74b86e9a27e8532e17fdc7a2"
+                }
+              },
+              "reference": "assets/manju-marker-oblique-source.webp",
+              "render": "assets/manju-marker-oblique-clay.webp"
+            },
+            {
+              "id": "profile",
+              "label": {
+                "en": "Near profile ≈+82°",
+                "zh": "近侧面 ≈+82°"
+              },
+              "referenceLabel": {
+                "en": "Paired video reference",
+                "zh": "同视角影片参考"
+              },
+              "renderLabel": {
+                "en": "Actual marker carrier clay",
+                "zh": "实际标记点载体灰模"
+              },
+              "sourceFrame": 86,
+              "estimatedYaw": 82.28015450813253,
+              "sourceSplit": "historical diagnostic",
+              "cropProvenance": {
+                "reference": {
+                  "board": "tasks/manju/studies/marker-head-joined/actual-marker-board.jpg",
+                  "sha256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+                  "pixelBoxLTRB": [
+                    520,
+                    90,
+                    780,
+                    425
+                  ],
+                  "publicSHA256": "e8bc48194c1ca7cdf6abd4138d40e29bd618fd26e4bf50bcbfd44ca6357697de"
+                },
+                "render": {
+                  "board": "tasks/manju/studies/marker-head-joined/actual-marker-board.jpg",
+                  "sha256": "c075ebaba2b60e3eb0f05c4b875baa058fd74817b5834c4586a0d32c168a7337",
+                  "pixelBoxLTRB": [
+                    520,
+                    1895,
+                    780,
+                    2230
+                  ],
+                  "publicSHA256": "f364754deb128c0f089dcc2c7e504655f698a7f25bde57f1754f3a9369e04f5c"
+                }
+              },
+              "reference": "assets/manju-marker-profile-source.webp",
+              "render": "assets/manju-marker-profile-clay.webp"
+            }
+          ]
         }
       ]
     },
