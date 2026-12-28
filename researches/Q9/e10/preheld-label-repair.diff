@@ -1,0 +1,11 @@
+--- frozen/readback.mjs
++++ pre-held/readback.mjs
+@@ -19,7 +19,7 @@
+    const bn=source.names[skin.joints[jj[4*k+j]]];if(/^hairstrand\d+_[0-4]$/.test(bn))affected=true;if(bn!=='Head')sole=false;
+   }only[k]=sole?1:0;
+  }
+- const kind=i>=352?(dynamic.has(name)?'dynamicSolid':name.endsWith(' ink')||name.includes(' glint ')?'hairInk':'otherHair'):(i>=322?'head':'apparel');
++ const kind=i>=352?(dynamic.has(name)?'dynamicSolid':/\b(?:ink|glint)\b/.test(name)?'hairInk':'otherHair'):(i>=322?'head':'apparel');
+  assert(!dynamic.has(name)||affected);
+  meta.push({id:i,name,kind,affected,V,T:nt,vstart,fstart,uv:UV!==null,head_only_count:only.reduce((s,v)=>s+v,0),index_sha256:sha(Buffer.from(F.buffer,F.byteOffset,F.byteLength))});
+  faceList.push(Uint32Array.from(F));uvList.push(UV===null?new Float32Array(V*2):Float32Array.from(UV));headOnlyList.push(only);

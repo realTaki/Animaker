@@ -1,0 +1,42 @@
+--- initial/simulate.ts
++++ current/simulate.ts
+@@ -14,12 +14,27 @@
+ assert.equal(chains.length,17);const hBones=chains.map((c:any)=>Array.from({length:5},(_,j)=>bones.get(c.name+'_'+j)!));assert(hBones.flat().every(Boolean));
+ const nativeMeshes=new Map<string,T.SkinnedMesh>();root.traverse(o=>{if(o instanceof T.SkinnedMesh){assert(!nativeMeshes.has(o.name));nativeMeshes.set(o.name,o);}});
+ const attrs={POSITION:'position',NORMAL:'normal',TEXCOORD_0:'uv',JOINTS_0:'skinIndex',WEIGHTS_0:'skinWeight',COLOR_0:'color'};
+-let meshes=0,att=0,attBad:any[]=[];
++let meshes=0,att=0,attBad:any[]=[],normalizedByExporter:any[]=[];
+ for(const n of src.doc.nodes){if(n.mesh===undefined)continue;
+  const m=nativeMeshes.get(n.name)!;assert(m,'native node '+n.name);const pr=src.doc.meshes[n.mesh].primitives;assert.equal(pr.length,1);const p=pr[0];meshes++;
+  for(const [k,ai]of Object.entries(p.attributes)){
+-  const prop=(attrs as any)[k];assert(prop,'unexpected '+k);const a=m.geometry.getAttribute(prop),b=src.accessor(ai);
+-  assert(a&&a.array.length===b.length);let dif=0,mx=0;for(let i=0;i<b.length;i++){const d=Math.abs(Number(a.array[i])-Number(b[i]));if(d>0){dif++;mx=Math.max(mx,d);}}
++  const prop=(attrs as any)[k];assert(prop,'unexpected '+k);let a=m.geometry.getAttribute(prop);const b=src.accessor(ai);
++  assert(a&&a.array.length===b.length);
++  // Pinned Three.js r179 GLTFExporter.isNormalizedNormalAttribute and
++  // createNormalizedNormalAttribute (L827-884): check *exported* attribute.
++  // Zero triples become +X; all nonzero triples normalize only when any
++  // source length differs from 1 by >0.0005. No geometry/model change.
++  if(k==='NORMAL'){
++   const vn=new T.Vector3();let needs=false,zeros=0;
++   for(let i=0;i<a.count;i++)if(Math.abs(vn.fromBufferAttribute(a,i).length()-1)>0.0005){needs=true;break;}
++   if(needs){
++    a=a.clone();for(let i=0;i<a.count;i++){
++     vn.fromBufferAttribute(a,i);if(vn.x===0&&vn.y===0&&vn.z===0){vn.setX(1);zeros++;}else vn.normalize();a.setXYZ(i,vn.x,vn.y,vn.z);
++    }
++    normalizedByExporter.push({mesh:n.name,zero_triples_repaired:zeros});
++   }
++  }
++  let dif=0,mx=0;for(let i=0;i<b.length;i++){const d=Math.abs(Number(a.array[i])-Number(b[i]));if(d>0){dif++;mx=Math.max(mx,d);}}
+   att++;if(dif)attBad.push({mesh:n.name,attribute:k,number:dif,max:mx});
+  }
+  const actualI=src.accessor(p.indices);assert.equal(m.geometry.index!.array.length,actualI.length);assert(m.geometry.index!.array.every((x,i)=>x===actualI[i]),'index mismatch '+n.name);
+@@ -43,7 +58,7 @@
+  });
+ }
+ const nativeExact=maxQ<=cfg.gates.native_track_max_quaternion_component_equivalence&&maxP<=cfg.gates.native_track_max_translation_m&&attBad.length===0;
+-const pre={source:src.sha256,meshes,attributes_checked:att,attribute_differences:attBad,indices_all_exact:true,tracks:tracks.length,selected_joint_tracks:tracks.filter((t:any)=>t.selected).length,all_151_native_keyframes_checked:true,max_quaternion_component_sign_equiv:maxQ,max_translation_m:maxP,quaternion_translation_scalar_differences:maxBitDiff,native_source_validation:nativeExact,wind_eligible:nativeExact,timing_seconds:(performance.now()-timer)/1000};
++const pre={source:src.sha256,meshes,attributes_checked:att,attribute_differences:attBad,exact_r179_exporter_normalization:normalizedByExporter,indices_all_exact:true,tracks:tracks.length,selected_joint_tracks:tracks.filter((t:any)=>t.selected).length,all_151_native_keyframes_checked:true,max_quaternion_component_sign_equiv:maxQ,max_translation_m:maxP,quaternion_translation_scalar_differences:maxBitDiff,native_source_validation:nativeExact,wind_eligible:nativeExact,timing_seconds:(performance.now()-timer)/1000};
+ json(join(out,'native-verification.json'),pre);console.log('native verification',JSON.stringify(pre));assert(nativeExact,'Native source/GLB round-trip failed; no candidate or winds evaluated');
+ native.reset(0);root.updateMatrixWorld(true);
+ const v=new T.Vector3(),q0=new T.Quaternion();
