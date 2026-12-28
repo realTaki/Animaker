@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const elt=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const repo='https://github.com/realTaki/animake/blob/main/';
-let data,lang='en',filter='all';const roleViews=new Map(),roleModes=new Map();let currentFigure=null;
+let data,lang='en',filter='all';const roleViews=new Map(),roleModes=new Map(),openExperimentDetails=new Set();let currentFigure=null;
 try{if(localStorage.getItem('animaker-language')==='zh')lang='zh'}catch{}
 const translate=value=>typeof value==='string'?value:value?.[lang]??value?.en??'';
 const t=key=>translate(data.ui[key]);
@@ -91,8 +91,28 @@ function renderMetrics(){
  }
 }
 function renderFilter(){const c=$('filter');c.replaceChildren();for(const s of ['all','positive','mixed','negative','archived','planned']){const b=elt('button','',t(s));b.type='button';b.setAttribute('aria-pressed',String(filter===s));b.addEventListener('click',()=>{filter=s;renderFilter();renderAtlas();[...c.children].find(x=>x.getAttribute('aria-pressed')==='true')?.focus()});c.append(b)}}
+function rememberExperimentDetails(detail){
+ if(detail.open)openExperimentDetails.add(detail.dataset.experimentId);else openExperimentDetails.delete(detail.dataset.experimentId);
+}
+function renderExperimentDetails(q,e){
+ const d=e.details;if(!d)return null;
+ const disclosure=elt('details','experiment-details');disclosure.dataset.experimentId=q.id+'/'+e.id;
+ disclosure.open=openExperimentDetails.has(disclosure.dataset.experimentId);
+ const toggle=elt('summary','experiment-toggle');
+ toggle.append(elt('span','detail-caret'),elt('span','',t('experimentDetails')));
+ toggle.setAttribute('aria-label',t('experimentDetails')+' · '+q.id+'/'+e.id+' · '+translate(e.title));
+ const panel=elt('div','experiment-panel'),fields=elt('dl','experiment-fields');
+ for(const [field,label] of [['question','detailQuestion'],['comparison','detailComparison'],['criteria','detailCriteria'],['conclusion','detailConclusion']]){
+  const row=elt('div','experiment-field');row.append(elt('dt','',t(label)),elt('dd','',translate(d[field])));fields.append(row);
+ }
+ panel.append(fields,link(d.evidence,t('detailEvidence'),'detail-evidence'));
+ disclosure.append(toggle,panel);
+ disclosure.addEventListener('toggle',()=>{if(disclosure.isConnected)rememberExperimentDetails(disclosure)});
+ return disclosure;
+}
 function renderAtlas(){
- const c=$('atlas'),expanded=new Set([...c.querySelectorAll('details[open]')].map(e=>e.dataset.qid));c.replaceChildren();
+ const c=$('atlas'),expanded=new Set([...c.querySelectorAll('.question-card[open]')].map(e=>e.dataset.qid));
+ c.querySelectorAll('.experiment-details').forEach(rememberExperimentDetails);c.replaceChildren();
  for(const q of data.questions){
   const experiments=filter==='all'?q.experiments:q.experiments.filter(e=>e.status===filter);
   if(filter!=='all'&&!experiments.length&&q.status!==filter)continue;
@@ -104,7 +124,8 @@ function renderAtlas(){
   for(const e of experiments){
    const row=elt('div','experiment'),desc=elt('div'),a=link(e.link,translate(e.title),'e-title experiment-link');
    a.setAttribute('aria-label',translate(e.title)+' · '+(e.link.endsWith('.ipynb')?t('notebook'):t('readExperiment')));
-   desc.append(a,elt('p','e-copy',translate(e.summary)));row.append(elt('span','e-id',e.id),desc,badge(e.status));list.append(row)
+   desc.append(a,elt('p','e-copy',translate(e.summary)));row.append(elt('span','e-id',e.id),desc,badge(e.status));
+   const disclosure=renderExperimentDetails(q,e);if(disclosure)row.append(disclosure);list.append(row)
   }
   card.append(list);const control=elt('div','question-control');control.append(link(q.link,t('researchDetails')));card.append(control);c.append(card)
  }

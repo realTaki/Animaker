@@ -1,5 +1,6 @@
 """A public artifact contains exactly curated progress files, never repo inputs."""
 import hashlib
+import json
 from pathlib import Path
 import re
 import shutil
@@ -8,12 +9,46 @@ import sys
 SOURCE = Path(__file__).resolve().parent
 FIXED = {"index.html", "styles.css", "app.js", "data.json", "favicon.svg", ".nojekyll"}
 
+def validate_experiment_details(manifest, repository):
+    """Every visible experiment has bilingual, source-linked explanation."""
+    seen = set()
+    fields = {"question", "comparison", "criteria", "conclusion"}
+    for question in manifest["questions"]:
+        for experiment in question["experiments"]:
+            qid, eid = question["id"], experiment["id"]
+            key = qid + "/" + eid
+            if key in seen:
+                raise ValueError(f"Duplicate experiment card: {key}")
+            seen.add(key)
+            details = experiment.get("details")
+            if not isinstance(details, dict) or set(details) != fields | {"evidence"}:
+                raise ValueError(f"Missing or invalid experiment detail fields: {key}")
+            for field in fields:
+                value = details[field]
+                if (not isinstance(value, dict) or set(value) != {"en", "zh"}
+                        or any(not isinstance(v, str) or not v.strip() for v in value.values())):
+                    raise ValueError(f"Missing bilingual {field}: {key}")
+            evidence = details["evidence"]
+            if evidence != experiment["link"] or not isinstance(evidence, str):
+                raise ValueError(f"Evidence differs from card link: {key}")
+            path = Path(evidence)
+            if (path.is_absolute() or ".." in path.parts
+                    or path.parts[:3] != ("researches", qid, eid)
+                    or not (repository / path).is_file()):
+                raise ValueError(f"Unavailable experiment evidence: {key}")
+    if not seen:
+        raise ValueError("No experiment cards")
+    return len(seen)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("Usage: python3 site/stage.py OUTPUT")
     output = Path(sys.argv[1]).resolve()
     if output == SOURCE or SOURCE in output.parents or output in SOURCE.parents:
         raise SystemExit("Stage must be separate from the source directory")
+    count = validate_experiment_details(json.loads((SOURCE / "data.json").read_text(encoding="utf-8")), SOURCE.parent)
+    print(f"Bilingual experiment details verified: {count}")
     paths = (SOURCE / "public-files.txt").read_text(encoding="utf-8").splitlines()
     if len(paths) != len(set(paths)) or set(paths) & FIXED != FIXED:
         raise SystemExit("Missing or duplicate required public files")

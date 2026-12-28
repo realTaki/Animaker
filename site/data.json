@@ -264,6 +264,30 @@
     "attachedHead": {
       "en": "Attached head",
       "zh": "所用头模"
+    },
+    "experimentDetails": {
+      "en": "Experiment details",
+      "zh": "实验说明"
+    },
+    "detailQuestion": {
+      "en": "Question",
+      "zh": "研究问题"
+    },
+    "detailComparison": {
+      "en": "Comparison",
+      "zh": "对照方法"
+    },
+    "detailCriteria": {
+      "en": "Acceptance criteria",
+      "zh": "判断标准"
+    },
+    "detailConclusion": {
+      "en": "Conclusion",
+      "zh": "结论"
+    },
+    "detailEvidence": {
+      "en": "Source & evidence",
+      "zh": "实验依据"
     }
   },
   "roles": [
@@ -1082,7 +1106,26 @@
             "en": "Pilot held contour worsened; Lumine profiles disagree. Both corrections rejected.",
             "zh": "Pilot 留出轮廓变差，Lumine 侧脸不一致；两项校正均拒绝。"
           },
-          "link": "researches/Q1/e1/experiment.ipynb"
+          "link": "researches/Q1/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can refining the camera angle from tracked facial features improve alignment without distorting the inferred head?",
+              "zh": "根据面部特征轨迹修正相机角度，能否改善对齐而不扭曲推断出的头形？"
+            },
+            "comparison": {
+              "en": "Pilot: prior angles versus smooth yaw correction versus shared tilt, using 32 fitting and 10 previously inspected check views. A separate real Lumine render study tested known yaw and AI-generated views.",
+              "zh": "Pilot：原角度、平滑偏航修正、统一倾角，对比32张拟合视图和10张曾查看的检查视图；另用真实Lumine渲染与AI图测试角度。"
+            },
+            "criteria": {
+              "en": "Require improved excluded landmark errors, no observable region worsening by >1 px, and independent silhouette improvement. Known-yaw joint criterion: mean ≤3.5°, max ≤7.5°, all held cues available.",
+              "zh": "要求未参与拟合的地标误差改善、可观察区域误差不增加超过1 px、独立轮廓改善；已知角度联合判据为均值≤3.5°、最大≤7.5°，且所有留出特征可用。"
+            },
+            "conclusion": {
+              "en": "Rejected: Pilot landmarks improved 3.595→3.193 px but held contour error rose 3.358→4.370 px. Known-model mask yaw averaged 0.167°, but one held joint cue was missing; AI yaw is unknown.",
+              "zh": "未成立：Pilot地标误差3.595→3.193 px，但检查轮廓误差升至4.370 px（原3.358）；已知模型轮廓测角平均误差0.167°，但联合特征有一视图缺失，AI图真实角度未知。"
+            },
+            "evidence": "researches/Q1/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1095,7 +1138,26 @@
             "en": "4/6; five beneficial and zero harmful in every arm. AI warnings remain unverified.",
             "zh": "4/6；各组均接受5次有效、0次有害校正。AI告警尚无真值验证。"
           },
-          "link": "researches/Q1/e2/experiment.ipynb"
+          "link": "researches/Q1/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does disagreement between spatial sectors help reject harmful camera corrections?",
+              "zh": "不同空间区域的角度估计相互冲突时，能否识别并拒绝有害的相机修正？"
+            },
+            "comparison": {
+              "en": "19 known-camera Lumine/Fischl queries: standard silhouette matching, leave-one-region abstention, and matched interleaved-row deletion; additional generated images were diagnostic only.",
+              "zh": "19张已知相机的Lumine/Fischl查询图：标准轮廓匹配、留一空间区域判断是否弃权、等量交错行删减；另检查生成图。"
+            },
+            "criteria": {
+              "en": "Abstain for >4° sector disagreement or inadequate remaining support; harmful/beneficial change is >0.5°. Require ≥50% fewer harmful corrections, ≥75% beneficial retention, and no new harm.",
+              "zh": "区域差异>4°或剩余支持不足则弃权；真实角度误差变动>0.5°判为有害/有益。要求有害修正减少≥50%、保留≥75%有益修正且不新增伤害。"
+            },
+            "conclusion": {
+              "en": "Not established: all arms had five beneficial and zero harmful corrections, so no harmful baseline cases existed to test reduction; 4/6 gates passed. Six extra warnings on AI images have unknown true yaw.",
+              "zh": "未成立：三组均5个有益、0个有害修正，缺少有害基线样本可验证减少效果，4/6项过门。AI图新增6个警报，但无真实角度可验证。"
+            },
+            "evidence": "researches/Q1/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1108,7 +1170,26 @@
             "en": "Fischl 5/6; Barbara boundary band 6/6 silhouette gates (2D only).",
             "zh": "Fischl 5/6；Barbara 边界带 6/6 轮廓门槛（仅二维）。"
           },
-          "link": "researches/Q1/e4/experiment.ipynb"
+          "link": "researches/Q1/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do locally supported view masks handle inconsistent generated references better than global weighting?",
+              "zh": "当生成参考图不一致时，按局部视轴支持筛选轮廓，是否好于全局置信度加权？"
+            },
+            "comparison": {
+              "en": "Actual Lumine, Keqing, Fischl and Barbara reference studies compared uniform/global, confidence-weighted, strict intersection, opposing-axis veto and local boundary-band support.",
+              "zh": "真实Lumine、Keqing、Fischl、Barbara参考图，比较均匀/全局、置信加权、严格交集、对视轴否决和局部边界带支持。"
+            },
+            "criteria": {
+              "en": "Use known-source held IoU and false positive/negative coverage. Fischl local veto required mean IoU gain ≥0.02, FP reduction ≥10%, FN increase ≤0.05 plus worst-view safeguards; Barbara boundary-band had six locked gates.",
+              "zh": "以已知模型留出视图的IoU、误纳和漏纳衡量。Fischl局部否决要求平均IoU提高≥0.02、误纳减少≥10%、漏纳增量≤0.05及最差视图保护；Barbara边界带有六项预设门槛。"
+            },
+            "conclusion": {
+              "en": "Mixed: confidence weighting failed (Lumine held IoU 0.609→0.501); Fischl local veto 0.657→0.756 passed 5/6, while Barbara boundary-band passed 6/6. These are projected-mask results, not proof of complete 3D recovery.",
+              "zh": "部分成立：置信加权失败（Lumine留出IoU 0.609→0.501）；Fischl局部否决0.657→0.756，5/6项通过；Barbara边界带6/6通过。结论限于投影轮廓，不证明完整三维恢复。"
+            },
+            "evidence": "researches/Q1/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1121,7 +1202,26 @@
             "en": "Trusted feature marks recover known turn angles to about 1°; featureless backs remain approximate.",
             "zh": "可信特征点将已知转角误差降至约 1°；无特征的后脑勺仍需近似角度。"
           },
-          "link": "researches/Q1/e5/experiment.ipynb"
+          "link": "researches/Q1/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can content-tracked turntable angles replace evenly interpolated camera angles?",
+              "zh": "依据旋转视频中的特征轨迹测角，能否替代匀速插值的角度？"
+            },
+            "comparison": {
+              "en": "Two known anime VRM heads (clean and image-distorted renders) and three real AI turntables; compare five-key-angle interpolation, feature-derived angles and optional outline refinement.",
+              "zh": "两款已知动漫VRM头模（原始及图像扰动渲染）和三个实际AI旋转视频；比较五关键角度插值、特征测角及可选轮廓优化。"
+            },
+            "criteria": {
+              "en": "Compare true yaw/shape errors on known heads and frozen-registration contour errors on omitted film frames; mark support of at least eight effective features determines trusted frames. No universal preregistered numerical pass threshold.",
+              "zh": "已知头模比较真实角度/形状误差，影片检查帧比较固定配准轮廓误差；至少8个有效标记支持可信帧。未设统一预注册数值通过线。"
+            },
+            "conclusion": {
+              "en": "Positive on tested data: trusted known yaw errors fell from about 6–7° to 0.07–0.97°; frozen role contour residuals were 0.65–1.18% of head height. Untrusted rear frames were excluded and AI yaw is not truth-verified.",
+              "zh": "在所测数据成立：可信已知角度误差约6–7°降至0.07–0.97°；三个角色固定配准轮廓残差为头高0.65–1.18%。排除了不可信后视帧，AI真实角度未验证。"
+            },
+            "evidence": "researches/Q1/e5/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1149,7 +1249,26 @@
             "en": "Held hull IoU .9068 → .9130; editable topology fails.",
             "zh": "留出轮廓 IoU .9068 → .9130；可编辑拓扑未通过。"
           },
-          "link": "researches/Q2/e1/experiment.ipynb"
+          "link": "researches/Q2/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can semantic surface charts and mixed camera elevations recover an editable layered anime face?",
+              "zh": "语义曲面分区和混合俯仰视图能否恢复可编辑的分层动漫脸？"
+            },
+            "comparison": {
+              "en": "Real Lumine open layered head: six horizontal versus six mixed-elevation views; a separate eye-region chart compared oracle correspondence with sparse visible RGB tracks.",
+              "zh": "真实Lumine开放式分层头部：六张水平视图与六张混合俯仰视图；眼区曲面另对比真值辅助对应与稀疏RGB可见轨迹。"
+            },
+            "criteria": {
+              "en": "Evaluate 11 held known-view silhouettes, true depth and coverage, and physical editable topology. This was a descriptive comparison with topology checks, not a universal preregistered shape threshold.",
+              "zh": "评估11张已知几何留出视图的轮廓、真实深度、覆盖率及物理可编辑拓扑；属于描述性对照和拓扑检查，无统一预注册形状通过线。"
+            },
+            "conclusion": {
+              "en": "Mixed: mixed elevation improved IoU 0.9068→0.9130 and depth error 11.22→10.44 mm, but the concave eye-region chart failed topology. Sparse RGB charts had higher depth error than oracle-aided charts.",
+              "zh": "部分成立：混合俯仰使IoU 0.9068→0.9130、深度误差11.22→10.44 mm，但凹陷眼区曲面拓扑失败；稀疏RGB对应的深度误差大于真值辅助组。"
+            },
+            "evidence": "researches/Q2/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1162,7 +1281,26 @@
             "en": "Curved crease IoU .5884 → .7755; zero strict crossings.",
             "zh": "曲面眼睑 IoU .5884 → .7755，零严格穿插。"
           },
-          "link": "researches/Q2/e2/experiment.ipynb"
+          "link": "researches/Q2/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can separate thin optical layers recover eyelid creases and highlights more faithfully than flat pieces?",
+              "zh": "分离薄光学层是否比平面部件更准确恢复眼睑折线和高光？"
+            },
+            "comparison": {
+              "en": "Real Lumine eye highlights and upper-lid creases; compare a flat versus curved low-parameter chart with five fitting and eleven held known-camera images.",
+              "zh": "真实Lumine眼高光与上眼睑折线；低参数平面与曲面分区对照，5张拟合、11张已知相机留出图。"
+            },
+            "criteria": {
+              "en": "Compare held mask IoU, visible true depth error and strict host intersections; check intended open topology and local edit isolation. Descriptive physical/accuracy criteria, no universal preregistered threshold.",
+              "zh": "比较留出掩膜IoU、可见真实深度误差和与承载面严格穿插；验证预期开放拓扑及局部编辑隔离。无统一预注册数值门槛。"
+            },
+            "conclusion": {
+              "en": "Positive for isolated layers: curved crease IoU rose 0.588→0.776, depth error fell 0.502→0.238 mm, and host crossings became zero. Exact semantic masks/cameras were supplied; no full eye reconstruction claim.",
+              "zh": "孤立薄层成立：曲面折线IoU 0.588→0.776，深度误差0.502→0.238 mm，与承载面穿插归零。输入含精确语义掩膜和相机，不代表整眼重建。"
+            },
+            "evidence": "researches/Q2/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e3",
@@ -1175,7 +1313,26 @@
             "en": "Depth improves; rear coverage still fails.",
             "zh": "深度改善，后缘覆盖仍未通过。"
           },
-          "link": "researches/Q2/e3/experiment.ipynb"
+          "link": "researches/Q2/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can interior markers and views beyond tangency resolve a real iris’s hidden surface?",
+              "zh": "内部对应点和越过切线的视角能否确定真实虹膜的隐藏曲面？"
+            },
+            "comparison": {
+              "en": "Two actual Lumine iris bases: outlines alone versus exact projected interior 2D markers; a second front-only versus multi-axis fit added rear-side observations.",
+              "zh": "两片真实Lumine虹膜底面：仅轮廓与真值投影的内部2D点；另比较仅正面与加入后斜/多轴观察。"
+            },
+            "criteria": {
+              "en": "Markers must reduce true depth error ≥50% with no added strict crossings. Multi-axis must improve rear recall ≥20 percentage points, nearest error ratio ≤1.1, with no strict self-crossings.",
+              "zh": "标记组要求真实深度误差降低≥50%、不新增严格穿插；多轴组要求后侧召回率提高≥20个百分点、最近距离误差比≤1.1且无严格自交。"
+            },
+            "conclusion": {
+              "en": "Rejected for complete recovery: marker depth error fell 2.515→0.756 mm and crossings to zero, but rear support was absent. Multi-axis rear recall 74.56%→89.25% gained only 14.69 points.",
+              "zh": "完整恢复未成立：标记组深度误差2.515→0.756 mm且穿插归零，但无后侧支持；多轴组后侧召回率74.56%→89.25%，仅提升14.69个百分点。"
+            },
+            "evidence": "researches/Q2/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1188,7 +1345,26 @@
             "en": "Actual eyepatch: oracle tracks cut front depth error 14.68→0.49 mm; grazing remains ambiguous.",
             "zh": "真实眼罩：理想对应点使正面深度误差 14.68→0.49 mm；掠射仍不明确。"
           },
-          "link": "researches/Q2/e4/experiment.ipynb"
+          "link": "researches/Q2/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Which observations constrain editable depth: more camera axes or true interior 2D correspondences?",
+              "zh": "更多相机轴与内部2D对应点，哪种更能约束可编辑的深度？"
+            },
+            "comparison": {
+              "en": "One real Fischl face patch, fixed cubic chart; five horizontal or mixed-angle cameras, each with outline only or oracle-projected 2D markers. Eight known-camera held views.",
+              "zh": "一个真实Fischl脸部小片，固定三次曲面；五张水平或混合角度相机，分别使用仅轮廓或真值投影2D点。8张已知相机留出视图。"
+            },
+            "criteria": {
+              "en": "Require ≥10% true front-depth RMSE reduction, held mean IoU loss ≤0.03 and valid geometry. Only 2D marker projections enter the fitted chart, not source XYZ.",
+              "zh": "要求真实正面深度RMSE降低≥10%、留出平均IoU下降≤0.03且几何有效；拟合只读取点的2D投影，不读取源XYZ。"
+            },
+            "conclusion": {
+              "en": "Mixed: markers cut horizontal depth RMSE 14.683→0.489 mm, mixed-angle 8.610→0.573 mm; held IoU improved, but grazing-depth error remained about 20 mm. Oracle markers do not establish practical RGB observability.",
+              "zh": "部分成立：标记使水平组深度RMSE 14.683→0.489 mm、混合角度组8.610→0.573 mm；留出IoU改善，但掠视深度误差仍约20 mm。真值标记不证明普通RGB可观测。"
+            },
+            "evidence": "researches/Q2/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1201,7 +1377,26 @@
             "en": "Barbara: 5 tracks, 2 families; 6/3 needed. No fit or held scoring.",
             "zh": "Barbara：5条轨迹、2类特征，低于6/3门槛。未拟合或留出评分。"
           },
-          "link": "researches/Q2/e5/experiment.ipynb"
+          "link": "researches/Q2/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Are fixed anatomical landmarks consistently visible enough in ordinary anime RGB views to constrain a cage?",
+              "zh": "普通动漫RGB多视图中，固定解剖地标是否足够稳定可见来约束控制笼？"
+            },
+            "comparison": {
+              "en": "Two independent RGB-only readers marked 11 candidate identities on nine known-camera renderings of Barbara; planned matched silhouette-only versus silhouette-plus-triangulation fit.",
+              "zh": "两名独立标注者仅看Barbara九张已知相机RGB渲染，标记11类候选点；计划对比仅轮廓与加入三角化点的相同控制笼。"
+            },
+            "criteria": {
+              "en": "Both readers agree ≤4 px; track requires ≥3 views, ≥25° span, rank 3, condition ≤10, RMS ≤3 px, leave-one-out ≤6 px. Need ≥6 identities across ≥3 anatomical families before fitting.",
+              "zh": "双读差≤4 px；每轨≥3视图、跨度≥25°、秩3、条件数≤10、RMS≤3 px、留一预测≤6 px；拟合前须至少6点、3类解剖区域。"
+            },
+            "conclusion": {
+              "en": "Eligibility failed: 5 tracks qualified from only the eye and mouth (2 families). No cage fit or held 3D evaluation was run; this is a real observation-availability negative, not a fit comparison.",
+              "zh": "观测资格失败：仅5条轨迹、眼及口2个区域合格。因此未进行控制笼拟合或留出三维评估；这是实际观测可用性的负结果，不是算法拟合优劣。"
+            },
+            "evidence": "researches/Q2/e5/experiment.ipynb"
+          }
         },
         {
           "id": "e6",
@@ -1214,7 +1409,26 @@
             "en": "Shared topology; three related source faces share a 98-triangle orbital overlap band.",
             "zh": "共用拓扑；三个同族面部模型有98三角面眼区重合过渡带。"
           },
-          "link": "researches/Q2/e6/experiment.ipynb"
+          "link": "researches/Q2/e6/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can distinct anime identities share a reusable topology and coordinated facial morph contract?",
+              "zh": "不同动漫人物能否共享可编辑拓扑和协同面部形变契约？"
+            },
+            "comparison": {
+              "en": "Inspect actual VRoid female/male models, an alternative Godette head, and related HJT face meshes; compare exact indices, semantic rings, proportions and native expression deltas.",
+              "zh": "检查真实VRoid男女头、不同构造的Godette及相关HJT脸部网格；比较索引、语义环线、比例和原生表情位移。"
+            },
+            "criteria": {
+              "en": "Descriptive checks: exact index identity, manifold semantic borders, actual normalized shape differences and coordinated physical aperture/optical morphs. No preregistered universal topology gate.",
+              "zh": "描述性检验：索引完全一致、语义边界拓扑、实际归一化形状差异，以及物理开口/光学层的协同形变；无通用预注册拓扑门槛。"
+            },
+            "conclusion": {
+              "en": "Positive evidence for the sampled families: all 9 VRoid index arrays matched despite median shape difference 4.65% of head height; native blink moves skin and optical layers together. It is not proof every anime head shares one cage.",
+              "zh": "样本族成立：VRoid九组索引完全一致，但形状差异中位数达头高4.65%；原生眨眼同时移动皮肤和光学层。不能推断所有动漫头都共享一个控制笼。"
+            },
+            "evidence": "researches/Q2/e6/experiment.ipynb"
+          }
         },
         {
           "id": "e7",
@@ -1227,7 +1441,26 @@
             "en": "Paint improves eye contour but ghosts; yaw morph improves 24.4%, adds 63 closed-blink crossings. 3/5 rejected.",
             "zh": "绘制眼部轮廓更贴合但有残影；视角形变改善 24.4%，闭眼新增 63 处穿插。3/5 未通过。"
           },
-          "link": "researches/Q2/e7/experiment.ipynb"
+          "link": "researches/Q2/e7/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does angle-driven eye geometry outperform a fixed model without sacrificing motion safety or portability?",
+              "zh": "随视角变化的眼部几何能否优于固定模型，同时保持动作安全和可移植性？"
+            },
+            "comparison": {
+              "en": "Actual Willow: fixed eye geometry, view-conditioned 2D pigment and actual yaw-driven morph on the same rig; three fitting and four historically observed check views.",
+              "zh": "实际Willow：固定眼几何、视角条件二维色层、同骨架上的真实偏航驱动形变；3张拟合、4张历史检查图。"
+            },
+            "criteria": {
+              "en": "Require held combined eye/iris error ≤85% of baseline, other regions not materially worse, bounded transitions (≤1.5 mm per yaw step), zero new strict crossings and valid blink/reload.",
+              "zh": "要求检查眼/虹膜误差≤基线85%，其他区域不明显回退，视角切换位移≤1.5 mm，并验证眨眼、重载及无新增严格穿插。"
+            },
+            "conclusion": {
+              "en": "Rejected: yaw morph reduced eye union error 15.379→11.755 px and iris error 15.515→11.590 px, but produced 63 new strict crossings during closed blink. Pigment is a nonportable 2D diagnostic.",
+              "zh": "未成立：视角形变使眼区误差15.379→11.755 px、虹膜15.515→11.590 px，但闭眼时新增63处严格穿插；色层仅为不可移植的2D诊断。"
+            },
+            "evidence": "researches/Q2/e7/experiment.ipynb"
+          }
         },
         {
           "id": "e8",
@@ -1240,7 +1473,26 @@
             "en": "HRNet landmarks improve; matched human-prior and native shape fits still fail art.",
             "zh": "HRNet关键点改善；真人先验和原生脸模拟合均未通过美术。"
           },
-          "link": "researches/Q2/e8/experiment.ipynb"
+          "link": "researches/Q2/e8/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a pretrained head prior or anime landmark detector initialize an editable anime face from real reference views?",
+              "zh": "预训练头模先验或动漫地标检测器能否从实际参考视图初始化可编辑动漫脸？"
+            },
+            "comparison": {
+              "en": "GNM neutral versus bounded fitted identity on the three roles, CPU/CUDA and predictor controls; then HRNet landmarks and matched manual/HRNet fits on the native Manju anterior shell.",
+              "zh": "三个角色比较GNM中性与有界身份拟合、CPU/CUDA及预测器；另在Manju原创前脸上对照人工与HRNet地标拟合。"
+            },
+            "criteria": {
+              "en": "GNM must improve all held roles ≥15% with error ≤7 px and sane visual shape. HRNet observation gate: MAE ≤15 px, max ≤30 px, ≥75% points within 10 px and ≥20% improvement over GLR.",
+              "zh": "GNM要求三个留出角色均改善≥15%、误差≤7 px且视觉合理；HRNet观测门槛为MAE≤15 px、最大≤30 px、≥75%点在10 px内、较GLR改善≥20%。"
+            },
+            "conclusion": {
+              "en": "Mixed: GNM did not meet all held geometry gates; HRNet provided useful landmarks. Native Manju held error 12.227→10.042 px (manual), 10.577 px (HRNet), but visible orbital folds and incomplete anterior anatomy still fail art.",
+              "zh": "部分成立：GNM未达到全部留出几何门槛，HRNet地标有用。Manju原创前脸留出误差12.227→10.042 px（人工）/10.577 px（HRNet），但眼眶折痕及不完整前脸仍不通过美术。"
+            },
+            "evidence": "researches/Q2/e8/experiment.ipynb"
+          }
         },
         {
           "id": "e9",
@@ -1253,7 +1505,26 @@
             "en": "Three AI normal maps cut visible held depth error 16.23→9.22 mm; seams remain.",
             "zh": "三张AI法线图使留出可见深度误差16.23→9.22 mm；仍有拼接断层。"
           },
-          "link": "researches/Q2/e9/experiment.ipynb"
+          "link": "researches/Q2/e9/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can semantic discontinuity-aware normal integration improve depth over silhouette hulls?",
+              "zh": "区分语义曲面边界的法线积分能否比轮廓外壳更准确恢复深度？"
+            },
+            "comparison": {
+              "en": "Actual Lumine known geometry: whole versus split-region integration using geometric, authored and generated normals; one-front versus three-view generated normal maps, matched oracle masks/cameras.",
+              "zh": "实际Lumine已知几何：整域与语义分域积分，比较真实几何/作者/生成法线；另测单正面与三视图生成法线，使用相同真值辅助掩膜和相机。"
+            },
+            "criteria": {
+              "en": "Three-view gate: observed depth error ≥25% lower and near/mixed held ≥15% lower than stronger hull; coverage loss/overdraw increase each ≤3 points, normal mean error ≤25°. Evaluate discontinuities.",
+              "zh": "三视图门槛：观测深度误差较较强外壳降低≥25%、近/混合留出降低≥15%，覆盖率下降/过绘增量各≤3个百分点，法线均误差≤25°，另查间断。"
+            },
+            "conclusion": {
+              "en": "Mixed scope: semantic split helped; generated three-view held depth error fell 16.225→9.225 mm and passed 10/10 gates. The result is visible 2.5D support on one known asset, not a connected editable complete head.",
+              "zh": "范围内部分成立：分域有效；三视图生成法线使留出深度误差16.225→9.225 mm，10/10项通过。但只证明一个已知资产的可见2.5D支持，非完整可编辑头部。"
+            },
+            "evidence": "researches/Q2/e9/experiment.ipynb"
+          }
         },
         {
           "id": "e10",
@@ -1266,7 +1537,26 @@
             "en": "HJT 4/5; native Manju 3/5. Contour base helps, local relief candidates rejected.",
             "zh": "HJT 4/5、Manju 3/5；轮廓基模改善，法线浮雕候选均未通过。"
           },
-          "link": "researches/Q2/e10/experiment.ipynb"
+          "link": "researches/Q2/e10/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does adding normal-map relief to a coarse surface improve useful 3D facial detail?",
+              "zh": "在粗略曲面上加入法线图起伏，能否改善有效的三维脸部细节？"
+            },
+            "comparison": {
+              "en": "Real Lumine matched editable base with silhouette, normal, contour and local relief variants; also test actual native Manju shell with frontal or two-view generated normal relief.",
+              "zh": "真实Lumine相同可编辑底形，对照轮廓、法线、粗轮廓和局部起伏；另在实际Manju原创前脸上比较正面及双视图生成法线起伏。"
+            },
+            "criteria": {
+              "en": "Primary local high-pass depth error must fall ≥10%; full-domain and near/mixed held depth errors cannot worsen >5%, with physical/visual gates. Native extension separately tests profiles/landmarks and geometry.",
+              "zh": "主判据为局部高频深度误差降低≥10%；全域及近/混合留出深度误差不得恶化>5%，另要求物理/视觉过门。Manju扩展另测侧廓、地标和几何。"
+            },
+            "conclusion": {
+              "en": "Rejected: high-frequency error 1.518→1.431 mm was only a 5.73% gain (4/5 gates). Manju extension passed 3/5; two-view profile error worsened 2.058→2.760 px despite strongly aligned normal maps.",
+              "zh": "未成立：高频误差1.518→1.431 mm，仅改善5.73%（4/5项）；Manju扩展3/5项，法线图配准很好，但双视图侧廓误差2.058→2.760 px。"
+            },
+            "evidence": "researches/Q2/e10/experiment.ipynb"
+          }
         },
         {
           "id": "e11",
@@ -1279,7 +1569,26 @@
             "en": "Actual oblique placement helps; ear shape/normal gates still fail.",
             "zh": "实际斜视改善定位，耳形与法线验收仍未通过。"
           },
-          "link": "researches/Q2/e11/experiment.ipynb"
+          "link": "researches/Q2/e11/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does one extra oblique view and normal-map relief make an editable ear more faithful?",
+              "zh": "增加一张斜视图与法线图起伏，能否让可编辑耳形更忠实？"
+            },
+            "comparison": {
+              "en": "Real Lumine ear: front/profile versus added oblique versus added normal detail; analogous Manju visible arcs and one generated normal map on a closed ear model.",
+              "zh": "真实Lumine耳：正/侧视、加入斜视、加入法线细节；Manju用实际可见耳弧和一张生成法线图作对应的闭合耳壳对照。"
+            },
+            "criteria": {
+              "en": "Known ear requires extra-view mean IoU gain ≥0.02 and depth improvement ≥5%; normal refinement requires ≥10% normal error decrease, with silhouette/depth safeguards and valid topology. Manju contour gate is ≥10% gain.",
+              "zh": "已知耳要求加斜视后IoU提高≥0.02、深度误差降低≥5%；法线细化要求法线误差降低≥10%，且轮廓、深度及拓扑过门。Manju轮廓要求改善≥10%。"
+            },
+            "conclusion": {
+              "en": "Overall rejected: Lumine IoU only 0.8109→0.8138 and depth 2.578→2.574 mm. Manju oblique arcs improved 5.626→4.392 px, but normal error worsened 15.76→17.42°; attachment is unverified.",
+              "zh": "总体未成立：Lumine IoU仅0.8109→0.8138、深度2.578→2.574 mm；Manju斜视耳弧5.626→4.392 px改善，但法线误差15.76→17.42°恶化，真实耳根接合未验证。"
+            },
+            "evidence": "researches/Q2/e11/experiment.ipynb"
+          }
         },
         {
           "id": "e12",
@@ -1292,7 +1601,26 @@
             "en": "Depth Anything V2 Small cuts ImageGen error 30.76→8.38 mm; joint vs normals 3/5.",
             "zh": "Depth Anything V2 Small使留出误差30.76→8.38mm；联合相较法线3/5。"
           },
-          "link": "researches/Q2/e12/experiment.ipynb"
+          "link": "researches/Q2/e12/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Is adding inferred relative depth to normal integration more useful than either cue alone?",
+              "zh": "将推断相对深度与法线积分结合，是否优于任一单独线索？"
+            },
+            "comparison": {
+              "en": "Known Lumine source: silhouette, normals, two ImageGen depth cues, combined cues; then identical RGB with a purpose-built Depth Anything V2 predictor. Separate role-map registration preflight.",
+              "zh": "已知Lumine：轮廓、法线、两张ImageGen深度图及融合；再对相同RGB使用专门Depth Anything V2预测器。另检查角色图注册。"
+            },
+            "criteria": {
+              "en": "Combined must beat both single cues ≥15% observed and ≥10% near-held depth error, coverage/overdraw within 3 points. Predictor must beat ImageGen ≥20%; added value beyond normals still requires ≥10%.",
+              "zh": "融合须较两种单线索观测深度误差降低≥15%、近留出降低≥10%，覆盖/过绘差≤3个百分点；专用预测器较ImageGen须改善≥20%，增益超过法线仍须≥10%。"
+            },
+            "conclusion": {
+              "en": "Mixed: original ImageGen fusion failed 4/8 gates; purpose-built near-held error fell 30.76→8.38 mm (6/6), yet combined 8.31 versus normals 8.90 mm missed the 10% gain gate.",
+              "zh": "部分成立：初始ImageGen融合仅4/8项；专用预测器近留出误差30.76→8.38 mm，6/6项；但融合8.31 mm对单法线8.90 mm未达到10%增益门槛。"
+            },
+            "evidence": "researches/Q2/e12/experiment.ipynb"
+          }
         },
         {
           "id": "e13",
@@ -1305,7 +1633,26 @@
             "en": "18 sampled states: 620–704→0 crossings; cap winding fixed, likeness rejected.",
             "zh": "18 个采样姿态：穿插 620–704→0；修复封口绕序，外观仍未通过。"
           },
-          "link": "researches/Q2/e13/experiment.ipynb"
+          "link": "researches/Q2/e13/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does constructing real facial modules separately improve physical validity while preserving Manju’s likeness?",
+              "zh": "独立构造真实脸部模块，能否改善物理有效性并保留Manju的外形？"
+            },
+            "comparison": {
+              "en": "Historical whole-head-first Manju with comparable oral inventory versus modular carrier, globes, eyelids, ears, mouth cavity, teeth and tongue. Same six historical views and actual expression states.",
+              "zh": "历史整体头模优先的Manju（补齐可比口腔）与模块化承载面、眼球、眼睑、耳、口腔牙舌；相同6张历史视图和真实表情状态。"
+            },
+            "criteria": {
+              "en": "Check actual connected apertures, oriented closed parts, zero strict physical self/cross intersections, topology, expression intermediates and visible source alignment. Require physical and appearance sanity; no numerical source-likeness threshold was preregistered.",
+              "zh": "检查真实连通开口、闭合部件朝向、零严格物理自交/穿插、拓扑、表情中间态及参考对齐；要求物理与视觉合理，未预注册统一外形误差阈值。"
+            },
+            "conclusion": {
+              "en": "Art rejected: modular neutral strict crossings fell 704→0, but mean contour error rose 2.509→4.214 px. A later winding-only repair fixes oral orientation in both arms; hair was not attempted.",
+              "zh": "美术未成立：模块中性严格穿插704→0，但平均轮廓误差2.509→4.214 px。后续仅修复两组口腔绕序；未进行发型阶段。"
+            },
+            "evidence": "researches/Q2/e13/experiment.ipynb"
+          }
         },
         {
           "id": "e14",
@@ -1318,7 +1665,26 @@
             "en": "Three side loops and frontal stand-out grow joined ears, about 3% of ear height from two known ears. Scope: suitable pre-rig head.",
             "zh": "侧面三圈线与正面突出量生成连体耳朵；两个已知耳朵误差约耳高 3%。适用于合格的绑定前头模。"
           },
-          "link": "researches/Q2/e14/experiment.ipynb"
+          "link": "researches/Q2/e14/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can three traced side-ear loops and frontal stand-out create a true ear connected to the head?",
+              "zh": "侧面三条耳廓线和正面突出宽度，能否生成与头真实连接的耳朵？"
+            },
+            "comparison": {
+              "en": "Two known anime heads plus three roles: painted ear, flat plate, preexisting inserted auricle, and a grown ear with traced loops; also test mark/margin sensitivity.",
+              "zh": "两个已知动漫头及三个角色：贴图耳、平片耳、插入式耳壳和按标线从头生长的耳；另做标注扰动敏感性检查。"
+            },
+            "criteria": {
+              "en": "Descriptive evaluation, no universal preregistered pass line: true bidirectional ear distance, outline at 11 novel angles, closed seam, zero folds/crossings, and visual shape.",
+              "zh": "描述性评估，无通用预注册通过线：真实双向耳面距离、11个新角度轮廓、闭合接缝、零折叠/穿插及视觉形态。"
+            },
+            "conclusion": {
+              "en": "Positive for the recipe: with cheek-line support, true-ear distance about 2.81–3.29% of ear height versus painted 12.71–23.05%; new-view outlines 1.35–1.54% versus flat plate 1.73–1.77%. No rig or new-identity guarantee.",
+              "zh": "方法在样本成立：加颊线后真实耳面距离为耳高2.81–3.29%，贴图耳为12.71–23.05%；新视角轮廓1.35–1.54%，平片1.73–1.77%。不证明绑定或新身份泛化。"
+            },
+            "evidence": "researches/Q2/e14/experiment.ipynb"
+          }
         },
         {
           "id": "e15",
@@ -1331,7 +1697,26 @@
             "en": "Joined head and neck remove measured >60° folds on five heads. Shape gains are mixed; lower-neck source support is incomplete.",
             "zh": "头颈连接使五个头模测得的 >60° 折角归零。形状提升不一，颈部下段参考不足。"
           },
-          "link": "researches/Q2/e15/experiment.ipynb"
+          "link": "researches/Q2/e15/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a separately computed neck joined to the head eliminate underside folds without sacrificing shape accuracy?",
+              "zh": "将独立计算的颈部接至头模，能否消除下颌折叠同时保持准确形状？"
+            },
+            "comparison": {
+              "en": "Two known heads and three roles: head cut at chin, one radial surface cut lower, and separate head/neck surfaces connected by a loop. Same film observations.",
+              "zh": "两个已知头及三个角色：截在下巴、同一径向面向下延长、独立头颈面以环线连接；使用相同影片观测。"
+            },
+            "criteria": {
+              "en": "Descriptive actual mesh comparison, no universal preregistered numerical gate: bends >60°, crossings, true jaw/neck distance and omitted film outline; inspect from beneath.",
+              "zh": "描述性真实网格对照，无通用预注册数值线：统计>60°急折、穿插、真实颌颈距离及留出影片轮廓，并观察下方。"
+            },
+            "conclusion": {
+              "en": "Mixed: joined neck removed all >60° bends on five heads. Known jaw error improved 0.88→0.57% of head height on one, worsened 0.50→0.60% on the other; real-role below-chin truth is unavailable.",
+              "zh": "部分成立：头颈连接使五个样本>60°急折归零。一个已知头颌区误差0.88→0.57%头高，另一个0.50→0.60%恶化；角色下巴以下没有真实三维真值。"
+            },
+            "evidence": "researches/Q2/e15/experiment.ipynb"
+          }
         },
         {
           "id": "e16",
@@ -1344,7 +1729,26 @@
             "en": "Static traced openings on three roles; two improve registered iris position. Eye patches and mouth pocket precede animation.",
             "zh": "三个角色实现真实静态开孔；两个虹膜位置改善。眼片与嘴部口袋是动画建模的起点。"
           },
-          "link": "researches/Q2/e16/experiment.ipynb"
+          "link": "researches/Q2/e16/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can traced lid and mouth openings preserve carrier geometry and improve visible feature placement?",
+              "zh": "按眼睑和嘴的标线切出真开口，能否保留承载面并改善五官位置？"
+            },
+            "comparison": {
+              "en": "Pilot, Manju and Willow: remove complete triangles, precise cut without support loops, or cut plus two loops; compare painted features with real openings and separate shallow eyes.",
+              "zh": "Pilot、Manju、Willow：删整三角面、精确切割无支撑环、切割加两环；并比较贴图五官与真实开口及独立浅眼片。"
+            },
+            "criteria": {
+              "en": "Descriptive checks, no universal preregistered numerical gate: traced border deviation, triangle quality, enlargement before inversion, exact expected boundaries, crossings and omitted-frame feature errors.",
+              "zh": "描述性判据，无通用预注册数值门槛：标线边界误差、三角面品质、翻面前可扩大幅度、预期开放边、穿插及留出帧五官误差。"
+            },
+            "conclusion": {
+              "en": "Mixed: precise cuts have zero boundary deviation, loops allow 13–24% enlargement before inversion. Iris location improved on Pilot 2.46→1.94% of head height and Willow, little on Manju; mouth did not improve. Not full globes/oral animation.",
+              "zh": "部分成立：精确切割边界误差为零，支撑环使翻面前眼孔可扩大13–24%。Pilot虹膜位置误差2.46→1.94%头高，Willow也改善，Manju变化极小；嘴无改善，非完整眼球/口腔动画。"
+            },
+            "evidence": "researches/Q2/e16/experiment.ipynb"
+          }
         },
         {
           "id": "e17",
@@ -1357,7 +1761,26 @@
             "en": "Film-to-head initializers: .17–.27% registered row error, .48/.52% one-way carrier distance on two familiar known heads. Two formative readers.",
             "zh": "影片生成头模初稿：配准行轮廓误差 .17–.27%；两个既有已知头模单向表面距离 .48/.52%。两次形成性读者试验。"
           },
-          "link": "researches/Q2/e17/experiment.ipynb"
+          "link": "researches/Q2/e17/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can another reader use the written film-to-head guide, and which manual marks materially affect shape?",
+              "zh": "另一名读者能否根据影片建头指南完成建模，哪些手工标记对形状真正重要？"
+            },
+            "comparison": {
+              "en": "Five films: new renders of two familiar known heads plus three role films; sequential agent readers revised the guide, with one-at-a-time mark perturbation.",
+              "zh": "五段影片：两个熟悉已知头的新渲染及三段角色影片；两名顺序读者帮助完善指南，另逐一扰动标记。"
+            },
+            "criteria": {
+              "en": "Formative descriptive evaluation, not a preregistered matched reader trial: one-way true surface distance on known carriers, registered omitted-frame outlines (ear rows and horizontal shift removed), and export topology.",
+              "zh": "形成性描述评估，非预注册匹配读者实验：已知承载面真值单向距离、配准后留出轮廓（去耳行及水平偏移）、导出拓扑。"
+            },
+            "conclusion": {
+              "en": "Mixed: known carrier errors 0.48%/0.52% of head height, omitted-frame contour 0.17–0.27%. Readers used different guide versions; archival results predate later guards, not evidence of new-identity or fixed-camera generalization.",
+              "zh": "部分成立：已知承载面误差为头高0.48%/0.52%，留出轮廓0.17–0.27%。两读者版本不同，归档结果早于后续防护修复，不能证明新身份或固定相机泛化。"
+            },
+            "evidence": "researches/Q2/e17/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1385,7 +1808,26 @@
             "en": "Targeted markers 9/16 → 14/16, 8/8 gates; downstream two-pendant shape fails (6/10).",
             "zh": "定向标记 9/16 → 14/16，8/8 门槛；后续双垂饰形状未通过（6/10）。"
           },
-          "link": "researches/Q3/e1/experiment.ipynb"
+          "link": "researches/Q3/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can persistent visible strand correspondences and better camera acquisition recover independent editable locks, rather than simply fit their silhouettes?",
+              "zh": "稳定的可见发束对应点与合理选取拍摄视角，能否从轮廓进一步恢复独立可编辑发束？"
+            },
+            "comparison": {
+              "en": "Actual Lumine side locks and 12 later Keqing/Ayaka stages test row support, richer surfaces, correspondence and acquisition. Most recent comparison adds two generic or targeted views to the same eight source-assisted marker views, then tests a two-pendant surface fit with/without recovered points.",
+              "zh": "实际荧的侧发束及刻晴、神里绫华的12个后续阶段，比较逐高度轮廓、截面、对应点与选角；最近在相同8个源辅助标记视角上加2个普通或定向视角，再比较双垂饰中段仅轮廓与加入恢复点的拟合。"
+            },
+            "criteria": {
+              "en": "Targeted acquisition must recover ≥5/8 side markers (≥2 per side), ≥2 more than the equal-budget generic policy, side 3D RMS ≤1 mm, held error ≤1.5 px, and preserve global accuracy/coverage. The downstream surface also needs RMS/depth ≤2.5 mm, IoU ≥.65, ≤1% gap filling, ≥10% relative RMS/depth gains and clean topology/contacts.",
+              "zh": "定向选角需恢复≥5/8个侧部标记（每侧≥2），较同预算普通选角多≥2个，侧点三维均方根误差≤1毫米、留出投影误差≤1像素半，且全局精度与覆盖不退化。后续表面另需均方根及深度误差≤2.5毫米、IoU≥.65、误填空隙≤1%、相对两项误差下降≥10%，并通过拓扑与接触检查。"
+            },
+            "conclusion": {
+              "en": "Targeted points improve 9/16→14/16 (generic 12/16), passing 8/8 sparse-point gates, but the surface fit passes only 6/10 (gap/depth/relative gains fail; ribbons do not represent true tube topology). Earlier Lumine row fitting helps two locks, but most Keqing/Ayaka stages fail; this does not establish automated correspondence or whole-hair recovery.",
+              "zh": "定向点恢复9/16→14/16（普通加视角为12/16），稀疏点8/8通过；但表面仅6/10，深度、空隙及相对改善未达标，条带未恢复实际管状拓扑。荧的逐高度拟合有局部正结果，但多数刻晴/绫华阶段未通过，不能视为自动对应或完整发型恢复。"
+            },
+            "evidence": "researches/Q3/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1398,7 +1840,26 @@
             "en": "99.99% of held face openings falsely filled.",
             "zh": "留出面部开口误填充 99.99%。"
           },
-          "link": "researches/Q3/e2/experiment.ipynb"
+          "link": "researches/Q3/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a single radial disk with a variable lower edge preserve the real face-window opening?",
+              "zh": "单值径向发壳加可变下缘，能否保留真实面部开口？"
+            },
+            "comparison": {
+              "en": "Fit fixed-hem versus variable-hem disks to six actual Lumine cap masks, with identical 16 controls and 1,680 triangles; select using two pitch views and compare on eleven held views.",
+              "zh": "对荧的真实发壳六张掩膜拟合固定下缘与可变下缘，均为16控制量、1,680三角面；两张俯仰视图选型，11张留出视图检验。"
+            },
+            "criteria": {
+              "en": "Variable hem must gain ≥.02 validation IoU without >.03 extra hole filling, then gain ≥.02 held IoU and lower symmetric 3D RMS by ≥10%; valid one-disk topology is required.",
+              "zh": "可变下缘须使验证IoU增加≥.02且误填充退化不超过.03，再使留出IoU增加≥.02、三维双向均方根误差降低≥10%，并保持有效单盘拓扑。"
+            },
+            "conclusion": {
+              "en": "Negative: both fill 99.9947% of held hole pixels; IoU .8161→.8175, RMS/H .05788→.06287. The tested radial domains cannot express the openings; this is not a proof against all possible radial centers.",
+              "zh": "未通过：两种方法均误填99.9947%的留出开口像素，IoU仅.8161→.8175，归一化三维均方根误差反增.05788→.06287。说明所测径向域不足以表示开口，不代表所有径向中心都不可行。"
+            },
+            "evidence": "researches/Q3/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e3",
@@ -1411,7 +1872,26 @@
             "en": "Manju hard clamp causes folds; Barbara local normal blend fails 3/6 gates.",
             "zh": "Manju 硬裁剪致折痕；Barbara 局部法线融合仅过 3/6。"
           },
-          "link": "researches/Q3/e3/experiment.ipynb"
+          "link": "researches/Q3/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can smooth strand edits or local shared normals improve layering without trading visual smoothness for new physical intersections?",
+              "zh": "连续发束修整或局部共享法线，能否在改善分层观感时避免新增几何穿插？"
+            },
+            "comparison": {
+              "en": "Manju R85: trace real sweep→clamp→final curvature, then test a bounded continuous displacement of one lock. Barbara: compare component area normals versus local compatible overlap-normal blending with identical P/I and two held lights.",
+              "zh": "Manju R85追踪真实扫掠、硬裁剪及最终曲率，再测试单发束连续位移；Barbara在相同顶点和索引上比较组件面积法线与相容重叠区法线融合，并用两种留出光照验证。"
+            },
+            "criteria": {
+              "en": "Manju must introduce no new strict triangle pairs; visual source cue is checked. Barbara requires exact geometry/protected normals, ≥10% lower mean angular error and ≥10% lower shading MAE under each held light, with any individual view/light regression ≤.03.",
+              "zh": "Manju须无新增严格穿插三角面对，并检查源图可见线索。Barbara保持几何与受保护法线，角度误差及每种留出光照下的像素平均绝对误差均需下降≥10%，单视图/光照退化≤.03。"
+            },
+            "conclusion": {
+              "en": "Negative: Manju clamp creates sharp turns and smoothing adds 1,041 new pairs (even the smallest tested amplitude adds 223). Barbara angular error 6.005°→5.553° and light errors improve only 1.86%/2.33%, so 3/6 gates pass; smooth appearance alone is insufficient.",
+              "zh": "未通过：Manju硬裁剪增加折转，平滑候选新增1,041对穿插（最小测试幅度仍新增223对）；Barbara角误差6.005°→5.553°，两种光照仅改善1.86%/2.33%，通过3/6。视觉平滑不能替代物理分层。"
+            },
+            "evidence": "researches/Q3/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1424,7 +1904,26 @@
             "en": "Known-component gain; held AI projections worsen on both Manju and Lumine.",
             "zh": "已知组件改善；Manju、Lumine 的留出 AI 投影均变差。"
           },
-          "link": "researches/Q3/e4/experiment.ipynb"
+          "link": "researches/Q3/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can an open-front shell, nape lining and independent residual locks represent face openings better than a closed radial cap?",
+              "zh": "开放式前壳、后颈内衬和独立残差发束，能否比闭合径向顶盖更好保留面部开口？"
+            },
+            "comparison": {
+              "en": "Three representation arms on actual Lumine and Ningguang component masks share a ≤1,680-triangle ceiling (not equal controls/compute); corrected Manju/Lumine AI sheets separately compare raw, cleaned and camera-corrected fitting.",
+              "zh": "三种表示在荧、凝光的真实组件掩膜上比较，共享1,680三角面上限（控制量、算力不等）；Manju、Lumine的AI图另行比较原始、筛选及相机校正拟合。"
+            },
+            "criteria": {
+              "en": "Known geometry is judged by higher held silhouette IoU, lower hole filling/depth/3D RMS within the triangle ceiling; no single universal preregistered pass cutoff. AI geometry fitting excludes panels 3 and 6; compare held IoU within the same camera gauge, not between gauges.",
+              "zh": "真实几何按面数上限内更高留出IoU、更低误填充、深度及三维误差比较，无统一预注册通过线。AI几何拟合排除第3、6面板，留出IoU仅在同一相机坐标标准内比较。"
+            },
+            "conclusion": {
+              "en": "Mixed: Lumine hole fill 99.99%→4.69%, RMS/H .05788→.03001; extra locks worsen Ningguang relative to its arch. Corrected same-gauge AI held IoU decreases on Manju and Lumine; camera audit sees all panels, and full-head masks do not isolate hair openings.",
+              "zh": "混合：荧开口误填充99.99%→4.69%，归一化三维均方根误差.05788→.03001；凝光增加发束反而不如开放壳，校正后Manju和Lumine的同标准AI留出IoU均变差。相机审计仍使用整张图，整头掩膜也不能隔离头发开口。"
+            },
+            "evidence": "researches/Q3/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1437,7 +1936,26 @@
             "en": "Known-shape package gains; floating masses and closed openings remain. Current AI replay fails exact reproduction (30/36 mean IoUs differ).",
             "zh": "已知几何组合有改善，但仍有悬空体积及误封开口。当前 AI 复现未过严格门槛（36项平均 IoU 中30项有差异）。"
           },
-          "link": "researches/Q3/e5/experiment.ipynb"
+          "link": "researches/Q3/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do crown separation, volumetric masses and 3D-seeded locks improve compositional hair beyond ribbons alone?",
+              "zh": "分离头顶、增加体积基元及三维残差发束，能否比纯条带组合更好恢复头发？"
+            },
+            "comparison": {
+              "en": "Compare radial, arch, ribbon and multi-primitive packages on three actual Lumine/Ningguang subsets with the same ≤1,680 T ceiling but different controls/effort; recheck three AI sheets and retrospective Ningguang mechanism switches.",
+              "zh": "在荧、凝光三个真实发型子集比较径向壳、开放壳、条带及多基元组合，共享≤1,680三角面上限但控制量及计算量不同；另检查三张AI设定图及凝光回顾性机制切换。"
+            },
+            "criteria": {
+              "en": "Known-model comparison uses held11/elevated held8 IoU, hole filling and 3D distance, not a matched causal ablation or single numeric production cutoff. Production also needs attached roots, clearance and elevated visual review; exact AI replay requires differences ≤1e−12.",
+              "zh": "已知模型比较11张及8张抬高留出视图的IoU、开口误填充和三维距离，并非等预算因果消融或单一数值生产门槛。成品还需根部连接、物理间隙与高角度视觉验收；AI严格复现差值需≤1e−12。"
+            },
+            "conclusion": {
+              "en": "Mixed: Arm 4 improves known-model held IoU/RMS across all three subsets, but Lumine cap hole fill rises 3.89%→10.35%, floating masses and elevated failure remain (72.7–100% hole fill). Current actual AI replay is DRIFT (30/36 mean IoUs differ); inputs match but cause unresolved, so archived results and current replay are separate.",
+              "zh": "混合：多基元在三个真实子集改善留出IoU及三维误差，但荧发壳误填充3.89%→10.35%，仍有悬空体积及高角度误填72.7–100%。当前真实AI复现为DRIFT（36项平均IoU中30项偏差），输入一致、原因未确定，历史结果与当前复现分开。"
+            },
+            "evidence": "researches/Q3/e5/experiment.ipynb"
+          }
         },
         {
           "id": "e6",
@@ -1450,7 +1968,26 @@
             "en": "Four fringes, two roles: no shared pass; close strip improves edge fit.",
             "zh": "四种刘海、两角色均无共同通过；贴近前额的薄发片改善边缘拟合。"
           },
-          "link": "researches/Q3/e6/experiment.ipynb"
+          "link": "researches/Q3/e6/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Which fringe preserves the front drawing while revealing the forehead and eyebrows in profile?",
+              "zh": "哪种刘海能兼顾正面设计与侧面可见额头、眉毛？"
+            },
+            "comparison": {
+              "en": "On Willow and Pilot drawings, compare painted puffy shell, camera-sliding shell, separate locks, and a thin near-forehead strip with temple locks; same head, back hair and cameras.",
+              "zh": "在Willow、Pilot设定图上比较涂色厚壳、随相机滑动的壳、独立发束、贴前额薄发片加鬓发；固定头部、后发与相机。"
+            },
+            "criteria": {
+              "en": "Both roles must expose ≥70% of the reference brow width that actually has skin on both sides at the two side angles, front edge error ≤2% head height, held edge ≤baseline+1 point and no jump >1% per 3°.",
+              "zh": "两角色在两侧角均须显示参考图眉毛两侧真实露肤部分的≥70%，正面边缘误差≤头高2%，留出边缘误差不高于基线1个百分点，每转3°的跳变≤1%。"
+            },
+            "conclusion": {
+              "en": "Negative as a shared rule: no arm passes both roles; thin strip has the lowest held edge errors (2.7%/3.8%) but misses brow gates. Drawings sometimes paint brows over the hair, so geometric exposure differs from artistic visibility; no true 3D hair depth here.",
+              "zh": "作为通用规则未通过：无方案同时过两角色；薄发片留出边缘误差最低（2.7%/3.8%），但眉部门槛失败。原图有把眉画在头发上的效果，与真实几何可见性不同，本实验无真实发深度。"
+            },
+            "evidence": "researches/Q3/e6/experiment.ipynb"
+          }
         },
         {
           "id": "e7",
@@ -1463,7 +2000,26 @@
             "en": "Real oracle shapes: root-axis orientation improves; useful geometry 0/4 locks, direct extraction 0/7. CPU replay exact.",
             "zh": "真实源形体实验：根部方向改善，实用几何 0/4 发束、直接提取 0/7；CPU 复现一致。"
           },
-          "link": "researches/Q3/e7/experiment.ipynb"
+          "link": "researches/Q3/e7/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a true root-width direction with rotation-minimizing transport improve editable card reconstruction over inferred orientation?",
+              "zh": "真实根部宽度方向加最小旋转标架，能否比推断方向更好地恢复可编辑发片？"
+            },
+            "comparison": {
+              "en": "Compare CHARM orientation A, HairDeck root-axis transport B and true section-direction oracle C on four existing real Barbara/Lumine locks with identical 21-station input geometry, plus two official direction samples and seven direct CHARM extractions.",
+              "zh": "以Barbara和荧的四条真实发束相同21截面输入，对比CHARM方向A、HairDeck根轴传递B、真截面方向上界C；另用两组官方方向样本及七个真实组件测试CHARM直接提取。"
+            },
+            "criteria": {
+              "en": "Relative pass: ≥15% orientation-error gain on official and real sources, ≤10% surface-RMS degradation and ≤2-point held IoU loss per role. Absolute useful lock: held mean IoU ≥.85, RMS ≤4 mm, no strict self-crossing, nonmanifold or degenerate triangles.",
+              "zh": "相对通过：官方及真实源的方向误差下降≥15%，各角色三维均方根误差退化≤10%、留出IoU下降≤2个百分点。单发束实用门槛：留出平均IoU≥.85、均方根误差≤4毫米，且无严格自穿插、非流形或退化面。"
+            },
+            "conclusion": {
+              "en": "Mixed: real orientation errors improve 48.0%/78.6% on Barbara/Lumine, but absolute B locks pass 0/4 and official extractor 0/7. CPU replay is exact; inputs are known true geometry, not image inference, and pretrained GPU stage remains unmeasured.",
+              "zh": "混合：Barbara/荧真实方向误差下降48.0%/78.6%，但B的绝对发束门槛0/4，官方提取0/7。CPU复现一致；输入为已知真实几何而非图片推断，预训练GPU阶段未实测。"
+            },
+            "evidence": "researches/Q3/e7/experiment.ipynb"
+          }
         },
         {
           "id": "e8",
@@ -1476,7 +2032,26 @@
             "en": "48 locks improve visible tips; outline 4.02→4.94%, severe contacts remain.",
             "zh": "48束改善可见发梢；轮廓4.02→4.94%，仍有严重穿插。"
           },
-          "link": "researches/Q3/e8/experiment.ipynb"
+          "link": "researches/Q3/e8/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do individual hand-traced locks produce more convincing hair than broad painted sheets, at comparable cost?",
+              "zh": "逐条描绘独立发束，能否比大面积涂色发壳获得更自然的头发且成本相当？"
+            },
+            "comparison": {
+              "en": "Use one actual Willow eight-view drawing and fixed head/outer shape to compare broad inner/outer sheets, automatic layout, manually traced locks (48) and the e4 solver.",
+              "zh": "同一Willow八视图及固定头部、外轮廓，比较内外大壳、自动布局、人工描绘的48发束及e4求解器。"
+            },
+            "criteria": {
+              "en": "Locks win if blinded preferences ≥6/8 plain and ≥5/8 painted, tips and internal lines both nearer drawing, untouched outline error ≤sheet+0.5 percentage points, runtime ≤4 ms and ≤30,000 T. Crossings are reported but were not a formal pass gate.",
+              "zh": "独立发束须获无涂色盲评≥6/8、有涂色≥5/8，发梢与内线均更接近原图，未参与拟合的轮廓误差≤大壳+0.5个百分点，耗时≤4毫秒、面数≤30,000。穿插记录但不是原定通过门槛。"
+            },
+            "conclusion": {
+              "en": "Mixed: locks won 8/8+6/8 builder-agent judgments and improve tips (1.5→6.5, source 6.5), cost .5 ms/26,880 T, yet outline 4.02→4.94% exceeds tolerance and 21,772 rest inter-lock pairs remain. Blinding is weak and true 3D source is unavailable.",
+              "zh": "混合：建模Agent盲评8/8+6/8，发梢1.5→6.5（原图6.5），0.5毫秒、26,880三角面，但留出轮廓4.02→4.94%超容差，静止发束间仍有21,772对穿插。盲评较弱且没有真实三维原图。"
+            },
+            "evidence": "researches/Q3/e8/experiment.ipynb"
+          }
         },
         {
           "id": "e9",
@@ -1489,7 +2064,26 @@
             "en": "Closed paired rails improve shape on six native locks; strict 51/59 rejected.",
             "zh": "六条原生发束中，封闭双轨改善形状；严格门槛 51/59，未通过。"
           },
-          "link": "researches/Q3/e9/experiment.ipynb"
+          "link": "researches/Q3/e9/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a few editable sampled rails preserve a native groom and support a controlled tip edit better than a flat card?",
+              "zh": "少量可编辑轨线能否比平发片更好地保留原生发束并实现受控发梢编辑？"
+            },
+            "comparison": {
+              "en": "Six actual Willow G42 and Manju R85 locks: native target A, flat open card B, closed cubic crescent C from the same eight sampled rings; original native unused rings and eight fixed camera projections are evaluated after fit.",
+              "zh": "Willow G42与Manju R85六条真实发束：原生目标A、开放平发片B、封闭三次曲面C，使用同样8个采样环；未输入的原生环及8个固定相机投影留作评估。"
+            },
+            "criteria": {
+              "en": "C requires role mean held IoU ≥.95, each lock ≥.90, RMS/H ≤.01, no new strict self/head or interlock categories, valid closed topology/native budget. Edited tip error ≤.003H, proximal drift ≤.001H and RMS/H ≤.012.",
+              "zh": "C要求角色留出平均IoU≥.95、单束≥.90，归一化均方根误差≤.01，无新增严格自穿插/头部及发束间接触类别，并满足封闭拓扑与原面数预算；编辑后梢误差≤.003H、根部漂移≤.001H、误差≤.012H。"
+            },
+            "conclusion": {
+              "en": "Negative 51/59: C improves B on all six locks, but role means .884/.923 miss .95, one RMS and three lock IoUs fail, and Willow introduces 54 pairs (three contact categories). Tip controls work exactly; this evaluates known native reuse, not image reconstruction or donor transfer.",
+              "zh": "未通过51/59：C在六条发束均优于B，但两角色平均IoU .884/.923未达.95，另有一项均方根误差及三条发束IoU未达标，Willow新增54对（3类接触）。发梢控制精确，范围是已知原生几何复用而非图片重建或跨角色迁移。"
+            },
+            "evidence": "researches/Q3/e9/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1517,7 +2111,26 @@
             "en": "Pilot: rest misses crossings; coupled mouth is clean at all 19 sampled weights.",
             "zh": "Pilot：静止检查漏掉穿插；连通口腔在19个权重上均为零穿插。"
           },
-          "link": "researches/Q4/e1/experiment.ipynb"
+          "link": "researches/Q4/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does checking only neutral geometry miss oral-motion defects, and does a coupled mouth target solve them?",
+              "zh": "仅检查静止几何会不会漏掉口部形变缺陷？连通口腔与耦合形变能否解决？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R192 detached ink, R193 independent mouth morph, R194 coupled cavity; matched R194-oldD substitutes only the R193 POSITION delta on identical topology. Evaluate 19 weights including 17 new interior samples.",
+              "zh": "真实Pilot的R192独立笔迹、R193独立口部形变、R194连通口腔；匹配消融在R194同拓扑仅替换R193顶点形变。评估19权重（17个新中间点）。"
+            },
+            "criteria": {
+              "en": "At least one older rest-clean arm must fail an interior weight; R194 must have zero sampled strict crossings/degenerates and strictly increasing aperture area. Native loader and actual four held stock camera views must also show a coherent mouth.",
+              "zh": "至少一个静止无穿插的旧方案须在中途失败；R194采样严格穿插、退化面均为零且口腔开口面积单调增加，另需原生GLB重载与4个留出相机的正常可见效果。"
+            },
+            "conclusion": {
+              "en": "Mixed: R193 misses at rest (6/22 intermediate crossings), R194 zero over all 19 and area 7.526→67.150 mm²; old delta restores crossings. New stock renderer was unavailable (software geometry fallback only), so actual textured/whole-character motion review remains open.",
+              "zh": "混合：R193静止漏检，中间权重有6/22对穿插；R194全部19点为零，面积7.526→67.150平方毫米；换回旧形变再次穿插。新原生渲染受环境阻塞，仅有软件几何备用渲染，完整材质与角色运动验收仍待完成。"
+            },
+            "evidence": "researches/Q4/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1530,7 +2143,26 @@
             "en": "Root-local and source-shaped lash alternatives both rejected after actual motion checks.",
             "zh": "根部变形与源表情睫毛候选均未通过真实运动验收。"
           },
-          "link": "researches/Q4/e2/experiment.ipynb"
+          "link": "researches/Q4/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do independently rooted lash tufts or source-specific closed/smile shapes improve actual animated eyelids?",
+              "zh": "独立根部睫毛束或专门的闭眼/笑眼形状，能否改善真实眼睑运动？"
+            },
+            "comparison": {
+              "en": "Same actual Pilot rest mesh and blink, A native lash, B root-local bends, C independently shaped closed/smile lash envelopes from one actual generated eye expression sheet; both eyes across 19 blink + 7 smile samples.",
+              "zh": "相同Pilot原生静止眼部和眨眼，A原睫毛、B根部局部弯折、C根据一张真实生成的表情图分别塑造闭眼/笑眼睫毛；双眼均评估19个眨眼、7个笑眼样本。"
+            },
+            "criteria": {
+              "en": "Shared seam ≤.001 mm and exact neutral, B ≥25% fewer near-collapse triangles; C no worse than A, root-distance excess ≤1 mm and closed optic exposure ≤A+2 pixels. Both require no additional strict/self/degenerate counts and coherent stock visuals.",
+              "zh": "切分接缝≤.001毫米且中性姿态精确，B近塌陷面减少≥25%，C不劣于A、根部到眼睑误差新增≤1毫米、闭合虹膜等外露像素≤A+2。均需无新增严格穿插/退化并通过实际可见效果。"
+            },
+            "conclusion": {
+              "en": "Negative: B introduces near-collapse and visible spikes despite fewer aggregate contacts; C restores closed ink thickness and reduces smile contact but adds near-collapse/self-crossing (blink mean 6.22 near-collapse vs A 0). Neither passes physical and visual motion gates.",
+              "zh": "未通过：B虽减少累计接触却新增近塌陷及可见尖刺；C闭眼笔迹厚度改善、笑眼接触减少，却新增近塌陷及自穿插（眨眼平均6.22片近塌陷，A为0）。两者均未实现物理与视觉运动验收。"
+            },
+            "evidence": "researches/Q4/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e3",
@@ -1543,7 +2175,26 @@
             "en": "Matched hinge 5/8; wider oral cavity 9/11. Physical crossings remain.",
             "zh": "匹配铰链5/8，扩展口腔9/11；仍有几何穿插。"
           },
-          "link": "researches/Q4/e3/experiment.ipynb"
+          "link": "researches/Q4/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can an independently articulated jaw, tooth arches and tongue stay physically valid and visible through native mouth motion?",
+              "zh": "独立下颌、牙弓与舌头能否在原生口部运动中保持物理正确及合理可见？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R194 A; B adds linear tooth/tongue modules, C uses the same modules and matched 1.6° hinge endpoint, D separately widens the real cavity with 12° hinge.",
+              "zh": "实际Pilot R194为A；B加入线性运动牙齿/舌头，C相同模块、匹配1.6°铰链终点，D另行扩大真实口腔并使用12°铰链。"
+            },
+            "criteria": {
+              "en": "C hinge radius error ≤1 μm, fixed upper teeth, zero strict/degenerate over 19 weights, neutral modules hidden and all three visible when open. D adds monotone aperture, generated target height within 20%, protected geometry, frontal/oblique visibility and ordinary visual review.",
+              "zh": "C铰链半径误差≤1微米、上牙固定、19权重严格穿插/退化均零、静止口腔模块隐藏、全开三模块可见。D另要求面积单调、开口高度在生成目标±20%内、保护几何、正面/斜视可见及视觉验收。"
+            },
+            "conclusion": {
+              "en": "Negative: C 5/8, 206 oral/head pairs and insufficient opening; D 9/11 with 26.75 mm height and visible parts, but 440 oral/head crossings, neutral teeth exposure and squared visual shape.",
+              "zh": "未通过：C只过5/8，口腔/头部穿插达206且开口太浅；D过9/11，开口26.75毫米且模块全开可见，但仍有440对穿插、中性露牙及方形口腔观感。"
+            },
+            "evidence": "researches/Q4/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1556,7 +2207,26 @@
             "en": "Personalized brow arc 15.87→8.69 px; both motion arms reject; repair infeasible.",
             "zh": "个性眉弧15.87→8.69px；两组运动均未通过，约束修复不可行。"
           },
-          "link": "researches/Q4/e4/experiment.ipynb"
+          "link": "researches/Q4/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Are source-personalized brow control curves more faithful than generic emotion presets while remaining physically safe?",
+              "zh": "针对源角色定制眉弧形变，能否比通用情绪预设更接近原表情且物理安全？"
+            },
+            "comparison": {
+              "en": "Nine actual generated Pilot expressions plus neutral video anchor; generic vs personalized brow controls on the same native mesh, bounds and skin rebind, holding six within-arc points per brow out of fitting.",
+              "zh": "Pilot九幅真实生成表情与中性视频锚点；相同原生眉网格、位移上限及皮肤重绑定，比较通用、个性化控制，每眉留6个弧内测点不拟合。"
+            },
+            "criteria": {
+              "en": "Valid registration ≤9 px RMS, |roll|≤5°; compare lower held arc error, with no added self/Face crossings, degeneration or flips on sampled paths. The locked fallback quarter knots and extra-lift repair must obey physical bounds (≤.55 mm extra).",
+              "zh": "配准均方根误差≤9像素、滚转绝对值≤5°；留出眉弧误差应更低，且运动采样无新增自身/面部穿插、退化、翻面。预定四分段关键帧及附加抬升修复也须满足物理上限（额外≤.55毫米）。"
+            },
+            "conclusion": {
+              "en": "Negative: held arc 15.87→8.69 px, but generic/personal add Face contacts in 141/144 and 144/144 rising states, respectively; anger also crosses lid crease and bounded clearance is infeasible. Within-arc agreement, not unseen expression or full facial art.",
+              "zh": "未通过：留出眉弧15.87→8.69像素，但通用/个性方案分别在141/144、144/144抬升状态新增面部穿插；怒眉还穿眼睑褶皱，受限间隙修复不可行。仅验证同表情弧内形状，不代表未知表情或整脸效果。"
+            },
+            "evidence": "researches/Q4/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1569,7 +2239,26 @@
             "en": "47/47 semantic loops; hybrid improves global error 33.5% vs B, original gate remains 6/8.",
             "zh": "保留 47/47 语义环；混合方法全局误差较 B 降低 33.5%，原门槛仍为 6/8。"
           },
-          "link": "researches/Q4/e5/experiment.ipynb"
+          "link": "researches/Q4/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can semantic retopology retain deforming mouth loops at a much smaller triangle budget without losing the rest of the head?",
+              "zh": "语义重拓扑能否在大幅降低面数时保留运动口部环且不损失其余头部形态？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R194 17,904 T→4,476 T in generic QEM A, authored loop-preserving B and later protected-loop/exterior-QEM hybrid C, all same native attribute transfer and seven mouth weights.",
+              "zh": "实际Pilot R194由17,904减至4,476三角面，比较通用QEM A、保留原始语义连接B、保护环加外部QEM混合C，同原生属性转移与7个口部权重。"
+            },
+            "criteria": {
+              "en": "Original 8 numeric gates include 47/47 loops, valid closed topology, zero new contacts, oral field/posed errors ≤85% of A, other loops ≤105% and global RMS ≤120% of A; C secondary goal keeps B patch exact, oral ≤110% B and global ≤80% B.",
+              "zh": "原8项数值门槛含47/47语义环、有效封闭拓扑、无新增穿插、口部形变/姿态误差≤A的85%、其他环≤105%、全局均方根误差≤120%；C次级目标保持B保护区精确，口部误差≤B的110%，全局≤80%。"
+            },
+            "conclusion": {
+              "en": "Mixed: B/C retain 47/47 loops and reduce oral field RMS .432→.135 mm, while C global error .238→.158 mm vs B passes its separate 4/4 goal. Original C-vs-A still 6/8 (global/peripheral), not a general skin/whole-art or file-size result.",
+              "zh": "混合：B/C保留47/47环，口部形变误差.432→.135毫米；C全局误差相较B .238→.158毫米，次级目标4/4。原C对A仍6/8，外围及全局失败，不代表通用蒙皮、整脸美术或文件体积达标。"
+            },
+            "evidence": "researches/Q4/e5/experiment.ipynb"
+          }
         },
         {
           "id": "e6",
@@ -1582,7 +2271,26 @@
             "en": "Compare motion and static review against expert defect findings.",
             "zh": "对照动静态审阅与专家缺陷清单。"
           },
-          "link": "researches/Q4/e6/README.md"
+          "link": "researches/Q4/e6/README.md",
+          "details": {
+            "question": {
+              "en": "Does reviewing a short standardized motion showcase reveal more real defects than static review at the same time budget?",
+              "zh": "相同审阅时间内，标准短动画展示是否能比静态对照发现更多真实缺陷？"
+            },
+            "comparison": {
+              "en": "Planned: the same integrated actual character candidates, poses and render settings; blinded static/posed board versus moving showcase, benchmarked against a full expert defect review.",
+              "zh": "计划：使用相同实际完整角色候选、姿态和渲染设置，盲评静态/姿态对照板与动态展示，并以完整专家缺陷审阅为基准。"
+            },
+            "criteria": {
+              "en": "Measure defect localization recall, false alarms, reviewer time, art and physical gate coverage; fix shot/pose roster and the equal review-time budget before testing. No numerical acceptance threshold is locked in this card yet.",
+              "zh": "衡量缺陷定位召回、误报、审阅耗时、美术及物理门槛覆盖；测试前固定镜头/姿态及相同审阅时间预算。目前该卡尚无锁定数值通过线。"
+            },
+            "conclusion": {
+              "en": "Planned, no measured result. Earlier oral-motion failures motivate the method; completion requires actual stable integrated models and blinded review.",
+              "zh": "待研究，无实测结论。前面的口部运动缺陷为动机；须有真实稳定的完整角色及盲评方可验收。"
+            },
+            "evidence": "researches/Q4/e6/README.md"
+          }
         },
         {
           "id": "e7",
@@ -1595,7 +2303,26 @@
             "en": "Foot plant drift and ground gap improve; reach and velocity gates fail, 4/6.",
             "zh": "落脚漂移与地面间隙改善；可达性及速度连续性未通过，4/6。"
           },
-          "link": "researches/Q4/e7/experiment.ipynb"
+          "link": "researches/Q4/e7/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can fixed-material foot-contact correction improve cross-role native retargeting without breaking reach or motion continuity?",
+              "zh": "固定材质落脚约束能否改善原生跨角色动作重定向，同时保持骨骼可达与运动连续性？"
+            },
+            "comparison": {
+              "en": "Same actual Pilot Walk_Loop retargeted onto Willow native boots: A exact common-bind-axis retarget, B bounded IK fixed forefoot pin; identical travel, original other bones and target geometry.",
+              "zh": "把同一Pilot原生行走动作重定向到Willow靴子：A相同绑定轴直接重定向，B受限IK固定前足；保持行进距离、其他骨和目标几何。"
+            },
+            "criteria": {
+              "en": "Held horizontal drift B≤50% A and ≤5 mm; floor height error ≤90% A, penetration ≤3 mm; preserve bone lengths, no core reach saturation or flips, cyclic correction derivative jump ≤.12 m/s, no new selected lower-limb crossings and native reload.",
+              "zh": "留出水平漂移≤A的50%且≤5毫米，地面高度误差≤A的90%、穿地≤3毫米；保持骨长、核心段无可达饱和/翻折，循环修正速度突变≤.12米/秒，无新增所测下肢穿插且原生重载一致。"
+            },
+            "conclusion": {
+              "en": "Negative 4/6 numeric: drift .419→.062 mm, floor gap 6.589→.525 mm, no new sampled contacts, but 5 core reach saturations and cyclic derivative .8185 m/s fail. Only selected lower limbs and fixed native action, not whole animation acceptance.",
+              "zh": "未通过4/6数值门槛：漂移.419→.062毫米，地面间隙6.589→.525毫米，无新增采样接触，但核心段5次可达饱和、速度突变.8185米/秒失败。范围仅所测下肢及固定原生动作，不是完整动画验收。"
+            },
+            "evidence": "researches/Q4/e7/experiment.ipynb"
+          }
         },
         {
           "id": "e8",
@@ -1608,7 +2335,26 @@
             "en": "Both GLR-mapped arms abstain all 104 held slots. RGB aperture MAE .194, misses 6/8 peaks; all methods reject.",
             "zh": "两种 GLR 映射在 104 个留出观测均弃答。RGB 开口误差 .194、漏 6/8 个峰值；三种均未通过。"
           },
-          "link": "researches/Q4/e8/experiment.ipynb"
+          "link": "researches/Q4/e8/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can genuine image observations qualify independent blink controls for an existing native anime rig?",
+              "zh": "从真实图像观测得到的眨眼控制，能否在已有动漫原生绑定中达到可用标准？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R212 staged independent/bilateral blinks with known camera/pose: A raw and B neutral-corrected official GLR landmarks → custom fixed-camera GNM inverse + official mapper, C fixed RGB aperture baseline. The full official GMR model is absent.",
+              "zh": "实际Pilot R212独立/双眼分阶段眨眼，已知相机和姿态：A原始、B中性校正的官方GLR地标→自定义固定相机GNM逆解及官方映射器，C固定RGB开口基线；没有完整官方GMR。"
+            },
+            "criteria": {
+              "en": "Coverage ≥85%, held MAE ≤.20, neutral/wrong-side false positives ≤5%, peak timing within one sample, no added same-source-state strict contacts; B also needs 20% neutral-FPR reduction when informative. Eye uncertainty >24 px must abstain.",
+              "zh": "覆盖≥85%、留出平均绝对误差≤.20、中性及错误侧误报≤5%、峰值时序≤1个采样间隔、相同真状态无新增严格穿插；B另需在有意义时使中性误报下降≥20%。眼部不确定度>24像素须弃答。"
+            },
+            "conclusion": {
+              "en": "Negative: A/B abstain all 104 held slots (MAE/FPR undefined), C answers 104, MAE .1935 and zero neutral/wrong-side FP, but misses 6/8 peaks and adds 5,910 strict pair occurrences; A/B add 7,806 each. Gates 0/6, 0/7, 4/6; not external-video tracking.",
+              "zh": "未通过：A/B对104个留出槽全部弃答（误差/误报率未定义），C答104个、MAE .1935，中性及错误侧误报为零，却漏6/8峰值并新增5,910对次严格穿插；A/B各新增7,806对次。分别0/6、0/7、4/6，不代表外部视频追踪。"
+            },
+            "evidence": "researches/Q4/e8/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1636,7 +2382,26 @@
             "en": "4/4 coherent-source gates; false flags 6→0 of 30. True conflict sensitivity open.",
             "zh": "真实一致源 4/4；30 例误报 6→0。真实冲突检出率仍待验证。"
           },
-          "link": "researches/Q5/e1/experiment.ipynb"
+          "link": "researches/Q5/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a shared 3D cue model distinguish ordinary occlusion and apparent side changes from a real local inconsistency?",
+              "zh": "共享三维部件模型能否区分普通遮挡、视觉上的换侧与真正的局部矛盾？"
+            },
+            "comparison": {
+              "en": "Raw and yaw-aware image-side rules versus three coarse ellipsoids with occlusion-aware reprojection; actual Fischl cues, seven training cameras and ten new held cameras.",
+              "zh": "比较原始及考虑偏航角的左右侧规则，与三个粗略椭球加遮挡重投影；真实 Fischl 部件，7 个拟合、10 个新留出视角。"
+            },
+            "criteria": {
+              "en": "Predeclared: false flags ≤10%, ≥50% fewer than yaw-aware baseline, decision coverage ≥70%, median visible centroid error ≤10 px at 320 resolution.",
+              "zh": "预先锁定：误报率 ≤10%，比偏航基线少 ≥50%，有效判断覆盖 ≥70%，320 分辨率下可见中心误差中位数 ≤10 像素。"
+            },
+            "conclusion": {
+              "en": "Coherent-negative subtest passed 4/4: false flags 6→0 of 30, coverage 70→100%, median centroid error 1.67 px. Genuine conflict detection sensitivity is still untested. Only one naturally asymmetric character, oracle semantic masks and source-derived non-cue context; no true positive conflicts or autonomous segmentation test.",
+              "zh": "真实一致源子测试 4/4 通过：30 项误报 6→0，覆盖率 70%→100%，中心误差中位数 1.67 像素。真实冲突检出率仍待验证。仅一个真实非对称角色，使用真实语义遮罩和源模型的其他部件作为遮挡先验；没有真正冲突正例或自动分割检验。"
+            },
+            "evidence": "researches/Q5/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1649,7 +2414,26 @@
             "en": "Eleven real sheets; one missed inconsistency.",
             "zh": "十一份真实生成图，存在一次漏检。"
           },
-          "link": "researches/Q5/e2/README.md"
+          "link": "researches/Q5/e2/README.md",
+          "details": {
+            "question": {
+              "en": "Can opposite-view mirror consistency catch repeated or wrongly labelled AI panels before fitting a 3D model?",
+              "zh": "在拟合三维模型前，能否利用对向视图的镜像关系发现 AI 视图重复或角度标错？"
+            },
+            "comparison": {
+              "en": "Mirrored versus direct silhouette overlap on whole outlines and asymmetric crown parts: eleven actual AI sheets plus a real 3D control.",
+              "zh": "在 11 份实际 AI 图及真实三维对照上，比较整轮廓和非对称头顶部件的镜像/直接重叠。"
+            },
+            "criteria": {
+              "en": "Conflict if direct IoU exceeds mirrored IoU by >0.05 (outline) or >0.15 (part); opposite advantage means consistent, near ties abstain. Margins were developed on the first eight sheets, not a fully preregistered blind test.",
+              "zh": "直接重叠 IoU 高于镜像超过 0.05（整轮廓）或 0.15（部件）判冲突，反向优势判一致，接近则弃答。阈值在前 8 份图上制定，并非完全预注册盲测。"
+            },
+            "conclusion": {
+              "en": "Mixed: 28/33 AI pairs judgeable, five flags agree with documented anomalies and one wrong front/rear oblique is missed. Coarse 3D exposed the separate sword-side conflict (left side 1,590 scabbard pixels, right 154). Symmetric or perspective-distorted outlines can hide conflict; a mirror test does not identify which panel is wrong or inspect internal features.",
+              "zh": "部分成立：33 对中 28 对可判断，5 次报警符合已记录异常，但漏掉一次前斜/后斜视图错误。粗模型也揭示另一个剑侧冲突（左侧剑鞘 1,590 像素，右侧 154）。对称轮廓或透视变化会隐藏错误；镜像判据不能确定哪张图错了，也不能识别轮廓内的部件位置。"
+            },
+            "evidence": "researches/Q5/e2/README.md"
+          }
         },
         {
           "id": "e3",
@@ -1662,7 +2446,26 @@
             "en": "Fischl: 3/4; zero contradictions in both sheets.",
             "zh": "Fischl：3/4，两组均无确认冲突。"
           },
-          "link": "researches/Q5/e3/experiment.ipynb"
+          "link": "researches/Q5/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does adding a second informative coherent reference image reduce generated local identity contradictions?",
+              "zh": "增加第二张有信息量且一致的参考图，能否减少 AI 生成图的局部身份细节矛盾？"
+            },
+            "comparison": {
+              "en": "Two actual ImageGen sheets of the same real Fischl: front anchor alone versus that same front plus an oblique anchor, with three visible cues scored across eight panels.",
+              "zh": "同一真实 Fischl 的两份实际 ImageGen 图：仅正面锚图，对比正面加斜侧锚图；每张图 8 个视角，各评 3 个可见部件。"
+            },
+            "criteria": {
+              "en": "Predeclared: B must have ≥2 fewer confirmed contradictions across 24 opportunities, no more unknowns, no more gross pose conflicts and no more duplicates.",
+              "zh": "预先锁定：24 个部件观测中 B 至少少 2 个确认矛盾，且未知项、严重视角错误、重复部件均不得增加。"
+            },
+            "conclusion": {
+              "en": "3/4 gates; A 18 correct/0 contradictions/6 unknown, B 19/0/5. The zero-conflict baseline creates a floor, so a contradiction-reduction benefit cannot be established. One identity and one stochastic acquisition per arm; nominal camera angles are not generated-camera truth. Unknown/occluded cues remain unknown.",
+              "zh": "3/4 项通过；A 正确/矛盾/未知为 18/0/6，B 为 19/0/5。基线已无矛盾，无法证明第二锚图减少矛盾。仅一个角色，每组一次随机生成；要求的视角不等于真实相机。遮挡和不确定部件保留为未知。"
+            },
+            "evidence": "researches/Q5/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1675,7 +2478,26 @@
             "en": "Willow: flow detects one known jump but raises false alarms at ordinary occlusion.",
             "zh": "Willow：光流发现已知突变，也误判普通遮挡。"
           },
-          "link": "researches/Q5/e4/experiment.ipynb"
+          "link": "researches/Q5/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can motion compensation and visibility filtering distinguish abrupt detail changes from ordinary reveals in an AI turntable?",
+              "zh": "光流运动补偿和可见性过滤能否区分 AI 转台中的局部突变与正常的逐步显露？"
+            },
+            "comparison": {
+              "en": "Raw local RGB difference vs bidirectional optical flow vs flow with correspondence gating; 105 actual Willow consecutive frame pairs (50 calibration, 17 discovery, 38 confirmation).",
+              "zh": "原始局部 RGB 差、双向光流、光流加对应置信门控三组；Willow 真实视频 105 对连续帧（50 校准、17 已知发现、38 确认）。"
+            },
+            "criteria": {
+              "en": "Predeclared: calibrate each threshold at the 95th percentile of 50 ordinary pairs; gated flow must alert at known f568→569, remove ≥50% and ≥1 ordinary false alert vs raw, and retain ≥90% confirmation coverage (<60% correspondence abstains).",
+              "zh": "预先锁定：阈值取 50 个普通帧对的第 95 百分位；门控光流须识别已知 f568→569 突变，比原始差少 ≥50% 且至少少 1 次误报，确认覆盖 ≥90%（对应覆盖 <60% 弃答）。"
+            },
+            "conclusion": {
+              "en": "1/3 primary gates passed. Raw missed the jump with 0/38 false alerts; ungated flow found it but flagged 7/38 ordinary pairs, gated flow abstained on the jump and flagged 8/38. Only one correlated video and one already-known jump; no independent held positive or true 3D visibility, so no sensitivity or physical-cause claim.",
+              "zh": "主判据 1/3 通过。原始差漏掉突变但 0/38 误报；普通光流发现突变却误报 7/38；门控光流在突变时弃答，误报 8/38。仅一段相关视频及一个已知突变；没有独立留出正例或真实三维可见性，不能宣称检出率或物理成因。"
+            },
+            "evidence": "researches/Q5/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1688,7 +2510,26 @@
             "en": "One vs three calls on the same anchors: contradictions 5→6; staged extraction 2/4 rejected.",
             "zh": "相同参考图，单次对比分三次生成：矛盾 5→6，分阶段拆分 2/4 未通过。"
           },
-          "link": "researches/Q5/e5/experiment.ipynb"
+          "link": "researches/Q5/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does decomposing AI reference preparation into flat color, structure and eye-layer stages preserve visible identity better than generating all parts at once?",
+              "zh": "将 AI 参考图准备分为平涂、结构和眼部图层阶段，能否比一次生成全部部件更好地保留可见身份？"
+            },
+            "comparison": {
+              "en": "Same actual Willow and Manju anchors; one-shot A versus three sequential calls B per role, eight real obtained outputs and opaque final-sheet review.",
+              "zh": "相同的 Willow、Manju 实际锚图；每角色一次生成 A 对比分三次生成 B，共 8 份真实输出，匿名审查最终图。"
+            },
+            "criteria": {
+              "en": "Predeclared: B must reduce ≥2 confirmed contradictions across 24 final visible items, not increase either role's contradictions or unknowns, and retain both evaluable sheets.",
+              "zh": "预先锁定：24 项最终可见细节中 B 至少减少 2 项确认矛盾，两角色各自的矛盾及未知均不得增加，且两份最终图均可评估。"
+            },
+            "conclusion": {
+              "en": "2/4 rejected: contradictions 5→6, although Manju's specific opposite-eye cue improved. Visible landmark error also rose for both roles. Unequal calls (1 vs 3), only two roles and one opaque independent reviewer plus later nonblind adjudication. Title glyph leakage contaminates layer-mask proxies; hidden eye geometry is unknown.",
+              "zh": "2/4 未通过：矛盾 5→6，虽改善了 Manju 的一个对侧眼线索，两角色可见关键点误差均增加。1 次对比 3 次，调用量不同；仅两角色、一个匿名独立评审和后续非盲作者确认。标题文字污染图层遮罩指标，隐藏眼球几何未知。"
+            },
+            "evidence": "researches/Q5/e5/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1716,7 +2557,26 @@
             "en": "4/7; held Manju semantic groups 1/8 correct vs ratio 6/8.",
             "zh": "4/7；留出Manju语义分组正确1/8，比例基线6/8。"
           },
-          "link": "researches/Q6/e1/experiment.ipynb"
+          "link": "researches/Q6/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can observable multi-region proportions select a coherent reference family and abstain on ambiguous style instead of pooling incompatible shapes?",
+              "zh": "能否凭多个可见区域的比例选择一致参考风格簇，在含糊时弃答，而非平均不兼容的形状？"
+            },
+            "comparison": {
+              "en": "Head/height ratio and broad landmark baseline versus body, face, hair and clothing feature groups; Willow discovery, eight held Manju queries and eight fixed-geometry Fischl/Lumine controls.",
+              "zh": "头身比例、全局关键点两基线，对比身体、脸、发、衣四组语义特征；Willow 用于发现，Manju 8 项留出，Fischl/Lumine 8 项固定几何对照。"
+            },
+            "criteria": {
+              "en": "Predeclared: two labelable families (≥2 queries each); C accepts ≥1 more correct than the strongest baseline, no more errors, ≥50% labelled/control coverage and no more control false alarms; pooled residual gain ≥10%. C abstains without ≥2 supported groups, ≥3 features, distance ≤2 and margin ≥0.30.",
+              "zh": "预先锁定：两个可区分风格各 ≥2 项；C 正确项比最佳基线至少多 1、错判不增、标注及真实对照有效覆盖 ≥50%、真实对照误报不增；比平均方案残差降低 ≥10%。 C 要求至少 2 组、3 个可见特征、距离 ≤2 且胜出幅度 ≥0.30，否则弃答。"
+            },
+            "conclusion": {
+              "en": "4/7 rejected: semantic groups only 1/8 correct versus head/height baseline 6/8; seven abstentions and zero wrongs. Pooled residual gain 4.86%, below 10%. Only one held AI identity pair, manual RGB landmarks and intended style prompts rather than 3D ground truth; no automatic landmark extraction or 3D reconstruction result.",
+              "zh": "4/7 未通过：语义分组仅正确 1/8，头身比例基线 6/8；弃答 7 次且无错判。平均残差仅改善 4.86%，低于 10%。仅一对留出 AI 风格、人工 RGB 关键点及风格提示词，而非真实三维标签；没有自动关键点提取或三维重建结果。"
+            },
+            "evidence": "researches/Q6/e1/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1744,7 +2604,26 @@
             "en": "Archived overlays: 1.39%→1.05% contour error, then later gains eroded.",
             "zh": "轮廓旧档复评分：误差1.39%→1.05%，后续迭代又回退。"
           },
-          "link": "researches/Q7/e1/experiment.ipynb"
+          "link": "researches/Q7/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do early contour overlays help an agent converge on a character, and can later edits silently undo that gain?",
+              "zh": "早期轮廓叠图是否有助于智能体对齐角色？后续修改会不会悄悄丢失改善？"
+            },
+            "comparison": {
+              "en": "Retrospective rescore of nine saved Willow revisions: early visual-only review, then head/body overlays, then animation and hair changes.",
+              "zh": "回顾 Willow 九次修改的已存轮廓：先肉眼检查，再用头/全身叠图，最后加入动画和发型修改。"
+            },
+            "criteria": {
+              "en": "Descriptive, no preregistered binary gate: mean of median two-way contour distances (% figure height) and IoU across four rest-pose views, after revision scale and per-view horizontal registration.",
+              "zh": "描述性比较，无预注册二元门槛：四个静止姿势视角在每版统一比例及每视角水平注册后，测轮廓双向距离中位数的均值（占身高百分比）与 IoU。"
+            },
+            "conclusion": {
+              "en": "Mixed: first overlay round improved 1.39%→1.05%; best r5 0.95%, but r8 regressed to 1.35%. Rechecking appearance and rest-pose geometry is useful; overlays alone are not proven causal. One character and agent, many concurrent edits, saved masks only (not rerenderable here); same target views and approximate cameras do not test generalization or dynamic anatomy.",
+              "zh": "部分成立：第一次叠图使误差 1.39%→1.05%；r5 最佳 0.95%，r8 又回退到 1.35%。应持续复评静止姿势和外观，但不能证明叠图是唯一原因。仅一个角色、一个智能体，多个改动并存，只有存档遮罩、不能在这里重新渲染；同一参考视角和估计相机不能检验泛化或动态解剖。"
+            },
+            "evidence": "researches/Q7/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1757,7 +2636,26 @@
             "en": "Program fits given views about twice as closely; unseen angle did not improve.",
             "zh": "程序在输入视角约减半误差；未用视角未改善。"
           },
-          "link": "researches/Q7/e2/experiment.ipynb"
+          "link": "researches/Q7/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can programmatically fitting editable head sections from outlines outperform an agent's manually tuned parameters and generalize to unseen views?",
+              "zh": "程序从轮廓提取可编辑头部截面，能否胜过智能体手调参数并泛化到未用视角？"
+            },
+            "comparison": {
+              "en": "Three archived agent rounds versus automatic row fitting on the same Willow sheet; separate closed-head (Willow cage/two VRM samples) and open game-face-shell tests.",
+              "zh": "同一 Willow 图上三轮已存智能体调参与自动截面拟合对比；另测封闭头（Willow 笼及两个 VRM 样本）和开放式游戏脸壳。"
+            },
+            "criteria": {
+              "en": "Descriptive, no preregistered pass threshold: lower held two-way outline error (% height) and clean GLB readback; registered AI-sheet scores and fixed-camera known-model scores are separate.",
+              "zh": "描述性比较，无预注册通过阈值：留出双向轮廓误差（占高度百分比）越低越好，同时检查 GLB 几何；AI 图注册误差与已知模型固定相机误差分开。"
+            },
+            "conclusion": {
+              "en": "Mixed: last agent vs 2-px program GLB front/side errors 0.316/0.401→0.190/0.209%, but unused 45° 0.852→1.038%. Closed samples ~0.8% held; open face shells 2–3%. One agent/sheet pilot, unmatched compute; nose-separated variation was added after viewing the 45° failure. Outline score does not establish facial geometry or likeness.",
+              "zh": "部分成立：末轮智能体对比 2 像素程序 GLB，正/侧面误差 0.316/0.401→0.190/0.209%，未用 45° 却 0.852→1.038%。封闭样本留出约 0.8%，开放脸壳 2–3%。仅一个智能体、一张图的试验，未匹配计算量；鼻部独立变体是在看到 45° 失败后添加的。轮廓分数不能证明五官几何或相似度。"
+            },
+            "evidence": "researches/Q7/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e3",
@@ -1770,7 +2668,26 @@
             "en": "Three frames→half-turn fit, registered contour: Pilot .49→.33%, Manju .94→.63%, Willow .83→.65%.",
             "zh": "三帧→半圈拟合，注册轮廓误差：Pilot .49→.33%，Manju .94→.63%，Willow .83→.65%。"
           },
-          "link": "researches/Q7/e3/experiment.ipynb"
+          "link": "researches/Q7/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "How well can ordinary AI multi-view drawings and turntable videos produce an initial editable 3D head block without calibrated cameras?",
+              "zh": "没有标定相机时，普通 AI 多视图和转台视频能否生成较可靠的可编辑头部初始粗模？"
+            },
+            "comparison": {
+              "en": "Initial head from three sheet panels; video compares three frames vs a first-half-turn fit on Pilot, Manju and Willow, scored on unused panels or second-half frames.",
+              "zh": "从三张参考图构建头部；Pilot、Manju、Willow 的视频比较三帧与前半圈拟合，再用未用面板或后半圈帧检查。"
+            },
+            "criteria": {
+              "en": "Descriptive, no preregistered binary gate: mean horizontal outline distance (% retained head height), excluding ear rows and allowing per-view angle/translation registration; compare unused same-subject views.",
+              "zh": "描述性比较，无预注册通过门槛：耳部行排除的平均水平轮廓距离（占有效头高百分比），允许逐视角估计角度/水平位移；用同角色未用视图比较。"
+            },
+            "conclusion": {
+              "en": "Mixed: registered three-frame→half-turn errors Pilot .49→.33%, Manju .94→.63%, Willow .83→.65%. However bands and painted feature defects remain, and e4's frozen angles weaken the gain. Approximate hand-read angles and view registration make scores optimistic; no true 3D geometry or fresh identity holdout. Ears, sockets and lips lack physical detail.",
+              "zh": "部分成立：注册后的三帧→半圈误差 Pilot .49→.33%、Manju .94→.63%、Willow .83→.65%。但仍有条纹、绘制五官缺陷，e4 固定视角后提升减弱。人工读角和逐图注册使分数偏乐观；无真实三维目标或新角色留出。耳、眼眶、嘴唇缺少实体细节。"
+            },
+            "evidence": "researches/Q7/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1783,7 +2700,26 @@
             "en": "Coupled surfaces reduce visible bands on tested heads; gains depend on source and resolution. Compare fixed-camera clay.",
             "zh": "连续表面减少测试头模的条纹；提升取决于输入与分辨率，需对比固定相机素模。"
           },
-          "link": "researches/Q7/e4/experiment.ipynb"
+          "link": "researches/Q7/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Are horizontal shading bands caused mainly by independently fitted height rows rather than missing elevated views, and can a continuous surface preserve profile features?",
+              "zh": "水平明暗条纹主要来自逐高度独立拟合而非缺少俯仰视图吗？连续表面能保留鼻尖和下巴吗？"
+            },
+            "comparison": {
+              "en": "Three-view rows vs weak/strong coupled surfaces with or without nose care, the latter sharing 24 level views and optionally six tilted views; three known heads and three actual role videos.",
+              "zh": "三视图逐截面，对比弱/强连续面（有/无鼻部保护）；连续面共享 24 个水平角，可选加 6 个俯仰角；三已知头及三角色真实视频。"
+            },
+            "criteria": {
+              "en": "Descriptive, no preregistered cutoff: lower unitless shading-band error, surface/nose/chin distances (% head height), held registered and frozen-angle contour, and GLB open-edge/crossing checks.",
+              "zh": "描述性比较，无预注册通过阈值：条纹误差（无量纲）越低、表面/鼻/颏距离（头高百分比）越小，同时检查注册/冻结角度留出轮廓与 GLB 开边、穿插。"
+            },
+            "conclusion": {
+              "en": "Mixed: on perturbed sample outlines, rows→nose-protected surface bands 2.28→1.07 and 2.55→1.45. Extra tilted views add little to the strong surface; fixed-angle video errors remain ~1.4–2.4%. Smoothing was selected on the known heads themselves; strong smoothing can erase genuine Willow cage facets. Frozen video angles are hand estimates; no true AI pose or finished face.",
+              "zh": "部分成立：样本扰动轮廓上逐截面→鼻部保护连续面，条纹 2.28→1.07、2.55→1.45。强平滑面增加俯仰角帮助很小；固定角度视频误差仍约 1.4–2.4%。平滑强度是在这些已知头上选择的；过强会削弱 Willow 笼的真实棱面。固定视频角度仍为人工估计，无真实 AI 相机或完成的脸模。"
+            },
+            "evidence": "researches/Q7/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1796,7 +2732,26 @@
             "en": "Matched test of the practical skill guide.",
             "zh": "同条件验证实用建模技能。"
           },
-          "link": "researches/Q7/e5/README.md"
+          "link": "researches/Q7/e5/README.md",
+          "details": {
+            "question": {
+              "en": "Do the practical field notes and beginner modeling guide reduce mistakes for a new agent on a different character?",
+              "zh": "实用迭代笔记和新手建模指南能否帮助新智能体在另一角色上减少建模失误？"
+            },
+            "comparison": {
+              "en": "Planned: same underlying agent, prompt, tools and deadline, with vs without the two guide pages; ≥3 independent repeats per arm on Manju bare head and eyes.",
+              "zh": "计划：固定智能体模型、提示、工具和截止时间，有/无两页指南，每组至少 3 次独立重复，任务为 Manju 裸头和眼睛。"
+            },
+            "criteria": {
+              "en": "Planned failure condition: the guide does not reduce named mistakes, or adds rounds without better contour error; also compare used/unused views, time and blinded preference.",
+              "zh": "计划失败条件：指南未减少列出的失误，或增加轮次却未改善轮廓；同时比较输入/留出视图、耗时及盲审偏好。"
+            },
+            "conclusion": {
+              "en": "Planned; no agent comparison or measured result yet. Q7/e1's uncontrolled archive motivates the test, not a positive finding. The written tips originate from one character and agent; an independent matched-budget study is still needed.",
+              "zh": "计划中；尚未进行智能体对照或得出测量结论。Q7/e1 无对照旧档仅提供动机，不是指南有效的证据。现有指南来自一个角色和智能体；仍需独立、同预算的验证。"
+            },
+            "evidence": "researches/Q7/e5/README.md"
+          }
         },
         {
           "id": "e6",
@@ -1809,7 +2764,26 @@
             "en": "Measure structured diagnostics in the same agent benchmark.",
             "zh": "在同一 Agent 评测中检验结构化诊断。"
           },
-          "link": "researches/Q7/e6/README.md"
+          "link": "researches/Q7/e6/README.md",
+          "details": {
+            "question": {
+              "en": "Does structured wireframe, semantic-vertex and attachment evidence help an agent perform an accurate localized edit compared with ordinary rendered contours?",
+              "zh": "结构化线框、语义顶点和连接证据能否比普通渲染轮廓更好地帮助智能体完成精确局部编辑？"
+            },
+            "comparison": {
+              "en": "Planned: same editable Willow head and target ear views; ordinary contour evidence vs semantic/wire/attachment diagnostics, matched model, tools and observation budget with withheld target geometry/views.",
+              "zh": "计划：相同可编辑 Willow 头及目标耳视图，普通轮廓对比语义线框和连接诊断；固定模型、工具、观测预算，目标几何及留出视图仅供评估。"
+            },
+            "criteria": {
+              "en": "Planned: verify exact protected geometry/indices/attachments, compare free-region RMS, signed edge turns and held clay/contours, plus errors and resource use. Native isolation and matched time/token/observation budget must first be verified.",
+              "zh": "计划：核对受保护几何/索引/连接是否精确不变，比较可编辑区 RMS、带符号边角及留出素模/轮廓，记录失误和资源；先验证原生隔离和时间、token、观测预算匹配。"
+            },
+            "conclusion": {
+              "en": "Planned; only the real fixture and model-free sandbox/operator preflight passed. Dummy revisions did not edit geometry; no native agent trial or quality advantage measured. Native tool, isolation and token-budget feasibility remains open; if only wall time can be matched, report a formative pilot rather than a confirmatory agent test.",
+              "zh": "计划中；仅真实夹具与无模型沙箱/操作预检通过。模拟操作没有修改几何，尚无原生智能体对照或质量优势测量。原生工具、隔离、token 预算仍需验证；若仅能匹配耗时，只能作为探索性配对试验，而非确认性智能体实验。"
+            },
+            "evidence": "researches/Q7/e6/README.md"
+          }
         }
       ]
     },
@@ -1851,7 +2825,26 @@
             "en": "NURBS smoother, 80 self-crossings. Loft changes contact and UV; both missed gates.",
             "zh": "NURBS更平滑却新增80对自交；Loft改变接触及UV，两者未达标。"
           },
-          "link": "researches/Q9/e1/experiment.ipynb"
+          "link": "researches/Q9/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do standard NURBS or loft tools improve real hair-lock shape and editing over the existing custom sweep at the same editable-control budget?",
+              "zh": "在相同可编辑控制数下，标准 NURBS 或放样工具能否比现有自定义扫掠函数更好地建造及修改发束？"
+            },
+            "comparison": {
+              "en": "Three actual Willow locks (cowlick, cheek lock, long curl), each at rest and after the same tip edit: A custom sweep, B Three.js NURBSSurface, C LoftGeometry.",
+              "zh": "选 Willow 的三束真实头发（呆毛、颊侧发束、长卷发），初始状态与相同发梢修改各比较一次：A 自定义扫掠、B Three.js NURBS、C LoftGeometry 放样。"
+            },
+            "criteria": {
+              "en": "Nine locked gates: all/held outline worsening ≤1 px, identifiable local ROI ≤0.5 px, no new mesh/strict crossing regression, root/revision/tip/proximal tolerances and equal controls; require ≥20% improvement in a target physical metric or demonstrated compatible integration gain, and rebuild ≤3× A.",
+              "zh": "9 项预设门槛：整体及留出轮廓误差最多增加 1 像素、可识别局部最多 0.5 像素；拓扑、自交和根外碰撞受限，根部、发梢、邻近区编辑误差及控制数受限；至少一项物理指标改善 20% 或证明兼容性整合收益，重建时间不超过 A 的 3 倍。"
+            },
+            "conclusion": {
+              "en": "Both reject: NURBS 8/9, tangent-turn p95 25.46°→11.63° but 80 new self-crossings; Loft 7/9, identical section rings but changed cap/UV and some new contacts. Keep custom sweep for this local task, not an art endorsement of the unfinished whole groom.",
+              "zh": "两种替换均不通过：NURBS 8/9，切向折角 P95 从 25.46° 降至 11.63°，却新增 80 对自交；Loft 7/9，截面环相同但端盖、UV 和部分碰撞改变。此局部任务保留自定义扫掠，不代表原发型已通过美术验收。"
+            },
+            "evidence": "researches/Q9/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -1864,7 +2857,26 @@
             "en": "Native sleeve: 42–835 new contacts; fixed-hinge depth 98–99%, but new pairs remain.",
             "zh": "原生袖肘新增42–835处穿插；固定铰链深度98–99%，新接触仍存在。"
           },
-          "link": "researches/Q9/e2/experiment.ipynb"
+          "link": "researches/Q9/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can angle-driven bend correctives preserve elbow/knee thickness without creating new physical defects in a dressed, animated character?",
+              "zh": "角度驱动的关节校正形态能否保持肘膝厚度，同时避免穿着衣物的动画角色产生新的物理缺陷？"
+            },
+            "comparison": {
+              "en": "Pilot R194 sleeve/skin: linear skinning vs one Preserve Volume-derived corrective on five held native clips. A separate fixed-hinge study compares plain skinning, extra loops, bendCorrection and both on Willow's elbow and Pilot's knee.",
+              "zh": "主实验：Pilot R194 袖子和皮肤，线性蒙皮对比源于体积保持蒙皮的单个校正形态，测试五个留出动画。另一次固定铰链试验比较普通蒙皮、增加环线、bendCorrection 及二者结合，覆盖 Willow 肘部与 Pilot 膝部。"
+            },
+            "criteria": {
+              "en": "Main: ≥20% mean volume-error and ≥10% area-error reduction, ≥4/5 volume nonregression, bounded fold/displacement, no new strict contact pairs and ≤0.2 mm native readback error. Second run: ≥90% rest depth at 90°, better than extra loops and no rise in total self-crossings (weaker than pair identity).",
+              "zh": "主实验：体积误差平均至少下降 20%、面积误差至少下降 10%，至少 4/5 个姿势体积不退步；限制位移与折叠，不新增严格相交对，原生导出回读误差 ≤0.2 mm。次实验：90° 时保留至少 90% 原始厚度、优于加环线且自交总数不增加（比逐对禁止新增更宽松）。"
+            },
+            "conclusion": {
+              "en": "Main 5/7 reject: volume error falls 83.6% but creates 42–835 new pairs per held clip. Fixed-hinge correction passes its narrower total-count rule (98–99% depth vs 71–72%), yet new pair identities and the knee hollow remain.",
+              "zh": "主实验 5/7，不通过：体积误差下降 83.6%，但每个留出动画新增 42–835 对相交。固定铰链校正通过其较宽松的总数规则（厚度 98–99%，原为 71–72%），仍产生新的相交对，膝后凹陷未解决。"
+            },
+            "evidence": "researches/Q9/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e3",
@@ -1877,7 +2889,26 @@
             "en": "Both studies reject wide two-border wraps. Arm capsule width and seam movement matter.",
             "zh": "两次实验均否定宽幅两边界衣片；手臂胶囊体宽度与接缝位移很关键。"
           },
-          "link": "researches/Q9/e3/experiment.ipynb"
+          "link": "researches/Q9/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a loose wrapping garment be built from only two border curves, with optional procedural folds, as reliably as its original authored surface?",
+              "zh": "宽松包身衣片只依靠两条边界线、可选程序褶皱，能否达到原手工衣片的可靠程度？"
+            },
+            "comparison": {
+              "en": "Actual Pilot coat and Willow mantle: A native panel, B edgeSheet from its original two borders, C same with generic folds. A separate evaluation repeats the two panels with corrected image masks and different capsule radii.",
+              "zh": "使用 Pilot 外套和 Willow 披肩真实衣片：A 原衣片、B 两边界生成 edgeSheet、C 加通用褶皱。另一轮对照对同两件衣片采用纠正的图像掩膜和不同碰撞胶囊半径。"
+            },
+            "criteria": {
+              "en": "Locked source outline tolerance is A +0.5% figure height (first held tolerance +2.455 px Pilot/+3.365 px Willow), zero rest body penetration and valid physical sheets; check seams, posed contacts and actual visual quality. Second-run rule also limits hand-set values to A.",
+              "zh": "预设轮廓误差不得超过 A 加全身高度的 0.5%（首次留出容差 Pilot +2.455、Willow +3.365 像素），静止时不得穿入身体，并须保持有效衣片；还核查接缝、姿态碰撞和实际视觉。第二轮规则另限制手设参数不超过 A。"
+            },
+            "conclusion": {
+              "en": "Both studies reject broad wraps: held Pilot MAE 6.80→10.87/10.93 px, Willow 16.25→27.06/26.94 px. Corrected second run also fails (Pilot outline, Willow 52 rest body pairs); border drift and oversized arm proxies explain part of the defect, not a universal rejection of narrow panels.",
+              "zh": "两轮宽包身衣片均不通过：Pilot 留出误差 6.80→10.87/10.93 像素，Willow 16.25→27.06/26.94。第二轮修正读图后也失败（Pilot 轮廓、Willow 静止时 52 对穿身体）；边界移动和过大手臂碰撞代理解释部分问题，窄衣片仍未测试。"
+            },
+            "evidence": "researches/Q9/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -1890,7 +2921,26 @@
             "en": "8 exact masks: 12.42→0.65 s with local MCP. Color and rig gates remain open.",
             "zh": "8 张遮罩逐字节一致，本地 MCP 12.42→0.65秒；材质和骨骼仍需验证。"
           },
-          "link": "researches/Q9/e4/experiment.ipynb"
+          "link": "researches/Q9/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can Three-Live's lightweight native CPU renderer and persistent MCP replace stock browser capture for fast, trustworthy model inspection and export?",
+              "zh": "Three-Live 轻量原生 CPU 渲染器及持久 MCP 能否替代浏览器截图，更快且可靠地检查模型与导出？"
+            },
+            "comparison": {
+              "en": "Same actual Willow head, eight fixed cameras, native CLI vs stock Three.js browser (mask, clay, color). Additional native validation/export probes on known bad hair and the real rig, plus an eight-mask persistent MCP timing repeat.",
+              "zh": "同一个 Willow 真实头部、八个固定相机，原生 CLI 对比标准 Three.js 浏览器的掩膜、白模和彩色；另用真实问题发束及整角色骨骼测试验证/导出，再测一次持久 MCP 的八张掩膜。"
+            },
+            "criteria": {
+              "en": "All eight raw-mask IoU ≥0.98, boundary p95 ≤1.5 px, six source-region IoU differences ≤0.01; separate color/clay parity requires RGB MAE ≤5/255 and p95 ≤20/255 per view. Verify exact native repeat, actual GLB resources/attributes and motion-support scope.",
+              "zh": "八个原始掩膜 IoU 均 ≥0.98、轮廓距离 P95 ≤1.5 像素，六个参考区域 IoU 差 ≤0.01；彩色/白模一致性另要求每视角 RGB MAE ≤5/255、P95 ≤20/255。检查原生重复像素、实际 GLB 资源属性和运动支持范围。"
+            },
+            "conclusion": {
+              "en": "Mixed: all eight geometry-mask gates pass; persistent MCP reproduces the eight cold CLI PNGs byte-for-byte, reducing time 12.42→0.65 s. Stock color and clay parity fail and complete rig validation is not established; use as a fast geometry check, not a full viewer replacement.",
+              "zh": "混合结果：八个几何掩膜门槛均通过；持久 MCP 与冷启动 CLI 八张 PNG 字节一致，总耗时 12.42→0.65 秒。标准彩色与白模一致性失败、完整骨骼验证未成立；适合作为快速几何检查，不是完整替代渲染器。"
+            },
+            "evidence": "researches/Q9/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -1903,7 +2953,26 @@
             "en": "Blender 4.3.2 and 5.2.6 exports both lose Head scale and mapped rig fidelity.",
             "zh": "Blender 4.3.2 与 5.2.6 导出均丢失头部缩放，骨骼保真未通过。"
           },
-          "link": "researches/Q9/e5/experiment.ipynb"
+          "link": "researches/Q9/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does the external Blender-skill glTF export/reimport workflow preserve a native rigged, morph-animated character, rather than simply producing a readable file?",
+              "zh": "外部 Blender 技能的 glTF 导出/回读流程能否真正保留已有骨骼和变形动画的角色，而不只是导出可打开的文件？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R194, 34 meshes, 29 original clips plus a native blink/jaw test clip: original vs standard exporter/reimport in Blender 4.3.2 and again 5.2.6. Compare actual per-part neutral and sampled 4-clip poses.",
+              "zh": "Pilot R194，34 个网格、29 个原动画加一个原生眨眼/嘴部测试动画：原文件对比 Blender 4.3.2 与 5.2.6 两次标准导出回读。比较静止及四段动画采样的实际各部件位置。"
+            },
+            "criteria": {
+              "en": "Same 30 logical clip bindings and complete geometry/UV/skin/morph/material coverage; neutral correspondence ≤0.1 mm, each matched posed part max ≤0.5 mm and RMS ≤0.1 mm, duration within one 24-fps frame; actual readback and visual comparison.",
+              "zh": "30 段动画逻辑绑定和网格、UV、蒙皮、形态键、材质覆盖必须完整；静止对应误差 ≤0.1 mm，运动中各部件最大误差 ≤0.5 mm、RMS ≤0.1 mm，时长差不超过 24 fps 的一帧，并实际回读和视觉比较。"
+            },
+            "conclusion": {
+              "en": "Both versions reject: Head scale 1.12→1.00, 30/34 meshes have no valid neutral correspondence, all 30 clip names survive but zero exact channel-binding sets. Successful import/export is insufficient; no production switch.",
+              "zh": "两个版本均不通过：Head 缩放由 1.12 变成 1.00，34 个网格中 30 个没有合格静止对应；30 个动画名称保留，但完整相同的通道绑定集合为 0。成功导入和导出不足以证明保真，不能替换生产流程。"
+            },
+            "evidence": "researches/Q9/e5/experiment.ipynb"
+          }
         },
         {
           "id": "e6",
@@ -1916,7 +2985,26 @@
             "en": "Compare independent fit with bound body-to-garment deformation.",
             "zh": "对照独立拟合与身体–服装联动形变。"
           },
-          "link": "researches/Q9/e6/README.md"
+          "link": "researches/Q9/e6/README.md",
+          "details": {
+            "question": {
+              "en": "Can a fixed rest-space body-to-garment binding propagate real body-shape edits while preserving fit, attachments and UVs?",
+              "zh": "固定于静止姿态的身体到服装绑定，能否在真实体型修改时自动传递形变、保持服装贴合及接缝 UV？"
+            },
+            "comparison": {
+              "en": "Planned: same real fitted body and garment, independent per-shape fitting vs bound Surface Deform or equivalent cage/delta transfer; identical body controls and attachment seams, held combinations.",
+              "zh": "计划：同一真实已贴合身体和衣物，独立逐体型调整对比 Surface Deform 或等价控制笼/位移绑定；身体控制、接缝一致，测试留出组合。"
+            },
+            "criteria": {
+              "en": "Planned evaluation: actual intermediate/full morph clearance, crossings and collar/hem drift; source silhouette, UVs, editing time and native GLB replay. No numerical pass threshold or suitable matched body/garment fixture has been finalized.",
+              "zh": "计划评价真实中间/完整形变时的间隙、穿插、领口和下摆漂移，以及轮廓、UV、编辑时间和原生 GLB 回放。尚未锁定数值通过标准，也未找到合格的配对体型/服装样本。"
+            },
+            "conclusion": {
+              "en": "No measured result yet. Requires corresponding real body shape controls and independent fitted garment targets; existing panel and dynamics tests are not this morph-transfer experiment.",
+              "zh": "尚无实测结论。需要真实可对应的身体体型控制及独立贴合的服装目标；现有衣片和动态试验不能替代此形变传递实验。"
+            },
+            "evidence": "researches/Q9/e6/README.md"
+          }
         },
         {
           "id": "e7",
@@ -1929,7 +3017,26 @@
             "en": "Fixed low hair: 55,456→32,272 T. More UV area, but repack fails; same-layout color transfer improves 16% vs B.",
             "zh": "固定低模发型：55,456→32,272 三角面。UV 利用率提高但重排未通过；同图集颜色迁移较 B 改善 16%。"
           },
-          "link": "researches/Q9/e7/experiment.ipynb"
+          "link": "researches/Q9/e7/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "At a fixed simplified hair mesh and texture budget, does better UV packing or genuine high-to-low surface color transfer produce more accurate visible color?",
+              "zh": "在固定简化发型网格和贴图预算下，更好的 UV 排布或真正高模到低模表面颜色传递，能否改善实际可见颜色？"
+            },
+            "comparison": {
+              "en": "Native Pilot hair simplified 55,456→32,272 triangles, fixed 1024² RGB: A inherited downsampled atlas, B new area/visibility pack + resampling, C same B layout/filter with local high-surface correspondence.",
+              "zh": "Pilot 原生头发固定简化为 55,456→32,272 三角面，同用 1024² RGB：A 原纹理集降采样，B 面积/可见性新排布并重采样，C 同 B 排布及滤波、增加局部高模表面对应。"
+            },
+            "criteria": {
+              "en": "Exact geometry/rig; valid UV charts with ≥4 px padding, C correspondence ≥95%, common held visibility ≥70%. Eight held views: B color MAE ≤0.95 A and C ≤0.95 B for separate recommendations, plus per-view nonregression tolerance.",
+              "zh": "几何和骨骼完全一致；UV 图岛有效且留边 ≥4 像素，C 对应覆盖 ≥95%、共同留出可见面积 ≥70%。八个留出视角要求 B 颜色 MAE ≤0.95 A、C ≤0.95 B，才分别推荐，并满足逐视角退步容差。"
+            },
+            "conclusion": {
+              "en": "Mixed: B occupancy 53.46→70.85% but MAE worsens 5.28%, so repack rejects. C improves 16.0% vs B and passes the narrow transfer gate; gain vs A only 0.058/255, visibly subtle. No normal-map transfer or better hair shape shown.",
+              "zh": "混合结果：B UV 占用率 53.46→70.85%，但颜色误差恶化 5.28%，排布替换不通过。C 相对 B 改善 16.0%，通过局部颜色传递门槛；相对 A 仅改善 0.058/255，肉眼差别很小。未证明法线贴图传递或发型形状改善。"
+            },
+            "evidence": "researches/Q9/e7/experiment.ipynb"
+          }
         },
         {
           "id": "e8",
@@ -1942,7 +3049,26 @@
             "en": "12 exact native scenes; corrected MCP 2.74 s vs 10.38 s repeated CLI. Batch 2.01 s.",
             "zh": "12 个原生场景精确一致；修正后 MCP 2.74 秒，对比重复 CLI 10.38 秒；批处理 2.01 秒。"
           },
-          "link": "researches/Q9/e8/experiment.ipynb"
+          "link": "researches/Q9/e8/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can an official persistent Blender MCP session make repeated local edits faster than fresh CLI processes while preserving exactly the same native scene state?",
+              "zh": "官方持久 Blender MCP 进程能否比每次新启 CLI 更快完成连续局部修改，同时精确保留相同原生场景状态？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R194, same six native morph/pose edits: fresh CLI per edit, one batch CLI, one persistent Blender MCP. Three counterbalanced primary repeats each, then three separate direct-terminate MCP repeats.",
+              "zh": "Pilot R194 的相同六项形态键/姿态修改：逐次新 CLI、一次批处理 CLI、一个持久 Blender MCP。主实验每组依不同顺序重复三次，之后另做三次直接终止 MCP 的重复。"
+            },
+            "criteria": {
+              "en": "All semantic/evaluated mesh, materials, non-target morphs, skin and actions identical; exact target deltas and Head pose scale 1.10±1e-6. Persistent total wall time ≤70% of repeated fresh CLI, including shutdown; batch time reported separately.",
+              "zh": "所有语义及实际求值网格、材质、非目标形态键、蒙皮与动画完全相同，目标位移精确，Head 姿态缩放为 1.10±1e-6。持久方式含退出的总时间 ≤逐次新 CLI 的 70%，独立报告批处理时间。"
+            },
+            "conclusion": {
+              "en": "Mixed: 12 actual reopened outputs preserve intended edits; original shutdown waits fail speed gate. Separate locked terminate repeat 2.74 s vs 10.38 s fresh CLI passes, but one CLI batch remains fastest at 2.01 s. This is edit-session efficiency, not modeling quality.",
+              "zh": "混合结果：12 个实际回读场景均正确保留预期编辑；原退出等待使速度门槛失败。单独锁定的终止方式复测 2.74 秒对 10.38 秒，通过；批处理 CLI 仍最快（2.01 秒）。这是编辑会话效率，不是建模质量。"
+            },
+            "evidence": "researches/Q9/e8/experiment.ipynb"
+          }
         },
         {
           "id": "e9",
@@ -1955,7 +3081,26 @@
             "en": "Equal 3,750-triangle hands: smoother joint turns, worse shape and new contacts; 4/8.",
             "zh": "同为 3,750 三角面的手部：关节转折更平滑，形状误差及新增接触导致 4/8。"
           },
-          "link": "researches/Q9/e9/experiment.ipynb"
+          "link": "researches/Q9/e9/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "At equal low-poly budget, does a directly authored connected anatomical hand cage preserve actual hand shape and improve joint motion over a generic QEM reduction?",
+              "zh": "相同低面数预算下，直接构造连通解剖手部控制笼，能否比通用 QEM 简化更好保留手形并改善关节变形？"
+            },
+            "comparison": {
+              "en": "Real Pilot R194 left glove: A constrained QEM, B original connected palm/finger branching cage. Both 1,941 welded vertices/3,750 triangles, exact 130-edge cuff; same transferred native attributes and four held native poses.",
+              "zh": "Pilot R194 左手手套：A 约束 QEM 简化、B 原创连通手掌与手指分支控制笼。均为 1,941 焊接点/3,750 三角面，130 边袖口连接完全相同；原生属性传递及四个留出动画姿势一致。"
+            },
+            "criteria": {
+              "en": "Eight numeric gates plus visual: connected valid topology and exact cuff, rest RMS ≤1.5 mm and ≤A+1 mm, silhouette IoU ≥0.90, feature widths within max(2 mm,10%), ≥10% roughness gain without >5° adverse band change, held deformation/contact limits and zero bind self-crossing.",
+              "zh": "8 项数值门槛加美术评审：连通合法拓扑、袖口完全一致，静止 RMS ≤1.5 mm 且 ≤A+1 mm、轮廓 IoU ≥0.90、特征宽度误差不超过 max(2 mm,10%)；关节粗糙度改善 ≥10% 且单处不恶化 >5°，满足留出变形/碰撞限制及静止零自交。"
+            },
+            "conclusion": {
+              "en": "4/8 and visual reject: mean joint p95 42.35°→29.93° improves 29.3%, but rest RMS .0389→1.5451 mm, thumb/web shape errors and 52 bind self-crossings. Connected joint rings are useful controls; this cage does not replace the hand or establish body/foot quality.",
+              "zh": "4/8，且美术不通过：平均关节折角 P95 42.35°→29.93°，改善 29.3%，但静止 RMS .0389→1.5451 mm，拇指指蹼形状失真、静止自交 52 对。连通关节环有编辑价值，此控制笼不能替换原手，更未证明身体/脚的质量。"
+            },
+            "evidence": "researches/Q9/e9/experiment.ipynb"
+          }
         },
         {
           "id": "e10",
@@ -1968,7 +3113,26 @@
             "en": "Native hair dynamics: 75.0% less excess contact; one new hair/head pair repeats, 11/12 rejected.",
             "zh": "原生发丝动态：多余接触减 75.0%；一组新发丝/头部接触反复出现，11/12 未通过。"
           },
-          "link": "researches/Q9/e10/experiment.ipynb"
+          "link": "researches/Q9/e10/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a bounded rest-relative extra contact correction reduce collisions in existing secondary hair motion without damaging attachment or native movement?",
+              "zh": "在原有头发二级运动上追加有界的相对静止状态碰撞校正，能否减少穿插而不破坏附着及原动作？"
+            },
+            "comparison": {
+              "en": "Actual rigged Willow R49, 17 weighted hair locks and original moving clothes: A native springs, B same plus four-sweep proxy contact projection. One 5-second native action at three wind settings, actual held triangles independently checked.",
+              "zh": "真实带骨骼 Willow R49，17 个带权重发束和原动态衣物：A 原弹簧系统，B 增加四轮碰撞代理投影。同一五秒原生动画、三种风速，独立检验留出状态实际三角面。"
+            },
+            "criteria": {
+              "en": "12 locked gates include ≥20% reduction in above-rest free-hair strict pairs (baseline ≥20), no newly introduced head/apparel/self pairs, head-pinned displacement ≤0.1 mm, chain length change ≤0.01 mm, ≥85% tip motion and ≤1 mm settle difference; exact native export/actions elsewhere.",
+              "zh": "12 项预设门槛包括：相对静止状态的自由发束严格相交减少 ≥20%（基线 ≥20 对），不得新增头部、衣物或自交对；头部固定点位移 ≤0.1 mm、骨链长度变化 ≤0.01 mm，保留 ≥85% 发梢运动幅度、最终稳定位置差 ≤1 mm，其他原生导出/动画不变。"
+            },
+            "conclusion": {
+              "en": "11/12 reject: excess contacts 15,350→3,831 (−75.0%), but one new hair/head pair repeats at seven held states. Useful local mechanism, not complete cloth simulation or permission to ignore existing overlaps.",
+              "zh": "11/12，不通过：额外相交由 15,350 降至 3,831（−75.0%），但同一新增发束/头部相交对在七个留出状态反复出现。局部机制有价值，不能视为完整布料模拟，也不能忽略已有穿插。"
+            },
+            "evidence": "researches/Q9/e10/experiment.ipynb"
+          }
         }
       ]
     },
@@ -1996,7 +3160,26 @@
             "en": "Fixed pigment follows source shade regions; standard GLB matches the field at eight new angles.",
             "zh": "固定色区更贴合参考阴影；标准 GLB 在八个新视角重现同一色区。"
           },
-          "link": "researches/Q10/e1/experiment.ipynb"
+          "link": "researches/Q10/e1/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a fixed semantic skin shade field retain its intended appearance when baked into an ordinary portable GLB, without changing 3D anatomy or other parts?",
+              "zh": "固定语义皮肤颜色/阴影场能否烘焙到普通可移植 GLB 后保留外观，而不改变三维解剖或其他部件？"
+            },
+            "comparison": {
+              "en": "Same actual Willow head: analytical skin-shade display versus baked opaque unlit UV material on eight new export-fidelity camera angles. Earlier six source-appearance views are exploratory, not independent shape truth.",
+              "zh": "同一 Willow 真实头部：解析皮肤阴影场对比烘焙的不透明 unlit UV 材质，在八个新导出验收相机角度核查。较早六个与参考图外观的比较属于探索，不是独立形状真值。"
+            },
+            "criteria": {
+              "en": "Original geometry/other attributes exact, skin-only UV/material; ≥2,000 interior pixels/view, max RGB MAE ≤2/255 and p95 ≤6/255, shade agreement ≥97%, aggregate MAE ≤1.5/255, all outside-skin pixel bytes exact and no visible seam regression.",
+              "zh": "原几何及其他属性完全一致，仅皮肤增 UV/材质；每视角皮肤内部 ≥2,000 像素，RGB MAE ≤2/255、P95 ≤6/255，明暗分类一致率 ≥97%，全局 MAE ≤1.5/255，皮肤之外像素字节相同且无可见接缝退步。"
+            },
+            "conclusion": {
+              "en": "Positive for portable fixed appearance: 317,565 skin pixels, aggregate MAE 0.01153/255, p95=0 each view, min shade agreement 99.9511%; all 443,969 outside-skin pixels exact. Not a dynamic-light, face-anatomy or source-likeness pass.",
+              "zh": "固定外观可移植性通过：317,565 个皮肤像素，全局 MAE 0.01153/255，每视角 P95 为 0，最低明暗一致率 99.9511%；皮肤外 443,969 像素完全一致。不代表动态光照、脸部解剖或角色相似度通过。"
+            },
+            "evidence": "researches/Q10/e1/experiment.ipynb"
+          }
         },
         {
           "id": "e2",
@@ -2009,7 +3192,26 @@
             "en": "Both studies reject full soft normals: readability and defining nose relief trade off.",
             "zh": "两次实验均拒绝全强度软法线：阴影可读性和鼻部立体感需权衡。"
           },
-          "link": "researches/Q10/e2/experiment.ipynb"
+          "link": "researches/Q10/e2/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do smoothed ellipsoid-like lighting normals suppress blotchy two-tone shading without destroying facial relief?",
+              "zh": "近似平滑椭球的光照法线能否消除二阶明暗杂斑，同时保留脸部立体特征？"
+            },
+            "comparison": {
+              "en": "Same actual Willow/Manju geometry: geometric, full and half-strength softNormals, and Laplacian normals; eight cameras and 72 light directions. Separate run uses exported heads, more light heights and a nose-preserving arm.",
+              "zh": "同一 Willow/Manju 真实几何：几何法线、完整和半强度 softNormals、拉普拉斯法线；八个相机与 72 个光照方向。另一轮使用导出头部、更多光照高度及保留鼻子法线的方案。"
+            },
+            "criteria": {
+              "en": "Default must reduce stray patches on both heads, do no worse than Laplacian, retain at least one qualifying nose-relief event per head and increase max 5° transition jump by ≤.02; separate run requires nose shadow not disappear at all light directions. Blind readability separate.",
+              "zh": "默认方案须同时减少两头部杂斑、不差于拉普拉斯，每个头至少保留一个合格的鼻部立体明暗条件，5° 光照步进的最大跳变增幅 ≤.02；另一轮要求鼻侧阴影不能在所有光向消失。盲评可读性单独报告。"
+            },
+            "conclusion": {
+              "en": "Both reject: primary 7/8, Willow stray patches .3368 vs Laplacian .2951; nose relief drops 90→42 and 122→40 events. Independent blind review prefers Laplacian; second run's full smoothing loses nose shadow in all 20/64 directions. Consider regional smoothing, not wholesale default replacement.",
+              "zh": "两轮均不通过：主实验 7/8，Willow 杂斑 .3368 多于拉普拉斯 .2951；鼻部明暗条件分别 90→42、122→40。独立盲评偏好拉普拉斯，第二轮完整平滑令两个头的 20/64 个光向鼻侧阴影全部消失。可考虑局部平滑而非整体默认替换。"
+            },
+            "evidence": "researches/Q10/e2/experiment.ipynb"
+          }
         },
         {
           "id": "e3",
@@ -2022,7 +3224,26 @@
             "en": "Split-corner tears 420/110→0; neighboring contacts still interrupt ink.",
             "zh": "分裂角点裂缝420/110→0；邻近部件仍会遮断描边。"
           },
-          "link": "researches/Q10/e3/experiment.ipynb"
+          "link": "researches/Q10/e3/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a shared-corner, widened ink shell produce a continuous anime outline on complete real character heads, without drawing unwanted lines?",
+              "zh": "共享角点的扩张描边壳能否在真实完整角色头部生成连续动漫轮廓，同时不增加多余线条？"
+            },
+            "comparison": {
+              "en": "Willow and Manju exported heads with hair/eyes/lashes: own-normal offset, shared-corner outlineShell, thinner tips and image-space depth/normal outlines. Sixteen views, three distances, actual GLB readback and Willow head turn.",
+              "zh": "带头发、眼睛和睫毛的 Willow/Manju 导出头部：各自法线偏移、共享角点 outlineShell、细发梢和图像空间深度/法线描边。16 个角度、3 种距离、实际 GLB 回读及 Willow 转头。"
+            },
+            "criteria": {
+              "en": "Registered failure if shared-corner arm leaves any visible break near a split corner or more false ink around eyes, lips or lock tips than own-normal offset. Measure 2-pixel target width, gaps, false ink, triangles and render cost.",
+              "zh": "预设失败条件：共享角点方案在分离角点附近仍有可见断线，或在眼、嘴、发梢产生比各自法线法更多的假描边。测量 2 像素目标线宽、断线、假描边、三角面和渲染成本。"
+            },
+            "conclusion": {
+              "en": "Reject despite useful corner fix: actual tears 420/110→0, but 79 visible breaks near split corners remain, mostly neighboring-part occlusion; small false-ink regression also fails. Image-space eliminates gaps by construction but has 5–11% false ink on large heads.",
+              "zh": "整体不通过但角点修复有效：真实撕裂 420/110→0，仍有 79 处靠近分离角点的可见断线，多为相邻部件遮挡；少量假描边退步也失败。图像空间法可消除断线，但大头部上 5–11% 是假描边。"
+            },
+            "evidence": "researches/Q10/e3/experiment.ipynb"
+          }
         },
         {
           "id": "e4",
@@ -2035,7 +3256,26 @@
             "en": "One source per eye reduces doubled eye corners on three characters; static jaw shading has mixed known-head results.",
             "zh": "每只眼睛采用单一来源，三个角色的眼角重影减少；静态下巴色区在已知头模上有好有坏。"
           },
-          "link": "researches/Q10/e4/experiment.ipynb"
+          "link": "researches/Q10/e4/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can semantic ownership of multiview pigment prevent doubled eyes and stretched jaw lines when painting a computed head?",
+              "zh": "为多视图颜色设定语义归属，能否在计算所得头部贴色时避免重影眼角和下颌拉伸线条？"
+            },
+            "comparison": {
+              "en": "Pilot, Manju, Willow and two known-look textured heads: 52°/65° source joins, shifted side image, one source per eye, and that with a flat jaw shade. Same geometry and exported views.",
+              "zh": "Pilot、Manju、Willow 及两个已知真实外观头部：52°/65° 拼接、平移侧图、每只眼仅由一张参考负责、再加平坦下颌阴影。几何及导出视角相同。"
+            },
+            "criteria": {
+              "en": "Registered eye rule: no doubled edge at either 45° view on any of three roles and no front-view worsening vs baseline. Judge known-head color error and underside shading separately; no registered guarantee for hidden jaw color or true optical geometry.",
+              "zh": "预设眼部规则：三个角色在左右 45° 均无眼角重影，且正面相对基线不变差。已知头部颜色误差和下颌底部阴影另评；没有关于遮挡下颌真实颜色或真实光学几何的通过保证。"
+            },
+            "conclusion": {
+              "en": "Mixed: one-source eye ownership passes the registered eye rule on all three; arbitrary outward join causes 10–24% stray marks. Flat jaw shade looks cleaner for the roles but worsens one known head's underside color difference ~3→10%; missing hidden color remains a style estimate.",
+              "zh": "混合结果：单参考眼部归属在三个角色均通过预设眼部规则；随意外移拼接线产生 10–24% 杂线。平坦下颌阴影改善这三角色观感，却使一已知头部底部颜色差约 3→10%；隐藏区颜色仍是风格估计。"
+            },
+            "evidence": "researches/Q10/e4/experiment.ipynb"
+          }
         },
         {
           "id": "e5",
@@ -2048,7 +3288,26 @@
             "en": "Shade-edge encounters 2.14%→0.72%; fixed-world pose response misses target. 5/6 rejected.",
             "zh": "五官附近硬阴影边缘占比 2.14%→0.72%；固定世界光下的头部转动响应未达标，5/6 未通过。"
           },
-          "link": "researches/Q10/e5/experiment.ipynb"
+          "link": "researches/Q10/e5/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a head-local semantic face-lighting threshold produce more readable anime features than normal-based toon shading while remaining responsive to lighting and real head rotation?",
+              "zh": "头部局部坐标的语义光照阈值能否比普通法线卡通着色呈现更清晰的眼嘴，同时正确响应灯光和真实头部旋转？"
+            },
+            "comparison": {
+              "en": "Same actual Willow c617 geometry/normals and palette: A ordinary two-band toon, B dynamic head-local semantic threshold, 24 held camera/light pairs, a full light sweep and rigid pose checks. Fixed pigment disabled equally.",
+              "zh": "同一真实 Willow c617 几何、法线和两阶色板：A 普通卡通着色，B 头部局部动态语义阈值；24 组留出相机/灯光、完整灯光扫掠及刚性头部姿态检查。两组均关闭固定皮肤阴影色。"
+            },
+            "criteria": {
+              "en": "Six numeric gates plus visual: held near-feature hard edges ≤85% of A and protected contrast; historical source balanced accuracy ≥A+.05; light-span/continuity and co-rotation checks; fixed-world rigid pose shade response ≥.05 and exact ordinary default restoration.",
+              "zh": "6 项数值门槛加视觉：留出眼嘴附近硬阴影边缘比例 ≤A 的 85%、保留特征对比；历史参考分类平衡准确率 ≥A+.05；通过灯光范围、连续性和共同旋转检验；世界灯光固定的刚性姿态阴影响应 ≥.05，普通默认材质恢复完全一致。"
+            },
+            "conclusion": {
+              "en": "5/6 reject: near-feature edge encounters 2.14→.72% and source proxy .718→.777 improve, but required rigid-world pose response .05 is only .0416; 6/24 held conditions worsen and nose looks flatter. Conditional runtime option, not portable glTF or whole art acceptance.",
+              "zh": "5/6，不通过：特征附近阴影边缘 2.14→.72%，参考代理准确率 .718→.777；但世界灯光固定姿态响应仅 .0416，低于要求 .05，24 个留出条件中 6 个恶化且鼻子更平。可作为有条件的运行时选项，不代表可移植 glTF 或整角色美术验收。"
+            },
+            "evidence": "researches/Q10/e5/experiment.ipynb"
+          }
         }
       ]
     }
