@@ -68,7 +68,7 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 
 ## Check the exported file
 
-Check the file you hand over, not only the numbers in memory. [`mesh_report.py`](../../../base/qa/mesh_report.py) reads a GLB back and counts holes, zero-size triangles, folds, wrongly turned faces and self crossings: `python base/qa/mesh_report.py MODEL.glb --check`. Open sheets such as an eye lid fail `--check` on purpose; read the counts instead.
+Check the file you hand over, not only the numbers in memory. [`mesh_report.py`](../../../base/qa/mesh_report.py) reads a GLB back and counts holes, zero-size triangles, folds, wrongly turned faces and self crossings, with node and rest-pose transforms applied: `python base/qa/mesh_report.py MODEL.glb --check`. Open sheets such as an eye lid fail `--check` on purpose; read the counts instead.
 
 ## Order of work
 

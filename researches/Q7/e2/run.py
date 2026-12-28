@@ -98,14 +98,14 @@ def silhouette(v, tri, shape, yaw, pitch=0, shift=(0, 0)):
     return ndi.binary_fill_holes(np.asarray(im))
 
 
-def exported(rows, p, ridge, check=True, **kw):
-    """Loft, write a GLB, read it back. Returns vertices (y down), triangles and whether the file is a clean solid."""
+def exported(rows, p, ridge):
+    """Loft at the default resolution, write a GLB, read it back. Returns vertices (y down), triangles and whether that same file is a clean solid."""
     down = np.array([1, -1, 1])
-    v, faces = loft(np.asarray(rows, float) * [-1, 1, 1, 1], p, ridge=None if ridge is None or not len(ridge) else np.asarray(ridge) * [-1, 1], **kw)
+    v, faces = loft(np.asarray(rows, float) * [-1, 1, 1, 1], p, ridge=None if ridge is None or not len(ridge) else np.asarray(ridge) * [-1, 1])
     with tempfile.TemporaryDirectory() as d:
         write_glb(Path(d) / 'head.glb', v, faces, 'head')
         v, tri = read_glb(Path(d) / 'head.glb')['head/0']
-    return v * down, tri, is_clean(mesh_report(v, tri)) if check else None
+    return v * down, tri, is_clean(mesh_report(v, tri))
 
 
 # --- scores ------------------------------------------------------------------
@@ -230,6 +230,15 @@ def head(name, height=700, folder=None):
     return np.stack([v[:, 0], v[:, 1].max() - v[:, 1], v[:, 2]], 1) * scale, tri
 
 
+def rest_shift(name):
+    """How far the node, ancestor and joint transforms of a sample move each part above the neck cut, in percent of head height."""
+    parts, neck = HEADS[name]['parts'], HEADS[name]['neck']
+    local, rest = (read_glb(fetch(name), world=w) for w in (False, True))
+    points = {f'{node}/{k}': (local[f'{node}/{k}'], rest[f'{node}/{k}']) for node, k in parts}
+    tall = max(r[0][:, 1].max() for _, r in points.values()) - neck
+    return {part: float(np.linalg.norm(a[0] - b[0], axis=1)[b[0][:, 1] > neck].max() / tall * 100) for part, (a, b) in points.items()}
+
+
 def fit(name, truth, height=700):
     """Rows, nose ridge and squareness from the three used outlines."""
     h = {**HEADS, **GAME}[name]
@@ -255,7 +264,7 @@ def head_study(name, height=700, folder=None):
         if ears:
             a['mesh_without_ear_rows'] = {f'{y},{e}': distance(got[y, e], truth[y, e], [int(r + 250) for r in ears[0]]) for y, e in USED + LEVEL}
         out.append(a)
-    return {'head': name, 'triangles': len(tri), 'arms': out}
+    return {'head': name, 'triangles': len(tri), **({'rest_shift_percent': rest_shift(name)} if 'parts' in HEADS.get(name, {}) else {}), 'arms': out}
 
 
 def average(scores, views):
