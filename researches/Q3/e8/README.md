@@ -1,5 +1,7 @@
 # Q3/e8 — One big hair sheet or separate locks?
 
+[Read the executed experiment notebook](experiment.ipynb).
+
 **Status:** completed, **mixed**: separate locks look much better and cost no more, but their outline at new angles is 0.9 points worse, over the 0.5 allowed.
 
 **Observed problem.** An animated Willow built by an agent drew her long hair as two large sheets, one inside and one outside, stretched over 26 guide chains, with a painted, cut-out fringe. It was quick to simulate and hid gaps, but a reviewer rejected it: the sheet had no depth between locks, no overlaps and no real tips. The [hair guide](../../../skills/design-to-3d/references/hair/layered-locks.md#hair-and-layered-strips) advises separate pieces.
@@ -36,7 +38,7 @@ Outline error is in percent of the crown-to-chin height.
 - **Painted lines rescue the sheet partly.** With the drawing's strands painted on, it won two of eight pairs: the right profile, where its flow round the ear is nearer to the drawing, and the straight back view.
 - **What locks cost.** Not speed: 48 locks with a chain each took 0.5 ms, less than the sheet's 0.9, because the sheet has more points to blend. The cost is hand work: 52 locks were traced, and 48 were still improving the check panels when the stopping rule ended.
 - **Outline.** The sheet is wider and unbroken, so its border stays closer at new angles. The locks lose most at the lower tips and where they part.
-- **Crossings.** Locks run through each other in 21,772 triangle pairs at rest (12,841 of them at the crown, where all roots meet) against 395 for the sheet. The head turn adds none between locks (19,702 at its worst moment). Hair and head cross in 236 pairs at rest and 288 at the worst moment, against 0 for the sheet: the timed simulation has no collision. They do not show in one flat colour, but would with transparency or cloth-like shading. Dot's [segmented groom](../../../tasks/willow/studies/segmented-groom/) has far fewer; ordering the locks in depth, as it does, is the next step.
+- **Crossings.** Locks run through each other in 21,772 triangle pairs at rest (12,841 of them at the crown, where all roots meet) against 395 for the sheet. The worst sampled inter-lock total in the head turn is lower than rest (19,702); individual new and removed pair identities were not tracked. Hair and head cross in 236 pairs at rest and 288 at the worst moment, against 0 for the sheet: the timed simulation has no collision. They do not show in one flat colour, but would with transparency or cloth-like shading. Dot's [segmented groom](../../../tasks/willow/studies/segmented-groom/) has far fewer; ordering the locks in depth, as it does, is the next step.
 - **Named defects.** From straight behind, the locks open a gap that shows the neck. On the right, two thin loops hang by the ear.
 - **The two automatic starts are not enough.** `hair-layout.mjs` gives a plausible straight cut that has nothing to do with this drawing. The e4 solver, made for a closed face opening, finds the mass (4 pieces, 32 values) but no locks.
 
