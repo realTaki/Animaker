@@ -1,5 +1,7 @@
 # Q3/e3 — Actual Manju R85 hair stage and cross-layer clearance diagnostic
 
+[Read the current executed experiment notebook](experiment.ipynb) for the complete visual analysis, measured results and replay entry.
+
 **Result: reject the single-strand smoothing candidate.** This actual experiment diagnoses why a smoothly swept raw ribbon becomes visibly wrinkled in later physical shape repair, then tests one bounded continuous centerline ablation against the real neighboring solids and actual reference images. No new role shape was promoted.
 
 ![Actual source, ordinary R85 GLB and rejected smoothing candidate, with measured cross-section turn](actual-r85-curvature.jpg)
