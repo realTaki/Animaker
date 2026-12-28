@@ -1,0 +1,1115 @@
+{
+  "scope": "actual CPU geometry oracle, not a pretrained-model inference or character-art pass",
+  "prereg_sha256": "7a6e7b5d1dc09329bf5eea41f705b2057dae709feda227042b48d64f7a3e4444",
+  "candidate_freeze_sha256": "bf5ce57db6ada8a8377579e50f3dc073217871bc6cd832702362900ef16e54b7",
+  "fit_seconds": 18.344605506004882,
+  "evaluation_seconds": 12.46529269599705,
+  "source_island_census": {
+    "Lumine": {
+      "source_array_sha256": "8103c83e7568718654f90d6b1c560291a02bae462bbb0fc558c679470933ccb0",
+      "hair_material_triangles": 2305,
+      "raw_index_islands": 37,
+      "exact_position_islands": 11,
+      "rounded_1e7m_islands": 11,
+      "observed_optical_or_eyepatch_islands": 8,
+      "non_eye_islands": 3,
+      "non_eye_triangle_counts": [
+        1702,
+        215,
+        156
+      ],
+      "large_vertical_span_ge_100mm_count": 3
+    },
+    "Barbara": {
+      "source_array_sha256": "b3638c9297505754acc14c1e8dbc281938b9fc1dc99445552a30b02b11e17613",
+      "hair_material_triangles": 4005,
+      "raw_index_islands": 121,
+      "exact_position_islands": 17,
+      "rounded_1e7m_islands": 17,
+      "observed_optical_or_eyepatch_islands": 6,
+      "non_eye_islands": 11,
+      "non_eye_triangle_counts": [
+        899,
+        574,
+        534,
+        534,
+        328,
+        184,
+        180,
+        180,
+        160,
+        160,
+        76
+      ],
+      "large_vertical_span_ge_100mm_count": 9
+    },
+    "Fischl": {
+      "source_array_sha256": "0cc731c0ebd4e849f14cef75d3d6e0d5179d46f6ea9183aaeda71dcd7c8df462",
+      "hair_material_triangles": 3845,
+      "raw_index_islands": 116,
+      "exact_position_islands": 18,
+      "rounded_1e7m_islands": 18,
+      "observed_optical_or_eyepatch_islands": 4,
+      "non_eye_islands": 14,
+      "non_eye_triangle_counts": [
+        2183,
+        412,
+        412,
+        76,
+        76,
+        76,
+        76,
+        74,
+        60,
+        60,
+        48,
+        48,
+        48,
+        48
+      ],
+      "large_vertical_span_ge_100mm_count": 3
+    },
+    "Keqing": {
+      "source_array_sha256": "1f483d589980c557ad7aaa70ed85aa05bf31d40486e69c9b60d935f8675ffe71",
+      "hair_material_triangles": 3608,
+      "raw_index_islands": 119,
+      "exact_position_islands": 11,
+      "rounded_1e7m_islands": 11,
+      "observed_optical_or_eyepatch_islands": 6,
+      "non_eye_islands": 5,
+      "non_eye_triangle_counts": [
+        2984,
+        164,
+        160,
+        90,
+        16
+      ],
+      "large_vertical_span_ge_100mm_count": 2
+    },
+    "Ayaka": {
+      "source_array_sha256": "58b6eedd761bc1e635b96cfbdeb334e27d1401135a001b1f1f047af6519cb928",
+      "hair_material_triangles": 3855,
+      "raw_index_islands": 122,
+      "exact_position_islands": 23,
+      "rounded_1e7m_islands": 23,
+      "observed_optical_or_eyepatch_islands": 6,
+      "non_eye_islands": 17,
+      "non_eye_triangle_counts": [
+        1340,
+        1075,
+        232,
+        176,
+        118,
+        112,
+        112,
+        83,
+        75,
+        64,
+        64,
+        48,
+        48,
+        28,
+        28,
+        28,
+        28
+      ],
+      "large_vertical_span_ge_100mm_count": 4
+    }
+  },
+  "official_charm_mesh_extraction": {
+    "Barbara-0": {
+      "source_triangles": 899,
+      "status": "empty",
+      "extracted_cards": 0,
+      "station_counts": [],
+      "seconds": 2.759194269994623
+    },
+    "Barbara-1": {
+      "source_triangles": 574,
+      "status": "empty",
+      "extracted_cards": 0,
+      "station_counts": [],
+      "seconds": 2.195609656002489
+    },
+    "Barbara-2": {
+      "source_triangles": 534,
+      "status": "exception",
+      "error": "Exception: ('Unknown shape', 5)",
+      "seconds": 2.2768501289974665
+    },
+    "Barbara-3": {
+      "source_triangles": 534,
+      "status": "exception",
+      "error": "Exception: ('Unknown end type', array([0, 0, 0, 0, 2, 8, 0, 1, 0, 0, 0, 0, 1]))",
+      "seconds": 2.2699412680085516
+    },
+    "Lumine-0": {
+      "source_triangles": 1702,
+      "status": "empty",
+      "extracted_cards": 0,
+      "station_counts": [],
+      "seconds": 2.1810474660014734
+    },
+    "Lumine-1": {
+      "source_triangles": 215,
+      "status": "empty",
+      "extracted_cards": 0,
+      "station_counts": [],
+      "seconds": 2.6141032460000133
+    },
+    "Lumine-2": {
+      "source_triangles": 156,
+      "status": "empty",
+      "extracted_cards": 0,
+      "station_counts": [],
+      "seconds": 2.04445926900371
+    }
+  },
+  "public_rows": {
+    "0": {
+      "cards": 18,
+      "angle_support": 2169,
+      "axis_missing_zero_ends": 2,
+      "A": {
+        "median_deg": 28.86770762919672,
+        "mean_deg": 40.269352299200094,
+        "raw_nonmanifold_edges": 8540,
+        "removed_internal_cap_triangles": 4270,
+        "corrected_nonmanifold_edges": 0
+      },
+      "B": {
+        "median_deg": 4.286895748678778,
+        "mean_deg": 5.2734081178978185,
+        "raw_nonmanifold_edges": 8540,
+        "removed_internal_cap_triangles": 4270,
+        "corrected_nonmanifold_edges": 0
+      },
+      "relative_median_gain": 0.8514985739864213
+    },
+    "15": {
+      "cards": 13,
+      "angle_support": 277,
+      "axis_missing_zero_ends": 0,
+      "A": {
+        "median_deg": 22.0217393927359,
+        "mean_deg": 20.0114210067264,
+        "raw_nonmanifold_edges": 1004,
+        "removed_internal_cap_triangles": 502,
+        "corrected_nonmanifold_edges": 0
+      },
+      "B": {
+        "median_deg": 5.243405145910369,
+        "mean_deg": 7.403430459844711,
+        "raw_nonmanifold_edges": 1004,
+        "removed_internal_cap_triangles": 502,
+        "corrected_nonmanifold_edges": 0
+      },
+      "relative_median_gain": 0.7618986832783989
+    }
+  },
+  "actual_roles": {
+    "Barbara": {
+      "locks": {
+        "Barbara-2": {
+          "actual_source_triangles": 534,
+          "source_multi_run_sections": 2,
+          "sequence_points": 21,
+          "orientation_support": 13,
+          "orientation_median_deg": {
+            "A": 72.31731746289657,
+            "B": 37.63610564526522
+          },
+          "arms": {
+            "A": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 3
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 8.231367608822756,
+              "held_mean_iou": 0.7547146290326436,
+              "held_mean_depth_mae_mm": 11.453652642450201,
+              "held": [
+                {
+                  "iou": 0.7292386120703832,
+                  "fn_fraction": 0.2562683438155136,
+                  "fp_fraction": 0.019874213836477986,
+                  "common": 8869,
+                  "depth_mae_mm": 11.888339870464169
+                },
+                {
+                  "iou": 0.7944600220919364,
+                  "fn_fraction": 0.10363340044099319,
+                  "fp_fraction": 0.1282714984181766,
+                  "common": 9350,
+                  "depth_mae_mm": 12.852056886668535
+                },
+                {
+                  "iou": 0.8321365210779759,
+                  "fn_fraction": 0.07145550527903469,
+                  "fp_fraction": 0.11585595776772248,
+                  "common": 9850,
+                  "depth_mae_mm": 11.771187559256902
+                },
+                {
+                  "iou": 0.7023997473950111,
+                  "fn_fraction": 0.28872901678657076,
+                  "fp_fraction": 0.012629896083133493,
+                  "common": 8898,
+                  "depth_mae_mm": 9.040691902281354
+                },
+                {
+                  "iou": 0.7999340260597064,
+                  "fn_fraction": 0.07230298393267023,
+                  "fp_fraction": 0.15971690895179802,
+                  "common": 9700,
+                  "depth_mae_mm": 12.364151696534462
+                },
+                {
+                  "iou": 0.6701188455008489,
+                  "fn_fraction": 0.31895436114226555,
+                  "fp_fraction": 0.016305754464670866,
+                  "common": 7894,
+                  "depth_mae_mm": 10.805487939495796
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "B": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 7.12468744377772,
+              "held_mean_iou": 0.8161616201023355,
+              "held_mean_depth_mae_mm": 9.785177690328357,
+              "held": [
+                {
+                  "iou": 0.733154296875,
+                  "fn_fraction": 0.24452830188679245,
+                  "fp_fraction": 0.030440251572327045,
+                  "common": 9009,
+                  "depth_mae_mm": 8.414748868799897
+                },
+                {
+                  "iou": 0.858494031221304,
+                  "fn_fraction": 0.10372926852650753,
+                  "fp_fraction": 0.04400345125107852,
+                  "common": 9349,
+                  "depth_mae_mm": 10.649832944197017
+                },
+                {
+                  "iou": 0.7936395759717314,
+                  "fn_fraction": 0.15309200603318251,
+                  "fp_fraction": 0.06711915535444947,
+                  "common": 8984,
+                  "depth_mae_mm": 9.062328041430414
+                },
+                {
+                  "iou": 0.809341730394362,
+                  "fn_fraction": 0.13709032773780974,
+                  "fp_fraction": 0.06618705035971223,
+                  "common": 10795,
+                  "depth_mae_mm": 8.685936090084821
+                },
+                {
+                  "iou": 0.8763649824171756,
+                  "fn_fraction": 0.0942999234889059,
+                  "fp_fraction": 0.03347360367253252,
+                  "common": 9470,
+                  "depth_mae_mm": 11.778833385310971
+                },
+                {
+                  "iou": 0.8259751037344398,
+                  "fn_fraction": 0.14131653869381416,
+                  "fp_fraction": 0.039599689414200674,
+                  "common": 9953,
+                  "depth_mae_mm": 10.119386812147019
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "C": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 2
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 6.313209758434599,
+              "held_mean_iou": 0.8383518669879765,
+              "held_mean_depth_mae_mm": 8.948885974359216,
+              "held": [
+                {
+                  "iou": 0.8395662227892513,
+                  "fn_fraction": 0.11706498951781971,
+                  "fp_fraction": 0.051656184486373165,
+                  "common": 10529,
+                  "depth_mae_mm": 8.257506624748238
+                },
+                {
+                  "iou": 0.8392459138187222,
+                  "fn_fraction": 0.1336401112069792,
+                  "fp_fraction": 0.03230754481832998,
+                  "common": 9037,
+                  "depth_mae_mm": 10.2651069812185
+                },
+                {
+                  "iou": 0.8142777983007019,
+                  "fn_fraction": 0.1688348416289593,
+                  "fp_fraction": 0.020739064856711915,
+                  "common": 8817,
+                  "depth_mae_mm": 7.99151265505106
+                },
+                {
+                  "iou": 0.8369996944699053,
+                  "fn_fraction": 0.1240607513988809,
+                  "fp_fraction": 0.04652278177458034,
+                  "common": 10958,
+                  "depth_mae_mm": 7.645282281739933
+                },
+                {
+                  "iou": 0.8649077009136678,
+                  "fn_fraction": 0.11275822494261668,
+                  "fp_fraction": 0.025822494261667942,
+                  "common": 9277,
+                  "depth_mae_mm": 10.204860273625405
+                },
+                {
+                  "iou": 0.8351138716356108,
+                  "fn_fraction": 0.13001466655163488,
+                  "fp_fraction": 0.04175653524286084,
+                  "common": 10084,
+                  "depth_mae_mm": 9.329047029772157
+                }
+              ],
+              "absolute_useful_gate": false
+            }
+          }
+        },
+        "Barbara-3": {
+          "actual_source_triangles": 534,
+          "source_multi_run_sections": 2,
+          "sequence_points": 21,
+          "orientation_support": 13,
+          "orientation_median_deg": {
+            "A": 72.31736139864884,
+            "B": 37.6361041054044
+          },
+          "arms": {
+            "A": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 8.130571904245636,
+              "held_mean_iou": 0.7450352921301336,
+              "held_mean_depth_mae_mm": 11.198011846383734,
+              "held": [
+                {
+                  "iou": 0.7306946061311602,
+                  "fn_fraction": 0.259011490634346,
+                  "fp_fraction": 0.014087832520069258,
+                  "common": 9415,
+                  "depth_mae_mm": 10.296361482313332
+                },
+                {
+                  "iou": 0.7063898855287887,
+                  "fn_fraction": 0.27610960343167296,
+                  "fp_fraction": 0.02477457760658321,
+                  "common": 8269,
+                  "depth_mae_mm": 11.160511294240013
+                },
+                {
+                  "iou": 0.8107344632768362,
+                  "fn_fraction": 0.04483683091430156,
+                  "fp_fraction": 0.17814551169455486,
+                  "common": 10332,
+                  "depth_mae_mm": 11.886412795166109
+                },
+                {
+                  "iou": 0.7110913930789707,
+                  "fn_fraction": 0.27231453736493233,
+                  "fp_fraction": 0.02333605738672478,
+                  "common": 8014,
+                  "depth_mae_mm": 10.334659457114137
+                },
+                {
+                  "iou": 0.7528379772961816,
+                  "fn_fraction": 0.21971655227738657,
+                  "fp_fraction": 0.03645601212229254,
+                  "common": 8754,
+                  "depth_mae_mm": 10.565952905447457
+                },
+                {
+                  "iou": 0.7584634274688651,
+                  "fn_fraction": 0.1779467680608365,
+                  "fp_fraction": 0.08384030418250951,
+                  "common": 8648,
+                  "depth_mae_mm": 12.944173144021343
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "B": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 7.014970072788342,
+              "held_mean_iou": 0.7954991058404727,
+              "held_mean_depth_mae_mm": 9.775677216500604,
+              "held": [
+                {
+                  "iou": 0.8030042597713175,
+                  "fn_fraction": 0.1543365339209822,
+                  "fp_fraction": 0.05312450810640642,
+                  "common": 10745,
+                  "depth_mae_mm": 8.832951602650757
+                },
+                {
+                  "iou": 0.8029923102641258,
+                  "fn_fraction": 0.15897750153199686,
+                  "fp_fraction": 0.04736058828678981,
+                  "common": 9607,
+                  "depth_mae_mm": 10.156717978715514
+                },
+                {
+                  "iou": 0.8130066815144766,
+                  "fn_fraction": 0.15632800221872978,
+                  "fp_fraction": 0.03771840621244338,
+                  "common": 9126,
+                  "depth_mae_mm": 10.6691279885712
+                },
+                {
+                  "iou": 0.747562582345191,
+                  "fn_fraction": 0.2271860528466358,
+                  "fp_fraction": 0.033778262053936255,
+                  "common": 8511,
+                  "depth_mae_mm": 9.154309729916779
+                },
+                {
+                  "iou": 0.7870542504647625,
+                  "fn_fraction": 0.16980123005615474,
+                  "fp_fraction": 0.05481771993938854,
+                  "common": 9314,
+                  "depth_mae_mm": 9.452025365884483
+                },
+                {
+                  "iou": 0.8193745506829619,
+                  "fn_fraction": 0.13326996197718632,
+                  "fp_fraction": 0.05779467680608365,
+                  "common": 9118,
+                  "depth_mae_mm": 10.388930633264895
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "C": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 4
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 7.448407530620488,
+              "held_mean_iou": 0.8075725600804655,
+              "held_mean_depth_mae_mm": 10.49755048544544,
+              "held": [
+                {
+                  "iou": 0.8223001716546011,
+                  "fn_fraction": 0.1328506217535023,
+                  "fp_fraction": 0.054541161655910594,
+                  "common": 11018,
+                  "depth_mae_mm": 9.20633178467701
+                },
+                {
+                  "iou": 0.81765899864682,
+                  "fn_fraction": 0.1536373982316379,
+                  "fp_fraction": 0.035104613499080804,
+                  "common": 9668,
+                  "depth_mae_mm": 11.002346758926747
+                },
+                {
+                  "iou": 0.8258304592485024,
+                  "fn_fraction": 0.15882407321808265,
+                  "fp_fraction": 0.01858186188407137,
+                  "common": 9099,
+                  "depth_mae_mm": 12.130739905248912
+                },
+                {
+                  "iou": 0.7905627705627706,
+                  "fn_fraction": 0.1708889494234087,
+                  "fp_fraction": 0.048760555706891855,
+                  "common": 9131,
+                  "depth_mae_mm": 10.594901126069637
+                },
+                {
+                  "iou": 0.8072831069976646,
+                  "fn_fraction": 0.1681076744807915,
+                  "fp_fraction": 0.030484000356538015,
+                  "common": 9333,
+                  "depth_mae_mm": 8.752815068822553
+                },
+                {
+                  "iou": 0.7817998533724341,
+                  "fn_fraction": 0.18906844106463877,
+                  "fp_fraction": 0.037262357414448666,
+                  "common": 8531,
+                  "depth_mae_mm": 11.298168268927789
+                }
+              ],
+              "absolute_useful_gate": false
+            }
+          }
+        }
+      },
+      "summary": {
+        "A": {
+          "mean_rms_mm": 8.180969756534196,
+          "mean_iou": 0.7498749605813886,
+          "mean_common_depth_mae_mm": 11.325832244416969,
+          "strict_self_total": 3,
+          "absolute_locks_pass": 0,
+          "pooled_median_orientation_deg": 72.3173394307727
+        },
+        "B": {
+          "mean_rms_mm": 7.069828758283031,
+          "mean_iou": 0.8058303629714041,
+          "mean_common_depth_mae_mm": 9.78042745341448,
+          "strict_self_total": 0,
+          "absolute_locks_pass": 0,
+          "pooled_median_orientation_deg": 37.63610487533481
+        },
+        "C": {
+          "mean_rms_mm": 6.880808644527544,
+          "mean_iou": 0.8229622135342209,
+          "mean_common_depth_mae_mm": 9.72321822990233,
+          "strict_self_total": 6,
+          "absolute_locks_pass": 0
+        }
+      },
+      "relative_orientation_gain": 0.47957011179369,
+      "relative_pass": true
+    },
+    "Lumine": {
+      "locks": {
+        "Lumine-1": {
+          "actual_source_triangles": 215,
+          "source_multi_run_sections": 9,
+          "sequence_points": 21,
+          "orientation_support": 21,
+          "orientation_median_deg": {
+            "A": 61.84049840754113,
+            "B": 11.997814915837324
+          },
+          "arms": {
+            "A": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 6.576070566498832,
+              "held_mean_iou": 0.6585873225432577,
+              "held_mean_depth_mae_mm": 9.31338670975016,
+              "held": [
+                {
+                  "iou": 0.5329530100585498,
+                  "fn_fraction": 0.03243390569637503,
+                  "fp_fraction": 0.815481057508858,
+                  "common": 3550,
+                  "depth_mae_mm": 9.181202312679709
+                },
+                {
+                  "iou": 0.7827715355805244,
+                  "fn_fraction": 0.1778127458693942,
+                  "fp_fraction": 0.05035405192761605,
+                  "common": 3135,
+                  "depth_mae_mm": 11.556334366795248
+                },
+                {
+                  "iou": 0.4614301361289313,
+                  "fn_fraction": 0.5148075024679171,
+                  "fp_fraction": 0.05149720302731162,
+                  "common": 2949,
+                  "depth_mae_mm": 7.4229528564452245
+                },
+                {
+                  "iou": 0.8077038820343063,
+                  "fn_fraction": 0.07336440531676161,
+                  "fp_fraction": 0.14724667702399447,
+                  "common": 5368,
+                  "depth_mae_mm": 9.364346467347078
+                },
+                {
+                  "iou": 0.6434298440979955,
+                  "fn_fraction": 0.33356401384083045,
+                  "fp_fraction": 0.03575547866205306,
+                  "common": 2889,
+                  "depth_mae_mm": 9.813010332875903
+                },
+                {
+                  "iou": 0.7232355273592387,
+                  "fn_fraction": 0.23885828743114673,
+                  "fp_fraction": 0.05241195126022367,
+                  "common": 4560,
+                  "depth_mae_mm": 8.5424739223578
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "B": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 4.294616485381008,
+              "held_mean_iou": 0.79349191184011,
+              "held_mean_depth_mae_mm": 5.044752390529424,
+              "held": [
+                {
+                  "iou": 0.8392809939201692,
+                  "fn_fraction": 0.13464159171436357,
+                  "fp_fraction": 0.03107113654946852,
+                  "common": 3175,
+                  "depth_mae_mm": 7.300193700841284
+                },
+                {
+                  "iou": 0.8257354592409611,
+                  "fn_fraction": 0.035667453448728036,
+                  "fp_fraction": 0.16784683975872017,
+                  "common": 3677,
+                  "depth_mae_mm": 5.373441219928628
+                },
+                {
+                  "iou": 0.7997805814591333,
+                  "fn_fraction": 0.040473840078973346,
+                  "fp_fraction": 0.19973675551168146,
+                  "common": 5832,
+                  "depth_mae_mm": 3.712507861623448
+                },
+                {
+                  "iou": 0.7009023789991796,
+                  "fn_fraction": 0.262558259968928,
+                  "fp_fraction": 0.052131883307440015,
+                  "common": 4272,
+                  "depth_mae_mm": 4.731617890740991
+                },
+                {
+                  "iou": 0.8177949709864604,
+                  "fn_fraction": 0.024682814302191464,
+                  "fp_fraction": 0.19261822376009227,
+                  "common": 4228,
+                  "depth_mae_mm": 4.955107595834173
+                },
+                {
+                  "iou": 0.7774570864347562,
+                  "fn_fraction": 0.1457185778668002,
+                  "fp_fraction": 0.09881488900016691,
+                  "common": 5118,
+                  "depth_mae_mm": 4.195646074208017
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "C": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 3.5081669719622144,
+              "held_mean_iou": 0.8251150972184845,
+              "held_mean_depth_mae_mm": 4.039885037234593,
+              "held": [
+                {
+                  "iou": 0.855741935483871,
+                  "fn_fraction": 0.09621150177159989,
+                  "fp_fraction": 0.056146088852548376,
+                  "common": 3316,
+                  "depth_mae_mm": 5.519618957527621
+                },
+                {
+                  "iou": 0.8169982805207566,
+                  "fn_fraction": 0.12772095462890112,
+                  "fp_fraction": 0.06766325727773406,
+                  "common": 3326,
+                  "depth_mae_mm": 4.733054853546825
+                },
+                {
+                  "iou": 0.8100363636363637,
+                  "fn_fraction": 0.08374465284633104,
+                  "fp_fraction": 0.1311286607436657,
+                  "common": 5569,
+                  "depth_mae_mm": 3.0597316619330943
+                },
+                {
+                  "iou": 0.8234274002837774,
+                  "fn_fraction": 0.0983946141895391,
+                  "fp_fraction": 0.09494217158639738,
+                  "common": 5223,
+                  "depth_mae_mm": 3.685694674439092
+                },
+                {
+                  "iou": 0.8288816503800217,
+                  "fn_fraction": 0.11949250288350634,
+                  "fp_fraction": 0.06228373702422145,
+                  "common": 3817,
+                  "depth_mae_mm": 4.164307717482234
+                },
+                {
+                  "iou": 0.8156049530061167,
+                  "fn_fraction": 0.08746453012852612,
+                  "fp_fraction": 0.11884493406776832,
+                  "common": 5467,
+                  "depth_mae_mm": 3.0769023584786925
+                }
+              ],
+              "absolute_useful_gate": false
+            }
+          }
+        },
+        "Lumine-2": {
+          "actual_source_triangles": 156,
+          "source_multi_run_sections": 5,
+          "sequence_points": 21,
+          "orientation_support": 20,
+          "orientation_median_deg": {
+            "A": 44.92229855815731,
+            "B": 14.543372090164159
+          },
+          "arms": {
+            "A": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 5.204384036453848,
+              "held_mean_iou": 0.6682493582257889,
+              "held_mean_depth_mae_mm": 6.179178124859868,
+              "held": [
+                {
+                  "iou": 0.6431024035548374,
+                  "fn_fraction": 0.35284552845528455,
+                  "fp_fraction": 0.006300813008130081,
+                  "common": 3184,
+                  "depth_mae_mm": 5.963430565160996
+                },
+                {
+                  "iou": 0.5840390879478827,
+                  "fn_fraction": 0.414721723518851,
+                  "fp_fraction": 0.0021217561612534683,
+                  "common": 3586,
+                  "depth_mae_mm": 5.7001169399948015
+                },
+                {
+                  "iou": 0.8248211612044585,
+                  "fn_fraction": 0.02822422579380635,
+                  "fp_fraction": 0.1781654253234026,
+                  "common": 4958,
+                  "depth_mae_mm": 6.632121080483013
+                },
+                {
+                  "iou": 0.660377358490566,
+                  "fn_fraction": 0.05081358835284042,
+                  "fp_fraction": 0.43733942335141307,
+                  "common": 3325,
+                  "depth_mae_mm": 6.152202908099902
+                },
+                {
+                  "iou": 0.6755933290570879,
+                  "fn_fraction": 0.32212389380530976,
+                  "fp_fraction": 0.0033789219629927593,
+                  "common": 4213,
+                  "depth_mae_mm": 5.866025762377499
+                },
+                {
+                  "iou": 0.6215628090999011,
+                  "fn_fraction": 0.023617153511497825,
+                  "fp_fraction": 0.5708514605344934,
+                  "common": 3142,
+                  "depth_mae_mm": 6.761171493042997
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "B": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 3.982573909073276,
+              "held_mean_iou": 0.8109471654633688,
+              "held_mean_depth_mae_mm": 4.381387347779813,
+              "held": [
+                {
+                  "iou": 0.6118647499493824,
+                  "fn_fraction": 0.3857723577235772,
+                  "fp_fraction": 0.003861788617886179,
+                  "common": 3022,
+                  "depth_mae_mm": 3.2946698530328264
+                },
+                {
+                  "iou": 0.8700750469043153,
+                  "fn_fraction": 0.09172515097111147,
+                  "fp_fraction": 0.04390403133670638,
+                  "common": 5565,
+                  "depth_mae_mm": 3.623470575608141
+                },
+                {
+                  "iou": 0.8006430868167203,
+                  "fn_fraction": 0.02391219129753038,
+                  "fp_fraction": 0.21912975303802432,
+                  "common": 4980,
+                  "depth_mae_mm": 3.291337599151692
+                },
+                {
+                  "iou": 0.8392554991539763,
+                  "fn_fraction": 0.1504424778761062,
+                  "fp_fraction": 0.012275192691978304,
+                  "common": 2976,
+                  "depth_mae_mm": 5.519047479997963
+                },
+                {
+                  "iou": 0.8736953562244744,
+                  "fn_fraction": 0.07063555913113435,
+                  "fp_fraction": 0.06371681415929203,
+                  "common": 5776,
+                  "depth_mae_mm": 3.674838827915316
+                },
+                {
+                  "iou": 0.8701492537313433,
+                  "fn_fraction": 0.09415786202610317,
+                  "fp_fraction": 0.041019266625233065,
+                  "common": 2915,
+                  "depth_mae_mm": 6.884959750972941
+                }
+              ],
+              "absolute_useful_gate": false
+            },
+            "C": {
+              "geometry": {
+                "vertices": 84,
+                "triangles": 164,
+                "boundary_edges": 0,
+                "nonmanifold_edges": 0,
+                "bad_winding": 0,
+                "degenerate": 0,
+                "valid": true,
+                "strict_self": 0
+              },
+              "raw_upstream_nonmanifold_edges": 76,
+              "sampled_rms_mm": 2.8435848780433397,
+              "held_mean_iou": 0.8607004837395404,
+              "held_mean_depth_mae_mm": 3.1097286870357075,
+              "held": [
+                {
+                  "iou": 0.8178640776699029,
+                  "fn_fraction": 0.14390243902439023,
+                  "fp_fraction": 0.046747967479674794,
+                  "common": 4212,
+                  "depth_mae_mm": 2.3299857786953444
+                },
+                {
+                  "iou": 0.8898010735712031,
+                  "fn_fraction": 0.08013709809041945,
+                  "fp_fraction": 0.03378488656765138,
+                  "common": 5636,
+                  "depth_mae_mm": 1.9140681616075945
+                },
+                {
+                  "iou": 0.8701418309080862,
+                  "fn_fraction": 0.07408859270874167,
+                  "fp_fraction": 0.06409251274010191,
+                  "common": 4724,
+                  "depth_mae_mm": 2.2385872106199862
+                },
+                {
+                  "iou": 0.8619153674832962,
+                  "fn_fraction": 0.11618612617756209,
+                  "fp_fraction": 0.02540679417642021,
+                  "common": 3096,
+                  "depth_mae_mm": 4.74747282404902
+                },
+                {
+                  "iou": 0.8985756769447488,
+                  "fn_fraction": 0.07626709573612228,
+                  "fp_fraction": 0.027996781979082865,
+                  "common": 5741,
+                  "depth_mae_mm": 2.669776150774057
+                },
+                {
+                  "iou": 0.8259048758600059,
+                  "fn_fraction": 0.14201367308887508,
+                  "fp_fraction": 0.03884400248601616,
+                  "common": 2761,
+                  "depth_mae_mm": 4.758481996468244
+                }
+              ],
+              "absolute_useful_gate": true
+            }
+          }
+        }
+      },
+      "summary": {
+        "A": {
+          "mean_rms_mm": 5.89022730147634,
+          "mean_iou": 0.6634183403845233,
+          "mean_common_depth_mae_mm": 7.746282417305014,
+          "strict_self_total": 0,
+          "absolute_locks_pass": 0,
+          "pooled_median_orientation_deg": 58.79313924967155
+        },
+        "B": {
+          "mean_rms_mm": 4.138595197227142,
+          "mean_iou": 0.8022195386517394,
+          "mean_common_depth_mae_mm": 4.7130698691546185,
+          "strict_self_total": 0,
+          "absolute_locks_pass": 0,
+          "pooled_median_orientation_deg": 12.572342561801417
+        },
+        "C": {
+          "mean_rms_mm": 3.175875925002777,
+          "mean_iou": 0.8429077904790125,
+          "mean_common_depth_mae_mm": 3.5748068621351505,
+          "strict_self_total": 0,
+          "absolute_locks_pass": 1
+        }
+      },
+      "relative_orientation_gain": 0.7861596995456974,
+      "relative_pass": true
+    }
+  },
+  "relative_H1a_pass": true,
+  "absolute_B_locks_pass": 0,
+  "original_fit_sha256": "55ffe8b27c03fda4bd3c59e865d559c17ab84df9dd3072379aea3a151b88e5a0",
+  "original_evaluation_sha256": "a3172bc00d22648835ec42367387c44f48e76f4f8295fe354f69e96036edd7fb",
+  "figure_sha256": "70e16217bc891e82d78c9b6c195c31866ddebe52234514cd09daa53834702d51",
+  "official_data_schema": {
+    "cards_test": {
+      "res": [
+        4951,
+        64,
+        5
+      ],
+      "nrm": [
+        4951,
+        3
+      ],
+      "n": [
+        4951
+      ],
+      "shape": [
+        4951
+      ],
+      "hair_ptr": [
+        77
+      ],
+      "cond_idx": [
+        76
+      ]
+    },
+    "dirs": {
+      "dirs": [
+        215650,
+        3
+      ],
+      "card_ptr": [
+        6742
+      ],
+      "row_ptr": [
+        101
+      ]
+    },
+    "head_frame_test": {
+      "valid": [
+        100
+      ],
+      "k": [
+        100
+      ],
+      "b": [
+        100,
+        3
+      ],
+      "W": [],
+      "O": [
+        3
+      ]
+    },
+    "official_original_rows": 100,
+    "official_original_cards": 6741,
+    "mean_original_cards": 67.41
+  }
+}
