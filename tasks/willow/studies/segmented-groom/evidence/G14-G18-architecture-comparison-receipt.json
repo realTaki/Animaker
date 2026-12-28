@@ -1,0 +1,552 @@
+{
+  "actual_source_video_sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+  "actual_views_deg": [
+    0,
+    45,
+    90,
+    180,
+    -90,
+    -45
+  ],
+  "source_head_frames": [
+    239,
+    299,
+    319,
+    379,
+    419,
+    439
+  ],
+  "source_body_frames": [
+    479,
+    539,
+    559,
+    599,
+    659,
+    679
+  ],
+  "models": {
+    "G14": {
+      "glb_sha256": "b752879632927601754ab8478b4057a8f8c81a1c5d0a0877fed2d7ff5473d2b1",
+      "screenshot_sha256": "cf95b37d1cda0c95a2e718110d856c645730445cf4c3199ecc5e1a5a1645a492",
+      "geometry_audit": {
+        "self": 31,
+        "hair_hair": 312,
+        "hair_hair_upper": 28,
+        "hair_head": 0,
+        "hair_head_upper": 0,
+        "closed_meshes": 23
+      },
+      "visible_crossing_audit": {
+        "strict_pairs": 312,
+        "witnessed_pairs": 312,
+        "possibly_visible_in_sampled_views": 308,
+        "covered_in_sampled_views": 4,
+        "unresolved_no_witness": 0,
+        "upper_y_gt_1p70_visible": 28,
+        "upper_y_gt_1p70_covered": 0,
+        "near_surface_threshold_m": 0.0025,
+        "actual_depth_camera_count": 8,
+        "top_possible_visible_pairs": [
+          [
+            [
+              "U2 center underlayer",
+              "R3 broad central S"
+            ],
+            70
+          ],
+          [
+            [
+              "U1 left underlayer",
+              "R5 left outer wave"
+            ],
+            54
+          ],
+          [
+            [
+              "U1 left underlayer",
+              "R4 left flowing blade"
+            ],
+            48
+          ],
+          [
+            [
+              "U3 right underlayer",
+              "R1 right outer wave"
+            ],
+            46
+          ],
+          [
+            [
+              "A1 spring cowlick",
+              "B3 center swept feather"
+            ],
+            28
+          ],
+          [
+            [
+              "P2 left broad profile feather",
+              "B1 left broad outer bang"
+            ],
+            24
+          ],
+          [
+            [
+              "U2 center underlayer",
+              "R2 right flowing blade"
+            ],
+            18
+          ],
+          [
+            [
+              "S1 left shoulder S",
+              "R5 left outer wave"
+            ],
+            12
+          ],
+          [
+            [
+              "P1 right broad profile feather",
+              "B5 right outer bang"
+            ],
+            8
+          ]
+        ],
+        "notes": "Actual strict geometric witnesses, eight fixed horizontal opaque depth projections at 560x700. Potentially visible if a witness is within2.5mm of any finite true depth in local3x3 footprint. Covered in sampled views is not proof of intentional overlap or animation safety."
+      },
+      "source_contour": [
+        {
+          "frame": 239,
+          "yaw_nominal": 0,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            -2.331265700483101,
+            22.129798792152656
+          ],
+          "outer": {
+            "n": 19,
+            "mae_px": 5.590558375004869,
+            "p95_px": 18.99281062227136
+          },
+          "inner": {
+            "n": 23,
+            "mae_px": 3.403207568298717,
+            "p95_px": 7.7249909392663065
+          }
+        },
+        {
+          "frame": 299,
+          "yaw_nominal": 45,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            13.326658469416259,
+            22.129798792152656
+          ],
+          "outer": {
+            "n": 21,
+            "mae_px": 11.455100013356413,
+            "p95_px": 28.97863738309192
+          },
+          "inner": {
+            "n": 20,
+            "mae_px": 7.1337980875044,
+            "p95_px": 13.256145900781762
+          }
+        },
+        {
+          "frame": 319,
+          "yaw_nominal": 90,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            -2.602887879049142,
+            24.767673188287944
+          ],
+          "outer": {
+            "n": 21,
+            "mae_px": 4.087818579632173,
+            "p95_px": 7.916829975151209
+          },
+          "inner": {
+            "n": 14,
+            "mae_px": 6.430958319039843,
+            "p95_px": 13.59111252028096
+          }
+        },
+        {
+          "frame": 379,
+          "yaw_nominal": 180,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            -0.2209661835748875,
+            17.955806763285025
+          ],
+          "outer": {
+            "n": 22,
+            "mae_px": 8.628247124197209,
+            "p95_px": 17.742466649453153
+          },
+          "inner": {
+            "n": 0,
+            "mae_px": null,
+            "p95_px": null
+          }
+        },
+        {
+          "frame": 419,
+          "yaw_nominal": -90,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            6.381554545715801,
+            31.62614661823963
+          ],
+          "outer": {
+            "n": 16,
+            "mae_px": 12.235834421108677,
+            "p95_px": 25.837787879310945
+          },
+          "inner": {
+            "n": 16,
+            "mae_px": 6.465357271698746,
+            "p95_px": 16.57611491225511
+          }
+        },
+        {
+          "frame": 439,
+          "yaw_nominal": -45,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            7.334404332516073,
+            32.68129637669372
+          ],
+          "outer": {
+            "n": 17,
+            "mae_px": 13.833814021319023,
+            "p95_px": 25.240862237001533
+          },
+          "inner": {
+            "n": 18,
+            "mae_px": 9.382270624116535,
+            "p95_px": 19.547474634403127
+          }
+        }
+      ],
+      "source_geometry_metrics": {
+        "candidate": "G14",
+        "actual_screenshot_sha256": "cf95b37d1cda0c95a2e718110d856c645730445cf4c3199ecc5e1a5a1645a492",
+        "rear_nominal_source_silhouette": {
+          "iou": 0.8086938127974617,
+          "missing_fraction": 0.14049010791366906,
+          "extra_fraction": 0.06283723021582734,
+          "lower_iou": 0.8046739957131992,
+          "lower_missing_fraction": 0.15712475104110085
+        },
+        "actual_eye_visibility": [
+          {
+            "yaw": 45,
+            "near_eye": "R",
+            "visible_without_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "visible_with_hair_pixels": {
+              "iris": 570,
+              "sclera": 187
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 0.5123287671232877
+          },
+          {
+            "yaw": 90,
+            "near_eye": "R",
+            "visible_without_hair_pixels": {
+              "iris": 246,
+              "sclera": 184
+            },
+            "visible_with_hair_pixels": {
+              "iris": 78,
+              "sclera": 34
+            },
+            "remaining_iris_fraction": 0.3170731707317073,
+            "remaining_sclera_fraction": 0.18478260869565216
+          },
+          {
+            "yaw": -90,
+            "near_eye": "L",
+            "visible_without_hair_pixels": {
+              "iris": 247,
+              "sclera": 183
+            },
+            "visible_with_hair_pixels": {
+              "iris": 247,
+              "sclera": 91
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 0.4972677595628415
+          },
+          {
+            "yaw": -45,
+            "near_eye": "L",
+            "visible_without_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "visible_with_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 1.0
+          }
+        ]
+      }
+    },
+    "G18": {
+      "glb_sha256": "22623c591fae128c012d64428b545b69432a773204c2a886a218dbcbf1511fc2",
+      "screenshot_sha256": "7734abd1a4af52c1b46bbf62861bca861b9c343ba8523713510ba66b38b7b3de",
+      "geometry_audit": {
+        "self": 18,
+        "hair_hair": 88,
+        "hair_hair_upper": 28,
+        "hair_head": 0,
+        "hair_head_upper": 0,
+        "closed_meshes": 23
+      },
+      "visible_crossing_audit": {
+        "strict_pairs": 88,
+        "witnessed_pairs": 88,
+        "possibly_visible_in_sampled_views": 88,
+        "covered_in_sampled_views": 0,
+        "unresolved_no_witness": 0,
+        "upper_y_gt_1p70_visible": 28,
+        "upper_y_gt_1p70_covered": 0,
+        "near_surface_threshold_m": 0.0025,
+        "actual_depth_camera_count": 8,
+        "top_possible_visible_pairs": [
+          [
+            [
+              "U3 right underlayer",
+              "R1 right outer wave"
+            ],
+            32
+          ],
+          [
+            [
+              "A1 spring cowlick",
+              "B3 center swept feather"
+            ],
+            28
+          ],
+          [
+            [
+              "S1 left shoulder S",
+              "R5 left outer wave"
+            ],
+            12
+          ],
+          [
+            [
+              "P1 right broad profile feather",
+              "B5 right outer bang"
+            ],
+            8
+          ],
+          [
+            [
+              "P2 left broad profile feather",
+              "B1 left broad outer bang"
+            ],
+            8
+          ]
+        ],
+        "notes": "Actual strict geometric witnesses, eight fixed horizontal opaque depth projections at 560x700. Potentially visible if a witness is within2.5mm of any finite true depth in local3x3 footprint. Covered in sampled views is not proof of intentional overlap or animation safety."
+      },
+      "source_contour": [
+        {
+          "frame": 239,
+          "yaw_nominal": 0,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            -2.331265700483101,
+            22.129798792152656
+          ],
+          "outer": {
+            "n": 19,
+            "mae_px": 5.134227254579471,
+            "p95_px": 16.033970644778723
+          },
+          "inner": {
+            "n": 23,
+            "mae_px": 5.678472968251861,
+            "p95_px": 14.116682188556547
+          }
+        },
+        {
+          "frame": 299,
+          "yaw_nominal": 45,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            13.326658469416259,
+            22.129798792152656
+          ],
+          "outer": {
+            "n": 21,
+            "mae_px": 11.546214547642867,
+            "p95_px": 25.347176676388422
+          },
+          "inner": {
+            "n": 20,
+            "mae_px": 7.64653175723412,
+            "p95_px": 14.899444730472862
+          }
+        },
+        {
+          "frame": 319,
+          "yaw_nominal": 90,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            -2.602887879049142,
+            24.767673188287944
+          ],
+          "outer": {
+            "n": 21,
+            "mae_px": 12.821928711153056,
+            "p95_px": 54.57078030256521
+          },
+          "inner": {
+            "n": 14,
+            "mae_px": 6.0097708724055625,
+            "p95_px": 13.18667481540593
+          }
+        },
+        {
+          "frame": 379,
+          "yaw_nominal": 180,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            -0.2209661835748875,
+            17.955806763285025
+          ],
+          "outer": {
+            "n": 22,
+            "mae_px": 8.847229588559374,
+            "p95_px": 17.81802748866765
+          },
+          "inner": {
+            "n": 0,
+            "mae_px": null,
+            "p95_px": null
+          }
+        },
+        {
+          "frame": 419,
+          "yaw_nominal": -90,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            6.381554545715801,
+            31.62614661823963
+          ],
+          "outer": {
+            "n": 16,
+            "mae_px": 12.0235664924181,
+            "p95_px": 24.988716164548634
+          },
+          "inner": {
+            "n": 16,
+            "mae_px": 7.357104056687323,
+            "p95_px": 18.91614456003128
+          }
+        },
+        {
+          "frame": 439,
+          "yaw_nominal": -45,
+          "source_scale": 0.5275748792270532,
+          "source_shift_px": [
+            7.334404332516073,
+            32.68129637669372
+          ],
+          "outer": {
+            "n": 17,
+            "mae_px": 14.105106448925861,
+            "p95_px": 25.544977612839542
+          },
+          "inner": {
+            "n": 18,
+            "mae_px": 10.211837077253488,
+            "p95_px": 19.812650243337615
+          }
+        }
+      ],
+      "source_geometry_metrics": {
+        "candidate": "G18",
+        "actual_screenshot_sha256": "7734abd1a4af52c1b46bbf62861bca861b9c343ba8523713510ba66b38b7b3de",
+        "rear_nominal_source_silhouette": {
+          "iou": 0.825883292022014,
+          "missing_fraction": 0.11607464028776979,
+          "extra_fraction": 0.07027877697841727,
+          "lower_iou": 0.8205049471170249,
+          "lower_missing_fraction": 0.12913271772587362
+        },
+        "actual_eye_visibility": [
+          {
+            "yaw": 45,
+            "near_eye": "R",
+            "visible_without_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "visible_with_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 1.0
+          },
+          {
+            "yaw": 90,
+            "near_eye": "R",
+            "visible_without_hair_pixels": {
+              "iris": 246,
+              "sclera": 184
+            },
+            "visible_with_hair_pixels": {
+              "iris": 246,
+              "sclera": 184
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 1.0
+          },
+          {
+            "yaw": -90,
+            "near_eye": "L",
+            "visible_without_hair_pixels": {
+              "iris": 247,
+              "sclera": 183
+            },
+            "visible_with_hair_pixels": {
+              "iris": 247,
+              "sclera": 173
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 0.9453551912568307
+          },
+          {
+            "yaw": -45,
+            "near_eye": "L",
+            "visible_without_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "visible_with_hair_pixels": {
+              "iris": 570,
+              "sclera": 365
+            },
+            "remaining_iris_fraction": 1.0,
+            "remaining_sclera_fraction": 1.0
+          }
+        ]
+      }
+    }
+  },
+  "actual_board_sha256": "48e2e6108a2b5456e3ada598d7090605a450704278277fcd7c12cc65eaa54afd",
+  "source_rail_board_sha256": "20886065e5c875f91ee08bb69978e89e1514440fafe4d3da6aac914e52461a09",
+  "measured_limits": "Not art accepted. Near iris improved but positive 90-degree outer line MAE grows 4.09\u219212.82 px, as rear source close/full inputs differ and added side depth overshoots that close outline. Lower rear mask improves under nominal registration. Self18 and near-visible88, incl28 intentional cowlick attachment witnesses (not removed). Full physical/visual benchmark remains open."
+}

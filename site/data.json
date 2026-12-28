@@ -38,16 +38,16 @@
       "zh": "查看建模任务"
     },
     "heroCaption": {
-      "en": "Current study renders · 35°",
-      "zh": "当前研究模型 · 35°"
+      "en": "Latest complete exports · 35°",
+      "zh": "最近完整导出 · 35°"
     },
     "studioTitle": {
       "en": "Modeling tasks",
       "zh": "建模任务"
     },
     "studioIntro": {
-      "en": "The reference stays fixed; rotate the model.",
-      "zh": "参考图固定，仅切换模型视角。"
+      "en": "Latest work first; switch to the complete export anytime.",
+      "zh": "先看最新进展，随时切换完整导出。"
     },
     "view35": {
       "en": "35°",
@@ -236,6 +236,34 @@
     "sourceReceipt": {
       "en": "Export receipt",
       "zh": "导出回执"
+    },
+    "completeExport": {
+      "en": "Full export",
+      "zh": "完整导出"
+    },
+    "completeStatus": {
+      "en": "Export checked",
+      "zh": "导出已核验"
+    },
+    "completeNote": {
+      "en": "Latest complete role export. Artistic review stays open.",
+      "zh": "最近完整角色导出，整体美术待验收。"
+    },
+    "fixedReferenceLabel": {
+      "en": "Fixed design reference",
+      "zh": "固定设计参考"
+    },
+    "roleVersion": {
+      "en": "Review snapshot",
+      "zh": "版本选择"
+    },
+    "pairedComparison": {
+      "en": "Paired source and model view",
+      "zh": "参考与模型配对视角"
+    },
+    "attachedHead": {
+      "en": "Attached head",
+      "zh": "所用头模"
     }
   },
   "roles": [
@@ -264,7 +292,76 @@
         "artisticGate": "not accepted",
         "sourceReceipt": "tasks/pilot/migration-receipt.json"
       },
-      "shortRevision": "R212 / R216"
+      "shortRevision": "R212 / R216",
+      "researchStates": [
+        {
+          "id": "head-study",
+          "label": {
+            "en": "Latest head study",
+            "zh": "最新头部研究"
+          },
+          "revision": "Q7/e3",
+          "dateUTC": "2026-12-28T03:27:54Z",
+          "statusLabel": {
+            "en": "Coarse study",
+            "zh": "粗模研究"
+          },
+          "note": {
+            "en": "Whole-turn fit; physical head block, feature geometry still open.",
+            "zh": "整圈拟合的头部粗模，五官几何仍待建模。"
+          },
+          "detail": {
+            "en": "Actual executed Q7/e3 Notebook full-turn refit. The two displayed source crops correspond to the estimated model views. Ear rows excluded in registered contour scoring; this is not a complete textured role GLB.",
+            "zh": "Q7/e3 实际执行 Notebook 的整圈重新拟合。两张参考裁图对应估计的模型视角；注册轮廓计分排除耳部。这是粗模研究，非完整贴图角色 GLB。"
+          },
+          "evidencePath": "researches/Q7/e3/experiment.ipynb",
+          "evidenceLabel": {
+            "en": "Actual experiment",
+            "zh": "实测 Notebook"
+          },
+          "provenance": {
+            "notebookSHA256": "43cc806830980ba931ebc88f829a46facdca9f9054a9031b817032a1538a78d4",
+            "sourceOutputSHA256": "1b6c8d88f522e093e15e925dc88b646bcf467fc19d667c31152a79c0d89aedc8",
+            "notebookCommit": "702ea2387622e9a3087730b18bcf449e3e57f025"
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Front ≈0°",
+                "zh": "正面 ≈0°"
+              },
+              "reference": "assets/pilot-head-study-front-source.webp",
+              "render": "assets/pilot-head-study-front-shape.webp",
+              "referenceLabel": {
+                "en": "Paired AI reference",
+                "zh": "同视角 AI 参考"
+              },
+              "renderLabel": {
+                "en": "Computed shape",
+                "zh": "计算粗模"
+              }
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "Oblique ≈+42°",
+                "zh": "斜侧 ≈+42°"
+              },
+              "reference": "assets/pilot-head-study-oblique-source.webp",
+              "render": "assets/pilot-head-study-oblique-shape.webp",
+              "referenceLabel": {
+                "en": "Paired AI reference",
+                "zh": "同视角 AI 参考"
+              },
+              "renderLabel": {
+                "en": "Computed shape",
+                "zh": "计算粗模"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "manju",
@@ -291,7 +388,76 @@
         "artisticGate": "not accepted",
         "sourceReceipt": "tasks/manju/migration-receipt.json"
       },
-      "shortRevision": "R85"
+      "shortRevision": "R85",
+      "researchStates": [
+        {
+          "id": "head-study",
+          "label": {
+            "en": "Latest head study",
+            "zh": "最新头部研究"
+          },
+          "revision": "Q7/e3",
+          "dateUTC": "2026-12-28T03:27:54Z",
+          "statusLabel": {
+            "en": "Coarse study",
+            "zh": "粗模研究"
+          },
+          "note": {
+            "en": "Whole-turn fit; physical head block, feature geometry still open.",
+            "zh": "整圈拟合的头部粗模，五官几何仍待建模。"
+          },
+          "detail": {
+            "en": "Actual executed Q7/e3 Notebook full-turn refit. The two displayed source crops correspond to the estimated model views. Ear rows excluded in registered contour scoring; this is not a complete textured role GLB.",
+            "zh": "Q7/e3 实际执行 Notebook 的整圈重新拟合。两张参考裁图对应估计的模型视角；注册轮廓计分排除耳部。这是粗模研究，非完整贴图角色 GLB。"
+          },
+          "evidencePath": "researches/Q7/e3/experiment.ipynb",
+          "evidenceLabel": {
+            "en": "Actual experiment",
+            "zh": "实测 Notebook"
+          },
+          "provenance": {
+            "notebookSHA256": "43cc806830980ba931ebc88f829a46facdca9f9054a9031b817032a1538a78d4",
+            "sourceOutputSHA256": "14223060325c04483ebd888888141808fefaf6159a7343a6e1aad2303f0f2750",
+            "notebookCommit": "702ea2387622e9a3087730b18bcf449e3e57f025"
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Front ≈0°",
+                "zh": "正面 ≈0°"
+              },
+              "reference": "assets/manju-head-study-front-source.webp",
+              "render": "assets/manju-head-study-front-shape.webp",
+              "referenceLabel": {
+                "en": "Paired AI reference",
+                "zh": "同视角 AI 参考"
+              },
+              "renderLabel": {
+                "en": "Computed shape",
+                "zh": "计算粗模"
+              }
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "Oblique ≈−45°",
+                "zh": "斜侧 ≈−45°"
+              },
+              "reference": "assets/manju-head-study-oblique-source.webp",
+              "render": "assets/manju-head-study-oblique-shape.webp",
+              "referenceLabel": {
+                "en": "Paired AI reference",
+                "zh": "同视角 AI 参考"
+              },
+              "renderLabel": {
+                "en": "Computed shape",
+                "zh": "计算粗模"
+              }
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "willow",
@@ -318,7 +484,159 @@
         "artisticGate": "not accepted",
         "sourceReceipt": "tasks/willow/migration-receipt.json"
       },
-      "shortRevision": "R49"
+      "shortRevision": "R49",
+      "researchStates": [
+        {
+          "id": "groom",
+          "label": {
+            "en": "Latest groom",
+            "zh": "最新发型"
+          },
+          "revision": "G18 · 23 clumps",
+          "dateUTC": "2026-12-28T04:00:09Z",
+          "statusLabel": {
+            "en": "Groom WIP",
+            "zh": "发型进行中"
+          },
+          "note": {
+            "en": "23 sculpted hair pieces on the earlier head; body pending.",
+            "zh": "23 片发束配早期头模；身体待组合。"
+          },
+          "detail": {
+            "en": "Actual stock-loader render of G18 hair on the exact earlier 9f00 fixed-ear head. Model cameras 0°/+45°; AI source f239/f299 only nominally correspond. Interclump crossings fell from 312 to 88 since G14; hair/body and artistic finish are still in progress. The separate bare-head tab shows the newer f2d3cea head, not the hair assembly.",
+            "zh": "G18 发型与确切早期 9f00 固定耳部头模的实际标准加载截图。模型相机 0°/+45°；AI 参考 f239/f299 为近似视角。相较 G14，发束交叉从 312 降至 88；发型、身体和美术仍在迭代。光头标签单独展示更新的 f2d3cea，并非组合发型所用头模。"
+          },
+          "provenance": {
+            "glbSHA256": "22623c591fae128c012d64428b545b69432a773204c2a886a218dbcbf1511fc2",
+            "headGLBSHA256": "9f00bc44787c7827f49b922abb562a15ff1010ab4c1828abe4e4c19177bea247",
+            "actualCaptureSHA256": "2c419fb2e3f34aa3d33e6ae80fe4eb0a98d5c86f8526633f8c0d21f9194d0b6b",
+            "sourceCropSHA256": {
+              "239": "b9d789eced106e7b1391a39226f10fab9ba064d0f18f020a6ddb51d17f759ad4",
+              "299": "4f6340dfc4f28ec0007c158f394e44832c42ec88f88f36ea6dbb20a9a4390ad4"
+            },
+            "orthoHeightM": 0.61,
+            "targetM": [
+              0,
+              1.575,
+              0
+            ],
+            "capture": "two ordinary viewports 480x600; identical exact head and groom in both"
+          },
+          "evidencePath": "tasks/willow/studies/segmented-groom/README.md",
+          "evidenceLabel": {
+            "en": "Groom source",
+            "zh": "发型源码"
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "0°",
+                "zh": "0°"
+              },
+              "reference": "assets/willow-g18-front-source.webp",
+              "render": "assets/willow-g18-front-shape.webp",
+              "referenceLabel": {
+                "en": "AI source ≈0°",
+                "zh": "AI 参考 ≈0°"
+              },
+              "renderLabel": {
+                "en": "G18 actual · 0°",
+                "zh": "G18 实模 · 0°"
+              }
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "45°",
+                "zh": "45°"
+              },
+              "reference": "assets/willow-g18-oblique-source.webp",
+              "render": "assets/willow-g18-oblique-shape.webp",
+              "referenceLabel": {
+                "en": "AI source ≈45°",
+                "zh": "AI 参考 ≈45°"
+              },
+              "renderLabel": {
+                "en": "G18 actual · 45°",
+                "zh": "G18 实模 · 45°"
+              }
+            }
+          ]
+        },
+        {
+          "id": "bare-head",
+          "label": {
+            "en": "Bare head",
+            "zh": "光头研究"
+          },
+          "revision": "Jaw-coupled · f2d3cea",
+          "dateUTC": "2026-12-28T03:56:49Z",
+          "statusLabel": {
+            "en": "Head WIP",
+            "zh": "头模进行中"
+          },
+          "note": {
+            "en": "New lower-face carrier. Separate from the G18 hair assembly.",
+            "zh": "最新下脸连续结构，与 G18 发型组合分开。"
+          },
+          "detail": {
+            "en": "Exact ordinary GLTFLoader capture of the separate f2d3cea head candidate, front and estimated +51.67° source camera. Independently checked lower contour improvement; profile/groom and overall artistic acceptance remain open. This head is newer than the 9f00 head attached to G18.",
+            "zh": "独立 f2d3cea 头模的真实标准 GLTFLoader 截图，正面与估计 +51.67° 视角。下脸轮廓改善已独立核查，侧脸、发型与整体美术仍待完善；比 G18 所用 9f00 头模更新。"
+          },
+          "provenance": {
+            "glbSHA256": "f2d3cea98490712eaf54f68f261e6339bee81c2612d119aebd130b3903adc365",
+            "actualCaptureSHA256": "fc30276ddecfe03970c1d64962efcadcf14dce0531a43d0e638975313d84105f",
+            "actualReadbackSHA256": "15423733c2690c9b0315f965a65a93668998525b5de074b36e76c36bc56fe455",
+            "sourceCropSHA256": {
+              "0": "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215",
+              "50": "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266"
+            },
+            "captureRows": "second full-color row; source frames 0 and 50, 280x350"
+          },
+          "evidencePath": "tasks/willow/studies/semantic-face-patch/README.md",
+          "evidenceLabel": {
+            "en": "Head study",
+            "zh": "头模研究"
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "0°",
+                "zh": "0°"
+              },
+              "reference": "assets/willow-bare-wip-front-source.webp",
+              "render": "assets/willow-bare-wip-front-shape.webp",
+              "referenceLabel": {
+                "en": "Paired AI reference",
+                "zh": "同视角 AI 参考"
+              },
+              "renderLabel": {
+                "en": "Bare-head GLB",
+                "zh": "实际光头 GLB"
+              }
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "≈52°",
+                "zh": "≈52°"
+              },
+              "reference": "assets/willow-bare-wip-oblique-source.webp",
+              "render": "assets/willow-bare-wip-oblique-shape.webp",
+              "referenceLabel": {
+                "en": "Paired AI reference",
+                "zh": "同视角 AI 参考"
+              },
+              "renderLabel": {
+                "en": "Bare-head GLB",
+                "zh": "实际光头 GLB"
+              }
+            }
+          ]
+        }
+      ]
     }
   ],
   "metrics": [

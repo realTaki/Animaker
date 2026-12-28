@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const elt=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const repo='https://github.com/realTaki/animake/blob/main/';
-let data,lang='en',filter='all';const roleViews=new Map();let currentFigure=null;
+let data,lang='en',filter='all';const roleViews=new Map(),roleModes=new Map();let currentFigure=null;
 try{if(localStorage.getItem('animaker-language')==='zh')lang='zh'}catch{}
 const translate=value=>typeof value==='string'?value:value?.[lang]??value?.en??'';
 const t=key=>translate(data.ui[key]);
@@ -18,30 +18,62 @@ function renderHero(){
   const cap=elt('span','portrait-caption glass',r.name);a.append(cap);c.append(a)
  }
 }
+function roleStates(r){
+ const complete={
+  id:'complete',label:data.ui.completeExport,revision:r.shortRevision,dateUTC:r.snapshot.captureUTC,
+  statusLabel:data.ui.completeStatus,note:data.ui.completeNote,detail:r.notes,
+  evidencePath:r.snapshot.sourceReceipt,evidenceLabel:data.ui.sourceReceipt,
+  provenance:{glbSHA256:r.snapshot.glbSHA256,bytes:r.snapshot.bytes},
+  views:[0,35].map(a=>({id:String(a),label:data.ui[a===0?'view0':'view35'],reference:'assets/'+r.id+'-reference.webp',render:'assets/'+r.id+'-render-'+a+'.webp',
+   referenceLabel:data.ui.fixedReferenceLabel,renderLabel:{en:'Model · '+a+'°',zh:'模型 · '+a+'°'}}))
+ };
+ return [...(r.researchStates??[]),complete]
+}
+function shortDate(iso){
+ const d=new Date(iso);if(!Number.isFinite(d.valueOf()))return '';
+ return new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',{month:'short',day:'numeric',timeZone:'UTC'}).format(d)
+}
 function renderRoles(){
  const c=$('roles');c.replaceChildren();
  for(const r of data.roles){
-  const card=elt('article','role-card');card.id='role-'+r.id;
+  const states=roleStates(r),state=states.find(s=>s.id===roleModes.get(r.id))??states[0];
+  const key=r.id+':'+state.id,current=state.views.find(v=>v.id===roleViews.get(key))??state.views[0];
+  const card=elt('article','role-card');card.id='role-'+r.id;card.dataset.stage=state.id;
   const top=elt('div','role-head'),h=elt('h3','',r.name);
-  h.prepend(elt('span','dot-role '+r.theme));top.append(h,badge('active'));top.lastChild.textContent=t('roleStatus');card.append(top);
-  const images=elt('div','role-images'),current=roleViews.get(r.id)??0;
-  const ref=elt('div'),refPic=elt('div','role-picture'),reference=img('assets/'+r.id+'-reference.webp',r.name+' — '+t('imageAltRef'));
-  refPic.append(reference);ref.append(refPic,elt('p','picture-label',t('refLabel')));
-  const model=elt('div'),modelPic=elt('div','role-picture'),actual=img('assets/'+r.id+'-render-'+current+'.webp',r.name+' — '+t(current===0?'imageAltFront':'imageAlt35'));
-  actual.width=800;actual.height=800;modelPic.append(actual);model.append(modelPic,elt('p','picture-label',t('renderLabel')));
+  h.prepend(elt('span','dot-role '+r.theme));top.append(h,elt('span','badge '+(state.id==='complete'?'mixed':'active'),translate(state.statusLabel)));card.append(top);
+  const modes=elt('div','role-mode'),buttons=elt('div','mode-toggle');buttons.setAttribute('role','group');buttons.setAttribute('aria-label',r.name+' · '+t('roleVersion'));
+  for(const mode of states){
+   const b=elt('button','',translate(mode.label));b.type='button';b.dataset.mode=mode.id;b.setAttribute('aria-pressed',String(mode.id===state.id));
+   b.addEventListener('click',()=>{roleModes.set(r.id,mode.id);renderRoles();document.querySelector('#role-'+r.id+' [data-mode="'+mode.id+'"]')?.focus({preventScroll:true})});buttons.append(b)
+  }
+  modes.append(buttons);card.append(modes);
+  const images=elt('div','role-images'+(state.id==='complete'?'':' study-images'));
+  const ref=elt('div'),refPic=elt('div','role-picture'),reference=img(current.reference,r.name+' — '+translate(current.referenceLabel));
+  const refLabel=elt('p','picture-label',translate(current.referenceLabel));refPic.append(reference);ref.append(refPic,refLabel);
+  const model=elt('div'),modelPic=elt('div','role-picture'),actual=img(current.render,r.name+' — '+translate(current.renderLabel));
+  const modelLabel=elt('p','picture-label',translate(current.renderLabel));modelPic.append(actual);model.append(modelPic,modelLabel);
   images.append(ref,model);card.append(images);
-  const controls=elt('div','role-controls'),toggle=elt('div','toggle');toggle.setAttribute('role','group');toggle.setAttribute('aria-label',r.name+' · '+t('roleComparison'));
-  for(const angle of [0,35]){
-   const b=elt('button','',t(angle===0?'view0':'view35'));b.type='button';b.setAttribute('aria-pressed',String(angle===current));
-   b.addEventListener('click',()=>{roleViews.set(r.id,angle);actual.src='assets/'+r.id+'-render-'+angle+'.webp';actual.alt=r.name+' — '+t(angle===0?'imageAltFront':'imageAlt35');[...toggle.children].forEach((q,j)=>q.setAttribute('aria-pressed',String([0,35][j]===angle)));});
-   toggle.append(b)
+  const controls=elt('div','role-controls'),toggle=elt('div','toggle');
+  toggle.setAttribute('role','group');toggle.setAttribute('aria-label',r.name+' · '+t(state.id==='complete'?'roleComparison':'pairedComparison'));
+  for(const view of state.views){
+   const b=elt('button','',translate(view.label));b.type='button';b.dataset.view=view.id;b.setAttribute('aria-pressed',String(view.id===current.id));
+   b.addEventListener('click',()=>{
+    roleViews.set(key,view.id);
+    reference.src=view.reference;reference.alt=r.name+' — '+translate(view.referenceLabel);refLabel.textContent=translate(view.referenceLabel);
+    actual.src=view.render;actual.alt=r.name+' — '+translate(view.renderLabel);modelLabel.textContent=translate(view.renderLabel);
+    [...toggle.children].forEach(v=>v.setAttribute('aria-pressed',String(v.dataset.view===view.id)))
+   });toggle.append(b)
   }
   controls.append(toggle);card.append(controls);
   const body=elt('div','role-copy'),footer=elt('div','role-footer');
-  const snapshot=elt('details','snapshot'),closed=elt('summary','snapshot-label',r.shortRevision+' · '+(lang==='zh'?'12.28':'28 Dec'));
+  body.append(elt('p','role-stage-note',translate(state.note)));
+  const snapshot=elt('details','snapshot'),closed=elt('summary','snapshot-label',state.revision+' · '+shortDate(state.dateUTC));
   closed.setAttribute('aria-label',t('snapshotOpen')+' · '+r.name);snapshot.append(closed);
-  const provenance=elt('div','snapshot-body');
-  const hash=elt('p','snapshot-hash',r.snapshot.glbSHA256.slice(0,12)+'…');hash.title=r.snapshot.glbSHA256;provenance.append(elt('p','',translate(r.notes)),hash,link(r.snapshot.sourceReceipt,t('sourceReceipt')));
+  const provenance=elt('div','snapshot-body');provenance.append(elt('p','',translate(state.detail)));
+  const hash=state.provenance?.glbSHA256??state.provenance?.notebookSHA256;
+  if(hash){const p=elt('p','snapshot-hash',hash.slice(0,12)+'…');p.title=hash;provenance.append(p)}
+  if(state.provenance?.headGLBSHA256){const p=elt('p','snapshot-hash',t('attachedHead')+' · '+state.provenance.headGLBSHA256.slice(0,12)+'…');p.title=state.provenance.headGLBSHA256;provenance.append(p)}
+  if(state.evidencePath)provenance.append(link(state.evidencePath,translate(state.evidenceLabel)));
   snapshot.append(provenance);footer.append(snapshot,link(r.links,t('roleOpen')));body.append(footer);card.append(body);c.append(card)
  }
 }

@@ -193,3 +193,17 @@ html[lang=zh-CN] .hero h1{font-size:clamp(43px,4.7vw,75px);letter-spacing:-.05em
 /* Vector disclosure mark rather than font-dependent symbols. */
 .question-card .chevron{width:7px;height:7px;border:solid #7491aa;border-width:0 1.7px 1.7px 0;transform:rotate(45deg);flex:none;margin:0 4px 4px 1px;transition:transform .15s}
 .question-card[open] .chevron{transform:rotate(225deg);margin-top:5px}
+
+/* Review snapshots share the existing card layout; mode and angle are separate. */
+.role-mode{padding:0 12px 11px}
+.mode-toggle{display:flex;gap:4px;background:#edf2f7;padding:4px;border-radius:13px;border:1px solid #e1e9f1}
+.mode-toggle button{flex:1;min-width:0;border:0;background:transparent;color:#506980;border-radius:10px;font-size:11px;font-weight:650;padding:8px 4px;line-height:1.2;white-space:normal}
+.mode-toggle button[aria-pressed=true]{background:#fff;color:#254b70;box-shadow:0 1px 5px #365f8420}
+.mode-toggle button:focus-visible,.role-controls button:focus-visible{outline:2px solid #547eaa;outline-offset:2px}
+.study-images .role-picture{background:#eef1f4;aspect-ratio:.9}
+.study-images .role-picture img{object-fit:contain}
+.role-stage-note{font-size:11.5px;line-height:1.4;color:#637a91;margin:0 0 10px;padding:0;min-height:1.4em}
+.role-controls .toggle{max-width:100%}
+.role-controls .toggle button{white-space:normal}
+@media(max-width:1100px){.role-mode{padding:0 10px 10px}.mode-toggle button{font-size:10.5px}}
+@media(max-width:560px){.role-mode{padding:0 11px 10px}.mode-toggle button{font-size:11px;padding:8px 5px}.role-stage-note{margin-bottom:10px}}
