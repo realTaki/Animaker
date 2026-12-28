@@ -187,6 +187,63 @@
       "sha256": "b1a39c8071b11f1148e464a9464611c25cbabeaffe4e66a3406edb6d144d3ea3",
       "source_catalogue_url": "https://hjtstudio.com/gi/10000031",
       "source_fbx_sha256": "6902ca6811b5251e594e0087e9bebaac699689bc784821c42013b2d14fd6ed5f"
+    },
+    {
+      "path": "barbara-hair-eight-view-ai.png",
+      "kind": "eight-view hair-only experimental reference",
+      "source_model_id": "10000014",
+      "source_model_name": "Barbara Default, isolated four largest hair-material components",
+      "generator": "OpenAI ImageGen, one call 2026-12-28 UTC; exact model version and stochastic seed not recorded",
+      "generation_source_filename": "generated-sheet.png",
+      "source_anchor_variants": [
+        "isolated_hair_0",
+        "isolated_hair_90"
+      ],
+      "source_anchors": [
+        {
+          "variant": "isolated_hair_0",
+          "kind": "actual private matte hair-only orthographic render",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 400,
+          "height": 400,
+          "sha256": "27ea04dd8334b9ce8ae2396cbf2d0bd91bedf69dca945141c78c9375770e7064"
+        },
+        {
+          "variant": "isolated_hair_90",
+          "kind": "actual private matte hair-only orthographic render",
+          "yaw_degrees": 90,
+          "elevation_degrees": 0,
+          "width": 400,
+          "height": 400,
+          "sha256": "687b4245071ff8dbfb6e9f61f27c72b9ff2ec35d9bb779c3a8fc72dc51951327"
+        }
+      ],
+      "generator_intent": "Expand only the two real isolated-hair anchors into eight ordered nominal level orbit views; no held views supplied.",
+      "nominal_yaw_degrees_row_major": [
+        0,
+        45,
+        90,
+        135,
+        180,
+        225,
+        270,
+        315
+      ],
+      "nominal_elevation_degrees": 0,
+      "crop_rules": "Exact unmodified generated sheet; later normalized by one front-height registration.",
+      "limitations": "Nominal requested views; generated antipodal masks disagree on four independent axes. Actual source is isolated double-sided hair, not a complete character.",
+      "research_receipt": "researches/Q1/e4/boundary-band/generation-receipt.json",
+      "source_geometry_sha256": "b3638c9297505754acc14c1e8dbc281938b9fc1dc99445552a30b02b11e17613",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "bytes": 970265,
+      "sha256": "42e03086e6dcabe41e5187483179dd0682e7fd7fee083e1d3a24ef729c484365",
+      "source_catalogue_url": "https://hjtstudio.com/gi/10000014",
+      "source_fbx_sha256": "27d225483af9bf96186000e7f12e8dee76efae73c4b833faeb1c322adf2e0e98"
     }
   ]
 }

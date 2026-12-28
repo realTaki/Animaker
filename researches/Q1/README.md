@@ -8,6 +8,6 @@
 
 - [e1](e1/README.md): actual-source Pilot calibration comparison (landmark fit vs. silhouette consistency).
 - [e2](e2/README.md): sector-sensitive camera abstention (archived synthetic note; real-data test pending).
-- [e4](e4/README.md): object-agnostic 64-state cyclic-orbit MAP auditing and exact slice-raycast LOVO calibration on actual game models (Lumine `10000007`, Ningguang `10000027`) and real AI 8-view sheets (completed positive).
+- [e4](e4/experiment.ipynb): object-agnostic 64-state cyclic-orbit MAP auditing and exact slice-raycast LOVO calibration on actual game models (Lumine `10000007`, Ningguang `10000027`) and real AI 8-view sheets; later confidence-weighted and local-axis held tests fail, while the Barbara boundary-band comparison passes all six scoped silhouette gates.
 
 (Historical label `Q1/e3` maps to [Q5/e1](../Q5/e1/README.md).)

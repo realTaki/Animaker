@@ -9,6 +9,7 @@ The frozen algorithm estimates orientation in a complete level orthographic orbi
 - [Original AI-sheet receipt](public-sheets-receipt.json): frozen actual decisions used to check replay; diagnostic-only figures from earlier revisions are available in Git history.
 - [Confidence weighting](confidence-weighting/run.py) is a subsequent actual-source test in this same notebook. The [protocol](confidence-weighting/protocol.md), [external input schema](confidence-weighting/config.example.json), [candidate freeze](confidence-weighting/recorded-candidate-freeze.json) and [result](confidence-weighting/recorded-result.json) preserve a replayable controlled failure: graded face-shell mean IoU .60927 → .50137; Keqing tail weights saturate and exactly match uniform votes. Both complete gates fail. The author verified all 16 occupancy archives and scientific results exactly on a clean original CPU replay; the notebook shows aggregate inspection unless the authorized external inputs are supplied.
 - [Local antipodal-axis experiment](local-axis/run.py) tests a separate genuinely generated Fischl hair-only sheet against strict/global/local support. It improves mean held IoU .65713 → .75647 but fails the locked missed-foreground non-regression gate (5/6 pass). The [actual source comparison](local-axis/actual-held-comparison.jpg) shows the trade-off. The exact original solver, shared confidence core, freeze and [recorded result](local-axis/recorded-result.json) are available.
+- [Boundary-band actual Barbara test](boundary-band/run.py) uses the same frameworks, four matched arms, and one fresh generated sheet. All six gates pass; hard-local still has higher held IoU, while the band recovers missing foreground with less excess than global. The actual [visual comparison](boundary-band/actual-held-comparison.jpg) and [recorded result](boundary-band/recorded-result.json) are embedded in the current notebook.
 - The current downstream test is [Q3/e4](../../Q3/e4/experiment.ipynb); it finds no net held silhouette improvement.
 
 ## Reproduce
@@ -53,3 +54,16 @@ python researches/Q1/e4/local-axis/verify_replay.py /tmp/local-axis-replay
 ```
 
 Exact preregistration [protocol](local-axis/protocol.md) and [generation receipt](local-axis/generation-receipt.json) record the original input and fixed experiment. The original author path-portable actual fit on PHX reproduced all three compressed candidate archives and training numbers (fit receipt 38227f34…, freeze 99b8492c…). Independent portable held replay on the authorized cloud source reproduced every per-view metric, gate and candidate hash (held receipt SHA-256 11975cfd2b0ba998686c4a9dd610cdb906c97742b53d8df9920f04b944ae0714). The notebook's new generated-only fit independently matches all three candidate bytes. Original source package SHA-256 28bd9892057dc97b7b5746e7d79c6999fc79ed986c7fcd936a56f0be1a8f6e4d; standalone summary consolidated into the current entry, source and receipts unchanged.
+
+### Boundary-band actual replay
+
+The exact genuine [Barbara input](../../../references/hjt/generated/barbara-hair-eight-view-ai.png) suffices for fitting and freezing four support variants. The eight true held rasters represent four distinct mirrored antipodal axes, not eight independent subjects. The full held replay uses source directory identified by [source-preflight.json](boundary-band/source-preflight.json).
+
+```bash
+python researches/Q1/e4/boundary-band/run.py fit --image references/hjt/generated/barbara-hair-eight-view-ai.png --output-dir /tmp/boundary-replay
+python researches/Q1/e4/boundary-band/run.py freeze --output-dir /tmp/boundary-replay
+python researches/Q1/e4/boundary-band/run.py evaluate --source-dir /private/authorized/barbara --output-dir /tmp/boundary-replay
+python researches/Q1/e4/boundary-band/verify_replay.py /tmp/boundary-replay
+```
+
+Optional [source importer](boundary-band/inspect_source.py) uses ANIMAKER_BARBARA_FBX and ANIMAKER_BARBARA_PREPARE_DIR, separately acquired external FBX, and Blender 4.3.2. The actual source prep files were reproduced byte-exact by the author. The path-portable PHX fit reproduces all four compressed candidate archives and training numbers; prior held metrics independently replayed exactly. [Proof](boundary-band/replay-proof.json), [protocol](boundary-band/protocol.md), [generation receipt](boundary-band/generation-receipt.json). Original handoff archive 23e0b02cfecd81d412db6d7c0c53576044b7f2cfcea1e0331d5fb3cfa237ec4e, manifest dbe00d935711105c297f25d2c21a9aa371ed365f1b1d72c24ad41740d4dd2881. Its separate narrative is consolidated in the one notebook and this replay guide.

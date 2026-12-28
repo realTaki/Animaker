@@ -1,6 +1,6 @@
 # AI-generated reference sheets (HJT)
 
-Separately generated multi-view and topology reference sheets derived from actual Lumine (`10000007`) clay anchors and the isolated Fischl (`10000031`) hair 0°/90° pair, with metadata and SHA-256 hashes recorded in [manifest.json](manifest.json).
+Separately generated multi-view and topology reference sheets derived from actual Lumine (`10000007`) clay anchors and the isolated Fischl (`10000031`) and Barbara (`10000014`) hair 0°/90° pairs, with metadata and SHA-256 hashes recorded in [manifest.json](manifest.json).
 
 Requested viewpoints are nominal—treat actual angles, proportions, and occluded regions as noisy AI outputs to be audited and calibrated against known 3D truth.
 
@@ -11,3 +11,5 @@ Requested viewpoints are nominal—treat actual angles, proportions, and occlude
 - [topology-ai-inferred.png](topology-ai-inferred.png): AI-generated conceptual topology layout (design guidance, not extracted source connectivity).
 
 - [fischl-hair-eight-view-ai.png](fischl-hair-eight-view-ai.png): one exact nominal 8-view output (1774 × 887), generated from the two actual 400 × 400 hair-only render anchors; no held source shown. Input to the [Q1/e4 local-axis study](../../../researches/Q1/e4/experiment.ipynb), not calibrated geometry.
+
+- [barbara-hair-eight-view-ai.png](barbara-hair-eight-view-ai.png): one exact nominal eight-view output (1774 × 887) from two actual 400 × 400 isolated hair anchors; no held source supplied. Input to the [Q1/e4 boundary-band study](../../../researches/Q1/e4/experiment.ipynb).
