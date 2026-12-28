@@ -13,7 +13,7 @@
 - [e5](e5/experiment.ipynb): actual Barbara RGB-only track qualification (negative: 5 tracks, 2 families; 6/3 required; no fit or held geometry).
 - [e6](e6/experiment.ipynb): actual face-family topology and native morph contracts (two VRoid variants share all nine index buffers; Godette provides an independent low-poly contrast).
 - [e7](e7/README.md): painted view-dependent features vs. fixed 3D features (planned).
-- [e8](e8/experiment.ipynb): actual GNM human-head prior (CPU mesh evaluation 6.6 ms; all absolute held gates fail even with broader coefficients; matched CPU/CUDA full fit worsens manual alignment; CUDA 2.38–2.54× faster; actual Pilot ROI correction 64.98→17.32 px, still realistic; HRNet anime landmark alternative passes 3+6 observed views, confidence gate imperfect).
+- [e8](e8/experiment.ipynb): actual GNM human-head prior (CPU mesh evaluation 6.6 ms; all absolute held gates fail even with broader coefficients; matched CPU/CUDA full fit worsens manual alignment; CUDA 2.38–2.54× faster; actual Pilot ROI correction 64.98→17.32 px, still realistic; HRNet anime landmark alternative passes 3+6 observed views; manual/HRNet shaped fits still visibly fail both human prior and native test).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 

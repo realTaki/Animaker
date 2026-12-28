@@ -867,8 +867,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "GNM shape misses anime. HRNet observations: 3.18–6.04 px frontal; 5.33 px over six obliques.",
-            "zh": "GNM真人网格偏离动漫。HRNet关键点：正面3.18–6.04 px；六斜视5.33 px。"
+            "en": "HRNet landmarks improve; matched human-prior and native shape fits still fail art.",
+            "zh": "HRNet关键点改善；真人先验和原生脸模拟合均未通过美术。"
           },
           "link": "researches/Q2/e8/experiment.ipynb"
         }
@@ -1466,12 +1466,12 @@
       "id": "q2-gnm-prior",
       "qid": "Q2/e8",
       "title": {
-        "en": "Anime-specific observation proposals",
-        "zh": "动漫专用关键点提案"
+        "en": "Accurate landmarks ≠ a good shape",
+        "zh": "关键点准确 ≠ 好看的形状"
       },
       "caption": {
-        "en": "Same actual source: HRNet landmarks improve over GLR. Check semantic visibility before 3D fitting.",
-        "zh": "相同真实参考：HRNet关键点优于GLR；三维拟合前核验语义可见性。"
+        "en": "Actual HRNet targets versus manual targets on the same GNM base. Both remain unrealistic; native shape fitting has its own comparison.",
+        "zh": "同一GNM基模的真实HRNet/人工关键点拟合，均未达到动漫形态；原生脸模另有独立对照。"
       }
     },
     {

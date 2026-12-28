@@ -1,0 +1,638 @@
+{
+  "scope": "Three actual ordinary fixed front-only GLBs, direct Float32 decode and Float64 strict geometry, no rig/morph. Same original indexed carrier angle region compares identical IDs, post aperture actual seam geometry separately. Iris color metric is actual threshold, not aperture or truth. Historical source contour anterior only.",
+  "results": {
+    "base": {
+      "sha256": "e94ab2aad689e4e4ae63796dcac0ce2d1844ec66a5b4e053e40eda9fb33601dc",
+      "weldedV": 817,
+      "triangles": 1576,
+      "boundaryEdges": 56,
+      "Euler": 1,
+      "badEdges": 0,
+      "degenerate": 0,
+      "frontProjectedFlip": 0,
+      "strictGlobal": 0,
+      "strictEveryPrimitivePair": {
+        "0:1": 0,
+        "0:2": 0,
+        "0:3": 0,
+        "1:2": 0,
+        "1:3": 0,
+        "2:3": 0
+      },
+      "exactOuterTrianglesRelativeToOwnParent": 1016,
+      "exactOuterPNRelativeToOwnParent": 563,
+      "physicalSeamTurn": {
+        "0:1": {
+          "edges": 54,
+          "p95Deg": 15.85203361536564,
+          "maxDeg": 21.381799751487538,
+          "over40": 0
+        },
+        "1:3": {
+          "edges": 70,
+          "p95Deg": 1.7734095701541241,
+          "maxDeg": 2.5143519968889554,
+          "over40": 0
+        },
+        "1:2": {
+          "edges": 70,
+          "p95Deg": 2.5970442523899866,
+          "maxDeg": 3.063557241579349,
+          "over40": 0
+        }
+      },
+      "seamNormals": {
+        "0:1": {
+          "vertices": 54,
+          "normalExact": 54
+        },
+        "1:2": {
+          "vertices": 70,
+          "normalExact": 70
+        },
+        "1:3": {
+          "vertices": 70,
+          "normalExact": 70
+        }
+      },
+      "sameCarrierEyeEdgeAngles": {
+        "edges": 315,
+        "p95Deg": 7.27408182972181,
+        "maxDeg": 18.54951113218175,
+        "over40": 0
+      },
+      "sameCarrierLowerCheekAngles": {
+        "edges": 562,
+        "p95Deg": 9.435827483490042,
+        "maxDeg": 17.238688997109808,
+        "over40": 0
+      },
+      "carrierEyeEdgesIncreaseOver10Deg": 0,
+      "carrierLowerEdgesIncreaseOver10Deg": 0,
+      "actualAnteriorProfile": {
+        "86": {
+          "meanPx": 0.9404210591603285,
+          "p95Px": 2.3799769280021694
+        },
+        "176": {
+          "meanPx": 1.4924401399952971,
+          "p95Px": 3.0886763949163316
+        }
+      },
+      "actualStrongRedIrisComponents": {
+        "0": {
+          "source": [
+            [
+              495,
+              28,
+              25
+            ],
+            [
+              493,
+              30,
+              25
+            ]
+          ],
+          "actual": [
+            [
+              474,
+              30,
+              27
+            ],
+            [
+              462,
+              30,
+              26
+            ]
+          ]
+        },
+        "40": {
+          "source": [
+            [
+              539,
+              27,
+              27
+            ],
+            [
+              270,
+              18,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              604,
+              39,
+              26
+            ],
+            [
+              98,
+              8,
+              24
+            ]
+          ]
+        },
+        "42": {
+          "source": [
+            [
+              514,
+              26,
+              26
+            ],
+            [
+              252,
+              16,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              606,
+              39,
+              26
+            ],
+            [
+              75,
+              7,
+              23
+            ]
+          ]
+        },
+        "86": {
+          "source": [
+            [
+              200,
+              10,
+              26
+            ]
+          ],
+          "actual": [
+            [
+              375,
+              25,
+              27
+            ]
+          ]
+        },
+        "176": {
+          "source": [],
+          "actual": [
+            [
+              384,
+              27,
+              26
+            ]
+          ]
+        },
+        "210": {
+          "source": [
+            [
+              532,
+              28,
+              24
+            ],
+            [
+              325,
+              20,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              583,
+              38,
+              26
+            ],
+            [
+              249,
+              17,
+              27
+            ]
+          ]
+        }
+      }
+    },
+    "manual": {
+      "sha256": "8f09e4e70e3d71df0a03baee2df513a3e40a7a896357e7d91e86f94d8684d0e7",
+      "weldedV": 807,
+      "triangles": 1556,
+      "boundaryEdges": 56,
+      "Euler": 1,
+      "badEdges": 0,
+      "degenerate": 0,
+      "frontProjectedFlip": 0,
+      "strictGlobal": 0,
+      "strictEveryPrimitivePair": {
+        "0:1": 0,
+        "0:2": 0,
+        "0:3": 0,
+        "1:2": 0,
+        "1:3": 0,
+        "2:3": 0
+      },
+      "exactOuterTrianglesRelativeToOwnParent": 1016,
+      "exactOuterPNRelativeToOwnParent": 563,
+      "physicalSeamTurn": {
+        "0:1": {
+          "edges": 54,
+          "p95Deg": 15.124974825459796,
+          "maxDeg": 20.73920371711201,
+          "over40": 0
+        },
+        "1:3": {
+          "edges": 66,
+          "p95Deg": 1.986961661828685,
+          "maxDeg": 2.528772317115773,
+          "over40": 0
+        },
+        "1:2": {
+          "edges": 64,
+          "p95Deg": 2.4070695097429065,
+          "maxDeg": 3.526023659630927,
+          "over40": 0
+        }
+      },
+      "seamNormals": {
+        "0:1": {
+          "vertices": 54,
+          "normalExact": 54
+        },
+        "1:2": {
+          "vertices": 64,
+          "normalExact": 64
+        },
+        "1:3": {
+          "vertices": 66,
+          "normalExact": 66
+        }
+      },
+      "sameCarrierEyeEdgeAngles": {
+        "edges": 315,
+        "p95Deg": 11.362508559433094,
+        "maxDeg": 17.674180264112636,
+        "over40": 0
+      },
+      "sameCarrierLowerCheekAngles": {
+        "edges": 562,
+        "p95Deg": 11.439749011934458,
+        "maxDeg": 17.238688997109808,
+        "over40": 0
+      },
+      "carrierEyeEdgesIncreaseOver10Deg": 0,
+      "carrierLowerEdgesIncreaseOver10Deg": 0,
+      "actualAnteriorProfile": {
+        "86": {
+          "meanPx": 1.0415369944931792,
+          "p95Px": 3.0301321899864866
+        },
+        "176": {
+          "meanPx": 1.144194764342047,
+          "p95Px": 2.1896768796919877
+        }
+      },
+      "actualStrongRedIrisComponents": {
+        "0": {
+          "source": [
+            [
+              495,
+              28,
+              25
+            ],
+            [
+              493,
+              30,
+              25
+            ]
+          ],
+          "actual": [
+            [
+              447,
+              30,
+              26
+            ],
+            [
+              435,
+              30,
+              27
+            ]
+          ]
+        },
+        "40": {
+          "source": [
+            [
+              539,
+              27,
+              27
+            ],
+            [
+              270,
+              18,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              544,
+              37,
+              27
+            ],
+            [
+              116,
+              10,
+              25
+            ]
+          ]
+        },
+        "42": {
+          "source": [
+            [
+              514,
+              26,
+              26
+            ],
+            [
+              252,
+              16,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              544,
+              37,
+              27
+            ],
+            [
+              92,
+              9,
+              22
+            ]
+          ]
+        },
+        "86": {
+          "source": [
+            [
+              200,
+              10,
+              26
+            ]
+          ],
+          "actual": [
+            [
+              314,
+              23,
+              26
+            ]
+          ]
+        },
+        "176": {
+          "source": [],
+          "actual": [
+            [
+              326,
+              24,
+              27
+            ]
+          ]
+        },
+        "210": {
+          "source": [
+            [
+              532,
+              28,
+              24
+            ],
+            [
+              325,
+              20,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              534,
+              36,
+              27
+            ],
+            [
+              251,
+              18,
+              26
+            ]
+          ]
+        }
+      }
+    },
+    "hrnet": {
+      "sha256": "cc2ccf6c981214525cf6082a7f9576e4f4d0369e1fb5620ba0dafa841d243ed4",
+      "weldedV": 813,
+      "triangles": 1568,
+      "boundaryEdges": 56,
+      "Euler": 1,
+      "badEdges": 0,
+      "degenerate": 0,
+      "frontProjectedFlip": 0,
+      "strictGlobal": 0,
+      "strictEveryPrimitivePair": {
+        "0:1": 0,
+        "0:2": 0,
+        "0:3": 0,
+        "1:2": 0,
+        "1:3": 0,
+        "2:3": 0
+      },
+      "exactOuterTrianglesRelativeToOwnParent": 1016,
+      "exactOuterPNRelativeToOwnParent": 563,
+      "physicalSeamTurn": {
+        "0:1": {
+          "edges": 54,
+          "p95Deg": 15.203483205383506,
+          "maxDeg": 20.90916231282606,
+          "over40": 0
+        },
+        "1:3": {
+          "edges": 68,
+          "p95Deg": 1.4603987543153423,
+          "maxDeg": 2.1791949236037,
+          "over40": 0
+        },
+        "1:2": {
+          "edges": 68,
+          "p95Deg": 2.580459861183584,
+          "maxDeg": 3.5435302972942733,
+          "over40": 0
+        }
+      },
+      "seamNormals": {
+        "0:1": {
+          "vertices": 54,
+          "normalExact": 54
+        },
+        "1:2": {
+          "vertices": 68,
+          "normalExact": 68
+        },
+        "1:3": {
+          "vertices": 68,
+          "normalExact": 68
+        }
+      },
+      "sameCarrierEyeEdgeAngles": {
+        "edges": 315,
+        "p95Deg": 11.937384116922933,
+        "maxDeg": 21.71746771826838,
+        "over40": 0
+      },
+      "sameCarrierLowerCheekAngles": {
+        "edges": 562,
+        "p95Deg": 11.252728484309975,
+        "maxDeg": 17.238688997109808,
+        "over40": 0
+      },
+      "carrierEyeEdgesIncreaseOver10Deg": 3,
+      "carrierLowerEdgesIncreaseOver10Deg": 0,
+      "actualAnteriorProfile": {
+        "86": {
+          "meanPx": 1.113291843758346,
+          "p95Px": 2.834817683040633
+        },
+        "176": {
+          "meanPx": 1.1784203973696294,
+          "p95Px": 2.185765863710919
+        }
+      },
+      "actualStrongRedIrisComponents": {
+        "0": {
+          "source": [
+            [
+              495,
+              28,
+              25
+            ],
+            [
+              493,
+              30,
+              25
+            ]
+          ],
+          "actual": [
+            [
+              465,
+              30,
+              27
+            ],
+            [
+              459,
+              30,
+              28
+            ]
+          ]
+        },
+        "40": {
+          "source": [
+            [
+              539,
+              27,
+              27
+            ],
+            [
+              270,
+              18,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              582,
+              38,
+              28
+            ],
+            [
+              115,
+              10,
+              24
+            ]
+          ]
+        },
+        "42": {
+          "source": [
+            [
+              514,
+              26,
+              26
+            ],
+            [
+              252,
+              16,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              579,
+              38,
+              28
+            ],
+            [
+              65,
+              8,
+              19
+            ]
+          ]
+        },
+        "86": {
+          "source": [
+            [
+              200,
+              10,
+              26
+            ]
+          ],
+          "actual": [
+            [
+              353,
+              24,
+              27
+            ]
+          ]
+        },
+        "176": {
+          "source": [],
+          "actual": [
+            [
+              365,
+              26,
+              28
+            ]
+          ]
+        },
+        "210": {
+          "source": [
+            [
+              532,
+              28,
+              24
+            ],
+            [
+              325,
+              20,
+              24
+            ]
+          ],
+          "actual": [
+            [
+              563,
+              37,
+              28
+            ],
+            [
+              249,
+              18,
+              27
+            ]
+          ]
+        }
+      }
+    }
+  }
+}
