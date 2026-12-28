@@ -44,6 +44,14 @@ Before expensive painting or dynamics on a full character, preview the assembled
 
 > Starting from the fitted bare head and matching source views, sketch the part and flowing fringe, side and rear masses. Try the [editable piece workflow](topology-and-deformation.md#hair-and-layered-strips): a small composition of broad cubic-Bézier or traced-rail pieces, each with width, thickness, thin crescent/leaf section, stable transport, tapered tip and clear layer order. Use a concealed liner for any genuine coverage gaps. Review the actual white/clay mesh and section profiles across front, profile, oblique and rear views, then evaluate texture, broad highlights and shadow separately. For a closed single-tip [tapered lock](../../../base/neutral-study/tapered-lock.md), budget `2 × positive stations × section edges` exported triangles and check the actual GLB. Let the design and quality checks choose the piece count and density.
 
+### Registered geometry guidance images (optional input)
+
+> Derive each map from the same supplied RGB view, preserving exact pose, crop, camera, silhouette, and visible semantic boundaries. Return a separate clean **normal** image: camera-space unit surface directions encoded RGB from −1 to +1, red toward screen-right, green toward screen-up, blue toward the viewer, uniform background; represent physical surface orientation rather than painted color, line art, highlights or shadow.
+
+> Return a separate registered **relative-depth** image of that same view: grayscale, nearer surfaces brighter and farther surfaces darker, valid visible object distinct from the uniform background. Preserve depth discontinuities and occlusions between face, lids and optical parts. Keep the prompt's convention and each original output in the task input manifest. Use a calibrated range only when the actual source provides one; reserve the original RGB image and physical anchors for scale and layer alignment.
+
+Use the [task guidance-map contract](../../../tasks/README.md#registered-guidance-maps) and [Q2/e12](../../../researches/Q2/e12/README.md) to evaluate actual reliability and combining cues.
+
 ### Body, garments, and props
 
 > Block trunk, limbs, hands, and feet with clean joint support loops and continuous shared neck/body interfaces; test key bends (elbow, knee, shoulder, finger curl/fist) before detailed garment layering. Build garments over the accepted body with hem/cuff thickness and check clearances in raised-arm and crouch poses. For mechanical props, verify wall thickness, pivot alignment, and swept clearance across the full motion range.

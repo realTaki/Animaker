@@ -32,6 +32,8 @@ Recommended comparison baselines:
 - Editable semantic cage / layered ribbon solver (bounded robust least squares for smooth objectives; derivative-free COBYQA for discrete/nonlinear generators)
 - Optional learned depth/normal/correspondence priors or feed-forward 3D coarse initializers evaluated under the same editable-output and runtime criteria
 
+Match optional designer/generator-provided normal and depth maps to the same original RGB view and camera. Prefer frame-registered local normal slopes, relative-depth order and independent scale/offset anchors as separate evidence channels. [Q2/e12](../../../researches/Q2/e12/README.md) measures RGB/silhouette base, depth, normal and combined constraints. Actual known-source normal-only [Q2/e9](../../../researches/Q2/e9/experiment.ipynb) establishes a useful controlled starting point, with component gauges and layer seams still observable.
+
 ## Core research hypotheses (H1–H4)
 
 - **H1 (View coverage & viewing-geometry auditing):** Under a fixed observation budget, wider/balanced angular coverage and unsupervised camera/flip auditing (e.g., `Q1/e4`) reduce 3D error compared with clustered, uncalibrated, or reversed samples. Test this with 2/4/8/16 view groups and a denser orbit, holding the held-out angles, mask/landmark sample counts, generator budget, and seeds fixed. At equal counts, compare evenly spread samples with clustered or reversed-time samples, and report saturation and regression.

@@ -1,0 +1,205 @@
+{
+  "date_utc": "2026-12-28",
+  "generator": "ChatGPT ImageGen",
+  "parameters": {
+    "transparent_background": false,
+    "selection": "one sample per requested output; no reroll or postprocessing"
+  },
+  "scope": "Predicted head/neck geometry reference priors. RGB normal vector encoding and monotonic depth convention are requested, not verified by appearance. Approximate camera yaw from prior observations, not exact 3D calibration. Source-to-output scale, pose and registration may drift. Depth has unknown affine gauge, not metric truth. Use calibrated masks/registration and verify held views; do not treat line art or lighting as geometry.",
+  "prompts": {
+    "sheet_normal": "Three source images are the same original stylized bald anime character, in exact order front, oblique, profile. Produce a technical auxiliary geometry map sheet for these exact THREE views, in a horizontal row of three equally sized panels, left-to-right matching the input images; no text, borders, labels, additional views, zoom or recenter. Preserve each supplied crop's projected head outline, face-feature locations, skull, nose, ear, eyelids, jaw and neck as exactly as possible, background outside head/neck solid black, do not reshape the character or invent visible details. Ignore line art, skin pigment, specular highlights and drawn shadows as geometry. Outputs are predicted priors, not ground-truth geometry. Output camera-space RGB surface normal maps ONLY. R=(nx+1)/2 for direction toward image right, G=(ny+1)/2 for image up, B=(nz+1)/2 for toward the camera; flat camera-facing surface RGB(128,128,255). Body and garment outside head/neck black. Smooth continuous rounded skull, shallow anime facial relief with actual small nose, subtle eyelid and ear shapes, physically plausible normal directions. No textures, grayscale shading, contour lines or outline strokes. Use the same color encoding in all three panels.",
+    "sheet_depth": "Three source images are the same original stylized bald anime character, in exact order front, oblique, profile. Produce a technical auxiliary geometry map sheet for these exact THREE views, in a horizontal row of three equally sized panels, left-to-right matching the input images; no text, borders, labels, additional views, zoom or recenter. Preserve each supplied crop's projected head outline, face-feature locations, skull, nose, ear, eyelids, jaw and neck as exactly as possible, background outside head/neck solid black, do not reshape the character or invent visible details. Ignore line art, skin pigment, specular highlights and drawn shadows as geometry. Outputs are predicted priors, not ground-truth geometry. Output three single-channel grayscale camera-depth PRIOR images ONLY, represented in grayscale RGB; WHITE is nearer the viewer, BLACK is farthest or outside head/neck, dark gray for farther interior surfaces. Use a common estimated orthographic viewing depth range across all three views, smoothly varying depth across continuous skin and skull, physically plausible nose/eye/ear/jaw depth with at most tiny discontinuities at real occlusion boundaries. Background/garment outside head/neck solid black. No color, lighting, shadows, line art, highlight effects or decorative black/white bands. Values should represent relative distance, not illumination or pigment.",
+    "manju_single_normal": "Convert only this single supplied square anime portrait into a camera-space outward surface NORMAL MAP (an RGB coding of 3D unit orientations), not a colored drawing, depth map, outline picture, texture, beauty render or shading. Preserve the exact original subject silhouette, camera angle, canvas, scale and head tilt; keep actual eyes, nose, lips, chin, cheek, forehead, ears, neck and cropped clothing aligned to their original positions. Keep the square framing and all original margins; do not change proportions, expression, camera, turn the face, mirror, add geometry or redraw any pose. Ignore pigment, line art, blush, shadows, eye colors and clothing colors when estimating smooth physical surface orientation, rather than encoding these as sculpted ridges. For every visible subject pixel encode the outward unit vector N=(Nx,Ny,Nz) as R=round(127.5*(Nx+1)), G=round(127.5*(Ny+1)), B=round(127.5*(Nz+1)). +X is screen right, +Y screen up, +Z toward camera. A truly front-facing patch is RGB(128,128,255); a surface tilted toward right has R>128, left R<128; up G>128, down G<128; grazing B approaches 128. Keep anime nose and lip relief shallow and skin surfaces smoothly coherent. Preserve actual eyelid/eye layers but do not emboss line art. Outside the original visible subject use pure black RGB(0,0,0), including both added side margins, no vignette, no transparency, no text. Produce only the square RGB normal map.",
+    "manju_profile_normal": "Convert only this single supplied anime portrait into a camera-space outward surface NORMAL MAP (an RGB coding of 3D unit orientations), not a colored drawing, depth map, outline picture, texture, beauty render or shading. Preserve the exact original subject silhouette, camera angle, canvas, scale and head tilt; keep actual eyes, nose, lips, chin, cheek, forehead, ears, neck and cropped clothing aligned to their original positions. Keep the framing and all original margins; do not change proportions, expression, camera, turn the face, mirror, add geometry or redraw any pose. Ignore pigment, line art, blush, shadows, eye colors and clothing colors when estimating smooth physical surface orientation, rather than encoding these as sculpted ridges. For every visible subject pixel encode the outward unit vector N=(Nx,Ny,Nz) as R=round(127.5*(Nx+1)), G=round(127.5*(Ny+1)), B=round(127.5*(Nz+1)). +X is screen right, +Y screen up, +Z toward camera. A truly front-facing patch is RGB(128,128,255); a surface tilted toward right has R>128, left R<128; up G>128, down G<128; grazing B approaches 128. Keep anime nose and lip relief shallow and skin surfaces smoothly coherent. Preserve actual eyelid/eye layers but do not emboss line art. Outside the original visible subject use pure black RGB(0,0,0), no vignette, no transparency, no text. Produce only the RGB normal map."
+  },
+  "roles": {
+    "pilot": {
+      "source_video": "tasks/pilot/inputs/turntables/gemini-head-hair-bare-body.mp4",
+      "source_frames": [
+        {
+          "frame": 240,
+          "yaw_deg": 0,
+          "size": [
+            480,
+            520
+          ],
+          "sha256": "dd6f4bc696e4890f7166c2ddd8c0daefdd25c383398091339b46d225e99b2ad5"
+        },
+        {
+          "frame": 284,
+          "yaw_deg": -39.61,
+          "size": [
+            480,
+            520
+          ],
+          "sha256": "ecf8597801f0413ef47000bac846b76b273ccd414a200dc64c0a8e8735aa0200"
+        },
+        {
+          "frame": 330,
+          "yaw_deg": -90,
+          "size": [
+            480,
+            520
+          ],
+          "sha256": "21d5bcd8dcbf5b5db10a4000fef8ab78935b4cca4e46f142ca55dd1a7b83a923"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "normal",
+          "layout": "3 panels, source order",
+          "size": [
+            2172,
+            724
+          ],
+          "sha256": "0793fefc02345b84d11252885028af27ec4eebda5f1cb002f50ea2a555358394",
+          "prompt": "sheet_normal"
+        },
+        {
+          "kind": "depth",
+          "layout": "3 panels, source order",
+          "size": [
+            2172,
+            724
+          ],
+          "sha256": "e667ada855b6ca39c376a054a4bc2b2a9fc03ba22c41a172c38fee753e59ad0d",
+          "prompt": "sheet_depth"
+        }
+      ]
+    },
+    "willow": {
+      "source_video_sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+      "source_reproduction": "tasks/willow/studies/semantic-face-patch/prepare-continuous-source.py",
+      "source_frames": [
+        {
+          "frame": 0,
+          "yaw_deg": 0,
+          "size": [
+            840,
+            1050
+          ],
+          "sha256": "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215"
+        },
+        {
+          "frame": 50,
+          "yaw_deg": 51.67052115425805,
+          "size": [
+            840,
+            1050
+          ],
+          "sha256": "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266"
+        },
+        {
+          "frame": 80,
+          "yaw_deg": 95.85609787537707,
+          "size": [
+            840,
+            1050
+          ],
+          "sha256": "0af955f907a3427d4d08ca9875bd1961f9557447dc10033d35f6da3e891aa17f"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "normal",
+          "layout": "3 panels, source order",
+          "size": [
+            2172,
+            724
+          ],
+          "sha256": "f09ba99ba4d23d222538d582ab3242d3b3523d0a56deec42a6f78521c2182bac",
+          "prompt": "sheet_normal"
+        },
+        {
+          "kind": "depth",
+          "layout": "3 panels, source order",
+          "size": [
+            1920,
+            819
+          ],
+          "sha256": "99d5c71fc74daec91ea0552aaa6841e202e22278cb1cba23e5f1483bad459f0f",
+          "prompt": "sheet_depth"
+        }
+      ]
+    },
+    "manju": {
+      "source_video": "tasks/manju/inputs/turntables/gemini-bald-bust.mp4",
+      "source_video_sha256": "3704afe9090198e4706e040338104d42416a4579e2a8ede9308501d397c630b6",
+      "source_frames": [
+        {
+          "frame": 0,
+          "yaw_deg": 0,
+          "size": [
+            360,
+            360
+          ],
+          "sha256": "df8ce481b855ed0da42df219a42d6b280ea63c77d27978578402a07daf689f24",
+          "crop_sha256": "588c35c73622f7587912950ccfdf97aa12b0a2d0d679ca7349c49701a585d418",
+          "preprocessing": "310x360 registered crop placed in padded 360 square"
+        },
+        {
+          "frame": 40,
+          "yaw_deg": -38.01309745744934,
+          "size": [
+            360,
+            360
+          ],
+          "sha256": "dc9a002805a8d486c45ea79644fc792d37f6d17fbccbb801b72864a3a3cff369",
+          "crop_sha256": "06746410d1acd1bd46c6d6e6eb0889af4ee1f53147e1f51793babffe1cbb01df",
+          "preprocessing": "310x360 registered crop placed in padded 360 square"
+        },
+        {
+          "frame": 176,
+          "yaw_deg": -90,
+          "size": [
+            310,
+            360
+          ],
+          "sha256": "b554f24c62867be775fa1477861d3bb617107158ec372627a508bb3574cd43cb"
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "normal",
+          "frame": 0,
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "ddcb6d37686fb9ad204c150a87fbdac6a6a41404e81dc858d7bea809efc2d8e6",
+          "prompt": "manju_single_normal"
+        },
+        {
+          "kind": "normal",
+          "frame": 40,
+          "size": [
+            1254,
+            1254
+          ],
+          "sha256": "8604c1e2e186283cb40cdff042dbea3d7fb65d7daad9cca03f14c463da85c4a2",
+          "prompt": "manju_single_normal"
+        },
+        {
+          "kind": "normal",
+          "frame": 176,
+          "size": [
+            1164,
+            1351
+          ],
+          "sha256": "f586e6255df94f4ec3ccdb724871941924419d14f6de8f793583564480856147",
+          "prompt": "manju_profile_normal"
+        },
+        {
+          "kind": "depth",
+          "layout": "3 panels, source order",
+          "size": [
+            2172,
+            724
+          ],
+          "sha256": "f79798612fcc8e47f61301ea060ec50fa4e5dfd5666f9bbf71a5e4d36489b615",
+          "prompt": "sheet_depth"
+        }
+      ]
+    }
+  }
+}
