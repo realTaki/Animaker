@@ -34,7 +34,7 @@ def verify_early(name,b,stored):
   raise ValueError('Rich-section secondary interaction differs.')
 def verify(work,orig_keqing=None,orig_ayaka=None):
  W=Path(work)/'code';R=json.loads((HERE/'receipts/aggregate-results.json').read_text());allout={}
- studies=[('cluster','keqing','q3-cluster-real-v1'),('correspondence','keqing','q3-correspondence-real-v1'),('oracle-ids','keqing','q3-oracle-ids-real-v1'),('visible-ridges','keqing','q3-visible-ridges-real-v1'),('adaptive','ayaka','q3-adaptive-camera-real-v1'),('visible-selection','ayaka','q3-visible-marker-selection-real-v1'),('visual-hull','keqing','q3-real-v1'),('smooth-distal','keqing','q3-smooth-real-v1'),('known-light','keqing','q3-camber-real-v1'),('rich-section','keqing','q3-rich-real-v1')]
+ studies=[('cluster','keqing','q3-cluster-real-v1'),('correspondence','keqing','q3-correspondence-real-v1'),('oracle-ids','keqing','q3-oracle-ids-real-v1'),('visible-ridges','keqing','q3-visible-ridges-real-v1'),('adaptive','ayaka','q3-adaptive-camera-real-v1'),('visible-selection','ayaka','q3-visible-marker-selection-real-v1'),('targeted-side','ayaka','q3-targeted-side-views-real-v1'),('visual-hull','keqing','q3-real-v1'),('smooth-distal','keqing','q3-smooth-real-v1'),('known-light','keqing','q3-camber-real-v1'),('rich-section','keqing','q3-rich-real-v1')]
  receipt_path=Path(work)/'replay-receipt.json'
  if not receipt_path.is_file():
   raise ValueError('Completed replay-receipt.json required; run the actual experiment first.')
@@ -54,6 +54,8 @@ def verify(work,orig_keqing=None,orig_ayaka=None):
   gate=b.get('primaryGate'if name=='rich-section'else 'gate')
   if recorded.get('gate')!=gate or gate!=stored['gate']:
    raise ValueError(f'{name}: gate mismatch.')
+  if name=='targeted-side' and b.get('passed') is not stored['strictPass']:
+   raise ValueError(f'{name}: strict aggregate outcome mismatch.')
   if name in EARLY:verify_early(name,b,stored)
   elif name=='cluster':
    if not isinstance(b.get('results'),dict) or set(b['results'])!={m['method'] for m in stored['methods']}:

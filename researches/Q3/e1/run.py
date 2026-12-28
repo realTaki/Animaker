@@ -13,6 +13,7 @@ STUDIES={
  'visible-ridges':('keqing','q3-visible-ridges-real-v1'),
  'adaptive':('ayaka','q3-adaptive-camera-real-v1'),
  'visible-selection':('ayaka','q3-visible-marker-selection-real-v1'),
+ 'targeted-side':('ayaka','q3-targeted-side-views-real-v1'),
  'visual-hull':('keqing','q3-real-v1'),
  'smooth-distal':('keqing','q3-smooth-real-v1'),
  'known-light':('keqing','q3-camber-real-v1'),
@@ -79,6 +80,12 @@ def experiment(name,d,args,env):
   run([sys.executable,d/'initial_capture.py'],d,env)
   shutil.copyfile(args.visible_marks,d/'annotation/marks.json')
   run([sys.executable,d/'marker_capture.py'],d,env);run([sys.executable,d/'solve.py'],d,env);make_freeze(d)
+ elif name=='targeted-side':
+  run([sys.executable,d/'policy.py'],d,env)
+  for arm in ['G','T']:
+   for idx in [0,1]:run([sys.executable,d/'capture_extra.py',arm,str(idx)],d,env)
+  run([sys.executable,d/'fit_extra.py'],d,env)
+  run([sys.executable,d/'freeze.py'],d,env)
  elif name=='adaptive':
   run([sys.executable,d/'acquire.py','M'],d,env);run([sys.executable,d/'acquire.py','H'],d,env);make_freeze(d)
  run([sys.executable,d/'evaluate.py'],d,env)
@@ -101,7 +108,7 @@ def main():
  work=args.workdir.resolve()
  repo=next((p for p in HERE.parents if (p/'base/qa/strict_crossing_gate.py').is_file()),None)
  if work.exists() or (repo is not None and (work==repo or repo in work.parents)) or HERE in work.parents:raise SystemExit('Use a NEW PRIVATE directory OUTSIDE the repository.')
- selected=list(STUDIES)if args.study=='all'else ([k for k,v in STUDIES.items()if v[0]=='keqing']if args.study=='all-keqing'else [args.study])
+ selected=list(STUDIES)if args.study=='all'else ([k for k,v in STUDIES.items()if v[0]=='keqing']if args.study=='all-keqing'else (['visible-selection','targeted-side']if args.study=='targeted-side'else [args.study]))
  ids=json.loads((RECEIPTS/'source-identities.json').read_text())
  for asset in {STUDIES[n][0]for n in selected}:
   src=getattr(args,asset+'_fbx')

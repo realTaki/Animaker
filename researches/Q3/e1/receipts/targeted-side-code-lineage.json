@@ -1,0 +1,59 @@
+{
+  "files": {
+    "policy.py": {
+      "historicalSHA256": "0948b91bb0eb82daa0878f4962ef66bc2871861521d0545f49c40ad479ed325c",
+      "replaySHA256": "0948b91bb0eb82daa0878f4962ef66bc2871861521d0545f49c40ad479ed325c",
+      "relocationOnly": false
+    },
+    "capture_extra.py": {
+      "historicalSHA256": "75d5b93d4f9640f1dd6edc99a1cb1a0a00edbf66d2e7dd64364937a53325e884",
+      "replaySHA256": "75d5b93d4f9640f1dd6edc99a1cb1a0a00edbf66d2e7dd64364937a53325e884",
+      "relocationOnly": false
+    },
+    "fit_extra.py": {
+      "historicalSHA256": "80fb5197825c7142f3e8a0ef4c3c08d6b4a69326db77d0b83144c27321928038",
+      "replaySHA256": "e8dc63ea57378cf3d0b6a6e777e38d8f20d486081ef53cc877b833473d73c0c8",
+      "relocationOnly": true
+    },
+    "evaluate.py": {
+      "historicalSHA256": "041f3a8199efc8f636494a944fe687ab84d87917ac9f9ab1e66ae854bdfe0d24",
+      "replaySHA256": "041f3a8199efc8f636494a944fe687ab84d87917ac9f9ab1e66ae854bdfe0d24",
+      "relocationOnly": false
+    },
+    "implementation-notes.md": {
+      "historicalSHA256": "7a54604451cf840d53d3ea9d12b490aa89da15c89cd890918b77859365af7e35",
+      "replaySHA256": "7a54604451cf840d53d3ea9d12b490aa89da15c89cd890918b77859365af7e35",
+      "relocationOnly": false
+    },
+    "protocol.md": {
+      "historicalSHA256": "7463bbc57160f533d0db553d1465469aa574011c6d71b8216d717aaf82288146",
+      "replaySHA256": "7463bbc57160f533d0db553d1465469aa574011c6d71b8216d717aaf82288146",
+      "relocationOnly": false
+    },
+    "prereg-initial.sha256": {
+      "historicalSHA256": "77e47798bfaff70de157e964f9593a5278f304013d790d0d4ad647d49e61a982",
+      "replaySHA256": "77e47798bfaff70de157e964f9593a5278f304013d790d0d4ad647d49e61a982",
+      "relocationOnly": false
+    },
+    "prereg-final.sha256": {
+      "historicalSHA256": "5fa6ac27cf72312e1fafa3fb0fe56a629b437386c3acc1e9cc21ad1059acb89e",
+      "replaySHA256": "5fa6ac27cf72312e1fafa3fb0fe56a629b437386c3acc1e9cc21ad1059acb89e",
+      "relocationOnly": false
+    },
+    "prereg-time.txt": {
+      "historicalSHA256": "ffd792cfb8e9f65d2690df4716bbf851f06e6e9d30cec8b74f59676d52671791",
+      "replaySHA256": "ffd792cfb8e9f65d2690df4716bbf851f06e6e9d30cec8b74f59676d52671791",
+      "relocationOnly": false
+    },
+    "final-prereg-time.txt": {
+      "historicalSHA256": "dcc999af3e557549c95afe41ba8e8a64eae4931489d09b842b40cdf7e441f2f2",
+      "replaySHA256": "dcc999af3e557549c95afe41ba8e8a64eae4931489d09b842b40cdf7e441f2f2",
+      "relocationOnly": false
+    }
+  },
+  "freeze.py": {
+    "replaySHA256": "e29482c195738c9e36ec5f76a4565e4e4540377a5f965034ca95f36f017cc769",
+    "source": "Exact original inline joint-freeze action recovered as a file adapter; includes code + code provenance + input/candidate hashes, no fit changes."
+  },
+  "note": "Historical prereg file retains original hashes; fit_extra.py import-path-only shared solver relocation means historical and relocated script digests differ. Both use original fit.py solver; no mathematical or threshold changes."
+}

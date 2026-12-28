@@ -995,5 +995,158 @@
       "externalManualMarkInputSHA256": "edf77fa0ddc2bd98a52e91afe57febe9de8944b28e32309009021c26a5948234"
     },
     "independentAudit": "Independent actual source raster/forefront triangle ray mapping for all sixteen initial selected pixels, all 12 by 2 actual marker observation sets, true independent LS/held errors and gate outcomes reproduced; all source component labels valid and no duplicates. Strict FAIL coverage/balance, evidence valid; no retune. Original and clean shared source renderer/solver replay exact deterministic actual fields."
+  },
+  "targeted-side": {
+    "source": "ayaka",
+    "resultSHA256": "44303548850bb92f8dc440c311556974f9fe92bf99b573611bdd69d8eb1c1dc5",
+    "originalFreezeSHA256": "f9380b6577b45034faab938f05113d1aacff73a15d982d5ae86119c2cdf1c947",
+    "actualSource": {
+      "hairVertices": 2107,
+      "hairTriangles": 3855,
+      "hairComponents": 23,
+      "visibleContextVertices": 13563,
+      "visibleContextTriangles": 19197,
+      "selectedPhysicalComponents": 4,
+      "selectedTriangles": 2573
+    },
+    "gate": {
+      "sideCoverage": true,
+      "sideBalance": true,
+      "sideGainVsGeneric": true,
+      "globalNoCountRegression": true,
+      "actualSide3D": true,
+      "actualSideHeld": true,
+      "global3DNoRegression": true,
+      "globalHeldNoRegression": true
+    },
+    "strictPass": true,
+    "sourceAssistedOracle": true,
+    "methods": [
+      {
+        "method": "B8",
+        "totalObservations": 44,
+        "accepted": 9,
+        "acceptedByComponent": [
+          4,
+          4,
+          1,
+          0
+        ],
+        "sideAccepted": 1,
+        "sideCoverage": 0.125,
+        "allCoverage": 0.5625,
+        "trueRmsMm": 0.36893656745117315,
+        "trueP95Mm": 0.5123475185442782,
+        "trueSideRmsMm": 0.4377407124460482,
+        "trueSideP95Mm": 0.4377407124460482,
+        "heldPredictions": 15,
+        "heldTrueObservable": 20,
+        "heldMeanPx": 0.3913107209759931,
+        "heldSidePredictions": 2,
+        "heldSideTrueObservable": 7,
+        "heldSideMeanPx": 0.4329142403754408,
+        "fitSeconds": 0.001124628004617989
+      },
+      {
+        "method": "G10",
+        "totalObservations": 55,
+        "accepted": 12,
+        "acceptedByComponent": [
+          4,
+          4,
+          4,
+          0
+        ],
+        "sideAccepted": 4,
+        "sideCoverage": 0.5,
+        "allCoverage": 0.75,
+        "trueRmsMm": 0.3188064176645058,
+        "trueP95Mm": 0.4648915851666317,
+        "trueSideRmsMm": 0.3052137194799489,
+        "trueSideP95Mm": 0.375765849886029,
+        "heldPredictions": 18,
+        "heldTrueObservable": 20,
+        "heldMeanPx": 0.3779172489500177,
+        "heldSidePredictions": 5,
+        "heldSideTrueObservable": 7,
+        "heldSideMeanPx": 0.3876703407099662,
+        "fitSeconds": 0.0020694129925686866
+      },
+      {
+        "method": "T10",
+        "totalObservations": 59,
+        "accepted": 14,
+        "acceptedByComponent": [
+          4,
+          4,
+          4,
+          2
+        ],
+        "sideAccepted": 6,
+        "sideCoverage": 0.75,
+        "allCoverage": 0.875,
+        "trueRmsMm": 0.41951848600082836,
+        "trueP95Mm": 0.5631680360397587,
+        "trueSideRmsMm": 0.46944263878309467,
+        "trueSideP95Mm": 0.5738923510632522,
+        "heldPredictions": 20,
+        "heldTrueObservable": 20,
+        "heldMeanPx": 0.37893532218493475,
+        "heldSidePredictions": 7,
+        "heldSideTrueObservable": 7,
+        "heldSideMeanPx": 0.3946309068266622,
+        "fitSeconds": 0.0016583359974902123
+      }
+    ],
+    "acquisition": {
+      "commonBaseViews": 8,
+      "extraPerArm": 2,
+      "totalPerComparedArm": 10,
+      "genericAngles": [
+        [
+          44,
+          0
+        ],
+        [
+          224,
+          0
+        ]
+      ],
+      "targetedAngles": [
+        [
+          255,
+          15
+        ],
+        [
+          135,
+          -15
+        ]
+      ],
+      "freshHeldAngles": [
+        [
+          35,
+          15
+        ],
+        [
+          125,
+          -12
+        ],
+        [
+          215,
+          16
+        ],
+        [
+          305,
+          -24
+        ]
+      ],
+      "sameExternalVisibleMarks": true,
+      "actualExternalManualMarkInputSHA256": "edf77fa0ddc2bd98a52e91afe57febe9de8944b28e32309009021c26a5948234",
+      "decisionOnlyPastObservations": true,
+      "actualNewUniqueCameraRendersForComparison": 4
+    },
+    "frozenHeldScreenshotSHA256": "614a623623703e5e11068e9b8ca2cd97beb6e4abe6e91f88c189b761ae4767e7",
+    "scope": "Sparse fixed actual source-visible marker recovery, no automatically inferred identities, no 3D hair surface or role promotion. Matched two additional acquisitions; full point RMS worsens within predeclared tolerance. Prior B8 evaluated on these new held cameras; historical held not used in selection.",
+    "independentAudit": "Independent pre-held actual policy enumeration from frozen eight-view records reproduced all 92/91 candidate scores and selected angles, chronology and 21-file freeze plus original base hashes verified, all 16 initial source-ray component mappings checked. Final independent actual new training and held continuous foremost + pixel-center component visibility and source 3D/held projection errors reproduce every metric and all eight true gates. No refit or held-dependent tuning. Scoped point acquisition coverage result only."
   }
 }
