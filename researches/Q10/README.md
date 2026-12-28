@@ -9,4 +9,4 @@
 - [e1 — Fixed skin pigment on the original Willow carrier](e1/experiment.ipynb): exploratory source appearance (four fit and two appearance-check frames) improved the two observed shade-region IoUs from .374/.243 to .780/.804; the prospectively frozen eight-camera static export comparison passed ten numeric gates and all eight independent visual pairs. All 47 original accessors and geometry stayed exact. The measured scope is fixed surface color and standard-loader portability; whole-face art and dynamic light response are separate questions.
 - [e2](e2/README.md): smooth lighting normals on real faces (planned).
 - [e3](e3/README.md): ink outlines from an enlarged shell on whole heads (planned).
-- [e4](e4/README.md): painting a computed head from several AI pictures, doubled eye corners and chin underside (planned).
+- [e4 — Painting a computed head from four level pictures](e4/experiment.ipynb): letting the front picture own each whole eye removed the doubled eye corners on Pilot, Manju and Willow without harming the front view. A flat shade under the jaw cleaned up the chin on all three, but was wrong on one of two known heads, so it stays a style choice.

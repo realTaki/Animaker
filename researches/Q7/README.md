@@ -6,7 +6,7 @@
 
 **First direct comparison.** [e2](e2/experiment.ipynb): agent-tuned head numbers vs. a program that reads them off the outline. The program was about twice as close on the views it was given, but no better at an unseen angle. The exported mesh was then checked with fixed cameras: about 0.8% of height off on two closed sample characters, but 2 to 3% on the open face shells of two game characters, where the method does not fit.
 
-**From AI pictures.** [e3](e3/experiment.ipynb): bald heads of Pilot, Manju and Willow computed from their AI sheets and turntable videos. Unused panels are mostly within 0.6 to 1.8% of height, and half a turn of video beats three frames. Doubled eye corners and the colour under the chin are open defects; the horizontal bands are the subject of e4.
+**From AI pictures.** [e3](e3/experiment.ipynb): bald heads of Pilot, Manju and Willow computed from their AI sheets and turntable videos. Unused panels are mostly within 0.6 to 1.8% of height, and half a turn of video beats three frames. Its horizontal bands are the subject of e4, its doubled eye corners and the colour under the chin of [Q10/e4](../Q10/e4/experiment.ipynb).
 
 **Horizontal bands.** [e4](e4/experiment.ipynb): the bands come from solving each height nearly alone, not from missing views from above. One smooth surface for the whole head lowers them by about half on two sample characters and keeps nose and chin. With the camera frozen, unused video frames are 1.4 to 2.4% of height off, against 0.5 to 0.7% when every frame may choose its own angle, and half a turn then beats three frames on only one of three characters.
 
