@@ -74,28 +74,28 @@
       "zh": "三个角色，一套研究流程。"
     },
     "studioIntro": {
-      "en": "Switch between ordinary renders from the existing exports and their generated design references. The views reveal both progress and remaining shape gaps; these are independent studies, not finished production assets.",
-      "zh": "切换现有导出模型的普通渲染与 AI 生成设计参考，可看到已取得的进展与尚未解决的形态差异。三个角色是独立研究对象，而非已完成的生产资产。"
+      "en": "Rotate only the exported model preview between front and 35°; the design reference stays fixed. This is a design comparison, not a matched-camera accuracy test. The three studies remain in progress.",
+      "zh": "仅切换导出模型预览的正面和 35°；设计参考固定不变。这是设计对比，而非同相机角度的精度检验。三个角色仍在研究中。"
     },
     "view35": {
-      "en": "35° render",
-      "zh": "35° 渲染"
+      "en": "35°",
+      "zh": "35°"
     },
     "view0": {
-      "en": "Front render",
-      "zh": "正面渲染"
+      "en": "0°",
+      "zh": "0°"
     },
     "viewRef": {
-      "en": "Design reference",
-      "zh": "设计参考"
+      "en": "Fixed design reference",
+      "zh": "固定设计参考"
     },
     "renderLabel": {
-      "en": "Actual fixed-geometry export",
-      "zh": "真实固定几何导出渲染"
+      "en": "Actual fixed-geometry model",
+      "zh": "真实固定几何模型"
     },
     "refLabel": {
-      "en": "AI-generated reference · nominal front",
-      "zh": "AI 生成参考 · 名义正面"
+      "en": "Fixed design reference · nominal front",
+      "zh": "固定设计参考 · 名义正面"
     },
     "roleOpen": {
       "en": "Study notes",
@@ -106,8 +106,8 @@
       "zh": "进行中"
     },
     "roleComparison": {
-      "en": "View comparison",
-      "zh": "视图对比"
+      "en": "Model angle",
+      "zh": "模型角度"
     },
     "resultsEyebrow": {
       "en": "02  /  MEASURED RESULTS",
@@ -302,8 +302,8 @@
       "zh": "真实导出几何 35° 视角"
     },
     "imageAltRef": {
-      "en": "cropped AI-generated design reference",
-      "zh": "裁切后的 AI 生成设计参考"
+      "en": "fixed cropped AI-generated design reference",
+      "zh": "固定裁切后的 AI 生成设计参考"
     }
   },
   "roles": [
@@ -320,10 +320,18 @@
         "zh": "蓝发参考角色。研究重点为斜视角眼部可读性、分层发型以及可移植光学与材质结构。"
       },
       "notes": {
-        "en": "Independent export, fixed appearance; final facial fidelity remains an open visual target.",
-        "zh": "独立导出、固定外观；最终面部还原度仍需验证。"
+        "en": "Baseline R212 geometry / R216 export entry; captured 2026-12-28 00:03 UTC. Technical export qualified; overall artistic likeness not accepted. Snapshot debe36af….",
+        "zh": "基线 R212 几何 / R216 导出入口；截图 2026-12-28 00:03 UTC。技术导出已核验，整体美术未验收。 快照 debe36af…。"
       },
-      "links": "scratch/pilot/README.md"
+      "links": "scratch/pilot/README.md",
+      "snapshot": {
+        "revision": "R212 geometry / R216 export entry",
+        "captureUTC": "2026-12-28T00:03:00Z",
+        "glbSHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+        "bytes": 23118640,
+        "artisticGate": "not accepted",
+        "sourceReceipt": "scratch/pilot/migration-receipt.json"
+      }
     },
     {
       "id": "manju",
@@ -338,10 +346,18 @@
         "zh": "深色头发、红瞳和水手服。分离的发层、中性头部和表情使物理间隙测试成为可能。"
       },
       "notes": {
-        "en": "Actual fixed-head render; continuous strand clearance remains under investigation.",
-        "zh": "真实固定头部渲染；连续发束间隙仍在研究。"
+        "en": "Baseline R85; captured 2026-12-28 00:03 UTC. Technical export qualified; overall artistic likeness not accepted. Snapshot bb2fb4fe….",
+        "zh": "基线 R85；截图 2026-12-28 00:03 UTC。技术导出已核验，整体美术未验收。 快照 bb2fb4fe…。"
       },
-      "links": "scratch/manju/README.md"
+      "links": "scratch/manju/README.md",
+      "snapshot": {
+        "revision": "R85",
+        "captureUTC": "2026-12-28T00:03:00Z",
+        "glbSHA256": "bb2fb4fe3984f2419f7bbef62568c39b30a0d54bcc6c86a0d5d8a37462eb4de2",
+        "bytes": 8419392,
+        "artisticGate": "not accepted",
+        "sourceReceipt": "scratch/manju/migration-receipt.json"
+      }
     },
     {
       "id": "willow",
@@ -356,10 +372,18 @@
         "zh": "金发剑士概念。头部和发型研究并行于可动身体及服装；持续记录参考图中的风格不一致。"
       },
       "notes": {
-        "en": "Existing wardrobe export; reference shape, eyes and hair still require comparison.",
-        "zh": "现有服装导出；仍需对比参考形态、眼睛及头发。"
+        "en": "Baseline R49; captured 2026-12-28 00:03 UTC. Technical export qualified; overall artistic likeness not accepted. Snapshot 3a81d995….",
+        "zh": "基线 R49；截图 2026-12-28 00:03 UTC。技术导出已核验，整体美术未验收。 快照 3a81d995…。"
       },
-      "links": "scratch/willow/README.md"
+      "links": "scratch/willow/README.md",
+      "snapshot": {
+        "revision": "R49",
+        "captureUTC": "2026-12-28T00:03:00Z",
+        "glbSHA256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+        "bytes": 17491472,
+        "artisticGate": "not accepted",
+        "sourceReceipt": "scratch/willow/migration-receipt.json"
+      }
     }
   ],
   "metrics": [
@@ -618,8 +642,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Recorded known-component gains from shell + lining + locks; corrected AI-sheet comparison was negative.",
-            "zh": "壳体、内衬与发束组合在已记录真实组件上改善；校正 AI 图组比较呈负向。"
+            "en": "Recorded known-component gains from shell + lining + locks. Actual geometry-held AI-sheet overlays show raw → selected+camera mean IoU .87157 → .85149 (Manju), .87569 → .80156 (Lumine), both negative in common estimated gauge.",
+            "zh": "已记录真实组件的壳体、内衬与发束组合改善。实际留出图组投影对比，原始→筛选+相机修正的平均 IoU：Manju .87157 → .85149，Lumine .87569 → .80156；共同估计相机下均未改善。"
           },
           "link": "researches/Q3/e4/experiment.ipynb"
         }
@@ -793,6 +817,18 @@
       "caption": {
         "en": "Manju R85 ordinary fixed-geometry export (middle row) and rejected smoothing candidate below original reference. Ring-turn curves preserve actual geometric measurements.",
         "zh": "Manju R85 普通固定几何导出（中行）与被拒绝的平滑候选，顶部为参考。环转角曲线保留真实几何测量。"
+      }
+    },
+    {
+      "id": "q3-held-ai",
+      "qid": "Q3/e4",
+      "title": {
+        "en": "Actual geometry-held projections",
+        "zh": "实际留出几何投影"
+      },
+      "caption": {
+        "en": "Actual generated reference panels and rendered silhouettes from the three evaluated mesh arms. Orange is excess prediction; cyan is missing observed foreground. The camera audit saw the full sheets; held panels were excluded only from geometry fitting.",
+        "zh": "实际生成参考面板与三个真实拟合网格的投影。橙色为预测多余，青色为观测前景缺失。相机审计使用全图，留出面板仅不参与几何拟合。"
       }
     }
   ],

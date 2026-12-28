@@ -1,6 +1,6 @@
 # Q3/e4 — Compositional editable hair: arch, lining and locks
 
-**Current study: [experiment notebook](experiment.ipynb).** It presents the controlled geometry arms and measured actual known-model results, then runs the corrected AI-sheet pipeline with a common held panel roster.
+**Current study: [experiment notebook](experiment.ipynb).** It presents the controlled geometry arms and measured actual known-model results, then runs the corrected AI-sheet pipeline with a common held panel roster and inline actual rendered projection-error overlays.
 
 The three arms are (1) a closed radial cap, (2) an open-front cranial shell and inward nape lining, and (3) the compositional shell/lining with residual-selected tapered locks. They share a 1,680-triangle ceiling but differ in control counts and optimization effort. Two actual HJT parts are reported under six level training masks, two validation views, eleven main held and eight elevated-oblique held views; the full surface and actual depth provide evaluation only.
 
@@ -26,4 +26,4 @@ Or run the fixed experiment directly with a fresh output directory:
 python researches/Q3/e4/run_ai_hair_demo.py --output-dir /tmp/q3-e4-replay
 ```
 
-The notebook writes only a transient receipt while executing; absent repository images trigger an explicitly labeled archived display. The two known-model fit/evaluation drivers and private HJT source data are needed for complete independent replication. No final full-hair quality claim follows from these component experiments.
+The notebook reuses the actual runner and captures the exact evaluated projected silhouettes in memory while scoring; all 24 held raster scores were independently remeasured exactly from the captured masks. Actual generated panels and the three arms are displayed inline in the common estimated gauge. Absent repository images trigger an explicitly labeled archived display. The original known-model fit/evaluation drivers and private HJT source data are still needed for complete independent replication. No final full-hair quality claim follows from these component experiments.
