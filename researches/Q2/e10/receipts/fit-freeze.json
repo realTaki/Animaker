@@ -1,0 +1,130 @@
+{
+  "input_receipts": {
+    "observation_manifest_sha256": "9733c1253333aff658cd32ffa4f72dd757cc47df3e8c351ab7e4e1c61c10c76d",
+    "oracle_freeze_sha256": "4026bb2e4618c8d6ab43425912eaf47ea7bda78be328717bcc1b91ed90c28a2e",
+    "front_freeze_sha256": "05b2b2533a1a188a614f1e21e8f85486b23655e1728382734a26213dbd432108",
+    "multi_freeze_sha256": "e30ba681747b40c4d8d5603cc29df42d3119fae727136a04444160f7ba03d84a"
+  },
+  "config_sha256": "2d0c7e8938735f37bc7aaca85577d556a2d4ee84d2d7d49650d55d577982fee4",
+  "fit_sha256": "4fcf87aac2a86059d69da92ba95d6fd799c15cb8f6157976f2c1756331fba455",
+  "arms": {
+    "A-hull-front": {
+      "name": "A-hull-front.npz",
+      "sha256": "c72574a5ac8e81aeef2db35aacbf897d9fc8f57ac3bbcd1f073f3c4664ff787a",
+      "mesh_vertices": 1923,
+      "mesh_triangles": 3648,
+      "visible_pixels": 17353
+    },
+    "E-absolute-normal": {
+      "name": "E-absolute-normal.npz",
+      "sha256": "2a6980d52af728d16933b82a38fa41e534446e70eeeceefe8591079df465acc1",
+      "mesh_vertices": 1923,
+      "mesh_triangles": 3648,
+      "visible_pixels": 17353
+    },
+    "B-contour-ellipse": {
+      "name": "B-contour-ellipse.npz",
+      "sha256": "a9ffbdda92474c0e78a62c2ff4bfc04630c56254ac9e2a307399bce2dab048a8",
+      "mesh_vertices": 1923,
+      "mesh_triangles": 3648,
+      "visible_pixels": 17353
+    },
+    "C-front-high": {
+      "name": "C-front-high.npz",
+      "sha256": "2af2061af4a0a9ae5eef6d7f0493e7bdae5790f5a57c01fb89471317c6c388b6",
+      "mesh_vertices": 1923,
+      "mesh_triangles": 3648,
+      "visible_pixels": 17353
+    },
+    "D-multiview-high": {
+      "name": "D-multiview-high.npz",
+      "sha256": "ac72c813c6d97547e419bb86c7d8df086ef89b7a45bca3e7a20d861c2843a695",
+      "mesh_vertices": 1923,
+      "mesh_triangles": 3648,
+      "visible_pixels": 17353
+    },
+    "H-multiview-low-high": {
+      "name": "H-multiview-low-high.npz",
+      "sha256": "0525d57afa626a67d89c0a7ae1648c9562ef59801426d0fbf87c754360d7dbb4",
+      "mesh_vertices": 1923,
+      "mesh_triangles": 3648,
+      "visible_pixels": 17353
+    }
+  },
+  "private_controls_sha256": "b9bf575c8f00a649416c2d2252cc70243d6dc425972885158fe42ff2f8e5a264",
+  "base_diagnostics": {
+    "parameter_order": [
+      "x_center",
+      "toward_center",
+      "x_radius",
+      "toward_radius",
+      "xz_correlation"
+    ],
+    "rows_valid": 180,
+    "rows_domain": 180,
+    "clamped_fraction": 0.011410130813115888,
+    "forehead_ymin": 67,
+    "forehead_ymax": 246
+  },
+  "relief_diagnostics": {
+    "per_view": [
+      {
+        "view": 0,
+        "eligible_pixels": 15523,
+        "positive_weight_pixels": 15523,
+        "weight_sum": 6621.768367650615,
+        "mean_camera_high_abs_mm": 1.1907688121078708
+      },
+      {
+        "view": 1,
+        "eligible_pixels": 11116,
+        "positive_weight_pixels": 11116,
+        "weight_sum": 3964.60327663742,
+        "mean_camera_high_abs_mm": 1.5570897639570378
+      },
+      {
+        "view": 2,
+        "eligible_pixels": 11198,
+        "positive_weight_pixels": 11198,
+        "weight_sum": 3970.6950832045486,
+        "mean_camera_high_abs_mm": 1.7009488351289774
+      }
+    ],
+    "relief_eligible_pixels": 8942,
+    "multi_supported_pixels": 14410,
+    "all_supported_pixels": 16583,
+    "gate_supported_multi": 7968,
+    "delta_mm": {
+      "C-front-high": {
+        "max": 1.9500000000000002,
+        "mean": 0.24610250870551206,
+        "nonzero": 8297
+      },
+      "D-multiview-high": {
+        "max": 1.9500000000000002,
+        "mean": 0.17767614166724252,
+        "nonzero": 8845
+      },
+      "H-multiview-low-high": {
+        "max": 2.6000879292459955,
+        "mean": 0.31713625492203185,
+        "nonzero": 8845
+      }
+    }
+  },
+  "prediction_provenance": [
+    {
+      "candidate_sha256": "d6641f99ccccb5520dae190e15fa2556642648d09fd26a3e5dec53b024d267cb",
+      "registered_sha256": "23bc8479a5fc39ef1aa85a41ddf06f9c409fa67d3b8a530bcae03ac5baabd04a"
+    },
+    {
+      "candidate_sha256": "754b4fa43a3f1cdedce98f9e9aeb9cf838f7ac66650bd19580ff5a0a96478cf0",
+      "registered_sha256": "ff6a2cf38c1e93955cc8307fbc805d8ab92ed4cc102c13a649cecac12c15df88"
+    },
+    {
+      "candidate_sha256": "ae18888e8e4e51d9933cc6695d097310f268eb07e9d7ec0448c57c9c79206969",
+      "registered_sha256": "db707bced09b2f8c659d1997d3f7d3a65e77c2ec8d5f253d4a3f0fc10b76cb13"
+    }
+  ],
+  "elapsed_s": 0.5837612640025327
+}
