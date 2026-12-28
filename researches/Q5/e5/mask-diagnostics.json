@@ -1,0 +1,1021 @@
+{
+  "acquisition_seal_sha256": "9e0e501839b8ab7367a8b4da07c82ffd0dc1de259bd11bdc2da59c73eb73c6dc",
+  "source_sha256": "d6c8d9d0aaaf40f4219805d9cac076ba874dc235fa6d4bee1bc332c29cc9d11c",
+  "thresholds": {
+    "green": "G>145, G-R>40, G-B>35",
+    "min_background_fraction": 0.25,
+    "component_min_pixels": 3,
+    "resized_mask": [
+      256,
+      256
+    ],
+    "crop": "top12% + ceil(2% cell perimeter), equal grid floor endpoints",
+    "connectivity": "4-neighbor"
+  },
+  "rows": [
+    {
+      "role": "willow",
+      "arm": "A",
+      "sha256": "2e917ff7b48fdd72366ed98b62d940d557aab5e2c1b9b7e4581d913764b894c0",
+      "actual_size": [
+        1448,
+        1086
+      ],
+      "tiles": [
+        {
+          "name": "FLAT FACE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            52,
+            354,
+            354
+          ],
+          "green_background_fraction": 0.5344811086016155,
+          "chroma_analyzable": true,
+          "foreground_pixels": 48643,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 30514,
+          "normalized_center_xy": [
+            0.49748488910827815,
+            0.4804384104427476
+          ]
+        },
+        {
+          "name": "FRONT GUIDE",
+          "nominal_payload_crop_xyxy": [
+            370,
+            52,
+            716,
+            354
+          ],
+          "green_background_fraction": 0.9474888029705624,
+          "chroma_analyzable": true,
+          "foreground_pixels": 5486,
+          "components_ge3_4connected": 13,
+          "resized_foreground_pixels": 3561,
+          "normalized_center_xy": [
+            0.4970053180286436,
+            0.5230733115697838
+          ]
+        },
+        {
+          "name": "SIDE GUIDE",
+          "nominal_payload_crop_xyxy": [
+            732,
+            52,
+            1078,
+            354
+          ],
+          "green_background_fraction": 0.9683516441450063,
+          "chroma_analyzable": true,
+          "foreground_pixels": 3307,
+          "components_ge3_4connected": 8,
+          "resized_foreground_pixels": 2066,
+          "normalized_center_xy": [
+            0.47843432357212,
+            0.485658806268151
+          ]
+        },
+        {
+          "name": "VISIBLE EYE",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            52,
+            1440,
+            354
+          ],
+          "green_background_fraction": 0.7888833594916357,
+          "chroma_analyzable": true,
+          "foreground_pixels": 22060,
+          "components_ge3_4connected": 3,
+          "resized_foreground_pixels": 13864,
+          "normalized_center_xy": [
+            0.4883609866380554,
+            0.5828466486944605
+          ]
+        },
+        {
+          "name": "COMPLETE EYE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            414,
+            354,
+            716
+          ],
+          "green_background_fraction": 0.7444876162768441,
+          "chroma_analyzable": true,
+          "foreground_pixels": 26699,
+          "components_ge3_4connected": 13,
+          "resized_foreground_pixels": 16704,
+          "normalized_center_xy": [
+            0.5053664167265326,
+            0.5238016062769396
+          ]
+        },
+        {
+          "name": "SCLERA",
+          "nominal_payload_crop_xyxy": [
+            370,
+            414,
+            716,
+            716
+          ],
+          "green_background_fraction": 0.7421046587298549,
+          "chroma_analyzable": true,
+          "foreground_pixels": 26948,
+          "components_ge3_4connected": 9,
+          "resized_foreground_pixels": 16883,
+          "normalized_center_xy": [
+            0.5068909461440503,
+            0.5279545715364568
+          ]
+        },
+        {
+          "name": "IRIS",
+          "nominal_payload_crop_xyxy": [
+            732,
+            414,
+            1078,
+            716
+          ],
+          "green_background_fraction": 0.8349443019561306,
+          "chroma_analyzable": true,
+          "foreground_pixels": 17247,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 10807,
+          "normalized_center_xy": [
+            0.5222418050800407,
+            0.5338665766401407
+          ]
+        },
+        {
+          "name": "PUPIL",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            414,
+            1440,
+            716
+          ],
+          "green_background_fraction": 0.9918654059640929,
+          "chroma_analyzable": true,
+          "foreground_pixels": 850,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 522,
+          "normalized_center_xy": [
+            0.519044839559387,
+            0.3874595905172414
+          ]
+        },
+        {
+          "name": "HIGHLIGHTS",
+          "nominal_payload_crop_xyxy": [
+            8,
+            776,
+            354,
+            1078
+          ],
+          "green_background_fraction": 0.9690119817785093,
+          "chroma_analyzable": true,
+          "foreground_pixels": 3238,
+          "components_ge3_4connected": 2,
+          "resized_foreground_pixels": 2031,
+          "normalized_center_xy": [
+            0.5318327640324964,
+            0.6448678298867553
+          ]
+        },
+        {
+          "name": "LID",
+          "nominal_payload_crop_xyxy": [
+            370,
+            776,
+            716,
+            1078
+          ],
+          "green_background_fraction": 0.9809650499559774,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1987,
+          "components_ge3_4connected": 3,
+          "resized_foreground_pixels": 1233,
+          "normalized_center_xy": [
+            0.5132014142335767,
+            0.42206825324412
+          ]
+        },
+        {
+          "name": "LASH",
+          "nominal_payload_crop_xyxy": [
+            732,
+            776,
+            1078,
+            1078
+          ],
+          "green_background_fraction": 0.941287371282012,
+          "chroma_analyzable": true,
+          "foreground_pixels": 6135,
+          "components_ge3_4connected": 3,
+          "resized_foreground_pixels": 3846,
+          "normalized_center_xy": [
+            0.43942976469058764,
+            0.4110155031201248
+          ]
+        },
+        {
+          "name": "BROW",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            776,
+            1440,
+            1078
+          ],
+          "green_background_fraction": 0.9896164299659304,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1085,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 683,
+          "normalized_center_xy": [
+            0.450402635431918,
+            0.3181734992679356
+          ]
+        }
+      ],
+      "all12_chroma_analyzable": true,
+      "mask_proxy_containment": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 0.842911877394636,
+          "center_offset_norm": 0.14644188667908878,
+          "intersection_pixels_256": 440
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.11141483166951675,
+          "intersection_pixels_256": 2031
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.997686684556306,
+          "center_offset_norm": 0.016449944511111942,
+          "intersection_pixels_256": 10782
+        }
+      },
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": false,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      },
+      "scope": "Nominal equal-grid payload coordinates only; semantics/layout must be independently verified before interpreting as actual part masks."
+    },
+    {
+      "role": "willow",
+      "arm": "B3",
+      "sha256": "48831b603a388de9ab4596d3cea783895a263e85f43684d9c51c5bfb08611708",
+      "actual_size": [
+        1448,
+        1086
+      ],
+      "tiles": [
+        {
+          "name": "FLAT FACE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            52,
+            354,
+            354
+          ],
+          "green_background_fraction": 0.438349347318455,
+          "chroma_analyzable": true,
+          "foreground_pixels": 58688,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 36820,
+          "normalized_center_xy": [
+            0.49580826062601846,
+            0.4955001739883216
+          ]
+        },
+        {
+          "name": "FRONT GUIDE",
+          "nominal_payload_crop_xyxy": [
+            370,
+            52,
+            716,
+            354
+          ],
+          "green_background_fraction": 0.9129789840370555,
+          "chroma_analyzable": true,
+          "foreground_pixels": 9087,
+          "components_ge3_4connected": 31,
+          "resized_foreground_pixels": 5688,
+          "normalized_center_xy": [
+            0.5001201817422645,
+            0.544081289556962
+          ]
+        },
+        {
+          "name": "SIDE GUIDE",
+          "nominal_payload_crop_xyxy": [
+            732,
+            52,
+            1078,
+            354
+          ],
+          "green_background_fraction": 0.4746296367186005,
+          "chroma_analyzable": true,
+          "foreground_pixels": 54897,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 34441,
+          "normalized_center_xy": [
+            0.499640916712639,
+            0.49158887662959844
+          ]
+        },
+        {
+          "name": "VISIBLE EYE",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            52,
+            1440,
+            354
+          ],
+          "green_background_fraction": 0.7877923668797612,
+          "chroma_analyzable": true,
+          "foreground_pixels": 22172,
+          "components_ge3_4connected": 3,
+          "resized_foreground_pixels": 13888,
+          "normalized_center_xy": [
+            0.48216817126296085,
+            0.5854624383460542
+          ]
+        },
+        {
+          "name": "COMPLETE EYE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            414,
+            354,
+            716
+          ],
+          "green_background_fraction": 0.737329173525246,
+          "chroma_analyzable": true,
+          "foreground_pixels": 27447,
+          "components_ge3_4connected": 14,
+          "resized_foreground_pixels": 17218,
+          "normalized_center_xy": [
+            0.4989402895951911,
+            0.5409192051922407
+          ]
+        },
+        {
+          "name": "SCLERA",
+          "nominal_payload_crop_xyxy": [
+            370,
+            414,
+            716,
+            716
+          ],
+          "green_background_fraction": 0.7363147417984152,
+          "chroma_analyzable": true,
+          "foreground_pixels": 27553,
+          "components_ge3_4connected": 8,
+          "resized_foreground_pixels": 17298,
+          "normalized_center_xy": [
+            0.49935708788588273,
+            0.5473225770320268
+          ]
+        },
+        {
+          "name": "IRIS",
+          "nominal_payload_crop_xyxy": [
+            732,
+            414,
+            1078,
+            716
+          ],
+          "green_background_fraction": 0.8379206063622096,
+          "chroma_analyzable": true,
+          "foreground_pixels": 16936,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 10608,
+          "normalized_center_xy": [
+            0.5018982578007164,
+            0.5565769201310332
+          ]
+        },
+        {
+          "name": "PUPIL",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            414,
+            1440,
+            716
+          ],
+          "green_background_fraction": 0.987989511158749,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1255,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 782,
+          "normalized_center_xy": [
+            0.5028722426470589,
+            0.3756443813938619
+          ]
+        },
+        {
+          "name": "HIGHLIGHTS",
+          "nominal_payload_crop_xyxy": [
+            8,
+            776,
+            354,
+            1078
+          ],
+          "green_background_fraction": 0.976457527849022,
+          "chroma_analyzable": true,
+          "foreground_pixels": 2460,
+          "components_ge3_4connected": 2,
+          "resized_foreground_pixels": 1538,
+          "normalized_center_xy": [
+            0.5024966474317295,
+            0.6549775479518856
+          ]
+        },
+        {
+          "name": "LID",
+          "nominal_payload_crop_xyxy": [
+            370,
+            776,
+            716,
+            1078
+          ],
+          "green_background_fraction": 0.9861041993645446,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1451,
+          "components_ge3_4connected": 2,
+          "resized_foreground_pixels": 925,
+          "normalized_center_xy": [
+            0.5266216216216216,
+            0.45769003378378376
+          ]
+        },
+        {
+          "name": "LASH",
+          "nominal_payload_crop_xyxy": [
+            732,
+            776,
+            1078,
+            1078
+          ],
+          "green_background_fraction": 0.9412395207288596,
+          "chroma_analyzable": true,
+          "foreground_pixels": 6140,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 3871,
+          "normalized_center_xy": [
+            0.43802069878584343,
+            0.44235884622836474
+          ]
+        },
+        {
+          "name": "BROW",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            776,
+            1440,
+            1078
+          ],
+          "green_background_fraction": 0.9856448340542817,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1500,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 944,
+          "normalized_center_xy": [
+            0.4912812831038136,
+            0.2913508011122881
+          ]
+        }
+      ],
+      "all12_chroma_analyzable": true,
+      "mask_proxy_containment": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 0.7621483375959079,
+          "center_offset_norm": 0.18093516026565676,
+          "intersection_pixels_256": 596
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.09840244725456987,
+          "intersection_pixels_256": 1538
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.9809577677224736,
+          "center_offset_norm": 0.00959689589034826,
+          "intersection_pixels_256": 10406
+        }
+      },
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": false,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      },
+      "scope": "Nominal equal-grid payload coordinates only; semantics/layout must be independently verified before interpreting as actual part masks."
+    },
+    {
+      "role": "manju",
+      "arm": "A",
+      "sha256": "988e34fae980d54887b1de474964a106d703053df503d58c825270663357fc5a",
+      "actual_size": [
+        1448,
+        1086
+      ],
+      "tiles": [
+        {
+          "name": "FLAT FACE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            52,
+            354,
+            354
+          ],
+          "green_background_fraction": 0.43248286950197146,
+          "chroma_analyzable": true,
+          "foreground_pixels": 59301,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 37183,
+          "normalized_center_xy": [
+            0.49890911169082647,
+            0.4835355076580696
+          ]
+        },
+        {
+          "name": "FRONT GUIDE",
+          "nominal_payload_crop_xyxy": [
+            370,
+            52,
+            716,
+            354
+          ],
+          "green_background_fraction": 0.9376220189105386,
+          "chroma_analyzable": true,
+          "foreground_pixels": 6514,
+          "components_ge3_4connected": 19,
+          "resized_foreground_pixels": 4001,
+          "normalized_center_xy": [
+            0.5040341477130718,
+            0.5462882326293427
+          ]
+        },
+        {
+          "name": "SIDE GUIDE",
+          "nominal_payload_crop_xyxy": [
+            732,
+            52,
+            1078,
+            354
+          ],
+          "green_background_fraction": 0.9579680741109368,
+          "chroma_analyzable": true,
+          "foreground_pixels": 4392,
+          "components_ge3_4connected": 11,
+          "resized_foreground_pixels": 2725,
+          "normalized_center_xy": [
+            0.4478254013761468,
+            0.5270943233944955
+          ]
+        },
+        {
+          "name": "VISIBLE EYE",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            52,
+            1440,
+            354
+          ],
+          "green_background_fraction": 0.7700302415495923,
+          "chroma_analyzable": true,
+          "foreground_pixels": 24030,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 15106,
+          "normalized_center_xy": [
+            0.48793267162054815,
+            0.5880964620846021
+          ]
+        },
+        {
+          "name": "COMPLETE EYE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            414,
+            354,
+            716
+          ],
+          "green_background_fraction": 0.75200015312177,
+          "chroma_analyzable": true,
+          "foreground_pixels": 25914,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 16253,
+          "normalized_center_xy": [
+            0.5019063788223712,
+            0.5207185308096967
+          ]
+        },
+        {
+          "name": "SCLERA",
+          "nominal_payload_crop_xyxy": [
+            370,
+            414,
+            716,
+            716
+          ],
+          "green_background_fraction": 0.7514929372583548,
+          "chroma_analyzable": true,
+          "foreground_pixels": 25967,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 16277,
+          "normalized_center_xy": [
+            0.501726218360263,
+            0.5223825221170978
+          ]
+        },
+        {
+          "name": "IRIS",
+          "nominal_payload_crop_xyxy": [
+            732,
+            414,
+            1078,
+            716
+          ],
+          "green_background_fraction": 0.8595299161658309,
+          "chroma_analyzable": true,
+          "foreground_pixels": 14678,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 9200,
+          "normalized_center_xy": [
+            0.5053150475543479,
+            0.51603515625
+          ]
+        },
+        {
+          "name": "PUPIL",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            414,
+            1440,
+            716
+          ],
+          "green_background_fraction": 0.9930712399035333,
+          "chroma_analyzable": true,
+          "foreground_pixels": 724,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 445,
+          "normalized_center_xy": [
+            0.49683988764044945,
+            0.48280372191011234
+          ]
+        },
+        {
+          "name": "HIGHLIGHTS",
+          "nominal_payload_crop_xyxy": [
+            8,
+            776,
+            354,
+            1078
+          ],
+          "green_background_fraction": 0.9910136661179804,
+          "chroma_analyzable": true,
+          "foreground_pixels": 939,
+          "components_ge3_4connected": 2,
+          "resized_foreground_pixels": 592,
+          "normalized_center_xy": [
+            0.46465899493243246,
+            0.6393976984797297
+          ]
+        },
+        {
+          "name": "LID",
+          "nominal_payload_crop_xyxy": [
+            370,
+            776,
+            716,
+            1078
+          ],
+          "green_background_fraction": 0.9772709872526126,
+          "chroma_analyzable": true,
+          "foreground_pixels": 2374,
+          "components_ge3_4connected": 3,
+          "resized_foreground_pixels": 1469,
+          "normalized_center_xy": [
+            0.48645975153165416,
+            0.4033382615724983
+          ]
+        },
+        {
+          "name": "LASH",
+          "nominal_payload_crop_xyxy": [
+            732,
+            776,
+            1078,
+            1078
+          ],
+          "green_background_fraction": 0.9434980668376527,
+          "chroma_analyzable": true,
+          "foreground_pixels": 5904,
+          "components_ge3_4connected": 5,
+          "resized_foreground_pixels": 3694,
+          "normalized_center_xy": [
+            0.5383191069978344,
+            0.40671105170546834
+          ]
+        },
+        {
+          "name": "BROW",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            776,
+            1440,
+            1078
+          ],
+          "green_background_fraction": 0.9816158174788501,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1921,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 1187,
+          "normalized_center_xy": [
+            0.4279861257371525,
+            0.1783283751053075
+          ]
+        }
+      ],
+      "all12_chroma_analyzable": true,
+      "mask_proxy_containment": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.03429513907031743,
+          "intersection_pixels_256": 445
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.12988930456422426,
+          "intersection_pixels_256": 592
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.998804347826087,
+          "center_offset_norm": 0.007291690368845519,
+          "intersection_pixels_256": 9189
+        }
+      },
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": true,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      },
+      "scope": "Nominal equal-grid payload coordinates only; semantics/layout must be independently verified before interpreting as actual part masks."
+    },
+    {
+      "role": "manju",
+      "arm": "B3",
+      "sha256": "506d3dcbb1efe8d435e1ac29cbce36cf55d273c59b61601d41e206eb28f2f38a",
+      "actual_size": [
+        1448,
+        1086
+      ],
+      "tiles": [
+        {
+          "name": "FLAT FACE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            52,
+            354,
+            354
+          ],
+          "green_background_fraction": 0.41017494162232515,
+          "chroma_analyzable": true,
+          "foreground_pixels": 61632,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 38629,
+          "normalized_center_xy": [
+            0.49965345417303064,
+            0.5013580713324186
+          ]
+        },
+        {
+          "name": "FRONT GUIDE",
+          "nominal_payload_crop_xyxy": [
+            370,
+            52,
+            716,
+            354
+          ],
+          "green_background_fraction": 0.9213336906174635,
+          "chroma_analyzable": true,
+          "foreground_pixels": 8220,
+          "components_ge3_4connected": 49,
+          "resized_foreground_pixels": 5103,
+          "normalized_center_xy": [
+            0.49974662575935724,
+            0.5693870333627278
+          ]
+        },
+        {
+          "name": "SIDE GUIDE",
+          "nominal_payload_crop_xyxy": [
+            732,
+            52,
+            1078,
+            354
+          ],
+          "green_background_fraction": 0.9466370631244497,
+          "chroma_analyzable": true,
+          "foreground_pixels": 5576,
+          "components_ge3_4connected": 13,
+          "resized_foreground_pixels": 3493,
+          "normalized_center_xy": [
+            0.4439615838820498,
+            0.5478132604494703
+          ]
+        },
+        {
+          "name": "VISIBLE EYE",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            52,
+            1440,
+            354
+          ],
+          "green_background_fraction": 0.7470811162577039,
+          "chroma_analyzable": true,
+          "foreground_pixels": 26428,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 16583,
+          "normalized_center_xy": [
+            0.4831390298046192,
+            0.6093733510975095
+          ]
+        },
+        {
+          "name": "COMPLETE EYE",
+          "nominal_payload_crop_xyxy": [
+            8,
+            414,
+            354,
+            716
+          ],
+          "green_background_fraction": 0.7282662787581824,
+          "chroma_analyzable": true,
+          "foreground_pixels": 28394,
+          "components_ge3_4connected": 12,
+          "resized_foreground_pixels": 17883,
+          "normalized_center_xy": [
+            0.5024986631857071,
+            0.48925633807247104
+          ]
+        },
+        {
+          "name": "SCLERA",
+          "nominal_payload_crop_xyxy": [
+            370,
+            414,
+            716,
+            716
+          ],
+          "green_background_fraction": 0.7430520996822724,
+          "chroma_analyzable": true,
+          "foreground_pixels": 26849,
+          "components_ge3_4connected": 7,
+          "resized_foreground_pixels": 16848,
+          "normalized_center_xy": [
+            0.5035556891025641,
+            0.5127300903668092
+          ]
+        },
+        {
+          "name": "IRIS",
+          "nominal_payload_crop_xyxy": [
+            732,
+            414,
+            1078,
+            716
+          ],
+          "green_background_fraction": 0.8451460398882211,
+          "chroma_analyzable": true,
+          "foreground_pixels": 16181,
+          "components_ge3_4connected": 5,
+          "resized_foreground_pixels": 10144,
+          "normalized_center_xy": [
+            0.5185685503746057,
+            0.5151767670544164
+          ]
+        },
+        {
+          "name": "PUPIL",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            414,
+            1440,
+            716
+          ],
+          "green_background_fraction": 0.9738448876469012,
+          "chroma_analyzable": true,
+          "foreground_pixels": 2733,
+          "components_ge3_4connected": 6,
+          "resized_foreground_pixels": 1721,
+          "normalized_center_xy": [
+            0.5134800806217316,
+            0.27243653762347475
+          ]
+        },
+        {
+          "name": "HIGHLIGHTS",
+          "nominal_payload_crop_xyxy": [
+            8,
+            776,
+            354,
+            1078
+          ],
+          "green_background_fraction": 0.9864678635685028,
+          "chroma_analyzable": true,
+          "foreground_pixels": 1414,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 888,
+          "normalized_center_xy": [
+            0.6123882671734234,
+            0.6314004434121622
+          ]
+        },
+        {
+          "name": "LID",
+          "nominal_payload_crop_xyxy": [
+            370,
+            776,
+            716,
+            1078
+          ],
+          "green_background_fraction": 0.9737109060980745,
+          "chroma_analyzable": true,
+          "foreground_pixels": 2747,
+          "components_ge3_4connected": 3,
+          "resized_foreground_pixels": 1736,
+          "normalized_center_xy": [
+            0.5183859266993087,
+            0.3962503600230415
+          ]
+        },
+        {
+          "name": "LASH",
+          "nominal_payload_crop_xyxy": [
+            732,
+            776,
+            1078,
+            1078
+          ],
+          "green_background_fraction": 0.9347222753895035,
+          "chroma_analyzable": true,
+          "foreground_pixels": 6821,
+          "components_ge3_4connected": 4,
+          "resized_foreground_pixels": 4278,
+          "normalized_center_xy": [
+            0.42758188697989713,
+            0.3797892195535297
+          ]
+        },
+        {
+          "name": "BROW",
+          "nominal_payload_crop_xyxy": [
+            1094,
+            776,
+            1440,
+            1078
+          ],
+          "green_background_fraction": 0.971442789878651,
+          "chroma_analyzable": true,
+          "foreground_pixels": 2984,
+          "components_ge3_4connected": 1,
+          "resized_foreground_pixels": 1883,
+          "normalized_center_xy": [
+            0.49530752124269783,
+            0.15460701009028147
+          ]
+        }
+      ],
+      "all12_chroma_analyzable": true,
+      "mask_proxy_containment": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 0.6531086577571179,
+          "center_offset_norm": 0.24279355738695396,
+          "intersection_pixels_256": 1124
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.14936559913956224,
+          "intersection_pixels_256": 888
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.9656940063091483,
+          "center_offset_norm": 0.015210924705199459,
+          "intersection_pixels_256": 9796
+        }
+      },
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": false,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      },
+      "scope": "Nominal equal-grid payload coordinates only; semantics/layout must be independently verified before interpreting as actual part masks."
+    }
+  ]
+}

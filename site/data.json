@@ -1439,12 +1439,12 @@
             "en": "Staged part extraction",
             "zh": "分阶段语义拆分"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Flat color and guides, complete occluded parts, then isolate components.",
-            "zh": "平色与结构线、补全遮挡、分离部件。"
+            "en": "One vs three calls on the same anchors: contradictions 5→6; staged extraction 2/4 rejected.",
+            "zh": "相同参考图，单次对比分三次生成：矛盾 5→6，分阶段拆分 2/4 未通过。"
           },
-          "link": "researches/Q5/e5/README.md"
+          "link": "researches/Q5/e5/experiment.ipynb"
         }
       ]
     },
@@ -2312,6 +2312,18 @@
       "caption": {
         "en": "Matched original hair and fixed low target: equal texture budget, native attributes and actual held consumer views. Absolute visual gains are tiny.",
         "zh": "真实原生发型与固定低模：同等纹理预算，保持原生属性，并实测留出视图。绝对视觉改善很小。"
+      }
+    },
+    {
+      "id": "q5-staged-reference",
+      "qid": "Q5/e5",
+      "title": {
+        "en": "Actual one-shot and staged part references",
+        "zh": "真实一次生成与分阶段部件参考"
+      },
+      "caption": {
+        "en": "Eight obtained outputs, same Willow/Manju anchors. One visible-side improvement trades off other errors; raw title leakage affects nominal masks.",
+        "zh": "实际获得八张图，使用相同 Willow、Manju 原图。局部眼侧改善伴随其他误差，标题字干扰原始掩膜。"
       }
     }
   ],

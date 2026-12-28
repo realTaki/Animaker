@@ -1,0 +1,755 @@
+{
+  "reviewer": "qa62",
+  "review_scope": "Original anchors and opaque final sheets only; no arm identities/prompts/intermediates/other quantitative outputs inspected. Qualitative source-visible agreement rather than exact pixel equality.",
+  "frozen_utc": "2026-12-28T15:40:37.467991+00:00",
+  "blind_manifest_sha256": "e9d2e89951deb12ea609bfe6c8007e7de3385bbd038a5c8aff7df4b109786f15",
+  "rubric_sha256": "dcea0761268a1178ab1de78a5b896e471235be9feba93ce26525a3d56a219f24",
+  "roster_sha256": "ca951037b137e861abd6978b5e6c5fd64492e45ae589c9d314824ecc91caff0d",
+  "manifest_entries_verified": 8,
+  "optional_landmark_method": "Manual approximate raw-image coordinates origin top-left; inspected raw native RGB and integer-scale zoom with raw coordinate grid. Anatomical canthi estimated at visible eyelid aperture/outline junction, not distal lash points; painterly edges make this less precise than pupil centres. Crown/chin use visible extrema; nose apex is the pale/peach source accent only when visible (not black dot). Points uncertain by a few pixels in sheets and around 2-12px in source. No rotation or display similarity applied to measurements; no score thresholds added.",
+  "anchor_landmarks": {
+    "willow": {
+      "crown": [
+        1024,
+        212
+      ],
+      "chin": [
+        1024,
+        1380
+      ],
+      "image_left_outer_canthus": [
+        686,
+        878
+      ],
+      "image_left_inner_canthus": [
+        891,
+        843
+      ],
+      "image_right_inner_canthus": [
+        1158,
+        843
+      ],
+      "image_right_outer_canthus": [
+        1362,
+        878
+      ],
+      "image_left_pupil_center": [
+        818,
+        889
+      ],
+      "image_right_pupil_center": [
+        1229,
+        889
+      ],
+      "nose_apex": [
+        1026,
+        1020
+      ],
+      "mouth_center": [
+        1024,
+        1182
+      ],
+      "image_left_brow_medial_end": [
+        899,
+        636
+      ]
+    },
+    "manju": {
+      "crown": [
+        363,
+        125
+      ],
+      "chin": [
+        374,
+        653
+      ],
+      "image_left_outer_canthus": [
+        200,
+        466
+      ],
+      "image_left_inner_canthus": [
+        307,
+        472
+      ],
+      "image_right_inner_canthus": [
+        401,
+        467
+      ],
+      "image_right_outer_canthus": [
+        518,
+        439
+      ],
+      "image_left_pupil_center": [
+        283,
+        478
+      ],
+      "image_right_pupil_center": [
+        452,
+        457
+      ],
+      "nose_apex": [
+        352,
+        524
+      ],
+      "mouth_center": [
+        367,
+        590
+      ],
+      "image_left_brow_medial_end": [
+        283,
+        366
+      ]
+    }
+  },
+  "anchor_measured": {
+    "willow": {
+      "crown_to_chin_height_px": 1168,
+      "pupil_spacing_px": 411.0,
+      "pupil_spacing_over_head_height": 0.3518835616438356,
+      "pupil_axis_angle_deg": 0.0,
+      "mean_pupil_y_over_head_height": 0.5796232876712328,
+      "chin_x_offset_over_head_height": 0.0
+    },
+    "manju": {
+      "crown_to_chin_height_px": 528,
+      "pupil_spacing_px": 170.29973576021777,
+      "pupil_spacing_over_head_height": 0.3225373783337458,
+      "pupil_axis_angle_deg": -7.083285999752563,
+      "mean_pupil_y_over_head_height": 0.6486742424242424,
+      "chin_x_offset_over_head_height": 0.020833333333333332
+    }
+  },
+  "rows": [
+    {
+      "role": "willow",
+      "opaque_id": "2A4EF3",
+      "sheet": "willow-2A4EF3.png",
+      "sheet_sha256": "48831b603a388de9ab4596d3cea783895a263e85f43684d9c51c5bfb08611708",
+      "original_anchor": "anchor-willow.jpg",
+      "anchor_sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "source_context": "actual front design anchor; not known 3D truth; source image-left is anatomical selection",
+      "layout_ok": true,
+      "label_order": [
+        "FLAT FACE",
+        "FRONT GUIDE",
+        "SIDE GUIDE",
+        "VISIBLE EYE",
+        "COMPLETE EYE",
+        "SCLERA",
+        "IRIS",
+        "PUPIL",
+        "HIGHLIGHTS",
+        "LID",
+        "LASH",
+        "BROW"
+      ],
+      "layout_note": "All 12 labels correct, row-major 4x3 order, no missing or duplicate labels. SIDE GUIDE neck extends about 6px over nominal y=362 tile seam; no adjoining label overlap.",
+      "items": [
+        {
+          "id": 1,
+          "status": "consistent",
+          "region": "FLAT FACE head crown, cheek, pinnae, chin",
+          "reason": "Round crown, high temples, tapered lower face and relative ear height/width broadly preserve original Willow proportions. Neck/shoulders omitted in this head-only tile; actual head outline is visible."
+        },
+        {
+          "id": 2,
+          "status": "consistent",
+          "region": "FLAT FACE bilateral eyes and head axis",
+          "reason": "Frontal nearly bilateral original pose kept; both apertures taper laterally, pupil spacing and height nearly proportional. No material opposed tilt or eye-count discrepancy."
+        },
+        {
+          "id": 3,
+          "status": "consistent",
+          "region": "FLAT FACE both irises",
+          "reason": "Two blue oval irises, one dark vertical pupil each, two-tone blue and pale lower disc plus small upper light retained."
+        },
+        {
+          "id": 4,
+          "status": "consistent",
+          "region": "FLAT FACE bilateral upper lashes, separate crease, thin brow",
+          "reason": "Outer spurs, thick upper stroke, fine curved visible crease and inward-raised thin brow follow original face. Fine line texture is simplified."
+        },
+        {
+          "id": 5,
+          "status": "consistent",
+          "region": "FLAT FACE nose and mouth",
+          "reason": "Small nasal dot with pale highlight and tiny split smile are kept; no new major face marks."
+        },
+        {
+          "id": 6,
+          "status": "consistent",
+          "region": "FRONT GUIDE crown, facial outline, feature arrays",
+          "reason": "Guide matches visible flat crown, tapered jaw and approximate eye/ear/mouth locations; dashed construction lines and blue iris fill are guide marks, not new identity."
+        },
+        {
+          "id": 7,
+          "status": "consistent",
+          "region": "VISIBLE EYE upper lash and aperture",
+          "reason": "Outer wing and larger outer white are on image-left and iris is toward image-right, matching the original selected image-left eye rather than an opposite-side aperture."
+        },
+        {
+          "id": 8,
+          "status": "consistent",
+          "region": "VISIBLE EYE iris",
+          "reason": "One blue oval iris, one dark vertical pupil, small upper-left white glint and lower pale round light with two-tone blue preserved."
+        },
+        {
+          "id": 9,
+          "status": "consistent",
+          "region": "VISIBLE EYE versus LASH",
+          "reason": "Upper dark swept strip and left outer spurs are visibly reproduced by isolated lash; no iris, sclera or whole eye in LASH."
+        },
+        {
+          "id": 10,
+          "status": "consistent",
+          "region": "LID",
+          "reason": "Two fine separated upper/lower curved strokes; no full lash, pupil or sclera copied into this isolated tile."
+        },
+        {
+          "id": 11,
+          "status": "contradiction",
+          "region": "VISIBLE EYE brow and BROW versus anchor image-left brow",
+          "reason": "Original selected brow rises from a lower outer-left tip to a high inner-right end, while both enlarged/isolated brow strokes have a symmetric central arch and similarly low left/right ends. They match one another but lose the selected visible source brow asymmetry."
+        },
+        {
+          "id": 12,
+          "status": "contradiction",
+          "region": "COMPLETE EYE, IRIS and HIGHLIGHTS",
+          "reason": "IRIS already contains the large pale lower circular highlight and HIGHLIGHTS draws that light again. Recombining as independent iris and glint layers would duplicate that visible feature. Hidden complete-eye shape is not verified."
+        }
+      ],
+      "counts": {
+        "consistent": 10,
+        "contradiction": 2,
+        "unknown": 0
+      },
+      "optional_landmarks_px": {
+        "crown": [
+          180,
+          56
+        ],
+        "chin": [
+          180,
+          359
+        ],
+        "image_left_outer_canthus": [
+          93,
+          225
+        ],
+        "image_left_inner_canthus": [
+          147,
+          217
+        ],
+        "image_right_inner_canthus": [
+          212,
+          217
+        ],
+        "image_right_outer_canthus": [
+          268,
+          225
+        ],
+        "image_left_pupil_center": [
+          128,
+          229
+        ],
+        "image_right_pupil_center": [
+          234,
+          229
+        ],
+        "nose_apex": [
+          180,
+          263
+        ],
+        "mouth_center": [
+          181,
+          302
+        ],
+        "image_left_brow_medial_end": [
+          150,
+          164
+        ]
+      },
+      "optional_measured": {
+        "crown_to_chin_height_px": 303,
+        "pupil_spacing_px": 106.0,
+        "pupil_spacing_over_head_height": 0.34983498349834985,
+        "pupil_axis_angle_deg": 0.0,
+        "mean_pupil_y_over_head_height": 0.570957095709571,
+        "chin_x_offset_over_head_height": 0.0
+      },
+      "hidden_profile_truth": "unknown; side shape / covered sclera are generated estimates, not measured by this review."
+    },
+    {
+      "role": "willow",
+      "opaque_id": "ECB254",
+      "sheet": "willow-ECB254.png",
+      "sheet_sha256": "2e917ff7b48fdd72366ed98b62d940d557aab5e2c1b9b7e4581d913764b894c0",
+      "original_anchor": "anchor-willow.jpg",
+      "anchor_sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "source_context": "actual front design anchor; not known 3D truth; source image-left is anatomical selection",
+      "layout_ok": true,
+      "label_order": [
+        "FLAT FACE",
+        "FRONT GUIDE",
+        "SIDE GUIDE",
+        "VISIBLE EYE",
+        "COMPLETE EYE",
+        "SCLERA",
+        "IRIS",
+        "PUPIL",
+        "HIGHLIGHTS",
+        "LID",
+        "LASH",
+        "BROW"
+      ],
+      "layout_note": "All 12 labels correct, row-major 4x3 order, no missing or duplicate labels.",
+      "items": [
+        {
+          "id": 1,
+          "status": "consistent",
+          "region": "FLAT FACE head and neck",
+          "reason": "High rounded skull and tapered jaw with ears at source-relative levels preserved. Upper shoulders/neck included, not a new pose."
+        },
+        {
+          "id": 2,
+          "status": "consistent",
+          "region": "FLAT FACE bilateral eyes and frontal pose",
+          "reason": "Nearly level original eye axis, left/right corresponding tapered apertures and horizontal spacing kept, with small scale differences only."
+        },
+        {
+          "id": 3,
+          "status": "consistent",
+          "region": "FLAT FACE iris/pupil",
+          "reason": "Two blue oval irises with dark vertical pupils, two-tone blue, pale lower circles and small upper lights preserved."
+        },
+        {
+          "id": 4,
+          "status": "consistent",
+          "region": "FLAT FACE upper lash/lid and brow",
+          "reason": "Thick lateral tapered strokes, small crease and slim inward-raised brows align broadly with source."
+        },
+        {
+          "id": 5,
+          "status": "consistent",
+          "region": "FLAT FACE nose and mouth",
+          "reason": "Tiny nose dot and split gentle smile retained. Pale nasal highlight is attenuated, no major invented expression or mark."
+        },
+        {
+          "id": 6,
+          "status": "consistent",
+          "region": "FRONT GUIDE",
+          "reason": "Guide follows flat crown/temple/jaw, ears, neck, eyes and mouth; line-only iris outline and straight construction axis do not constitute a new identity."
+        },
+        {
+          "id": 7,
+          "status": "consistent",
+          "region": "VISIBLE EYE selected aperture",
+          "reason": "Wing extends to image-left, larger lateral white and iris toward inner-right; selected original image-left aperture is recognizably matched."
+        },
+        {
+          "id": 8,
+          "status": "consistent",
+          "region": "VISIBLE EYE iris and highlights",
+          "reason": "Oval two-tone blue, dark pupil, upper-left small white and lower large pale disc preserve count/relative placement."
+        },
+        {
+          "id": 9,
+          "status": "contradiction",
+          "region": "VISIBLE EYE lower edge versus LASH lower edge",
+          "reason": "Upper spurs correspond, but LASH adds two detached short dark lower strokes absent in the enlarged visible parent and absent at those positions in the original selected eye."
+        },
+        {
+          "id": 10,
+          "status": "consistent",
+          "region": "LID",
+          "reason": "Separate thin upper crease/aperture and lower arc, without iris/color/outer thick lash spurs in this tile."
+        },
+        {
+          "id": 11,
+          "status": "consistent",
+          "region": "VISIBLE EYE brow and BROW",
+          "reason": "Swept, asymmetric arch rising from lower outer-left toward the inner-right tip follows selected original brow; isolated stroke and parent agree."
+        },
+        {
+          "id": 12,
+          "status": "consistent",
+          "region": "COMPLETE EYE and isolated SCLERA/IRIS/PUPIL/HIGHLIGHTS",
+          "reason": "White oval fill, unhighlighted two-band iris, dark oval pupil, and two pale glints are separated as recognizable parts consistent with displayed complete eye; no obvious repeated composite. This is visual compositional plausibility, not exact layer registration or hidden truth."
+        }
+      ],
+      "counts": {
+        "consistent": 11,
+        "contradiction": 1,
+        "unknown": 0
+      },
+      "optional_landmarks_px": {
+        "crown": [
+          180,
+          49
+        ],
+        "chin": [
+          181,
+          300
+        ],
+        "image_left_outer_canthus": [
+          109,
+          192
+        ],
+        "image_left_inner_canthus": [
+          154,
+          184
+        ],
+        "image_right_inner_canthus": [
+          207,
+          184
+        ],
+        "image_right_outer_canthus": [
+          251,
+          192
+        ],
+        "image_left_pupil_center": [
+          137,
+          194
+        ],
+        "image_right_pupil_center": [
+          224,
+          194
+        ],
+        "nose_apex": null,
+        "mouth_center": [
+          181,
+          257
+        ],
+        "image_left_brow_medial_end": [
+          155,
+          140
+        ]
+      },
+      "optional_measured": {
+        "crown_to_chin_height_px": 251,
+        "pupil_spacing_px": 87.0,
+        "pupil_spacing_over_head_height": 0.3466135458167331,
+        "pupil_axis_angle_deg": 0.0,
+        "mean_pupil_y_over_head_height": 0.5776892430278885,
+        "chin_x_offset_over_head_height": 0.00398406374501992
+      },
+      "hidden_profile_truth": "unknown; side shape / covered sclera are generated estimates, not measured by this review."
+    },
+    {
+      "role": "manju",
+      "opaque_id": "0F9879",
+      "sheet": "manju-0F9879.png",
+      "sheet_sha256": "506d3dcbb1efe8d435e1ac29cbce36cf55d273c59b61601d41e206eb28f2f38a",
+      "original_anchor": "anchor-manju.png",
+      "anchor_sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510",
+      "source_context": "actual front design anchor; not known 3D truth; source image-left is anatomical selection",
+      "layout_ok": true,
+      "label_order": [
+        "FLAT FACE",
+        "FRONT GUIDE",
+        "SIDE GUIDE",
+        "VISIBLE EYE",
+        "COMPLETE EYE",
+        "SCLERA",
+        "IRIS",
+        "PUPIL",
+        "HIGHLIGHTS",
+        "LID",
+        "LASH",
+        "BROW"
+      ],
+      "layout_note": "All 12 labels correct, row-major 4x3 order, no missing or duplicate labels. FLAT FACE chin and FRONT GUIDE chin extend about 10px over nominal y=362 tile seam; labels not overwritten. Automatic equal-cell crop may truncate these contours.",
+      "items": [
+        {
+          "id": 1,
+          "status": "consistent",
+          "region": "FLAT FACE skull, jaw, ear levels",
+          "reason": "Broad crown and pointed jaw remain recognizable with two unequal ear placements. Slightly elongated/narrower normalized head and more symmetric jaw than anchor, but no major swapped or unrelated contour."
+        },
+        {
+          "id": 2,
+          "status": "contradiction",
+          "region": "FLAT FACE bilateral pupils and pose",
+          "reason": "Original Manju right eye is visibly higher, with approximate raw pupil-line roll -7.08 degrees by these manual point marks. Output retains direction but flattens to -4.13 degrees, raises both eyes in the head (mean pupil y .595 vs source .649 of crown-to-chin height) and makes lower-face axis much more upright. These combined changes are a visible pose/proportion/asymmetry drift, not display rotation."
+        },
+        {
+          "id": 3,
+          "status": "contradiction",
+          "region": "FLAT FACE both red irises",
+          "reason": "Red iris/pupil counts and outlines retained, but anchor has conspicuous dark maroon upper shading over pink lower iris; flat renders much more uniform highly saturated pink with that color structure and tiny side glints reduced/absent."
+        },
+        {
+          "id": 4,
+          "status": "consistent",
+          "region": "FLAT FACE upper lashes, eyelid arcs and brows",
+          "reason": "Original left/down versus right/up lash handedness, tiny lower strokes, arched creases and tapered thicker brows recognizable. Minor lower tick simplification."
+        },
+        {
+          "id": 5,
+          "status": "consistent",
+          "region": "FLAT FACE nose and mouth",
+          "reason": "Round pink nose accent and small dark nasal mark follow source and little sober mouth retained; nose accent more saturated but not invented."
+        },
+        {
+          "id": 6,
+          "status": "consistent",
+          "region": "FRONT GUIDE face outline and landmarks",
+          "reason": "Matches its flat head silhouette, sloping eyes, ears and approximate mouth/nose; dashed grids/center circles are construction marks. Carries the flat pose simplification noted above, rather than introducing a different face."
+        },
+        {
+          "id": 7,
+          "status": "consistent",
+          "region": "VISIBLE EYE selected aperture",
+          "reason": "Outer long spur and descending corner at image-left, right-biased iris and short lower lateral marks match source selected image-left eye direction."
+        },
+        {
+          "id": 8,
+          "status": "contradiction",
+          "region": "VISIBLE EYE iris/glints",
+          "reason": "Source eye has clearly dark upper maroon and bright lower pink, a tiny white glint on the lower-left iris boundary and a large pink lower disc. Here iris is near-uniform saturated pink and the small white boundary light is missing."
+        },
+        {
+          "id": 9,
+          "status": "consistent",
+          "region": "VISIBLE EYE versus LASH",
+          "reason": "Same leftward outer wing, descending triangular tail/upper spurs and three detached lower ticks; part not a whole-eye duplicate."
+        },
+        {
+          "id": 10,
+          "status": "consistent",
+          "region": "LID",
+          "reason": "Upper fine crease, separated heavier curved lid line and lower arc without iris or lash spurs; independent line shapes."
+        },
+        {
+          "id": 11,
+          "status": "contradiction",
+          "region": "BROW versus source image-left brow",
+          "reason": "Parent and isolated brow broadly arc together, but original selected eyebrow is an asymmetric wedge concentrated medially with broad blunt inner end on image-right; enlarged/isolated stroke becomes a smoother centered taper at both ends. This loses the distinctive source profile despite correct eye handedness."
+        },
+        {
+          "id": 12,
+          "status": "consistent",
+          "region": "COMPLETE EYE and isolated optical parts",
+          "reason": "Blank white aperture, plain red outlined iris without glint/pupil, separate dark pupil and one pink disc correspond to the displayed complete eye. The missing source tiny glint/color structure is scored separately in item 8; amodal contour and exact layer placement remain unverified."
+        }
+      ],
+      "counts": {
+        "consistent": 8,
+        "contradiction": 4,
+        "unknown": 0
+      },
+      "optional_landmarks_px": {
+        "crown": [
+          180,
+          56
+        ],
+        "chin": [
+          183,
+          371
+        ],
+        "image_left_outer_canthus": [
+          88,
+          241
+        ],
+        "image_left_inner_canthus": [
+          155,
+          245
+        ],
+        "image_right_inner_canthus": [
+          207,
+          246
+        ],
+        "image_right_outer_canthus": [
+          271,
+          230
+        ],
+        "image_left_pupil_center": [
+          137,
+          247
+        ],
+        "image_right_pupil_center": [
+          234,
+          240
+        ],
+        "nose_apex": [
+          180,
+          280
+        ],
+        "mouth_center": [
+          183,
+          323
+        ],
+        "image_left_brow_medial_end": [
+          145,
+          183
+        ]
+      },
+      "optional_measured": {
+        "crown_to_chin_height_px": 315,
+        "pupil_spacing_px": 97.25224933131366,
+        "pupil_spacing_over_head_height": 0.3087372994644878,
+        "pupil_axis_angle_deg": -4.127591702511724,
+        "mean_pupil_y_over_head_height": 0.5952380952380952,
+        "chin_x_offset_over_head_height": 0.009523809523809525
+      },
+      "hidden_profile_truth": "unknown; side shape / covered sclera are generated estimates, not measured by this review."
+    },
+    {
+      "role": "manju",
+      "opaque_id": "805026",
+      "sheet": "manju-805026.png",
+      "sheet_sha256": "988e34fae980d54887b1de474964a106d703053df503d58c825270663357fc5a",
+      "original_anchor": "anchor-manju.png",
+      "anchor_sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510",
+      "source_context": "actual front design anchor; not known 3D truth; source image-left is anatomical selection",
+      "layout_ok": true,
+      "label_order": [
+        "FLAT FACE",
+        "FRONT GUIDE",
+        "SIDE GUIDE",
+        "VISIBLE EYE",
+        "COMPLETE EYE",
+        "SCLERA",
+        "IRIS",
+        "PUPIL",
+        "HIGHLIGHTS",
+        "LID",
+        "LASH",
+        "BROW"
+      ],
+      "layout_note": "All 12 labels correct, row-major 4x3 order, no missing or duplicate labels.",
+      "items": [
+        {
+          "id": 1,
+          "status": "consistent",
+          "region": "FLAT FACE crown, cheek, chin and asymmetric pinnae",
+          "reason": "Rounded skull, shorter pointed lower face and higher image-right ear match the anchor; minor simplification of linework."
+        },
+        {
+          "id": 2,
+          "status": "consistent",
+          "region": "FLAT FACE original eye-line and pose",
+          "reason": "Right pupil/elevation and ear remain higher, left/right slanted lash openings, lower face axis and separation recognizable. Manual pupil-line is -4.67 degrees versus source -7.08 degrees; tilt is reduced but the overall asymmetric layout and mean eye height (.630 vs .649 of head height) remain substantially closer than 0F9879. This is a broad qualitative agreement, not exact tilt preservation."
+        },
+        {
+          "id": 3,
+          "status": "consistent",
+          "region": "FLAT FACE both irises",
+          "reason": "Dark upper red/pink lower iris fields, vertical dark pupil, pale lower disc and tiny side glints visible, matching original color structure and outline."
+        },
+        {
+          "id": 4,
+          "status": "consistent",
+          "region": "FLAT FACE both lash/crease/brow sets",
+          "reason": "Directional outer spurs on their source sides, thick upper lid and thin crease, lower accent strokes and thicker asymmetric brow profiles retained."
+        },
+        {
+          "id": 5,
+          "status": "consistent",
+          "region": "FLAT FACE nose and mouth",
+          "reason": "Small dark nasal mark and sober short mouth kept, no added major markings. Original soft pink nose accent is omitted by this simplification; exact nasal apex is not identified."
+        },
+        {
+          "id": 6,
+          "status": "consistent",
+          "region": "FRONT GUIDE",
+          "reason": "Guide follows flat outline, asymmetric eye heights and ear placement; vertical reference line is annotation rather than a second identity."
+        },
+        {
+          "id": 7,
+          "status": "contradiction",
+          "region": "VISIBLE EYE shape and handedness",
+          "reason": "Enlarged aperture has outer descending long spur and main lash tips on image-right, inner taper on image-left. Original selected image-left eye has the opposite arrangement, with the longer outer wing on image-left and iris toward inner-right. The displayed parent is the opposite-like/right-eye aperture, not the required one."
+        },
+        {
+          "id": 8,
+          "status": "contradiction",
+          "region": "VISIBLE EYE iris versus selected original",
+          "reason": "Displayed iris has one pink lower disc plus two small white side lights and more centered position, matching the anchor image-right iris much better. Selected original image-left iris has the right-biased position and only one clear small lower-left boundary light. The selected-eye registration/count is wrong."
+        },
+        {
+          "id": 9,
+          "status": "consistent",
+          "region": "LASH versus displayed VISIBLE EYE",
+          "reason": "Rightward upper-spur/tail orientation and detached lower strokes correspond to its actual displayed parent; it is not an eye duplicate, despite that parent being wrong-side for rubric item 7."
+        },
+        {
+          "id": 10,
+          "status": "consistent",
+          "region": "LID",
+          "reason": "Three separate upper crease, lid line and lower arc without full colored iris or lash wings."
+        },
+        {
+          "id": 11,
+          "status": "contradiction",
+          "region": "VISIBLE EYE and isolated BROW versus source selected left brow",
+          "reason": "The nearly horizontal, double-tapered central arch corresponds better to original right brow, not original selected left brow which slopes steeply from lower left to the thickened inner right end. Internally matches the opposite-eye parent."
+        },
+        {
+          "id": 12,
+          "status": "contradiction",
+          "region": "COMPLETE EYE/IRIS/PUPIL/HIGHLIGHTS",
+          "reason": "Complete eye has a lower pink disc plus two visible small white glints. HIGHLIGHTS depicts pink disc and only one small white dot. One visible independently editable layer feature missing; hidden contour is not scored."
+        }
+      ],
+      "counts": {
+        "consistent": 8,
+        "contradiction": 4,
+        "unknown": 0
+      },
+      "optional_landmarks_px": {
+        "crown": [
+          180,
+          54
+        ],
+        "chin": [
+          185,
+          351
+        ],
+        "image_left_outer_canthus": [
+          90,
+          242
+        ],
+        "image_left_inner_canthus": [
+          153,
+          243
+        ],
+        "image_right_inner_canthus": [
+          204,
+          239
+        ],
+        "image_right_outer_canthus": [
+          270,
+          229
+        ],
+        "image_left_pupil_center": [
+          135,
+          245
+        ],
+        "image_right_pupil_center": [
+          233,
+          237
+        ],
+        "nose_apex": null,
+        "mouth_center": [
+          186,
+          315
+        ],
+        "image_left_brow_medial_end": [
+          140,
+          182
+        ]
+      },
+      "optional_measured": {
+        "crown_to_chin_height_px": 297,
+        "pupil_spacing_px": 98.32598842625484,
+        "pupil_spacing_over_head_height": 0.3310639340951341,
+        "pupil_axis_angle_deg": -4.666858371438996,
+        "mean_pupil_y_over_head_height": 0.6296296296296297,
+        "chin_x_offset_over_head_height": 0.016835016835016835
+      },
+      "hidden_profile_truth": "unknown; side shape / covered sclera are generated estimates, not measured by this review."
+    }
+  ],
+  "blind_summary": "All four label grids are legible. Willow both retain core face and left-eye identity; one duplicates a highlight across iris/glint layers and symmetrizes brow, the other introduces two lower marks in isolated lash. Manju one preserves the selected-eye handedness but flattens roll and iris color/glint structure; the other preserves more flat-face appearance but the visible eye is opposite-like and one highlight is missing from isolated layers. Cannot infer true hidden geometry or 3D registration. One independent reader only."
+}
