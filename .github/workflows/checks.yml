@@ -8,30 +8,74 @@ permissions:
 jobs:
   core:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['24.24.0', '26.15.1']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node }}
           cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r base/qa/requirements.txt
+      - run: npm install --global npm@11.21.3
+      - run: node --version && npm --version
       - run: npm ci
       - run: npm test
   roles:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['24.24.0', '26.15.1']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: ${{ matrix.node }}
           cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r base/qa/requirements.txt
+      - run: npm install --global npm@11.21.3
+      - run: node --version && npm --version
       - run: npm ci
       - run: npm run check:role-inputs
       - run: npm run test:roles
+      - name: Exact actual role export and native camera maintenance replay
+        run: |
+          npm run willow:export
+          curl --fail --location --retry 3 --silent --show-error https://github.com/google/three-live/releases/download/v2.0.1/three-live-cli-linux-x86_64 -o "$RUNNER_TEMP/three-live-cli"
+          echo 'c57f765fed75d50f96bf9025c6d9a02272928b7f03a83359a70b2b319450f2eb  '"$RUNNER_TEMP/three-live-cli" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/three-live-cli"
+          python tools/toolchain/node-role-smoke.py --role dist/willow/willow-wardrobe.glb --cli "$RUNNER_TEMP/three-live-cli" --out "$RUNNER_TEMP/node-role-smoke"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: node-role-${{ matrix.node }}
+          path: ${{ runner.temp }}/node-role-smoke/receipt.json
+          retention-days: 1
+  compare-node:
+    needs: [core, roles]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: node-role-*
+          path: receipts
+      - name: Verify actual export and native projection parity
+        run: |
+          python - <<'PY'
+          import json, pathlib
+          a,b = [json.loads((pathlib.Path('receipts')/('node-role-'+v)/'receipt.json').read_text()) for v in ('24.24.0','26.15.1')]
+          assert a['node']=='v24.24.0' and b['node']=='v26.15.1'
+          assert a['npm']==b['npm']=='11.21.3'
+          keys=['glb_sha256','json_sha256','bin_sha256','meshes','accessors','skins','animations','head','native_cli_sha256','masks']
+          differences=[k for k in keys if a[k]!=b[k]]
+          print(json.dumps({'compared':keys,'differences':differences,'node24':a,'node26':b},indent=2))
+          assert not differences,differences
+          PY
