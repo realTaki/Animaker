@@ -1,0 +1,94 @@
+{
+  "source_sha256": "5877e769d1076a9550120c40a9c3e479d13d406f0cda8a9ba478f32874e7073c",
+  "glr_sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+  "glr_metadata_sha256": "6e3426d4e9d84eeef0fc6fd29b00ed01ce7ea57d7da85e729a00c16bf41102b2",
+  "shape_sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "mapper_sha256": "3ad858ea7c74dc6f01af3a76f442717d99de555d19616254a2271d0b5df97ea1",
+  "mapper_metadata_sha256": "d331bceff88edda9d328d1fc5cb475f98cbacd958048ee989dd0df0cfb95f367",
+  "identity_source": "previous corrected Pilot full-head GNM fit geometry archive",
+  "input_px": 448,
+  "head_node": 8,
+  "face_node": 196,
+  "optics": {
+    "L": 61,
+    "R": 74
+  },
+  "yaw_deg": [
+    0,
+    -35,
+    35
+  ],
+  "neutral_turn_yaw": [
+    0,
+    -15,
+    -35,
+    -50,
+    -35,
+    0,
+    35,
+    50,
+    35,
+    15,
+    0
+  ],
+  "stages": [
+    0,
+    0.3333333333333333,
+    0.6666666666666666,
+    1,
+    0.6666666666666666,
+    0.3333333333333333,
+    0
+  ],
+  "events": [
+    "L",
+    "R",
+    "B"
+  ],
+  "sample_hz": 12,
+  "threads": 2,
+  "camera": {
+    "face_height_fraction": 0.73,
+    "center_face_y_fraction": 0.53,
+    "background_rgb": [
+      238,
+      237,
+      232
+    ]
+  },
+  "gnm": {
+    "stable_fraction": 0.2,
+    "ridge_px": 4.0,
+    "score_coefficient_clip": 3.0,
+    "sigma_floor_px": 1.5,
+    "sigma_cap_px": 24,
+    "eye_sigma_median_max_px": 24.0,
+    "nearest_eye_energy_fraction": 0.1
+  },
+  "baseline": {
+    "rgb_nearest_positive_distance_max": 52.0,
+    "rgb_nearest_margin": 0.0,
+    "palette_bin_step": 8,
+    "roi_pad_px": 7,
+    "height_quantile": [
+      0.05,
+      0.95
+    ]
+  },
+  "visibility": {
+    "far_eye_abstain_abs_yaw_gt_deg": 40
+  },
+  "thresholds": {
+    "blink_event": 0.5,
+    "false_positive": 0.2,
+    "min_observable_coverage": 0.85,
+    "max_held_control_mae": 0.2,
+    "max_neutral_fpr": 0.05,
+    "max_wrong_side_rate": 0.05,
+    "max_peak_frame_error": 1,
+    "min_relative_neutral_fpr_improvement": 0.2,
+    "no_new_head_eye_critical_pairs": true
+  },
+  "identity_source_sha256": "6e3e4d26584c79550429761feed1f6a2353f74c46111e1aa9e6c2381ec481c2e",
+  "strict_gate_sha256": "67459475126b63a0faef380e3437f00b0dd67541a7db2b31f9f82c8d0e06f36a"
+}

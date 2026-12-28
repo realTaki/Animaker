@@ -1,0 +1,9 @@
+--- original/evaluate.py
++++ repaired/evaluate.py
+@@ -106,5 +106,5 @@
+  b=metrics['A']['neutral_fpr_answered'];c=metrics['B']['neutral_fpr_answered'];delta=None if not b or c is None else (b-c)/b
+  checks['B']['neutral_vs_raw_relative_benefit']=delta is not None and delta>=t['min_relative_neutral_fpr_improvement']
+  result={'source_sha256':SHA(a.asset),'prediction_freeze_sha256':SHA(a.predictions/'freeze.json'),'native_motion_sha256':M['derived_glb_sha256'],'ordinary_readback_sha256':SHA(a.readback/'receipt.json'),'original_geometry_and_29_clips_exact':True,'actual_reimport_max_delta_m':mx,'actual_native_morph_weight_max_difference':B['actual_ordinary_morph_weight_max_difference'],'actual_checked_pair_roster_per_state':len(pairlist),'actual_source_control_physical_pairs_sum':raw_counts['T'],'all_input_images':len(rows),'held_common_far_eye_unknown_slots':sum(far(s,r['yaw'],O['camera'])for r in rows if r['kind'].startswith('held') for s in ['L','R']),'metrics':metrics,'gates':checks,'relative_neutral_fpr_reduction_B':delta,'verdict':{k:'pass'if all(v.values())else'reject'for k,v in checks.items()},'rows':rows,'seconds':time.monotonic()-t0,'peak_rss_KiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'scope':'Actual native rig-planted controls, cached official GLR and mapper, custom fixed-known-pose expression fit. No external video or uncontrolled pose.'}
+- (a.out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print(json.dumps({k:result[k]for k in ['metrics','gates','verdict','seconds']},indent=2),flush=True)
++ (a.out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False,default=lambda x:x.item())+'\n');print(json.dumps({k:result[k]for k in ['metrics','gates','verdict','seconds']},indent=2),flush=True)
+ if __name__=='__main__':main()

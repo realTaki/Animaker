@@ -1056,12 +1056,12 @@
             "en": "Fixed vs angle-driven features",
             "zh": "固定与随视角变化特征"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Compare likeness, motion continuity and portability.",
-            "zh": "比较相似度、旋转连续性及可移植性。"
+            "en": "Paint improves eye contour but ghosts; yaw morph improves 24.4%, adds 63 closed-blink crossings. 3/5 rejected.",
+            "zh": "绘制眼部轮廓更贴合但有残影；视角形变改善 24.4%，闭眼新增 63 处穿插。3/5 未通过。"
           },
-          "link": "researches/Q2/e7/README.md"
+          "link": "researches/Q2/e7/experiment.ipynb"
         },
         {
           "id": "e8",
@@ -1391,6 +1391,19 @@
             "zh": "落脚漂移与地面间隙改善；可达性及速度连续性未通过，4/6。"
           },
           "link": "researches/Q4/e7/experiment.ipynb"
+        },
+        {
+          "id": "e8",
+          "title": {
+            "en": "Native expression observation",
+            "zh": "原生表情控制观测"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both GLR-mapped arms abstain all 104 held slots. RGB aperture MAE .194, misses 6/8 peaks; all methods reject.",
+            "zh": "两种 GLR 映射在 104 个留出观测均弃答。RGB 开口误差 .194、漏 6/8 个峰值；三种均未通过。"
+          },
+          "link": "researches/Q4/e8/experiment.ipynb"
         }
       ]
     },
@@ -1465,12 +1478,12 @@
             "en": "Staged part extraction",
             "zh": "分阶段语义拆分"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Flat color and guides, complete occluded parts, then isolate components.",
-            "zh": "平色与结构线、补全遮挡、分离部件。"
+            "en": "One vs three calls on the same anchors: contradictions 5→6; staged extraction 2/4 rejected.",
+            "zh": "相同参考图，单次对比分三次生成：矛盾 5→6，分阶段拆分 2/4 未通过。"
           },
-          "link": "researches/Q5/e5/README.md"
+          "link": "researches/Q5/e5/experiment.ipynb"
         }
       ]
     },
@@ -1706,12 +1719,12 @@
             "en": "UV and surface transfer",
             "zh": "UV 与表面迁移"
           },
-          "status": "planned",
+          "status": "mixed",
           "summary": {
-            "en": "Actual atlas density, baking and held close-up quality.",
-            "zh": "实测图集密度、烘焙与留出近景质量。"
+            "en": "Fixed low hair: 55,456→32,272 T. More UV area, but repack fails; same-layout color transfer improves 16% vs B.",
+            "zh": "固定低模发型：55,456→32,272 三角面。UV 利用率提高但重排未通过；同图集颜色迁移较 B 改善 16%。"
           },
-          "link": "researches/Q9/e7/README.md"
+          "link": "researches/Q9/e7/experiment.ipynb"
         },
         {
           "id": "e8",
@@ -1825,12 +1838,12 @@
             "en": "Semantic face lighting",
             "zh": "语义面部光影"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Compare fixed geometry under varied lighting and shadow.",
-            "zh": "固定几何，比较不同照明与阴影表达。"
+            "en": "Shade-edge encounters 2.14%→0.72%; fixed-world pose response misses target. 5/6 rejected.",
+            "zh": "五官附近硬阴影边缘占比 2.14%→0.72%；固定世界光下的头部转动响应未达标，5/6 未通过。"
           },
-          "link": "researches/Q10/e5/README.md"
+          "link": "researches/Q10/e5/experiment.ipynb"
         }
       ]
     }
@@ -2290,6 +2303,66 @@
       "caption": {
         "en": "Real Pilot walk retargeted to Willow: closer sole/floor contact, but reach and cyclic correction velocity fail.",
         "zh": "将真实 Pilot 步态重定向至 Willow：鞋底更贴地，可达性与周期速度修正仍未通过。"
+      }
+    },
+    {
+      "id": "q2-angle-eye",
+      "qid": "Q2/e7",
+      "title": {
+        "en": "Fixed eye, projected paint and yaw morph",
+        "zh": "固定眼部、投影绘制与视角形变"
+      },
+      "caption": {
+        "en": "Actual Willow native eye and blink: source-fit proxy gain is distinct from physical closure and portable behavior.",
+        "zh": "真实 Willow 原生眼部与眨眼：源图轮廓改善、真实闭眼和可移植性分别评估。"
+      }
+    },
+    {
+      "id": "q10-semantic-light",
+      "qid": "Q10/e5",
+      "title": {
+        "en": "Actual fixed-geometry semantic lighting",
+        "zh": "真实固定几何与语义光影"
+      },
+      "caption": {
+        "en": "Same Willow head and light trials. Fewer feature-edge contacts, but local regressions, flatter nose and pose-response failure.",
+        "zh": "同一 Willow 头部与照明：五官边缘冲突减少，但局部退化、鼻部变平及姿态响应未通过。"
+      }
+    },
+    {
+      "id": "q4-expression-observation",
+      "qid": "Q4/e8",
+      "title": {
+        "en": "Actual native independent blink control",
+        "zh": "真实原生独立眨眼控制"
+      },
+      "caption": {
+        "en": "Known-camera Pilot R212 rig-controlled CPU images and ordinary native check. Observation uncertainty, peak detection and physical contact qualify separately.",
+        "zh": "真实 Pilot R212 已知相机及骨骼控制的 CPU 图像与原生检查：分别评估观测不确定性、峰值及物理接触。"
+      }
+    },
+    {
+      "id": "q9-native-atlas-transfer",
+      "qid": "Q9/e7",
+      "title": {
+        "en": "Actual native hair atlas and transfer",
+        "zh": "真实原生发型图集与颜色迁移"
+      },
+      "caption": {
+        "en": "Matched original hair and fixed low target: equal texture budget, native attributes and actual held consumer views. Absolute visual gains are tiny.",
+        "zh": "真实原生发型与固定低模：同等纹理预算，保持原生属性，并实测留出视图。绝对视觉改善很小。"
+      }
+    },
+    {
+      "id": "q5-staged-reference",
+      "qid": "Q5/e5",
+      "title": {
+        "en": "Actual one-shot and staged part references",
+        "zh": "真实一次生成与分阶段部件参考"
+      },
+      "caption": {
+        "en": "Eight obtained outputs, same Willow/Manju anchors. One visible-side improvement trades off other errors; raw title leakage affects nominal masks.",
+        "zh": "实际获得八张图，使用相同 Willow、Manju 原图。局部眼侧改善伴随其他误差，标题字干扰原始掩膜。"
       }
     }
   ],
