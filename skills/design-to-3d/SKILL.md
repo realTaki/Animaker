@@ -5,7 +5,7 @@ description: Model, revise, and verify editable 3D assets from designs, multivie
 
 # Design to usable 3D
 
-Create a convincing, editable model with portable geometry and motion. Choose lightweight Three.js + Three-Live or Blender 5.1+ + [official MCP](https://www.blender.org/lab/mcp-server/) (performance study [Q9/e8](../../researches/Q9/e8/README.md) evidence ready). Share camera, rest-space, semantic IDs, export and QA contracts.
+Create a convincing, editable model with portable geometry and motion. Choose lightweight Three.js + Three-Live or Blender 5.1+ + [official MCP](https://www.blender.org/lab/mcp-server/) ([Q9/e8](../../researches/Q9/e8/experiment.ipynb): exact iterative edits). Share camera, rest-space, semantic IDs, export and QA contracts.
 
 ## Choose the current stage
 

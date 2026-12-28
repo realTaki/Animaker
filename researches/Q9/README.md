@@ -14,7 +14,7 @@
 - [e5](e5/README.md): rig/weight stress and animation export/reimport (evidence ready).
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
 - [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
-- [e8](e8/README.md): actual official persistent Blender MCP versus repeated/batched CLI edits (evidence ready).
+- [e8](e8/experiment.ipynb): six actual native edits across 12 reopened scenes exactly match; original SIGINT lifecycle misses the latency gate (17.62 s), separately locked terminate/wait repeat 2.745 s vs repeated CLI 10.379 s, batch 2.014 s. Warm edit 12.52 ms.
 - [e9 — Connected body, palm and foot starting cages](e9/README.md): planned, source-method group G1.
 - [e10 — Layered hair and garment dynamics](e10/README.md): planned, source-method group G4.
 
