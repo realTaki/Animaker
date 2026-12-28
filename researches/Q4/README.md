@@ -13,7 +13,7 @@ See [inverse-modeling-research.md](../../skills/design-to-3d/references/research
 - [e2](e2/experiment.ipynb): actual rooted lash-tuft and source-specific closed/smile arms (both rejected; real physical crossing and collapse remain).
 - [e3](e3/experiment.ipynb): actual R194 modular mouth and jaw, C 5/8 and wider D 9/11 rejected; real oral/head crossings remain.
 - [e4](e4/experiment.ipynb): first personalized brow-only substage, held arc 15.87→8.69 px; both native animated arms fail clearance; bounded repair infeasible.
-- [e5](e5/README.md): semantic retopology with UV/rig/morph transfer (evidence ready).
+- [e5](e5/experiment.ipynb): actual 75% head triangle reduction; semantic 47/47 loops and improved native mouth motion, primary 6/8 rejected. Prospective protected-patch/exterior-QEM hybrid 4/4 goal, original C-vs-A 6/8; modern native import verified.
 - [e6](e6/README.md): standardized moving showcase versus still review as a defect detector (planned).
 
 ## Shared actual Pilot facial-reference inputs

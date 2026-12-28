@@ -1,0 +1,22 @@
+{
+  "scope": "Independent compatibility qualification only: stock official supported Blender5.2.6 consumer, same 4 frozen source/A/B/C native GLB files, no reduction or fitting. Old4.3.2 causal results unchanged. Same ordinary head-only native material, fixed CPU Cycles renderer, exposure -2 and 32 samples, neutral front and actual full Lips_part pose. Re-read actual imported counts/key/armature/material/skin and original native movement, compare bounds/count/target against earlier consumer. No exact image equivalence claim between Blender versions.",
+  "assetSHA256": {
+    "source": "e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775",
+    "A": "1e38c85c3792d65ca56e0bbaf2e882ac9add7ad2e2bec4abe82685a24895629c",
+    "B": "473bc596d63a35747d99257f8587a9ef3de4865babfb8746cda26455fc2823cc",
+    "C": "23787c265b8327476ff289cab792130d2b2aa2f2bce1eb729eaf8491b57d0a18"
+  },
+  "historicalJointAB": "b9108d9f926f368fb13ba4fcb738f3da90a813b6dc35d1e4e041bad27c245aba",
+  "historicalJointC": "5fb145f066a66335fa342a7f5cd309330f591493f9ee8e95de6d3df97d9862df",
+  "rendererSHA256": "9f204c7b5e522071de77b19d02d4fb90a816458b0ef52e0877104e60ee5c292e",
+  "scriptSHA256": "9a0d65210d1608315c1ae556f0437986d1f88c1cd4d340e30d43e1cadfa667ac",
+  "expectedVersion": "5.2.6 LTS",
+  "gates": [
+    "stock all four imports without asset/source modification",
+    "same actual head counts and shape key+armature",
+    "stable indexed topology from native weight 0 to 1",
+    "max actual native displacement equals stored source target within 1e-6 m",
+    "all eight ordinary neutral/full-mouth images nonblank and inspected",
+    "report world transform differences vs old version, not force equality"
+  ]
+}
