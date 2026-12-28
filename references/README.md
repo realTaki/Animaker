@@ -1,5 +1,7 @@
 # Research references
 
+[Complete modeling-method inventory](modeling-method-inventory.md) connects all 43 reviewed skill entries and 128 distinct techniques to Animake evidence and planned comparisons. Consult the specific method and its tested scope when selecting a workflow.
+
 [HJT known-geometry benchmarks](hjt/README.md) are Animake's primary practical art-style references: real production-style anime meshes, calibrated orthographic observations, component metadata, ordinary-render comparisons and genuine AI-generated multi-view sheets. The source game data remains in the external research environment. [HJT source attribution](https://hjtstudio.com/sources) identifies the original publishers.
 
 ## Complementary actual 3D datasets

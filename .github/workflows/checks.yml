@@ -12,12 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26.15.1'
           cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r base/qa/requirements.txt
+      - run: npm install --global npm@11.21.3
+      - run: node --version && npm --version
       - run: npm ci
       - run: npm test
   roles:
@@ -26,12 +28,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26.15.1'
           cache: npm
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r base/qa/requirements.txt
+      - run: npm install --global npm@11.21.3
+      - run: node --version && npm --version
       - run: npm ci
       - run: npm run check:role-inputs
       - run: npm run test:roles

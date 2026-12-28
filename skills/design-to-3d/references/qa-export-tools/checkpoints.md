@@ -2,7 +2,7 @@
 
 ## 2. Stage snapshots (recommended milestones)
 
-Start each static shape iteration with the fixed-camera CPU silhouettes. At meaningful milestones, save the visible-edge wireframe, neutral shading, and current material pass from the same cameras.
+Start each static shape iteration with the fixed-camera CPU silhouettes. At meaningful milestones, save the visible-edge wireframe, neutral shading, and current material pass from the same cameras. At the first coarse-cage pass and after each meaningful shape change, project visible indexed wireframe, semantic domain loops and named landmark vertices directly over the registered original reference images at front, oblique and profile cameras. Use a separate hidden-edge convention and compare the same evaluated surface in clay. Fast silhouette masks complement this indexed geometric evidence.
 
 | Stage | Character focus | Prop / assembly focus | Useful artifacts to inspect |
 |---|---|---|---|

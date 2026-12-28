@@ -1,5 +1,7 @@
 # Production workflow source study
 
+[Complete source-method inventory](../../../../references/modeling-method-inventory.md) connects all 43 reviewed skill entries and 128 distinct techniques to Animake evidence and planned comparisons. Consult the specific method and its tested scope when selecting a workflow.
+
 ## 7. Character Forge case study — what transfers
 
 [CXP Character Forge, reviewed revision db9f7a2](https://github.com/CXP-2024/cxp-character-forge/tree/db9f7a2318a350a0c8542790fe3af7e338f72b93) documents an author-reported illustration-to-MMD production workflow ([skill entry](https://github.com/CXP-2024/cxp-character-forge/blob/db9f7a2318a350a0c8542790fe3af7e338f72b93/SKILL.md)). Its [character workflow](https://github.com/CXP-2024/cxp-character-forge/blob/db9f7a2318a350a0c8542790fe3af7e338f72b93/references/character-workflow.md) motivates early separability and motion checks before costly painting. The [component texturing](https://github.com/CXP-2024/cxp-character-forge/blob/db9f7a2318a350a0c8542790fe3af7e338f72b93/references/component-texturing.md), [UV transfer](https://github.com/CXP-2024/cxp-character-forge/blob/db9f7a2318a350a0c8542790fe3af7e338f72b93/references/texture-transfer.md), and [material QA](https://github.com/CXP-2024/cxp-character-forge/blob/db9f7a2318a350a0c8542790fe3af7e338f72b93/references/texture-refinement-qa.md) describe successful and failed repair attempts. These are independently phrased adaptations to Animake:

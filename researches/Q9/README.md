@@ -7,14 +7,16 @@
 **Metrics.** Actual matched-view visual quality, physical topology and attachment, local edit response and collateral changes, control count, render/export compatibility, runtime, integration effort, and human edits. Record the tool's capabilities and cost separately from the agent-skill comparison in [Q7](../Q7/README.md).
 
 - [e1 — Actual Willow hair operator comparison](e1/experiment.ipynb): completed; both alternatives miss the preregistered criteria (NURBS 8/9, Loft 7/9). NURBS improves sampled smoothness but requires intersection and edit checks; Loft preserves section positions but changes contact and native UV correspondence. This measures localized operator behavior on an early groom, whose crown and appended curls still need whole-form redesign. First validate the complete layered hairstyle, then make artistic-quality operator comparisons.
-- [e2](e2/README.md): corrective bend shapes on a real elbow and knee (planned).
-- [e3](e3/README.md): cloth panels between two border lines on a real garment (active; actual role panel study assigned).
+- [e2](e2/README.md): corrective bend shapes on a real elbow and knee (first elbow evidence ready).
+- [e3](e3/README.md): cloth panels between two border lines on a real garment (evidence ready).
 - [e4 — Native CPU camera verification with Three-Live](e4/experiment.ipynb): actual eight-view fixed silhouettes pass (IoU at least .99765; P95 boundary 1 px); one persistent local MCP process takes 0.646 s for the eight exact masks versus 12.424 s using cold calls. Original color/clay parity and native rig validation miss their gates. Use the optional headless route for repeated static projection evidence, alongside ordinary material/motion and strict physical geometry checks.
 
-- [e5](e5/README.md): rig/weight stress and animation export/reimport (active).
+- [e5](e5/README.md): rig/weight stress and animation export/reimport (evidence ready).
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
 - [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
-- [e8](e8/README.md): actual official persistent Blender MCP versus repeated/batched CLI edits (planned/queued).
+- [e8](e8/experiment.ipynb): six actual native edits across 12 reopened scenes exactly match; original SIGINT lifecycle misses the latency gate (17.62 s), separately locked terminate/wait repeat 2.745 s vs repeated CLI 10.379 s, batch 2.014 s. Warm edit 12.52 ms.
+- [e9 — Connected body, palm and foot starting cages](e9/README.md): planned, source-method group G1.
+- [e10 — Layered hair and garment dynamics](e10/README.md): planned, source-method group G4.
 
 ## Candidate Three.js agent tools
 

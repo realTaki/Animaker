@@ -1,0 +1,39 @@
+{
+  "scope": "Actual Q2/e12 immutable CPU compatibility replay, only protobuf patch changed; original source/model/fitting/evaluation and scientific results preserved. Ordinary inference test, no security exploit.",
+  "advisory": "GHSA-7gcm-g887-7qv7 / CVE-2026-0994",
+  "previous_protobuf": "5.29.5",
+  "tested_protobuf": "5.29.6",
+  "official_wheel": {
+    "filename": "protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl",
+    "bytes": 320478,
+    "sha256": "e3387f44798ac1106af0233c04fb8abf543772ff241169946f698b3a9a3d3ab9",
+    "source": "https://pypi.org/project/protobuf/5.29.6/"
+  },
+  "historical_requirements_sha256": "33ec051def0cbf35305c6caa4cf40ce4116b8c385aea517c7c3b9d8e5cc02feb",
+  "original_result_sha256": "a43996ca0682e6d68de67eeea8cc5efeed28155eca42397e1df2baa70f8cafaf",
+  "replay_result_sha256": "00872f54d7a896b72fd2adf9019d5a0ba379cf6b93aa4ef72d2f4dc3d1af8d3e",
+  "actual_runtime": "Python 3.12.16, ONNX Runtime 1.20.1 CPU, explicitly imported protobuf 5.29.6",
+  "exact_array_sha256": {
+    "private-inference/depth-00.npz": "af07bdfec2571ec8afe284bcc7240a077f2c25138d1d6655d77f1c96e3077eb9",
+    "private-inference/depth-01.npz": "998fc070c03b5c9a37a58acf8a2cd7a5c34edcb0ff0cf792be0f2f39e676b87c",
+    "private-frozen/J-predictor-normal-00.npz": "6a68cb9ad0d3134b7ea0b0a82bc03e57ab1772894831bbee2c209edcd347e16e",
+    "private-frozen/J-predictor-normal-01.npz": "729d13e90edb73d7eafaade8377667d6ae36cea1edc2f10df0ecb0dfe8352b78",
+    "private-frozen/P-predictor-depth-00.npz": "5028c7e201ff39988bd9d294f47f8714ae901fcd097333c38d1257141be351f9",
+    "private-frozen/P-predictor-depth-01.npz": "637b1924403f8e67ebe2e0cbf1bb6fa42878a17121e5ea5ff98c822dead297ff"
+  },
+  "scientific_fields_exact": [
+    "scope",
+    "source_sha256",
+    "observed",
+    "held",
+    "observedSummary",
+    "nearHeldSummary",
+    "outOfSpanSummary",
+    "predictorVsImageGenGates",
+    "predictorVsImageGenPassed",
+    "jointVsNormalGates",
+    "jointVsNormalPassed"
+  ],
+  "row_count": 77,
+  "max_mean_depth_difference_mm": 0
+}

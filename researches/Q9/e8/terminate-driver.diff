@@ -1,0 +1,31 @@
+--- benchmark.py	2026-12-28 01:36:53.156740801 -0600
++++ benchmark_terminate.py	2026-12-28 01:41:45.441836482 -0600
+@@ -86,9 +86,8 @@
+     t0=time.perf_counter();raw=client.call_tool('execute_blender_code',{'code':edit_text+'\nresult=save_result('+repr(str(final))+')\n'});sv_elapsed=time.perf_counter()-t0
+     saved=parse_tool(raw);write(run/'save.json',raw);assert final.exists()
+     # Include actual closure of both official processes in end-to-end time.
+-    client.close();client=None;proc.send_signal(signal.SIGINT)
+-    try:proc.wait(timeout=15)
+-    except subprocess.TimeoutExpired:proc.terminate();proc.wait(timeout=10)
++    client.close();client=None;proc.terminate()
++    proc.wait(timeout=10)
+     stopped_rc=proc.returncode;proc=None
+    m=mon.finish();return {'arm':'C','total_seconds':time.perf_counter()-t,'server_ready_seconds':server_ready,'startup_and_handshake_seconds':startup,'server_info':init.get('serverInfo'),'official_tool_count':len(names),'tools':names,'stages':responses,'save_call_seconds':sv_elapsed,'save_receipt':saved,'server_exit_code':stopped_rc,'memory':m,'peak_process_tree_rss_bytes':m['peak_process_tree_rss_bytes'],'output_sha256':sha(final),'output_bytes':final.stat().st_size}
+   finally:
+@@ -98,7 +97,7 @@
+     try:proc.wait(timeout=10)
+     except subprocess.TimeoutExpired:proc.kill();proc.wait()
+    if mon.worker.is_alive():mon.finish()
+- rows=[];order=[['A','B','C'],['B','C','A'],['C','A','B']]
++ rows=[];order=[['C'],['C'],['C']]
+  for rep,arms in enumerate(order,1):
+   for arm in arms:
+    run=out/f'{arm}{rep}';run.mkdir()
+@@ -107,6 +106,6 @@
+     err={'repeat':rep,'arm':arm,'error_type':type(e).__name__,'error':str(e),'completed':rows};write(out/'failure.json',err);raise
+    rows.append(r);write(run/'receipt.json',r);write(out/'timing-partial.json',rows);print(arm,rep,'seconds',r['total_seconds'],'peakMB',r['peak_process_tree_rss_bytes']/1e6,flush=True)
+  write(out/'timing.json',{'baseline_sha256':br['baseline_sha256'],'edit_source_sha256':sha(root/'edit_ops.py'),'order':order,'rows':rows})
+- write(out/'candidate-freeze.json',{'baseline_sha256':br['baseline_sha256'],'protocol_sha256':sha(root/'protocol.md'),'timing_sha256':sha(out/'timing.json'),'files':{f"{r['arm']}{r['repeat']}/final.blend":r['output_sha256']for r in rows}})
++ write(out/'candidate-freeze.json',{'baseline_sha256':br['baseline_sha256'],'protocol_sha256':sha(root/'protocol-terminate.md'),'timing_sha256':sha(out/'timing.json'),'files':{f"{r['arm']}{r['repeat']}/final.blend":r['output_sha256']for r in rows}})
+  print('FROZEN',sha(out/'candidate-freeze.json'),flush=True)
+ if __name__=='__main__':main()
