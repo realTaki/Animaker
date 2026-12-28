@@ -8,7 +8,7 @@ Visit the [interactive research progress page](https://realtaki.github.io/animak
 
 ## Workflow (template route)
 
-[Modeling skill](skills/design-to-3d/SKILL.md) · [Head and face](skills/design-to-3d/references/head-face/base-carrier.md) · [Rig and deformation](skills/design-to-3d/references/rig-expression-retopo/deformation.md)
+[Modeling skill](skills/design-to-3d/SKILL.md) · [Head and face](skills/design-to-3d/references/head-face/base-carrier.md) · [Rig and deformation](skills/design-to-3d/references/rig-expression-retopo/deformation.md) · [Toolchain versions](tools/toolchain/version-matrix.md)
 
 1. **Generate multiview references**: Expand the design image into matched views (typically 8 orientations around the orbit plus close-ups of occluded parts; optionally a 360° turnaround video). For heads, separate neutral bald and styled-hair passes when helpful.
 2. **Audit and register views**: Check for mirrored/duplicated views and yaw drift, then establish a shared camera/scale registration before fitting.
