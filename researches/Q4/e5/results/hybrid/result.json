@@ -1,0 +1,145 @@
+{
+  "scope": "Actual same Pilot R194 reduction, one prospective C arm after A/B exposed. Original same-version gate and new hybrid-specific goal evaluated separately.",
+  "freezeSHA256": "5fb145f066a66335fa342a7f5cd309330f591493f9ee8e95de6d3df97d9862df",
+  "originalABFreezeSHA256": "b9108d9f926f368fb13ba4fcb738f3da90a813b6dc35d1e4e041bad27c245aba",
+  "geometryReceiptSHA256": "65d874b81eb3ab6c8be7aa5649954b96ca0b4f7e089887d282a9f7195f79dd2d",
+  "bvhResultSHA256": "16d82b8fe397a4994053d852bc356d6296e7481120579705dc1d7972b17629d6",
+  "physicalResultSHA256": "ebc4462fbccf98a172a7b8712236d4ee8fde62de82e27cba4a213ceb956fc26e",
+  "sharedSeamResultSHA256": "c7fb3f7d640bb88c339a50cdfcb73e065bbe404ff79daceb6507e09606ce0f38",
+  "nativeReceiptSHA256": "8a97569e65bedfdf206c758840c796550db9db53b5f944c93ec413c78eac20a8",
+  "nativeImporterOrderSHA256": "d7fb0156d6e72bb21d48c9711294ae342555f759006d11726a1fa235c7f857e3",
+  "oldNativeReceiptHashes": {
+    "source": "bc55c16333e6ee2161e27328f6b22f4c3e415dd9d926462e356bab2ef0a81acc",
+    "A": "a9c8268d122f10886292ad542d5ded4b7cf10f692394df589f7702749b78fad6",
+    "B": "471d862592815acd8ec0e5f6e7b9fd345d3381b15b37d03f9ccec16acbda8f6e"
+  },
+  "boardSHA256": "1a741c92ed34121d6d38a1dd924315aee6f2ce77a149473553bf174caf893b04",
+  "metrics": {
+    "A": {
+      "triangles": 4476,
+      "completeCycles": 0,
+      "mouthDisplacementRMSMm": 0.43204462303844327,
+      "posedOralRMSMm": 0.1385099823318077,
+      "otherSemanticRMSMm": 0.057684497017652166,
+      "globalRMSMm": 0.05786140679296237,
+      "mouthNormalDotMin": -0.6766171957811414,
+      "oralUVAndColor": {
+        "TEXCOORD_0": {
+          "count": 564,
+          "rms": 1.7905772040334291,
+          "p95": 4.542826615535323,
+          "max": 8.54476799559242
+        },
+        "TEXCOORD_1": {
+          "count": 564,
+          "rms": 0.0013034146774336293,
+          "p95": 0.0008110126036766475,
+          "max": 0.014360369418683572
+        },
+        "COLOR_0": {
+          "count": 564,
+          "rms": 0.14003876276119123,
+          "p95": 0.29577737651789676,
+          "max": 0.5994624164931287
+        }
+      }
+    },
+    "B": {
+      "triangles": 4476,
+      "completeCycles": 47,
+      "mouthDisplacementRMSMm": 0.13539303838288497,
+      "posedOralRMSMm": 0.11501083188442589,
+      "otherSemanticRMSMm": 0.11103432643744396,
+      "globalRMSMm": 0.23802262111968162,
+      "mouthNormalDotMin": 0.4622552909590258,
+      "oralUVAndColor": {
+        "TEXCOORD_0": {
+          "count": 564,
+          "rms": 1.1414413903226084,
+          "p95": 3.064506049119228,
+          "max": 5.3873362806224225
+        },
+        "TEXCOORD_1": {
+          "count": 564,
+          "rms": 0.0007495861883580744,
+          "p95": 3.19357086315203e-05,
+          "max": 0.009003894680692515
+        },
+        "COLOR_0": {
+          "count": 564,
+          "rms": 0.07803182649562675,
+          "p95": 0.12525951350230696,
+          "max": 0.657910634909359
+        }
+      }
+    },
+    "C": {
+      "triangles": 4476,
+      "completeCycles": 47,
+      "mouthDisplacementRMSMm": 0.13539286845260345,
+      "posedOralRMSMm": 0.11501083188442589,
+      "otherSemanticRMSMm": 0.11103432643744396,
+      "globalRMSMm": 0.1583917344980274,
+      "mouthNormalDotMin": 0.4622552909590258,
+      "oralUVAndColor": {
+        "TEXCOORD_0": {
+          "count": 564,
+          "rms": 1.1414412799192226,
+          "p95": 3.064506049119228,
+          "max": 5.3873362806224225
+        },
+        "TEXCOORD_1": {
+          "count": 564,
+          "rms": 0.0007495860997587299,
+          "p95": 3.19357086315203e-05,
+          "max": 0.009003894680692515
+        },
+        "COLOR_0": {
+          "count": 564,
+          "rms": 0.07803182366363015,
+          "p95": 0.12525954568896075,
+          "max": 0.6579106348455513
+        }
+      }
+    }
+  },
+  "gateOriginalVsA": {
+    "matchedBudgetAndPhysicalClosure": true,
+    "C47OriginalSemanticCycles": true,
+    "CNativeSampledPhysical": true,
+    "COralMorphDisplacementGain": true,
+    "CPosedOralShapeGain": true,
+    "COtherSemanticNonregress": false,
+    "CGlobalShapeNonregress": false,
+    "nativeGLBAndImportedActualMorph": true
+  },
+  "originalPassCount": 6,
+  "originalGateCount": 8,
+  "originalOverall": false,
+  "hybridGoal": {
+    "protectedPatchExactlyB": true,
+    "oralDisplacementNonregress": true,
+    "posedOralNonregress": true,
+    "globalAtLeast20PercentGain": true
+  },
+  "hybridGoalPassed": true,
+  "globalPercentGainVsB": 33.45517591860083,
+  "sharedSeam": {
+    "B": {
+      "edgeCount": 114,
+      "p50Deg": 10.455095033445254,
+      "p95Deg": 26.981897646735288,
+      "maxDeg": 38.42539841394096
+    },
+    "C": {
+      "edgeCount": 114,
+      "p50Deg": 7.226625847807515,
+      "p95Deg": 23.065588265523523,
+      "maxDeg": 33.94831049884988
+    }
+  },
+  "visual": {
+    "authorScopedNoNewGrossTear": true,
+    "why": "Actual C native renders were viewed and show continuous mouth seam and comparable full head appearance; no visible gross tear introduced. B/C retain source lip pose more coherently than A; differences in full head appearance are small. This is relative reduction evidence, not source aesthetics or full contact acceptance."
+  }
+}

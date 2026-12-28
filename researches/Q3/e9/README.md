@@ -1,6 +1,6 @@
 # Q3/e9 — Editable groom control and reuse
 
-**Status:** planned. Choose an actual suitable fixture and lock the matched protocol before execution.
+**Status:** running, first actual native Willow/Manju lock representation comparison; fixed first-phase protocol and source roster frozen. Cross-role donor transfer is a separate later condition.
 
 **Comparison.** Compare individually authored source-shaped locks, guide-generated cards with limited controls, and a permitted coherent prebuilt hairstyle fitted to a different existing head.
 
