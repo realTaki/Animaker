@@ -17,6 +17,15 @@ Catalog and release contents checked on 2026-12-27/28. Paper dataset sizes, publ
 
 For known-source experiments, retain exact external input identities, original model attribution and a consistent camera rig. Separate observed images from source geometry/semantics held for validation. A representation fitted to an exact surface is an oracle geometry upper-bound experiment; actual AI-generated reference reconstruction is a separate task. The public release can contain source-free code/metrics and permitted rendered comparisons while raw game meshes, textures and asset-specific arrays stay external. Any learned training dataset is a separate provenance and rights decision. For VRoid Hub, use permitted model-specific acquisition; its [site guidelines](https://hub.vroid.com/en/guidelines) prohibit crawler collection even where an older research repository supplies a download script.
 
+## Normal-map integration and visible-surface reconstruction
+
+- [Normal Integration: A Survey](https://arxiv.org/abs/1709.05940), Quéau, Durou and Aujol (2017): integration, boundary conditions and discontinuities.
+- [Variational Methods for Normal Integration](https://arxiv.org/abs/1709.05965), Quéau, Durou and Aujol (2017): variational solutions to noisy, irregular-domain normal fields.
+- [Bilateral Normal Integration](https://www.ecva.net/papers/eccv_2022/papers_ECCV/html/3202_ECCV_2022_paper.php), Cao et al. (ECCV 2022) · [implementation](https://github.com/xucao-42/bilateral_normal_integration): discontinuity-aware integration.
+- [SuperNormal: Neural Surface Reconstruction via Multi-View Normal Integration](https://arxiv.org/abs/2312.04803), Cao et al. (CVPR 2024) · [implementation](https://github.com/CyberAgentAILab/SuperNormal): multi-view normal constraints on a coherent neural surface.
+
+Our [Q2/e9 actual Lumine experiment](../researches/Q2/e9/experiment.ipynb) uses a simpler graph least-squares Poisson control with calibrated masks and oracle semantic support, then compares three actual generated normal maps. It measures local visible depth gains and limitations; the published methods above are related approaches, not implementations evaluated in this experiment.
+
 [Blender tool compatibility](blender-skills-tooling-review.md) records actual read-only and static export checks on two real reference models, with optional workflow lessons.
 
 See [Q2/e6](../researches/Q2/e6/experiment.ipynb) for inspected same-family VRoid female/male geometry and native expression contracts, contrasted with an independent Godette low-poly character. See [Q3](../researches/Q3/README.md) for actual hair studies and [Q8](../researches/Q8/README.md) for neural-representation literature and adjacent image-to-3D systems. Independent evaluation character projects live under [tasks/](../tasks/README.md); shared reusable code lives in [base/](../base/README.md).

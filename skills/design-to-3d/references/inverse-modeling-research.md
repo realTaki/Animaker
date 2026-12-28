@@ -54,6 +54,7 @@ Earlier negative results on thin and open features show why independent depth, c
 - A [known-mesh marker ablation](../../../references/hjt/iris-observability-followup.md), using oracle-assisted 2D identities, improved depth but still fell short of the rear-coverage and visible-row criteria.
 - The [multi-axis domain experiment](../../../references/hjt/iris-multiaxis-identifiability-note.md) used freshly sealed held angles and still missed the predeclared rear-pixel criterion.
 - The [known-mesh hair negative study](../../../references/hjt/hair-reconstruction-negative-method-note.md) suggests that a connected section or a single radial disk may be inadequate even at matched topology and face budgets. Its branch and cap candidates both fell short.
+- [Actual normal integration, Q2/e9](../../../researches/Q2/e9/experiment.ipynb): use reliable camera-space normal maps as local slope constraints, split across semantic/normal discontinuities, and anchor each layer’s depth before fusing into an editable surface. On the exact known Lumine camera and mask support, three generated maps reduced near-held common-visible MAE from 16.23 to 9.22 mm; coverage declined 2.52pp, and eye/neck layers and hidden surfaces still need geometric correspondences. The [normal-integration literature](../../../references/README.md#normal-map-integration-and-visible-surface-reconstruction) guides more coherent multi-view fusion.
 
 ## Related literature & systems
 
