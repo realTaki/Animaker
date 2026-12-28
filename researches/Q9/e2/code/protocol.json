@@ -1,0 +1,84 @@
+{
+  "id": "Q9/e2 actual elbow corrective",
+  "hypothesis": "A single local angle-driven corrective trained by actual native Preserve Volume at one high bend improves held material skin section volume/shape with no new strict crossing or physical fold regressions, using equal mesh topology. Alternative: DQ protects volume but pose-plane change/sleeve fit causes new crossings or folds, or the one correction does not generalize.",
+  "sourceSHA256": "e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775",
+  "sourceLabel": "Pilot R194 native actual GLB",
+  "blender": "5.2.6 LTS 7ff2de0bb2c1 stock importer",
+  "upstream": {
+    "url": "https://github.com/EL4CTEO/blender-skills",
+    "commit": "d26a1324ab74b5e1b952b1f7d5e776231d3aae8e",
+    "skill": "skills/blender-character-rigging/SKILL.md elbow creasing/outer falloff/corrective; local joint rotation driven, zero at rest, bake channels",
+    "note": "No upstream code copied; actual Blender preserve-volume teacher instead of generic stress fixture."
+  },
+  "training": {
+    "clip": "Sprint_Loop",
+    "time": 0.5298113226890564,
+    "key": 48,
+    "angleDeg": 112.0389253170268
+  },
+  "held": [
+    {
+      "clip": "Walk_Loop",
+      "time": 0.8303571343421936,
+      "key": 75,
+      "angleDeg": 41.396267559504174
+    },
+    {
+      "clip": "Trot_Loop",
+      "time": 0.6626865863800049,
+      "key": 60,
+      "angleDeg": 84.91929142857978
+    },
+    {
+      "clip": "Jog_Loop",
+      "time": 0.6131147742271423,
+      "key": 55,
+      "angleDeg": 107.60710545761924
+    },
+    {
+      "clip": "Guard",
+      "time": 0.28333333134651184,
+      "key": 17,
+      "angleDeg": 93.15937334734502
+    },
+    {
+      "clip": "Shot",
+      "time": 0.7166666388511658,
+      "key": 43,
+      "angleDeg": 109.00184846997763
+    }
+  ],
+  "bakedClips": [
+    "Sprint_Loop",
+    "Walk_Loop",
+    "Trot_Loop",
+    "Jog_Loop",
+    "Guard",
+    "Shot"
+  ],
+  "meshNodes": {
+    "Torso": 190,
+    "Coat": 192
+  },
+  "jointNodes": {
+    "upper": 85,
+    "lower": 86,
+    "hand": 87
+  },
+  "scope": "One left elbow, skin and visible sleeve local region, same source topology 26579V46359T Torso / 36683V64336T Coat, no new faces/weight edits. Baseline native original LBS; B one corrective target on each of exactly two original meshes, same single scalar local-angle driver. Each original clip/bone data untouched; only six declared native clips add paired weight channels. No claim of other joints or all clips.",
+  "support": "At bind actual left lowerarm joint, axis upper\u2192lower; |t|<.075m, radius<.100m, weights to actual upper/lower pair sum>=.999. C2 profile max(1\u2212(t/.075)^2,0)^3 times smootherstep radial taper .085\u2192.100m. Existing preflight exact two bone rows 510 Torso/5511 Coat. Actual support unchanged once fitted. Native source PreserveVolume OFF verified at fit; teacher ON same actual pose, inverse actual raw LBS world linear mapping of teacher minus baseline, multiplied fixed taper. Actual direct raw/native LBS agreement required <=.2mm; no delta >50mm. Preserve original normals by rotation from actual indexed geometric normals, same support, not lighting compensation.",
+  "driver": "Positive increasing normalized 1\u2212cos(angle/2), scaled relative to true rest and train angle, clipped [0,1]. Samples from original lowerarm native key times, same output weight track on skin/sleeve. No pose-wise fitting. Held pose shape unseen when fitting; only fixed source bone angles used to encode driver.",
+  "physical": "Actual Float64 pose P/I same IDs; compare selected support triangles touching changed region to full Torso+Coat union (posed bounding crop with exact canonical broad-phase equivalence); distinguish self versus cross and preexisting vs new exact pairs. Strict gate ignores exact tangencies, shared IDs, coplanar. No-new actual intersections, no new degenerate triangles at every held pose. Dihedral p95 on fixed actual skin/sleeve support internal+boundary edges, B increase <=5deg per mesh/pose. Rest unchanged outside support. No invisible whole-character clearance claim.",
+  "metrics": "True source skin exact positional weld on only material section; verify source duplicates maintain pose agreement <=2um at measured cut. Three actual closed distal section loops t=0,+.01,+.02m; compare projected area along true bone bisector at each, reference actual rest. Actual source interval [0,.02] clips to 98V192T closed Euler2 with caps; cap fans measured true deformed material surface, compare absolute log enclosed-volume ratio to rest (not true anatomy/whole elbow; no true posed reference). Upper negative slices have real open paths and excluded. Evaluate same source barycentric sample refs, no tuning. Primary held mean abs log volume deviation B<=.80 A, >=4/5 within A+.02 log. Secondary mean abs log projected area deviation B<=.90 A, no held pose worse by >.08 log. Report raw volumes/section area ratios, baseline vs new local fold/strict pairs, CPU time, actual native fixed-camera sleeve and bare deformation. No genuine truth target posed beyond physical consistency.",
+  "gate": [
+    "exact original geometry/index/weights/all animation old channels, only local targets",
+    "held volume gain and >=4/5 nonregression",
+    "held area gain without >.08 regression",
+    "no newly introduced strict physical pair IDs in tested torso/coat and no extra degenerate",
+    "held local crease p95 <=5deg adverse",
+    "ordinary supported stock consumer actual held pose readback and correct exported morph weights, max raw/native local difference <=0.2mm",
+    "actual visual no gross new pinching/bulging/seams in same cameras"
+  ],
+  "decision": "All numeric + actual independent visual required; any gate failure is strict negative, keep method/data and no reweight or reroll. Scope comparative physical preservation, not artistic objective or full animation collision proof.",
+  "canonicalStrictGateSHA256": "67459475126b63a0faef380e3437f00b0dd67541a7db2b31f9f82c8d0e06f36a"
+}
