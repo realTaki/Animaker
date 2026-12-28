@@ -1156,6 +1156,45 @@
             "zh": "NURBS更平滑却新增80对自交；Loft改变接触及UV，两者未达标。"
           },
           "link": "researches/Q9/e1/experiment.ipynb"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Corrective bend shapes",
+            "zh": "关节弯曲纠正形态"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare real elbow and knee poses.",
+            "zh": "比较真实肘膝关节姿态。"
+          },
+          "link": "researches/Q9/e2/README.md"
+        },
+        {
+          "id": "e3",
+          "title": {
+            "en": "Cloth border panels",
+            "zh": "布料边界片"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Evaluate matched real garment surfaces.",
+            "zh": "比较实际服饰曲面。"
+          },
+          "link": "researches/Q9/e3/README.md"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Three-Live CPU verification",
+            "zh": "Three-Live CPU 验证"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "8 exact masks: 12.42→0.65 s with local MCP. Color and rig gates remain open.",
+            "zh": "8 张遮罩逐字节一致，本地 MCP 12.42→0.65秒；材质和骨骼仍需验证。"
+          },
+          "link": "researches/Q9/e4/experiment.ipynb"
         }
       ]
     },
@@ -1382,6 +1421,18 @@
       "caption": {
         "en": "Full-turn previews: source, painted diagnostic and coarse geometry. Registered contour optimizes yaw/slide and excludes ears; feature geometry remains open.",
         "zh": "完整转台预览：参考、贴图诊断与粗模。注册轮廓优化角度/平移、排除耳部；真实五官仍待建模。"
+      }
+    },
+    {
+      "id": "q9-native-cpu",
+      "qid": "Q9/e4",
+      "title": {
+        "en": "Headless CPU verification",
+        "zh": "无浏览器 CPU 验证"
+      },
+      "caption": {
+        "en": "Actual fixed geometry: stock vs native color and silhouette difference. Eight-view masks pass; appearance requires its own check.",
+        "zh": "相同实际几何：标准加载与 CPU 色彩/轮廓对照。八视角遮罩通过，材质独立验收。"
       }
     }
   ],
