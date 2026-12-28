@@ -10,3 +10,5 @@
 - [e2](e2/experiment.ipynb): smooth lighting normals on actual Willow/Manju (default rejected 7/8 numeric gates; half reduces stray patches, nose relief tradeoff; blind readability prefers Laplacian).
 - [e3](e3/README.md): ink outlines from an enlarged shell on whole heads (planned).
 - [e4 — Painting a computed head from four level pictures](e4/experiment.ipynb): letting the front picture own each whole eye removed the doubled eye corners on Pilot, Manju and Willow without harming the front view. A flat shade under the jaw cleaned up the chin on all three, but was wrong on one of two known heads, so it stays a style choice.
+
+- [e5 — Semantic lighting and stable face readability](e5/README.md): planned, source-method group G5.

@@ -1,5 +1,5 @@
 # Q2/e13 — Semantic modular versus whole-head-first modeling
-**Status:** planned. Real role and protocol to be frozen before modeling.
+**Status:** evidence ready. First matched bare-head stage source is sealed; independent scientific QA and owner archive pending.
 
 **Question.** Does starting from semantic simple modules and assembling purpose-specific connected skin and independent optical/oral/hair parts improve an agent's actual head construction and editability relative to fitting a whole head first?
 
