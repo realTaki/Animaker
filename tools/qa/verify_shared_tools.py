@@ -113,7 +113,7 @@ def role_maps():
             green_down = n.copy()
             green_down[..., 1] = np.where(n.max(2) > 24, 255 - n[..., 1], 0)
             flips += not a['problems'] and not b['problems'] and any('green' in p for p in guidance_maps.normal_map(green_down, True)['problems'])
-    say(worst < 1e-12, f'guidance maps, Q2/e12: {count} recorded numbers, largest difference {worst:.1e}')
+    say(count == 81 and worst < 1e-12, f'guidance maps, Q2/e12: {count} recorded numbers, largest difference {worst:.1e}')
     say(flips == 9, f'guidance maps: {flips} of 9 real maps pass as they are and are caught with green turned over')
 
 
@@ -173,9 +173,14 @@ def browser(folder):
     config = json.loads((RESEARCH / 'Q9/e4/config.json').read_text())
     parts = PosedGLB(fetch(folder, 'willow-head.glb', config['input']['headSha256'])).parts()
     c, low, far = config['camera'], 1., 0.
-    for i, cam in enumerate(json.loads((folder / 'cameras.json').read_text())):
+    cameras = json.loads((folder / 'cameras.json').read_text())
+    if [(v['yaw'], v['pitch']) for v in cameras] != [(r['camera']['yaw'], r['camera']['pitch']) for r in record['rows']] or len(cameras) != 8:
+        raise ValueError('cameras.json is not the camera list of Q9/e4')
+    for i, cam in enumerate(cameras):
         mine = draw(parts, Camera(cam['target'], c['orthoHeightReference'], cam['yaw'], cam['pitch'], (c['height'], c['width']), c['distance']), ())['mask']
         real = np.asarray(Image.open(folder / f'{i:02d}-stock-mask.png').convert('L')) > 127
+        if real.sum() != record['rows'][i]['stockPixels']:
+            raise ValueError(f'{i:02d}-stock-mask.png is not the picture Q9/e4 measured')
         edge = lambda m: m & ~ndi.binary_erosion(m)
         d = np.r_[ndi.distance_transform_edt(~edge(mine))[edge(real)], ndi.distance_transform_edt(~edge(real))[edge(mine)]]
         low, far = min(low, (mine & real).sum() / (mine | real).sum()), max(far, np.percentile(d, 95))
@@ -203,6 +208,9 @@ def hidden_parts(folder):
         have = [round(float(np.nanmean(np.abs(d - true)[on])) * 1000 / cam['scale'], 1) for d in (high, got[0][0], got[1][0])]
         say(max(abs(a - b) for a, b in zip(have, want)) <= .2, f'normal integration, whole Willow head, yaw {yaw}: mean depth error {have[0]} mm from outlines, '
             f'{have[1]} with one label per part, {have[2]} with labels also cut where one surface hides another')
+        for name, (d, _, info) in zip(('per part', 'also cut'), got):
+            fit = normal_integration.outline_support([(c['R'], v['mask']) for c, v, _ in views], k, d)
+            print(f"         labels {name}: of {info['pixels']} pixels {info['pixels_outside_limits']} lie outside their limits, {fit['outside_another_outline']} outside another outline, {fit['limits_with_a_gap']} have limits with a gap")
 
 
 def brows(folder):
@@ -212,7 +220,10 @@ def brows(folder):
         w = want['arms'][arm]
         model = PosedGLB(fetch(folder, f'{arm}.glb', w['actualGLBSHA']))
         face, rest, rows = model.nodes[196]['name'], [], []
-        for clip in (c['name'] for c in model.doc['animations'] if c['name'].startswith('Q4e4_')):
+        clips = [c['name'] for c in model.doc['animations'] if c['name'].startswith('Q4e4_')]
+        if len(clips) != 9:
+            raise ValueError(f'{arm}.glb should hold nine Q4/e4 clips')
+        for clip in clips:
             poses = [model.parts(hide=['Hair', 'Temporal_roots'], clip=clip, time=q / 2) for q in np.linspace(0, 1, 9)]
             for node in (57, 56):
                 got = sweep(poses, [model.nodes[node]['name']])['steps']

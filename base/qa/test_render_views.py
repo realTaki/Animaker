@@ -69,6 +69,25 @@ class Posed(unittest.TestCase):
         write(self.path, [{'name': 'Lid', 'mesh': 0}], [{'extras': {'targetNames': ['A', 'B', 'C']}, 'primitives': [prim(p, f, targets=[shift(1), shift(5), shift(6)])]}])
         at, got = poses(PosedGLB(self.path), 7, ['A,B,C'])
         np.testing.assert_allclose([g[0].points[0, 0] - p[0, 0] for g in got], [0, .5, 1, 3, 5, 5.5, 6], atol=1e-6)
+        at, got = poses(PosedGLB(self.path), 5, ['A,B,C'])  # even steps would miss A and B
+        np.testing.assert_allclose(at, [0, .25, 1 / 3, .5, 2 / 3, .75, 1])
+
+    def test_names_scene_and_drawing_modes(self):
+        p, f = ellipsoid(rows=4, around=6)
+        nodes = [{'name': 'Lid', 'mesh': 0}, {'name': 'Lid', 'mesh': 0, 'translation': [5, 0, 0]}, {'name': 'Spare', 'mesh': 0}]
+        write(self.path, nodes, [{'primitives': [prim(p, f), prim(p, np.arange(4), mode=1)]}], scene=[0, 1])
+        m = PosedGLB(self.path)
+        names = lambda **k: [q.name for q in m.parts(**k)]
+        self.assertEqual(names(), ['Lid/0', 'Lid#1/0'])  # two of one name stay apart, lines and other scenes are left out
+        self.assertEqual(len(read_glb(self.path)), 2)
+        self.assertEqual(names(hide=['lid#1/0']), ['Lid/0'])
+        self.assertEqual(names(only=['Lid*'], hide=['Lid#1']), ['Lid/0'])
+        self.assertEqual(names(hide=['Lid/0']), ['Lid#1/0'])
+        with self.assertRaises(ValueError):
+            names(hide=['Lid'])  # nothing left
+        write(self.path, nodes[:1], [{'primitives': [prim(p, f, mode=5)]}])
+        with self.assertRaises(ValueError):
+            PosedGLB(self.path).parts()
 
     def test_mirrored_node_stays_outward(self):
         p, f = ellipsoid()
@@ -139,6 +158,13 @@ class Views(unittest.TestCase):
             subprocess.run([*run, str(d / 'o'), '--yaw', '0,-45', '--pixels', '200', '--passes', 'mask,clay,wire,parts,depth'], check=True, capture_output=True)
             views = json.loads((d / 'o' / 'views.json').read_text())['views']
             self.assertEqual([v['yaw_deg'] for v in views], [0, -45])
+            write(d / 'b.glb', [{'name': 'Head', 'mesh': 0, 'scale': [2, 1, 1]}], [{'primitives': [prim(p, f)]}])
+            again = [*run[:-1], str(d / 'b.glb'), str(d / 'o2')]
+            subprocess.run([*again, '--like', str(d / 'o' / 'views.json')], check=True, capture_output=True)
+            same = json.loads((d / 'o2' / 'views.json').read_text())['views']
+            camera = lambda v: {k: v[k] for k in ('yaw_deg', 'pitch_deg', 'target_m', 'picture_height_m', 'pixels', 'distance_m')}
+            self.assertEqual([camera(v) for v in same], [camera(v) for v in views])
+            self.assertNotEqual(subprocess.run([*again, '--frame', '0,0,0,1'], capture_output=True).returncode, 0)
             for v in views:
                 self.assertEqual(int((np.array(Image.open(d / 'o' / v['files']['mask'])) > 0).sum()), v['foreground_pixels'])
                 self.assertEqual(int(np.isfinite(np.load(d / 'o' / v['files']['depth'])).sum()), v['foreground_pixels'])
@@ -163,8 +189,19 @@ class Sweep(unittest.TestCase):
             self.assertEqual(got['tested_triangles'], 1)
             run = [sys.executable, '-B', str(HERE / 'morph_sweep.py'), str(path), '--morph', 'Slide', '--check']
             self.assertEqual(subprocess.run(run, capture_output=True).returncode, 1)
+        self.assertEqual(got['steps'][6]['gone_pairs'], {})
         with self.assertRaises(ValueError):
             sweep([both[0], both[0]])
+        mixed = [Part(q.name, q.points, q.triangles[:, [1, 2, 0]]) for q in both[6]]
+        with self.assertRaises(ValueError):
+            sweep([both[0], mixed])
+
+    def test_neighbours_across_a_split_seam_are_counted_apart(self):
+        a, b = np.array([[0, 0, 0], [1, 0, 0], [0, 1, 0.]]), np.array([[0, 0, 0], [1, 1, 0], [-1, 1, .5]])
+        pose = lambda z: [Part('Sheet/0', np.vstack([a, b + [[0, 0, 0], [0, 0, z], [0, 0, -z]]]), np.arange(6).reshape(2, 3))]
+        got = sweep([pose(.1), pose(.4), pose(-.6), pose(1.5)])['steps']
+        self.assertTrue(all(s['new'] == s['new_across_seams'] for s in got))
+        self.assertGreater(max(s['new'] for s in got), 0)
 
 
 if __name__ == '__main__':

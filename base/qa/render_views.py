@@ -7,7 +7,10 @@ One picture maker for every "render at the panel's angle" step. No browser, grap
 always gives the same pixels. Yaw 0 looks at the front (+Z), yaw 90 at the figure's left side, pitch looks down from above.
 Orthographic unless --distance is given. A pixel belongs to the nearest triangle under its centre. The back of a face is
 hidden where the file's material says so, as in any viewer; --cull none shows both sides everywhere. No textures, shaders,
-outline shells or cast shadows: this shows form, not the finished look.
+outline shells or cast shadows: this shows form, not the finished look. The wire shows the triangles of the file, so an
+authored quad appears with its diagonal.
+
+To repeat a round exactly, pass its record: --like OLD/views.json takes over every camera and the picture size.
 
 Writes NAME-mask.png, NAME-clay.png, NAME-wire.png (binary, hidden edges left out), NAME-parts.png and NAME-depth.npy
 (metres from the camera plane, NaN outside) plus views.json with the exact cameras, in the formats that
@@ -224,7 +227,8 @@ def main():
     ap.add_argument('--morph', action='append', default=[], metavar='NAME=WEIGHT')
     ap.add_argument('--clip')
     ap.add_argument('--time', type=float, default=0.)
-    ap.add_argument('--frame', type=_angles, help='x,y,z,height in metres of the middle and height of the picture; keep it the same between rounds')
+    ap.add_argument('--like', type=Path, help='views.json of an earlier round: the same cameras and picture size')
+    ap.add_argument('--frame', type=_angles, help='x,y,z,height in metres of the middle and height of the picture; needs --width')
     ap.add_argument('--width', type=int, help='picture width; as wide as the figure needs when left out')
     ap.add_argument('--distance', type=float, help='camera distance in metres for perspective')
     ap.add_argument('--cull', choices=('file', 'back', 'none'), default='file')
@@ -232,6 +236,8 @@ def main():
     passes = set(a.passes.split(',')) | ({'wire'} if a.wire else set())
     if passes - set(PASSES):
         ap.error(f'unknown pass {sorted(passes - set(PASSES))}')
+    if a.frame and (len(a.frame) != 4 or not a.width):
+        ap.error('--frame needs four numbers and --width, or the picture would change with the model')
     model = PosedGLB(a.glb)
     pose = dict(morphs=morph_weights(a.morph), clip=a.clip, time=a.time)
     parts = model.parts(a.only, a.hide, **pose)
@@ -241,22 +247,24 @@ def main():
         target, span = np.array(a.frame[:3]), a.frame[3]
     size = (a.pixels, a.width or int(np.ceil(a.pixels * wide)))
     a.out.mkdir(parents=True, exist_ok=True)
+    cameras = [Camera(target, span, yaw, pitch, size, a.distance) for yaw in a.yaw for pitch in a.pitch]
+    if a.like:
+        cameras = [Camera(v['target_m'], v['picture_height_m'], v['yaw_deg'], v['pitch_deg'], v['pixels'][::-1], v['distance_m'])
+                   for v in json.loads(a.like.read_text())['views']]
     views = []
-    for yaw in a.yaw:
-        for pitch in a.pitch:
-            name = f'yaw{yaw:+07.1f}-pitch{pitch:+05.1f}'
-            camera = Camera(target, span, yaw, pitch, size, a.distance)
-            got = draw(parts, camera, passes, a.cull, wire)
-            files = {}
-            for k in sorted(passes):
-                path = a.out / f'{name}-{k}.{"npy" if k == "depth" else "png"}'
-                if k == 'depth':
-                    np.save(path, got[k])
-                else:
-                    Image.fromarray(got[k].astype(np.uint8) * 255 if got[k].dtype == bool else got[k]).save(path)
-                files[k] = path.name
-            views.append({'name': name, **camera.describe(), 'depth_plane_m': (a.distance or 10 * span) if 'depth' in passes else None,
-                          'foreground_pixels': int(got['mask'].sum()), 'files': files})
+    for camera in cameras:
+        name = f'yaw{camera.yaw:+07.1f}-pitch{camera.pitch:+05.1f}'
+        got = draw(parts, camera, passes, a.cull, wire)
+        files = {}
+        for k in sorted(passes):
+            path = a.out / f'{name}-{k}.{"npy" if k == "depth" else "png"}'
+            if k == 'depth':
+                np.save(path, got[k])
+            else:
+                Image.fromarray(got[k].astype(np.uint8) * 255 if got[k].dtype == bool else got[k]).save(path)
+            files[k] = path.name
+        views.append({'name': name, **camera.describe(), 'depth_plane_m': (camera.distance or 10 * camera.span) if 'depth' in passes else None,
+                      'foreground_pixels': int(got['mask'].sum()), 'files': files})
     record = {'asset': a.glb.name, 'asset_sha256': hashlib.sha256(a.glb.read_bytes()).hexdigest(), 'pose': pose,
               'parts': [p.name for p in parts], 'triangles': sum(len(p.triangles) for p in parts), 'cull': a.cull, 'views': views}
     (a.out / 'views.json').write_text(json.dumps(record, indent=1) + '\n')

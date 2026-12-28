@@ -22,6 +22,7 @@ stands on its own sole). Where the figure sits in its box is not an error and is
 Not separated from shape, and never corrected: a wrong camera angle, another pose, a wrong pair of lines. The
 dressed Willow against itself: 20 degrees of yaw read as up to 4.5% of width, 12 degrees of looking down as 1.2%, and on
 other parts it can be more. Settle the angle first.
+It is a check of coarse proportions, not an acceptance test: accept on fixed cameras with the parts masked that must fit.
 It compares outlines. Eyes, mouth and inner lines still need `sheet_overlay.py` or your own look at the board.
 """
 import argparse

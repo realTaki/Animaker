@@ -22,7 +22,7 @@ KIND = {5120: '<i1', 5121: '<u1', 5122: '<i2', 5123: '<u2', 5125: '<u4', 5126: '
 
 @dataclass
 class Part:
-    name: str  # node name and primitive number, as in mesh_report
+    name: str  # node name and primitive number; a second node of the same name is called Name#17/0 after its node number
     points: np.ndarray
     triangles: np.ndarray
     two_sided: bool = False  # what the material says; a viewer hides the back of the other parts
@@ -56,8 +56,11 @@ def slerp(a, b, t):
 
 
 def wanted(name, only=(), hide=()):
-    """Name filter with * and ?, capitals ignored. `only` empty means every part."""
-    hit = lambda patterns: any(fnmatchcase(name.lower(), p.lower()) for p in patterns)
+    """Filter for a part called `Node/0`, with * and ?, capitals ignored. `Node/0` means that one part, `Node` every part of every
+    node of that name. `hide` wins over `only`."""
+    node = name.rpartition('/')[0]
+    names = {name, node, node.partition('#')[0]}
+    hit = lambda patterns: any(fnmatchcase(n.lower(), p.lower()) for n in names for p in patterns)
     return (not only or hit(only)) and not hit(hide)
 
 
@@ -68,6 +71,19 @@ class PosedGLB:
         self.nodes = self.doc.get('nodes', [])
         self.parent = {c: n for n, node in enumerate(self.nodes) for c in node.get('children', ())}
         self._cache = {}
+        scenes, shown = self.doc.get('scenes'), list(range(len(self.nodes)))
+        if scenes:  # a viewer opens one scene; nodes outside it are not shown
+            shown, todo = [], list(scenes[self.doc.get('scene', 0)].get('nodes', ()))
+            while todo:
+                n = todo.pop()
+                shown.append(n)
+                todo += self.nodes[n].get('children', ())
+        self.shown, self.label, used = sorted(shown), {}, set()
+        for n in self.shown:
+            name = str(self.nodes[n].get('name', n))
+            self.label[n] = f'{name}#{n}' if name in used else name
+            if 'mesh' in self.nodes[n]:
+                used.add(name)
 
     # --- data -----------------------------------------------------------------
 
@@ -114,6 +130,10 @@ class PosedGLB:
     def clip_length(self, name):
         return max(float(self.array(s['input']).max()) for s in self.clip(name)['samplers'])
 
+    def clip_keys(self, name):
+        """Every time at which some channel of the clip has a key."""
+        return np.unique(np.concatenate([self.array(s['input'])[:, 0] for s in self.clip(name)['samplers']]))
+
     def _at_time(self, name, time):
         """{(node, path): value} of a clip at one time; LINEAR and STEP, as the glTF text defines them."""
         clip, out = self.clip(name), {}
@@ -152,7 +172,7 @@ class PosedGLB:
         return out
 
     def parts(self, only=(), hide=(), morphs=None, turn=None, clip=None, time=0.):
-        """Triangle parts in one world frame.
+        """Triangle parts of the scene a viewer opens, in one world frame. Points and lines are not surfaces and are left out.
 
         `morphs` maps a morph name to its weight and reaches every mesh that has it; other targets keep the weight the
         file gives them. `clip` and `time` pose the file first; `turn` and `morphs` then go on top.
@@ -160,7 +180,8 @@ class PosedGLB:
         morphs, used = dict(morphs or {}), set()
         moved = self._at_time(clip, time) if clip else {}
         place, out = self.world(turn, moved), []
-        for n, node in enumerate(self.nodes):
+        for n in self.shown:
+            node = self.nodes[n]
             if 'mesh' not in node:
                 continue
             mesh, names = self.doc['meshes'][node['mesh']], self.morph_names(n)
@@ -172,9 +193,11 @@ class PosedGLB:
                     weight[k] = morphs[name]
                     used.add(name)
             for k, p in enumerate(mesh['primitives']):
-                name = f"{node.get('name', n)}/{k}"
-                if p.get('mode', 4) != 4 or not wanted(name, only, hide) and not wanted(name.rsplit('/', 1)[0], only, hide):
+                name = f'{self.label[n]}/{k}'
+                if p.get('mode', 4) < 4 or not wanted(name, only, hide):
                     continue
+                if p.get('mode', 4) > 4:
+                    raise ValueError(f'{name} is a triangle strip or fan; export plain triangles')
                 if 'KHR_draco_mesh_compression' in p.get('extensions', {}):
                     raise ValueError(f'{name} is compressed; export it without Draco')
                 at = p['attributes']

@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fit'))
 from guidance_maps import decode, depth_map, normal_map  # noqa: E402
-from normal_integration import Settings, integrate, outline_limits, seat  # noqa: E402
+from normal_integration import Settings, integrate, outline_limits, outline_support, seat  # noqa: E402
 
 N = 161
 
@@ -60,6 +60,19 @@ class NormalIntegration(unittest.TestCase):
         self.assertLess(abs(np.median((depth - z)[middle])), 6)
         self.assertLess(np.nanmax(np.abs(seat(depth, region, z) - z)[middle]), 1.)
         self.assertLess(info['slope_rms'], .1)
+        fits = outline_support(self.views(m), 0, np.where(m, z, np.nan))
+        self.assertLess(fits['outside_another_outline'], .01 * fits['pixels'])
+        self.assertEqual(outline_support(self.views(m), 0, np.where(m, 500., np.nan))['outside_another_outline'], fits['pixels'])
+
+    def test_a_lone_pixel_sits_on_its_upper_limit_and_a_gap_is_reported(self):
+        one = np.zeros((9, 9), bool)
+        one[4, 4] = True
+        depth, _, info = integrate(one, np.tile([0., 0., 1.], (9, 9, 1)), one.astype(int), np.full((9, 9), -4.), np.full((9, 9), 12.))
+        self.assertEqual((depth[4, 4], info['single_pixels'], info['pixels_outside_limits']), (12., 1, 0))
+        m, _, _ = ball(20.)
+        two = np.roll(m, 40, 1) | np.roll(m, -40, 1)  # seen from the side, two balls one behind the other
+        views = [self.views(m)[0], (self.views(m)[2][0], two)]
+        self.assertGreater(outline_support(views, 0, np.where(m, 0., np.nan))['limits_with_a_gap'], .9 * m.sum())
 
     def test_no_depth_without_a_direction_or_limits(self):
         m, n, _ = ball()

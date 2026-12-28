@@ -7,7 +7,7 @@ import numpy as np
 SIZE = {1: 'SCALAR', 3: 'VEC3', 4: 'VEC4', 16: 'MAT4'}
 
 
-def write(path, nodes, meshes, skins=None, animations=None, materials=None):
+def write(path, nodes, meshes, skins=None, animations=None, materials=None, scene=None):
     """`meshes` and the others are plain glTF, but any NumPy array inside them is stored and replaced by its accessor."""
     blob, views, accessors = bytearray(), [], []
 
@@ -28,7 +28,7 @@ def write(path, nodes, meshes, skins=None, animations=None, materials=None):
             return {k: walk(v) for k, v in x.items()}
         return [walk(v) for v in x] if isinstance(x, (list, tuple)) else x
     child = {c for n in nodes for c in n.get('children', ())}
-    doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [i for i in range(len(nodes)) if i not in child]}], 'nodes': nodes}
+    doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [i for i in range(len(nodes)) if i not in child] if scene is None else scene}], 'nodes': nodes}
     for key, value in (('meshes', meshes), ('skins', skins), ('animations', animations), ('materials', materials)):
         if value:
             doc[key] = walk(value)
