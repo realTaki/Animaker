@@ -13,9 +13,11 @@ See [inverse-modeling-research.md](../../skills/design-to-3d/references/research
 - [e2](e2/experiment.ipynb): actual rooted lash-tuft and source-specific closed/smile arms (both rejected; real physical crossing and collapse remain).
 - [e3](e3/experiment.ipynb): actual R194 modular mouth and jaw, C 5/8 and wider D 9/11 rejected; real oral/head crossings remain.
 - [e4](e4/experiment.ipynb): first personalized brow-only substage, held arc 15.87→8.69 px; both native animated arms fail clearance; bounded repair infeasible.
-- [e5](e5/README.md): semantic retopology with UV/rig/morph transfer (active).
+- [e5](e5/README.md): semantic retopology with UV/rig/morph transfer (evidence ready).
 - [e6](e6/README.md): standardized moving showcase versus still review as a defect detector (planned).
 
 ## Shared actual Pilot facial-reference inputs
 
 Three original single-call ImageGen sheets use the same registered neutral Pilot video crops: [eye-only](e2/inputs/eye-reference.png), [mouth-only](e3/inputs/mouth-reference.png) and [nine expressions](e4/inputs/expression-reference.png). The [exact shared prompts and output provenance](inputs/pilot-expression-provenance.json) retain all digests, labels and the generation conditions. The neutral anchors are video frame 240 (front) and frame 284 (estimated −39.61°), registered using the established [carrier cameras](../../tasks/pilot/studies/carrier-structure/protocol/cameras.json) and [spatial-cage replay](../../tasks/pilot/studies/spatial-cage/replay.py). These are actual new generated design targets; measure registration and non-target drift before interpreting their feature changes.
+
+- [e7 — Actual motion contact and retarget quality](e7/README.md): planned, source-method group G3.

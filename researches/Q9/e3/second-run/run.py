@@ -1,7 +1,7 @@
 """One coat panel and one cape panel, made by hand and by `edgeSheet` from the same two borders.
 
     npm run willow:export && npm run pilot:export      # Pilot needs Node 24 to match its accepted file
-    python researches/Q9/e3/run.py                     # writes result.json and comparison.png
+    python researches/Q9/e3/second-run/run.py                     # writes result.json and comparison.png
 """
 import argparse
 import json
@@ -18,8 +18,8 @@ from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
-sys.path[:0] = [str(ROOT / 'researches/Q10/e3'), str(ROOT / 'base/qa'), str(ROOT / 'researches/Q9/e2')]
+ROOT = HERE.parents[3]
+sys.path[:0] = [str(ROOT / 'researches/Q10/e3'), str(ROOT / 'base/qa')]
 from mesh_report import is_clean, mesh_report  # noqa: E402
 from scene import Camera, File, raster, unit, weld  # noqa: E402
 from strict_crossing_gate import cross_exact  # noqa: E402
@@ -27,13 +27,13 @@ from strict_crossing_gate import cross_exact  # noqa: E402
 GAP, HIGH, QUICK = .006, 900, 300  # metres of clearance; picture height for scores and during the search
 PANELS = {
     'Pilot coat': {
-        'file': 'dist/pilot/anime-pilot.glb', 'node': 'Coat', 'grid': (51, 47), 'front': 0, 'side': 'l', 'sheet': 'tasks/pilot/inputs/views/body/full-body-four-view.png',
+        'file': 'dist/pilot/anime-pilot.glb', 'node': 'Coat', 'grid': (51, 47), 'paper': 8, 'front': 0, 'side': 'l', 'sheet': 'tasks/pilot/inputs/views/body/full-body-four-view.png',
         # Camera yaw, the figure's box in the sheet, and on which side of the figure the panel makes the outline.
         'views': [('front', 0, (100, 10, 520, 830), 'right'), ('side', 90, (600, 10, 830, 830), 'right'), ('back', 180, (880, 10, 1290, 830), 'left')],
         'body': ('Torso', 'Legs'), 'rest': ('Hair', 'Face', 'Temporal'),
         'source': ('tasks/pilot/cloth/coat.ts', ['const LEFT = [', 'const SLIM', 'const FOLDS', 'const HEM = quick', 'TOP = quick'])},
     'Willow cape': {
-        'file': 'dist/willow/willow-wardrobe.glb', 'node': 'Open mantle panel r', 'grid': (36, 33), 'front': 35, 'side': 'r', 'sheet': 'tasks/willow/inputs/views/body/full-body-four-view.png',
+        'file': 'dist/willow/willow-wardrobe.glb', 'node': 'Open mantle panel r', 'grid': (36, 33), 'paper': 8, 'front': 35, 'side': 'r', 'sheet': 'tasks/willow/inputs/views/body/full-body-four-view.png',
         'views': [('front', 0, (40, 20, 410, 1005), 'left'), ('side', 270, (780, 20, 1080, 1005), 'left'), ('back', 180, (1120, 20, 1500, 1005), 'right')],
         'body': ('Bare leg', 'Linen shorts', 'Turned shorts', 'Shorts', 'Bodice', 'Bound bodice', 'Front busk', 'Saddle belt', 'Belt welt', 'Linen chemise', 'Suede', 'Boot', 'Outsole', 'Turnover', 'Soft cuff', 'Folded cuff', 'Ankle', 'Ruched', 'Shoulders and nape'),
         'rest': ('Cream', 'Inner', 'Long', 'Front', 'Back curl', 'Spring', 'Explicit'),
@@ -160,15 +160,20 @@ def move(table, v, joints, weights):
 
 
 def drawn(c):
-    """Outer edge of the drawn figure per row, in heights above the sole (0) up to the crown (1)."""
-    a = np.asarray(Image.open(ROOT / c['sheet']).convert('RGB')).astype(int)
+    """The drawn figure per view as a mask. The paper is taken from a border strip of the box and its grain from the same strip,
+    so that pale hair on cream and a white coat on grey still count as figure."""
+    a = np.asarray(Image.open(ROOT / c['sheet']).convert('RGB')).astype(float)
     out = {}
     for name, _, (x0, y0, x1, y1), side in c['views']:
-        cut = a[y0:y1, x0:x1]
-        ground = np.median(np.vstack([cut[:, :6].reshape(-1, 3), cut[:, -6:].reshape(-1, 3)]), axis=0)
-        m = ndi.binary_fill_holes(ndi.binary_opening(np.abs(cut - ground).max(2) > 26))
+        cut = ndi.uniform_filter(a[y0:y1, x0:x1], (3, 3, 0))
+        strip = np.vstack([cut[:, :6].reshape(-1, 3), cut[:, -6:].reshape(-1, 3)])
+        ground = np.median(strip, axis=0)
+        limit = max(c['paper'], 1.5 * np.percentile(np.abs(strip - ground).max(1), 99))
+        m = ndi.binary_fill_holes(ndi.binary_closing(np.abs(cut - ground).max(2) > limit, iterations=2))
+        m = ndi.binary_opening(m, iterations=1)
         label, n = ndi.label(m)
-        m = label == 1 + int(np.argmax(ndi.sum(m, label, range(1, n + 1))))
+        size = ndi.sum(m, label, range(1, n + 1))
+        m = np.isin(label, 1 + np.flatnonzero(size > .01 * size.max()))
         out[name] = m
     return out
 

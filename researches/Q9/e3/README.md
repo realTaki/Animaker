@@ -1,64 +1,174 @@
-# Q9/e3 — Cloth panels between two border lines on a real garment
+# Q9/e3 — Two edge lines on two actual wide garment panels
 
-**Status:** completed on two panels. The claim **holds with one correction made after the first run**: the arms must be in the `avoid` list. As we first set it up, without them, the coat panel cut into the upper arm and failed.
+**Result: the tested wide-wrap use of two-border sheet construction fails
+the real garment geometry, source contour and physical pose gates.** This
+is a real Animake comparison motivated by the garment workflow review, not
+a direct benchmark of EL4CTEO Blender's garment.py or its Surface Deform
+operator (the latter is a separate proposed comparison). It tests the
+portable Animake edgeSheet implementation, with no added paid service and
+no third-party mesh. Both original native authored garments remain the
+comparison, not an art or collision-free release.
 
-**Also open.** Main registered a further role study of this question on 2026-12-28 (active; actual role study assigned, protocol/source being frozen; no measured result yet). It is separate from the run below.
+**Second run.** An [independent run](second-run/README.md) on the same two panels also rejects
+the claim, after its outline reader was corrected. It swaps the inputs of both runs one at a time:
+most self crossings below come from the wide capsules, not from the two borders.
 
-**Claim to test.** [`edgeSheet`](../../../base/garments/edge-sheet.mjs) builds a usable loose panel from its two border lines. So far one sample panel was checked: closed, 6 mm clear of the body at rest.
+![Actual original reference, native, two borders, and two borders + folds](results/actual-static-comparison.jpg)
 
-**Inputs.** One Pilot coat panel and one Willow skirt or cape panel, with the existing hand-made versions in `tasks/pilot/cloth/` and `tasks/willow/cloth/` as reference builds and the registered body sheets as drawings.
+## Actual inputs and fixed paired intervention
 
-**Arms.** (1) the existing hand-made panel; (2) `edgeSheet` from the same two borders without folds; (3) `edgeSheet` with folds.
+- Pilot actual ordinary R212-equivalent GLB (debe36af…), existing positive-X
+  half of Coat node192. Its actual first grid/closed rim readback maps 50×46
+  cells to 5,186 raw attribute vertices / 9,584 indexed triangles. Native
+  shell thickness 3.6 mm.
+- Willow actual ordinary baseline GLB (3a81d995…, exact source and migrated
+  export in role migration receipt), independently visible negative-X Open
+  mantle panel r node285. Actual 35×32 grid, 2,652 raw vertices / 4,748
+  indexed triangles. Native shell thickness 1.8 mm.
+- Actual two user role body-reference sheets, source nominal front/profile/
+  back, not calibrated 3D truth. One original profile source stripe was
+  ambiguous at Pilot y300 before looking at any candidate; 47 fixed readable
+  source edge observations remain (all model rows present). A shared
+  front figure-height scale and per-view ankle/sole translation only align
+  the drawings; source cameras/proportions/poses are uncertain.
 
-**Measures.** Outline error against the sheet at front, side and back; body clearance and strict crossings at rest and in a crouch, raised arms and a step; triangles; number of values a person had to set; clean-solid report of the reloaded GLB.
+A is the original actual authored panel. B uses the exact existing
+edgeSheet with true original two inner rails, no folds/bulge. C uses
+the same actual rails and original generic 3 folds / 15mm depth. Identical
+grid count, original material, UV/color, original skeleton and weight
+slots, original indices, thickness source values; only selected panel
+positions and recomputed geometric normals change. No trim or opposite
+panel is reformulated to hide poor joins. Capsule avoidance is the fixed
+existing algorithm, with conservative 98th-percentile radii from actual
+original bind-joint segments and underlayers. This proxy is affected by
+real clothing and boot/hand endpoint dimensions, not a true body SDF.
 
-**Fails if** the panel misses the outline by more than arm 1 plus 0.5% of figure height, crosses the body at rest, or needs more hand-set values than arm 1. Crossings that appear only in motion are reported as a limit, since the tool does not simulate cloth.
+| Actual outer-tail source-boundary MAE, px | Pilot front | Pilot held side+back | Willow front | Willow held side+back |
+|---|---:|---:|---:|---:|
+| A native | 12.5 | 6.80 | 4.63 | 16.25 |
+| B two borders | 33.5 | 10.87 | 18.50 | 27.06 |
+| C two borders + folds | 33.5 | 10.93 | 18.50 | 26.94 |
 
-## Result
+The predeclared held tolerance over A is 2.455 px Pilot / 3.365 px
+Willow. Both alternatives fail for both roles. Pilot side alone improves
+slightly while its front and rear lose the intended wrap; no all-view
+benefit. Real visible silhouette of selected panel comes from ordinary
+GLTFLoader semantic render and common source registration, not fabricated
+mask or whole garment union. The original native silhouette is already
+imperfect relative to source.
 
-![Hand-made panels and sheets against the drawing's outline in red](comparison.png)
+![Actual source and rendered panel edge overlays](results/actual-contour-board.jpg)
 
-| Panel | Arm | Outline error, front / side / back | Mean | Crosses the body at rest | Clearance | Triangles | Hand-set values | Clean solid |
-|---|---|---|---|---|---|---|---|---|
-| Pilot coat | 1 hand-made | 2.0 / 1.8 / 2.3% | **2.00%** | no | 7.0 mm | 9,586 | 227 | no |
-| | 2 `edgeSheet` | 0.4 / 1.6 / 4.2% | **2.10%** | no | 6.2 mm | 2,096 | 59 | yes |
-| | 3 with folds | 0.4 / 1.7 / 4.2% | **2.11%** | no | 6.3 mm | 2,096 | 61 | yes |
-| | *2 without arm capsules* | 0.4 / 1.6 / 4.2% | 2.10% | **yes, 30** | 0 | 2,096 | 59 | yes |
-| Willow cape | 1 hand-made | 2.3 / 3.2 / 3.4% | **2.97%** | **yes, 218** | 0 | 4,748 | 81 | yes |
-| | 2 `edgeSheet` | 0.9 / 3.9 / 1.3% | **2.04%** | no | 15.3 mm | 2,096 | 47 | no, 12 self crossings |
-| | 3 with folds | 1.1 / 3.9 / 1.2% | **2.09%** | no | 15.1 mm | 2,096 | 49 | no, 12 self crossings |
-| | *2 without arm capsules* | 0.9 / 3.9 / 1.3% | 2.04% | no | 15.1 mm | 2,096 | 47 | yes |
+## Actual closed-solid and physical motion readback
 
-- **It fits the drawing better than the hand-made panel from the front, and worse from one other view.** One bulge in one direction can match one outline well. The coat then falls 4.2% short at the back, the cape 3.9% at the side. The mean stays within the allowed 0.5%.
-- **The match is flattered.** A program searched the bulge and its direction against this same drawing; the hand-made panels were made against other pictures too. Read it as "can be as close", not "is better".
-- **Fewer numbers to set:** 59 against 227, and 47 against 81. This leaves out the body capsules, which our script measured from the skeleton. Typing them by hand would add 70 numbers for Pilot and 56 for Willow, and then the cape would need more than the hand-made one.
-- **`avoid` works, but only for what is listed**, and it can dent the sheet: on the cape the short stump of the upper arm pushed out a small bump with 12 self crossings.
-- **What is lost is style.** Two borders cannot say what the hem does between them. The cape's hanging corners become a straight hem, and three even folds do not look like the hand-made ones.
-- **Motion.** Crouch, raised arms and a step with the other leg behind caused no crossing in arms 2 and 3. When the leg under the panel swings back it goes through the cloth in every arm, hand-made too (543 crossings against 493 and 544 for the coat; 1,302 against 1,079 and 1,111 for the cape). That is the missing simulation.
-- **More borders help the shape but not cleanly.** Two sheets side by side lowered the mean error to 1.8% and 1.2%. Neighbouring sheets share a border but not a rim, so they cut into each other along the seam (147 and 262 self crossings), and the inner border has to be drawn with care: some splits crossed the body again.
+| Actual bind-local strict self-crossing triangle pairs | Pilot | Willow |
+|---|---:|---:|
+| A original | 20 | 0 |
+| B mapped/readback | 4,975 | 2,309 |
+| C mapped/readback | 5,501 | 2,325 |
+| B direct native edgeSheet quads triangulated | 4,942 | 2,374 |
+| C direct native edgeSheet quads triangulated | 5,448 | 2,449 |
 
-**Practical rule.** Good for a first loose panel that wraps up to half the body: draw both borders, list trunk, legs **and arms** in `avoid`, and check the side you did not fit. Split a wide panel at the side seam when that view matters, then weld the seam. Shape the hem and the folds afterwards by hand.
+All closed shell Euler 2, no boundary/nonmanifold and no new degenerate
+triangles at actual decoded bind/pose samples; Pilot A already has three
+winding edge mismatches, retained by same original index mapping. Direct
+native edgeSheet winding itself is consistent. Thousands of direct native
+strict self crossings show the problem is not the remap. All original BIN
+prefix, other mesh attributes/indices, original animations/skins/materials
+and non-selected panel rows are exact.
 
-**Limits and corrections.** Two panels, two uncalibrated AI sheets; only the skirt part between hands and hem is scored. After the first run we changed three things: the reader took Pilot's first two grid rows in the wrong order, which gave a wrong lower border (a bug, fixed); the arm capsules were added and the row without them kept in the table; and the step is now shown with either leg behind. The limits for passing were not changed.
+Actual 24 role/arm/pose readbacks use standard GLTFLoader and current rig
+matrices. Pilot native rest, Walk_Loop step, Guard raised and Jump_Start
+crouch. Willow native rest, stride, greet and one explicitly authored
+diagnostic crouch stress on the same bones (not a native pose clip or
+grounded IK). A/B/C all actual node matrices exactly equal in every matched
+pose. Direct binary skin evaluation agrees with sampled actual Loader
+world coordinates within 4.58e−16 m. Actual duplicated geometric rim
+coordinates remain coincident. Actual strict self/body pairs per state:
 
-## Run
+| Role, arm | Rest | Step | Raised | Crouch |
+|---|---:|---:|---:|---:|
+| Pilot A | 20/0 | 23/72 | 22/0 | 60/148 |
+| Pilot B | 5011/0 | 2466/0 | 1924/0 | 2096/0 |
+| Pilot C | 5512/0 | 3128/0 | 2542/0 | 2673/0 |
+| Willow A | 198/420 | 229/370 | 0/218 | 198/420 |
+| Willow B | 1215/626 | 1217/1906 | 1462/0 | 1215/626 |
+| Willow C | 1233/620 | 1257/1924 | 1478/0 | 1233/620 |
 
-```bash
-npm run willow:export && npm run pilot:export     # Pilot needs Node 24 to match its accepted file
-python researches/Q9/e3/run.py                    # about seven minutes on two CPU cores, nearly all of it the search
-```
+Pilot B/C remove actual step/crouch body crossings, and Willow raised
+has zero body crossings. That benefit is real; it does not rescue self
+intersection and garment shape. Willow rest native body contacts include
+existing actual hands/shoulder pieces, candidate rest contacts include
+new bodice and chemise. Neighboring garment pairs include intentionally
+overlapping trims/seams, so raw count is not all defects. Original
+neighbors already have many contacts. B/C total neighbor pairs decrease but
+each actual pose adds hundreds (Pilot 683–862; Willow 610–1516) new
+original-ID pairs, as detailed in posed receipts. The audit also
+reports exact nearest actual body triangle distances at 162 fixed panel
+vertices per sample (unsigned) and strict noncoplanar pair checks; no
+continuous cloth simulation, coplanar/swept contact or whole surface
+clearance guarantee. No production promotion.
 
-Inputs (SHA-256 starts): Willow `7782b5e7c4d2c4e8`, Pilot `5877e769d1076a95`. All numbers: [result.json](result.json).
+![Actual standard Loader posed comparison](results/actual-posed-comparison.jpg)
 
-## Details fixed before the first run
+## Why it failed: wide-wrap domain and capsule projection
 
-- **Panels.** The left half of Pilot's coat body, from the front edge to the middle of the back, and Willow's `Open mantle panel r`, from the front edge to the back slit. Both wrap about half the body, so the straight line between the two borders runs through it.
-- **Borders.** Taken from the hand-made panel itself and thinned to the fewest points within 3 mm. Both arms therefore share the same edges.
-- **The one free shape.** `edgeSheet` has a single `bulge` and a single `outward` direction. Both are searched by a program for the smallest outline error against the drawing. That is the best the tool can do, so it favours arms 2 and 3.
-- **Body.** Capsules for pelvis, trunk, thigh and shin run along the character's own bones; their radii are measured on the body mesh and not set by hand. Gap 6 mm (the default).
-- **Folds.** Arm 2 has depth 0. Arm 3 uses the defaults (3 folds, 15 mm). Both use the default grid of 24 by 20.
-- **Outline.** Both sheets are uncalibrated. Scale comes from crown to sole and sideways position from the boots, never from the cloth. In every row between the hands and the lowest hem of the drawing, the outer edge of the figure on the panel's side is compared; the error is the mean distance in percent of figure height. The rest of the figure is identical in all arms. Willow has no left view, so her right side is used, which is also free of the sword.
-- **Motion.** The new sheets take their bone weights from the same place (share across, share down) of the hand-made panel. Crouch: hips 80°, knees 100°. Step: one hip 30° forward, the other 25° back with the knee at 30°. Raised arms: upper arms turned 80° up. The skirt's own swing bones stay still, as there is no simulation.
-- **Crossings** are strict triangle crossings between the panel and the body with everything worn under the coat.
-- **Hand-set values** are counted in the source: every number that shapes this panel in arm 1, against border coordinates and options in arms 2 and 3. Values found by a program are listed separately.
-- **Extra, not part of the verdict:** the same panel split into two, three and four `edgeSheet`s with extra border lines taken from the hand-made panel, to see how many borders a wrapping garment needs.
+Original inner surface center at the same ordinal longitudinal station
+extends out beyond the straight chord of the two independently
+arc-length-resampled borders by a median 56.8 mm Pilot and 77.7 mm
+Willow. The omitted interior curvature is large compared to the optional
+15 mm folds. In the actual B construction, before capsule projection
+1,276/2,397 Pilot points and 867/1,188 Willow points miss the default 6 mm
+proxy clearance. Sequential projection moves individual vertices up to
+136.1 and 142.2 mm but leaves 172 and 74 below 6 mm; actual minimum
+proxy clearance is −15.0 and −7.8 mm. Projection is only a conservative
+heuristic and can move guide rails themselves. Original outer hem
+two-way closest curve p95 deviates by 66.8/67.6 mm Pilot B/C and
+133.4/133.8 mm Willow: corresponding trim becomes detached. Actual
+ordinary render confirms collapsed/dramatically narrowed folds, visible
+open rim, and dangling Willow trim. The study did not run a separate
+without-proxy candidate or sweep capsule radii, so it does not isolate
+every cause factorially or refute all possible localized two-guide methods.
+
+Artist input cost was not an independent from-scratch trial: B/C reuse
+dense measured original input rails (Pilot 282, Willow 198 scalars), no
+additional hand-set role numeric values. The original A lower-bound
+manual profile table entries are 212 and 30 respectively, excluding
+other procedural constants; inherited source guides are not free new
+artist work. No claim of actual from-scratch time/manual-effort saving.
+
+**Practical recommendation:** Start with a local, visibly narrow panel
+whose paired edge stations already describe its actual shape. Inspect the
+straight chord against a visible/interior support and the true body
+before adding folds. For a long cloth surface wrapping torso or legs,
+provide explicit interior support rails or curved cross sections with
+common sewn edges; use a coupled clearance method and actual posed
+self/body/neighbor checks. Keep intended seam borders physically fixed
+and check their matching geometry, then add shallow folds. The existing
+local sample's successful static clearance does not establish applicability
+to a broad wrap. A read-only prospective check on actual Willow narrow
+Broad mantle facing r (30.18 mm median width, 892 tris) finds matched-row
+chord error p95 5.81 mm and center median 5.40 mm, far smaller than broad
+wrap. It is a candidate domain for a later test, not a generated new arm
+or verified positive result here.
+
+## Reproduce
+
+Provide the exact ordinary baseline Pilot GLB from the role spatial-cage
+study and Willow GLB exact from the role migration receipt. The input PNGs
+are already stored once under the two role input trees. Existing
+NumPy/SciPy/Pillow, Node/Three.js/esbuild and optional existing Chromium;
+no installs. Shared exact GLB decode and CDP capture helpers from Q4/e4
+are reused, not duplicated. Use a new disposable work directory:
+
+    python replay.py --repo /existing/animake --pilot /exact/pilot.glb \
+      --willow /exact/willow.glb --work /fresh/e3 --no-render
+
+For expensive exact physical pose recheck without re-rendering, also
+use --frozen-poses; it uses the archived original actual browser receipt
+and exact decoded candidate GLB. Omit --no-render for a fresh real stock
+capture, source contours, and physical audit. GPU edge rasters may vary;
+the frozen original screenshots and actual receipts retain the original
+measurements. Original actual execution scripts and minimal explicit
+path adapters are hashed individually, not altered numerically.
+No original/raw GLB, source-video or model backup is stored here.

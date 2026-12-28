@@ -10,3 +10,5 @@
 - [e2](e2/experiment.ipynb): smooth lighting normals on actual Willow/Manju (default rejected 7/8 numeric gates; half reduces stray patches, nose relief tradeoff; blind readability prefers Laplacian). An independent [second run](e2/second-run/README.md) on the exported characters also rejects the default: fewer stray patches, but no nose shadow at any light direction.
 - [e3 — Ink outlines from an enlarged shell on whole heads](e3/README.md): completed, fails as registered. All torn corners close (420 and 110 to 0), yet 2 to 7% of the outline still has no ink, almost all of it where a neighbouring part covers the shell.
 - [e4](e4/README.md): painting a computed head from several AI pictures, doubled eye corners and chin underside (planned).
+
+- [e5 — Semantic lighting and stable face readability](e5/README.md): planned, source-method group G5.

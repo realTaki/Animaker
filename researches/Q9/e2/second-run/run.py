@@ -1,7 +1,7 @@
 """Bend a real elbow and a real knee with and without the corrective shape.
 
     npm run willow:export && npm run pilot:export      # Pilot needs Node 24 to match its accepted file
-    python researches/Q9/e2/run.py                     # about a minute; writes result.json and comparison.png
+    python researches/Q9/e2/second-run/run.py                     # about a minute; writes result.json and comparison.png
 """
 import argparse
 import json
@@ -17,7 +17,7 @@ from scipy.sparse.csgraph import connected_components
 from scipy.spatial import ConvexHull
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[2]
+ROOT = HERE.parents[3]
 sys.path[:0] = [str(ROOT / 'researches/Q10/e3'), str(ROOT / 'base/qa')]
 from scene import Camera, File, join, raster, unit, weld  # noqa: E402
 from strict_crossing_gate import cross_exact, exact  # noqa: E402

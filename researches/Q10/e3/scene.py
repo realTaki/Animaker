@@ -1,6 +1,6 @@
 """Read, pose, edit, write and draw GLB files with NumPy only.
 
-Shared by Q10/e2/second-run, Q10/e3, Q9/e2 and Q9/e3. The picture maker is a plain z-buffer
+Shared by Q10/e2/second-run, Q10/e3 and both second runs in Q9. The picture maker is a plain z-buffer
 on the CPU: no browser or graphics card is involved, so repeated runs are equal.
 """
 import json

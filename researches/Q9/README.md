@@ -7,14 +7,16 @@
 **Metrics.** Actual matched-view visual quality, physical topology and attachment, local edit response and collateral changes, control count, render/export compatibility, runtime, integration effort, and human edits. Record the tool's capabilities and cost separately from the agent-skill comparison in [Q7](../Q7/README.md).
 
 - [e1 — Actual Willow hair operator comparison](e1/experiment.ipynb): completed; both alternatives miss the preregistered criteria (NURBS 8/9, Loft 7/9). NURBS improves sampled smoothness but requires intersection and edit checks; Loft preserves section positions but changes contact and native UV correspondence. This measures localized operator behavior on an early groom, whose crown and appended curls still need whole-form redesign. First validate the complete layered hairstyle, then make artistic-quality operator comparisons.
-- [e2 — Corrective bend shapes on a real elbow and knee](e2/README.md): completed, holds. At 90° the joint keeps 98 and 99% of its depth against 72 and 71% for plain skinning; two more edge loops change nothing. The hollow behind the knee is not filled.
-- [e3 — Cloth panels between two border lines](e3/README.md): completed, holds once the arms are listed as things to avoid (added after the first run; without them the coat cuts into the arm). Outline within 0.1% of the hand-made coat and closer on the cape, with fewer hand-set values; one view of each panel fits worse, and there is no cloth motion. A further role study is active (assigned on main).
+- [e2](e2/README.md): corrective bend shapes on a real elbow and knee (first elbow evidence ready). An independent [second run](e2/second-run/README.md) on Willow's elbow and Pilot's knee holds: 98 and 99% of the depth at 90° against 72 and 71% for plain skinning; the hollow behind the knee is not filled.
+- [e3](e3/experiment.ipynb): actual two-border broad cloth panels (negative in both Pilot and Willow; held contour misses, large strict self crossings; source/geometry replay exact). An independent [second run](e3/second-run/README.md) also rejects it and traces the self crossings to the capsule sizes.
 - [e4 — Native CPU camera verification with Three-Live](e4/experiment.ipynb): actual eight-view fixed silhouettes pass (IoU at least .99765; P95 boundary 1 px); one persistent local MCP process takes 0.646 s for the eight exact masks versus 12.424 s using cold calls. Original color/clay parity and native rig validation miss their gates. Use the optional headless route for repeated static projection evidence, alongside ordinary material/motion and strict physical geometry checks.
 
-- [e5](e5/README.md): rig/weight stress and animation export/reimport (active).
+- [e5](e5/README.md): rig/weight stress and animation export/reimport (evidence ready).
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
 - [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
-- [e8](e8/README.md): actual official persistent Blender MCP versus repeated/batched CLI edits (planned/queued).
+- [e8](e8/experiment.ipynb): six actual native edits across 12 reopened scenes exactly match; original SIGINT lifecycle misses the latency gate (17.62 s), separately locked terminate/wait repeat 2.745 s vs repeated CLI 10.379 s, batch 2.014 s. Warm edit 12.52 ms.
+- [e9 — Connected body, palm and foot starting cages](e9/README.md): planned, source-method group G1.
+- [e10 — Layered hair and garment dynamics](e10/README.md): planned, source-method group G4.
 
 ## Candidate Three.js agent tools
 
