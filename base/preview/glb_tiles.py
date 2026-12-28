@@ -22,6 +22,8 @@ ROOT = HERE.parents[1]
 def render(files, tiles, columns=4, size=400):
     glbs = {name: base64.b64encode(Path(path).read_bytes()).decode() for name, path in files.items()}
     rows = -(-len(tiles) // columns)
+    if size * max(columns, rows) > 8192:
+        raise ValueError('the picture would be larger than 8192 pixels, which the browser silently shrinks')
     chrome = next(filter(None, map(shutil.which, ('google-chrome', 'chromium', 'chromium-browser'))))
     # Chromium from snap may only read and write ordinary folders below the home directory
     with tempfile.TemporaryDirectory(dir=Path.home()) as d:

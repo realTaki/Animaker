@@ -1,6 +1,6 @@
 # Q2/e16 — Eye and mouth openings in a computed head
 
-**Status:** planned; starts from the head of [Q2/e15](../e15/README.md).
+**Status:** planned; starts from the head of [Q2/e15](../e15/experiment.ipynb).
 
 **Question.** Can eye and mouth openings be cut into a head that was computed from pictures, at the place where the pictures show them, without damaging the shape around them? This also tests whether such a head is a useful start for a head with separate parts ([issue 6](https://github.com/realTaki/animake/issues/6), item 4).
 

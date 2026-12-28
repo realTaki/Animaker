@@ -38,18 +38,21 @@ def outline_samples(mask, step, origin):
 
 
 class HeadSurface:
-    def __init__(self, height, centre_z, centre_y=.45):
-        self.height = height
+    def __init__(self, height, centre_z, centre_y=.45, up=None):
+        """Without `up` the surface is cut flat at `height`. With `up`, angles from the crown (0) down to nearly pi, it closes
+        below the chin and has no neck; `head_neck.py` adds that."""
+        self.height, self.closed = height, up is not None
         self.centre = np.array([0, centre_y * height, centre_z])
-        self.up = np.linspace(0, np.pi * .93, LEVELS)
+        self.up = np.linspace(0, np.pi * .93, LEVELS) if up is None else np.asarray(up, float)
+        levels = len(self.up)
         s = np.linspace(0, 1, AROUND)
         self.round = np.pi * (.55 * s + .45 * s ** 1.8)  # finer at the face
         half = self.directions(self.up, self.round)
         full = np.concatenate([half, half[:, 1:-1][:, ::-1] * [-1, 1, 1]], 1)
         self.half, self.dir, self.width = half, full.reshape(-1, 3), full.shape[1]
-        ids = np.arange(LEVELS * AROUND).reshape(LEVELS, AROUND)
+        ids = np.arange(levels * AROUND).reshape(levels, AROUND)
         self.source = np.concatenate([ids, ids[:, 1:-1][:, ::-1]], 1).ravel()
-        k = np.arange(LEVELS * self.width).reshape(LEVELS, self.width)
+        k = np.arange(levels * self.width).reshape(levels, self.width)
         r = np.roll(k, -1, 1)
         self.edges = [np.concatenate(e) for e in zip(*((a.ravel(), b.ravel()) for a, b in ((k[:-1], k[1:]), (k, r), (k[:-1], r[1:]))))]
         self.limit = self.floor(self.dir)
@@ -60,10 +63,12 @@ class HeadSurface:
 
     def floor(self, d):
         """Distance at which a direction meets the cut through the neck."""
+        if self.closed:
+            return np.full(d.shape[:-1], np.inf)
         return np.where(d[..., 1] > 1e-6, (self.height - self.centre[1]) / np.maximum(d[..., 1], 1e-6), np.inf)
 
     def ball(self, size=.42):
-        return np.minimum(np.full((LEVELS, AROUND), size * self.height), self.floor(self.half))
+        return np.minimum(np.full((len(self.up), AROUND), size * self.height), self.floor(self.half))
 
     def points(self, r):
         r = r.ravel()[self.source]
@@ -100,10 +105,10 @@ def outer_points(a, b, edges, at):
 
 def _bending(s):
     """Second differences along the height and around, weighted by area. Radius units stay pixels."""
-    ids = np.arange(LEVELS * AROUND).reshape(LEVELS, AROUND)
+    ids = np.arange(len(s.up) * AROUND).reshape(-1, AROUND)
     h, g = np.diff(s.up), np.diff(s.round)
     near_pole = np.maximum(np.sin(s.up), .08)[:, None]
-    area = np.sqrt(near_pole * np.r_[g[0], (g[:-1] + g[1:]) / 2, g[-1]][None] * h[0])
+    area = np.sqrt(near_pole * np.r_[g[0], (g[:-1] + g[1:]) / 2, g[-1]][None] * (np.r_[h, h[-1]] if s.closed else h[:1])[:, None])
 
     def second(a, b, c, h1, h2, w):
         h1, h2 = np.broadcast_to(h1, a.shape), np.broadcast_to(h2, a.shape)
@@ -130,7 +135,8 @@ def fit(s, r, views, outlines, smooth_up=.01, smooth_round=.02, skip=None, care=
     first, slide, r = yaw.copy(), np.zeros((V, 2)), r.copy()
     up, turn, crown = _bending(s)
     smooth_up = np.array(np.broadcast_to(smooth_up, r.shape))
-    smooth_up[-4:] *= .1  # let the chin turn into the neck
+    if not s.closed:
+        smooth_up[-4:] *= .1  # let the chin turn into the neck
     smooth_up = smooth_up[1:-1].ravel()
     smooth_round = np.broadcast_to(smooth_round, r.shape).ravel()
     stiff = [sp.diags(w * percent) @ D for D, w in ((up, smooth_up), (turn, smooth_round), (crown, np.ones(AROUND - 1)))]
@@ -155,7 +161,7 @@ def fit(s, r, views, outlines, smooth_up=.01, smooth_round=.02, skip=None, care=
                     use = np.isfinite(x) & (o[name + '_weight'] > 0)
                     if skip is not None:
                         use &= ~skip(X)
-                    if k:
+                    if k and not s.closed:
                         use &= X[:, 1] <= s.height - 1.5  # the cut through the neck is not an outline
                     j = np.flatnonzero(use)
                     d = np.nan_to_num(x - o[name]) * percent
@@ -188,7 +194,8 @@ def fit(s, r, views, outlines, smooth_up=.01, smooth_round=.02, skip=None, care=
         change = spsolve((G.T @ G + 1e-6 * sp.eye(N)).tocsc(), -(G.T @ g))
         step = np.clip(change[:n], -.06 * s.height, .06 * s.height)
         r = np.maximum(r + step.reshape(r.shape), .03 * s.height)
-        r[-1] = np.maximum(r[-1], s.floor(s.half[-1]))  # the neck always reaches the cut, or a gap opens under the chin
+        if not s.closed:
+            r[-1] = np.maximum(r[-1], s.floor(s.half[-1]))  # the neck always reaches the cut, or a gap opens under the chin
         if move:
             extra = change[n:].reshape(V, 3)
             slide += extra[:, :2]
