@@ -10,6 +10,12 @@ What to build each part from, in which order, and what usually goes wrong. Each 
 
 The picture comes from `python tools/qa/draw-modeling-methods.py OUT.png`; `npm run check:modeling-methods` tests the helpers.
 
+## Start with a lawful source if useful
+
+**[general]** A beginner can start from an existing anime-style body/head instead of sculpting everything from scratch. The [character source catalog](../../../../references/character-source-catalog.md) links VRoid Hub, BOOTH CC0 authoring bases, Blender Studio Human Base Meshes and source-specific VRoid samples. Search `CC0`, `素体` (base body), `ベースメッシュ` (base mesh), `シェイプキー` (shape key), `猫耳` (cat ears), or `しっぽ` (tail); use the normal creator download and check the exact allowed use, modification, credit and redistribution permissions. Explicit CC0 is the easiest starting point for broadly reusable architecture. Free preview, limited-reference permission and a reusable editable base are different things.
+
+**[measured]** In [Q2/e18](../../../../researches/Q2/e18/experiment.ipynb), Akane offers a complete economical skull and meaningful native expression controls, while Sick and GirlA deliberately omit posterior skin. Inspect the isolated bald head and structural body carrier, actual wire and boundary loops, real eye/lip cavities, neck interface, skin weights and native active shape keys before choosing a donor; test native poses if the design needs them. The audit is source qualification only, not a demonstrated transfer. Work with such a qualified starting cage or build a simple original one with the current tools; no paid generator or model-training step is required.
+
 ## Which drawing to believe
 
 When panels disagree, choose the clearest supported view for each geometric feature and cross-check corresponding evidence in the other views. **[general]**

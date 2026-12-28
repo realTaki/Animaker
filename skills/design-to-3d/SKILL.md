@@ -9,7 +9,7 @@ Create a convincing, editable model with portable geometry and motion. Choose li
 
 ## Choose the current stage
 
-Read only the relevant guide and its linked references. For revisions, return to the earliest failing stage.
+Read only the relevant guide and its linked references. For revisions, return to the earliest failing stage. For a first character, [find a lawful reusable starting model](../../references/character-source-catalog.md) and inspect its real topology and active controls before adapting it; the [beginner guide](references/research/beginner-modeling-methods.md) explains where to start.
 
 | Stage | What to produce | Open when needed |
 |---|---|---|
