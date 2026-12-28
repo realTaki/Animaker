@@ -636,6 +636,19 @@
             "zh": "Fischl：3/4，两组均无确认冲突。"
           },
           "link": "researches/Q5/e3/experiment.ipynb"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Temporal detail",
+            "zh": "时间序列细节"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Willow: flow detects one known jump but raises false alarms at ordinary occlusion.",
+            "zh": "Willow：光流发现已知突变，也误判普通遮挡。"
+          },
+          "link": "researches/Q5/e4/experiment.ipynb"
         }
       ]
     },
@@ -777,6 +790,18 @@
       "caption": {
         "en": "Actual generated reference panels and rendered silhouettes from the three evaluated mesh arms. Orange is excess prediction; cyan is missing observed foreground. The camera audit saw the full sheets; held panels were excluded only from geometry fitting.",
         "zh": "实际生成参考面板与三个真实拟合网格的投影。橙色为预测多余，青色为观测前景缺失。相机审计使用全图，留出面板仅不参与几何拟合。"
+      }
+    },
+    {
+      "id": "q5-temporal",
+      "qid": "Q5/e4",
+      "title": {
+        "en": "A detail changes",
+        "zh": "细节突变"
+      },
+      "caption": {
+        "en": "Actual Willow frames: the known jump and ordinary reveal both produce residuals. Flow alone cannot identify the physical cause.",
+        "zh": "Willow 真实帧：已知突变与正常露出均产生残差，光流无法判定物理成因。"
       }
     }
   ],
