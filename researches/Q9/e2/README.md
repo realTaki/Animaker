@@ -33,11 +33,11 @@ Depth and area are percent of rest, measured on the reloaded GLB.
 - **It keeps the depth.** 98% at the elbow and 99% at the knee at a right angle, against 72% and 71% without it, close to the test tube.
 - **Two more loops do nothing.** They change no depth, because new points take the average of their neighbours' weights and so land on the same bent surface. Both limbs already had rows every 1 to 2 cm.
 - **No new self crossings.** At every angle arm 3 had as many as arm 1 or fewer. But a tight bend still folds the inside of the sleeve and the back of the knee through itself; the correction does not cure that.
-- **The hollow of the knee stays.** Two centimetres or more away from the joint line the trousers still pinch: the thinnest cut keeps 65%, up from 53%. The knee's weights run aslant (high in front, low behind), and turning each point by its own share cannot fill what that slant leaves out. The picture shows the notch.
+- **The hollow of the knee stays.** A few centimetres off the joint line the trousers still pinch: the thinnest of nine cuts keeps 65%, up from 53%. The knee's weights run aslant (high in front, low behind), and turning each point by its own share cannot fill what that slant leaves out. The picture shows the notch.
 - **The helper bones Pilot already has** fill that hollow, but swell the joint to 142% and add 54 crossings at 90°. Neither is right alone.
 - **It stays local.** More than two limb radii away nothing moves at the elbow, and at most 1.7 mm at the knee. The largest shift at the joint itself is 16 mm (elbow) and 22 mm (knee) at 90°.
 - **Blending two targets works.** Halfway between 45° and 90°, half of each target gave 102 and 103% of the depth.
-- **Clothes.** The knee pads already crossed the trousers 1,071 times at rest, as they are sunk into them; bending changed that by less than 3% in arms 1 and 3 alike. The sleeve already crosses the cuff, tucks and mantle at rest (510), and doubles that when bent, slightly less with the correction. So pads and trims must get the same correction as the cloth under them, as they did here for the knee.
+- **Clothes.** The knee pads already crossed the trousers 1,071 times at rest, as they are sunk into them; bending changed that by less than 4% in arms 1 and 3 alike. The sleeve already crosses the cuff, tucks and mantle at rest (510), and doubles that when bent, slightly less with the correction. So pads and trims must get the same correction as the cloth under them, as they did here for the knee.
 
 **Practical rule.** Use `bendCorrection` at elbows and knees and drive one target per 45°. Do not add loops for this purpose where rows are already 1 to 2 cm apart. Where the hollow behind the knee shows, add a small extra push there, by hand or with a helper bone much weaker than Pilot's.
 
@@ -50,7 +50,7 @@ npm run willow:export && npm run pilot:export     # Pilot needs Node 24 to match
 python researches/Q9/e2/run.py                    # about two minutes on a CPU
 ```
 
-All numbers: [result.json](result.json). A second full run gave the same file.
+Inputs (SHA-256 starts): Willow `7782b5e7c4d2c4e8`, Pilot `5877e769d1076a95`. All numbers: [result.json](result.json). A second full run gave the same file.
 
 ## Details fixed before the first run
 

@@ -50,7 +50,7 @@ python researches/Q10/e2/second-run/run.py                 # about four minutes 
 python researches/Q10/e2/second-run/run.py --blind DIR     # new shuffled pictures for a judge
 ```
 
-[scene.py](../../e3/scene.py) reads, poses, edits and draws GLB files on the CPU with NumPy. Q10/e3, Q9/e2 and Q9/e3 use it too.
+Inputs (SHA-256 starts): Willow `7782b5e7c4d2c4e8`, Manju `bb2fb4fe3984f241`. [scene.py](../../e3/scene.py) reads, poses, edits and draws GLB files on the CPU with NumPy. Q10/e3, Q9/e2 and Q9/e3 use it too.
 
 ## Details fixed before the first run
 

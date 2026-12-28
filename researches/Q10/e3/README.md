@@ -50,7 +50,7 @@ npm run willow:export && npm run manju:export
 python researches/Q10/e3/run.py        # about three minutes on four CPU cores
 ```
 
-All numbers: [result.json](result.json).
+Inputs (SHA-256 starts): Willow `7782b5e7c4d2c4e8`, Manju `bb2fb4fe3984f241`. All numbers: [result.json](result.json).
 
 ## Details fixed before the first run
 

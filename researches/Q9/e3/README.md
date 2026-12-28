@@ -27,9 +27,9 @@
 | | 3 with folds | 1.1 / 3.9 / 1.2% | **2.09%** | no | 15.1 mm | 2,096 | 49 | no, 12 self crossings |
 | | *2 without arm capsules* | 0.9 / 3.9 / 1.3% | 2.04% | no | 15.1 mm | 2,096 | 47 | yes |
 
-- **From the front it fits the drawing better than the hand-made panels, from one hidden side it fits worse.** One bulge in one direction can match one outline well. The coat then falls 4.2% short at the back, the cape 3.9% at the side. The mean stays within the allowed 0.5%.
+- **It fits the drawing better than the hand-made panel from the front, and worse from one other view.** One bulge in one direction can match one outline well. The coat then falls 4.2% short at the back, the cape 3.9% at the side. The mean stays within the allowed 0.5%.
 - **The match is flattered.** A program searched the bulge and its direction against this same drawing; the hand-made panels were made against other pictures too. Read it as "can be as close", not "is better".
-- **About a third to a half as many numbers to set:** 59 against 227, and 47 against 81. This leaves out the body capsules, which our script measured from the skeleton. Typing them by hand would add 70 numbers for Pilot and 56 for Willow, and then the cape would need more than the hand-made one.
+- **Fewer numbers to set:** 59 against 227, and 47 against 81. This leaves out the body capsules, which our script measured from the skeleton. Typing them by hand would add 70 numbers for Pilot and 56 for Willow, and then the cape would need more than the hand-made one.
 - **`avoid` works, but only for what is listed**, and it can dent the sheet: on the cape the short stump of the upper arm pushed out a small bump with 12 self crossings.
 - **What is lost is style.** Two borders cannot say what the hem does between them. The cape's hanging corners become a straight hem, and three even folds do not look like the hand-made ones.
 - **Motion.** Crouch, raised arms and a step with the other leg behind caused no crossing in arms 2 and 3. When the leg under the panel swings back it goes through the cloth in every arm, hand-made too (543 crossings against 493 and 544 for the coat; 1,302 against 1,079 and 1,111 for the cape). That is the missing simulation.
@@ -46,7 +46,7 @@ npm run willow:export && npm run pilot:export     # Pilot needs Node 24 to match
 python researches/Q9/e3/run.py                    # about seven minutes on two CPU cores, nearly all of it the search
 ```
 
-All numbers: [result.json](result.json).
+Inputs (SHA-256 starts): Willow `7782b5e7c4d2c4e8`, Pilot `5877e769d1076a95`. All numbers: [result.json](result.json).
 
 ## Details fixed before the first run
 
