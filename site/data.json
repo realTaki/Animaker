@@ -1136,8 +1136,8 @@
           },
           "status": "active",
           "summary": {
-            "en": "Actual bare-head comparison sealed; independent QA pending.",
-            "zh": "真实光头建模对照已冻结，待独立验收。"
+            "en": "Native source and oral-winding follow-up audited; archive pending.",
+            "zh": "真实源码与口部绕序修复已独立验收，待归档。"
           },
           "link": "researches/Q2/e13/README.md"
         },
@@ -1279,10 +1279,10 @@
             "en": "Editable groom reuse",
             "zh": "可编辑发型复用"
           },
-          "status": "planned",
+          "status": "active",
           "summary": {
-            "en": "Compare guided locks, cards and permitted reusable hair.",
-            "zh": "对照引导发束、发片与可许可复用发型。"
+            "en": "Actual native Willow and Manju strand-control comparison locked.",
+            "zh": "Willow 与 Manju 真实发束控制对照已冻结。"
           },
           "link": "researches/Q3/e9/README.md"
         }
@@ -1359,12 +1359,12 @@
             "en": "Semantic retopology",
             "zh": "语义重拓扑"
           },
-          "status": "active",
+          "status": "mixed",
           "summary": {
-            "en": "Actual evidence ready; notebook acceptance pending.",
-            "zh": "实际证据已就绪，待复核并归档。"
+            "en": "47/47 semantic loops; hybrid improves global error 33.5% vs B, original gate remains 6/8.",
+            "zh": "保留 47/47 语义环；混合方法全局误差较 B 降低 33.5%，原门槛仍为 6/8。"
           },
-          "link": "researches/Q4/e5/README.md"
+          "link": "researches/Q4/e5/experiment.ipynb"
         },
         {
           "id": "e6",
@@ -1641,12 +1641,12 @@
             "en": "Corrective bend shapes",
             "zh": "关节弯曲纠正形态"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Actual elbow trial frozen; source and notebook acceptance pending.",
-            "zh": "真实肘关节实验已冻结，待源码与 Notebook 复核。"
+            "en": "Native sleeve: volume error −83.6%, but 42–835 new strict pairs across held bends.",
+            "zh": "真实袖肘局部体积误差降低 83.6%，留出动作新增 42–835 处穿插。"
           },
-          "link": "researches/Q9/e2/README.md"
+          "link": "researches/Q9/e2/experiment.ipynb"
         },
         {
           "id": "e3",
@@ -1680,12 +1680,12 @@
             "en": "Native rig roundtrip",
             "zh": "原生骨骼动画往返"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Actual evidence ready; notebook acceptance pending.",
-            "zh": "实际证据已就绪，待复核并归档。"
+            "en": "Blender 4.3.2 and 5.2.6 exports both lose Head scale and mapped rig fidelity.",
+            "zh": "Blender 4.3.2 与 5.2.6 导出均丢失头部缩放，骨骼保真未通过。"
           },
-          "link": "researches/Q9/e5/README.md"
+          "link": "researches/Q9/e5/experiment.ipynb"
         },
         {
           "id": "e6",
@@ -2146,6 +2146,42 @@
       "caption": {
         "en": "Actual role source, authored garment, two borders and two borders with folds.",
         "zh": "实际角色源图、原衣物、两边界与两边界加褶皱。"
+      }
+    },
+    {
+      "id": "q4-semantic-retopo",
+      "qid": "Q4/e5",
+      "title": {
+        "en": "Semantic retopology and native motion",
+        "zh": "语义重拓扑与原生运动"
+      },
+      "caption": {
+        "en": "Actual source, QEM, semantic and protected hybrid meshes at matched triangle budget.",
+        "zh": "实际源模型、QEM、语义与混合网格，同样三角面数。"
+      }
+    },
+    {
+      "id": "q9-rig-roundtrip",
+      "qid": "Q9/e5",
+      "title": {
+        "en": "Native rig roundtrip: both versions",
+        "zh": "原生骨骼导出重载：两版对照"
+      },
+      "caption": {
+        "en": "Actual CPU indexed geometry and embedded albedo: Pilot native, legacy and modern exports, same pose and camera.",
+        "zh": "真实 CPU 索引几何与内嵌颜色：Pilot 原生、旧版与新版导出，同姿态同机位。"
+      }
+    },
+    {
+      "id": "q9-elbow-native",
+      "qid": "Q9/e2",
+      "title": {
+        "en": "Native elbow corrective and sleeve contact",
+        "zh": "原生肘部修正与衣袖接触"
+      },
+      "caption": {
+        "en": "Actual native Pilot poses, skin and sleeve. Local volume gain; physical and visual gates rejected.",
+        "zh": "真实 Pilot 动作、皮肤与衣袖。局部体积改善，物理与视觉未通过。"
       }
     }
   ],
