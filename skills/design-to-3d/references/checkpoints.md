@@ -20,7 +20,7 @@ At each stage, save the visible-edge wireframe, neutral shading, and current mat
 | **Block** | Bare head proportions | Major volumes & contact plane | Front/side/3/4 silhouettes, width/depth sections |
 | **Semantic cage** | Eye sockets, mouth, ear, jaw loops | Openings, walls, seams, hinges | Visible-edge wireframe, boundary loops, section cuts |
 | **Refined form** | Sculpted skin with optical parts toggled | Bevels, shell, insets | Coarse vs. evaluated mesh, signed overlays |
-| **Layers** | Cap -> inner lining -> outer hair groups | Interior -> cover -> hardware | Isolated & cumulative views, layer order, clearance |
+| **Layers** | Flow plan -> main fringe/side/rear pieces -> concealed backing if needed | Interior -> cover -> hardware | Isolated & cumulative views, layer order, clearance |
 | **Appearance & motion** | Blink, jaw, expressions, head turn | Moving part sweep | Neutral clay vs. material vs. ink; light sweep & turnaround |
 | **Delivery** | Reloaded GLB rig & expressions | Reloaded assembly & pivots | Independent standard viewer check, triangle count, crossing check |
 
@@ -46,9 +46,9 @@ Bake modifiers/pose on a disposable copy first (disable subdivision for the cage
 
 ## 4. Whole-form visual review
 
-- Review the **bare head** first (cranium/forehead, cheeks/jaw/neck, brow/eye recess, nose–lip–chin profile, ear attachment), then **major hair masses** (cap, underlayer, fringe, side, rear silhouette and flow), before fine locks, pigment, and ink.
+- Review the **bare head** first (cranium/forehead, cheeks/jaw/neck, brow/eye recess, nose–lip–chin profile, ear attachment), then **major flowing hair pieces** (part/crown, broad fringe, side and rear silhouettes, overlaps, scalp coverage), before fine locks, pigment, and ink.
 - Show reference above render plus a clean contour/interior-feature overlay (e.g., red = source only, cyan = model only, white = overlap) at normal view size and enlarged crops of the worst regions.
-- When diagnosing hair wrinkles, check curve parameterization (e.g., centripetal vs. uniform Catmull–Rom overshoot), section frame continuity, and actual triangle foldovers separately from shader/ink strokes.
+- For hair, review several independently editable broad pieces first: root/mid/tip sections, thin crescent or leaf profile, smooth cubic/centripetal guide, transport and real overlap. Choose a concealed liner only for genuine coverage gaps. A fixed-light clay turntable, contour overlays and separate textured/toon turntable make both flow and shading easy to assess. To diagnose wrinkles, compare curve parameterization, section frame continuity, and actual foldovers against shader/ink strokes.
 
 ## 5. Measuring visible differences
 
@@ -77,7 +77,7 @@ Reusable operators live in `base/`; character profiles and inputs stay in `scrat
 | Explicit cage | `neutral-study/subdivide-quad.mjs` (Catmull–Clark), `neutral-study/indexed-surface.mjs` | Author semantic faces/boundaries, remap attributes after topology changes |
 | Fitting & seating | `fit/head_cage.py`, `model/head-cage.ts`, `neutral-study/projected-anchor.mjs` | Supply calibration, scale, layer filter, and anchors; rebuild sampler after edits. Isolate the intended surface for `projected-anchor`, since outer hits may land on another one, and treat a miss as unknown |
 | Eyes & ears | `model/orbital.ts`, `model/fixed-eye.ts`, `model/auricle.ts` | Supply orbital measurements, opening loops, eyelid travel, ear root, pigments. `fixed-eye` `carve` moves positions on a clone; use a topology edit to remove spanning faces |
-| Hair locks | `neutral-study/swept-ribbon.mjs`, `neutral-study/traced-lock.mjs`, `fit/mask_row_inverse.py` | Supply rails/guides, layer order, twist, cap/tip treatment, clearance checks. End pointed tips in a single apex, since a tip row of identical coordinates can create zero-area triangles |
+| Hair locks | `neutral-study/swept-ribbon.mjs`, `neutral-study/traced-lock.mjs`, `fit/mask_row_inverse.py` | Supply Bézier or traced rails, width/thickness profiles, layer order, stable transport, tip treatment and clearance; use a true single apex for pointed locks |
 | Volumes & rig | `model/body.ts`, `model/hand.ts`, `rig/humanoid.ts`, `model/weights.ts`, `motion/springs.ts` | Supply profiles, joint positions, rest pose, limits, and spring parameters |
 | Cloth & hardware | `garments/pattern.ts`, `model/seams.ts`, `model/rigid-part.ts` | Supply patterns, ease, hems, attachments, and collision checks |
 | Finish | `drawing/toon-program.ts`, `model/contact-shade.ts`, `drawing/ribbon-atlas.ts` | Supply palettes, face-shadow map, masks, UVs, and standard-GLB fallback check |
