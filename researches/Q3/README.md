@@ -13,3 +13,5 @@
 - [e6](e6/README.md): fringe that keeps the brow visible in profile — **negative as a rule**: none of four fringes passes on both Willow and Pilot. A thin strip close to the forehead plus temple locks follows the held drawings best; the drawings themselves show the brow by drawing it over the hair.
 - [e7](e7/experiment.ipynb): actual compact editable hair-card representation. Root-axis + rotation-minimizing transport improves relative orientation on both models; absolute B gate 0/4, direct CHARM extractor 0/7. Full CPU replay exact; neural inference not measured.
 - [e8](e8/README.md): one large hair sheet vs. separate locks, built from a drawing — **mixed**: locks won 14 of 16 blind pairs (AI judge), match the drawn tips and run faster, but their outline at untouched angles is 0.9 points of head height worse.
+
+- [e9 — Editable groom control and reuse](e9/README.md): planned, source-method group G2.

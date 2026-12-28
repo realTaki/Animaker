@@ -1,6 +1,6 @@
 # Q9/e2 — Corrective bend shapes on real character joints
 
-**Status:** planned. No result yet.
+**Status:** evidence ready. First actual native elbow trial frozen; author handoff and owner review pending.
 
 **Claim to test.** [`bendCorrection`](../../../base/rig/bend-correction.mjs) keeps a bent elbow or knee from thinning. So far this is measured only on a test tube (71% to 100% of joint depth at 90°).
 

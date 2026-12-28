@@ -36,7 +36,7 @@ From the repository root:
 
 ## Test
 
-Requires Node 20+ and Python 3.12+:
+Use Node 26.15.1 LTS and Python 3.12+ for current CI (Node 24.24.0 is also [verified compatible](tools/toolchain/node-24-26-qualification.json)). Keep exact older runtimes for historical experiment replay.
 
 ```sh
 python -m pip install -r base/qa/requirements.txt

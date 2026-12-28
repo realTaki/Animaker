@@ -10,3 +10,5 @@
 - [e2](e2/experiment.ipynb): smooth lighting normals on actual Willow/Manju (default rejected 7/8 numeric gates; half reduces stray patches, nose relief tradeoff; blind readability prefers Laplacian).
 - [e3](e3/README.md): ink outlines from an enlarged shell on whole heads (planned).
 - [e4](e4/README.md): painting a computed head from several AI pictures, doubled eye corners and chin underside (planned).
+
+- [e5 — Semantic lighting and stable face readability](e5/README.md): planned, source-method group G5.
