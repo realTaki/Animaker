@@ -57,38 +57,74 @@ def row_edges(mask, slide):
     return L + slide, R + slide
 
 
-def read_neck(masks, yaws, slides, chin, front, back, height, near=.012):
+def before_collar(e, y, height):
+    """True down to the row where an outline [left, right] steps outwards. A leaning neck may move outwards by a third of the way
+    down; a collar or a shoulder moves faster."""
+    out = np.stack([-e[0], e[1]]) - .35 * y
+    finite = np.isfinite(out)
+    widened = finite & (out >= np.fmin.accumulate(out, axis=1) + .008 * height)
+    # A sustained garment can eventually fall inside the running threshold
+    # again. Never resume the neck profile after the first outward step.
+    return finite & ~np.logical_or.accumulate(widened, axis=1)
+
+
+def read_neck(masks, yaws, slides, chin, front, back, height, near=.012, collars=False):
     """Fit the tube to level pictures. `slides` move a picture so that the turning axis is at 0. `front` and `back` are the last
     rows that show the neck and not a collar or shoulder, below the chin and at the nape; collars usually lean. On the side of the
-    face only rows below `chin` count, elsewhere the search starts at the lowest rows and grows up while the outline stays on the tube."""
+    face only rows below `chin` count, elsewhere the search starts at the lowest rows and grows up while the outline stays on the tube.
+    With `collars` every outline is also followed down only until it steps outwards, whatever the two rows say, and the tube is
+    kept from widening much; use it when a collar begins right below the chin."""
     if len(masks) == 0 or len(masks) != len(yaws) or len(masks) != len(slides):
         raise ValueError('neck fitting needs a nonempty matching set of masks, angles and slides')
     if not np.isfinite([chin, front, back, height]).all() or height <= 0:
         raise ValueError('neck fitting needs finite neck rows and a positive head height')
     if np.shape(yaws) != (len(masks),) or np.shape(slides) != (len(masks),) or not np.isfinite(yaws).all() or not np.isfinite(slides).all():
         raise ValueError('neck fitting needs finite angles and slides')
-    first, last = int(min(front, back) - .2 * height), int(max(front, back))
-    if first < 0 or last - first < 2 or any(np.ndim(m) != 2 or m.shape[0] < last or m.shape[1] == 0 for m in masks):
+    first, stop = int(min(front, back) - .2 * height), int(max(front, back))
+    if first < 0 or stop - first < 2 or any(np.ndim(m) != 2 or m.shape[0] < stop or m.shape[1] == 0 for m in masks):
         raise ValueError('neck fitting needs at least two visible rows within every input mask; check the neck crop')
-    y = np.arange(first, last) + .5
+    y = np.arange(first, stop) + .5
     seen = [np.array([e[int(y[0]):int(y[0]) + len(y)] for e in row_edges(m, s)]) for m, s in zip(masks, slides)]
     allowed, weight = [], []
     for e, yaw in zip(seen, yaws):
         s = np.sin(np.radians(yaw))
         face = [s > .25, s < -.25]  # is the left / right edge on the side of the face?
         ok = np.array([(y > chin) & (y < front) if f else y < back for f in face])
+        if collars:
+            ok &= before_collar(e, y, height)
         allowed.append(ok & np.isfinite(e) & (np.abs(np.gradient(np.nan_to_num(e), axis=1)) < .6))
         weight.append(np.array([[3. if f else 1.] for f in face]))  # few rows show the throat
-    start = [np.where([[s > .25], [s < -.25]], True, y > back - .05 * height) for s in np.sin(np.radians(yaws))]
+    if collars:
+        # Seed at the last *usable* neck row, not the bottom of the garment.
+        last_usable = [np.max(np.where(a, y, -np.inf), axis=1, keepdims=True) for a in allowed]
+        start = [np.where([[s > .25], [s < -.25]], True, y > end - .05 * height)
+                 for s, end in zip(np.sin(np.radians(yaws)), last_usable)]
+    else:
+        start = [np.where([[s > .25], [s < -.25]], True, y > back - .05 * height) for s in np.sin(np.radians(yaws))]
     use = [a & b for a, b in zip(allowed, start)]
     level = min(front, back)
     flat = np.abs(np.sin(np.radians(yaws))) < .25
-    widths = [np.diff(e[:, np.argmin(np.abs(y - level + 3))])[0] / 2 for e, f in zip(seen, flat) if f]
+    if collars:
+        widths = []
+        for e, f, valid in zip(seen, flat, allowed):
+            if not f:
+                continue
+            # Both frontal edges must still be bare neck, not a garment.
+            rows = np.flatnonzero(valid.all(0) & (e[1] > e[0]))
+            if len(rows):
+                i = rows[np.argmin(np.abs(y[rows] - level + 3))]
+                widths.append((e[1, i] - e[0, i]) / 2)
+    else:
+        widths = [np.diff(e[:, np.argmin(np.abs(y - level + 3))])[0] / 2 for e, f in zip(seen, flat) if f]
     widths = [w for w in widths if np.isfinite(w) and w > 0]
     if not widths:
+        if collars:
+            raise ValueError('no usable frontal neck width before the collar')
         raise ValueError('neck fitting needs a visible frontal or rear neck width; provide a level view showing the neck')
     width = np.median(widths)
     q = np.array([-.05 * height, 0, width, 0, width * 1.1, 0])
+
+    stiff = 5. if collars else .6
 
     def off(q):
         n = Neck(q, level, height)
@@ -98,11 +134,24 @@ def read_neck(masks, yaws, slides, chin, front, back, height, near=.012):
         if not used:
             raise ValueError('neck fitting has no usable outline rows; check the neck marks and masks')
         size = np.sqrt(used)
-        q = least_squares(lambda q: np.r_[off(q) * 5 / size, .05 * q[1] / height * 5, .6 * q[3] / height * 5, 1. * q[5] / height * 5], q, loss='soft_l1', f_scale=.3).x
+        q = least_squares(lambda q: np.r_[off(q) * 5 / size, .05 * q[1] / height * 5, stiff * q[3] / height * 5, max(stiff, 1.) * q[5] / height * 5], q, loss='soft_l1', f_scale=.3).x
         n = Neck(q, level, height)
         for k, (t, e) in enumerate(zip(yaws, seen)):
-            close = (np.abs(np.array(n.edges(y, t)) - e) < near * height * (2.5 if step < 2 else 1)) | (y > back - .02 * height)
-            grown = np.cumprod(close[:, ::-1], 1)[:, ::-1].astype(bool)
+            close = np.abs(np.array(n.edges(y, t)) - e) < near * height * (2.5 if step < 2 else 1)
+            if collars:
+                close |= y > last_usable[k] - .02 * height
+                # Grow upward only within contiguous accepted evidence. Rows
+                # excluded below a collar neither seed nor interrupt the run.
+                grown = np.zeros_like(close, bool)
+                for side_no, valid in enumerate(allowed[k]):
+                    rows = np.flatnonzero(valid)
+                    if len(rows):
+                        end = rows[-1] + 1
+                        grown[side_no, :end] = np.logical_and.accumulate(
+                            (close[side_no, :end] & valid[:end])[::-1])[::-1]
+            else:
+                close |= y > back - .02 * height
+                grown = np.cumprod(close[:, ::-1], 1)[:, ::-1].astype(bool)
             use[k] = allowed[k] & (grown | (weight[k] > 1))
     used = sum(u.sum() for u in use)
     if not used:
@@ -230,7 +279,7 @@ def outline(grid, y, yaw):
     return found[:, 0], found[:, 3]
 
 
-def settle(model, masks, yaws, slides, front, back, views=16):
+def settle(model, masks, yaws, slides, front, back, views=16, collars=False):
     """Correct neck and transition together against the rows from the lower jaw down, where neither part was fitted alone."""
     H = model.height
     y = np.arange(.82 * H, max(front, back), H / 90)
@@ -239,7 +288,11 @@ def settle(model, masks, yaws, slides, front, back, views=16):
     for k in pick:
         s = np.sin(np.radians(yaws[k]))
         e = np.array([np.interp(y, np.arange(len(masks[k])) + .5, v) for v in row_edges(masks[k], slides[k])])
-        data.append((yaws[k], e, np.array([y < (front if side else back) for side in (s > .25, s < -.25)]) & np.isfinite(e)))
+        ok = np.array([y < (front if side else back) for side in (s > .25, s < -.25)]) & np.isfinite(e)
+        data.append((yaws[k], e, ok & before_collar(e, y, H) if collars else ok))
+    if not any(u.any() for _, _, u in data):
+        raise ValueError('no usable head-neck transition observations')
+    stiff = .5 if collars else .05
     first, size = np.r_[model.neck.q[:6], 0, 0, 0, np.array(model.round_by) * 1000], H / 100
 
     def changed(p):
@@ -251,6 +304,6 @@ def settle(model, masks, yaws, slides, front, back, views=16):
         except ValueError:
             return np.full(sum(u.sum() for _, _, u in data) + len(p), 10.)
         d = [np.clip(np.nan_to_num(np.array(outline(grid, y, t)) - e) / size, -8, 8)[u] for t, e, u in data]
-        return np.r_[np.concatenate(d) / np.sqrt(sum(map(len, d))) * 10, (p - first) / size * np.r_[.1, .03, .1, .05, .1, .05, .005, .005, .005, .005, .005]]
+        return np.r_[np.concatenate(d) / np.sqrt(sum(map(len, d))) * 10, (p - first) / size * np.r_[.1, .03, .1, stiff, .1, stiff, .005, .005, .005, .005, .005]]
     found = least_squares(off, first, loss='soft_l1', f_scale=1., diff_step=.02, x_scale=np.r_[np.tile([size, 5 * size], 3), np.full(3, 50 * size), 20, 20], max_nfev=12)
     return changed(found.x) if found.cost < .5 * (off(first) ** 2).sum() else model

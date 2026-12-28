@@ -26,6 +26,7 @@ For one-sided items, confirm handedness using the front, back and visible asymme
 
 ## Head
 
+- With a film of the bald head turning once, start with [Head from a film](../head-face/head-from-film.md): one tool, what to read off which picture, and how exact each number must be. The entries below are its single steps and the cases it does not cover. **[measured, [Q2/e17](../../../../researches/Q2/e17/experiment.ipynb)]**
 - Describe it with rows of three numbers (half width, front, back) and let [`rows_from_views`](../../../../base/fit/section_rows.py) read them from the front and side outlines. This was about twice as close as an agent's hand tuning on those views, but no better at an unseen angle. **[measured, [Q7/e2](../../../../researches/Q7/e2/experiment.ipynb)]**
 - For the initial envelope, isolate the skull outline from ears, keep the nose as a narrow ridge, and estimate squareness from one 45° outline. On three closed heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two sample characters, where about 0.8% of height remained. A closed skull is the appropriate support for this section formula; two open Genshin face shells were off by 2 to 3% at untouched angles, motivating a separate open-surface representation when that design is desired. **[measured, Q7/e2]**
 - Use a calibrated normal field to recover local facial relief after the silhouette blockout. Integrate slopes within continuous semantic regions, anchor their relative depths with trustworthy correspondences, and fit a coherent editable carrier to those cues. Three actual generated maps in [Q2/e9](../../../../researches/Q2/e9/experiment.ipynb) improved near-held visible depth 16.23→9.22 mm with exact known masks/cameras; the point reconstruction retained optical-layer seams. **[measured, Q2/e9]**
@@ -37,7 +38,7 @@ For one-sided items, confirm handedness using the front, back and visible asymme
 
 ## Eyes, mouth and ears
 
-- Cut eyes and mouth along the lines traced on the front picture, not by deleting triangles, and put two edge loops around each opening ([`face_openings.py`](../../../../base/fit/face_openings.py)). Keep the eyes as separate pieces just behind the lid. Score iris and mouth apart from the silhouette on frames you did not use. **[measured, [Q2/e16](../../../../researches/Q2/e16/experiment.ipynb)]**
+- Cut eyes and mouth along the lines traced on the front picture, not by deleting triangles, and put two edge loops around each opening ([`face_openings.py`](../../../../base/fit/face_openings.py)). Keep the eyes as separate pieces just behind the lid. How to trace them is described in [Head from a film](../head-face/head-from-film.md). Score iris and mouth apart from the silhouette on frames you did not use. **[measured, [Q2/e16](../../../../researches/Q2/e16/experiment.ipynb)]**
 - Set the eye back into a shallow socket. The upper lid should overhang the iris and cast a soft shade on it. **[general]**
 - Keep eye white, iris, pupil, highlight and lashes as separate layers, so each can be moved or hidden. **[general]**
 - Close the eye mostly with the upper lid, along a curve over the eyeball. A lid moved in a straight line cuts through the eye halfway. Check the half-closed pose. **[general]**
