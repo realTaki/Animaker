@@ -17,6 +17,8 @@
 - [e9](e9/experiment.ipynb): actual normal-to-depth integration (true split normals 5/5; one generated front 6/6; three generated views 10/10, held depth MAE 16.23→9.22 mm under exact camera/mask/semantic support; visible point estimates retain layer seams, not a complete mesh).
 - [e10](e10/README.md): smooth contour-defined base plus bounded local normal relief (active).
 - [e11](e11/README.md): oblique ear reconstruction and depth-guided attachment (active).
+- [e12](e12/README.md): chin, jaw underside and neck of a computed head (active).
+- [e13](e13/README.md): eye and mouth openings in a computed head (planned).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 
