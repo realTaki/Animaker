@@ -16,7 +16,7 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 | [Q6](Q6/README.md) | Coherent style drift and selecting consistent reference clusters | [e1 real reference families](Q6/e1/experiment.ipynb) (actual 4/7 negative; natural Willow, held Manju, real fixed-mesh controls) |
 | [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | [e1 nine-revision retrospective](Q7/e1/experiment.ipynb) (uncontrolled mask re-score archive); [e2 agent-tuned vs. outline-read head numbers](Q7/e2/experiment.ipynb) (one-agent pilot; tool closer on given views, not at an unseen angle; exported mesh checked on two sample and two game characters; fails on open face shells); three-arm comparison planned |
 | [Q8](Q8/README.md) | Resource-efficient learned 3D generation and editable latent prediction | Planned / literature comparison |
-| [Q9](Q9/README.md) | Practical modeling tools, reusable starting assets, and optional authoring backends | [e1 actual Willow hair operator comparison](Q9/e1/README.md) (in progress; protocol locked) |
+| [Q9](Q9/README.md) | Practical modeling tools, reusable starting assets, and optional authoring backends | [e1 actual Willow hair operator comparison](Q9/e1/experiment.ipynb) (NURBS 8/9, Loft 7/9; local geometry/UV comparison; whole-groom artistic redesign comes before design-quality comparison) |
 
 ## Status legend
 
