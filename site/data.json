@@ -952,8 +952,8 @@
           },
           "status": "positive",
           "summary": {
-            "en": "Angles from marks on the face, without the outline: about 1° off on known heads; a bare back stays unknown.",
-            "zh": "由脸上的标记点求角度，不看轮廓：已知头模上约差 1°；光秃的后脑勺仍无法判断。"
+            "en": "Trusted feature marks recover known turn angles to about 1°; featureless backs remain approximate.",
+            "zh": "可信特征点将已知转角误差降至约 1°；无特征的后脑勺仍需近似角度。"
           },
           "link": "researches/Q1/e5/experiment.ipynb"
         }
@@ -1149,8 +1149,8 @@
           },
           "status": "positive",
           "summary": {
-            "en": "Three traced loops and the front width give an ear that is one closed surface with the head, about 3% of ear height from two known ears. One command does it for any head, and twelve marked points per loop are enough.",
-            "zh": "描三圈线再读正面宽度，就能长出与头连成一体的耳朵；与两个已知耳朵平均只差耳高的约 3%。一条命令就能用在别的头上，每圈描 12 个点就够。"
+            "en": "Three side loops and frontal stand-out grow joined ears, about 3% of ear height from two known ears. Scope: suitable pre-rig head.",
+            "zh": "侧面三圈线与正面突出量生成连体耳朵；两个已知耳朵误差约耳高 3%。适用于合格的绑定前头模。"
           },
           "link": "researches/Q2/e14/experiment.ipynb"
         },
@@ -1162,8 +1162,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Two joined forms remove all folds under the chin on five heads; accuracy improves on one of two known heads.",
-            "zh": "头和脖子分开算再接起来，五个头的下巴底下都没有褶皱了；两个已知头模中有一个更准。"
+            "en": "Joined head and neck remove measured >60° folds on five heads. Shape gains are mixed; lower-neck source support is incomplete.",
+            "zh": "头颈连接使五个头模测得的 >60° 折角归零。形状提升不一，颈部下段参考不足。"
           },
           "link": "researches/Q2/e15/experiment.ipynb"
         },
@@ -1175,8 +1175,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Clean openings along the drawn lines on three characters; separate eyes sit closer to unused frames on two of them.",
-            "zh": "三个角色都能沿着画出的线干净开孔；其中两个的独立眼睛比画上去的更接近没用过的画面。"
+            "en": "Static traced openings on three roles; two improve registered iris position. Eye patches and mouth pocket precede animation.",
+            "zh": "三个角色实现真实静态开孔；两个虹膜位置改善。眼片与嘴部口袋是动画建模的起点。"
           },
           "link": "researches/Q2/e16/experiment.ipynb"
         },
@@ -1186,10 +1186,10 @@
             "en": "Head from a film by the written steps",
             "zh": "照着步骤从一段影片做出头"
           },
-          "status": "positive",
+          "status": "mixed",
           "summary": {
-            "en": "Two heads the tools were not made on come out about 0.5% of the height from the truth; most numbers read by eye may be off by 2 to 5%. Of two agents with nothing but the guide, the first exposed faults, the second made a head without them.",
-            "zh": "两个没做过的头，和真实形状平均差约 0.5%；大多数靠眼睛读的数字偏 2% 到 5% 也没关系。两个只看说明的 agent：第一个找出了毛病，改好以后第二个做的头没有这些毛病。"
+            "en": "Film-to-head initializers: .17–.27% registered row error, .48/.52% one-way carrier distance on two familiar known heads. Two formative readers.",
+            "zh": "影片生成头模初稿：配准行轮廓误差 .17–.27%；两个既有已知头模单向表面距离 .48/.52%。两次形成性读者试验。"
           },
           "link": "researches/Q2/e17/experiment.ipynb"
         }
@@ -1601,8 +1601,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "One smooth surface about halves the bands on two sample heads (2.28→1.08, 2.55→1.45), 2.26→1.76 on a low-poly cage; tilted views do not help.",
-            "zh": "整头连续曲面让两个样例头的条纹约减半（2.28→1.08、2.55→1.45），低面数头 2.26→1.76；俯仰视角没有帮助。"
+            "en": "Coupled surfaces reduce visible bands on tested heads; gains depend on source and resolution. Compare fixed-camera clay.",
+            "zh": "连续表面减少测试头模的条纹；提升取决于输入与分辨率，需对比固定相机素模。"
           },
           "link": "researches/Q7/e4/experiment.ipynb"
         },
@@ -1853,8 +1853,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "One picture per eye removes doubled eye corners on three characters; the flat jaw shade fits them but fails on one of two known heads.",
-            "zh": "每只眼睛只用一张图，三个角色的眼角重影消失；下巴单色阴影适合这三个角色，但在两个已知头模之一上不对。"
+            "en": "One source per eye reduces doubled eye corners on three characters; static jaw shading has mixed known-head results.",
+            "zh": "每只眼睛采用单一来源，三个角色的眼角重影减少；静态下巴色区在已知头模上有好有坏。"
           },
           "link": "researches/Q10/e4/experiment.ipynb"
         },
@@ -2389,6 +2389,139 @@
       "caption": {
         "en": "Eight obtained outputs, same Willow/Manju anchors. One visible-side improvement trades off other errors; raw title leakage affects nominal masks.",
         "zh": "实际获得八张图，使用相同 Willow、Manju 原图。局部眼侧改善伴随其他误差，标题字干扰原始掩膜。"
+      }
+    },
+    {
+      "id": "q1-tracked-film-angles",
+      "qid": "Q1/e5",
+      "title": {
+        "en": "Trusted turn angles and registered contours",
+        "zh": "可信转角与配准轮廓"
+      },
+      "caption": {
+        "en": "Actual three role films; red outlines from the first-half surface on omitted frames.",
+        "zh": "真实三个角色影片；前半段拟合曲面在未使用帧的红色轮廓。"
+      },
+      "source": {
+        "notebook": "researches/Q1/e5/experiment.ipynb",
+        "cell": 9,
+        "output": 0,
+        "format": "image/png",
+        "sha256": "e54a20d556448babb4208263858234f87d38fc3c88b6322b0a883f7032732636"
+      }
+    },
+    {
+      "id": "q7-continuous-head",
+      "qid": "Q7/e4",
+      "title": {
+        "en": "Continuous head carrier",
+        "zh": "连续头部载体"
+      },
+      "caption": {
+        "en": "Actual Manju row versus coupled-surface clay. Reduced bands, still a coarse head.",
+        "zh": "真实 Manju 分层拟合与连续表面素模对照。条纹减少，仍是粗头模。"
+      },
+      "source": {
+        "notebook": "researches/Q7/e4/experiment.ipynb",
+        "cell": 6,
+        "output": 1,
+        "format": "image/png",
+        "sha256": "74ddbf84fb3f0c0641f095d7359152655ee98a0f024aeb1202712e58761470bb"
+      }
+    },
+    {
+      "id": "q10-single-eye-pigment",
+      "qid": "Q10/e4",
+      "title": {
+        "en": "One source per eye",
+        "zh": "单一眼部颜色来源"
+      },
+      "caption": {
+        "en": "Actual Manju fixed carrier across pigment variants; evaluate corners and underside separately.",
+        "zh": "真实 Manju 固定载体的颜色方案比较；分别观察眼角和下巴底部。"
+      },
+      "source": {
+        "notebook": "researches/Q10/e4/experiment.ipynb",
+        "cell": 3,
+        "output": 1,
+        "format": "image/png",
+        "sha256": "d3243dce452ca0508b7a83ad74105e48c77cd497a59a68d3a2152854dbd60b66"
+      }
+    },
+    {
+      "id": "q2-source-grown-ear",
+      "qid": "Q2/e14",
+      "title": {
+        "en": "Source-grown physical ear",
+        "zh": "参考图驱动的立体耳朵"
+      },
+      "caption": {
+        "en": "Manju film, painted and grown-ear views with actual clay. Attachment and artwork qualify separately.",
+        "zh": "Manju 影片、绘制耳朵与立体耳朵及真实素模。连接质量与美术效果分别验收。"
+      },
+      "source": {
+        "notebook": "researches/Q2/e14/experiment.ipynb",
+        "cell": 6,
+        "output": 1,
+        "format": "image/png",
+        "sha256": "f85d1a2ebb37e545f2dfd83bd72297d394fdce226e871db2a6f7ca6c13b32448"
+      }
+    },
+    {
+      "id": "q2-joined-neck",
+      "qid": "Q2/e15",
+      "title": {
+        "en": "Joined chin and neck",
+        "zh": "下巴与脖颈连接"
+      },
+      "caption": {
+        "en": "Actual Manju three construction arms in clay and color. Underjaw fold reduction does not settle full neck likeness.",
+        "zh": "真实 Manju 三种结构的素模与颜色对照。下巴折痕减少不等于颈部完全相似。"
+      },
+      "source": {
+        "notebook": "researches/Q2/e15/experiment.ipynb",
+        "cell": 7,
+        "output": 3,
+        "format": "image/png",
+        "sha256": "123e8726acab9021f7a9df60d629fad96fbd3a9351d54b7647e415ba86a81a67"
+      }
+    },
+    {
+      "id": "q2-static-apertures",
+      "qid": "Q2/e16",
+      "title": {
+        "en": "Traced openings and actual wire",
+        "zh": "真实开孔与线框"
+      },
+      "caption": {
+        "en": "Actual Pilot, Manju and Willow static optical/skin components. Real apertures are visible; motion remains a separate test.",
+        "zh": "真实 Pilot、Manju、Willow 静态眼部与皮肤几何。可见真实开孔；动画另外评价。"
+      },
+      "source": {
+        "notebook": "researches/Q2/e16/experiment.ipynb",
+        "cell": 5,
+        "output": 0,
+        "format": "image/png",
+        "sha256": "3f71cfac21f5a645e37190fb0d20652d9e43a0c30ee9f5167220e9ff34cece13"
+      }
+    },
+    {
+      "id": "q2-film-head-workflow",
+      "qid": "Q2/e17",
+      "title": {
+        "en": "Film-to-head initial carrier",
+        "zh": "影片到头模的起始几何"
+      },
+      "caption": {
+        "en": "Actual Manju static export and source film, including clay and underside; historical result precedes guard repairs.",
+        "zh": "真实 Manju 静态导出与来源影片，含素模及下侧视角；历史结果早于保护检查修复。"
+      },
+      "source": {
+        "notebook": "researches/Q2/e17/experiment.ipynb",
+        "cell": 5,
+        "output": 8,
+        "format": "image/jpeg",
+        "sha256": "3aa18c2224fc26a875b2ea8e07665b20275d204c4868b9e6e47d568fd264e95d"
       }
     }
   ],

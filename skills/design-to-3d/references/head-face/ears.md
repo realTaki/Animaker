@@ -1,6 +1,6 @@
 # Ears: from one side and one front picture to a head with real ears
 
-Use this for a human-like anime ear on a head that is already a GLB: closed or with neck, eye and mouth openings, before rigging. It needs no 3D skill, but eyes for about fifty points. Evidence: [Q2/e14](../../../../researches/Q2/e14/experiment.ipynb). Labels: **[measured]** in that study, **[seen]** on its three characters without a comparison, **[experience]** not proven.
+Use this for a human-like anime ear on a selected single-primitive GLB head before skinning and morph targets, closed or with neck, eye and mouth openings. Supported geometry and texture attributes matter; choose a suitable input and read about fifty source points. Check the selected head and any other node sharing its mesh on ordinary reload. Evidence: [Q2/e14](../../../../researches/Q2/e14/experiment.ipynb). Labels: **[measured]** in that study, **[seen]** on its three characters without a comparison, **[experience]** not proven.
 
 ## What a script does and what an eye does
 

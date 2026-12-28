@@ -4,7 +4,7 @@ AI-generated turnarounds and multiview sheets often have yaw drift, duplicated p
 
 For unsupervised 8-view sheet auditing (flip detection + leave-one-view-out visual-hull yaw calibration without manual landmarks), see [Q1/e4](../../../../researches/Q1/e4/README.md). The landmark + visual-hull workflow below applies when calibrating turntable videos or feature-tracked sequences.
 
-For a turntable **film**, [`turntable_angles.py`](../../../base/fit/turntable_angles.py) follows marks and solves all frame angles automatically. It assumes an upright axis and a still camera, needs the direction of the turn and any jump in the film from you, and marks frames without enough visible features as untrusted (measured in [Q1/e5](../../../researches/Q1/e5/experiment.ipynb)).
+For a turntable **film**, [`turntable_angles.py`](../../../../base/fit/turntable_angles.py) follows marks and solves all frame angles automatically. It assumes an upright axis and a still camera, needs the direction of the turn and any jump in the film from you, and marks frames without enough visible features as untrusted (measured in [Q1/e5](../../../../researches/Q1/e5/experiment.ipynb)).
 
 ## 1. Audit coverage and track persistent features
 
