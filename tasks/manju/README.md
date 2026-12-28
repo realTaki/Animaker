@@ -22,3 +22,7 @@ Build outputs write to untracked `dist/manju/`. Historical snapshot commit: `edd
 ### Native continuous-head refinement (research)
 
 [Actual full-head role study](studies/native-complete-head/README.md): completes the independently authored native face with a posterior carrier, ear/neck interfaces and an additional local rear-seam refinement. The current research candidate R3 retains prior front components and improves the 56 physical shared-edge turn band; original whole-role production export and final art status remain unchanged.
+
+### Recent native head study checkpoint
+
+The [broad continuous carrier and same-cage C1](studies/broad-carrier/README.md) retains an editable 409 V / 400 Q cage. The [actual local follow-up](studies/broad-carrier/local-semantic-followup/README.md) improves all eight measured upper contours; throat and source shape still fail. The [previous complete native head study](studies/native-complete-head/README.md) and production role stay fixed.

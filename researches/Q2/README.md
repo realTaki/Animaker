@@ -26,4 +26,4 @@ For actual e1–e3, the [shared historical study workflow](actual-workflow/READM
 
 The [actual Willow continuous-carrier role study](../../tasks/willow/studies/semantic-face-patch/README.md) adds an exploratory engineering result: local cuts preserve most parent facets and unchanged position/normal values through a shared physical assembly. A useful next controlled comparison is same-carrier extraction versus a separately fitted patch and transition collar, on a visually coherent shared face with matched feature controls. Compare retained geometry, the physical seam and neighboring normal bands, held contours, and local edit response.
 
-[e13](e13/README.md): semantic modular vs whole-head-first construction (first bare-head evidence ready; separate from topology family observation and retopology).
+[e13](e13/experiment.ipynb): actual semantic anatomical module head comparison. B structural strict pairs 0 vs A+620–704 in 18 states; original oral cap orientation corrected separately, all 13 closed oral solids consistently oriented across sampled poses. Source contour and art reject; separate from topology family observation and retopology.

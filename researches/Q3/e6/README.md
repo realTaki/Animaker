@@ -1,5 +1,7 @@
 # Q3/e6 — Fringe that covers the forehead without hiding the brow in profile
 
+[Read the executed experiment notebook](experiment.ipynb).
+
 **Status:** completed, **negative as a rule**: no fringe passes on both characters. The thin strip with temple locks comes closest, and needs the brow drawn over the hair, as the artists do.
 
 **Observed problem.** In the [nine-revision Willow build](../../Q7/e1/experiment.ipynb) the fringe was painted on one puffy shell and cut out along the drawing. It worked from the front and moved cheaply. From the side the shell's thickness stood in front of the brow, and its lower edge read as the rim of a helmet. Raising the edge for side views reduced this but never showed the brow, in any revision.
@@ -33,7 +35,7 @@ Shares are of the brow's full width at that angle. Edge errors are percent of th
 - **Sliding the edge with the camera** frees the brow but moves the hair on the head by 2.3% in one 3° step, more than twice the limit, because the rule works in sixths. A smooth rule would remove the step, not the slide itself.
 - **Views disagree.** Pilot's profile puts the gap at a depth where the front view has hair, and one place would lie inside the skull. A fringe can follow the front or the profile there, not both.
 
-**Practical rule.** Cut a thin strip along the front drawing, lay it close to the forehead and let it leave the skull only toward the crown; add separate locks at the temples, where the side view shows edges. Draw the brow line over the hair in the material (depth offset or stencil), as in the last row. That row is an inference from the drawings, not a tested arm: any fringe would pass the brow test that way. It should be limited to the brow line and to the fringe in front of it, and switched off where the head itself, a hand or a hat hides the brow; none of this was tested, nor any engine's depth settings.
+**Practical rule.** Cut a thin strip along the front drawing, lay it close to the forehead and let it leave the skull only toward the crown; add separate locks at the temples, where the side view shows edges. If the style calls for brows over a fringe, try a brow-only material composite (depth offset or stencil), as illustrated in the last row. That row is an inference from the drawings, not a tested arm: any fringe would pass the brow test that way. It should be limited to the brow line and to the fringe in front of it, and switched off where the head itself, a hand or a hat hides the brow; none of this was tested, nor any engine's depth settings.
 
 **Limits.** Two characters, drawings only; no true 3D hair was available to check depth. Edges and brows of the drawings were read by hand, once, by the agent that built the arms, to about 2 units. Angles are read from eyes, nose and ear and can be off by several degrees; sideways slides reached their 12-unit limit in 16 of 32 comparisons (once for the strip), so the larger edge errors are partly placement. If the brow share is taken from the drawn brow's own length instead of its full width, the same arms pass and fail. The heads are bald heads with painted ears, and nothing here simulates the fringe.
 
