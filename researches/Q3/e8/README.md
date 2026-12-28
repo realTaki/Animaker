@@ -52,7 +52,7 @@ Outline error is in percent of the crown-to-chin height.
 python researches/Q3/e8/run.py                    # about two minutes on a CPU, four cores
 ```
 
-Needs numpy, scipy, Pillow, opencv-python-headless and Node 22. All numbers: [result.json](result.json); traced locks: [locks.json](locks.json); blind choices: [judge.json](judge.json). The shuffled pairs and their key are written to `dist/q3-e8`.
+Needs numpy, scipy, Pillow, opencv-python-headless and Node 22. All numbers: [result.json](result.json); traced locks: [locks.json](locks.json); blind choices: [judge.json](judge.json). A second run gave the same numbers except the timings, which moved by up to 0.07 ms. The shuffled pairs and their key are written to `dist/q3-e8`.
 
 ## Details fixed before the first scored run
 
