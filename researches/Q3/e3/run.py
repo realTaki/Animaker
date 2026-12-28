@@ -51,7 +51,7 @@ def barbara_normal(a):
  print('Actual Barbara replay complete',json.dumps(h,indent=1))
 def main():
  p=argparse.ArgumentParser(description=__doc__);p.add_argument('--study',choices=['manju-r85','barbara-normal'],default='manju-r85');p.add_argument('--blender',type=Path);p.add_argument('--barbara-fbx',type=Path);p.add_argument('--role-root',type=Path,help='Exact authorized historical compatible Animaker source root, dependencies installed.')
- p.add_argument('--role-dir',type=Path,help='Optional role source folder; defaults to reference/manju or scratch/manju. Must retain exact original layered-hair module bytes.')
+ p.add_argument('--role-dir',type=Path,help='Optional role source folder; defaults to tasks/manju, or historical reference/manju and scratch/manju. Must retain exact original layered-hair module bytes.')
  p.add_argument('--private-input-dir',type=Path,help='External private original ordinary GLB/audit and authorized source/ID reference images, original layout.')
  p.add_argument('--workdir',type=Path,help='New PRIVATE path outside repo; no overwrites.')
  p.add_argument('--scope',choices=['diagnosis','all'],default='all');p.add_argument('--chromium',type=Path,help='Existing authorized Chromium path for actual ordinary GPU capture in --scope all.')
@@ -61,7 +61,7 @@ def main():
  if not all([a.role_root,a.private_input_dir,a.workdir]):raise SystemExit('Required --role-root, --private-input-dir, --workdir')
  root=a.role_root.resolve();inputs=a.private_input_dir.resolve();work=a.workdir.resolve()
  if work.exists() or root in work.parents or work==root or inputs in work.parents or work==inputs or HERE in work.parents:raise SystemExit('Choose a new external private work directory.')
- role=a.role_dir.resolve()if a.role_dir else next((x for x in [root/'reference/manju',root/'scratch/manju']if (x/'layered-hair.mjs').is_file()),None)
+ role=a.role_dir.resolve()if a.role_dir else next((x for x in [root/'tasks/manju',root/'reference/manju',root/'scratch/manju']if (x/'layered-hair.mjs').is_file()),None)
  if role is None:raise SystemExit('Original compatible Manju role source directory not found.')
  spec=json.loads((HERE/'receipts/private-input-identities.json').read_text())
  if sha(role/'layered-hair.mjs')!=spec['originalRoleModuleSHA256']:raise SystemExit('Role source differs from historical exact R85 layered-hair module. Supply compatible original checkout; do not call different role an exact replay.')

@@ -2,7 +2,7 @@
 
 ## Scope and workflow setting
 
-Animaker studies AI-assisted reconstruction of editable, stylized anime heads and hair from one or two concept images expanded into multiview reference sheets (e.g., 4 or 8 views) or an optional 360° turnaround video. We evaluate aesthetic fidelity, 3D surface and normal accuracy, topology quality, editability, deformation, and practical modeling time along the quality–complexity Pareto frontier. Body, clothing, and full-character integration are later phases.
+Animake studies AI-assisted reconstruction of editable, stylized anime heads and hair from one or two concept images expanded into multiview reference sheets (e.g., 4 or 8 views) or an optional 360° turnaround video. We evaluate aesthetic fidelity, 3D surface and normal accuracy, topology quality, editability, deformation, and practical modeling time along the quality–complexity Pareto frontier. Body, clothing, and full-character integration are later phases.
 
 The target setting is a general AI agent assisting a designer:
 - **Default**: AI image generation (static multiview sheets) + pure CPU computation (no training required).
@@ -14,7 +14,7 @@ Classical geometry, numerical optimization, learned depth/normal/correspondence 
 
 1. **Known-geometry benchmarks (HJT models).** Load actual game-character meshes locally (e.g., Lumine `10000007`, Ningguang `10000027`, Keqing `10000042`), render exact calibrated views, and inspect semantic components (open face shell, optical layers, brows, hair cap, side locks) and authored normals. Keep raw third-party binaries local and commit code, metadata, and aggregate results.
 2. **Paired reference experiments.** From the same frontal anchor render of a known 3D model, compare downstream reconstruction using (a) calibrated exact multiview renders vs. (b) real AI-generated multiview sheets/videos, evaluated against the exact 3D ground truth. Treat AI view angles as nominal estimates and measure pose drift, flipped views, occluded/hallucinated surfaces, and downstream 3D error.
-3. **Final blind evaluation characters.** Three independent character concepts (`scratch/pilot/`, `scratch/manju/`, `scratch/willow/`) serve as unknown-truth evaluation targets. Keep their reference inputs under `scratch/<role>/inputs/` with source notes and known view anomalies, and evaluate complete pipelines on observation metrics, physical checks, and artistic review.
+3. **Final blind evaluation characters.** Three independent character concepts (`tasks/pilot/`, `tasks/manju/`, `tasks/willow/`) serve as unknown-truth evaluation targets. Keep their reference inputs under `tasks/<role>/inputs/` with source notes and known view anomalies, and evaluate complete pipelines on observation metrics, physical checks, and artistic review.
 
 Actual game-model and real AI-generated observations are our primary performance evidence; lightweight synthetic fixtures are reserved for unit testing and math sanity checks. Write repository documentation, research summaries, and figures in English.
 

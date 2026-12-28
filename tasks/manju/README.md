@@ -1,0 +1,18 @@
+# Manju
+
+Editable Manju neutral head, layered hair, and facial expression study.
+
+- [Reference inputs](inputs/README.md) · [manifest](inputs/manifest.json)
+- [Migration history](MIGRATION.md) · [modeling skill](../../skills/design-to-3d/SKILL.md)
+
+**Benchmark objective.** Reconstruct the neutral head and distinctive dark flowing hair from the registered Manju design with actual independent locks, apertures and portable expressions. Evaluate using the [common task contract](../README.md) and the exact registered inputs.
+
+From the repository root:
+
+```sh
+npm run manju:build
+npm run manju:export
+npm run manju:test
+```
+
+Build outputs write to untracked `dist/manju/`. Historical snapshot commit: `eddf0b159dbad0dc18681c24f4c8196acbe8e128` (tree `2ade14aa36fdec8749f3156d943931787b6855a4`).

@@ -16,12 +16,12 @@ import camera_audit as ca
 PUBLIC_SHEETS = [
     ("lumine_ai_head_hair", "references/hjt/generated/head-with-hair-eight-view-ai.png", "360deg_8view"),
     ("lumine_ai_face_shell", "references/hjt/generated/face-shell-eight-view-ai.png", "360deg_8view"),
-    ("manju_head_hair", "scratch/manju/inputs/views/head-with-hair/generated-eight-view.png", "360deg_8view"),
-    ("manju_head_bald", "scratch/manju/inputs/views/head-bald/generated-eight-view.png", "360deg_8view"),
-    ("willow_head_hair", "scratch/willow/inputs/views/head-with-hair/generated-eight-view.png", "360deg_8view"),
-    ("willow_head_bald", "scratch/willow/inputs/views/head-bald/generated-eight-view.png", "360deg_8view"),
-    ("willow_head_bald_v2", "scratch/willow/inputs/views/head-bald/inferred-neutral-eight-view-v2.png", "360deg_8view"),
-    ("pilot_head_hair_quarter_arc", "scratch/pilot/inputs/views/head-with-hair/head-eight-view.png", "quarter_arc_0_90"),
+    ("manju_head_hair", "tasks/manju/inputs/views/head-with-hair/generated-eight-view.png", "360deg_8view"),
+    ("manju_head_bald", "tasks/manju/inputs/views/head-bald/generated-eight-view.png", "360deg_8view"),
+    ("willow_head_hair", "tasks/willow/inputs/views/head-with-hair/generated-eight-view.png", "360deg_8view"),
+    ("willow_head_bald", "tasks/willow/inputs/views/head-bald/generated-eight-view.png", "360deg_8view"),
+    ("willow_head_bald_v2", "tasks/willow/inputs/views/head-bald/inferred-neutral-eight-view-v2.png", "360deg_8view"),
+    ("pilot_head_hair_quarter_arc", "tasks/pilot/inputs/views/head-with-hair/head-eight-view.png", "quarter_arc_0_90"),
 ]
 
 def sha256_file(path):

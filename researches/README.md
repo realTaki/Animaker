@@ -1,6 +1,6 @@
 # Research questions and experiments
 
-Animaker studies AI-assisted reconstruction of editable, stylized anime heads and hair from concept images expanded into multi-view references or turnaround video. We evaluate geometric fidelity, aesthetics, topology, editability, deformation, and practical modeling time together.
+Animake studies what AI agents need to make beautiful, editable 3D characters from designs: reusable skills, templates, source asset packs, specialized tools and modeling capability. We evaluate aesthetics, geometric fidelity, topology, editability, deformation and modeling time on shared actual reference tasks.
 
 Primary performance evidence comes from actual game-model benchmarks (known 3D ground truth) paired with real AI-generated multi-view references, plus blind evaluation on three independent character concepts (`Pilot`, `Manju`, `Willow`). Lightweight synthetic checks are used only for unit tests and math sanity checks.
 
@@ -16,6 +16,7 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 | [Q6](Q6/README.md) | Coherent style drift and selecting consistent reference clusters | [e1 real reference families](Q6/e1/experiment.ipynb) (actual 4/7 negative; natural Willow, held Manju, real fixed-mesh controls) |
 | [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | Planned |
 | [Q8](Q8/README.md) | Resource-efficient learned 3D generation and editable latent prediction | Planned / literature comparison |
+| [Q9](Q9/README.md) | Practical modeling tools, reusable starting assets, and optional authoring backends | [e1 actual Willow hair operator comparison](Q9/e1/README.md) (in progress; protocol locked) |
 
 ## Status legend
 
@@ -23,6 +24,6 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 - **In progress**: real-data experiment assigned, queued, preparing its protocol, or running; each entry states its current phase.
 - **Completed**: measured results recorded (positive, mixed, or negative).
 
-See [inverse-modeling-research.md](../skills/design-to-3d/references/inverse-modeling-research.md), [references/hjt/](../references/hjt/README.md), and [scratch/](../scratch/README.md). Write research summaries and figures in English.
+See [inverse-modeling-research.md](../skills/design-to-3d/references/inverse-modeling-research.md), [references/hjt/](../references/hjt/README.md), and [tasks/](../tasks/README.md). Write research summaries and figures in English.
 
 Keep one current runnable experiment entry per e (notebook where useful), with original code, protocol, dependencies, actual input provenance and measured results. Update the entry in place; Git history retains earlier revisions, including synthetic mechanism checks awaiting real-data repeats. Label a fresh authorized replay separately from aggregate inspection or asset-free smoke. Install optional notebook dependencies from [requirements-notebook.txt](requirements-notebook.txt).

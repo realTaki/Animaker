@@ -19,16 +19,17 @@ async function exists(p) {
 }
 
 assert(!(await exists(join(root, 'reference'))), 'Duplicate singular reference directory');
+assert(!(await exists(join(root, 'scratch'))), 'Duplicate old task directory');
 assert(!(await exists(join(root, 'inputs'))), 'Unexpected root role inputs');
 
 let count = 0;
 let bytes = 0;
 
 for (const role of roles) {
-  const dir = join(root, 'scratch', role, 'inputs');
+  const dir = join(root, 'tasks', role, 'inputs');
   const m = JSON.parse(await readFile(join(dir, 'manifest.json'), 'utf8'));
   assert.equal(m.role, role);
-  assert.equal(m.archive_root, 'scratch/' + role + '/inputs');
+  assert.equal(m.archive_root, 'tasks/' + role + '/inputs');
   assert(Array.isArray(m.assets), role + ' manifest missing assets array');
   const seen = new Set();
   for (const a of m.assets) {

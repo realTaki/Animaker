@@ -9,7 +9,7 @@ For unsupervised 8-view sheet auditing (flip detection + leave-one-view-out visu
 - Record basic conventions: handedness, scale, image origin, projection (orthographic vs. perspective), and nominal yaw order.
 - Check for coverage gaps, direction reversals, duplicate sides, and apparent expression/hair changes before fitting.
 - **Landmark choice**: Silhouette extrema are moving tangent points. Prefer fixed interior features as landmarks. Track rigid interior anatomical features (eyebrow terminals, nose tip/ink, lip corners, ear cartilage marks) using forward/backward checks, and drop tracks that drift onto outer silhouettes or across occlusions. Deduplicate clustered tracks on the same small feature so each feature counts once in the solve.
-- Mark occluded features and hidden regions as unknown rather than forcing background/boundary penalties.
+- Label occluded features and hidden regions as unknown so only observed evidence contributes to the objective.
 - **Plan the split before fitting**: Choose spaced training angle bins, reserve whole contiguous angle bands with guard angles, and hold out a separate marker class or cluster. An excluded marker can still use its own training-view observations to estimate its 3D location while staying independent of the camera fit.
 
 ## 2. Compact orthographic orbit model
@@ -20,7 +20,7 @@ For an approximately orthographic single-axis turntable with shared scale `s` an
 
 where `Pi` projects to 2D image coordinates, `X_j` is the shared 3D rest position, `R_y(theta_i)` is the yaw rotation, and `Q` is a constant axis tilt. Fix front phase, scale, and origin as gauges. (If perspective distortion or object articulation is visibly strong, use a perspective or articulated model instead.)
 
-Separate rigid extrinsic pose (rotation/translation with fixed lens) from intrinsics and framing (lens or orthographic scale and principal-point shift with fixed pose). Start with dispersed stable landmarks in the actual posed asset, inspect conditioning and bound hits, and keep plausible camera-uncertainty bands. Retain the selected source/crop, camera matrices, pose/frame, object membership and landmark identities together. Rebaseline both candidates whenever that alignment contract changes. This makes a change in residual interpretable as shape editing rather than camera compensation. The [Blender Agent Studio camera fitter](https://github.com/ifBars/blender-agent-studio/blob/3f4fc0a26825806beee455b7831ca56b3b70f045/plugins/blender-agent-studio/skills/blender-asset-validation/scripts/fit_reference_camera.py) illustrates separately bounded pose/framing modes and independent landmarks; it requires supplied correspondences and provides alignment, not automatic visibility or true calibration recovery.
+Separate rigid extrinsic pose (rotation/translation with fixed lens) from intrinsics and framing (lens or orthographic scale and principal-point shift with fixed pose). Start with dispersed stable landmarks in the actual posed asset, inspect conditioning and bound hits, and keep plausible camera-uncertainty bands. Retain the selected source/crop, camera matrices, pose/frame, object membership and landmark identities together. Rebaseline both candidates whenever that alignment contract changes. This isolates residual changes due to shape editing from those due to camera compensation. The [Blender Agent Studio camera fitter](https://github.com/ifBars/blender-agent-studio/blob/3f4fc0a26825806beee455b7831ca56b3b70f045/plugins/blender-agent-studio/skills/blender-asset-validation/scripts/fit_reference_camera.py) illustrates separately bounded pose/framing modes and independent landmarks; Supply visible correspondences and independent checks of camera consistency to use this bounded alignment effectively.
 
 Useful nested candidates to compare:
 1. Nominal / existing yaw with fixed upright axis.
@@ -50,5 +50,5 @@ Before updating a role's shared camera registration, check whether the candidate
 
 - Perturbing a single view's yaw against the fixed training visual hull gives a quick local sensitivity measure (pixels of contour shift per degree).
 - Remaining silhouette residuals can come from inaccurate masks, camera registration, source inconsistency, or a restrictive occupancy model. Sort out which of these is responsible before treating the residual as non-rigid shape.
-- If a rear oblique view only shows an ear with no other landmarks, treat its angle as low-confidence or add a clearer reference view rather than overfitting the same noisy clip.
+- If a rear oblique view only shows an ear with no other landmarks, keep its angle low-confidence and prefer a new, clearer reference view with several distinguishable features.
 - For near-repeated front poses at the start and end of a loop, short-baseline direct patch matching helps distinguish accumulated tracking drift from genuine start/end inconsistency.

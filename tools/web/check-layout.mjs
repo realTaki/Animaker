@@ -2,7 +2,7 @@ import {readdir,readFile} from 'node:fs/promises';
 import path from 'node:path';
 import {build} from 'esbuild';
 const entries=[];
-async function visit(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const f=path.join(dir,entry.name);if(entry.isDirectory()){await visit(f);continue;}if(!/\.(ts|py|mjs)$/.test(f))continue;if(/\.(ts|mjs)$/.test(f))entries.push(f);const s=await readFile(f,'utf8');for(const m of s.matchAll(/(?:from\s*|import\s*\(?)[\x22\x27](\.[^\x22\x27]+)[\x22\x27]/g)){const target=path.relative(process.cwd(),path.resolve(path.dirname(f),m[1]));if(!target.startsWith('base/'))throw Error(f+' imports outside base: '+target);}if(/^\s*(?:from|import)\s+(?:reference|scratch)\b/m.test(s))throw Error('Base Python imported a character: '+f);}}
+async function visit(dir){for(const entry of await readdir(dir,{withFileTypes:true})){const f=path.join(dir,entry.name);if(entry.isDirectory()){await visit(f);continue;}if(!/\.(ts|py|mjs)$/.test(f))continue;if(/\.(ts|mjs)$/.test(f))entries.push(f);const s=await readFile(f,'utf8');for(const m of s.matchAll(/(?:from\s*|import\s*\(?)[\x22\x27](\.[^\x22\x27]+)[\x22\x27]/g)){const target=path.relative(process.cwd(),path.resolve(path.dirname(f),m[1]));if(!target.startsWith('base/'))throw Error(f+' imports outside base: '+target);}if(/^\s*(?:from|import)\s+(?:reference|scratch|tasks)\b/m.test(s))throw Error('Base Python imported a character: '+f);}}
 await visit('base');console.log('layout: no base imports from a character tree');
 
 // Bundle all common entries without character aliases, then inspect the *resolved* imports.

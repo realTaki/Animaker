@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "role": "willow",
+  "scope": "Willow character evaluation references: source film still, generated design sheets, multi-view sheets, and Gemini turntable videos.",
+  "assets": [
+    {
+      "path": "design/concept-seed-from-film.png",
+      "kind": "source-reference-still",
+      "source": "https://x.com/nbykos/status/2133852341086699979",
+      "original_filename": "f-0.10.png",
+      "original_sha256": "499cd1b807d2fdb09b68160623e9470d3deb4de36a5c8b9d3234d52a5c0daeb3",
+      "coverage": "Early shot, nominal 0.10s; pose/angle not calibrated",
+      "notes": "400x499 reference still extracted from the creator film (nominal 0.10s; free camera, uncalibrated).",
+      "image": {
+        "width": 400,
+        "height": 499,
+        "format": "PNG"
+      },
+      "transform": "existing image copied byte-for-byte",
+      "sha256": "499cd1b807d2fdb09b68160623e9470d3deb4de36a5c8b9d3234d52a5c0daeb3",
+      "bytes": 396881,
+      "usage": "reference-still"
+    },
+    {
+      "path": "design/generated-front-concept.png",
+      "kind": "generated-design-concept",
+      "source": "OpenAI ImageGen; generated 2026-12-27 from Original Willow film stills, user-provided inferred body four-view, and prior inferred head design references; exact model version not recorded",
+      "original_filename": "exec-0abd4dc7-299e-4597-95d3-681445d88643.png",
+      "original_sha256": "0e1a98926bd80937f505ad865d152442638e05d436b7149ef412438390ae6a57",
+      "coverage": "Single full-body face-forward illustration; no calibrated camera.",
+      "notes": "New isolated AI-generated design seed, not an original film drawing.",
+      "image": {
+        "width": 1024,
+        "height": 1536,
+        "format": "PNG"
+      },
+      "transform": "Independent generated image copied byte-for-byte",
+      "sha256": "0e1a98926bd80937f505ad865d152442638e05d436b7149ef412438390ae6a57",
+      "bytes": 2329854
+    },
+    {
+      "path": "topology/generated-face-and-hair-flow.png",
+      "kind": "generated-topology-illustration",
+      "source": "OpenAI ImageGen; generated 2026-12-27 from Original Willow film stills, user-provided inferred body four-view, and prior inferred head design references; exact model version not recorded",
+      "original_filename": "exec-eacbf6cd-8a91-4c69-892d-28af973b6714.png",
+      "original_sha256": "699e17e32bc97a9df39241343b0f454c6f2e937bf91c6f4e68195af4b9fee35b",
+      "coverage": "Front, three-quarter, profile and hair-flow schematic.",
+      "notes": "Conceptual edge-flow guidance only; not a recovered mesh or connectivity QA.",
+      "image": {
+        "width": 2172,
+        "height": 724,
+        "format": "PNG"
+      },
+      "transform": "Independent generated image copied byte-for-byte",
+      "sha256": "699e17e32bc97a9df39241343b0f454c6f2e937bf91c6f4e68195af4b9fee35b",
+      "bytes": 1687966
+    },
+    {
+      "path": "views/body/full-body-four-view.png",
+      "kind": "user-provided-generated-reference",
+      "source": "GPT Image generation from original source film, supplied by Taki (exact version not recorded)",
+      "original_filename": "金发女剑士四视设计图.png",
+      "original_sha256": "e7effcb7a7478ec68ab92e141b17ca1a076adb5b6c42720273884f3b52882a28",
+      "coverage": "Four visible drawings: front, oblique, side, back; not calibrated camera",
+      "notes": "Secondary inferred design sheet, generated reference; not calibrated frame or true 3D. Prior body proportion discrepancies noted.",
+      "image": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG"
+      },
+      "transform": "existing image copied byte-for-byte",
+      "sha256": "e7effcb7a7478ec68ab92e141b17ca1a076adb5b6c42720273884f3b52882a28",
+      "bytes": 2757763
+    },
+    {
+      "path": "views/head-bald/generated-eight-view.png",
+      "kind": "generated-reference",
+      "source": "OpenAI ImageGen; generated 2026-12-27 from Original Willow film stills, user-provided inferred body four-view, and prior inferred head design references; exact model version not recorded",
+      "original_filename": "exec-fb82ec7a-a872-4211-9ee8-fd59c59dfc8f.png",
+      "original_sha256": "deb86e717ffc0d3e55eaeca14b04dc2aebcb309070828824d78912c24a1e7679",
+      "coverage": "Eight nominal directions; cardinal views visible but 135 and 225 appear to repeat same rear-facing side; do not count as opposite observations.",
+      "notes": "New inferred neutral bald-head design, not recovered shape.",
+      "image": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG"
+      },
+      "transform": "Independent generated image copied byte-for-byte",
+      "sha256": "deb86e717ffc0d3e55eaeca14b04dc2aebcb309070828824d78912c24a1e7679",
+      "bytes": 981977
+    },
+    {
+      "path": "views/head-bald/inferred-neutral-eight-view-v2.png",
+      "kind": "generated-reference",
+      "source": "OpenAI image-generation session using Willow visual reference (exact model version not recorded)",
+      "original_filename": "inferred-neutral-v2.png",
+      "original_sha256": "b898581b1a1f766102a0c2c35d2807aaf5707e504c61b46bb03c7fd326e6d202",
+      "coverage": "Eight labelled directions; 135 repeats front-oblique; 225 uncertain; no calibrated physical camera.",
+      "notes": "Later inferred neutral scalp and face design direction used in V6. Not an actual original-film view or a 3D scan.",
+      "image": {
+        "width": 1536,
+        "height": 1024,
+        "format": "PNG"
+      },
+      "transform": "existing image copied byte-for-byte",
+      "sha256": "b898581b1a1f766102a0c2c35d2807aaf5707e504c61b46bb03c7fd326e6d202",
+      "bytes": 916480
+    },
+    {
+      "path": "views/head-with-hair/early-hair-and-bald-five-view.png",
+      "kind": "generated-reference",
+      "source": "OpenAI image-generation session using Willow visual reference (exact model version not recorded)",
+      "original_filename": "exec-3c689e6f-443d-4abe-ad48-02fd484bcd0c.png",
+      "original_sha256": "abd089e0097f9f61bbda4bbbd7840cf0dea6dc7636821ca6714c1b3af0412f56",
+      "coverage": "Both rows labelled 0/30/60/90/180; opposite side missing; actual not calibrated",
+      "notes": "Original combined design sheet stored once. Upper row hairstyle, lower row inferred bare head.",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "transform": "existing image copied byte-for-byte",
+      "sha256": "abd089e0097f9f61bbda4bbbd7840cf0dea6dc7636821ca6714c1b3af0412f56",
+      "bytes": 1907792,
+      "also_covers": [
+        "views/head-bald"
+      ]
+    },
+    {
+      "path": "views/head-with-hair/generated-eight-view.png",
+      "kind": "generated-reference",
+      "source": "OpenAI ImageGen; generated 2026-12-27 from Original Willow film stills, user-provided inferred body four-view, and prior inferred head design references; exact model version not recorded",
+      "original_filename": "exec-4320b554-1cd4-408f-a5e0-8669bdf3f0f5.png",
+      "original_sha256": "4dc3202362db3a17823d1a1ec0c5af435e790db2a9b1b872b15be7bc49590de0",
+      "coverage": "Eight nominal directions 0–315 by 45°, opposite profiles and rear obliques visibly represented; not camera calibrated.",
+      "notes": "New separate generated head-with-hair sheet.",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "transform": "Independent generated image copied byte-for-byte",
+      "sha256": "4dc3202362db3a17823d1a1ec0c5af435e790db2a9b1b872b15be7bc49590de0",
+      "bytes": 2218437
+    },
+    {
+      "path": "views/body/gemini-four-view-alternative-a.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_1b3e573b.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "f48551bdbfea91e282535c25a77d11c0d560922c9d5e31e44a5d6d910da2072b",
+      "coverage": "Four nominal full-body drawings: front, side facing image-left, back, side facing image-right; cameras not calibrated.",
+      "notes": "Alternative A: relatively rounder eyes and shorter proportions compared with B; cape folds and hair masses differ. Front/back depict sword at wearer left; one opposite profile shows hilt without clear full scabbard, so visibility is uncertain rather than a verified mirrored sword.",
+      "image": {
+        "width": 2688,
+        "height": 1512,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "f48551bdbfea91e282535c25a77d11c0d560922c9d5e31e44a5d6d910da2072b",
+      "bytes": 712050
+    },
+    {
+      "path": "views/body/gemini-four-view-alternative-b.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_de2fb332.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "5a5eca5ac4466902f75e4c75f3448d49ca041b5657188490bcea14d254527708",
+      "coverage": "Four nominal full-body drawings: front, side facing image-left, back, side facing image-right; cameras not calibrated.",
+      "notes": "Alternative B: narrower eyes, relatively different length/width proportions, simplified cape shape and distinct hair/cape details compared with A. Front/back depict sword at wearer left; opposite profile has uncertain or occluded sword visibility. Do not assume a metric match or mirror it to fill missing evidence.",
+      "image": {
+        "width": 2688,
+        "height": 1512,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "5a5eca5ac4466902f75e4c75f3448d49ca041b5657188490bcea14d254527708",
+      "bytes": 635872
+    },
+    {
+      "path": "views/head-bald/gemini-bald-front-seed.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_e4a9dc90.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "coverage": "One nominal frontal bare-head-and-shoulders image; no independent sides/rear or calibrated camera.",
+      "notes": "New alternate front design seed for future reference generation, not a recovered head or multi-view observation. The actual original target film and existing inferred sheets remain separate.",
+      "image": {
+        "width": 2048,
+        "height": 2048,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "bytes": 256073
+    },
+    {
+      "path": "views/head-with-hair/gemini-with-hair-front-seed.jpg",
+      "kind": "user-provided-generated-reference",
+      "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+      "original_filename": "Gemini_Generated_Image_2753731c.jpeg",
+      "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+      "original_sha256": "939cd1268b930b75d0142440513a58cbf54d4e66aeb8d6b9cf03557445f44830",
+      "coverage": "One nominal frontal head-and-hair image; no independent sides/rear or calibrated camera.",
+      "notes": "New alternate front design seed for future reference generation, not a reconstructed hairstyle or multi-view observation. Preserve the separate bare-head seed and existing inferred views.",
+      "image": {
+        "width": 2048,
+        "height": 2048,
+        "format": "JPEG"
+      },
+      "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+      "sha256": "939cd1268b930b75d0142440513a58cbf54d4e66aeb8d6b9cf03557445f44830",
+      "bytes": 443152
+    },
+    {
+      "path": "turntables/willow-gemini-turntable-silent.mp4",
+      "kind": "user-provided-generated-video",
+      "source": "Gemini-generated Willow reference video supplied by Taki on 2026-12-27, then exact original recovered from the authorized Mac Downloads copy; exact model version and generation prompt not recorded",
+      "original_filename": "video.mp4",
+      "original_sha256": "a6c9b30b2d6bda991fb55584e7d95d47ca4f47497981359a4e9c5a7f99b5bb86",
+      "original_bytes": 8798608,
+      "original_git": {
+        "commit": "28a1614db2a3acaad10d0067af39570b061af1a6",
+        "path": "scratch/willow/inputs/turntables/willow-gemini-turntable-original.mp4",
+        "blob": "cba057beb75a60b46424284fcb3c42a6ce43399e",
+        "pre_rewrite_commit": "52102f852c6b36d0e5d3754a4ca92ca1c7e80f1c"
+      },
+      "coverage": "Three genuine sequential AI reference turns: bald head/shoulders, head and hair, clothed-body turn. Each visibly shows front, both lateral directions and rear before returning toward front; exact yaw, rigid identity and calibrated camera not established. The clothed turn does not cover the lower legs/feet fully. Some hair tips are cropped in the close-up.",
+      "notes": "All original video frames retained in actual order, including discontinuities, occlusions, style changes, apparent detail births/deaths and framing changes. Do not infer a one-to-one rigid 3D camera angle from time, mirror missing evidence, or discard disagreements. The sword appears on the character’s left in both near-frontal body views, but opposite-side visibility alone is not proof of a side switch. The original already exists in the exact historical commit and user’s source archive; only the visual stream is repeated in the current input directory.",
+      "transform": "lossless H.264 video packet stream copy without audio, no resize, re-encode, trim, angle normalization or frame removal; MP4 container remux with PyAV 19.1.0",
+      "original_audio": {
+        "codec": "aac",
+        "sample_rate_hz": 48000,
+        "duration_seconds": 30.037333333333333,
+        "packet_count": 1408,
+        "encoded_packet_payload_bytes": 480598,
+        "disposition": "removed from canonical research input; original retained privately without modification"
+      },
+      "decoded_frame_verification": {
+        "opencv_version": "4.11.0",
+        "frame_count": 720,
+        "frame_pts_indices": [
+          0,
+          719
+        ],
+        "all_decoded_bgr_frames_and_presentation_times_equal": true,
+        "ordered_decoded_bgr_frame_md5_sha256": "5c67da7b26aae1dc4dd0e704dd4002ff70ed15595224ebead536a5bfe55fd8d4",
+        "digest_definition": "SHA256 of newline-separated lowercase MD5 per sequential decoded BGR frame, including final newline",
+        "encoded_video_packet_verification": {
+          "packet_count": 720,
+          "all_payload_sha256_pts_dts_duration_keyflags_equal": true,
+          "ordered_packet_record_sha256": "72577f07865651cb9e327c785bbe6baf06a3812d24ba3161c123dd977bb99eb0",
+          "digest_definition": "SHA256 of compact JSON ordered arrays [PTS seconds (reduced fraction string), DTS seconds (reduced fraction string), duration seconds (reduced fraction string), packet size, packet payload SHA256, keyframe flag]"
+        }
+      },
+      "video": {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1280,
+        "height": 720,
+        "r_frame_rate": "24/1",
+        "duration": "30.000000",
+        "nb_frames": "720",
+        "time_base": "1/90000",
+        "video_track_duration_units": 2700000,
+        "container_duration_seconds": 30.0,
+        "audio_track_count": 0
+      },
+      "sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+      "bytes": 7195088,
+      "segments": [
+        {
+          "purpose": "head-bald",
+          "frames": [
+            0,
+            239
+          ],
+          "seconds": [
+            0,
+            9.958333333333334
+          ],
+          "coverage": "Near front at start/end; both profiles and rear head/neck visible. Not a calibrated angle sequence."
+        },
+        {
+          "purpose": "head-with-hair",
+          "frames": [
+            239,
+            479
+          ],
+          "seconds": [
+            9.958333333333334,
+            19.958333333333332
+          ],
+          "coverage": "Near front through rear and both sides, then near front. Close-up crops hair tips/top at some angles; actual no stable metrical correspondence guaranteed."
+        },
+        {
+          "purpose": "clothed-body-turn-incomplete-lower-legs",
+          "frames": [
+            479,
+            720
+          ],
+          "seconds": [
+            19.958333333333332,
+            30
+          ],
+          "coverage": "Clothed figure with hair and sword, near front -> both side directions and rear -> near front, but feet and lower legs cropped; shape, scale, texture details and garment folds drift."
+        }
+      ],
+      "temporal_observations": [
+        {
+          "frames": [
+            238,
+            239
+          ],
+          "seconds": [
+            9.916666666666666,
+            9.958333333333334
+          ],
+          "observation": "Actual content transition from bare head to head with hair."
+        },
+        {
+          "frames": [
+            478,
+            479
+          ],
+          "seconds": [
+            19.916666666666668,
+            19.958333333333332
+          ],
+          "observation": "Actual transition from close-up head with hair to clothed body."
+        },
+        {
+          "frames": [
+            568,
+            569
+          ],
+          "seconds": [
+            23.666666666666668,
+            23.708333333333332
+          ],
+          "observation": "Adjacent frames in the body study: cowlick changes curvature/width, posterior lock ends and gaps change abruptly, visible coat edge shifts, and a small button-like cuff mark becomes apparent. A local semantic-appearance discontinuity; actual 3D cause (shape, newly generated detail, occlusion or registration) is unresolved."
+        },
+        {
+          "frames": [
+            479,
+            719
+          ],
+          "seconds": [
+            19.958333333333332,
+            29.958333333333332
+          ],
+          "observation": "Two approximate frontal returns: sword remains depicted on wearer’s left, but head/body proportion, hair locks, garment folds and framing are not identical. Final frame shows boot tops but no complete feet. This is not a matched rigid-camera pair."
+        }
+      ]
+    }
+  ],
+  "missing_or_unresolved": {
+    "independent_original_static_concept": "No independent artist-authored static design located. The historical film is linked as design inspiration only; its optional source seed still and the separately generated front concept remain present.",
+    "full_body_four_view_coverage": "Prior GPT inferred four-view has front/oblique/profile/back, not independent opposite profile; two new Gemini alternative sheets depict front, both nominal profiles and back. All are generated, with differing style/proportions and possible chirality/visibility inconsistencies; none is a calibrated camera or confirmed same-shape multiview.",
+    "head_with_hair_turntable": "Present as actual decoded frames [239,479) of the supplied Gemini source; approximate directional coverage including both profiles and rear, with local style/camera ambiguity and occasional hair crop.",
+    "head_bald_turntable": "Present as actual decoded frames [0,239) of the supplied Gemini source; approximate directional coverage including both profiles and rear, but not calibrated rigid 3D truth.",
+    "full_body_turntable": "Clothed turn present as actual decoded frames [479,720); lower legs/feet are cropped, so full body coverage is incomplete. Local temporal appearance inconsistencies and framing changes are intentionally retained.",
+    "head_bald_view_coverage": "Actual Gemini turntable adds near-front/rear/both lateral contexts. Earlier generated still sheets still have uncertain/repeated oblique labels; neither provides calibrated physical camera truth.",
+    "head_with_hair_view_coverage": "Actual Gemini turntable adds near-front/rear/both lateral contexts; hair tips/top may crop and hairstyle can drift. Existing generated still sets retain nominal angles only.",
+    "alternative_design_registration": "Retain all alternatives without cross-sheet metric fusion. Body proportions, head/eyes, cape and hair details vary; verify actual chirality, overlap and viewing direction per frame. Earlier GPT sheet has inconsistent apparent near-side scabbard between front and one profile. New Gemini sheets show wearer-left sword in front/back; opposite profile visibility is uncertain, not grounds for automatic mirroring.",
+    "temporal_identity_and_view_registration": "Actual whole-turn rendering is not a known rigid 3D solution. f568→569 body segment exhibits abrupt cowlick/lock and coat/cuff appearance changes; visible and unobservable parts must be handled separately. Preserve source order and all disputed frames for final role evaluation."
+  },
+  "archive_root": "tasks/willow/inputs",
+  "historical_role_commit": "8a6d2738085e32a52b145c35bbcd20067a726668",
+  "historical_role_tree": "c154abff45202b5bcbea6464c3b1e5805be1c6d6",
+  "path_resolution": "Every assets[].path is relative to this manifest directory; design_inspiration.former_git preserves the historical identity of a film removed from main history rather than a live file or input. Source and original filenames preserve provenance.",
+  "design_inspiration": {
+    "kind": "historical-design-inspiration",
+    "source": "https://x.com/nbykos/status/2133852341086699979",
+    "original_filename": "nbykos_2133852341086699979.mp4",
+    "original_sha256": "fbf19ecae49be325b1b3d6259873cf6fc9f1f04730017aff52a3b0f799ed7a23",
+    "coverage": "Original moving/posing character scene, not a calibrated rotation.",
+    "notes": "Design inspiration and provenance only. The film is not an input to the current modeling/evaluation pipeline. Current inputs are separately generated design/reference images and the Gemini turntable.",
+    "transform": "video stream copied without audio; every decoded frame unchanged",
+    "decoded_frame_verification": {
+      "frame_count": 361,
+      "ordered_decoded_frame_md5_sha256": "ab1685d9431c48e668b79c53f12c4209969d1777d1bddb0b95e3c1251c925c4c"
+    },
+    "video": {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1288,
+      "height": 1608,
+      "r_frame_rate": "24/1",
+      "duration": "15.041667",
+      "nb_frames": "361",
+      "container_duration_seconds": "15.041667"
+    },
+    "sha256": "f0d5dcf5d4ac22fa48fe4d152e9a2390c2ba5b07f0a73590046889329185ce45",
+    "bytes": 14566644,
+    "source_creator": "@nbykos",
+    "generation": "Kling AI (creator-generated film; identified by the project owner)",
+    "former_git": {
+      "commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
+      "path": "inputs/design/original-source-film.mp4",
+      "blob": "7108cdaf8404cc314f73a6356815c96987a8ba59",
+      "scope": "Original silent-copy provenance; its bytes are excluded from reachable main history and are not a modeling input.",
+      "removed_from_main_history": true
+    }
+  },
+  "original_historical_role_commit": "86bcd6867034ca76678cfe8dcd93c88dc806ff89",
+  "original_historical_role_tree": "5519bff5e658556362b623d080708a61af032ce3"
+}

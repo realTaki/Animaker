@@ -2,7 +2,7 @@
 
 Based on source inspection of the original upstream Anime Pilot and the retained Pilot role. The source remains under its MIT notice.
 
-| Original source | Animaker scope | Status |
+| Original source | Animake scope | Status |
 |---|---|---|
 | prompt/README.md, prompt/character and scene | skills/design-to-3d reusable acquisition briefs | methodology extracted; role art excluded |
 | player/toon.ts | base/drawing/paint-kinds, light, toon-program; base/web/shader-host | reusable vertex skinning, material classes, tintable bands, cloth shade, specular/rim, light response extracted; Pilot face/groom code stays role |

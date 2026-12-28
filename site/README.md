@@ -1,4 +1,4 @@
-# Animaker public research page
+# Animake public research page
 
 Static, bilingual progress journal. `data.json` is the one maintained public research manifest: update the evidence, conclusions, links and translated captions together. Build only with `python3 site/stage.py <new-empty-output-dir>`; the Pages workflow uploads exactly that artifact. The explicit allowlist includes only HTML/CSS/JS, one manifest, icon and curated ordinary visual-analysis WebP screenshots. It deliberately excludes source meshes, textures, input videos, notebooks, raw measurements and other repository directories. Do not add any new asset without reviewing its public release scope. Research source links are ordinary GitHub links; their accessibility follows repository visibility.
 

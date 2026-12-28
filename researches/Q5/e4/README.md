@@ -9,7 +9,7 @@ birth/death or side migration.
 
 ## Source and reproduction
 Use the user-supplied canonical silent input already in the project:
-`scratch/willow/inputs/turntables/willow-gemini-turntable-silent.mp4`
+`tasks/willow/inputs/turntables/willow-gemini-turntable-silent.mp4`
 SHA256 `e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b`.
 The recorded visual stream was independently decoded with OpenCV 4.11.0:
 720 frames, 1280x720, 24 fps, exact ordered BGR-frame-MD5 SHA256
