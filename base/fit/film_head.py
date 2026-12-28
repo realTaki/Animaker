@@ -15,10 +15,11 @@ skills/design-to-3d/references/head-face/head-from-film.md. Measured in research
      "front": {"frame": 0, "chin": 541,
                "ear": [320, 460],               highest and lowest row of either ear
                "eye.R": [[x, y], ...], "eye.L": [...], "mouth": [...],
+               "cheek.R": [...], "cheek.L": [...],   the line where the face meets the ear, one side is enough
                "lean": 0},                      optional: degrees by which the head leans in this frame only
      "side": {"frame": 80, "ear": [310, 455], "nose": [330, 470], "throat": 560, "nape": 550, "cut": 570}}
 
-eye.R is the eye on the left of the picture. `ear` and `nose` are top and bottom rows, `throat` and `nape` the last rows that
+eye.R and cheek.R are on the left of the picture. `ear` and `nose` are top and bottom rows, `throat` and `nape` the last rows that
 show bare neck below the chin and at the back, `cut` is where the model shall end.
 """
 import argparse
@@ -37,7 +38,7 @@ sys.path[:0] = [str(ROOT / 'base/fit'), str(ROOT / 'base/qa'), str(ROOT / 'base/
 from face_openings import closed_curve, on_ink, open_head, within, write_glb  # noqa: E402
 from head_neck import JoinedHead, closed_surface, head_samples, outline, read_neck, row_edges, settle  # noqa: E402
 from mesh_report import mesh_report, read_glb  # noqa: E402
-from outline_surface import feature_smoothing, fit  # noqa: E402
+from outline_surface import drawn_line, feature_smoothing, fit  # noqa: E402
 from paint_views import paint  # noqa: E402
 from turntable_angles import Turntable, follow  # noqa: E402
 
@@ -112,7 +113,26 @@ def turn_points(p, degrees, about):
 def read_notes(path):
     path = Path(path)
     notes = json.loads(path.read_text())
+    if 'turn' not in notes:
+        notes['turn'] = [[0, 0], [length(path.parent / notes['film']) - 1, 360]]
     return notes, Film(notes, path.parent)
+
+
+def length(path):
+    clip, n = cv2.VideoCapture(str(path)), 0
+    while clip.grab():
+        n += 1
+    if not n:
+        raise ValueError(f'{path} cannot be read')
+    return n
+
+
+def jumps(film):
+    """Frames before which the picture changes far more than it usually does."""
+    small = [cv2.resize(p, None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA).astype(int) for p in film.pictures]
+    d = np.array([np.abs(a - b).mean() for a, b in zip(small, small[1:])])
+    usual = ndi.maximum_filter1d(ndi.median_filter(d, 5), 9)
+    return [int(k) + 1 + film.first for k in np.flatnonzero(d > 2 * np.maximum(usual, .5))]
 
 
 # --- pictures to read from ------------------------------------------------------------------
@@ -148,9 +168,9 @@ def ruled(picture, area, scale, step):
     return out
 
 
-def contact(film, columns=8, count=48, width=170):
-    """Evenly spaced frames with their numbers."""
-    pick = np.unique(np.linspace(0, len(film) - 1, count).astype(int))
+def contact(film, pick=None, columns=8, count=48, width=170):
+    """Chosen or evenly spaced frames with their numbers."""
+    pick = np.unique(np.linspace(0, len(film) - 1, count).astype(int)) if pick is None else pick
     h = int(width * film.pictures[0].shape[0] / film.pictures[0].shape[1])
     out = Image.new('RGB', (columns * width, -(-len(pick) // columns) * h), 'white')
     for n, k in enumerate(pick):
@@ -171,22 +191,36 @@ def whole_area(film, k):
 
 
 def look(notes, film, out):
+    (out / 'jumps.png').unlink(missing_ok=True)
     contact(film).save(out / 'frames.png')
     done = ['frames.png']
+    around = {'jumps': [k + d for k in jumps(film) for d in range(-4, 4)]}
+    around |= {f'near {n}': [notes[n]['frame'] + d for d in range(-8, 8)] for n in ('front', 'side') if 'frame' in notes.get(n, {})}
+    for name, frames in around.items():
+        frames = [k - film.first for k in frames if 0 <= k - film.first < len(film)]
+        if frames:
+            contact(film, frames, width=240).save(out / f'{name}.png')
+            done.append(f'{name}.png')
     for name in ('front', 'side'):
         if 'frame' in notes.get(name, {}):
             k = film.at(notes[name]['frame'])
             area = whole_area(film, k)
             ruled(film.pictures[k], area, min(1500 / (area[2] - area[0]), 1500 / (area[3] - area[1])), 10).save(out / f'{name}.png')
             done.append(f'{name}.png')
-    if 'chin' in notes.get('front', {}):
-        k = film.at(notes['front']['frame'])
-        top, tall = film.crowns[k], notes['front']['chin'] - film.crowns[k]
+    f = notes.get('front', {})
+    if 'chin' in f:
+        k = film.at(f['frame'])
+        top, tall = film.crowns[k], f['chin'] - film.crowns[k]
         x = np.flatnonzero(film.masks[k][top + int(.5 * tall)])
         middle, half = (x[0] + x[-1]) / 2, np.ptp(x) / 2
-        for name, area in (('eye.R', (middle - half, .5, middle, .86)), ('eye.L', (middle, .5, middle + half, .86)), ('mouth', (middle - .2 * tall, .78, middle + .2 * tall, .98))):
+        parts = {'eye.R': (middle - half, .5, middle, .86), 'eye.L': (middle, .5, middle + half, .86), 'mouth': (middle - .2 * tall, .78, middle + .2 * tall, .98)}
+        if 'ear' in f:
+            (a, b), x = (np.array(f['ear']) - top) / tall, np.flatnonzero(film.masks[k][int(np.mean(f['ear']))])
+            wide, a, b = .65 * (b - a) * tall, a - .12 * (b - a), b + .12 * (b - a)
+            parts |= {'cheek.R': (x[0] - 5, a, x[0] + wide, b), 'cheek.L': (x[-1] - wide, a, x[-1] + 5, b)}
+        for name, area in parts.items():
             a = (area[0], top + area[1] * tall, area[2], top + area[3] * tall)
-            ruled(film.pictures[k], a, 1400 / (a[2] - a[0]), 5).save(out / f'{name}.png')
+            ruled(film.pictures[k], a, 1400 / max(a[2] - a[0], a[3] - a[1]), 5).save(out / f'{name}.png')
             done.append(f'{name}.png')
     return done
 
@@ -214,7 +248,7 @@ def face_in(notes, film):
     f = notes['front']
     k = film.at(f['frame'])
     top, lean = film.crowns[k], f.get('lean', 0)
-    lines = {n: np.array(f[n], float) - [0, top] for n in ('eye.R', 'eye.L', 'mouth')}
+    lines = {n: np.array(f[n], float) - [0, top] for n in ('eye.R', 'eye.L', 'mouth', 'cheek.R', 'cheek.L') if n in f}
     about = np.vstack([lines['eye.R'], lines['eye.L']]).mean(0)
     mask, rgb = film.head(k)
     if lean:
@@ -274,8 +308,12 @@ def warnings(notes, film):
     if abs(lean) > 2:
         out.append(f'lean: the line through both eyes is {lean:+.1f} degrees off level. If the head leans in this frame only, set "lean" to {notes["front"].get("lean", 0) - lean:.1f}')
     for name, q in lines.items():
-        if len(q) < (3 if name == 'mouth' else 8):
-            out.append(f'{name}: more points, please (mouth 3 to 5, eyes 10 to 16)')
+        if len(q) < {'mouth': 3, 'cheek.R': 4, 'cheek.L': 4}.get(name, 8):
+            out.append(f'{name}: more points, please (mouth 3 to 5, cheek 6 to 9, eyes 14 to 20)')
+        if 'cheek' in name and (lines['eye.R'][:, 0].min() < q[:, 0]).any() and (q[:, 0] < lines['eye.L'][:, 0].max()).any() and np.ptp(q[:, 0]) > .4 * tall:
+            out.append(f'{name}: this line crosses the face; it runs from above to below one ear')
+    if not {'cheek.R', 'cheek.L'} & set(lines):
+        out.append('cheek: without a cheek line the head comes out too wide beside the ears')
     if middle[0][0] > middle[1][0]:
         out.append('eyes: eye.R must be the one on the left of the picture')
     size = np.array([np.ptp(q, 0) for q in eyes])
@@ -316,7 +354,9 @@ def check(notes, film, out):
         d.line(place([*line, line[0]]), fill=GREEN, width=2)
         for p in place(q):
             d.ellipse([p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4], outline=RED, width=2)
-    d.line(place(notes['front']['mouth']), fill=RED, width=2)
+    for name in ('mouth', 'cheek.R', 'cheek.L'):
+        if name in notes['front']:
+            d.line(place(notes['front'][name]), fill=RED if name == 'mouth' else BLUE, width=2)
     k = film.at(notes['side']['frame'])
     area = whole_area(film, k)
     b = ruled(film.pictures[k], area, a.height / (area[3] - area[1] + 22), 10)
@@ -368,7 +408,7 @@ def shape(notes, film, yaw, sure, slides, every=5):
     edges = [np.array(row_edges(masks[k], x[k]))[:, int(.3 * H)].mean() * -np.sign(np.sin(np.radians(t[k]))) for k in side]
     centre_z = float(np.median(edges))
     front, back, end = (part[n] * H for n in ('throat', 'nape', 'cut'))
-    neck, _ = read_neck(masks, t, x, 1.012 * H, front, back, H)
+    neck, _ = read_neck(masks, t, x, 1.012 * H, front, back, H, collars=True)
     s = closed_surface(H, centre_z)
     samples = [head_samples(m, a, b, neck, 1.01 * H, H // 62) for m, a, b in zip(masks, t, x)]
     nose, ear = part['nose'], part['ear'] + [-.01, .01]
@@ -376,12 +416,26 @@ def shape(notes, film, yaw, sure, slides, every=5):
 
     def care(X):
         return (X[:, 1] > (nose[0] - .02) * H) & (X[:, 1] < (nose[1] + .02) * H) & (X[:, 2] > centre_z) & (np.abs(X[:, 0]) < .06 * H)
-    r, t2, moved, _ = fit(s, s.ball(.40), [(a, 0) for a in t], samples, smooth_up=up, smooth_round=turn, skip=is_ear(s, ear), care=care, move='turn')
+    line = cheeks(notes, film, slides[film.at(notes['front']['frame'])], H)
+    more = [] if line is None else [drawn_line(line)] * 3  # the ear rows of all pictures are skipped, only this line counts there
+    r, t2, moved, _ = fit(s, s.ball(.40), [(a, 0) for a in [*t, *(0 for _ in more)]], [*samples, *more], smooth_up=up, smooth_round=turn, skip=is_ear(s, ear), care=care, move='turn')
+    t2, moved = t2[:len(t)], moved[:len(t)]
     x = [b - m[0] for b, m in zip(x, moved)]
-    model = settle(JoinedHead(s, r, neck, end), masks, t2, x, front, back)
+    model = settle(JoinedHead(s, r, neck, end), masks, t2, x, front, back, collars=True)
     # carry the small corrections over to the frames in between
     k = np.arange(len(film))
     return model, yaw + np.interp(k, use, np.array(t2) - t), slides + np.interp(k, use, np.array(x) - [slides[i] for i in use]), use
+
+
+def cheeks(notes, film, slide, height):
+    """Half widths of the face beside the ears, from the traced lines: [(half width, row)], the mean where both sides are known."""
+    lines, _, _ = face_in(notes, film)
+    sides = [np.stack([np.abs(lines[n][:, 0] + slide), lines[n][:, 1]], 1) for n in ('cheek.R', 'cheek.L') if n in lines]
+    sides = [q[np.argsort(q[:, 1])] for q in sides]
+    if len(sides) < 2:
+        return sides[0] if sides else None
+    rows = np.linspace(max(q[0, 1] for q in sides), min(q[-1, 1] for q in sides), 12)
+    return np.stack([np.mean([np.interp(rows, q[:, 1], q[:, 0]) for q in sides], 0), rows], 1)
 
 
 def nearest_frame(yaw, angle, sure):
@@ -439,11 +493,13 @@ def build(notes, film, path):
     each = {n.split('/')[0]: mesh_report(*q) for n, q in read.items()}
     shift = np.cumsum([0] + [len(v) for v, _ in read.values()])
     together = mesh_report(np.vstack([v for v, _ in read.values()]), np.vstack([f + s for (_, f), s in zip(read.values(), shift)]))
+    line = cheeks(notes, film, slides[pick[0]], H)
     unused = [k for k in range(2, len(film), 5) if sure[k] and k not in used]
     report = {'height in film pixels': H, 'frames with a trusted angle': f'{int(sure.sum())} of {len(film)}', 'frames used for the shape': len(used),
-              'angle found for the front frame': round(float(yaw[pick[0]]), 1),
+              'angle found for the front frame': round(float((yaw[pick[0]] + 180) % 360 - 180), 1),
               'frames used for paint': {str(a): k + film.first for a, k in pick.items()},
               'outline error on unused frames, % of height': round(outline_error(model, film, yaw, slides, unused, shares(notes, film)['ear']), 2),
+              **({} if line is None else {'head wider than the cheek line, mean % of height': round(float((np.ptp(np.array(outline(model.mesh(120, 180)[0], line[:, 1], 0)), axis=0) / 2 - line[:, 0]).mean() * 100 / H), 2)}),
               'triangles': sum(r['triangles'] for r in each.values()), 'crossings': together['selfCrossings'], 'folds': sum(r['folds'] for r in each.values()),
               'wrongly turned edges': sum(r['wronglyTurnedEdges'] for r in each.values()), 'open edges of the head': each['head']['openEdges'], 'expected': 96}
     return report, {'model': model, 'yaw': yaw, 'slides': slides, 'sure': sure, 'picture': picture, 'unused': unused, 'eyes': eyes, 'mouth': mouth}
@@ -480,9 +536,15 @@ def main():
     notes, film = read_notes(args.notes)
     if args.what == 'look':
         print('wrote', ', '.join(look(notes, film, args.out)), 'to', args.out)
+        print(f'frames {film.first} to {film.first + len(film) - 1};', *(f'jump between {k - 1} and {k};' for k in jumps(film)))
         return
     found = check(notes, film, args.out)
-    print('\n'.join('CHECK ' + w for w in found) or 'no warnings; now compare check.png with the drawing yourself')
+    print('\n'.join('CHECK ' + w for w in found) or 'no warnings from the notes; compare check.png with the drawing yourself')
+    if args.what == 'check':
+        yaw, sure, _ = angles(notes, film)
+        best, now = nearest_frame(yaw, 0, sure), (yaw[film.at(notes['front']['frame'])] + 180) % 360 - 180
+        print(f'front frame: found at {now:+.1f} degrees (+: the face looks to the left of the picture); ' + ('good enough' if abs(now) < 3 else f'closest to 0 is frame {best + film.first} at {(yaw[best] + 180) % 360 - 180:+.1f}'))
+        print(f'side frame: found at {yaw[film.at(notes["side"]["frame"])]:+.0f} degrees; frames with a trusted angle: {int(sure.sum())} of {len(film)}')
     if args.what == 'build':
         report, more = build(notes, film, args.out / 'head.glb')
         off = report['angle found for the front frame']

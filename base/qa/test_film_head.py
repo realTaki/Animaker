@@ -10,7 +10,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fit'))
 from face_openings import on_ink  # noqa: E402
-from film_head import Film, shares, warnings  # noqa: E402
+from film_head import Film, cheeks, jumps, shares, warnings  # noqa: E402
 
 SKIN, DARK = (205, 225, 245), (30, 30, 40)
 EYES = {'eye.R': 115, 'eye.L': 185}
@@ -22,7 +22,7 @@ def loop(x):
 
 
 NOTES = {'film': 'turn.avi', 'turn': [[0, 0], [1, 90]],
-         'front': {'frame': 0, 'chin': 240, 'ear': [140, 180], 'mouth': [[135, 205], [150, 205], [165, 205]], **{n: loop(x) for n, x in EYES.items()}},
+         'front': {'frame': 0, 'chin': 240, 'ear': [140, 180], 'mouth': [[135, 205], [150, 205], [165, 205]], 'cheek.R': [[70, 135], [72, 160], [80, 185], [92, 205]], **{n: loop(x) for n, x in EYES.items()}},
          'side': {'frame': 1, 'ear': [138, 184], 'nose': [140, 212], 'throat': 262, 'nape': 262, 'cut': 268}}
 
 
@@ -71,6 +71,15 @@ class FilmHead(unittest.TestCase):
         self.assertIn('mouth:', self.told(front={'mouth': [[135, 190], [150, 190], [165, 190]]}))
         self.assertIn('more points', self.told(front={'eye.R': NOTES['front']['eye.R'][::3]}))
 
+    def test_cheek_line(self):
+        bare = {**NOTES, 'front': {k: v for k, v in NOTES['front'].items() if k != 'cheek.R'}}
+        self.assertIn('too wide beside the ears', ' '.join(warnings(bare, Film(bare, self.folder.name))))
+        film = Film(NOTES, self.folder.name)
+        both = {**NOTES, 'front': {**NOTES['front'], 'cheek.L': [[240, 135], [238, 160], [230, 185], [218, 205]]}}
+        one, two = cheeks(NOTES, film, -150, 200), cheeks(both, film, -150, 200)
+        self.assertAlmostEqual(one[0, 0], 80)
+        self.assertAlmostEqual(two[0, 0], 85)
+
     def test_missing_frame_is_named(self):
         with self.assertRaisesRegex(ValueError, 'frame 2'):
             Film({**NOTES, 'turn': [[0, 0], [5, 360]]}, self.folder.name)
@@ -89,6 +98,17 @@ class Mouth(unittest.TestCase):
     def test_without_ink_the_line_stays(self):
         line = on_ink(np.full((60, 120, 3), 220, np.uint8), np.array([[20, 30.], [99, 30.]]), 6)
         np.testing.assert_allclose(line[:, 1], 30)
+
+
+class Jump(unittest.TestCase):
+    def test_only_the_jump_is_found(self):
+        film = Film.__new__(Film)
+        film.first, film.pictures = 5, []
+        for x in [*range(40, 80, 2), *range(200, 240, 2)]:
+            im = np.full((300, 300, 3), 240, np.uint8)
+            cv2.circle(im, (x, 150), 30, DARK, -1)
+            film.pictures.append(im)
+        self.assertEqual(jumps(film), [25])
 
 
 if __name__ == '__main__':
