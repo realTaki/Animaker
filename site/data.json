@@ -1680,12 +1680,12 @@
             "en": "UV and surface transfer",
             "zh": "UV 与表面迁移"
           },
-          "status": "planned",
+          "status": "mixed",
           "summary": {
-            "en": "Actual atlas density, baking and held close-up quality.",
-            "zh": "实测图集密度、烘焙与留出近景质量。"
+            "en": "Fixed low hair: 55,456→32,272 T. More UV area, but repack fails; same-layout color transfer improves 16% vs B.",
+            "zh": "固定低模发型：55,456→32,272 三角面。UV 利用率提高但重排未通过；同图集颜色迁移较 B 改善 16%。"
           },
-          "link": "researches/Q9/e7/README.md"
+          "link": "researches/Q9/e7/experiment.ipynb"
         },
         {
           "id": "e8",
@@ -2300,6 +2300,18 @@
       "caption": {
         "en": "Known-camera Pilot R212 rig-controlled CPU images and ordinary native check. Observation uncertainty, peak detection and physical contact qualify separately.",
         "zh": "真实 Pilot R212 已知相机及骨骼控制的 CPU 图像与原生检查：分别评估观测不确定性、峰值及物理接触。"
+      }
+    },
+    {
+      "id": "q9-native-atlas-transfer",
+      "qid": "Q9/e7",
+      "title": {
+        "en": "Actual native hair atlas and transfer",
+        "zh": "真实原生发型图集与颜色迁移"
+      },
+      "caption": {
+        "en": "Matched original hair and fixed low target: equal texture budget, native attributes and actual held consumer views. Absolute visual gains are tiny.",
+        "zh": "真实原生发型与固定低模：同等纹理预算，保持原生属性，并实测留出视图。绝对视觉改善很小。"
       }
     }
   ],
