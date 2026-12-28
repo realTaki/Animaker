@@ -2,6 +2,8 @@
 
 Use this for a human-like anime ear on a selected single-primitive GLB head before skinning and morph targets, closed or with neck, eye and mouth openings. Supported geometry and texture attributes matter; choose a suitable input and read about fifty source points. Check the selected head and any other node sharing its mesh on ordinary reload. Evidence: [Q2/e14](../../../../researches/Q2/e14/experiment.ipynb). Labels: **[measured]** in that study, **[seen]** on its three characters without a comparison, **[experience]** not proven.
 
+**No head yet?** With a film of the bald head turning once, make it with [Head from a film](head-from-film.md) first. Its `head.glb` goes into the tool below as it is. For the two pictures save the front and the side frame that you chose there. The film guide already asks for the cheek line, so such a head should not be too wide beside the ears; check 5 below still tests it.
+
 ## What a script does and what an eye does
 
 | Step | Who | With what |
@@ -11,7 +13,7 @@ Use this for a human-like anime ear on a selected single-primitive GLB head befo
 | Two landmarks and the cheek line in the front picture | eye | marks file |
 | How far the ear stands out in front | script on a plain background, else eye | `ears` in the marks file |
 | Are the marks plausible? | script, then eye | `--check` prints a list and writes one picture |
-| Head too wide beside the ear | script | fit again with `drawn_line` of [`outline_surface.py`](../../../../base/fit/outline_surface.py) |
+| Head too wide beside the ear | script | head from a film: correct the [cheek line and the `ear` rows](head-from-film.md#3-the-numbers-read-by-eye) and build again; own fit: `drawn_line` of [`outline_surface.py`](../../../../base/fit/outline_surface.py) |
 | Shape, seam, removal of the painted ears, paint, file | script | [`ears_from_pictures.py`](../../../../base/fit/ears_from_pictures.py) |
 | Back of the ear | nobody sees it | `style`: a guess with defaults |
 
@@ -61,7 +63,7 @@ The tool prints `ok` or `LOOK` for each point below and ends with an error code 
 
 After building, orange dots show the new outline in front. Turn the result with [`glb_tiles.py`](../../../../base/preview/glb_tiles.py) in clay and in colour at 0, 45, 90, 135, 180 and 270°.
 
-**The head is too wide beside the ear.** Outlines cannot see the head behind an ear; it came out 6 to 8% too wide on three characters **[measured]**. Give the fit the cheek line as one more front picture, about three times, so that it counts among many pictures:
+**The head is too wide beside the ear.** Outlines cannot see the head behind an ear; it came out 6 to 8% too wide on three characters **[measured]**. If the head comes from `film_head.py`, correct `cheek.R`, `cheek.L` and the `ear` rows in its notes and build it again; [Q2/e17](../../../../researches/Q2/e17/experiment.ipynb) measures what these numbers do. In a fit of your own, give the fit the cheek line as one more front picture, about three times, so that it counts among many pictures:
 
 ```python
 line = drawn_line([(half_width, height_below_crown), ...])   # same units as the outlines of the fit
