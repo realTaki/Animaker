@@ -106,6 +106,12 @@ def _smooth_line(angle, found, reach):
     return out
 
 
+def bare_skull(drawn, y, light):
+    """Is the back of the skull drawn in the colour of the face, and not as hair or in a tint of its own?"""
+    angle = (np.arange(y.shape[1]) * 360 / y.shape[1] + 180) % 360 - 180
+    return np.abs(np.median(drawn[(y > .2) & (y < .4) & (np.abs(angle) > 150)], 0) - light).sum() < 45
+
+
 def neck_tones(drawn, y, under, behind, neck, chin, light, shade):
     """Two flat tones for everything below the jaw and the skull, with smooth borders read from the pictures.
 
@@ -126,6 +132,8 @@ def neck_tones(drawn, y, under, behind, neck, chin, light, shade):
             bright = np.flatnonzero(~dark[k, j])
             lit[j] = y[k[bright[0]], j] if len(bright) > .15 * len(k) else y[k[-1], j] + .1
     use, amount = under | ((row >= neck[0]) | (behind & under)), np.ones(y.shape)
+    if not bare_skull(drawn, y, light):  # no border of a shadow to look for
+        nape[:] = np.nan
     top = _smooth_line(angle, nape, 24)
     if top is not None:
         back = np.clip((np.abs(angle) - 110) / 16, 0, 1)  # the ear and the hollow behind it stay as drawn
@@ -184,10 +192,11 @@ def paint(x, y, z, normal, height, pictures, low, one_eye=True, flat_shade=True,
                 if h[piece].min() > chin - .05:  # the ink line of the chin is an outline, not a mark on the skin
                     cover = np.maximum(cover, ndi.gaussian_filter(piece.astype(float), 1.5, mode=('nearest', 'wrap'))[..., None].clip(0, .25) * 4)
                     tone = np.where(cover > 0, np.maximum(cover - w, 0) * light + w * shade, tone)
-            crown = np.clip((.09 - h) / .05, 0, 1)[..., None]  # four pictures meet at the crown, each with its own ink and tint
+            crown = np.clip((.09 - h) / .05, 0, 1)[..., None] * bare_skull(drawn, h, light)  # four pictures meet at the crown, each with its own ink and tint
             cover, tone = np.maximum(cover, crown), np.where(crown > 0, crown * np.median(drawn[(h > .08) & (h < .14)], 0), tone)
             amount, use = neck_tones(drawn, h, under, behind, neck, chin, light, shade)
-            lit = np.median(drawn[(np.arange(len(y))[:, None] >= neck[0]) & (drawn.mean(-1) > (light.mean() + shade.mean()) / 2)], 0)
+            lit = drawn[(np.arange(len(y))[:, None] >= neck[0]) & (drawn.mean(-1) > (light.mean() + shade.mean()) / 2)]
+            lit = np.median(lit, 0) if len(lit) else shade  # the whole neck can lie in the shadow
             use = ndi.gaussian_filter(use.astype(float), .6, mode=('nearest', 'wrap'))[..., None]
             skin = np.where((np.arange(len(y)) >= neck[0])[:, None, None], lit, light)
             flat = shade * amount[..., None] + skin * (1 - amount[..., None])

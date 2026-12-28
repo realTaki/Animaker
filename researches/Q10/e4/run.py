@@ -111,14 +111,15 @@ def difference(a, b, use):
 
 # --- heads with a true texture ------------------------------------------------------------
 
-def textured(name):
-    """The sample as a dense cloud: points as in `known.head`, flat colour with a drawn shadow below a line from chin to ear."""
+def textured(name, more=(), lowest=H - 1):
+    """The sample as a dense cloud: points as in `known.head`, flat colour with a drawn shadow below a line from chin to ear.
+    `more` parts and a `lowest` row beyond the chin add the neck."""
     glb, parts = GLB(known.fetch(name)), known.HEADS[name]
     meshes = known.read_glb(known.fetch(name))
     base = np.vstack([meshes[f'{node}/{k}'][0] for node, k in parts['parts']])
     top, scale = base[:, 1].max(), H / (base[:, 1].max() - parts['neck'])
     nodes, points, colours = {n.get('name'): n for n in glb.doc['nodes'] if 'mesh' in n}, [], []
-    for node, k in PARTS[name]:
+    for node, k in [*PARTS[name], *more]:
         p, tri = meshes[f'{node}/{k}']
         p = np.stack([p[:, 0], top - p[:, 1], p[:, 2]], 1) * scale
         primitive = glb.doc['meshes'][nodes[node]['mesh']]['primitives'][k]
@@ -127,7 +128,7 @@ def textured(name):
         view = glb.doc['bufferViews'][glb.doc['images'][texture['source']]['bufferView']]
         start = view.get('byteOffset', 0)
         im = np.asarray(Image.open(io.BytesIO(bytes(glb.bin[start:start + view['byteLength']]))).convert('RGBA')).astype(float)
-        tri = tri[(p[tri][:, :, 1] < H + 30).any(1)]
+        tri = tri[(p[tri][:, :, 1] < lowest + 31).any(1)]
         n = np.ceil(np.linalg.norm(p[tri] - np.roll(p[tri], 1, 1), axis=2).max(1) / .6).astype(int).clip(1, 400)
         for m in np.unique(n):
             i, j = np.meshgrid(np.arange(m + 1), np.arange(m + 1), indexing='ij')
@@ -139,7 +140,7 @@ def textured(name):
             points.append(np.einsum('ab,tbc->tac', w, p[some]).reshape(-1, 3)[ok])
             colours.append(c[ok, :3])
     points, colours = np.vstack(points), np.vstack(colours)
-    keep = points[:, 1] < H - 1
+    keep = points[:, 1] < lowest
     points, colours = points[keep], colours[keep]
     front, middle = points[(points[:, 1] > .85 * H) & (points[:, 1] < .95 * H), 2].max(), points[:, 2].mean()
     low = shape.EARS[name][1] + .04

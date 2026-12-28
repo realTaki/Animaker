@@ -40,19 +40,27 @@ def lens(line, half, n):
 
 def on_ink(rgb, line, reach, n=9):
     """Move a roughly traced mouth line onto the drawn one: the middle of the dark ink within `reach` above and below. Where the
-    line is drawn with a gap, its neighbours decide."""
+    line is drawn with a gap, its neighbours decide. Where ink is found next to less than 60% of the line, the traced shape is kept
+    and moved as a whole; where nothing dark is near, it stays."""
     grey = rgb.astype(float).mean(2)
     way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))] / np.linalg.norm(np.diff(line, axis=0), axis=1).sum()
     t = np.linspace(0, 1, 6 * n)
     q = np.stack([np.interp(t, way, line[:, k]) for k in (0, 1)], 1)
-    rows = np.arange(-int(reach), int(reach) + 1)
-    strip = grey[(q[:, 1:].astype(int) + rows), q[:, :1].astype(int)]
-    dark = np.clip(np.median(strip) - 25 - strip, 0, None)
-    weight = dark.sum(1)
-    shift = (dark * rows).sum(1) / np.maximum(weight, 1e-9)
-    ok = weight > .3 * weight.max()
-    bend = np.polynomial.Polynomial.fit(t[ok], q[ok, 1] + shift[ok], 3)
-    return np.stack([q[:, 0], bend(t)], 1)[np.linspace(0, 6 * n - 1, n).astype(int)]
+    rows, few = np.arange(-int(reach), int(reach) + 1), np.linspace(0, 6 * n - 1, n).astype(int)
+    for _ in range(3):
+        strip = grey[(q[:, 1:].astype(int) + rows), q[:, :1].astype(int)]
+        skin = np.median(strip)
+        dark = np.clip(skin - max(25 if skin - strip.min() > 50 else .5 * (skin - strip.min()), 4) - strip, 0, None)  # faint lines count too
+        weight = dark.sum(1)
+        if weight.max() == 0:
+            return q[few]
+        shift = (dark * rows).sum(1) / np.maximum(weight, 1e-9)
+        ok = weight > .3 * weight.max()
+        if np.ptp(t[ok]) > .6 and ok.sum() > 12:
+            bend = np.polynomial.Polynomial.fit(t[ok], q[ok, 1] + shift[ok], 3)
+            return np.stack([q[:, 0], bend(t)], 1)[few]
+        q[:, 1] += (weight * shift).sum() / weight.sum()
+    return q[few]
 
 
 def grown(loop, by):
