@@ -80,14 +80,18 @@ class Posed(unittest.TestCase):
         names = lambda **k: [q.name for q in m.parts(**k)]
         self.assertEqual(names(), ['Lid/0', 'Lid#1/0'])  # two of one name stay apart, lines and other scenes are left out
         self.assertEqual(len(read_glb(self.path)), 2)
+        self.assertEqual(list(read_glb(self.path, world=False)), ['Lid/0', 'Lid#1/0'])
         self.assertEqual(names(hide=['lid#1/0']), ['Lid/0'])
         self.assertEqual(names(only=['Lid*'], hide=['Lid#1']), ['Lid/0'])
         self.assertEqual(names(hide=['Lid/0']), ['Lid#1/0'])
         with self.assertRaises(ValueError):
             names(hide=['Lid'])  # nothing left
+        write(self.path, [{'name': x, 'mesh': 0} for x in ('Lid', 'Lid', 'Lid#1')], [{'primitives': [prim(p, f)]}])
+        self.assertEqual(len(read_glb(self.path)), 3)  # a name the file already uses is not given twice
         write(self.path, nodes[:1], [{'primitives': [prim(p, f, mode=5)]}])
-        with self.assertRaises(ValueError):
-            PosedGLB(self.path).parts()
+        for world in (True, False):
+            with self.assertRaises(ValueError):
+                read_glb(self.path, world)
 
     def test_mirrored_node_stays_outward(self):
         p, f = ellipsoid()

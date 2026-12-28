@@ -57,7 +57,7 @@ def slerp(a, b, t):
 
 def wanted(name, only=(), hide=()):
     """Filter for a part called `Node/0`, with * and ?, capitals ignored. `Node/0` means that one part, `Node` every part of every
-    node of that name. `hide` wins over `only`."""
+    node of that name (a name counts up to its first #). `hide` wins over `only`."""
     node = name.rpartition('/')[0]
     names = {name, node, node.partition('#')[0]}
     hit = lambda patterns: any(fnmatchcase(n.lower(), p.lower()) for n in names for p in patterns)
@@ -79,11 +79,33 @@ class PosedGLB:
                 shown.append(n)
                 todo += self.nodes[n].get('children', ())
         self.shown, self.label, used = sorted(shown), {}, set()
+        given = {str(self.nodes[n].get('name', n)) for n in self.shown}
         for n in self.shown:
             name = str(self.nodes[n].get('name', n))
-            self.label[n] = f'{name}#{n}' if name in used else name
+            self.label[n] = name
             if 'mesh' in self.nodes[n]:
-                used.add(name)
+                if name in used:
+                    self.label[n] = f'{name}#{n}'
+                    while self.label[n] in used | given:  # the file may already use such a name
+                        self.label[n] += '#'
+                used.add(self.label[n])
+
+    def surfaces(self):
+        """(node number, primitive number, part name, primitive) of every triangle surface shown. Points and lines are left out."""
+        for n in self.shown:
+            if 'mesh' in self.nodes[n]:
+                for k, p in enumerate(self.doc['meshes'][self.nodes[n]['mesh']]['primitives']):
+                    if p.get('mode', 4) >= 4:
+                        yield n, k, f'{self.label[n]}/{k}', p
+
+    def triangles(self, name, primitive):
+        if primitive.get('mode', 4) > 4:
+            raise ValueError(f'{name} is a triangle strip or fan; export plain triangles')
+        if 'KHR_draco_mesh_compression' in primitive.get('extensions', {}):
+            raise ValueError(f'{name} is compressed; export it without Draco')
+        if 'indices' in primitive:
+            return self.array(primitive['indices']).astype(int).reshape(-1, 3)
+        return np.arange(self.doc['accessors'][primitive['attributes']['POSITION']]['count']).reshape(-1, 3)
 
     # --- data -----------------------------------------------------------------
 
@@ -180,40 +202,34 @@ class PosedGLB:
         morphs, used = dict(morphs or {}), set()
         moved = self._at_time(clip, time) if clip else {}
         place, out = self.world(turn, moved), []
+        weights = {}
         for n in self.shown:
             node = self.nodes[n]
-            if 'mesh' not in node:
+            if 'mesh' in node:
+                names = self.morph_names(n)
+                weights[n] = np.zeros(len(names))
+                rest = moved.get((n, 'weights'), node.get('weights', self.doc['meshes'][node['mesh']].get('weights', ())))
+                weights[n][:len(rest)] = rest
+                for k, name in enumerate(names):
+                    if name in morphs:
+                        weights[n][k] = morphs[name]
+                        used.add(name)
+        for n, _, name, p in self.surfaces():
+            if not wanted(name, only, hide):
                 continue
-            mesh, names = self.doc['meshes'][node['mesh']], self.morph_names(n)
-            weight = np.zeros(len(names))
-            rest = moved.get((n, 'weights'), node.get('weights', mesh.get('weights', ())))
-            weight[:len(rest)] = rest
-            for k, name in enumerate(names):
-                if name in morphs:
-                    weight[k] = morphs[name]
-                    used.add(name)
-            for k, p in enumerate(mesh['primitives']):
-                name = f'{self.label[n]}/{k}'
-                if p.get('mode', 4) < 4 or not wanted(name, only, hide):
-                    continue
-                if p.get('mode', 4) > 4:
-                    raise ValueError(f'{name} is a triangle strip or fan; export plain triangles')
-                if 'KHR_draco_mesh_compression' in p.get('extensions', {}):
-                    raise ValueError(f'{name} is compressed; export it without Draco')
-                at = p['attributes']
-                v = self.array(at['POSITION']).astype(float)
-                tri = self.array(p['indices']).astype(int).reshape(-1, 3) if 'indices' in p else np.arange(len(v)).reshape(-1, 3)
-                for w, target in zip(weight, p.get('targets', ())):
-                    if w and 'POSITION' in target:
-                        v = v + w * self.array(target['POSITION'])
-                if 'skin' in node:
-                    v = self._skinned(node, at, v, place)
-                else:
-                    v = v @ place[n][:3, :3].T + place[n][:3, 3]
-                    if np.linalg.det(place[n][:3, :3]) < 0:  # a mirrored node also turns its faces round
-                        tri = tri[:, ::-1]
-                material = self.doc['materials'][p['material']] if 'material' in p else {}
-                out.append(Part(name, v, tri, bool(material.get('doubleSided'))))
+            node, at = self.nodes[n], p['attributes']
+            v, tri = self.array(at['POSITION']).astype(float), self.triangles(name, p)
+            for w, target in zip(weights[n], p.get('targets', ())):
+                if w and 'POSITION' in target:
+                    v = v + w * self.array(target['POSITION'])
+            if 'skin' in node:
+                v = self._skinned(node, at, v, place)
+            else:
+                v = v @ place[n][:3, :3].T + place[n][:3, 3]
+                if np.linalg.det(place[n][:3, :3]) < 0:  # a mirrored node also turns its faces round
+                    tri = tri[:, ::-1]
+            material = self.doc['materials'][p['material']] if 'material' in p else {}
+            out.append(Part(name, v, tri, bool(material.get('doubleSided'))))
         if set(morphs) - used:
             raise ValueError(f'no mesh has a morph called {sorted(set(morphs) - used)}')
         if not out:

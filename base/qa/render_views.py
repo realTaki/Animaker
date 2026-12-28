@@ -268,7 +268,8 @@ def main():
     record = {'asset': a.glb.name, 'asset_sha256': hashlib.sha256(a.glb.read_bytes()).hexdigest(), 'pose': pose,
               'parts': [p.name for p in parts], 'triangles': sum(len(p.triangles) for p in parts), 'cull': a.cull, 'views': views}
     (a.out / 'views.json').write_text(json.dumps(record, indent=1) + '\n')
-    print(json.dumps({'views': len(views), 'parts': len(parts), 'triangles': record['triangles'], 'frame': [*target.round(6).tolist(), round(float(span), 6)]}))
+    print(json.dumps({'views': len(views), 'parts': len(parts), 'triangles': record['triangles'],
+                      'frame': [*cameras[0].target.round(6).tolist(), round(cameras[0].span, 6)], 'pixels': views[0]['pixels']}))
 
 
 if __name__ == '__main__':

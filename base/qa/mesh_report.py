@@ -58,14 +58,7 @@ def read_glb(path, world=True):
     model = PosedGLB(path)
     if world:
         return {p.name: (p.points, p.triangles) for p in model.parts()}
-    out = {}
-    for n in model.shown:
-        node = model.nodes[n]
-        for k, part in enumerate(model.doc['meshes'][node['mesh']]['primitives'] if 'mesh' in node else ()):
-            v = model.array(part['attributes']['POSITION']).astype(float)
-            i = model.array(part['indices']).astype(int).reshape(-1, 3) if 'indices' in part else np.arange(len(v)).reshape(-1, 3)
-            out[f'{model.label[n]}/{k}'] = (v, i)
-    return out
+    return {name: (model.array(p['attributes']['POSITION']).astype(float), model.triangles(name, p)) for _, _, name, p in model.surfaces()}
 
 
 if __name__ == '__main__':
