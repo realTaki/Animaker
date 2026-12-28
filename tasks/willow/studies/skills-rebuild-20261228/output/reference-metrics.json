@@ -1,0 +1,95 @@
+{
+  "source_sha256": "e7effcb7a7478ec68ab92e141b17ca1a076adb5b6c42720273884f3b52882a28",
+  "native_capture_sha256": "1798a51bcd587a17555345a361f2ee0703c247f1a84b61b2282869990461fb31",
+  "fixed_nominal_camera_and_anchor_rows": [
+    {
+      "yaw_nominal_degrees": 0,
+      "source_anchor_xy": [
+        200,
+        856
+      ],
+      "source_crown_y": 60,
+      "source_scale_px_per_input_px": 0.449616503570484,
+      "old": {
+        "IoU": 0.7632171581769437,
+        "symmetric_contour_px": 6.4751263105955505,
+        "source_pixels": 31698,
+        "model_pixels": 34070
+      },
+      "new": {
+        "IoU": 0.8180518319928508,
+        "symmetric_contour_px": 5.751978708539784,
+        "source_pixels": 31698,
+        "model_pixels": 29334
+      }
+    },
+    {
+      "yaw_nominal_degrees": 315,
+      "source_anchor_xy": [
+        520,
+        859
+      ],
+      "source_crown_y": 61,
+      "source_scale_px_per_input_px": 0.44848964516554546,
+      "old": {
+        "IoU": 0.697868421765391,
+        "symmetric_contour_px": 8.987222272986624,
+        "source_pixels": 29793,
+        "model_pixels": 32894
+      },
+      "new": {
+        "IoU": 0.788343653732458,
+        "symmetric_contour_px": 5.549282109205997,
+        "source_pixels": 29793,
+        "model_pixels": 27679
+      }
+    },
+    {
+      "yaw_nominal_degrees": 270,
+      "source_anchor_xy": [
+        843,
+        855
+      ],
+      "source_crown_y": 60,
+      "source_scale_px_per_input_px": 0.45018205892088714,
+      "old": {
+        "IoU": 0.6526464004621272,
+        "symmetric_contour_px": 7.596654873314947,
+        "source_pixels": 19477,
+        "model_pixels": 26298
+      },
+      "new": {
+        "IoU": 0.6523891021786392,
+        "symmetric_contour_px": 6.497267298445186,
+        "source_pixels": 19477,
+        "model_pixels": 16246
+      }
+    },
+    {
+      "yaw_nominal_degrees": 180,
+      "source_anchor_xy": [
+        1153,
+        855
+      ],
+      "source_crown_y": 60,
+      "source_scale_px_per_input_px": 0.45018205892088714,
+      "old": {
+        "IoU": 0.7753867214236824,
+        "symmetric_contour_px": 6.234212547280006,
+        "source_pixels": 30785,
+        "model_pixels": 34061
+      },
+      "new": {
+        "IoU": 0.8157656297191181,
+        "symmetric_contour_px": 5.5840900583645725,
+        "source_pixels": 30785,
+        "model_pixels": 29335
+      }
+    }
+  ],
+  "mean_old_IoU": 0.7222796754570361,
+  "mean_new_IoU": 0.7686375544057665,
+  "mean_old_contour_px": 7.323304001044282,
+  "mean_new_contour_px": 5.845654543638885,
+  "scope": "Descriptive full-body primary sheet. Similarity registration fixed per original source panel using stance/crown/ground, no per-arm optimization. Approximate yaw from visible drawing pose; source mask largest contour and fill, model mask colour difference in stock clay. Source and output styles differ; no independent 3D truth or blind validation."
+}

@@ -24,3 +24,7 @@ The original 19 weight × four actual head-only candidate geometry scoring and C
 
 
 Original source handoff manifest SHA256: `f85374d46d89be6c8fe80cac233620bc713134eea4966984a6eb0521a7b222cd`. The current executed reader notebook is maintained here; the current manifest verifies all archived files, including original source and measured results.
+
+
+## Isolated upper dental-arch follow-up (4/8 reject)
+The same [current notebook](experiment.ipynb) appends the actual known-source A/B evaluation. Ideal normals improve held visible depth MAE 1.872→1.341 mm but worsen symmetric sampled surface RMS 1.306→1.949 mm; no source asset redistributed. See [frozen scope, exact replay and independent audit](upper-dental-arch-followup/README.md). The original Pilot study and outputs remain intact.

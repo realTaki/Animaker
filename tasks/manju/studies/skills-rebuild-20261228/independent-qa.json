@@ -1,0 +1,66 @@
+{
+  "review": "Independent scoped verification of frozen Manju practice reconstruction; no fit, rendering, candidate edits or canonical changes.",
+  "handoff_sha256": "dd6102d866433b12f9f092788d904310c60f0070a157b422648173e1bbaf21d6",
+  "handoff_files_verified": 88,
+  "candidate_sha256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+  "run_receipt_sha256": "46f24837fb1f297f99dacdb994f66703d38d711534b58dbc0b5ab6bfe17c9af2",
+  "physical_qa_sha256": "52f164f74f095cc1b6a4053b1b4963f5fe8b5a0bd4fa5bb8ead3ae3412a0c94e",
+  "pose_contact_sha256": "372c568b7c82523cb694194b69757f0ff086e61588500007a4d02193567ed2f8",
+  "baseline_sha256": {
+    "prior_bust": "bb2fb4fe3984f2419f7bbef62568c39b30a0d54bcc6c86a0d5d8a37462eb4de2",
+    "prior_bare_marker": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9"
+  },
+  "boards_inspected": {
+    "overview": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7",
+    "matched_bust": "a5e35cdebe837f17659531c5f8c049809a8b1f2b2e24efbd0c30e8441cc42a5a"
+  },
+  "source_files_verified": 18,
+  "pinned_operator_annotation_blobs_verified": 18,
+  "native_binary_readback": {
+    "raw_vertices": 22337,
+    "triangles": 43002,
+    "head_optical_mouth_triangles": 14178,
+    "hair_triangles": 18588,
+    "body_clothing_triangles": 10236,
+    "meshes_with_position_normal_uv_skin_indices_weights": 85,
+    "joints": 18,
+    "native_rotation_clips": 3,
+    "direct_pose_samples_exact": 15,
+    "scope": "All 15 native sampled position-motion/area/index/return rows independently recomputed, not stock browser or swept-contact certification."
+  },
+  "physical_readback": {
+    "direct_rest_head_x_hair_pairs": 149,
+    "direct_worst_retained_interhair_pair": {
+      "part_a": "hair.rear.03",
+      "part_b": "hair.rear.04",
+      "pairs": 272
+    },
+    "recorded_hair_interpanel_pair_sum_verified": 4008,
+    "recorded_hair_self_pair_sum_verified": 0,
+    "selected_native_primitive_reports_exact": 3,
+    "direct_maximum_recorded_pose_body_x_hair_pairs": 406,
+    "pose": "Look right and return, 0.5 s",
+    "scope": "Direct selected rest categories and posed witness, not an independent exhaustive replay of every pair or pose. Raw category contacts include intended overlap; global artifact remains rejected."
+  },
+  "source_mask_readback": {
+    "all_frozen_mask_metric_rows_exact": 20,
+    "direct_original_source_mask_replays": ["bare frame 0", "full frame 130"],
+    "bare_old_new_mean_IoU": [0.9728035844682212, 0.9751490932337709],
+    "bare_old_new_mean_symmetric_contour_px": [1.713761410436294, 1.5434969648639352],
+    "full_new_mean_IoU": 0.7374254591680894,
+    "full_new_mean_symmetric_contour_px": 6.989389396064137,
+    "scope": "Registered actual CPU raster masks; camera approximate. Prior role is bust only, so no prior full-body matched comparison or blind accuracy claim."
+  },
+  "timing_readback": {
+    "start_utc": "2026-12-28T20:12:29Z",
+    "first_head_glb_utc": "2026-12-28T20:15:39.389986Z",
+    "first_full_glb_utc": "2026-12-28T20:19:24.061000Z",
+    "final_geometry_utc": "2026-12-28T20:25:41.912248Z",
+    "last_evidence_utc": "2026-12-28T20:31:14.396529Z",
+    "first_full_wall_seconds": 415,
+    "final_geometry_wall_seconds": 792,
+    "final_evidence_wall_seconds": 1125,
+    "scope": "Actual original artifact timestamps, inclusive task wall time; overlapping subprocess time not additive, queue/review durations not individually instrumented."
+  },
+  "visual_disposition": "Actual source/old prior bust/new color and clay boards inspected. The newly painted eyes and general costume are recognizable, but the bangs are blunt petals, rear hair locks parallel and rigid, side jaw and cheek faceted, and sailor collar, cuffs, skirt folds and hands much less natural than the source. Prior bust is not an equal-extent full-character benchmark. Whole artistic/native contact acceptance remains rejected."
+}

@@ -1,0 +1,134 @@
+2026-12-28T20:14:03Z
+no warnings from the notes; compare check.png with the drawing yourself
+{
+ "height in film pixels": 520,
+ "frames with a trusted angle": "166 of 237",
+ "frames used for the shape": 34,
+ "angle found for the front frame": 2.6,
+ "frames used for paint": {
+  "0": 0,
+  "90": 91,
+  "180": 142,
+  "270": 183
+ },
+ "outline error on unused frames, % of height": 0.27,
+ "outline error scope": "ear rows excluded; per-frame median horizontal translation removed; estimated angles/slides",
+ "head wider than the cheek line, mean % of height": 0.55,
+ "triangles": 11834,
+ "crossings": 0,
+ "folds": 0,
+ "wrongly turned edges": 0,
+ "open edges of the head": 96,
+ "expected": 96,
+ "zero-area triangles": 0,
+ "over-shared edges": 0,
+ "export validation": "PASS",
+ "export failures": [],
+ "export warnings": [],
+ "surface status": "CLEAN",
+ "read-back parts": {
+  "head": {
+   "vertices": 5570,
+   "triangles": 10874,
+   "zeroArea": 0,
+   "openEdges": 96,
+   "overSharedEdges": 0,
+   "wronglyTurnedEdges": 0,
+   "folds": 0,
+   "selfCrossings": 0,
+   "volume": 0.3744315983385233,
+   "boundaryCycles": [
+    24,
+    36,
+    36
+   ]
+  },
+  "eye.R": {
+   "vertices": 217,
+   "triangles": 396,
+   "zeroArea": 0,
+   "openEdges": 36,
+   "overSharedEdges": 0,
+   "wronglyTurnedEdges": 0,
+   "folds": 0,
+   "selfCrossings": 0,
+   "volume": 0.004628553918725513,
+   "boundaryCycles": [
+    36
+   ]
+  },
+  "eye.L": {
+   "vertices": 217,
+   "triangles": 396,
+   "zeroArea": 0,
+   "openEdges": 36,
+   "overSharedEdges": 0,
+   "wronglyTurnedEdges": 0,
+   "folds": 0,
+   "selfCrossings": 0,
+   "volume": 0.00474168490967986,
+   "boundaryCycles": [
+    36
+   ]
+  },
+  "mouth": {
+   "vertices": 97,
+   "triangles": 168,
+   "zeroArea": 0,
+   "openEdges": 24,
+   "overSharedEdges": 0,
+   "wronglyTurnedEdges": 0,
+   "folds": 0,
+   "selfCrossings": 0,
+   "volume": 3.702161250535659e-05,
+   "boundaryCycles": [
+    24
+   ]
+  }
+ },
+ "read-back assembly": {
+  "vertices": 6077,
+  "triangles": 11834,
+  "zeroArea": 0,
+  "openEdges": 144,
+  "overSharedEdges": 0,
+  "wronglyTurnedEdges": 0,
+  "folds": 0,
+  "selfCrossings": 0,
+  "volume": 0.38383885877943397
+ },
+ "paint angle offsets, degrees": {
+  "0": 2.57,
+  "90": -0.16,
+  "180": 0.04,
+  "270": 0.38
+ },
+ "paint frame trusted": {
+  "0": true,
+  "90": true,
+  "180": false,
+  "270": true
+ },
+ "approximate rear paint": true,
+ "warnings": [
+  "rear paint: no nearby trusted angle; this texture view is approximate"
+ ]
+}
+Traceback (most recent call last):
+  File "${REPO}/base/fit/film_head.py", line 761, in <module>
+    main()
+    ~~~~^^
+  File "${REPO}/base/fit/film_head.py", line 757, in main
+    result_sheet(notes, film, args.out / 'head.glb', more['yaw'], more['model']).save(args.out / 'result.png')
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${REPO}/base/fit/film_head.py", line 694, in result_sheet
+    mine = render({'head': path}, tiles, columns=5, size=size)
+  File "${REPO}/base/preview/glb_tiles.py", line 40, in render
+    raise RuntimeError(wrong or done.stderr[-2000:])
+RuntimeError: 2026/12/28 20:15:43.133703 cmd_run.go:1861: The user ubuntu cannot run snap applications on this system.
+See https://forum.snapcraft.io/t/46210 for more details.
+internal error, please report: running "chromium" failed: cannot track application process
+
+Command exited with non-zero status 1
+elapsed 99.91 sec rss 1759668 KiB
+2026-12-28T20:15:43Z

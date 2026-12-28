@@ -1,0 +1,43 @@
+{
+  "scope": "Same-author independent implementation, matrix inverse 2D barycentric and per-facet camera normals; 3 original train and 6x2 held replay. No fit or changed threshold. Not independent external reviewer.",
+  "source_sha256": "36d6d242999d580bd0d3bcd8656bb2d4d5d4839f187d8198226bda905e1d9114",
+  "rawResultSha256": "a781f176470fbe54498a2ef6395a77d9c57af43502808bcb3bca9aa8400764e4",
+  "freezeSha256": "8a2d2a7b9f5c99e2a81e9b954399ca6bb5b10e504c8ac1486cc8437012f4abbe",
+  "training": [
+    {
+      "view": [
+        0,
+        0
+      ],
+      "foregroundPixels": 831,
+      "maskXor": 0,
+      "maxNormalAbsDifference": 2.220446049250313e-16
+    },
+    {
+      "view": [
+        90,
+        0
+      ],
+      "foregroundPixels": 771,
+      "maskXor": 0,
+      "maxNormalAbsDifference": 2.220446049250313e-16
+    },
+    {
+      "view": [
+        0,
+        -90
+      ],
+      "foregroundPixels": 1469,
+      "maskXor": 0,
+      "maxNormalAbsDifference": 5.551115123125783e-16
+    }
+  ],
+  "heldRows": 12,
+  "heldMaxAbsDifferences": {
+    "IoU": 0.0,
+    "sourceCoverage": 0.0,
+    "commonDepthMAEMm": 4.440892098500626e-16,
+    "normalAngleMAEDeg": 3.552713678800501e-14
+  },
+  "originalControlExportExactIndices": true
+}

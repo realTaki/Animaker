@@ -404,6 +404,158 @@
               }
             }
           ]
+        },
+        {
+          "id": "fresh-rebuild",
+          "label": {
+            "en": "New rebuild / WIP",
+            "zh": "全新重建 / WIP"
+          },
+          "revision": "34,752T · WIP",
+          "dateUTC": "2026-12-28T20:32:50Z",
+          "statusLabel": {
+            "en": "Practice · rejected",
+            "zh": "练习 · 未验收"
+          },
+          "note": {
+            "en": "Fresh full model; first native view 12m27s, final detailed capture 20m25s.",
+            "zh": "全新完整模型：首次原生图 12分27秒，最终细节图 20分25秒。"
+          },
+          "detail": {
+            "en": "Actual source and native color from fixed registered comparison. Prior complete model 311,272T; new 34,752T, 29 joints. Side silhouette regresses and layer contacts remain; art rejected. Prior/new same-camera proof in notebook.",
+            "zh": "实际参考与原生颜色，固定配准对比。此前完整模型311,272面；新34,752面、29关节。侧面轮廓退步且层间穿插未解，美术未通过。旧/新同相机证据见Notebook。"
+          },
+          "evidencePath": "tasks/pilot/studies/skills-rebuild-20261228/experiment.ipynb",
+          "evidenceLabel": {
+            "en": "Actual workflow & old/new",
+            "zh": "真实流程与旧/新对比"
+          },
+          "provenance": {
+            "glbSHA256": "c1e4d944c5a9e8969121a896afcc5c62928c7e484e9e11369da47f595428643f",
+            "actualBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80",
+            "actualSource": "ordinary stock GLTFLoader",
+            "cropReceipts": [
+              {
+                "path": "site/assets/pilot-fresh-rebuild-0-source.webp",
+                "cropBox": [
+                  16,
+                  124,
+                  268,
+                  559
+                ],
+                "derivedSHA256": "96d258eb87cdb0a9a669f6b1e8b2eeea7d76e250510dc35481b73a0b471a0f4f",
+                "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
+              },
+              {
+                "path": "site/assets/pilot-fresh-rebuild-0-model.webp",
+                "cropBox": [
+                  554,
+                  124,
+                  806,
+                  559
+                ],
+                "derivedSHA256": "0b2b04b44b312f0cc6aa4cd723fcf695507742aa16f860c79b7fa68c5f3759a8",
+                "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
+              },
+              {
+                "path": "site/assets/pilot-fresh-rebuild-1-source.webp",
+                "cropBox": [
+                  16,
+                  584,
+                  268,
+                  1019
+                ],
+                "derivedSHA256": "9c05e1e75b5117c33225c66c7ba4ca828d7e4292161f95d268546d16adba86b5",
+                "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
+              },
+              {
+                "path": "site/assets/pilot-fresh-rebuild-1-model.webp",
+                "cropBox": [
+                  554,
+                  584,
+                  806,
+                  1019
+                ],
+                "derivedSHA256": "fc1f5dbcd014efee93765ced993af3dfb9b01cfa228975b3d6b8c3652af2bed4",
+                "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
+              },
+              {
+                "path": "site/assets/pilot-fresh-rebuild-2-source.webp",
+                "cropBox": [
+                  16,
+                  1044,
+                  268,
+                  1479
+                ],
+                "derivedSHA256": "31c80082591d40ad9e4f6ff9460b6f35685a7583c45a214b387da80777bca2ed",
+                "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
+              },
+              {
+                "path": "site/assets/pilot-fresh-rebuild-2-model.webp",
+                "cropBox": [
+                  554,
+                  1044,
+                  806,
+                  1479
+                ],
+                "derivedSHA256": "401836de69a727da3f348eceb653fc9a2d966391fe1edba1eb5dd10dbbf8e12c",
+                "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
+              }
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Front ≈0°",
+                "zh": "正面 ≈0°"
+              },
+              "reference": "assets/pilot-fresh-rebuild-0-source.webp",
+              "render": "assets/pilot-fresh-rebuild-0-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "profile",
+              "label": {
+                "en": "Profile ≈+90°",
+                "zh": "侧面 ≈+90°"
+              },
+              "reference": "assets/pilot-fresh-rebuild-1-source.webp",
+              "render": "assets/pilot-fresh-rebuild-1-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "rear",
+              "label": {
+                "en": "Back ≈180°",
+                "zh": "背面 ≈180°"
+              },
+              "reference": "assets/pilot-fresh-rebuild-2-source.webp",
+              "render": "assets/pilot-fresh-rebuild-2-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            }
+          ]
         }
       ]
     },
@@ -844,6 +996,158 @@
               "render": "assets/manju-marker-profile-clay.webp"
             }
           ]
+        },
+        {
+          "id": "fresh-rebuild",
+          "label": {
+            "en": "New rebuild / WIP",
+            "zh": "全新重建 / WIP"
+          },
+          "revision": "43,002T · WIP",
+          "dateUTC": "2026-12-28T20:31:14Z",
+          "statusLabel": {
+            "en": "Practice · rejected",
+            "zh": "练习 · 未验收"
+          },
+          "note": {
+            "en": "Fresh full model; first full GLB 6m55s, final actual evidence 18m45s.",
+            "zh": "全新完整模型：首个完整GLB 6分55秒，最终证据 18分45秒。"
+          },
+          "detail": {
+            "en": "Actual source and genuine native CPU indexed raster (not stock PBR). New 43,002T, 85 parts, three sampled native clips; contacts and art reject. Previous role is a bust only, compared separately in notebook.",
+            "zh": "实际参考与真实原生CPU索引光栅（非标准PBR）。新43,002面、85部件、三原生动作采样；穿插及美术未验收。此前仅有半身角色，Notebook另行对比。"
+          },
+          "evidencePath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb",
+          "evidenceLabel": {
+            "en": "Actual workflow & old/new",
+            "zh": "真实流程与旧/新对比"
+          },
+          "provenance": {
+            "glbSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+            "actualBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7",
+            "actualSource": "native CPU indexed raster",
+            "cropReceipts": [
+              {
+                "path": "site/assets/manju-fresh-rebuild-0-source.webp",
+                "cropBox": [
+                  5,
+                  38,
+                  285,
+                  500
+                ],
+                "derivedSHA256": "b7068c67399fe2d2257c24ba3572ca037e873754c0b00a6b720452173431346f",
+                "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
+              },
+              {
+                "path": "site/assets/manju-fresh-rebuild-0-model.webp",
+                "cropBox": [
+                  5,
+                  523,
+                  285,
+                  985
+                ],
+                "derivedSHA256": "a5fffaef20bf5906ceda5a62abbb510ddf79d8ddc9dc1d11bde958fbd92ce871",
+                "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
+              },
+              {
+                "path": "site/assets/manju-fresh-rebuild-1-source.webp",
+                "cropBox": [
+                  295,
+                  38,
+                  575,
+                  500
+                ],
+                "derivedSHA256": "224fcec5fb88fd31dea7edaf5172cc18bf165c334c027873aa7f22125c9d2db0",
+                "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
+              },
+              {
+                "path": "site/assets/manju-fresh-rebuild-1-model.webp",
+                "cropBox": [
+                  295,
+                  523,
+                  575,
+                  985
+                ],
+                "derivedSHA256": "ab2e155e56e849083e73fb01bed0ba3a164377239a77149539cbfc99852c783e",
+                "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
+              },
+              {
+                "path": "site/assets/manju-fresh-rebuild-2-source.webp",
+                "cropBox": [
+                  585,
+                  38,
+                  865,
+                  500
+                ],
+                "derivedSHA256": "b2e92da1e1c17c2f4ce4d36443ce3375cc4d89b21d4708963a967d107ac95352",
+                "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
+              },
+              {
+                "path": "site/assets/manju-fresh-rebuild-2-model.webp",
+                "cropBox": [
+                  585,
+                  523,
+                  865,
+                  985
+                ],
+                "derivedSHA256": "91baa0fd3bc4395b00c3e1d9d31f47189d73b2897c695c0fa9cbb4a69977edc5",
+                "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
+              }
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Front ≈0°",
+                "zh": "正面 ≈0°"
+              },
+              "reference": "assets/manju-fresh-rebuild-0-source.webp",
+              "render": "assets/manju-fresh-rebuild-0-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (native CPU raster)",
+                "zh": "新实际WIP（原生CPU光栅）"
+              }
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "Oblique ≈45°",
+                "zh": "斜侧 ≈45°"
+              },
+              "reference": "assets/manju-fresh-rebuild-1-source.webp",
+              "render": "assets/manju-fresh-rebuild-1-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (native CPU raster)",
+                "zh": "新实际WIP（原生CPU光栅）"
+              }
+            },
+            {
+              "id": "rear",
+              "label": {
+                "en": "Rear ≈180°",
+                "zh": "背面 ≈180°"
+              },
+              "reference": "assets/manju-fresh-rebuild-2-source.webp",
+              "render": "assets/manju-fresh-rebuild-2-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (native CPU raster)",
+                "zh": "新实际WIP（原生CPU光栅）"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1020,6 +1324,197 @@
               "renderLabel": {
                 "en": "Bare-head GLB",
                 "zh": "实际光头 GLB"
+              }
+            }
+          ]
+        },
+        {
+          "id": "fresh-rebuild",
+          "label": {
+            "en": "New rebuild / WIP",
+            "zh": "全新重建 / WIP"
+          },
+          "revision": "43,754T · WIP",
+          "dateUTC": "2026-12-28T20:27:13Z",
+          "statusLabel": {
+            "en": "Practice · rejected",
+            "zh": "练习 · 未验收"
+          },
+          "note": {
+            "en": "Fresh full model; first reloadable GLB 7m10s, final board 14m31s.",
+            "zh": "全新完整模型：首个可重载GLB 7分10秒，最终对比图 14分31秒。"
+          },
+          "detail": {
+            "en": "Actual registered four-view source and ordinary native GLTFLoader color. Prior complete 326,632T; new 43,754T, 19 joints, 33 locks. All primitive self checks pass, assembled contacts and art reject.",
+            "zh": "实际配准四视角参考与普通GLTFLoader原生颜色。此前完整326,632面；新43,754面、19关节、33发束。单片自交检查通过，整角色穿插及美术未验收。"
+          },
+          "evidencePath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb",
+          "evidenceLabel": {
+            "en": "Actual workflow & old/new",
+            "zh": "真实流程与旧/新对比"
+          },
+          "provenance": {
+            "glbSHA256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
+            "actualBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db",
+            "actualSource": "ordinary stock GLTFLoader",
+            "cropReceipts": [
+              {
+                "path": "site/assets/willow-fresh-rebuild-0-source.webp",
+                "cropBox": [
+                  0,
+                  94,
+                  240,
+                  494
+                ],
+                "derivedSHA256": "5092870e22987c25ee926ca43f84ab9fe040f44df292f37c740e697d68561e46",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-0-model.webp",
+                "cropBox": [
+                  0,
+                  942,
+                  240,
+                  1342
+                ],
+                "derivedSHA256": "89609e705cb99c1e988e836cb0f691bd643af574c773b4654a0c1b481a8d546a",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-1-source.webp",
+                "cropBox": [
+                  240,
+                  94,
+                  480,
+                  494
+                ],
+                "derivedSHA256": "9462c7ff6d32fbc16fd7f4faf92fe3474e48182afb61111277aecb089468f369",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-1-model.webp",
+                "cropBox": [
+                  240,
+                  942,
+                  480,
+                  1342
+                ],
+                "derivedSHA256": "46595036b9b80d55902b95b511addd1507eecc97373cb3f495dba7d6a50d34f1",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-2-source.webp",
+                "cropBox": [
+                  480,
+                  94,
+                  720,
+                  494
+                ],
+                "derivedSHA256": "fd92be3d996b4c2caad2d0d61972a151cfbe6d9a15865f3d640b28975e22405c",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-2-model.webp",
+                "cropBox": [
+                  480,
+                  942,
+                  720,
+                  1342
+                ],
+                "derivedSHA256": "0b0d4b6a9b72c8666ca6a8b5ebf4e2b6049e0e68318a79eb066c2dd6be8b8c03",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-3-source.webp",
+                "cropBox": [
+                  720,
+                  94,
+                  960,
+                  494
+                ],
+                "derivedSHA256": "0093a7eab94089402ee0759c1c238248520c7740d753420c0159ae522a8c9e15",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              },
+              {
+                "path": "site/assets/willow-fresh-rebuild-3-model.webp",
+                "cropBox": [
+                  720,
+                  942,
+                  960,
+                  1342
+                ],
+                "derivedSHA256": "cb8ce9d99d041b103d1b56a96ec8be085db47cb244ff7f0ec66458274904dc15",
+                "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
+              }
+            ]
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Front ≈0°",
+                "zh": "正面 ≈0°"
+              },
+              "reference": "assets/willow-fresh-rebuild-0-source.webp",
+              "render": "assets/willow-fresh-rebuild-0-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "oblique",
+              "label": {
+                "en": "Oblique ≈−45°",
+                "zh": "斜侧 ≈−45°"
+              },
+              "reference": "assets/willow-fresh-rebuild-1-source.webp",
+              "render": "assets/willow-fresh-rebuild-1-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "profile",
+              "label": {
+                "en": "Profile ≈−90°",
+                "zh": "侧面 ≈−90°"
+              },
+              "reference": "assets/willow-fresh-rebuild-2-source.webp",
+              "render": "assets/willow-fresh-rebuild-2-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "rear",
+              "label": {
+                "en": "Rear ≈180°",
+                "zh": "背面 ≈180°"
+              },
+              "reference": "assets/willow-fresh-rebuild-3-source.webp",
+              "render": "assets/willow-fresh-rebuild-3-model.webp",
+              "referenceLabel": {
+                "en": "Paired approximate AI reference",
+                "zh": "同视角近似AI参考"
+              },
+              "renderLabel": {
+                "en": "New actual WIP (stock GLTFLoader)",
+                "zh": "新实际WIP（标准GLTFLoader）"
               }
             }
           ]
@@ -2192,8 +2687,8 @@
           },
           "status": "negative",
           "summary": {
-            "en": "Matched hinge 5/8; wider oral cavity 9/11. Physical crossings remain.",
-            "zh": "匹配铰链5/8，扩展口腔9/11；仍有几何穿插。"
+            "en": "Native jaw/cavity attempts fail 5/8 and 9/11; isolated upper-arch follow-up 4/8 rejected.",
+            "zh": "原生下颌及口腔两组仅通过 5/8、9/11；独立上牙弓后续仅通过 4/8。"
           },
           "link": "researches/Q4/e3/experiment.ipynb",
           "details": {
@@ -2202,16 +2697,16 @@
               "zh": "独立下颌、牙弓与舌头能否在原生口部运动中保持物理正确及合理可见？"
             },
             "comparison": {
-              "en": "Actual Pilot R194 A; B adds linear tooth/tongue modules, C uses the same modules and matched 1.6° hinge endpoint, D separately widens the real cavity with 12° hinge.",
-              "zh": "实际Pilot R194为A；B加入线性运动牙齿/舌头，C相同模块、匹配1.6°铰链终点，D另行扩大真实口腔并使用12°铰链。"
+              "en": "Actual Pilot R194 A; B adds linear tooth/tongue modules, C uses the same modules and matched 1.6° hinge endpoint, D separately widens the real cavity with 12° hinge. Separate known-source arch: three contour views vs same controls plus ideal normals, six held views.",
+              "zh": "实际Pilot R194为A；B加入线性运动牙齿/舌头，C相同模块、匹配1.6°铰链终点，D另行扩大真实口腔并使用12°铰链。 独立已知牙弓：三视角轮廓与相同控制加理想法线，六留出视角。"
             },
             "criteria": {
-              "en": "C hinge radius error ≤1 μm, fixed upper teeth, zero strict/degenerate over 19 weights, neutral modules hidden and all three visible when open. D adds monotone aperture, generated target height within 20%, protected geometry, frontal/oblique visibility and ordinary visual review.",
-              "zh": "C铰链半径误差≤1微米、上牙固定、19权重严格穿插/退化均零、静止口腔模块隐藏、全开三模块可见。D另要求面积单调、开口高度在生成目标±20%内、保护几何、正面/斜视可见及视觉验收。"
+              "en": "C hinge radius error ≤1 μm, fixed upper teeth, zero strict/degenerate over 19 weights, neutral modules hidden and all three visible when open. D adds monotone aperture, generated target height within 20%, protected geometry, frontal/oblique visibility and ordinary visual review. Arch: eight locked gates including true depth/normal and sampled surface error, rear IoU and physical topology.",
+              "zh": "C铰链半径误差≤1微米、上牙固定、19权重严格穿插/退化均零、静止口腔模块隐藏、全开三模块可见。D另要求面积单调、开口高度在生成目标±20%内、保护几何、正面/斜视可见及视觉验收。 牙弓八项固定门槛包含深度/法线、采样曲面误差、后视IoU及物理拓扑。"
             },
             "conclusion": {
-              "en": "Negative: C 5/8, 206 oral/head pairs and insufficient opening; D 9/11 with 26.75 mm height and visible parts, but 440 oral/head crossings, neutral teeth exposure and squared visual shape.",
-              "zh": "未通过：C只过5/8，口腔/头部穿插达206且开口太浅；D过9/11，开口26.75毫米且模块全开可见，但仍有440对穿插、中性露牙及方形口腔观感。"
+              "en": "Negative: C 5/8, 206 oral/head pairs and insufficient opening; D 9/11 with 26.75 mm height and visible parts, but 440 oral/head crossings, neutral teeth exposure and squared visual shape. Arch 4/8: depth MAE 1.872→1.341 mm, sampled surface RMS 1.306→1.949 mm; no full placement or motion claim.",
+              "zh": "未通过：C只过5/8，口腔/头部穿插达206且开口太浅；D过9/11，开口26.75毫米且模块全开可见，但仍有440对穿插、中性露牙及方形口腔观感。 牙弓4/8：深度误差1.872→1.341mm，采样曲面RMS 1.306→1.949mm；无完整口腔装配或动作结论。"
             },
             "evidence": "researches/Q4/e3/experiment.ipynb"
           }
@@ -3328,6 +3823,38 @@
             },
             "evidence": "researches/Q10/e5/experiment.ipynb"
           }
+        },
+        {
+          "id": "e6",
+          "title": {
+            "en": "Official MToon material runtime",
+            "zh": "官方 MToon 材质运行时"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "6/6 technical gates. Normal map and pose-linked outlines work; MToon ignores tested PBR ORM channels.",
+            "zh": "6/6 技术门槛通过：法线贴图、姿态联动描边有效；该 MToon 不响应 PBR ORM 三通道。"
+          },
+          "link": "researches/Q10/e6/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do real official MToon and ordinary PBR consumers preserve native animated geometry, consume the same material channels and render per-material outlines under motion?",
+              "zh": "官方 MToon 与普通 PBR 消费端能否保留原生动作几何、响应相同材质通道，并使材质描边随动作变化？"
+            },
+            "comparison": {
+              "en": "Same actual Willow R49 geometry; two weighted hair locks and head material, five single-map probe inputs, standard GLTFLoader vs official MToon 3.7.0; three native pose samples and two lights.",
+              "zh": "同一真实 Willow R49 几何，两片绑定发束及头部材质，五种单贴图探针；普通 GLTFLoader 与官方 MToon 3.7.0，三原生姿态、两灯光。"
+            },
+            "criteria": {
+              "en": "Six locked gates: exact native geometry/pose; actual loader and shader; normal response; separate PBR R/G/B response; exact MToon G/B nonresponse; >10 per-color outline pixels and ≥90% within 6 px of visible boundary.",
+              "zh": "六项固定门槛：原生几何/姿态一致、真实加载和着色、法线响应、PBR R/G/B 分别响应、MToon G/B 像素不变、每色描边>10像素且至少90%在可见边界6像素内。"
+            },
+            "conclusion": {
+              "en": "6/6 technical pass. PBR R/G/B mean RGB changes 36.707/.914/79.584, MToon all zero; normal 27.574 vs 6.012. Isolated ink 97.28–100% near boundaries; second draw doubles selected drawn triangles; no source triangle increase. MToon ignores default vertex pigment and brightens face. No art or full VRM export claim.",
+              "zh": "6/6 技术通过：PBR R/G/B 平均RGB变化36.707/.914/79.584，MToon均为0；法线27.574与6.012。97.28–100%单独描边接近边界，第二次绘制使选中部分绘制面数翻倍，资产面数不变。默认忽略顶点色、脸部偏亮；未验收美术或完整VRM导出。"
+            },
+            "evidence": "researches/Q10/e6/experiment.ipynb"
+          }
         }
       ]
     }
@@ -4018,6 +4545,63 @@
         "output": 2,
         "format": "image/png",
         "sha256": "9f07e30b202c9d315abce0df8e767de3995b48e65049e38561a5d4ecea65c356"
+      }
+    },
+    {
+      "id": "q4-upper-dental-arch",
+      "qid": "Q4/e3",
+      "title": {
+        "en": "Actual upper dental arch comparison",
+        "zh": "真实上牙弓对照"
+      },
+      "caption": {
+        "en": "Six fixed actual held-camera candidate surfaces only; B improves observed depth but worsens whole-surface RMS, 4/8 rejected. Donor not distributed.",
+        "zh": "六个固定留出视角的原创候选表面：B可见深度改善但整体曲面RMS恶化，4/8项通过。未公开原始牙弓。"
+      },
+      "source": {
+        "notebook": "researches/Q4/e3/experiment.ipynb",
+        "cell": 12,
+        "output": 0,
+        "format": "image/jpeg",
+        "sha256": "91aceebd572189b49c8b9bce39d082bd97518eab5d413d4950cd3394a504e509"
+      }
+    },
+    {
+      "id": "q10-mtoon-native-runtime",
+      "qid": "Q10/e6",
+      "title": {
+        "en": "Actual native MToon outline and pose",
+        "zh": "真实 MToon 描边与姿态"
+      },
+      "caption": {
+        "en": "Actual Willow; same native geometry, three converted materials only. Diagnostic per-material colors follow the weighted locks; source asset triangle count unchanged, extra draw pass. No art acceptance.",
+        "zh": "真实 Willow，同一原生几何仅三材质转换。诊断用不同描边色随绑定发束移动；资产面数不变，增加绘制道次。未验收美术。"
+      },
+      "source": {
+        "notebook": "researches/Q10/e6/experiment.ipynb",
+        "cell": 7,
+        "output": 0,
+        "format": "image/jpeg",
+        "sha256": "d2a5c77ed719c008fcdcbb8cef9c59700dbf64288011dab8d0c0604eebf8d569"
+      }
+    },
+    {
+      "id": "q10-mtoon-channel-probe",
+      "qid": "Q10/e6",
+      "title": {
+        "en": "Actual PBR vs MToon channel response",
+        "zh": "真实 PBR 与 MToon 通道响应"
+      },
+      "caption": {
+        "en": "Same actual hair geometry and pose. PBR responds to ORM channels; tested official MToon ignores them, but consumes normal. Head vertex color diagnostic uses nonportable flag only.",
+        "zh": "相同真实发束几何及姿态。PBR 响应 ORM，测试的官方 MToon 不响应 ORM、但响应法线。头部顶点色仅为非可移植诊断。"
+      },
+      "source": {
+        "notebook": "researches/Q10/e6/experiment.ipynb",
+        "cell": 7,
+        "output": 1,
+        "format": "image/jpeg",
+        "sha256": "c10f01375f6bc9f84575c4a3ec4d58992455e04c5a523404827ec479dfd043bc"
       }
     }
   ],

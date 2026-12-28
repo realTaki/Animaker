@@ -1,0 +1,36 @@
+# Q10/e6 — Official MToon runtime, PBR fallback and actual material channels
+
+**Completed: six of six bounded technical gates passed.** On the archived native Willow R49, the same material-tagged GLB is consumed by ordinary Three.js GLTFLoader (core PBR fallback) and the official pixiv MToon loader. This evaluates interoperability, not a new model, final likeness, a complete VRM avatar conversion or the practitioner's reported asset. [Reader notebook](experiment.ipynb) contains the measured outcome and actual image comparisons. [Method audit](method-audit.md) and [source-trace supplement](source-trace.md) map the user-shared workflow claims to existing Animake evidence and real open questions.
+
+## Actual result
+
+The exact original 17,491,472 B native R49 GLB retains 215 mesh nodes, 326,632 source triangles, 198 original rig joints, all original glTF scene/accessors/skin/morph and native clips. The same 5 generated *material-only* input variants keep the 16,327,640 B original BIN prefix byte-exact. Two real UV-bearing weighted drape locks each have 1,256 vertices / 2,508 triangles. Head material 123 retains raw COLOR_0. No original normal or ORM textures exist on these three materials, so the two lock textures are tiny deliberately diagnostic UV calibration maps, not claimed artist-authored texture quality. One channel at a time is changed, keeping all other settings and geometry exact. The third converted slot is the existing head; all other original materials are unchanged. Actual selected posed world Float32 vertices and actual ID masks are identical across both loaders × five variants × three native poses, and actual material slots/animation readback remains intact. No new physical crossing assessment is claimed; source shape defects remain.
+
+| Independent perturbation | Core PBR MAE (0–255; six pose/light rows) | Official MToon MAE |
+|---|---:|---:|
+| ORM R, occlusion | 36.707 | **0 exactly** |
+| ORM G, roughness | 0.914 | **0 exactly** |
+| ORM B, metalness | 79.584 | **0 exactly** |
+| Tangent-space normal | 27.574 | 6.012 |
+
+Official MToon on this runtime consumes normal maps but not the PBR ORM channels: actual material warnings identify unsupported `aoMap`, `aoMapIntensity`, `roughnessMap`, `metalnessMap`. This qualifies a candidate implementation, not all future runtimes. In core PBR, 89.5–92.6% of selected visible pixels change at least 3 levels with the normal probe; in MToon, 39.3–63.8%. Both respond to normal direction under the fixed left/right lights. It is useful to choose the material model intentionally and verify which channels actually affect the consumer; simply adding ORM bytes does not make this MToon material PBR.
+
+Two distinct authored *per-material* outline colors remain visible after native pose and fixed camera: 661–1,560 isolated pixels per lock/pose, 97.28–100% within six pixels of the respective real visible boundary. In full context (existing other geometry allowed to cover the line), 170–1,383 visible pixels remain. Outline adds a draw pass (two to four calls, 5,016 to 10,032 **drawn** triangles for these two locks), not physical asset faces. It is not a guarantee of complete outline coverage, per-pixel line authoring, or whole-scene absence of seams; that remains distinct from Q10/e3. The diagnostic red/blue is deliberately obvious, not selected art. The actual original head has 12,362 color rows; the default MToon material ignores them, and a **non-portable implementation-only** flag toggle changes 1,045 visible pixels (maximum channel delta 18). The ordinary PBR vertex-color toggle changes 1,044 pixels. Preserve designed pigment in supported maps or materials before conversion. The actual MToon treatment visibly flattens and brightens this old head, so there is no artistic adoption claim.
+
+The actual software renderer is Chrome 159.0.8154.112, WebGL2 ANGLE/SwiftShader, on PHX; the package is official `@pixiv/three-vrm-materials-mtoon` 3.7.0 (gitHead d381848d37a6342b9e4b0c1dc94a91e0d0b95648), npm tar 165,695 bytes. Pinned Three.js 0.179.1. Sole runtime matrix 28.765s for 106 real PNGs including masks/diagnostics and loads. No shader errors; console warnings document unconsumed channels. Readiness is technical only, not whole-avatar performance, GPU test, art, actual high-low normal baking or a valid VRMC_vrm humanoid/meta/springBone export. The source's native glTF clip is a fixed input; the VRM animation contract is a separate topic. The same historical 0/23/46 samples are not a new generalization holdout. See [protocol](protocol.json), [frozen source](prereg.sha256), [evaluated summary](actual-run/evaluated.json), [raw native receipt](actual-run/result.json), [actual runtime board](actual-run/actual-runtime-comparison.jpg) and [channel board](actual-run/actual-channel-comparison.jpg). The one post-run font-only adapter is recorded; numeric algorithm and all original renders unchanged.
+
+## Exact replay (CPU, no new role model)
+
+Use an existing authorized R49 GLB (SHA in protocol and prior Q9/e10) and a repository with exactly pinned Three.js modules. Runtime MToon npm package is small and need not become a project dependency. Acquire it in an isolated directory from the official npm registry; `npm pack @pixiv/three-vrm-materials-mtoon@3.7.0` yields the exact archive SHA256 `9739a3fe6e9586dbcabff1db65f78c90b45a25889ff3e5de01ead032390084cb` and SHA512 SRI declared in `package-provenance.json`. Extract only to that isolated directory. Use its exact `package/lib/three-vrm-materials-mtoon.module.js`, verified by `run.mjs`. The published ESM requires only existing `three` at runtime; no duplicate library copied into Animake. Use existing Chromium/Chrome159 and existing Python QA environment (numpy, scipy, Pillow). No model calls or GPU required.
+
+```sh
+sha256sum -c prereg.sha256
+node run.mjs "$EXACT_R49_GLB" "$ANIMAKE_REPO" "$MTOON_ESM" "$CHROME" "$NEW_EMPTY_REPLAY_DIRECTORY"
+python evaluate-font-adapter.py "$NEW_EMPTY_REPLAY_DIRECTORY"
+```
+
+Raw input maps are generated deterministically in memory from locked code; no original or modified GLB saved in package. The sole actual matrix generated frame hashes preserved in `actual-run/frame-freeze.sha256`, external raw PNGs retained by original study environment for independent evaluation. Exact rendered bytes may depend on the pinned browser/software driver; compare actual numerical gates and geometry. The canonical source-only handoff contains no vendor copy, meshes, raw per-vertex coordinates, images of external practitioner assets, or original role export. `evaluate.py` is unchanged locked source; the reader uses archived evaluated and actual board bytes without re-executing the matrix.
+
+
+### Independent actual review
+[Independent QA](independent-qa.json) directly reproduced the selected original native posed hashes, checked all 106 frozen actual images, and rederived all measured channel, outline and vertex-color rows. Six of six scoped technical gates confirmed. The full-context comparison uses the same native geometry **with the diagnostic map/factors on two real locks**, not an unmodified source-material screenshot. The exact original reader and source receipt remain traceable in [reader integration](reader-integration.json). No raw assets or additional runtime dependencies added.

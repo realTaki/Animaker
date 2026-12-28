@@ -17,3 +17,6 @@ npm run pilot:test
 ```
 
 Build outputs write to untracked `dist/pilot/`. Historical snapshot commit: `a06050725706ba0107dccb9aa11911869aeae24f` (tree `88247606499421f2bb7871795514e0de51cfb8cd`).
+
+
+- [Independent full-character practice rebuild · Dec 28 WIP](studies/skills-rebuild-20261228/experiment.ipynb): actual source-grounded new editable GLB, recorded build/review time and physical/matched-view evidence. Rejected for production/art; current role default is unchanged.

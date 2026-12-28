@@ -1,0 +1,22 @@
+{
+  "source_sha256":"36d6d242999d580bd0d3bcd8656bb2d4d5d4839f187d8198226bda905e1d9114",
+  "qualification_sha256":"3cada8b02a70766dc438eeb9d74d9a86262db7de420392a73ba1f597fb4491c9",
+  "camera_origin_source_mm":[0,1392,70],
+  "ortho_width_mm":68,
+  "fit_resolution":112,
+  "held_resolution":224,
+  "train_views":[[0,0],[90,0],[0,-90]],
+  "held_views":[[-55,-30],[25,-40],[75,-15],[-110,-25],[0,-55],[140,-55]],
+  "stations":25,"cross_section_samples":9,
+  "parameters":["tx","ty","tz","half_width","depth","angle_degrees","width_center","width_side_ratio","height_center","height_side_ratio","side_sweep","root_tilt","section_power","canine_relief","periodic_relief","end_taper"],
+  "lower":[-8,-5,-10,14,13,75,3,0.55,4,0.55,-5,-4,0.45,0,0,0.25],
+  "upper":[8,13,10,29,32,110,13,1.5,14,1.6,12,4,1.6,4,1.5,0.95],
+  "initial":[0,4,0,21,23,90,7,1,8,1,4,0,0.85,1,0.3,0.70],
+  "normalized_steps":[0.20,0.20,0.15,0.15,0.10,0.10,0.075,0.075,0.05,0.05,0.035,0.035,0.025,0.025,0.016,0.016,0.01,0.007],
+  "normals_weight":0.5,
+  "sample_count":10000,
+  "source_sample_seed":43851,
+  "candidate_sample_seed":43852,
+  "strict_gate_path":"base/qa/strict_crossing_gate.py",
+  "strict_gate_sha256":"21ffac1bfb38eb94ba8c066911c193da1b5b05a8484c00a01f5659f9583031e8"
+}
