@@ -39,3 +39,10 @@
 3. no jump above 1% between frames.
 
 The recommendation is the passing arm with the fewest triangles. If none passes, that is the result. Drawing the brow on top of the hair, as the artists do, is shown beside the arms as a material switch; it is not an arm, because it would pass the brow test whatever the hair.
+
+**Added after reading the drawings and before any arm was scored.** The arms had been looked at, and their shapes corrected, on pictures without scores.
+
+- *Read angles.* Pilot's panels marked 30°, 56° and 60° read as 21°, 55° and 85°; the one marked 75° reads as 89°, the same as the build view, so the 56° panel takes its place. Willow's frames 276, 308 and 322 read as 32°, 60° and 75°. The two side angles of rule 1 are therefore 60° and 75° for Willow, 55° and 85° for Pilot.
+- *What the drawings show.* Measured against the brow's full width at each angle, the hand-read positions in [`drawings.json`](drawings.json) say how much is drawn and how much has skin on both sides. Rule 1 asks for 70% of the second.
+- *Lower edge.* For each unit of width across the visible face, the lowest hair above the cheek. A sideways slide up to 12 units is allowed, because the turning axis of a drawing is uncertain; no vertical slide. The held edge is the mean over the three held angles.
+- *Shape.* The outer shape comes from the 0° and 90° outlines of each character; the right side mirrors the left profile. Willow's locks are those of e8 (five in the fringe, two at the temples). Pilot's are seven in the fringe and two before the ears. A short cap closes the crown between the roots of arm 3.

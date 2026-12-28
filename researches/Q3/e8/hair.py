@@ -32,9 +32,9 @@ def along(points, n):
 
 # --- shared by every arm --------------------------------------------------------
 
-def liner(gap=5.):
+def liner(gap=5., name='Willow'):
     """Hair-coloured cap close to the skull, so that no scalp shows between pieces. Open over the face and ears."""
-    v, t, _ = head()
+    v, t, _ = head(name)
     n = vertex_normals(v, t)
     n *= np.sign((n * (v - [0, 120, 0])).sum(1))[:, None]
     a = np.degrees(np.abs(np.arctan2(v[:, 0], v[:, 2])))
@@ -144,7 +144,7 @@ def traced():
     return json.loads((HERE / 'locks.json').read_text())
 
 
-def rails(shape, lock, n=30):
+def rails(shape, lock, n=30, name='Willow'):
     """Two traced rails, in 3D. Every rail starts at the whorl on the crown and runs down the common shape to its first
     traced point. `lift` is the depth below that shape, or [root, tip]. Panel 'xyz' holds points read off two panels."""
     out = []
@@ -157,7 +157,7 @@ def rails(shape, lock, n=30):
             y = p[:, 1] + (84 - PLACE[lock['panel']][1]) / SCALE  # traced on a grid that had every crown at row 84
             a = shape.angle(lock['panel'], p[:, 0], y)
             if lock['group'] in ('fringe', 'side', 'back'):
-                top = np.linspace(-50, y[0], 12)[:-1]
+                top = np.linspace(shape.top, y[0], 12)[:-1]
                 y, a = np.r_[top, y], np.r_[np.full(11, a[0]), a]
             k = np.linspace(0, 1, len(y))
             depth = np.interp(k, [0, .12, .35, 1], [-16, lift[0], lift[0], lift[1]])
@@ -168,15 +168,15 @@ def rails(shape, lock, n=30):
             if lock['group'] == 'front':  # comes from behind the ear and passes over the shoulder
                 fall = np.clip((v[:, 1] - 250) / 140, 0, 1)
                 v[:, 2] = -45 + (v[:, 2] + 45) * .8 * fall * fall * (3 - 2 * fall)
-        out.append(clear_head(even(v, n)))
+        out.append(clear_head(even(v, n), name=name))
     out = np.stack(out, 1)
     middle = out.mean(1)
     return out, unit(middle[2:3] - [0, 120, -30])[0]
 
 
-def clear_head(v, gap=9.):
+def clear_head(v, gap=9., name='Willow'):
     """Push points out of the skull, level and away from its axis."""
-    q, _, _ = head()
+    q, _, _ = head(name)
     q = q.reshape(240, 360, 3)
     r = np.abs(q[:, 0, 1][:, None] - v[:, 1]).argmin(0)
     out = v.copy()

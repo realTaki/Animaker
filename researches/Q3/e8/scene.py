@@ -41,7 +41,8 @@ def separate(rgb, paper):
     label, _ = ndi.label(plain)
     edge = np.unique(np.r_[label[0], label[-1], label[:, 0], label[:, -1]])
     figure = ndi.binary_opening(~np.isin(label, edge[edge > 0]))
-    hair = figure & (soft[..., 1] - soft[..., 2] > 19.5)
+    yellow = (p[..., 1] - p[..., 2]) / np.maximum(light, 40)  # relative, so that ink over hair still reads as hair
+    hair = figure & (ndi.gaussian_filter(ndi.median_filter(yellow, 3), 1) > .085)
     rest, disc = figure & ~hair, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)).astype(bool)
     body = np.zeros_like(hair)
     label, n = ndi.label(ndi.binary_opening(rest, disc))
@@ -52,6 +53,12 @@ def separate(rgb, paper):
     body = ndi.binary_dilation(body, disc) & rest
     hair |= rest & ~body & (np.abs(p - paper).max(2) > 26)  # the drawn rim, thin tips and pale spots
     hair = ndi.binary_fill_holes(hair | body, None) & ~body & (hair | (ndi.uniform_filter(hair.astype(float), 5) > .75))
+    lash = ndi.binary_dilation(ndi.binary_opening(light < 95, np.ones((4, 4))), iterations=2)
+    label, n = ndi.label(lash)
+    for i in range(1, n + 1):  # lashes are the only thick ink, and touch the eye's blue
+        at = label == i
+        if (p[..., 2] - p[..., 0] > 20)[ndi.binary_dilation(at, iterations=4)].sum() > 8:
+            hair, body = hair & ~at, body | at
     label, n = ndi.label(~hair & ~body)
     small = ndi.sum(~hair & ~body, label, range(1, n + 1)) < 60
     hair |= np.isin(label, 1 + np.flatnonzero(small))
@@ -111,6 +118,7 @@ def head(name='Willow'):
 
 class Shape:
     """One closed section per height through the four fitted outlines; `power` below 1 is boxier than an ellipse."""
+    top = -50.
 
     def __init__(self, power=.88):
         self.power = power
@@ -141,7 +149,7 @@ class Shape:
         r = np.c_[np.zeros(4), ndi.gaussian_filter1d((np.array(rows) - axis) ** 2, 2, axis=1, mode='nearest')]
         r[2, self.y.searchsorted(200) + 1:] = ndi.gaussian_filter1d(r[2], 5, mode='nearest')[self.y.searchsorted(200) + 1:]
         self.sign, self.axis = np.array([1, -1, 1, -1.]), axis[:, 0]
-        self.square = PchipInterpolator(np.r_[-50, self.y], r, axis=1)
+        self.square = PchipInterpolator(np.r_[self.top, self.y], r, axis=1)
 
     def curve(self, y):
         shape = (4,) + (1,) * np.ndim(y)
@@ -149,14 +157,14 @@ class Shape:
 
     def at(self, a, y):
         """Point at azimuth-like angle a (radians, 0 front, positive to the wearer's left) and height y."""
-        l, r, f, b = self.curve(np.clip(y, -50., self.y[-1]))
+        l, r, f, b = self.curve(np.clip(y, self.top, self.y[-1]))
         s, c = np.sin(a), np.cos(a)
         k = lambda v: np.sign(v) * np.abs(v) ** self.power
         return np.stack(np.broadcast_arrays((l + r) / 2 + (l - r) / 2 * k(s), y, (f + b) / 2 + (f - b) / 2 * k(c)), -1)
 
     def angle(self, label, u, y):
         """Angle of the point that a fitted panel shows at (u, y)."""
-        l, r, f, b = self.curve(np.clip(y, -50., self.y[-1]))
+        l, r, f, b = self.curve(np.clip(y, self.top, self.y[-1]))
         inv = lambda v: np.sign(v) * np.abs(np.clip(v * .94, -.97, .97)) ** (1 / self.power)  # depth is unsure at the rim
         if label in (0, 180):
             x = u if label == 0 else -u
@@ -240,7 +248,7 @@ def join(pieces):
 HAIR, SHADE, DEEP, INK, PAPER = (np.array(c, float) for c in ((252, 232, 200), (240, 208, 166), (222, 184, 142), (58, 42, 34), (253, 249, 246)))
 
 
-def picture(pieces, yaw, size=(520, 460), scale=.8, centre=(230, 90), name='Willow', drawn=None, over=True):
+def picture(pieces, yaw, size=(520, 460), scale=.8, centre=(230, 90), name='Willow', drawn=None, over=True, paint=None):
     """The one material of both studies. `pieces` are hair (points, triangles); piece 0 may be the liner.
     `drawn` maps a piece number to its resting points: those pieces carry the drawing's own strand lines as paint."""
     s = 2 if over else 1
@@ -267,7 +275,7 @@ def picture(pieces, yaw, size=(520, 460), scale=.8, centre=(230, 90), name='Will
         first = sum(len(p[0]) for p in pieces[:number]) + len(hv)
         corner = t[hit[at]] - first
         p = np.einsum('nk,nkc->nc', w[at], rest[corner])
-        out[at] = np.where(strands(p, vertex_normals(rest, pieces[number][1])[corner[:, 0]])[:, None], INK, out[at])
+        out[at] = np.where((paint or strands)(p, vertex_normals(rest, pieces[number][1])[corner[:, 0]])[:, None], INK, out[at])
     edge = np.zeros(hit.shape, bool)
     for ax in (0, 1):
         d = np.abs(np.diff(near, axis=ax, prepend=near.take([0], ax)))
