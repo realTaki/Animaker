@@ -3,6 +3,7 @@
 Editable Willow head, hair, articulated body, and wardrobe study (current research focus is head and hair).
 
 - [Reference inputs](inputs/README.md) · [manifest](inputs/manifest.json)
+- [Continuous face / semantic feature study](studies/semantic-face-patch/README.md)
 - [Migration history](MIGRATION.md) · [modeling skill](../../skills/design-to-3d/SKILL.md)
 
 **Benchmark objective.** Reconstruct the face and hairstyle from the registered Willow designs; maintain editable head–neck/hair interfaces and articulate the body and wardrobe in subsequent stages. Evaluate using the [common task contract](../README.md) and the exact registered inputs.
