@@ -1,6 +1,7 @@
 """Head and neck of a known form, found again from its level outlines."""
 import sys
 import unittest
+import warnings
 from pathlib import Path
 
 import numpy as np
@@ -51,6 +52,41 @@ class HeadNeck(unittest.TestCase):
         before = error(self.model)
         self.assertLess(before, 3)
         self.assertLessEqual(error(settle(self.model, self.masks, YAWS, self.slides, FOOT, FOOT)), before + .05)
+
+
+class NeckInputGuards(unittest.TestCase):
+    def test_missing_frontal_and_rear_width_rejected_without_optimizer_warning(self):
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', RuntimeWarning)
+            with self.assertRaisesRegex(ValueError, 'visible frontal or rear neck width'):
+                read_neck([picture(90), picture(270)], [90, 270], [-150, -150], 203, FOOT, FOOT, H)
+            head_only = picture(0)
+            head_only[H:] = False  # the front has no neck at the requested width row
+            with self.assertRaisesRegex(ValueError, 'visible frontal or rear neck width'):
+                read_neck([head_only, picture(90)], [0, 90], [-150, -150], 203, FOOT, FOOT, H)
+
+    def test_one_unobserved_frontal_width_does_not_change_valid_fit(self):
+        masks, slides = [picture(t) for t in YAWS], [-150] * len(YAWS)
+        a, ai = read_neck(masks, YAWS, slides, 203, FOOT, FOOT, H)
+        b, bi = read_neck(masks + [np.zeros_like(masks[0])], YAWS + [0], slides + [-150], 203, FOOT, FOOT, H)
+        np.testing.assert_array_equal(a.q, b.q)
+        self.assertEqual(ai, bi)
+
+    def test_unusable_outline_rows_rejected_without_dividing_by_zero(self):
+        mask = np.zeros_like(picture(0))
+        for row in range(FOOT - 40, FOOT):
+            left = 100 + 2 * (row - (FOOT - 40))
+            mask[row, left:left + 40] = True  # width exists, but no row satisfies the derivative support gate
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', RuntimeWarning)
+            with self.assertRaisesRegex(ValueError, 'no usable outline rows'):
+                read_neck([mask], [0], [-150], 203, FOOT, FOOT, H)
+
+    def test_invalid_neck_crop_and_roster_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'within every input mask'):
+            read_neck([picture(0)[:H]], [0], [-150], 203, FOOT, FOOT, H)
+        with self.assertRaisesRegex(ValueError, 'nonempty matching set'):
+            read_neck([picture(0)], [], [-150], 203, FOOT, FOOT, H)
 
 
 if __name__ == '__main__':

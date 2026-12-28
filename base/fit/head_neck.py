@@ -61,7 +61,16 @@ def read_neck(masks, yaws, slides, chin, front, back, height, near=.012):
     """Fit the tube to level pictures. `slides` move a picture so that the turning axis is at 0. `front` and `back` are the last
     rows that show the neck and not a collar or shoulder, below the chin and at the nape; collars usually lean. On the side of the
     face only rows below `chin` count, elsewhere the search starts at the lowest rows and grows up while the outline stays on the tube."""
-    y = np.arange(int(min(front, back) - .2 * height), int(max(front, back))) + .5
+    if len(masks) == 0 or len(masks) != len(yaws) or len(masks) != len(slides):
+        raise ValueError('neck fitting needs a nonempty matching set of masks, angles and slides')
+    if not np.isfinite([chin, front, back, height]).all() or height <= 0:
+        raise ValueError('neck fitting needs finite neck rows and a positive head height')
+    if np.shape(yaws) != (len(masks),) or np.shape(slides) != (len(masks),) or not np.isfinite(yaws).all() or not np.isfinite(slides).all():
+        raise ValueError('neck fitting needs finite angles and slides')
+    first, last = int(min(front, back) - .2 * height), int(max(front, back))
+    if first < 0 or last - first < 2 or any(np.ndim(m) != 2 or m.shape[0] < last or m.shape[1] == 0 for m in masks):
+        raise ValueError('neck fitting needs at least two visible rows within every input mask; check the neck crop')
+    y = np.arange(first, last) + .5
     seen = [np.array([e[int(y[0]):int(y[0]) + len(y)] for e in row_edges(m, s)]) for m, s in zip(masks, slides)]
     allowed, weight = [], []
     for e, yaw in zip(seen, yaws):
@@ -74,21 +83,31 @@ def read_neck(masks, yaws, slides, chin, front, back, height, near=.012):
     use = [a & b for a, b in zip(allowed, start)]
     level = min(front, back)
     flat = np.abs(np.sin(np.radians(yaws))) < .25
-    width = np.median([np.diff(e[:, np.argmin(np.abs(y - level + 3))])[0] / 2 for e, f in zip(seen, flat) if f])
+    widths = [np.diff(e[:, np.argmin(np.abs(y - level + 3))])[0] / 2 for e, f in zip(seen, flat) if f]
+    widths = [w for w in widths if np.isfinite(w) and w > 0]
+    if not widths:
+        raise ValueError('neck fitting needs a visible frontal or rear neck width; provide a level view showing the neck')
+    width = np.median(widths)
     q = np.array([-.05 * height, 0, width, 0, width * 1.1, 0])
 
     def off(q):
         n = Neck(q, level, height)
         return np.concatenate([((np.array(n.edges(y, t)) - e) * w)[u] for t, e, u, w in zip(yaws, seen, use, weight)]) / height * 100
     for step in range(8):
-        size = np.sqrt(sum(u.sum() for u in use))
+        used = sum(u.sum() for u in use)
+        if not used:
+            raise ValueError('neck fitting has no usable outline rows; check the neck marks and masks')
+        size = np.sqrt(used)
         q = least_squares(lambda q: np.r_[off(q) * 5 / size, .05 * q[1] / height * 5, .6 * q[3] / height * 5, 1. * q[5] / height * 5], q, loss='soft_l1', f_scale=.3).x
         n = Neck(q, level, height)
         for k, (t, e) in enumerate(zip(yaws, seen)):
             close = (np.abs(np.array(n.edges(y, t)) - e) < near * height * (2.5 if step < 2 else 1)) | (y > back - .02 * height)
             grown = np.cumprod(close[:, ::-1], 1)[:, ::-1].astype(bool)
             use[k] = allowed[k] & (grown | (weight[k] > 1))
-    return Neck(q, level, height), {'rows used': int(sum(u.sum() for u in use)), 'mean error, % of height': round(float(np.abs(off(q)).mean()), 2)}
+    used = sum(u.sum() for u in use)
+    if not used:
+        raise ValueError('neck fitting has no usable outline rows; check the neck marks and masks')
+    return Neck(q, level, height), {'rows used': int(used), 'mean error, % of height': round(float(np.abs(off(q)).mean()), 2)}
 
 
 def head_samples(mask, yaw, slide, neck, chin, step, near=.015):
