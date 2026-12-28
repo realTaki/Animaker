@@ -8,7 +8,7 @@ One reader for the checks in this folder and for new experiments. Archived exper
 their manifests pin the exact bytes. `mesh_report.read_glb` gives the same points for a file at rest.
 """
 from dataclasses import dataclass
-from fnmatch import fnmatch
+from fnmatch import fnmatchcase
 
 import numpy as np
 
@@ -56,8 +56,9 @@ def slerp(a, b, t):
 
 
 def wanted(name, only=(), hide=()):
-    """Name filter with * and ?. `only` empty means every part."""
-    return (not only or any(fnmatch(name, p) for p in only)) and not any(fnmatch(name, p) for p in hide)
+    """Name filter with * and ?, capitals ignored. `only` empty means every part."""
+    hit = lambda patterns: any(fnmatchcase(name.lower(), p.lower()) for p in patterns)
+    return (not only or hit(only)) and not hit(hide)
 
 
 class PosedGLB:

@@ -8,6 +8,9 @@ Walks the weight from 0 to 1 (or the clip from start to end) in even steps and t
 --moving parts, against all other triangles of the model. Counts are compared with the first step: `new` pairs were not
 there at rest, `gone` pairs were. Compare the pair lists, because an equal total can hide one crossing that left and one that came.
 
+A blink with in-between targets goes through all of them: --morph Blink_1_3,Blink_2_3,Blink reaches the first at a third of the
+way, the second at two thirds. One of them alone from 0 to 1 is a path the character never takes. If a clip drives it, use --clip.
+
 Positions come from posed_glb.py: morphs, node transforms and skin, as a viewer applies them. Limits are those of the
 crossing gate (triangle-crossings.md): no touching or coplanar faces, no clearance, nothing between two steps.
 """
@@ -69,13 +72,14 @@ def poses(model, steps, morph=(), also=None, clip=None, only=(), hide=()):
         at = np.linspace(0, model.clip_length(clip), steps)
         return at, [model.parts(only, hide, also, clip=clip, time=t) for t in at]
     at = np.linspace(0, 1, steps)
-    return at, [model.parts(only, hide, {**(also or {}), **{m: w for m in morph}}) for w in at]
+    chains = [m.split(',') for m in morph]
+    return at, [model.parts(only, hide, {**(also or {}), **{n: max(0., 1 - abs(len(c) * w - k - 1)) for c in chains for k, n in enumerate(c)}}) for w in at]
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('glb', type=Path)
-    ap.add_argument('--morph', action='append', default=[], help='driven from 0 to 1; several run together')
+    ap.add_argument('--morph', action='append', default=[], help='driven from 0 to 1, or A,B,C for in-betweens on one path; several run together')
     ap.add_argument('--clip', help='walk through this animation instead')
     ap.add_argument('--with', dest='also', action='append', default=[], metavar='NAME=WEIGHT', help='held during the whole sweep')
     ap.add_argument('--steps', type=int, default=19)

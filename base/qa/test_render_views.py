@@ -63,6 +63,13 @@ class Posed(unittest.TestCase):
         quarter = quaternion_matrix([0, 0, HALF, HALF])
         np.testing.assert_allclose(m.parts(turn={'Knee': quarter})[0].points, [[0, 0, 0], [1, 0, 0], [0, 0, 0]], atol=1e-6)
 
+    def test_in_betweens_are_passed_on_the_way(self):
+        p, f = ellipsoid(rows=4, around=6)
+        shift = lambda x: {'POSITION': np.zeros_like(p) + [x, 0, 0]}
+        write(self.path, [{'name': 'Lid', 'mesh': 0}], [{'extras': {'targetNames': ['A', 'B', 'C']}, 'primitives': [prim(p, f, targets=[shift(1), shift(5), shift(6)])]}])
+        at, got = poses(PosedGLB(self.path), 7, ['A,B,C'])
+        np.testing.assert_allclose([g[0].points[0, 0] - p[0, 0] for g in got], [0, .5, 1, 3, 5, 5.5, 6], atol=1e-6)
+
     def test_mirrored_node_stays_outward(self):
         p, f = ellipsoid()
         write(self.path, [{'name': 'Left', 'mesh': 0, 'scale': [-1, 1, 1]}], [{'primitives': [prim(p, f)]}])
