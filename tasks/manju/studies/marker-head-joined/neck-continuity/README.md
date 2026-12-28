@@ -1,0 +1,7 @@
+# Independent collar-aware neck result (rejected)
+
+See the [same-source numerical and actual comparison](ROLE-RESULT.md) and the [shared marker-head reader Notebook](../experiment.ipynb). This independent candidate uses the unchanged archived marker-head baseline, and is not combined with the face fairing.
+
+All 22 original handoff entries were validated, including external candidate GLB and two exact current-at-fit helper sources. The [archive lineage](archive-lineage.json) references those two reachable Git blobs and the external GLB by digest; 19 remaining source/receipt/figure files are byte-exact. The original historical lock files retain their original paths. For the documented replay, create a fresh isolated output directory, materialize those two exact helpers at the original `pinned-fit/` names from the locked Git commit, and use the explicit original source and renderer input locations in the [original replay instructions](ROLE-RESULT.md#exact-replay). The candidate and train-only array are generated artifacts and are kept external; verify actual input and helper hashes first. The owner read-only intake checked the original source/evaluation/transitive-source locks and the exact eight external inputs and both pinned fit helpers, including the native candidate digest. No scientific replay was run.
+
+The actual rendered [neck comparison](actual-neck-comparison.jpg) is the primary reader figure. The separate [detail/orthographic board](actual-neck-detail.jpg) is additional diagnosis, not an independent experiment.

@@ -1,0 +1,65 @@
+{
+  "scope": "One prospective localized physical depth correction of the exact rejected Manju marker head. Same previously observed AI film; no new source or fresh identity/pose holdout. Role study, not Q/e or art approval.",
+  "input": {
+    "glb": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9",
+    "preflight": "b81ce19cd99c6faa201471e61f6a1ff8babb255a32f70d11024250f83102d8ca",
+    "acquisitionEvaluationOnly": "d065f6616e40d88b3582a01c99a81873e6386ad0e04f5675ab7bc4b3ea04c327",
+    "e17Notes": "db72596f8c21dc90bdd13be6c01752a8fc90503a4e9a497b9f0e18cc4a90487e",
+    "baselineEvaluation": "c78d6533a8ac5a9fa552d518df51b8a676caa99860ed5a6122f47f0fdc92aded",
+    "renderer": "d38ea00b2b5666878a28c5444dfe61526593cef1e10f4cb5a9b81294870950e1",
+    "strictGate": "21ffac1bfb38eb94ba8c066911c193da1b5b05a8484c00a01f5659f9583031e8",
+    "meshReport": "92f480560b47eee3fd683d07fa815cf705f8b24aaf5631b0cf964a38b1e179af"
+  },
+  "geometry": {
+    "rawLattice": [
+      73,
+      73
+    ],
+    "controlShape": [
+      5,
+      6
+    ],
+    "degree": 3,
+    "support": {
+      "absX": [
+        0.015,
+        0.35
+      ],
+      "heightDown": [
+        0.48,
+        0.94
+      ],
+      "frontZStart": 0.12,
+      "smoothRamps": [
+        0.06,
+        0.08,
+        0.08,
+        0.06,
+        0.1
+      ]
+    },
+    "maximumAbsoluteDepthOffsetH": 0.012,
+    "physicalXandYExactlyFixed": true,
+    "centralProfileAndNeckBackPositionsExactlyFixed": true,
+    "apertureProxyAnchorRule": "For actual f0 original source eye polygons choose four extrema independently for each eye and three mouth annotations from e17; convert full-film XY to exact original acquisition crop + frozen marker projection. Frontmost actual triangle barycentric points, no hidden target 3D. Exact equality of depth offsets at physical material points. Nonidentifiable features abstain if any point cannot be mapped.",
+    "objective": "regularized normalized length-weighted true front-graph adjacent triangle slope jumps; use x slope weight .6, height-down slope weight 1.0, old front-facing both nZ>.25, edge midpoint envelope>.01; no source held mask or truth. Add displacement RMS ridge 4/H, control RMS ridge .4/H, training baseline outline support vertical-plane horizontal projected displacement penalty 2/H; all coordinates normalized head height. One least-squares solve in exact equality nullspace and one global bound scale if needed. No held, no refit.",
+    "normals": "transport pre-existing actual stored N by shortest rotation from baseline welded area-weighted geometric vertex normal to changed geometric normal, only where incident position changes. Preserve original raw P/N outside local support and one-ring influence, no material change.",
+    "preflightObservation": "Actual old physical p95 medial |x|.04-.12,h.61-.69=29.97deg, max47.98; h.77-.85=27.13deg/max42.18; lateral cheek bands typically 9-15deg. Not a target geometry measurement."
+  },
+  "evaluation": {
+    "fixedCameraAndROI": "Use exact original marker acquisition and preflight global crown/axis/scale, same qualified train21 and historical shape-only held13. One geometry each, no registration update. Same raster functions and common ear-exclusion, exact source pixels; historical diagnostic views labeled as such.",
+    "physicalGate": "actual exported P only Z may change, F/UV/material/nodes/accessor layouts exact; all 5114 welded V/10224 triangles, one oriented connected closed shell Euler2, strict crossings/degenerate/open/overshared/wrong orientation zero; min original/new facet normal dot >0, source center profile, back/neck exact; anchor displacement <=1e-6H; actual seam duplicated positions exact and stored normal seam no worse.",
+    "shapeFairingGate": "same indexed anterior signed/unsigned geometric dihedrals: medial x .04-.12 and h .61-.85, both baseline normals z>.25, mid z>.05. Candidate medial p95 at least 10% lower, broad x.04-.33 h.53-.93 p95 not worse by more than 1 degree, count any newly worsened >15deg reported; no abrupt boundary band (one supported endpoint or outside-envelope midpoint with moved incident triangle) normal turn regression >5deg; do not confuse lower turn with art.",
+    "silhouetteGate": "qualified shape-only held mean ear-omitted and all-observable symmetric contour no worse than baseline+.15 half-resolution px, mean ROI IoU loss <=.002, every held view contour increase <=.75px. Train and historical diagnostic independently reported; no optimization on held.",
+    "visual": "actual source / original / candidate common-light clay, actual visible native lattice wire and anchored source points, true old/new contours. Inspect front, both diagonal and both side views; finish one candidate, no automatic art or production adoption.",
+    "boardFrames": [
+      0,
+      45,
+      86,
+      176,
+      210,
+      235
+    ],
+    "baselineReuse": "Existing independent actual baseline metrics for all exact frozen camera rows; re-render baseline only at six board views and require exact historical metrics. Candidate evaluated all matching rows."
+  }
+}

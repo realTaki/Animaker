@@ -22,3 +22,5 @@ Build outputs write to untracked `dist/willow/`. Historical snapshot commit: `86
 ### Scoped rear hair follow-up
 
 The [G30→G42 rear-return study](studies/segmented-groom/rear-return-curls/README.md) preserves 18,216 triangles, 18 self and 88 interclump strict pairs, and zero measured current-head pairs while dividing two source-observed rear curl boundaries into 29 closed editable clumps. Local outer rear IoU .641→.793 improves, but side-source support falls. The [G30 layered groom](studies/segmented-groom/README.md) remains the existing whole-groom preview; production stays unchanged.
+
+The [G43 root-seating diagnostic](studies/segmented-groom/rear-return-curls/root-seating/README.md) removes all 32 U3/R1 target contacts while retaining the shape; the new severe edge turn fails the technical gate, 7/8. G42 research and the complete role export stay fixed.

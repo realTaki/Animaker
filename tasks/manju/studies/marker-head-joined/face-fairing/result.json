@@ -1,0 +1,2070 @@
+{
+  "scope": "One locked physical local fairing, same previously observed actual AI source and existing fixed marker registration; no hidden target 3D. Existing baseline readback exact camera/source and re-render verified on all six board views. No art verdict from numerical gates.",
+  "fit": {
+    "actualModelSHA256": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9",
+    "actualInputVertices": 5329,
+    "weldedVertices": 5114,
+    "actualTriangles": 10224,
+    "activePhysicalPositions": 412,
+    "edgeRows": 929,
+    "trainSupportRows": 513,
+    "controls": 30,
+    "anchorCount": 11,
+    "anchorRank": 11,
+    "nullspace": 19,
+    "actualAnchorSourceFrame": 0,
+    "allAnchorsMapped": true,
+    "scope": "Actual source 2D observations mapped to original frontmost physical carrier triangle; not anatomical 3D truth. Fit consumes original GLB, train registration and source f000 annotations only. No acquisition/held image read.",
+    "candidateSHA256": "0856c6834882009fdbb3e7e770481ffbf478bedf72283beff6ae1167ce9a5fdd",
+    "coefficientsH": [
+      [
+        0.013647699017365919,
+        -0.024911643305775538,
+        0.0555695295873289,
+        -0.07926552180942245,
+        0.027109800517302968,
+        -0.015050602133955707
+      ],
+      [
+        -0.006020131525336731,
+        0.0010806944614196075,
+        -0.02843989807329842,
+        0.04517379703835727,
+        -0.028768057411260647,
+        0.024391142799176646
+      ],
+      [
+        0.0035103725261644595,
+        -0.012210059862158833,
+        0.03453248376288449,
+        -0.04744502291420517,
+        0.03858490702245469,
+        -0.05783315134784603
+      ],
+      [
+        -0.010279265505377465,
+        0.015887701270932853,
+        -0.028874767547572077,
+        0.0445125142125674,
+        -0.07291430667284274,
+        0.026999172525628373
+      ],
+      [
+        -0.0007340748206598024,
+        -0.027176153449286276,
+        0.039510529086654075,
+        -0.0626809873199244,
+        0.05421254094173276,
+        0.26813413772859024
+      ]
+    ],
+    "boundScale": 0.7588343230909285,
+    "actualMaximumDeltaH": 0.01199999451637268,
+    "movedRawVertices": 406,
+    "updatedRawNormals": 548,
+    "analyticAnchorMaxAbsH": 4.667280102254168e-18,
+    "actualBarycentricAnchorMaxH": 7.502487553890956e-09,
+    "oldPhysicalSlopeJumpWeightedRMS": 0.1949054318955334,
+    "newPhysicalSlopeJumpWeightedRMS": 0.17954778828033188,
+    "minimumOriginalNewFacetDot": 0.9878348423317307,
+    "minimumAreaRatio": 0.8291903676901498,
+    "actualRuntimeSeconds": 0.01038086402695626,
+    "allNonSupportPExact": true,
+    "allOutsideNormalFanExact": true
+  },
+  "physical": {
+    "rawVertices": 5329,
+    "actualWeldedVertices": 5114,
+    "triangles": 10224,
+    "edges": 15336,
+    "Euler": 2,
+    "mesh_report": {
+      "vertices": 5114,
+      "triangles": 10224,
+      "zeroArea": 0,
+      "openEdges": 0,
+      "overSharedEdges": 0,
+      "wronglyTurnedEdges": 0,
+      "folds": 0,
+      "selfCrossings": 0,
+      "volume": 0.3944491996842843
+    },
+    "maxPositionDeltaH": 0.01199999451637268,
+    "minFacetDot": 0.9878348423317307,
+    "minAreaRatio": 0.8291903676901498,
+    "allX_YExact": true,
+    "allIndicesUVMaterialMetadataExact": true,
+    "allNonSupportPExact": true,
+    "allOutsideIncidentFanNExact": true,
+    "centralNoseChinProfilePExact": true,
+    "neckBackPExact": true,
+    "seamPositionsExactBoth": true,
+    "seamNormalMaxDifferenceOldNew": [
+      0.0,
+      0.0
+    ],
+    "normalUnitMinMax": [
+      0.9999999403953552,
+      1.0
+    ],
+    "actualAnchorDriftH": [
+      3.2208693530194616e-09,
+      1.2792912841212255e-09,
+      4.8938360456643615e-09,
+      3.099142863564098e-09,
+      7.502487553890956e-09,
+      3.044130250099121e-09,
+      1.1843491259199457e-09,
+      1.4941805282388224e-09,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "edgeAngles": {
+    "medial": {
+      "old": {
+        "count": 132,
+        "p50Degrees": 7.813543361659333,
+        "p95Degrees": 26.362845092305403,
+        "maxDegrees": 47.98200511539824,
+        "above30": 3
+      },
+      "new": {
+        "count": 132,
+        "p50Degrees": 7.2714051022571535,
+        "p95Degrees": 24.991958977311334,
+        "maxDegrees": 46.1344687876014,
+        "above30": 3
+      },
+      "maxIncreaseDeg": 6.716445284095837,
+      "increasedOver15": 0
+    },
+    "browMedial": {
+      "old": {
+        "count": 40,
+        "p50Degrees": 5.1064811558976295,
+        "p95Degrees": 29.967489390334446,
+        "maxDegrees": 47.98200511539824,
+        "above30": 2
+      },
+      "new": {
+        "count": 40,
+        "p50Degrees": 4.619561310491898,
+        "p95Degrees": 25.93070839996689,
+        "maxDegrees": 46.1344687876014,
+        "above30": 2
+      },
+      "maxIncreaseDeg": 4.6607576005420235,
+      "increasedOver15": 0
+    },
+    "muzzleMedial": {
+      "old": {
+        "count": 46,
+        "p50Degrees": 8.4180805282168,
+        "p95Degrees": 27.127300384821126,
+        "maxDegrees": 42.17947998596454,
+        "above30": 1
+      },
+      "new": {
+        "count": 46,
+        "p50Degrees": 8.608112015167755,
+        "p95Degrees": 25.12227044362151,
+        "maxDegrees": 40.378429812369205,
+        "above30": 1
+      },
+      "maxIncreaseDeg": 6.716445284095837,
+      "increasedOver15": 0
+    },
+    "broad": {
+      "old": {
+        "count": 789,
+        "p50Degrees": 4.871570584544247,
+        "p95Degrees": 14.243144318044132,
+        "maxDegrees": 47.98200511539824,
+        "above30": 3
+      },
+      "new": {
+        "count": 789,
+        "p50Degrees": 4.658062151250104,
+        "p95Degrees": 13.665545788856765,
+        "maxDegrees": 46.1344687876014,
+        "above30": 3
+      },
+      "maxIncreaseDeg": 6.887608536364467,
+      "increasedOver15": 0
+    },
+    "supportBoundary": {
+      "old": {
+        "count": 370,
+        "p50Degrees": 3.1615401396669527,
+        "p95Degrees": 12.773185929995778,
+        "maxDegrees": 61.07743208768592,
+        "above30": 4
+      },
+      "new": {
+        "count": 370,
+        "p50Degrees": 3.3658080632713645,
+        "p95Degrees": 13.651463840656156,
+        "maxDegrees": 59.455150720753615,
+        "above30": 4
+      },
+      "maxIncreaseDeg": 11.006357402243086,
+      "increasedOver15": 0
+    }
+  },
+  "means": {
+    "train": {
+      "baseline": {
+        "ear_omitted": {
+          "symmetricContourPx": 0.8670767748955551,
+          "iouObservedROI": 0.9878097876901347
+        },
+        "all_observable_down_to_chin": {
+          "symmetricContourPx": 1.1165643526395703,
+          "iouObservedROI": 0.9843303422762701
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "symmetricContourPx": 0.8809204005267091,
+          "iouObservedROI": 0.9875903819655123
+        },
+        "all_observable_down_to_chin": {
+          "symmetricContourPx": 1.1284675417509455,
+          "iouObservedROI": 0.9841472332623001
+        }
+      },
+      "count": 21
+    },
+    "shape-only-held": {
+      "baseline": {
+        "ear_omitted": {
+          "symmetricContourPx": 1.3339780134739139,
+          "iouObservedROI": 0.9802912186175419
+        },
+        "all_observable_down_to_chin": {
+          "symmetricContourPx": 1.5553210981122076,
+          "iouObservedROI": 0.9776141207674498
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "symmetricContourPx": 1.3301979854303854,
+          "iouObservedROI": 0.9803829239515938
+        },
+        "all_observable_down_to_chin": {
+          "symmetricContourPx": 1.551838163828388,
+          "iouObservedROI": 0.9776900298757805
+        }
+      },
+      "count": 13
+    }
+  },
+  "heldWorstContourIncreasePx": 0.026780595926514383,
+  "gate": {
+    "physical": true,
+    "medialFairing": false,
+    "broadNoWorse": true,
+    "boundaryNoNewCliff": false,
+    "heldSilhouette": true
+  },
+  "allNumericPass": false,
+  "rows": [
+    {
+      "frame": 0,
+      "yaw": 2.6923258530335192,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9868502024291498,
+          "symmetricContourPx": 0.8062721424838786,
+          "p95SourceToActualPx": 2.53224755112299,
+          "sourceAndActualEdgePx": [
+            471,
+            464
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9777013582489835,
+          "symmetricContourPx": 1.5122117853510435,
+          "p95SourceToActualPx": 7.807886552931954,
+          "sourceAndActualEdgePx": [
+            651,
+            614
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9868182407047545,
+          "symmetricContourPx": 0.8084112998160405,
+          "p95SourceToActualPx": 2.53224755112299,
+          "sourceAndActualEdgePx": [
+            471,
+            464
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9776802128165755,
+          "symmetricContourPx": 1.5137941667537462,
+          "p95SourceToActualPx": 7.807886552931954,
+          "sourceAndActualEdgePx": [
+            651,
+            614
+          ]
+        }
+      }
+    },
+    {
+      "frame": 5,
+      "yaw": 1.4334359111332615,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9890416288419142,
+          "symmetricContourPx": 0.6761546785777786,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            465,
+            464
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9797349961028838,
+          "symmetricContourPx": 1.3794193925269904,
+          "p95SourceToActualPx": 7.0710678118654755,
+          "sourceAndActualEdgePx": [
+            645,
+            614
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9890416288419142,
+          "symmetricContourPx": 0.6761546785777786,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            465,
+            464
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9797349961028838,
+          "symmetricContourPx": 1.3794193925269904,
+          "p95SourceToActualPx": 7.0710678118654755,
+          "sourceAndActualEdgePx": [
+            645,
+            614
+          ]
+        }
+      }
+    },
+    {
+      "frame": 10,
+      "yaw": -0.8110163154521217,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9911944372238107,
+          "symmetricContourPx": 0.5213462862218102,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            478,
+            463
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9817132692683138,
+          "symmetricContourPx": 1.2245638574170563,
+          "p95SourceToActualPx": 7.0,
+          "sourceAndActualEdgePx": [
+            648,
+            613
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9911300279420365,
+          "symmetricContourPx": 0.5239055027182333,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            478,
+            463
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9816706795948027,
+          "symmetricContourPx": 1.2264707322707091,
+          "p95SourceToActualPx": 7.0,
+          "sourceAndActualEdgePx": [
+            648,
+            613
+          ]
+        }
+      }
+    },
+    {
+      "frame": 15,
+      "yaw": -4.62572628727372,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9924838940586972,
+          "symmetricContourPx": 0.4724596341998418,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            472,
+            463
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9826466563864213,
+          "symmetricContourPx": 1.1741401823423088,
+          "p95SourceToActualPx": 5.0990195135927845,
+          "sourceAndActualEdgePx": [
+            640,
+            613
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9924836494972831,
+          "symmetricContourPx": 0.47317454415075816,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            472,
+            462
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9826462794839494,
+          "symmetricContourPx": 1.1751719079813734,
+          "p95SourceToActualPx": 5.0990195135927845,
+          "sourceAndActualEdgePx": [
+            640,
+            612
+          ]
+        }
+      }
+    },
+    {
+      "frame": 20,
+      "yaw": -9.640001982412832,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9933389654276059,
+          "symmetricContourPx": 0.40091846882525745,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            477,
+            461
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9847859161051945,
+          "symmetricContourPx": 1.0065605390877301,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            640,
+            611
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9934678755971532,
+          "symmetricContourPx": 0.3902543851860991,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            477,
+            461
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9848712096511248,
+          "symmetricContourPx": 0.9985626360599069,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            640,
+            611
+          ]
+        }
+      }
+    },
+    {
+      "frame": 25,
+      "yaw": -15.57170897919728,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9933629744184548,
+          "symmetricContourPx": 0.4155745094690356,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            481,
+            461
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9838960702088106,
+          "symmetricContourPx": 1.0686897059444447,
+          "p95SourceToActualPx": 4.920820393249949,
+          "sourceAndActualEdgePx": [
+            644,
+            611
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9933288214251185,
+          "symmetricContourPx": 0.4121340884615439,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            481,
+            460
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9838925884286085,
+          "symmetricContourPx": 1.0653686146404022,
+          "p95SourceToActualPx": 4.920820393249949,
+          "sourceAndActualEdgePx": [
+            644,
+            610
+          ]
+        }
+      }
+    },
+    {
+      "frame": 30,
+      "yaw": -22.46706630326903,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9939807000222937,
+          "symmetricContourPx": 0.394632834352884,
+          "p95SourceToActualPx": 1.0,
+          "sourceAndActualEdgePx": [
+            468,
+            457
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9834119159879983,
+          "symmetricContourPx": 1.1396963587710998,
+          "p95SourceToActualPx": 5.70037866083061,
+          "sourceAndActualEdgePx": [
+            636,
+            607
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9934388635856929,
+          "symmetricContourPx": 0.43101311718313173,
+          "p95SourceToActualPx": 1.0,
+          "sourceAndActualEdgePx": [
+            468,
+            457
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9831097012046127,
+          "symmetricContourPx": 1.1620998889493155,
+          "p95SourceToActualPx": 5.70037866083061,
+          "sourceAndActualEdgePx": [
+            636,
+            607
+          ]
+        }
+      }
+    },
+    {
+      "frame": 35,
+      "yaw": -30.165389875314382,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9900319681828479,
+          "symmetricContourPx": 0.7003315648066782,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            553,
+            529
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.986758204387009,
+          "symmetricContourPx": 0.9198374375821715,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            634,
+            604
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9894760693874468,
+          "symmetricContourPx": 0.7356093079259923,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            553,
+            529
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9862882653061225,
+          "symmetricContourPx": 0.9506701512746056,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            634,
+            604
+          ]
+        }
+      }
+    },
+    {
+      "frame": 40,
+      "yaw": -38.30184409813715,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9929233529353134,
+          "symmetricContourPx": 0.518791176134058,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            539,
+            523
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9910247454541605,
+          "symmetricContourPx": 0.640922847181428,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            619,
+            599
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.992123629112662,
+          "symmetricContourPx": 0.5709394479732584,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            539,
+            522
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9903449152004066,
+          "symmetricContourPx": 0.6864865754852618,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            619,
+            598
+          ]
+        }
+      }
+    },
+    {
+      "frame": 45,
+      "yaw": -46.66259116633965,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9945310566691413,
+          "symmetricContourPx": 0.49830554910072816,
+          "p95SourceToActualPx": 1.0,
+          "sourceAndActualEdgePx": [
+            531,
+            521
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.99401716629318,
+          "symmetricContourPx": 0.5247168448807482,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            614,
+            599
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9933910891089109,
+          "symmetricContourPx": 0.5685549680981365,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            531,
+            521
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9930432208407342,
+          "symmetricContourPx": 0.5856406677828638,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            614,
+            599
+          ]
+        }
+      }
+    },
+    {
+      "frame": 50,
+      "yaw": -55.1246770318298,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9946372083827599,
+          "symmetricContourPx": 0.4525335651501977,
+          "p95SourceToActualPx": 1.0,
+          "sourceAndActualEdgePx": [
+            526,
+            525
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9942604201965436,
+          "symmetricContourPx": 0.46989391240020517,
+          "p95SourceToActualPx": 1.1656854249492286,
+          "sourceAndActualEdgePx": [
+            613,
+            605
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9936231740774611,
+          "symmetricContourPx": 0.5192296167351111,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            526,
+            525
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9933913706551439,
+          "symmetricContourPx": 0.5274376836604442,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            613,
+            605
+          ]
+        }
+      }
+    },
+    {
+      "frame": 55,
+      "yaw": -63.54773422429837,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9907877467125629,
+          "symmetricContourPx": 0.7374518065183043,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            525,
+            527
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9901450629738971,
+          "symmetricContourPx": 0.7733584849795465,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            610,
+            606
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9908831908831909,
+          "symmetricContourPx": 0.731172806599651,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            525,
+            527
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9902266981112032,
+          "symmetricContourPx": 0.7679213117490771,
+          "p95SourceToActualPx": 1.4142135623730951,
+          "sourceAndActualEdgePx": [
+            610,
+            606
+          ]
+        }
+      }
+    },
+    {
+      "frame": 60,
+      "yaw": -71.80483955800158,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9803538016669502,
+          "symmetricContourPx": 1.39542100303311,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            612,
+            607
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9803538016669502,
+          "symmetricContourPx": 1.39542100303311,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            612,
+            607
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9807270948116318,
+          "symmetricContourPx": 1.3771780992281912,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            612,
+            607
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9807270948116318,
+          "symmetricContourPx": 1.3771780992281912,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            612,
+            607
+          ]
+        }
+      }
+    },
+    {
+      "frame": 65,
+      "yaw": -79.83893957348307,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9778831635582588,
+          "symmetricContourPx": 1.5843209471762627,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            613,
+            612
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9778831635582588,
+          "symmetricContourPx": 1.5843209471762627,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            613,
+            612
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.977898319506488,
+          "symmetricContourPx": 1.5866766385599473,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            613,
+            612
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.977898319506488,
+          "symmetricContourPx": 1.5866766385599473,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            613,
+            612
+          ]
+        }
+      }
+    },
+    {
+      "frame": 70,
+      "yaw": -87.6625719961416,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9785430519852988,
+          "symmetricContourPx": 1.5518434609787333,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            614,
+            615
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9785430519852988,
+          "symmetricContourPx": 1.5518434609787333,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            614,
+            615
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9786280299972382,
+          "symmetricContourPx": 1.54533409946818,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            614,
+            615
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9786280299972382,
+          "symmetricContourPx": 1.54533409946818,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            614,
+            615
+          ]
+        }
+      }
+    },
+    {
+      "frame": 75,
+      "yaw": 67.97884081148888,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9729098351872093,
+          "symmetricContourPx": 1.9005038595268706,
+          "p95SourceToActualPx": 5.0990195135927845,
+          "sourceAndActualEdgePx": [
+            682,
+            607
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9729098351872093,
+          "symmetricContourPx": 1.9005038595268706,
+          "p95SourceToActualPx": 5.0990195135927845,
+          "sourceAndActualEdgePx": [
+            682,
+            607
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9722686554369723,
+          "symmetricContourPx": 1.9397705435458,
+          "p95SourceToActualPx": 5.830951894845301,
+          "sourceAndActualEdgePx": [
+            682,
+            607
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9722686554369723,
+          "symmetricContourPx": 1.9397705435458,
+          "p95SourceToActualPx": 5.830951894845301,
+          "sourceAndActualEdgePx": [
+            682,
+            607
+          ]
+        }
+      }
+    },
+    {
+      "frame": 76,
+      "yaw": 69.18327410456601,
+      "split": "historical diagnostic",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9753277123425801,
+          "symmetricContourPx": 1.7605673239016317,
+          "p95SourceToActualPx": 5.1991703663323925,
+          "sourceAndActualEdgePx": [
+            674,
+            605
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9753277123425801,
+          "symmetricContourPx": 1.7605673239016317,
+          "p95SourceToActualPx": 5.1991703663323925,
+          "sourceAndActualEdgePx": [
+            674,
+            605
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.974875018774004,
+          "symmetricContourPx": 1.7873422581435636,
+          "p95SourceToActualPx": 6.082762530298219,
+          "sourceAndActualEdgePx": [
+            674,
+            605
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.974875018774004,
+          "symmetricContourPx": 1.7873422581435636,
+          "p95SourceToActualPx": 6.082762530298219,
+          "sourceAndActualEdgePx": [
+            674,
+            605
+          ]
+        }
+      }
+    },
+    {
+      "frame": 80,
+      "yaw": 74.11881272144332,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9818956795040148,
+          "symmetricContourPx": 1.3239653203933726,
+          "p95SourceToActualPx": 4.24526624090134,
+          "sourceAndActualEdgePx": [
+            674,
+            610
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9818956795040148,
+          "symmetricContourPx": 1.3239653203933726,
+          "p95SourceToActualPx": 4.24526624090134,
+          "sourceAndActualEdgePx": [
+            674,
+            610
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9812721989021633,
+          "symmetricContourPx": 1.3602332291280415,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            674,
+            610
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9812721989021633,
+          "symmetricContourPx": 1.3602332291280415,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            674,
+            610
+          ]
+        }
+      }
+    },
+    {
+      "frame": 85,
+      "yaw": 80.83971236710522,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9863920638343757,
+          "symmetricContourPx": 1.0350564218731393,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            669,
+            615
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9863920638343757,
+          "symmetricContourPx": 1.0350564218731393,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            669,
+            615
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9860685788225145,
+          "symmetricContourPx": 1.0545484163826855,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            669,
+            615
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9860685788225145,
+          "symmetricContourPx": 1.0545484163826855,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            669,
+            615
+          ]
+        }
+      }
+    },
+    {
+      "frame": 86,
+      "yaw": 82.28015450813253,
+      "split": "historical diagnostic",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.98755177770107,
+          "symmetricContourPx": 0.9683481658738442,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            670,
+            614
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.98755177770107,
+          "symmetricContourPx": 0.9683481658738442,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            670,
+            614
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9872931633335491,
+          "symmetricContourPx": 0.9839399583026474,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            670,
+            614
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9872931633335491,
+          "symmetricContourPx": 0.9839399583026474,
+          "p95SourceToActualPx": 3.1622776601683795,
+          "sourceAndActualEdgePx": [
+            670,
+            614
+          ]
+        }
+      }
+    },
+    {
+      "frame": 90,
+      "yaw": 88.30942871794963,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9902646462029961,
+          "symmetricContourPx": 0.7533314896930647,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            667,
+            616
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9902646462029961,
+          "symmetricContourPx": 0.7533314896930647,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            667,
+            616
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9901791495791065,
+          "symmetricContourPx": 0.7595767436894432,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            667,
+            616
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9901791495791065,
+          "symmetricContourPx": 0.7595767436894432,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            667,
+            616
+          ]
+        }
+      }
+    },
+    {
+      "frame": 95,
+      "yaw": 96.3087539951576,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9897103329009944,
+          "symmetricContourPx": 0.8313840592973925,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            672,
+            614
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9897103329009944,
+          "symmetricContourPx": 0.8313840592973925,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            672,
+            614
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9897742995503286,
+          "symmetricContourPx": 0.8267141629882662,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            672,
+            614
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9897742995503286,
+          "symmetricContourPx": 0.8267141629882662,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            672,
+            614
+          ]
+        }
+      }
+    },
+    {
+      "frame": 100,
+      "yaw": 104.9192428080396,
+      "split": "train",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9828888313481788,
+          "symmetricContourPx": 1.2380134949942607,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            650,
+            610
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9828888313481788,
+          "symmetricContourPx": 1.2380134949942607,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            650,
+            610
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9833754345056891,
+          "symmetricContourPx": 1.2087427146446,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            650,
+            610
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9833754345056891,
+          "symmetricContourPx": 1.2087427146446,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            650,
+            610
+          ]
+        }
+      }
+    },
+    {
+      "frame": 115,
+      "yaw": 137.41662236053105,
+      "split": "historical diagnostic",
+      "cameraQualified": false,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9503214206546636,
+          "symmetricContourPx": 3.994993371769917,
+          "p95SourceToActualPx": 9.055385138137417,
+          "sourceAndActualEdgePx": [
+            546,
+            522
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9475281325072702,
+          "symmetricContourPx": 4.0603594961808165,
+          "p95SourceToActualPx": 8.963776741499455,
+          "sourceAndActualEdgePx": [
+            634,
+            599
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9517983126942622,
+          "symmetricContourPx": 3.8877800085370837,
+          "p95SourceToActualPx": 9.055385138137417,
+          "sourceAndActualEdgePx": [
+            546,
+            522
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9487877445084509,
+          "symmetricContourPx": 3.9674672712793706,
+          "p95SourceToActualPx": 8.94427190999916,
+          "sourceAndActualEdgePx": [
+            634,
+            599
+          ]
+        }
+      }
+    },
+    {
+      "frame": 138,
+      "yaw": 180.0,
+      "split": "historical diagnostic",
+      "cameraQualified": false,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9554804536444286,
+          "symmetricContourPx": 2.8177338067058955,
+          "p95SourceToActualPx": 6.324555320336759,
+          "sourceAndActualEdgePx": [
+            442,
+            462
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9556869822356548,
+          "symmetricContourPx": 3.0556093422675543,
+          "p95SourceToActualPx": 7.141085181396727,
+          "sourceAndActualEdgePx": [
+            631,
+            612
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9554804536444286,
+          "symmetricContourPx": 2.8177338067058955,
+          "p95SourceToActualPx": 6.324555320336759,
+          "sourceAndActualEdgePx": [
+            442,
+            462
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9556869822356548,
+          "symmetricContourPx": 3.0556093422675543,
+          "p95SourceToActualPx": 7.141085181396727,
+          "sourceAndActualEdgePx": [
+            631,
+            612
+          ]
+        }
+      }
+    },
+    {
+      "frame": 175,
+      "yaw": 251.51879374864322,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9670616163971258,
+          "symmetricContourPx": 2.291446087957307,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            657,
+            607
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9670616163971258,
+          "symmetricContourPx": 2.291446087957307,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            657,
+            607
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9668221327114691,
+          "symmetricContourPx": 2.304240292894608,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            657,
+            607
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9668221327114691,
+          "symmetricContourPx": 2.304240292894608,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            657,
+            607
+          ]
+        }
+      }
+    },
+    {
+      "frame": 176,
+      "yaw": 253.93506230347379,
+      "split": "historical diagnostic",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9697272051799172,
+          "symmetricContourPx": 2.1028102455203372,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            643,
+            609
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9697272051799172,
+          "symmetricContourPx": 2.1028102455203372,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            643,
+            609
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9695727874978767,
+          "symmetricContourPx": 2.113435193229045,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            643,
+            609
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9695727874978767,
+          "symmetricContourPx": 2.113435193229045,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            643,
+            609
+          ]
+        }
+      }
+    },
+    {
+      "frame": 180,
+      "yaw": 263.4199824954288,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9749218965847024,
+          "symmetricContourPx": 1.7318582072189919,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            644,
+            613
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9749218965847024,
+          "symmetricContourPx": 1.7318582072189919,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            644,
+            613
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9748581386946634,
+          "symmetricContourPx": 1.735635438544659,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            644,
+            613
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9748581386946634,
+          "symmetricContourPx": 1.735635438544659,
+          "p95SourceToActualPx": 4.0,
+          "sourceAndActualEdgePx": [
+            644,
+            613
+          ]
+        }
+      }
+    },
+    {
+      "frame": 185,
+      "yaw": 274.8658495372829,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9778762004130912,
+          "symmetricContourPx": 1.5125517858361577,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            646,
+            615
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9778762004130912,
+          "symmetricContourPx": 1.5125517858361577,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            646,
+            615
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.977896552458423,
+          "symmetricContourPx": 1.5153407184716916,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            646,
+            615
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.977896552458423,
+          "symmetricContourPx": 1.5153407184716916,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            646,
+            615
+          ]
+        }
+      }
+    },
+    {
+      "frame": 190,
+      "yaw": 285.84149864054814,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9793807824619132,
+          "symmetricContourPx": 1.4239677513053361,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            641,
+            609
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9793807824619132,
+          "symmetricContourPx": 1.4239677513053361,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            641,
+            609
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9794810413371522,
+          "symmetricContourPx": 1.4179124022535163,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            641,
+            609
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9794810413371522,
+          "symmetricContourPx": 1.4179124022535163,
+          "p95SourceToActualPx": 3.0,
+          "sourceAndActualEdgePx": [
+            641,
+            609
+          ]
+        }
+      }
+    },
+    {
+      "frame": 195,
+      "yaw": 296.3565307003782,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9861228550111912,
+          "symmetricContourPx": 1.0144993294920286,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            545,
+            527
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9873647365163384,
+          "symmetricContourPx": 0.9330764775395739,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            628,
+            606
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.986661689685206,
+          "symmetricContourPx": 0.984943992697546,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            545,
+            527
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9878277953361236,
+          "symmetricContourPx": 0.9074002546765805,
+          "p95SourceToActualPx": 2.0,
+          "sourceAndActualEdgePx": [
+            628,
+            606
+          ]
+        }
+      }
+    },
+    {
+      "frame": 200,
+      "yaw": 306.64116593539404,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9871953635823262,
+          "symmetricContourPx": 1.0032864455888997,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            539,
+            523
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9843067396191203,
+          "symmetricContourPx": 1.155842777525899,
+          "p95SourceToActualPx": 3.605551275463989,
+          "sourceAndActualEdgePx": [
+            624,
+            603
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9871623296158613,
+          "symmetricContourPx": 1.0090547997203676,
+          "p95SourceToActualPx": 2.23606797749979,
+          "sourceAndActualEdgePx": [
+            539,
+            523
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9842768630113733,
+          "symmetricContourPx": 1.160835765419144,
+          "p95SourceToActualPx": 3.605551275463989,
+          "sourceAndActualEdgePx": [
+            624,
+            603
+          ]
+        }
+      }
+    },
+    {
+      "frame": 205,
+      "yaw": 316.91102477934555,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9849429771163069,
+          "symmetricContourPx": 1.3586434660548221,
+          "p95SourceToActualPx": 3.7633307652783845,
+          "sourceAndActualEdgePx": [
+            553,
+            520
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9832824815662344,
+          "symmetricContourPx": 1.4205773477245454,
+          "p95SourceToActualPx": 3.605551275463989,
+          "sourceAndActualEdgePx": [
+            642,
+            597
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9845610720234692,
+          "symmetricContourPx": 1.3854240619813365,
+          "p95SourceToActualPx": 3.7633307652783845,
+          "sourceAndActualEdgePx": [
+            553,
+            520
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9829559908420249,
+          "symmetricContourPx": 1.4437770010894648,
+          "p95SourceToActualPx": 3.605551275463989,
+          "sourceAndActualEdgePx": [
+            642,
+            597
+          ]
+        }
+      }
+    },
+    {
+      "frame": 210,
+      "yaw": 326.92809749739854,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9819419328912999,
+          "symmetricContourPx": 1.2816775020525,
+          "p95SourceToActualPx": 3.8224980739587773,
+          "sourceAndActualEdgePx": [
+            550,
+            529
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9800225517520158,
+          "symmetricContourPx": 1.4271145515729722,
+          "p95SourceToActualPx": 4.123105625617661,
+          "sourceAndActualEdgePx": [
+            633,
+            604
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9822797536760085,
+          "symmetricContourPx": 1.265396267162631,
+          "p95SourceToActualPx": 3.8224980739587773,
+          "sourceAndActualEdgePx": [
+            550,
+            529
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9803074171847058,
+          "symmetricContourPx": 1.4129100919708915,
+          "p95SourceToActualPx": 4.123105625617661,
+          "sourceAndActualEdgePx": [
+            633,
+            604
+          ]
+        }
+      }
+    },
+    {
+      "frame": 215,
+      "yaw": 336.3575716073262,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9841466908604718,
+          "symmetricContourPx": 0.9870003870395485,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            478,
+            457
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9765874804180347,
+          "symmetricContourPx": 1.5885278663481737,
+          "p95SourceToActualPx": 5.0990195135927845,
+          "sourceAndActualEdgePx": [
+            643,
+            607
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9848050458715596,
+          "symmetricContourPx": 0.9499047673201302,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            478,
+            457
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9771956194975306,
+          "symmetricContourPx": 1.550278934671093,
+          "p95SourceToActualPx": 5.0990195135927845,
+          "sourceAndActualEdgePx": [
+            643,
+            607
+          ]
+        }
+      }
+    },
+    {
+      "frame": 220,
+      "yaw": 344.90006664874437,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9849694540517826,
+          "symmetricContourPx": 0.8977261154803027,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            498,
+            461
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9781080494684313,
+          "symmetricContourPx": 1.4301839185689151,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            667,
+            611
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9852560786342472,
+          "symmetricContourPx": 0.8845998458718494,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            498,
+            460
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9782990820511708,
+          "symmetricContourPx": 1.4207502630972018,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            667,
+            610
+          ]
+        }
+      }
+    },
+    {
+      "frame": 225,
+      "yaw": 352.1866222312905,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9835184521676819,
+          "symmetricContourPx": 0.9607722824300147,
+          "p95SourceToActualPx": 2.8284271247461903,
+          "sourceAndActualEdgePx": [
+            477,
+            460
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9778509297813434,
+          "symmetricContourPx": 1.4622178143596212,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            649,
+            610
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9834543855649285,
+          "symmetricContourPx": 0.9640146919497266,
+          "p95SourceToActualPx": 2.8627416997969504,
+          "sourceAndActualEdgePx": [
+            477,
+            460
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9778082968194799,
+          "symmetricContourPx": 1.4646324726698374,
+          "p95SourceToActualPx": 5.0,
+          "sourceAndActualEdgePx": [
+            649,
+            610
+          ]
+        }
+      }
+    },
+    {
+      "frame": 230,
+      "yaw": 357.8065481941999,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9791070964387835,
+          "symmetricContourPx": 1.2471543898458535,
+          "p95SourceToActualPx": 3.605551275463989,
+          "sourceAndActualEdgePx": [
+            472,
+            462
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9736298615187287,
+          "symmetricContourPx": 1.7582329555607594,
+          "p95SourceToActualPx": 5.830951894845301,
+          "sourceAndActualEdgePx": [
+            642,
+            612
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9791707285370768,
+          "symmetricContourPx": 1.243301262556844,
+          "p95SourceToActualPx": 3.605551275463989,
+          "sourceAndActualEdgePx": [
+            472,
+            462
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9736721960127834,
+          "symmetricContourPx": 1.7553638120874955,
+          "p95SourceToActualPx": 5.830951894845301,
+          "sourceAndActualEdgePx": [
+            642,
+            612
+          ]
+        }
+      }
+    },
+    {
+      "frame": 235,
+      "yaw": 362.1689638704497,
+      "split": "shape-only-held",
+      "cameraQualified": true,
+      "baseline": {
+        "ear_omitted": {
+          "iouObservedROI": 0.97260052405137,
+          "symmetricContourPx": 1.6311304248591187,
+          "p95SourceToActualPx": 4.47213595499958,
+          "sourceAndActualEdgePx": [
+            465,
+            463
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9685902434797677,
+          "symmetricContourPx": 2.0835767339404416,
+          "p95SourceToActualPx": 7.0,
+          "sourceAndActualEdgePx": [
+            639,
+            613
+          ]
+        }
+      },
+      "candidate": {
+        "ear_omitted": {
+          "iouObservedROI": 0.9725690625606521,
+          "symmetricContourPx": 1.6328052691701016,
+          "p95SourceToActualPx": 4.47213595499958,
+          "sourceAndActualEdgePx": [
+            465,
+            463
+          ]
+        },
+        "all_observable_down_to_chin": {
+          "iouObservedROI": 0.9685692624282465,
+          "symmetricContourPx": 2.0848186819228607,
+          "p95SourceToActualPx": 7.0,
+          "sourceAndActualEdgePx": [
+            639,
+            613
+          ]
+        }
+      }
+    }
+  ],
+  "boardSHA256": "2fe692b0f08dfab81591e9828a2aa4974f4717f203091b223d63e1f8c4fe4391"
+}

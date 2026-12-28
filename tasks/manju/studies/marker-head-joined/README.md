@@ -29,3 +29,18 @@ Check the exact replay inputs (no fit, no render):
     python replay.py --repo /path/to/animake --source-study /path/to/legacy-source-study --c1 /path/to/C1-cc1.glb --joined-old /path/to/actual-manju-joined.glb --historical-b /path/to/B-modular-bare.glb
 
 An explicit future replay can add --run --out /path/to/new-empty-dir using the existing Python scientific environment. It materializes pinned helper source from Git, adapts only the recorded machine locators in fresh driver copies, checks the original actual preflight/GLB SHA and verifies exact held results. Runtime and local JPEG font/render implementations may differ. The archived experiment has not been rerun during this handoff; the input-only check was executed successfully.
+
+## Independent local follow-ups on the same archived carrier
+
+Both tests start from the exact original marker head. They are distinct, uncombined physical candidates on the same historically exposed film and the same 21-train/13-shape-only-held camera roster. Neither improves art sufficiently for promotion. The appended sections of the [one executed reader](experiment.ipynb) show the actual matching primary comparison boards and stored-result readbacks.
+
+| Scoped role test | Actual gain | Frozen reject |
+|---|---|---|
+| [Face depth fairing](face-fairing/outcome.md) | Medial p95 26.363°→24.992° and tiny held contour gain 1.334→1.330 px, protected source feature attachment and geometry unchanged outside support | 3/5; medial gain below threshold, maximum boundary turn increase +11.006°, still embossed closed face |
+| [Collar-aware neck](neck-continuity/README.md) | Mechanical flare ratio 1.484→1.080, exact head rows and strict physical topology | 5/7; qualified held neck edge MAE 6.375→6.826 px, p95 physical turn 8.306°→14.640°, visibly creates ring crease and preserves upper pinch |
+
+The [combined independent read-only QA](independent-dual-qa.json) and [original QA source](independent-dual-qa.py) verify all 39 held arm–camera masks, all three raw actual native geometries, preserved index/UV/metadata, and both local gates. Across all three actual carriers, the total global physical turns above 40° remains 84. The neck variant corrects the 40 negative mean cap stored normals to zero; the face variant retains those 40. This useful local normal correction does not resolve the neck transition or art. The original QA runner references the retained external source/candidate files; materialize exact compatible inputs with the historical pins for read-only reproduction, rather than copying those geometry arrays.
+
+The continuous face needs a better shared transverse tangent/adjacent-band layout and genuine eye/mouth structures; fit the jaw/nape-to-neck transition jointly with the tube instead of treating the prior pinch as a fixed artistic boundary. These are practical next-method hypotheses, not validated repairs. Preserve the original head geometry and source cameras until a separately accepted candidate exists.
+
+The original source-manifest and baseline reader identities at commit `9705db0c563539ff6a0a61bef2bd74c777cdde88` remain immutable; the current reader is an append-only presentation with exact baseline code/output cells retained. [Reader lineage](reader-lineage.json) and [current source manifest](current-source.sha256) distinguish the original and current reader versions. No separate role reader or production model has been added.

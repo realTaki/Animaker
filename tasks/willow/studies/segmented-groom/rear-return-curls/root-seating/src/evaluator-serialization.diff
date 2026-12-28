@@ -1,0 +1,9 @@
+--- src/evaluate.py	2026-12-28 18:12:33.843331623 +0000
++++ src/evaluate-serialize.py	2026-12-28 18:13:53.736141317 +0000
+@@ -141,5 +141,5 @@
+  'eight_silhouette_nonregression':min(z['silhouette_IoU'] for z in view)>=.995,
+  'target_near_visible_clear_and_no_new':len(tar(vis[B]))==32 and not tar(vis[C]) and not(vis[C]-vis[B])}
+  out={'source_glb_sha':sha(D/f'willow-segmented-{B}-fixed-pigment.glb'),'candidate_glb_sha':sha(D/f'willow-segmented-{C}-fixed-pigment.glb'),'head_sha':sha(D/'head.glb'),'physical':{B:{'self':len(s0),'inter':len(x0),'head':len(h0),'target':len(tx0),'topology':t0},C:{'self':len(s1),'inter':len(x1),'head':len(h1),'target':len(tx1),'topology':t1},'removed_exact':sorted(x0-x1),'added_exact':sorted(x1-x0),'new_self':sorted(s1-s0)},'attachment':attach,'fan':local,'eight_actual_binary_raster':view,'near_visible_total':{i:len(vis[i])for i in (B,C)},'source_fixed_view_metrics':rows,'actual_stock_pixels':pixels,'gates':gate,'numeric_pass':all(gate.values())}
+- (D/'evaluation.json').write_text(json.dumps(out,indent=2)+'\n');print('local',local,'attachment',attach,'gates',gate,'source metrics',rows,flush=True)
++ (D/'evaluation.json').write_text(json.dumps(out,indent=2,default=lambda x:x.item() if isinstance(x,np.generic) else (_ for _ in ()).throw(TypeError(type(x).__name__)))+'\n');print('local',local,'attachment',attach,'gates',gate,'source metrics',rows,flush=True)
+ if __name__=='__main__':main()

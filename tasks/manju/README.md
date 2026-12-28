@@ -30,3 +30,5 @@ The [broad continuous carrier and same-cage C1](studies/broad-carrier/README.md)
 ### Fixed-marker head and neck checkpoint (research)
 
 The [executed marker-head study](studies/marker-head-joined/experiment.ipynb) compares one actual fixed-marker carrier with C1 and the prior all-film joined head. With the same historical eight-camera registration, contour error improves from 3.263 / 2.296 to 2.001 px; qualified shape-only held ear-excluded error is 1.357→1.334 px against the prior joined shape. The 10,224-triangle shell is connected and strict-crossing free, but the embossed face, flared neck and cap normals remain artistically unsuitable. The prior joined fit had access to the same film. Read the [actual receipt and replay guard](studies/marker-head-joined/README.md); R3 and the complete role export remain unchanged.
+
+The [same-source face and neck follow-ups](studies/marker-head-joined/experiment.ipynb) preserve the original marker checkpoint and add two independent rejected comparisons: local face fairing (3/5) and reduced neck flare (5/7). Neither is a combined or accepted model. The complete export and current R3 comparison stay fixed.
