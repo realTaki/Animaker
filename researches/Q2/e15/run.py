@@ -207,8 +207,31 @@ def pictures(name, frames):
     return out
 
 
+TILTED = {'Manju': (6.3, (304, 350))}  # her head leans in the front frames and not in the others: degrees and the point between the eyes
+
+
+def level(name, x, y, back=False):
+    """Place of a point of the front frame after the head was turned upright; `back` the other way."""
+    if name not in TILTED:
+        return x, y
+    turn, (u, v) = np.radians(TILTED[name][0]) * (-1 if back else 1), TILTED[name][1]
+    return u + (x - u) * np.cos(turn) - (y - v) * np.sin(turn), v + (x - u) * np.sin(turn) + (y - v) * np.cos(turn)
+
+
+def upright(name, frame):
+    """The front frame with the head upright."""
+    if name not in TILTED:
+        return frame
+    h, w = frame['mask'].shape
+    x, y = np.meshgrid(np.arange(w), np.arange(h))
+    u, v = (q.astype(np.float32) for q in level(name, x, y, back=True))
+    return {'rgb': cv2.remap(np.ascontiguousarray(frame['rgb']), u, v, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE),
+            'mask': cv2.remap(frame['mask'].astype(np.uint8), u, v, cv2.INTER_NEAREST) > 0}
+
+
 def painted(name, model, film, slides):
     """Texture from the four paint frames."""
+    film = {**film, 0: upright(name, film[0])}
     grid, normal = model.mesh(*PAINTED)
     x, y, z = np.moveaxis(grid, 2, 0)
     height, low = model.height, drawn.EARS[name][1] + .02

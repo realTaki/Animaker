@@ -1,5 +1,5 @@
 # Q9/e5 — Rig/weight stress and animation export roundtrip
-**Status:** active; assigned actual native-asset study. Freeze exact rig, clips, trajectories, runtime and comparison tolerance before export.
+**Status:** evidence ready. Actual legacy and supported Blender roundtrip; owner archive pending.
 
 **Question.** Does the optional Blender export/reimport workflow preserve native motion and editable semantic bindings of an actual existing role as reliably as the current direct GLB? The prior [actual static compatibility check](../../../references/blender-skills-tooling-review.md) reproduced resolved geometry but did not establish animation fidelity.
 

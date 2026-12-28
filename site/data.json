@@ -1051,6 +1051,19 @@
           "link": "researches/Q2/e6/experiment.ipynb"
         },
         {
+          "id": "e7",
+          "title": {
+            "en": "Fixed vs angle-driven features",
+            "zh": "固定与随视角变化特征"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare likeness, motion continuity and portability.",
+            "zh": "比较相似度、旋转连续性及可移植性。"
+          },
+          "link": "researches/Q2/e7/README.md"
+        },
+        {
           "id": "e8",
           "title": {
             "en": "GNM head prior",
@@ -1121,10 +1134,10 @@
             "en": "Semantic modular head",
             "zh": "语义模块化头部"
           },
-          "status": "planned",
+          "status": "active",
           "summary": {
-            "en": "Matched whole-head-first vs semantic modules with real apertures.",
-            "zh": "同一角色整体先行与语义模块方式，比较真实开口。"
+            "en": "Actual bare-head comparison sealed; independent QA pending.",
+            "zh": "真实光头建模对照已冻结，待独立验收。"
           },
           "link": "researches/Q2/e13/README.md"
         },
@@ -1160,12 +1173,12 @@
             "en": "Eye and mouth openings",
             "zh": "眼睛和嘴的开孔"
           },
-          "status": "planned",
+          "status": "mixed",
           "summary": {
-            "en": "Cut clean eye and mouth openings into a computed head.",
-            "zh": "在算出来的头上开出干净的眼睛和嘴的孔。"
+            "en": "Clean openings along the drawn lines on three characters; separate eyes sit closer to unused frames on two of them.",
+            "zh": "三个角色都能沿着画出的线干净开孔；其中两个的独立眼睛比画上去的更接近没用过的画面。"
           },
-          "link": "researches/Q2/e16/README.md"
+          "link": "researches/Q2/e16/experiment.ipynb"
         }
       ]
     },
@@ -1235,6 +1248,19 @@
           "link": "researches/Q3/e4/experiment.ipynb"
         },
         {
+          "id": "e6",
+          "title": {
+            "en": "Fringe and visible brow",
+            "zh": "刘海与眉部遮挡"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare fringe geometry at held angles.",
+            "zh": "比较留出视角中的刘海几何遮挡。"
+          },
+          "link": "researches/Q3/e6/README.md"
+        },
+        {
           "id": "e7",
           "title": {
             "en": "Editable hair cards",
@@ -1246,6 +1272,32 @@
             "zh": "真实源形体实验：根部方向改善，实用几何 0/4 发束、直接提取 0/7；CPU 复现一致。"
           },
           "link": "researches/Q3/e7/experiment.ipynb"
+        },
+        {
+          "id": "e8",
+          "title": {
+            "en": "Whole sheet vs locks",
+            "zh": "整体发片与独立发束"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare full-groom form, layers and motion.",
+            "zh": "比较整体发型、分层和运动。"
+          },
+          "link": "researches/Q3/e8/README.md"
+        },
+        {
+          "id": "e9",
+          "title": {
+            "en": "Editable groom reuse",
+            "zh": "可编辑发型复用"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare guided locks, cards and permitted reusable hair.",
+            "zh": "对照引导发束、发片与可许可复用发型。"
+          },
+          "link": "researches/Q3/e9/README.md"
         }
       ]
     },
@@ -1322,8 +1374,8 @@
           },
           "status": "active",
           "summary": {
-            "en": "Preserve shape, UVs and expressions at a reduced triangle budget.",
-            "zh": "减少三角面时保留形状、UV与表情。"
+            "en": "Actual evidence ready; notebook acceptance pending.",
+            "zh": "实际证据已就绪，待复核并归档。"
           },
           "link": "researches/Q4/e5/README.md"
         },
@@ -1339,6 +1391,19 @@
             "zh": "对照动静态审阅与专家缺陷清单。"
           },
           "link": "researches/Q4/e6/README.md"
+        },
+        {
+          "id": "e7",
+          "title": {
+            "en": "Motion contact and retargeting",
+            "zh": "动作接触与重定向"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare retargets on foot plants, contacts and native motion.",
+            "zh": "对照重定向的落脚、接触与原生动作。"
+          },
+          "link": "researches/Q4/e7/README.md"
         }
       ]
     },
@@ -1367,6 +1432,19 @@
             "zh": "真实一致源 4/4；30 例误报 6→0。真实冲突检出率仍待验证。"
           },
           "link": "researches/Q5/e1/experiment.ipynb"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Opposite-view mirror check",
+            "zh": "对向视图镜像诊断"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Eleven real sheets; one missed inconsistency.",
+            "zh": "十一份真实生成图，存在一次漏检。"
+          },
+          "link": "researches/Q5/e2/README.md"
         },
         {
           "id": "e3",
@@ -1514,6 +1592,19 @@
             "zh": "同条件验证实用建模技能。"
           },
           "link": "researches/Q7/e5/README.md"
+        },
+        {
+          "id": "e6",
+          "title": {
+            "en": "Agent diagnostic evidence",
+            "zh": "Agent 结构化诊断证据"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Measure structured diagnostics in the same agent benchmark.",
+            "zh": "在同一 Agent 评测中检验结构化诊断。"
+          },
+          "link": "researches/Q7/e6/README.md"
         }
       ]
     },
@@ -1563,10 +1654,10 @@
             "en": "Corrective bend shapes",
             "zh": "关节弯曲纠正形态"
           },
-          "status": "planned",
+          "status": "active",
           "summary": {
-            "en": "Compare real elbow and knee poses.",
-            "zh": "比较真实肘膝关节姿态。"
+            "en": "Actual elbow trial frozen; source and notebook acceptance pending.",
+            "zh": "真实肘关节实验已冻结，待源码与 Notebook 复核。"
           },
           "link": "researches/Q9/e2/README.md"
         },
@@ -1576,12 +1667,12 @@
             "en": "Cloth border panels",
             "zh": "布料边界片"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Evaluate matched real garment surfaces.",
-            "zh": "比较实际服饰曲面。"
+            "en": "Both wide-panel alternatives fail held form and strict contact on Pilot and Willow.",
+            "zh": "Pilot 与 Willow 的宽幅衣片两方案均未通过留出轮廓和物理检查。"
           },
-          "link": "researches/Q9/e3/README.md"
+          "link": "researches/Q9/e3/experiment.ipynb"
         },
         {
           "id": "e4",
@@ -1604,8 +1695,8 @@
           },
           "status": "active",
           "summary": {
-            "en": "Actual rig and clip trajectory after Blender export/reimport.",
-            "zh": "实测 Blender 导出回读后的骨骼及动画轨迹。"
+            "en": "Actual evidence ready; notebook acceptance pending.",
+            "zh": "实际证据已就绪，待复核并归档。"
           },
           "link": "researches/Q9/e5/README.md"
         },
@@ -1641,12 +1732,38 @@
             "en": "Persistent Blender MCP",
             "zh": "Blender 常驻 MCP"
           },
+          "status": "mixed",
+          "summary": {
+            "en": "12 exact native scenes; corrected MCP 2.74 s vs 10.38 s repeated CLI. Batch 2.01 s.",
+            "zh": "12 个原生场景精确一致；修正后 MCP 2.74 秒，对比重复 CLI 10.38 秒；批处理 2.01 秒。"
+          },
+          "link": "researches/Q9/e8/experiment.ipynb"
+        },
+        {
+          "id": "e9",
+          "title": {
+            "en": "Connected anatomy cages",
+            "zh": "连续人体、手掌与足部基础笼"
+          },
           "status": "planned",
           "summary": {
-            "en": "Matched local edits vs repeated CLI; timing, footprint and fidelity.",
-            "zh": "同样局部编辑与重复CLI对照，测耗时、占用及保真。"
+            "en": "Compare connected cages with implicit union on real body regions.",
+            "zh": "实际人体区域对照连续基础笼与隐式融合。"
           },
-          "link": "researches/Q9/e8/README.md"
+          "link": "researches/Q9/e9/README.md"
+        },
+        {
+          "id": "e10",
+          "title": {
+            "en": "Layered hair and cloth dynamics",
+            "zh": "分层发衣动力学"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare real moving layers, attachment and collisions.",
+            "zh": "对照真实运动中的分层、连接与碰撞。"
+          },
+          "link": "researches/Q9/e10/README.md"
         }
       ]
     },
@@ -1714,6 +1831,19 @@
             "zh": "每只眼睛只用一张图，三个角色的眼角重影消失；下巴单色阴影适合这三个角色，但在两个已知头模之一上不对。"
           },
           "link": "researches/Q10/e4/experiment.ipynb"
+        },
+        {
+          "id": "e5",
+          "title": {
+            "en": "Semantic face lighting",
+            "zh": "语义面部光影"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare fixed geometry under varied lighting and shadow.",
+            "zh": "固定几何，比较不同照明与阴影表达。"
+          },
+          "link": "researches/Q10/e5/README.md"
         }
       ]
     }
@@ -2005,6 +2135,30 @@
       "caption": {
         "en": "Actual source, generic and personalized animation; other facial components held fixed.",
         "zh": "实际源图、通用与个性化眉部动画；其他部件固定。"
+      }
+    },
+    {
+      "id": "q9-native-mcp",
+      "qid": "Q9/e8",
+      "title": {
+        "en": "Official Blender MCP: native edit fidelity",
+        "zh": "官方 Blender MCP：原生编辑保真"
+      },
+      "caption": {
+        "en": "Six actual edits, exact reopened scenes; original shutdown failure retained, corrected lifecycle repeat measured.",
+        "zh": "六次真实编辑，重载场景一致；保留原关闭失败与修正后的实测结果。"
+      }
+    },
+    {
+      "id": "q9-wide-cloth",
+      "qid": "Q9/e3",
+      "title": {
+        "en": "Broad garment panel construction",
+        "zh": "宽幅衣片构造"
+      },
+      "caption": {
+        "en": "Actual role source, authored garment, two borders and two borders with folds.",
+        "zh": "实际角色源图、原衣物、两边界与两边界加褶皱。"
       }
     }
   ],

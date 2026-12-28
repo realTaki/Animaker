@@ -14,3 +14,5 @@
 
 - [e1](e1/experiment.ipynb) (mask re-score archive): nine revisions of one agent-built Willow. The first overlay round cut contour error from 1.39% to 1.05% of height; later animation work lost most of the gain unnoticed.
 - [e5](e5/README.md): do the field notes and the beginner guide help another agent? (planned).
+
+- [e6 — Structured scene and attachment diagnostics for an agent](e6/README.md): planned, source-method group G6.

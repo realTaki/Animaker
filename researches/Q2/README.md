@@ -20,10 +20,10 @@
 - [e12](e12/experiment.ipynb): actual generated depth anchors fail 4/8; near-held normal-only 9.08 mm vs depth 30.48 mm and combined 29.68 mm. Nine actual role map pairs align coarsely but optical gradients conflict. Depth Anything V2 Small beats ImageGen depth 6/6 (30.76→8.38 mm on seven-arm near-held support); joint vs normal-only fails 3/5.
 - [e14](e14/experiment.ipynb): real ears grown out of a computed head from three loops traced in one side picture. Closed with the head, about 3% of ear height from two known ears, painted copy removed. Most of the outline gain comes from any ear that stands out as the front picture says; a traced cheek line removes most of the 7% of extra width beside the ears.
 - [e15](e15/experiment.ipynb): chin, jaw underside and neck of a computed head. Two joined forms remove all folds on five heads; the gain in accuracy is uneven.
-- [e16](e16/README.md): eye and mouth openings in a computed head (planned).
+- [e16](e16/experiment.ipynb): eye and mouth openings in a computed head. Clean cut along the drawn lines on three characters; separate eyes sit closer to unused film frames than painted ones on two of them, the mouth does not gain.
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 
 The [actual Willow continuous-carrier role study](../../tasks/willow/studies/semantic-face-patch/README.md) adds an exploratory engineering result: local cuts preserve most parent facets and unchanged position/normal values through a shared physical assembly. A useful next controlled comparison is same-carrier extraction versus a separately fitted patch and transition collar, on a visually coherent shared face with matched feature controls. Compare retained geometry, the physical seam and neighboring normal bands, held contours, and local edit response.
 
-[e13](e13/README.md): semantic modular vs whole-head-first construction (planned matched actual role study; separate from topology family observation and retopology).
+[e13](e13/README.md): semantic modular vs whole-head-first construction (first bare-head evidence ready; separate from topology family observation and retopology).
