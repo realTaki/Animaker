@@ -42,7 +42,7 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 ## Hair
 
 - Follow the [piece-first hair guide](topology-and-deformation.md#hair-and-layered-strips): roughly a dozen to twenty broad pieces, each with thickness, one tapered tip and a root buried in the scalp or liner. **[general]**
-- Do not make long hair from one large sheet. We did, over 26 guide chains, and a reviewer rejected it. The comparison is planned as [Q3/e7](../../../researches/Q3/e7/README.md). **[seen]**
+- Do not make long hair from one large sheet. We did, over 26 guide chains, and a reviewer rejected it. The comparison is planned as [Q3/e8](../../../researches/Q3/e8/README.md). **[seen]**
 - [`layoutLocks`](../../../base/neutral-study/hair-layout.mjs) places the first draft, and [`taperedLockData`](../../../base/neutral-study/tapered-lock.md) makes each solid. The sample's 22 locks cover the back of the scalp. **[measured]** It only spaces roots evenly, so use it for blocking out: replace its curves with ones traced from the drawing, vary widths and lengths, then run the [crossing gate](../../../base/qa/triangle-crossings.md), because neighbouring locks can touch.
 - Shift outer locks half a step so they cover the gaps below. Mix wide, middle and thin locks; equal widths look like a comb. **[general]**
 

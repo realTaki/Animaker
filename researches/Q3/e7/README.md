@@ -1,11 +1,9 @@
-# Q3/e7 — One big hair sheet or separate locks?
+# Q3/e7 — Editable hair-card representation on actual anime geometry
 
-**Status:** planned.
+**Status: active; independent validation and reproducible source packaging underway.**
 
-**Observed problem.** An animated Willow built by an agent drew her long hair as two large sheets, one inside and one outside, stretched over 26 guide chains, with a painted, cut-out fringe. It was quick to simulate and hid gaps, but a reviewer rejected it: good hair is usually built from some ten to twenty separate pieces, as the [hair guide](../../../skills/design-to-3d/references/topology-and-deformation.md#hair-and-layered-strips) now advises. The sheet had no depth between locks, no overlaps and no real tips.
+**Question.** How accurately can compact control-point/width/thickness and root-oriented ribbon representations reproduce existing real anime hair components, at comparable complexity? Compare a CHARM-inspired editable representation, a HairDeck-inspired width/frame parameterization, and original-source extraction where applicable on actual game-model parts. The CPU study begins with known source geometry as an oracle representation test; image-to-3D reconstruction and any optional pretrained model baseline are distinct tasks.
 
-**Question.** On the same head and the same reference, how much do separate locks gain, and what do they cost?
+**Evidence.** The original CPU protocol, source and held-view evaluation were frozen; preregistration manifest SHA-256 `7a6e7b5d1dc09329bf5eea41f705b2057dae709feda227042b48d64f7a3e4444`. Evaluate physical correspondence/shape, held rendered masks, topology, complexity, and runtime. The measured report and one current executable notebook will be published following independent review.
 
-**Arms.** (1) the sheet; (2) about twenty locks placed by [`hair-layout.mjs`](../../../base/neutral-study/hair-layout.mjs) and then adjusted by hand; (3) the same number of locks fitted to the drawing with the [e4](../e4/README.md) solver.
-
-**Measures.** Outline error at fitted and unseen angles, number of visible lock tips and overlaps against the drawing, crossings between locks at rest and in a head turn ([crossing gate](../../../base/qa/triangle-crossings.md)), triangles, simulation time, and a blind preference between renders in the same material.
+Related sources: [CHARM](https://github.com/hyz317/CHARM), [HairDeck paper](https://arxiv.org/abs/2610.40599), [actual dataset catalog](../../../references/README.md). Exact source assets are acquired externally according to provenance; use the original actual model only as the specified representation-test input and reference.
