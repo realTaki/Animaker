@@ -12,6 +12,7 @@
 - [e4](e4/experiment.ipynb): actual Fischl eyepatch depth identifiability (mixed; oracle tracks improve front depth, extreme grazing remains ambiguous).
 - [e5](e5/experiment.ipynb): actual Barbara RGB-only track qualification (negative: 5 tracks, 2 families; 6/3 required; no fit or held geometry).
 - [e6](e6/experiment.ipynb): actual face-family topology and native morph contracts (two VRoid variants share all nine index buffers; Godette provides an independent low-poly contrast).
+- [e7](e7/README.md): painted view-dependent features vs. fixed 3D features (planned).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 

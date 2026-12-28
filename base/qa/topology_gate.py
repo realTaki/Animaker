@@ -7,7 +7,7 @@ import argparse, array, hashlib, json, math, struct, sys
 from pathlib import Path
 
 FORM={5120:'b',5121:'B',5122:'h',5123:'H',5125:'I',5126:'f'}
-WIDTH={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4}
+WIDTH={'SCALAR':1,'VEC2':2,'VEC3':3,'VEC4':4,'MAT4':16}
 class GLB:
  def __init__(self,path):
   self.raw=Path(path).read_bytes()
