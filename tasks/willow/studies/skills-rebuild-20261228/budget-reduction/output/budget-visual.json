@@ -1,0 +1,119 @@
+{
+  "source_sha256": "e7effcb7a7478ec68ab92e141b17ca1a076adb5b6c42720273884f3b52882a28",
+  "baseline_capture_sha256": "1798a51bcd587a17555345a361f2ee0703c247f1a84b61b2282869990461fb31",
+  "candidate_capture_sha256": "9703447a73a987ed0b9fbae8182844dafe0ac6e966586429b530b235792741c4",
+  "rows": [
+    {
+      "yaw": 0,
+      "C_source": {
+        "IoU": 0.8180518319928508,
+        "symmetric_contour_px": 5.751978708539784,
+        "source_pixels": 31698,
+        "model_pixels": 29334
+      },
+      "D_source": {
+        "IoU": 0.8163009778201765,
+        "symmetric_contour_px": 5.785328338997705,
+        "source_pixels": 31698,
+        "model_pixels": 29228
+      },
+      "D_vs_C": {
+        "IoU": 0.9944147396383204,
+        "symmetric_contour_px": 0.11392394692464637,
+        "source_pixels": 29334,
+        "model_pixels": 29228
+      },
+      "D_vs_C_gate": true,
+      "D_source_gate": true
+    },
+    {
+      "yaw": 315,
+      "C_source": {
+        "IoU": 0.788343653732458,
+        "symmetric_contour_px": 5.549282109205997,
+        "source_pixels": 29793,
+        "model_pixels": 27679
+      },
+      "D_source": {
+        "IoU": 0.7867223277983738,
+        "symmetric_contour_px": 5.617373744020407,
+        "source_pixels": 29793,
+        "model_pixels": 27559
+      },
+      "D_vs_C": {
+        "IoU": 0.990845527283212,
+        "symmetric_contour_px": 0.18607104207285924,
+        "source_pixels": 27679,
+        "model_pixels": 27559
+      },
+      "D_vs_C_gate": true,
+      "D_source_gate": true
+    },
+    {
+      "yaw": 270,
+      "C_source": {
+        "IoU": 0.6523891021786392,
+        "symmetric_contour_px": 6.497267298445186,
+        "source_pixels": 19477,
+        "model_pixels": 16246
+      },
+      "D_source": {
+        "IoU": 0.6524816133956243,
+        "symmetric_contour_px": 6.517379419990339,
+        "source_pixels": 19477,
+        "model_pixels": 16248
+      },
+      "D_vs_C": {
+        "IoU": 0.9915420446187792,
+        "symmetric_contour_px": 0.14181965075012115,
+        "source_pixels": 16246,
+        "model_pixels": 16248
+      },
+      "D_vs_C_gate": true,
+      "D_source_gate": true
+    },
+    {
+      "yaw": 180,
+      "C_source": {
+        "IoU": 0.8157656297191181,
+        "symmetric_contour_px": 5.5840900583645725,
+        "source_pixels": 30785,
+        "model_pixels": 29335
+      },
+      "D_source": {
+        "IoU": 0.8149705126266444,
+        "symmetric_contour_px": 5.5997140795043805,
+        "source_pixels": 30785,
+        "model_pixels": 29227
+      },
+      "D_vs_C": {
+        "IoU": 0.9940751838736039,
+        "symmetric_contour_px": 0.1205015119961565,
+        "source_pixels": 29335,
+        "model_pixels": 29227
+      },
+      "D_vs_C_gate": true,
+      "D_source_gate": true
+    }
+  ],
+  "mean": {
+    "C_source": {
+      "IoU": 0.7686375544057665,
+      "symmetric_contour_px": 5.845654543638885
+    },
+    "D_source": {
+      "IoU": 0.7676188579102048,
+      "symmetric_contour_px": 5.879948895628209
+    },
+    "D_vs_C": {
+      "IoU": 0.9927193738534789,
+      "symmetric_contour_px": 0.1405790379359458
+    }
+  },
+  "gates": {
+    "all_same_camera_IoU_ge_.98": true,
+    "all_source_IoU_noninferior_within_.01": true,
+    "mean_same_camera_symmetric_contour_le_1.5px": true
+  },
+  "scope": "Fixed historical source panel alignment and exact common model cameras. Silhouettes from filled rendered clay masks, not true 3D or independent blind data. No source or candidate registration changes."
+}

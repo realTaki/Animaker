@@ -280,3 +280,8 @@ html[lang=zh-CN] .hero h1{font-size:clamp(43px,4.7vw,75px);letter-spacing:-.05em
  .experiment-details[open] .experiment-field dt{font-size:12px}
  .experiment-details[open] .experiment-field dd{margin-top:4px;font-size:13px}
 }
+
+/* Real practice views include a paired density comparison. Let that larger
+   view roster use the full control row and wrap rather than clip on phones. */
+.role-card[data-stage="fresh-rebuild"] .role-controls .toggle{grid-column:1/-1;justify-self:center;flex-wrap:wrap;justify-content:center}
+.role-card[data-stage="fresh-rebuild"] .role-controls .toggle button{min-width:0}

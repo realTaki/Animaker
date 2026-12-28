@@ -1,0 +1,14 @@
+2026-12-28T20:36:07Z
+collapse 300 faces 12618 elapsed 0.687752831960097
+collapse 600 faces 12018 elapsed 1.303813142934814
+collapse 900 faces 11418 elapsed 1.8130723719950765
+collapse 1200 faces 10818 elapsed 2.2582564170006663
+collapse 1500 faces 10218 elapsed 2.67313807294704
+head 13218 -> 9808 locked 4709 {'reachedBudget': False, 'actualT': 9808, 'collapses': 1705, 'rejectionCounts': {'stale': 36609, 'fallbackRequeued': 12, 'normalAreaReject': 3, 'linkReject': 2}, 'wallSeconds': 2.9178536259569228, 'maxHeapRemaining': 0}
+Traceback (most recent call last):
+  File "optimize.py", line 162, in <module>
+    vset={a['bufferView'] for a in access}|{im['bufferView'] for im in j.get('images',[])};vmap={v:k for k,v in enumerate(sorted(vset))}
+                                            ~~^^^^^^^^^^^^^^
+KeyError: 'bufferView'
+Command exited with non-zero status 1
+elapsed 4.12 sec rss 72700 KiB

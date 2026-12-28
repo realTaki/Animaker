@@ -1,0 +1,227 @@
+{
+  "baselineSha": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
+  "candidateSha": "9fecd9c7c5fb733c726370de39d6d2bf9f48c9fae9d824a5dae25f55b04bb4e8",
+  "scope": "independent raw GLB buffers, native SciPy sampled world readback on protected modules; 9 new and 2 lost rest pair predicates independently exhaustively checked, not full pose/all-pair contact sweep. Actual stock PNG source/mask scores exact; personally viewed actual comparison and detail/wire. No rerender/refit.",
+  "99_meshes": 99,
+  "changed": 70,
+  "unchanged": 29,
+  "actualT": [
+    43754,
+    30312
+  ],
+  "actualV": [
+    22610,
+    15889
+  ],
+  "protectedP_I_N_UV_JW_all29Exact": true,
+  "actualNodesRigAndClipImageMaterialExact": true,
+  "all33HairGuidePositionWidthMaterialProfilesExact": true,
+  "stationSupport": {
+    "leg R": {
+      "exact_P_UV_rows": 146,
+      "candidate_rows": 146
+    },
+    "leg L": {
+      "exact_P_UV_rows": 146,
+      "candidate_rows": 146
+    },
+    "boot R": {
+      "exact_P_UV_rows": 182,
+      "candidate_rows": 182
+    },
+    "boot L": {
+      "exact_P_UV_rows": 182,
+      "candidate_rows": 182
+    },
+    "coat sleeve R": {
+      "source_common_centers": 7,
+      "source_max_delta_m": 4.440892098500626e-16,
+      "ordinary_raw_common_center_max_delta_m": 1.3245476715439963e-08
+    },
+    "coat sleeve L": {
+      "source_common_centers": 7,
+      "source_max_delta_m": 4.440892098500626e-16,
+      "ordinary_raw_common_center_max_delta_m": 1.0407160244696456e-08
+    }
+  },
+  "all99WeldedIncidenceMatch": true,
+  "joinedNeck": {
+    "openEdges": 96,
+    "overSharedEdges": 0,
+    "wronglyTurnedEdges": 0
+  },
+  "pose": [
+    {
+      "time_s": 0,
+      "protected_world_delta_m": 0.0,
+      "actual_candidate_max_change_m": 0.0
+    },
+    {
+      "time_s": 1,
+      "protected_world_delta_m": 0.0,
+      "actual_candidate_max_change_m": 0.03670598512823672
+    },
+    {
+      "time_s": 3,
+      "protected_world_delta_m": 0.0,
+      "actual_candidate_max_change_m": 0.03670598512823671
+    },
+    {
+      "time_s": 4,
+      "protected_world_delta_m": 0.0,
+      "actual_candidate_max_change_m": 6.938893903907228e-18
+    }
+  ],
+  "wholeRestCounts": [
+    11475,
+    9473
+  ],
+  "namedPairCounts": [
+    182,
+    189
+  ],
+  "newLostRestPairIndependent": [
+    {
+      "pair": "boot cuff tie L1/0 | folded boot cuff L/0",
+      "C": 5,
+      "D": 0
+    },
+    {
+      "pair": "crown underlap leaf 2/0 | head/0",
+      "C": 0,
+      "D": 46
+    },
+    {
+      "pair": "crown underlap leaf 3/0 | head/0",
+      "C": 0,
+      "D": 36
+    },
+    {
+      "pair": "crown underlap leaf 4/0 | head/0",
+      "C": 0,
+      "D": 52
+    },
+    {
+      "pair": "crown underlap leaf 4/0 | rear flow 5/0",
+      "C": 0,
+      "D": 6
+    },
+    {
+      "pair": "crown underlap leaf 5/0 | head/0",
+      "C": 0,
+      "D": 92
+    },
+    {
+      "pair": "crown underlap leaf 6/0 | head/0",
+      "C": 0,
+      "D": 54
+    },
+    {
+      "pair": "crown underlap leaf 6/0 | rear flow 3/0",
+      "C": 0,
+      "D": 6
+    },
+    {
+      "pair": "crown underlap leaf 7/0 | head/0",
+      "C": 0,
+      "D": 68
+    },
+    {
+      "pair": "crown underlap leaf 8/0 | head/0",
+      "C": 0,
+      "D": 50
+    },
+    {
+      "pair": "shorts L/0 | shorts R/0",
+      "C": 14,
+      "D": 0
+    }
+  ],
+  "allFourSourceAndSameCameraMetricsExact": [
+    {
+      "yaw": 0,
+      "C_source": {
+        "IoU": 0.8180518319928508,
+        "symmetric_contour_px": 5.751978708539784,
+        "source_pixels": 31698,
+        "model_pixels": 29334
+      },
+      "D_source": {
+        "IoU": 0.8163009778201765,
+        "symmetric_contour_px": 5.785328338997705,
+        "source_pixels": 31698,
+        "model_pixels": 29228
+      },
+      "D_vs_C": {
+        "IoU": 0.9944147396383204,
+        "symmetric_contour_px": 0.11392394692464637,
+        "source_pixels": 29334,
+        "model_pixels": 29228
+      }
+    },
+    {
+      "yaw": 315,
+      "C_source": {
+        "IoU": 0.788343653732458,
+        "symmetric_contour_px": 5.549282109205997,
+        "source_pixels": 29793,
+        "model_pixels": 27679
+      },
+      "D_source": {
+        "IoU": 0.7867223277983738,
+        "symmetric_contour_px": 5.617373744020407,
+        "source_pixels": 29793,
+        "model_pixels": 27559
+      },
+      "D_vs_C": {
+        "IoU": 0.990845527283212,
+        "symmetric_contour_px": 0.18607104207285924,
+        "source_pixels": 27679,
+        "model_pixels": 27559
+      }
+    },
+    {
+      "yaw": 270,
+      "C_source": {
+        "IoU": 0.6523891021786392,
+        "symmetric_contour_px": 6.497267298445186,
+        "source_pixels": 19477,
+        "model_pixels": 16246
+      },
+      "D_source": {
+        "IoU": 0.6524816133956243,
+        "symmetric_contour_px": 6.517379419990339,
+        "source_pixels": 19477,
+        "model_pixels": 16248
+      },
+      "D_vs_C": {
+        "IoU": 0.9915420446187792,
+        "symmetric_contour_px": 0.14181965075012115,
+        "source_pixels": 16246,
+        "model_pixels": 16248
+      }
+    },
+    {
+      "yaw": 180,
+      "C_source": {
+        "IoU": 0.8157656297191181,
+        "symmetric_contour_px": 5.5840900583645725,
+        "source_pixels": 30785,
+        "model_pixels": 29335
+      },
+      "D_source": {
+        "IoU": 0.8149705126266444,
+        "symmetric_contour_px": 5.5997140795043805,
+        "source_pixels": 30785,
+        "model_pixels": 29227
+      },
+      "D_vs_C": {
+        "IoU": 0.9940751838736039,
+        "symmetric_contour_px": 0.1205015119961565,
+        "source_pixels": 29335,
+        "model_pixels": 29227
+      }
+    }
+  ],
+  "negativeGate": "New 9 named actual rest contact pairs, regardless of total count drop or visually near-equivalent silhouette. Original and D art not accepted."
+}

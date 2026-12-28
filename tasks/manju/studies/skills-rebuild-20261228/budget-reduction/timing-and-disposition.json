@@ -1,0 +1,88 @@
+{
+  "classification": "single actual role checkpoint, visual/silhouette/pose preservation passes, contact nonregression fails, no production promotion",
+  "sourceSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+  "sourceOriginalManifestSHA256": "dd6102d866433b12f9f092788d904310c60f0070a157b422648173e1bbaf21d6",
+  "candidateSHA256": "b38e7e42f39ff33cd575820591a2496b36ca117215118b37b44001ec055ca354",
+  "protocolSHA256": "7a9528b41e4932b36aaf5ba9dabd9c195bde08cf7001774b14a7e4fda6d6248f",
+  "startedUTC": "2026-12-28T20:33:24Z",
+  "candidateFirstValidUTC": "2026-12-28T20:36:24Z",
+  "finalMeasuredUTC": "2026-12-28T20:43:46Z",
+  "elapsedInclusiveSec": 622,
+  "documentationSealUTC": "2026-12-28T20:44:10.827773+00:00",
+  "toolElapsedSec": {
+    "preexportFailed": 4.12,
+    "reduceExport": 4.04,
+    "neutralQA": 24.16,
+    "staticPoseRaster": 28.21,
+    "wireProofFailure": 2.06,
+    "wireProof": 3.4,
+    "joinedContactIdentityAndPose": 205.9
+  },
+  "note": "Initial direct per-part contact identity route was interrupted (no reported result) and replaced by same exact joined-category owner mapping; both source and candidate geometry never changed. Overlapping wall times not additive. Actual user roles running concurrently on PHX. No queue measurement.",
+  "gate": {
+    "staticMask": true,
+    "depth": true,
+    "source": true,
+    "poseMask": true,
+    "neutralTopology": true,
+    "newContactIdentity": false
+  },
+  "overallPass": false,
+  "summary": {
+    "static": {
+      "meanIoU": 0.9965998936914828,
+      "worstIoU": 0.9922668548807807,
+      "meanDepthMAEMm": 0.7938804003346207,
+      "worstDepthP95Mm": 3.8632292094041394,
+      "meanDepthP95Mm": 2.3638445280880163
+    },
+    "pose": {
+      "meanIoU": 0.9929614002121117,
+      "worstIoU": 0.9924168079222053,
+      "meanDepthMAEMm": 0.9642307273449359,
+      "worstDepthP95Mm": 2.572320026829131,
+      "meanDepthP95Mm": 2.542940368171366
+    },
+    "domains": {
+      "full": {
+        "meanIoU": 0.9953232730425787,
+        "worstIoU": 0.9922668548807807,
+        "meanDepthMAEMm": 1.0681839772378605,
+        "worstDepthP95Mm": 3.544329449277512,
+        "meanDepthP95Mm": 2.9486874198590693,
+        "meanSourceIoUBefore": 0.7374254591680894,
+        "meanSourceIoUAfter": 0.7355489200444021,
+        "worstSourceIoUChange": -0.0049056857445611834,
+        "sourceMeanEdgeBefore": 6.989389396064137,
+        "sourceMeanEdgeAfter": 7.036734669058789
+      },
+      "bare": {
+        "meanIoU": 0.9982426249938835,
+        "worstIoU": 0.9978896749753507,
+        "meanDepthMAEMm": 0.26260494799798634,
+        "worstDepthP95Mm": 1.3946645003599778,
+        "meanDepthP95Mm": 1.1603978724305632,
+        "meanSourceIoUBefore": 0.9751464929945489,
+        "meanSourceIoUAfter": 0.9744016044491698,
+        "worstSourceIoUChange": -0.0018710730378626028,
+        "sourceMeanEdgeBefore": 1.5436753144687938,
+        "sourceMeanEdgeAfter": 1.5840928248950912
+      },
+      "bust": {
+        "meanIoU": 0.9959599944875862,
+        "worstIoU": 0.9943774111466798,
+        "meanDepthMAEMm": 1.1393981844907886,
+        "worstDepthP95Mm": 3.8632292094041394,
+        "meanDepthP95Mm": 3.183022734583993
+      }
+    }
+  },
+  "sourcePartsBefore": 41,
+  "sourcePartsAfter": 42,
+  "newPartIdentity": {
+    "hair.inner-pink.01/0|hair.rear.03/0": 16
+  },
+  "candidateNeutralQAHash": "cc3118a59137df2153d5db6be9cbd9497b62d7d553229ac480120329a35ebd02",
+  "candidateContactHash": "6a38f7a477291e983b9b78f05acf173a22ad23c9f1cf6dffa5205d1910022398",
+  "candidateEvaluationHash": "6badee17eeb05242dc28fe4d9319d8efcffae33bc4f26be41df2f40692486269"
+}

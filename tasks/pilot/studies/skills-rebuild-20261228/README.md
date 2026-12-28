@@ -32,3 +32,11 @@ See `experiment.ipynb` for the actual build-time receipt, actual native-render c
 ## Canonical WIP archive
 
 Canonical study includes exactly one final `candidate.glb`, the original actual comparison and detail images, original executed reader and independent QA. The prior/full raw stock atlases remain external by exact digest; regenerate them with the original renderer and the same prior GLB SHA. `capture.sh` now uses an explicit `BROWSER_WORK_DIR` and the local exact CDP helper; input hash paths are relative to repository root (verify from that root). [Independent actual peer review](independent-qa.json), [original handoff and archive lineage](archive-lineage.json), [single current workflow reader](experiment.ipynb). The real candidate remains a research/practice WIP and does not replace any production role.
+
+
+## One budget-reduction follow-up (rejected)
+
+Head, hair, hands and garment density dropped. The 25k soft goal was missed by 646 triangles; actual +90° silhouette IoU .961734 < .97, one genuinely new lock pair at rest and all four held native states, visible skin leak through the black collar (torso/top 197→289 strict pairs). Retained native vertex rows/joints/UV/clip samples exact. Actual optimizer 4.823 s, inclusive launch-to-board 2m08s. The torso/top diagnostic followed the actual visible leak, rather than being a preregistered contact family.
+
+See the appended [single current practice reader](experiment.ipynb), [independent peer receipt](budget-reduction/independent-qa.json) and [actual same-camera comparison](budget-reduction/budget-comparison.jpg). Prior source and original WIP GLB unchanged. The rejected candidate and full raw captures remain external by exact hashes in [archive lineage](budget-reduction/archive-lineage.json).
+For replay, set PILOT_BASELINE to the verified original work directory (original archived GLB plus regenerated captures) and ANIMAKE_REPO to the canonical root; path-only evaluator adapters accept these explicit values.

@@ -51,3 +51,10 @@ A subsequent meaningful pass should start from source-traced paired rails with s
 ## Canonical WIP archive
 
 Canonical study includes exactly one final `output/willow-rebuilt.glb`; exact original raw stock atlas remains external by SHA, actual registered source/old/new and full clay/wire boards retained. Materialize the exact shared `base/` Git tree at the locked source commit only into an isolated replay directory; never duplicate it into this role study. Reproduction uses external previous GLB of the given SHA in the renderer environment. [Independent actual peer review](independent-qa.json), [original handoff and archive lineage](archive-lineage.json), [single current workflow reader](experiment.ipynb). The real candidate remains a research/practice WIP and does not replace any production role.
+
+
+## One budget-reduction follow-up (rejected)
+
+Entire head and actual rig preserved, all 33 hair guide controls unchanged except density. All four silhouettes pass (minimum .99085); raw strict witnesses 11,475→9,473, yet nine new actual named pair identities (two lost; net +7), including seven crown underlaps against head and two hair–hair, fail nonregression. Actual author generation .45 s and inclusive start-to-reviewed-board 276.9 s. Peer verifies new/lost contacts with alternate predicate, all four visual rows and sampled protected native positions; not swept collision certification or exhaustive rerun of every rest pair.
+
+See the appended [single current practice reader](experiment.ipynb), [independent peer receipt](budget-reduction/independent-qa.json) and [actual same-camera comparison](budget-reduction/output/budget-comparison.jpg). Prior source and original WIP GLB unchanged. The rejected candidate and full raw captures remain external by exact hashes in [archive lineage](budget-reduction/archive-lineage.json).

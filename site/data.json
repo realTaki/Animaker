@@ -422,8 +422,8 @@
             "zh": "全新完整模型：首次原生图 12分27秒，最终细节图 20分25秒。"
           },
           "detail": {
-            "en": "Actual source and native color from fixed registered comparison. Prior complete model 311,272T; new 34,752T, 29 joints. Side silhouette regresses and layer contacts remain; art rejected. Prior/new same-camera proof in notebook.",
-            "zh": "实际参考与原生颜色，固定配准对比。此前完整模型311,272面；新34,752面、29关节。侧面轮廓退步且层间穿插未解，美术未通过。旧/新同相机证据见Notebook。"
+            "en": "Actual source and native color from fixed registered comparison. Prior complete model 311,272T; new 34,752T, 29 joints. Side silhouette regresses and layer contacts remain; art rejected. Prior/new same-camera proof in notebook. Budget arm 25,646T (−26.2%) rejected: side IoU .962 < .97, new hair contact and visible collar penetration.",
+            "zh": "实际参考与原生颜色，固定配准对比。此前完整模型311,272面；新34,752面、29关节。侧面轮廓退步且层间穿插未解，美术未通过。旧/新同相机证据见Notebook。 压面方案25,646面（−26.2%）未通过：侧面IoU .962 < .97、新发片穿插、领口漏肤。"
           },
           "evidencePath": "tasks/pilot/studies/skills-rebuild-20261228/experiment.ipynb",
           "evidenceLabel": {
@@ -501,7 +501,41 @@
                 "derivedSHA256": "401836de69a727da3f348eceb653fc9a2d966391fe1edba1eb5dd10dbbf8e12c",
                 "sourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80"
               }
-            ]
+            ],
+            "budgetComparison": {
+              "baselineSHA256": "c1e4d944c5a9e8969121a896afcc5c62928c7e484e9e11369da47f595428643f",
+              "rejectedSHA256": "421c2c33c3c69c4a73779f42b8c65b41481ef0f539744ff08270828c4de04412",
+              "authorHandoffSHA256": "825335cb0b42feb55739d4f015ad12f334e985137a5cee92c5b18e8e769ff1b5",
+              "peerQASHA256": "d2179882c4f122e6c9553dce7ffab0f0abb9d7aae8ffdbd165a70889e9f736db",
+              "camera": "Same actual +90°",
+              "originalT": 34752,
+              "reducedT": 25646,
+              "accepted": false,
+              "cropReceipts": [
+                {
+                  "path": "site/assets/pilot-budget-original.webp",
+                  "cropBox": [
+                    699,
+                    111,
+                    861,
+                    328
+                  ],
+                  "sourceBoardSHA256": "afef12e52973301e90d0ef9fd542cac12d355a464e360ae866ab87f36c594883",
+                  "derivedSHA256": "8035b43735ac891ea50164085ee01a3c19dee19bb63f41357e8fa42fc13cb9f1"
+                },
+                {
+                  "path": "site/assets/pilot-budget-rejected.webp",
+                  "cropBox": [
+                    866,
+                    111,
+                    1028,
+                    328
+                  ],
+                  "sourceBoardSHA256": "afef12e52973301e90d0ef9fd542cac12d355a464e360ae866ab87f36c594883",
+                  "derivedSHA256": "548147774efdc992bbf754ec94160f10e0da6141534e65de5407e6dde8c79dc8"
+                }
+              ]
+            }
           },
           "views": [
             {
@@ -553,6 +587,23 @@
               "renderLabel": {
                 "en": "New actual WIP (stock GLTFLoader)",
                 "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "budget",
+              "label": {
+                "en": "Budget pair",
+                "zh": "压面对比"
+              },
+              "reference": "assets/pilot-budget-original.webp",
+              "render": "assets/pilot-budget-rejected.webp",
+              "referenceLabel": {
+                "en": "Original WIP · 34,752T",
+                "zh": "原WIP · 34,752面"
+              },
+              "renderLabel": {
+                "en": "Rejected reduction · 25,646T",
+                "zh": "未通过压面 · 25,646面"
               }
             }
           ]
@@ -1014,8 +1065,8 @@
             "zh": "全新完整模型：首个完整GLB 6分55秒，最终证据 18分45秒。"
           },
           "detail": {
-            "en": "Actual source and genuine native CPU indexed raster (not stock PBR). New 43,002T, 85 parts, three sampled native clips; contacts and art reject. Previous role is a bust only, compared separately in notebook.",
-            "zh": "实际参考与真实原生CPU索引光栅（非标准PBR）。新43,002面、85部件、三原生动作采样；穿插及美术未验收。此前仅有半身角色，Notebook另行对比。"
+            "en": "Actual source and genuine native CPU indexed raster (not stock PBR). New 43,002T, 85 parts, three sampled native clips; contacts and art reject. Previous role is a bust only, compared separately in notebook. Budget arm 25,088T (−41.7%) rejected despite near-identical silhouettes: one new hair pair at all 15 sampled poses.",
+            "zh": "实际参考与真实原生CPU索引光栅（非标准PBR）。新43,002面、85部件、三原生动作采样；穿插及美术未验收。此前仅有半身角色，Notebook另行对比。 压面方案25,088面（−41.7%）轮廓几乎一致，但15个原生动作采样均出现一组新增发片穿插，未通过。"
           },
           "evidencePath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb",
           "evidenceLabel": {
@@ -1093,7 +1144,41 @@
                 "derivedSHA256": "91baa0fd3bc4395b00c3e1d9d31f47189d73b2897c695c0fa9cbb4a69977edc5",
                 "sourceBoardSHA256": "66dbccc814822910579e70b6eae1f212617bae45db9565a3556e786c17eb88b7"
               }
-            ]
+            ],
+            "budgetComparison": {
+              "baselineSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+              "rejectedSHA256": "b38e7e42f39ff33cd575820591a2496b36ca117215118b37b44001ec055ca354",
+              "authorHandoffSHA256": "ddcb6eed5bdf3248f37465983d6c136e07f3b66785db6c4c586cf325ce4dc2da",
+              "peerQASHA256": "a9ea13ddc6b98704fab4edff0ee0a7cebb8a3341b51be6b6d11e3ed1b5cdb89f",
+              "camera": "Same actual +45°",
+              "originalT": 43002,
+              "reducedT": 25088,
+              "accepted": false,
+              "cropReceipts": [
+                {
+                  "path": "site/assets/manju-budget-original.webp",
+                  "cropBox": [
+                    339,
+                    450,
+                    561,
+                    825
+                  ],
+                  "sourceBoardSHA256": "ddfff4847721d1745f74eb5ee15c79b6e3d576ae6235eea9d2ced71b5b78c3db",
+                  "derivedSHA256": "cb4a7a01b488d882da762cb7e545cd4d4af61937742e91a2d9adbee2610ee5c1"
+                },
+                {
+                  "path": "site/assets/manju-budget-rejected.webp",
+                  "cropBox": [
+                    339,
+                    845,
+                    561,
+                    1220
+                  ],
+                  "sourceBoardSHA256": "ddfff4847721d1745f74eb5ee15c79b6e3d576ae6235eea9d2ced71b5b78c3db",
+                  "derivedSHA256": "53c85f8e3e3dc816f9dce11521e11cd9e8d32dbd6b8223e3b72b50b47e16ead8"
+                }
+              ]
+            }
           },
           "views": [
             {
@@ -1145,6 +1230,23 @@
               "renderLabel": {
                 "en": "New actual WIP (native CPU raster)",
                 "zh": "新实际WIP（原生CPU光栅）"
+              }
+            },
+            {
+              "id": "budget",
+              "label": {
+                "en": "Budget pair",
+                "zh": "压面对比"
+              },
+              "reference": "assets/manju-budget-original.webp",
+              "render": "assets/manju-budget-rejected.webp",
+              "referenceLabel": {
+                "en": "Original WIP · 43,002T",
+                "zh": "原WIP · 43,002面"
+              },
+              "renderLabel": {
+                "en": "Rejected reduction · 25,088T",
+                "zh": "未通过压面 · 25,088面"
               }
             }
           ]
@@ -1345,8 +1447,8 @@
             "zh": "全新完整模型：首个可重载GLB 7分10秒，最终对比图 14分31秒。"
           },
           "detail": {
-            "en": "Actual registered four-view source and ordinary native GLTFLoader color. Prior complete 326,632T; new 43,754T, 19 joints, 33 locks. All primitive self checks pass, assembled contacts and art reject.",
-            "zh": "实际配准四视角参考与普通GLTFLoader原生颜色。此前完整326,632面；新43,754面、19关节、33发束。单片自交检查通过，整角色穿插及美术未验收。"
+            "en": "Actual registered four-view source and ordinary native GLTFLoader color. Prior complete 326,632T; new 43,754T, 19 joints, 33 locks. All primitive self checks pass, assembled contacts and art reject. Budget arm 30,312T (−30.7%) rejected: silhouettes preserved but nine new named contacts (two gone).",
+            "zh": "实际配准四视角参考与普通GLTFLoader原生颜色。此前完整326,632面；新43,754面、19关节、33发束。单片自交检查通过，整角色穿插及美术未验收。 压面方案30,312面（−30.7%）轮廓保持，但新增9组命名穿插、消失2组，未通过。"
           },
           "evidencePath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb",
           "evidenceLabel": {
@@ -1446,7 +1548,41 @@
                 "derivedSHA256": "cb8ce9d99d041b103d1b56a96ec8be085db47cb244ff7f0ec66458274904dc15",
                 "sourceBoardSHA256": "6e72b1698e348d862016c36abd65886ba4195a05d85c4794cf876bb5d75d38db"
               }
-            ]
+            ],
+            "budgetComparison": {
+              "baselineSHA256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
+              "rejectedSHA256": "9fecd9c7c5fb733c726370de39d6d2bf9f48c9fae9d824a5dae25f55b04bb4e8",
+              "authorHandoffSHA256": "fc04914795c1a2abb44d10f9243f081866b11242813f095296bee934ceec3110",
+              "peerQASHA256": "3cadeac9b9a565b2266485a1373d27ee02f444e5e43ec79a5f998b16f53f22af",
+              "camera": "Same actual front",
+              "originalT": 43754,
+              "reducedT": 30312,
+              "accepted": false,
+              "cropReceipts": [
+                {
+                  "path": "site/assets/willow-budget-original.webp",
+                  "cropBox": [
+                    0,
+                    395,
+                    180,
+                    695
+                  ],
+                  "sourceBoardSHA256": "d12821d24b91c4fb580d1405c8891fda6dfde0c466b92f1810d3fd25bce99ab5",
+                  "derivedSHA256": "fb8e17a2b54d6a61237ee529c343184031ed08ec630fee0828609b18d63a54c4"
+                },
+                {
+                  "path": "site/assets/willow-budget-rejected.webp",
+                  "cropBox": [
+                    0,
+                    714,
+                    180,
+                    1014
+                  ],
+                  "sourceBoardSHA256": "d12821d24b91c4fb580d1405c8891fda6dfde0c466b92f1810d3fd25bce99ab5",
+                  "derivedSHA256": "06e4a105d85e048ee565c1b8b1f357bdb6c1493bcb0c2cd9ec6bc0edb45478ff"
+                }
+              ]
+            }
           },
           "views": [
             {
@@ -1515,6 +1651,23 @@
               "renderLabel": {
                 "en": "New actual WIP (stock GLTFLoader)",
                 "zh": "新实际WIP（标准GLTFLoader）"
+              }
+            },
+            {
+              "id": "budget",
+              "label": {
+                "en": "Budget pair",
+                "zh": "压面对比"
+              },
+              "reference": "assets/willow-budget-original.webp",
+              "render": "assets/willow-budget-rejected.webp",
+              "referenceLabel": {
+                "en": "Original WIP · 43,754T",
+                "zh": "原WIP · 43,754面"
+              },
+              "renderLabel": {
+                "en": "Rejected reduction · 30,312T",
+                "zh": "未通过压面 · 30,312面"
               }
             }
           ]

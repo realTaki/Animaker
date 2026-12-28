@@ -1,0 +1,132 @@
+{
+  "sameCameraBody": [
+    {
+      "yaw": 0,
+      "sameCameraBaselineIoU": 0.9888179547166819
+    },
+    {
+      "yaw": 45,
+      "sameCameraBaselineIoU": 0.986561053755785
+    },
+    {
+      "yaw": 90,
+      "sameCameraBaselineIoU": 0.9617343227120617
+    },
+    {
+      "yaw": 180,
+      "sameCameraBaselineIoU": 0.9874097755512343
+    }
+  ],
+  "sourceNominal": [
+    {
+      "yaw": 0,
+      "baseline": 0.7575625330178928,
+      "compressed": 0.7530067738813879
+    },
+    {
+      "yaw": 90,
+      "baseline": 0.7278644234311679,
+      "compressed": 0.7510752467947405
+    },
+    {
+      "yaw": 180,
+      "baseline": 0.8964613368283093,
+      "compressed": 0.8969573472884731
+    }
+  ],
+  "semanticT": {
+    "head": [
+      6788,
+      4218
+    ],
+    "eyes": [
+      2352,
+      2352
+    ],
+    "oral": [
+      216,
+      216
+    ],
+    "hair": [
+      6624,
+      4496
+    ],
+    "body": [
+      2368,
+      2190
+    ],
+    "garment": [
+      5340,
+      3726
+    ],
+    "detail": [
+      2808,
+      2808
+    ],
+    "hand": [
+      8256,
+      5640
+    ]
+  },
+  "newNamedPairs": {
+    "rest": [
+      [
+        "Rear crown lock 01",
+        "Temple curtain +1 1"
+      ]
+    ],
+    "poses": [
+      {
+        "clip": "Idle_Look",
+        "t": 1,
+        "pairs": [
+          [
+            "Rear crown lock 01",
+            "Temple curtain +1 1"
+          ]
+        ]
+      },
+      {
+        "clip": "Idle_Look",
+        "t": 3,
+        "pairs": [
+          [
+            "Rear crown lock 01",
+            "Temple curtain +1 1"
+          ]
+        ]
+      },
+      {
+        "clip": "Walk_Loop",
+        "t": 0.30000001192092896,
+        "pairs": [
+          [
+            "Rear crown lock 01",
+            "Temple curtain +1 1"
+          ]
+        ]
+      },
+      {
+        "clip": "Walk_Loop",
+        "t": 0.9000000357627869,
+        "pairs": [
+          [
+            "Rear crown lock 01",
+            "Temple curtain +1 1"
+          ]
+        ]
+      }
+    ]
+  },
+  "gate": {
+    "softTarget25k": false,
+    "sameCameraMinIoU": false,
+    "sourceMeanNoninferior": true,
+    "noNewNamedContacts": false,
+    "noIndividualSelf": true,
+    "noExpectedClosureLoss": true,
+    "visualNoNewMaterialOrShapeDefects": false
+  },
+  "diagnostic": "Actual collar skin penetration visible and actual torso/top strict pair count rises 197\u2192289; no further optimization.",
+  "decision": "REJECT"
+}

@@ -100,3 +100,10 @@ Browser limitation: native snap Chromium reported unavailable application-proces
 ## Canonical WIP archive
 
 Canonical study includes exactly one final `manju-rebuild.glb`, exact source and measurements plus small registered binary analysis masks and final visual boards. The previous bust is external only (not a full-body baseline). Original machine path fields were adapted to explicit replay roots: `notes.film` must resolve to the actual repo input; `MANJU_MARKER_BASELINE` is now required. Earlier model outputs and early review previews remain external with original digests in the lineage rather than duplicate GLBs/images. [Independent actual peer review](independent-qa.json), [original handoff and archive lineage](archive-lineage.json), [single current workflow reader](experiment.ipynb). The real candidate remains a research/practice WIP and does not replace any production role.
+
+
+## One budget-reduction follow-up (rejected)
+
+Hair 18,588→6,596T; broad head/cloth reduced while 8,353 protected ordered head triangles and selected native attributes exact. Actual 19-view IoU mean .99660/min .99227 and 15 held pose masks pass; new rear.03 × inner-pink.01 identity 0→16 strict witnesses at all 15 native states fails physical nonregression. Optimize/export 4.04 s, inclusive 10m22s including failed GLB bookkeeping recovery and contact audits. Independent exact selected motion, two actual raster masks, and alternate strict predicates; not exhaustive independent negative-pair replay.
+
+See the appended [single current practice reader](experiment.ipynb), [independent peer receipt](budget-reduction/independent-qa.json) and [actual same-camera comparison](budget-reduction/comparison-compact.jpg). Prior source and original WIP GLB unchanged. The rejected candidate and full raw captures remain external by exact hashes in [archive lineage](budget-reduction/archive-lineage.json).
