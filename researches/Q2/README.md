@@ -9,6 +9,6 @@
 - [e1](e1/experiment.ipynb): visual hull and semantic-chart baseline (mixed; whole hull insufficient for clean head topology).
 - [e2](e2/experiment.ipynb): independent thin EyeStar plane and curved eyelid crease (completed positive).
 - [e3](e3/experiment.ipynb): iris-base outline, interior marker, and multi-axis domain ablations (negative for full rear coverage).
-- [e4](e4/README.md): fixed-camera identifiability mechanism note (archived synthetic check).
+- [e4](e4/README.md): fixed-camera identifiability (active; actual head-surface follow-up queued).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
