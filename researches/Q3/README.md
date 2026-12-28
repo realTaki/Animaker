@@ -6,7 +6,7 @@
 
 **Metrics.** Held contour IoU, interior hole false-fill, 3D symmetric surface distance (RMS/H), depth MAE, topology/triangle count, strict self- and cross-layer crossings, and runtime.
 
-- [e1](e1/experiment.ipynb): side-lock row inversion (positive); bifurcation negative; independent Keqing curled-tail, smooth distal-ribbon, known-light normal, and lower-cluster correspondence, prospective visible marker selection and targeted +2 view acquisition, two-pendant middle-section, and richer section follow-ups. Current notebook combines twelve actual stages.
-- [e2](e2/README.md): single-valued radial cap/fringe disk (negative: fills `99.99%` of held face-window holes).
+- [e1](e1/experiment.ipynb): side-lock row inversion (positive); bifurcation negative; independent Keqing curled-tail, smooth distal-ribbon, known-light normal, and lower-cluster correspondence, prospective visible marker selection and targeted +2 view acquisition, two-pendant middle-section, and richer section follow-ups. Current notebook combines twelve Keqing/Ayaka stages plus the original actual Lumine side-lock/branch studies; shared original-source drivers are maintained.
+- [e2](e2/experiment.ipynb): single-valued radial cap/fringe disk (negative: fills `99.99%` of held face-window holes).
 - [e3](e3/experiment.ipynb): continuous cross-layer clearance diagnosis and exact actual replay on Manju R85 hair meshes; Barbara same-geometry normal transfer (3/6, rejected).
 - [e4](e4/experiment.ipynb): compositional layered editable hair (open-front shell + nape inner lining + residual-driven tapered bangs locks, `<= 1,680 T`, pure CPU, mask-only) — **completed positive**: drops Lumine held hole false-fill `99.99% -> 4.69%` and 3D RMS/H `0.05788 -> 0.03001`, cross-tested on Ningguang (`10000027`) and negative corrected geometry-held AI-sheet comparisons, with actual visual evidence inline.
