@@ -10,3 +10,5 @@
 - [e2](e2/README.md): opposite-view mirror check on eleven real AI sheets, plus a worked sword-side conflict (positive for repeated panels; misses a front-oblique posing as a rear-oblique).
 - [e3](e3/experiment.ipynb): actual Fischl one-vs-two anchor comparison. 3/4 gates; zero contradictions in either arm prevents a positive primary result.
 - [e4](e4/experiment.ipynb): actual Willow video temporal residual. Motion compensation misses the distinction between a known abrupt change and ordinary changing visibility; primary gate fails.
+
+- [e5](e5/README.md): staged flat-color/outline, structural guide, hidden-region completion and semantic part extraction versus one-shot generation (planned).

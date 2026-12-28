@@ -26,6 +26,8 @@ For known-source experiments, retain exact external input identities, original m
 
 Our [Q2/e9 actual Lumine experiment](../researches/Q2/e9/experiment.ipynb) uses a simpler graph least-squares Poisson control with calibrated masks and oracle semantic support, then compares three actual generated normal maps. It measures local visible depth gains and limitations; the published methods above are related approaches, not implementations evaluated in this experiment.
 
+[KYS staged face construction and editable-component methods](yskim-live2d-methods.md) catalog fourteen original source posts/replies and the corresponding Animake control experiments.
+
 [Blender tool compatibility](blender-skills-tooling-review.md) records actual read-only and static export checks on two real reference models, with optional workflow lessons.
 
 See [Q2/e6](../researches/Q2/e6/experiment.ipynb) for inspected same-family VRoid female/male geometry and native expression contracts, contrasted with an independent Godette low-poly character. See [Q3](../researches/Q3/README.md) for actual hair studies and [Q8](../researches/Q8/README.md) for neural-representation literature and adjacent image-to-3D systems. Independent evaluation character projects live under [tasks/](../tasks/README.md); shared reusable code lives in [base/](../base/README.md).
