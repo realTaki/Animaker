@@ -1043,12 +1043,12 @@
             "en": "Fixed vs angle-driven features",
             "zh": "固定与随视角变化特征"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Compare likeness, motion continuity and portability.",
-            "zh": "比较相似度、旋转连续性及可移植性。"
+            "en": "Paint improves eye contour but ghosts; yaw morph improves 24.4%, adds 63 closed-blink crossings. 3/5 rejected.",
+            "zh": "绘制眼部轮廓更贴合但有残影；视角形变改善 24.4%，闭眼新增 63 处穿插。3/5 未通过。"
           },
-          "link": "researches/Q2/e7/README.md"
+          "link": "researches/Q2/e7/experiment.ipynb"
         },
         {
           "id": "e8",
@@ -2251,6 +2251,18 @@
       "caption": {
         "en": "Real Pilot walk retargeted to Willow: closer sole/floor contact, but reach and cyclic correction velocity fail.",
         "zh": "将真实 Pilot 步态重定向至 Willow：鞋底更贴地，可达性与周期速度修正仍未通过。"
+      }
+    },
+    {
+      "id": "q2-angle-eye",
+      "qid": "Q2/e7",
+      "title": {
+        "en": "Fixed eye, projected paint and yaw morph",
+        "zh": "固定眼部、投影绘制与视角形变"
+      },
+      "caption": {
+        "en": "Actual Willow native eye and blink: source-fit proxy gain is distinct from physical closure and portable behavior.",
+        "zh": "真实 Willow 原生眼部与眨眼：源图轮廓改善、真实闭眼和可移植性分别评估。"
       }
     }
   ],
