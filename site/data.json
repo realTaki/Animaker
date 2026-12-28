@@ -943,6 +943,19 @@
             "zh": "Fischl 5/6；Barbara 边界带 6/6 轮廓门槛（仅二维）。"
           },
           "link": "researches/Q1/e4/experiment.ipynb"
+        },
+        {
+          "id": "e5",
+          "title": {
+            "en": "Turntable angles",
+            "zh": "转台角度"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Angles from marks on the face, without the outline: about 1° off on known heads; a bare back stays unknown.",
+            "zh": "由脸上的标记点求角度，不看轮廓：已知头模上约差 1°；光秃的后脑勺仍无法判断。"
+          },
+          "link": "researches/Q1/e5/experiment.ipynb"
         }
       ]
     },
@@ -1534,12 +1547,12 @@
             "en": "Continuous shape smoothing",
             "zh": "连续表面平滑"
           },
-          "status": "active",
+          "status": "mixed",
           "summary": {
-            "en": "Compare smoothing and elevated viewpoints for horizontal bands.",
-            "zh": "比较平滑与俯仰视角对水平条纹的影响。"
+            "en": "One smooth surface about halves the bands on two sample heads (2.28→1.08, 2.55→1.45), 2.26→1.76 on a low-poly cage; tilted views do not help.",
+            "zh": "整头连续曲面让两个样例头的条纹约减半（2.28→1.08、2.55→1.45），低面数头 2.26→1.76；俯仰视角没有帮助。"
           },
-          "link": "researches/Q7/e4/README.md"
+          "link": "researches/Q7/e4/experiment.ipynb"
         },
         {
           "id": "e5",
@@ -1786,12 +1799,12 @@
             "en": "Multiview pigment transfer",
             "zh": "多视图色区迁移"
           },
-          "status": "planned",
+          "status": "mixed",
           "summary": {
-            "en": "Address doubled eye corners and unseen chin color.",
-            "zh": "处理眼角重影与下巴底部缺色。"
+            "en": "One picture per eye removes doubled eye corners on three characters; the flat jaw shade fits them but fails on one of two known heads.",
+            "zh": "每只眼睛只用一张图，三个角色的眼角重影消失；下巴单色阴影适合这三个角色，但在两个已知头模之一上不对。"
           },
-          "link": "researches/Q10/e4/README.md"
+          "link": "researches/Q10/e4/experiment.ipynb"
         },
         {
           "id": "e5",
