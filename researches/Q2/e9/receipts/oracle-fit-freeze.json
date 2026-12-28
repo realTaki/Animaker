@@ -1,0 +1,317 @@
+{
+  "arms": [
+    "A-hull-front",
+    "A-mid-hull",
+    "B-geom-poisson",
+    "C-geom-split",
+    "D-artist-split"
+  ],
+  "input_camera_manifest_sha256": "9733c1253333aff658cd32ffa4f72dd757cc47df3e8c351ab7e4e1c61c10c76d",
+  "config_sha256": "7c08f9735dfe211fd053f09495c26fb5ca6a12f6c5ddfba63a34a2a3b3ad7078",
+  "fit_source_sha256": "5a5b2e85acab46d99166659f67fcc51683c0aeaf63eb446e873c6b61568cfdb6",
+  "rows": [
+    {
+      "camera": {
+        "yaw_deg": 0,
+        "elevation_deg": 0,
+        "R": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "source_mask_pixels": 17353,
+      "valid_hull_pixels": 17353,
+      "interval_elapsed_s": 0.22472434799419716,
+      "arms": {
+        "A-hull-front": {
+          "sha256": "5f54e473d8055594c1e43fcd543d87de0d90d14f7cb7908f39443f9f1944b6ed",
+          "name": "A-hull-front-00.npz",
+          "hull_violation_rate": 0.0,
+          "hull_violation_mean_mm": 0.0,
+          "elapsed_total_s": 0.0068809199874522164
+        },
+        "A-mid-hull": {
+          "sha256": "2b50bac98d063ca77bae33407eb014389ba609eb7dcc0ef2e58603c5943da248",
+          "name": "A-mid-hull-00.npz",
+          "hull_violation_rate": 0.0,
+          "hull_violation_mean_mm": 0.0,
+          "elapsed_total_s": 0.006544599003973417
+        },
+        "B-geom-poisson": {
+          "edges_raw": 34354,
+          "edges_retained": 33546,
+          "grazing_cut": 808,
+          "semantic_cut": 0,
+          "normal_jump_cut": 0,
+          "component_count": 331,
+          "largest_component": 17023,
+          "singletons": 330,
+          "incompatible_gauge_components": 1,
+          "weighted_edge_rms_px": 0.05409296920468325,
+          "pinned_root_max_abs_px": 1.075973897322134e-12,
+          "elapsed_s": 0.15372956100327428,
+          "sha256": "53c4ea1ad8ff8effa867a98d9b095c507a0f46ce054dda980dde8089baf16a1c",
+          "name": "B-geom-poisson-00.npz",
+          "hull_violation_rate": 0.11859620814844696,
+          "hull_violation_mean_mm": 1.3278948864952786,
+          "elapsed_total_s": 0.16287702901172452
+        },
+        "C-geom-split": {
+          "edges_raw": 34354,
+          "edges_retained": 32396,
+          "grazing_cut": 808,
+          "semantic_cut": 907,
+          "normal_jump_cut": 243,
+          "component_count": 406,
+          "largest_component": 6172,
+          "singletons": 367,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.031401016850917465,
+          "pinned_root_max_abs_px": 6.9533517616889e-13,
+          "elapsed_s": 0.10652576600841712,
+          "sha256": "a4c33f783e4ed7c42ac35668cba5e4f05e60cc08c887dbd68d40661b1e7fa0dd",
+          "name": "C-geom-split-00.npz",
+          "hull_violation_rate": 0.05048118480954302,
+          "hull_violation_mean_mm": 0.029777305102498805,
+          "elapsed_total_s": 0.11521786899538711
+        },
+        "D-artist-split": {
+          "edges_raw": 34354,
+          "edges_retained": 32426,
+          "grazing_cut": 850,
+          "semantic_cut": 922,
+          "normal_jump_cut": 156,
+          "component_count": 426,
+          "largest_component": 6187,
+          "singletons": 398,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.030632355898290685,
+          "pinned_root_max_abs_px": 4.594206620096978e-13,
+          "elapsed_s": 0.1063215489994036,
+          "sha256": "bc9a1c5ff86d91605df5122a4d5cf8f3e5ad4f8aabad76120cb275eac461ea98",
+          "name": "D-artist-split-00.npz",
+          "hull_violation_rate": 0.04996254249985593,
+          "hull_violation_mean_mm": 0.02818541573026125,
+          "elapsed_total_s": 0.11495163600193337
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": 45,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.7071067811865476,
+            0.7071067811865475,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.7071067811865475,
+            -0.7071067811865476,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "source_mask_pixels": 16653,
+      "valid_hull_pixels": 16653,
+      "interval_elapsed_s": 0.2024763749941485,
+      "arms": {
+        "A-hull-front": {
+          "sha256": "23e4f85123c99cc70f083c7c82b75d4e1f0e128256a0b4aeeb0ab366a5648df8",
+          "name": "A-hull-front-01.npz",
+          "hull_violation_rate": 0.0,
+          "hull_violation_mean_mm": 0.0,
+          "elapsed_total_s": 0.006727341999066994
+        },
+        "A-mid-hull": {
+          "sha256": "48edc57079647da7603585737887736386a6f196d90426365c33e1dc561c257a",
+          "name": "A-mid-hull-01.npz",
+          "hull_violation_rate": 0.0,
+          "hull_violation_mean_mm": 0.0,
+          "elapsed_total_s": 0.006344559005810879
+        },
+        "B-geom-poisson": {
+          "edges_raw": 32943,
+          "edges_retained": 32620,
+          "grazing_cut": 323,
+          "semantic_cut": 0,
+          "normal_jump_cut": 0,
+          "component_count": 120,
+          "largest_component": 16534,
+          "singletons": 119,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.061522319155725154,
+          "pinned_root_max_abs_px": 1.3698071666905307e-12,
+          "elapsed_s": 0.07807108799170237,
+          "sha256": "bfa4ee29e1f2a9610c69dbfc26ffe417c4f58030b3fc7ef31082bdbabf9011bc",
+          "name": "B-geom-poisson-01.npz",
+          "hull_violation_rate": 0.05020116495526332,
+          "hull_violation_mean_mm": 0.09621605211712979,
+          "elapsed_total_s": 0.08520735299680382
+        },
+        "C-geom-split": {
+          "edges_raw": 32943,
+          "edges_retained": 31577,
+          "grazing_cut": 323,
+          "semantic_cut": 762,
+          "normal_jump_cut": 281,
+          "component_count": 164,
+          "largest_component": 8357,
+          "singletons": 140,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.034343117630545705,
+          "pinned_root_max_abs_px": 1.3267730304372233e-12,
+          "elapsed_s": 0.09688531600113492,
+          "sha256": "3c619a342856299461ad0611cf7eda9ceb38403b4cce605fd5e1da601eb5ee41",
+          "name": "C-geom-split-01.npz",
+          "hull_violation_rate": 0.05056146039752597,
+          "hull_violation_mean_mm": 0.019330060264541357,
+          "elapsed_total_s": 0.1049435440072557
+        },
+        "D-artist-split": {
+          "edges_raw": 32943,
+          "edges_retained": 31550,
+          "grazing_cut": 473,
+          "semantic_cut": 747,
+          "normal_jump_cut": 173,
+          "component_count": 235,
+          "largest_component": 8350,
+          "singletons": 212,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.028198963193765584,
+          "pinned_root_max_abs_px": 1.1232788105345867e-12,
+          "elapsed_s": 0.08317203499609604,
+          "sha256": "075b80d039727dbf245752b6500100c9858eb6913adcb9f7dcbaaf8eba962426",
+          "name": "D-artist-split-01.npz",
+          "hull_violation_rate": 0.05032126343601753,
+          "hull_violation_mean_mm": 0.017886419318157327,
+          "elapsed_total_s": 0.09116688699577935
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": -45,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            -0.7071067811865475,
+            -0.7071067811865476,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "source_mask_pixels": 16659,
+      "valid_hull_pixels": 16659,
+      "interval_elapsed_s": 0.17673569500038866,
+      "arms": {
+        "A-hull-front": {
+          "sha256": "0a775e45298679feac9fbda458e295dc6300ec9e38ce0f916f5c969f1ed3ec3f",
+          "name": "A-hull-front-02.npz",
+          "hull_violation_rate": 0.0,
+          "hull_violation_mean_mm": 0.0,
+          "elapsed_total_s": 0.006920865998836234
+        },
+        "A-mid-hull": {
+          "sha256": "639d696ddc6934fce1ffcd3a33f5eef99fc35ddbfaee0ae4629452d68f8b4bbf",
+          "name": "A-mid-hull-02.npz",
+          "hull_violation_rate": 0.0,
+          "hull_violation_mean_mm": 0.0,
+          "elapsed_total_s": 0.006464595993747935
+        },
+        "B-geom-poisson": {
+          "edges_raw": 32955,
+          "edges_retained": 32637,
+          "grazing_cut": 318,
+          "semantic_cut": 0,
+          "normal_jump_cut": 0,
+          "component_count": 122,
+          "largest_component": 16538,
+          "singletons": 121,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.06210249542150297,
+          "pinned_root_max_abs_px": 1.9713578704627546e-12,
+          "elapsed_s": 0.08321929100202397,
+          "sha256": "fcf315e66d46bdc52b73899163277cc80d4f3f5d38dc23b95e000e6129c93c0c",
+          "name": "B-geom-poisson-02.npz",
+          "hull_violation_rate": 0.050243111831442464,
+          "hull_violation_mean_mm": 0.09690649211613951,
+          "elapsed_total_s": 0.0935401449969504
+        },
+        "C-geom-split": {
+          "edges_raw": 32955,
+          "edges_retained": 31587,
+          "grazing_cut": 318,
+          "semantic_cut": 770,
+          "normal_jump_cut": 280,
+          "component_count": 169,
+          "largest_component": 8363,
+          "singletons": 143,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.033141989206042104,
+          "pinned_root_max_abs_px": 1.2114803562602408e-12,
+          "elapsed_s": 0.07355628500226885,
+          "sha256": "2998da1251f3de31e79c85d1baa3dae0316759f9c73b59172173b4608a55f2d4",
+          "name": "C-geom-split-02.npz",
+          "hull_violation_rate": 0.05072333273305721,
+          "hull_violation_mean_mm": 0.01637877194133154,
+          "elapsed_total_s": 0.08212641700811218
+        },
+        "D-artist-split": {
+          "edges_raw": 32955,
+          "edges_retained": 31475,
+          "grazing_cut": 561,
+          "semantic_cut": 746,
+          "normal_jump_cut": 173,
+          "component_count": 278,
+          "largest_component": 8357,
+          "singletons": 254,
+          "incompatible_gauge_components": 0,
+          "weighted_edge_rms_px": 0.027655637966039287,
+          "pinned_root_max_abs_px": 4.444831964904325e-13,
+          "elapsed_s": 0.0898557669861475,
+          "sha256": "dd8e37d3d74f398c1992eb4bab04a1b663ba451fa5524bf95967aaad9428e7b2",
+          "name": "D-artist-split-02.npz",
+          "hull_violation_rate": 0.05030313944414431,
+          "hull_violation_mean_mm": 0.01605914804282698,
+          "elapsed_total_s": 0.09682257399254013
+        }
+      }
+    }
+  ]
+}

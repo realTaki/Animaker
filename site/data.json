@@ -854,8 +854,8 @@
           },
           "status": "positive",
           "summary": {
-            "en": "VRoid variants: 9/9 index arrays match despite real shape differences.",
-            "zh": "VRoid男女变体：9/9索引数组相同，仍有实际形态差异。"
+            "en": "Shared topology; three related source faces share a 98-triangle orbital overlap band.",
+            "zh": "共用拓扑；三个同族面部模型有98三角面眼区重合过渡带。"
           },
           "link": "researches/Q2/e6/experiment.ipynb"
         },
@@ -871,6 +871,19 @@
             "zh": "HRNet关键点改善；真人先验和原生脸模拟合均未通过美术。"
           },
           "link": "researches/Q2/e8/experiment.ipynb"
+        },
+        {
+          "id": "e9",
+          "title": {
+            "en": "Normal-map integration",
+            "zh": "法线图积分"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Three AI normal maps cut visible held depth error 16.23→9.22 mm; seams remain.",
+            "zh": "三张AI法线图使留出可见深度误差16.23→9.22 mm；仍有拼接断层。"
+          },
+          "link": "researches/Q2/e9/experiment.ipynb"
         }
       ]
     },
@@ -1496,6 +1509,18 @@
       "caption": {
         "en": "Actual Willow and Manju: partial blend reduces stray patches; blind readability favors Laplacian.",
         "zh": "真实 Willow 与 Manju：半强度减少碎片，盲评更偏好拉普拉斯。"
+      }
+    },
+    {
+      "id": "q2-normal-integration",
+      "qid": "Q2/e9",
+      "title": {
+        "en": "From normal cues to facial relief",
+        "zh": "用法线线索恢复面部起伏"
+      },
+      "caption": {
+        "en": "Actual Lumine, three independent generated maps, known cameras and masks. Visible depth improves; layer seams remain.",
+        "zh": "真实Lumine，三张独立生成法线图，已知相机与遮罩。可见深度改善，仍有分层拼接。"
       }
     }
   ],

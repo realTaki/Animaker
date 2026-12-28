@@ -54,6 +54,8 @@ Every welded main-shell vertex has a nearest counterpart within 0.01 mm in both 
 
 The visible edge overlays show why separating a broad binocular skin patch from a common surrounding shell is a useful architecture. Design an original family of editable base faces with shared semantic interfaces, rather than copying the observed mesh or enforcing its vertex counts. See [the modeling pattern](../../skills/design-to-3d/references/topology-and-deformation.md#production-reference-patterns). The visual board is ordinary diagnostic rendering of the original source. [HJT source attribution](https://hjtstudio.com/sources) identifies publisher-owned reference assets; no source mesh, exact coordinate data or game textures are distributed. Original aggregate receipt SHA-256: `817651cd320349841a957a2d1fdc8c302a31f7cfcb3c239381efa8a141a0988c`; analysis board SHA-256: `893a4e00cdb985118495fd0cb33f549ab2afb97c4e0b2368f4e13a9e2a2a3391`.
 
+A complementary actual [Lumine/Barbara/Ayaka interface study](../../researches/Q2/e6/experiment.ipynb) finds a common annular overlap of 98 coincident triangles and 196 mapped edges on each paired main Face/Face_Eye source. The two 48/50-point major boundary loops have no direct one-to-one matches; each is embedded at positions in the opposite module. Prefer one original editable broad collar and explicit semantic interface in a new continuous physical assembly. The source architecture explains the shared interface, rather than setting universal target counts.
+
 ## Calibrated orthographic camera recipe
 
 Shared world target and scale across all head variants (`+Z` up, `-Y` front):

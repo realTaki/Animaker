@@ -24,3 +24,5 @@ python make_reader_board.py
 ```
 
 The exact [protocol](protocol.json), [joint pre-held freeze](freeze.json), [actual training receipt](fit/training-results.json), [actual evaluation](evaluation/result.json), [caption-only reader receipt](evaluation/reader-board-receipt.json) and [owner readback](owner-audit.json) preserve the measured experiment. Original fitted coefficients, geometry and private observation arrays remain in the external replay directory. The public reader board is a caption-only edit of the frozen ordinary clay comparison, with all noncaption decoded pixels exactly preserved.
+
+Independent final raw re-forward reproduced all six official 17,821-vertex and sparse feature arrays byte-exact from their stored original coefficients; independent held projection means and maxima agree below 1e−10 pixels across the original 4/4/8 non-anchor point rows. Both original gates still fail; see the updated owner readback.
