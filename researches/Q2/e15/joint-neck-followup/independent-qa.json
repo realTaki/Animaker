@@ -1,0 +1,80 @@
+{
+  "experiment": "Q2/e15, Manju joint-neck follow-up",
+  "review": "Independent read-only frozen-output verification; no optimization, refit, new acquisition, or original artifact changes.",
+  "hashes": {
+    "source_lock": "39357f8568f533d4daa14c59079695b13b275c3859f89e374de4adaefeef6d90",
+    "source_video": "3704afe9090198e4706e040338104d42416a4579e2a8ede9308501d397c630b6",
+    "source_acquisition": "d065f6616e40d88b3582a01c99a81873e6386ad0e04f5675ab7bc4b3ea04c327",
+    "A": "29411a4e656082928dade5cf1ab20c9bf15add935f06e7d3c0508006574485d9",
+    "B": "6fc8c76488d2ab2df974f9ccd7c599ff590c5fedda88805b8e3178c870555eb5",
+    "C": "a457923d02a1591711f34d6e2e559688c4f35da216e5953515875fe6b369903a",
+    "candidate_freeze": "ec7a4803a3a8d252d33b2678c60d63fc71a89c3d8e67cbcb325f53c2c9b7da3a",
+    "train_only": "ebab43a71550d2598242449b88b106527c713d0892207f30ddd4d045c3c4de09",
+    "result": "bfc478993c521a8af0a7ce9846b1c9219af17eaad44a4fd9ee03428f55c01cf6",
+    "comparison_board": "ccbf345edeb51f63ccbcf85c70ee7df059545480c44ef7c4159a02726bb95531",
+    "detail_board": "67d06eaf7101c50f971c8e9a622dbf086c4708a8da25035aad83559937b36c7e"
+  },
+  "source_and_split": {
+    "preregistered_files_verified": 9,
+    "external_evaluator_files_verified": 7,
+    "recorded_chronology_utc": ["2026-12-28T19:59:49Z preregistered", "20:00:06 train-only packet", "20:00:07.122 train support", "20:00:07.784 candidate", "20:00:07.802 freeze", "20:01:28 result"],
+    "camera_registration_recomputed": "The fixed upper-skull harmonic alignment was independently recovered from the actual training masks within 1e-12.",
+    "train_views": 21,
+    "held_views": 13,
+    "train_arrays_exact": true,
+    "train_held_disjoint": true,
+    "rear_frame_138_unqualified": true,
+    "current_fit_scope": "Six fixed scalar controls, historical shape-only holdout. The inherited B-only config fields for rows 60/59 and blend count are inactive in C; C protects rows through 48."
+  },
+  "native_geometry": {
+    "raw_vertices": 5329,
+    "welded_vertices": 5114,
+    "triangles": 10224,
+    "welded_edges": 15336,
+    "Euler": 2,
+    "A_B_C_json_y_indices_uv_exact": true,
+    "changed_bytes_only_position_normal": true,
+    "preserved_weld_identity": true,
+    "C_coefficient_reconstruction_max_absolute_normalized_position_difference": 1.9417438290368316e-18,
+    "C_changed_raw_positions": 1436,
+    "C_changed_raw_normals": 1459,
+    "C_unchanged_nonincident_normal_vertices": 3797,
+    "C_incident_geometric_normals_recomputed_exactly": true,
+    "C_direct_strict_self_crossing_pairs": 0,
+    "all_directed_physical_edges_incidence_two_opposite": true
+  },
+  "independent_projection_readback": {
+    "all_actual_training_and_held_edge_slots_recomputed": 2669,
+    "train_neck_slots": 318,
+    "train_jaw_slots": 1322,
+    "held_neck_slots": 219,
+    "held_jaw_slots": 810,
+    "max_projection_difference_to_recorded_px_less_than": 1e-9,
+    "held_all_13_raster_row_aggregates_verified": true,
+    "independent_binary_raster_frames": [190, 215],
+    "independent_binary_raster_scope": "All three arms, both predeclared ROIs, exact contour and IoU metrics at both frames; not a full second raster run.",
+    "held_neck_RMS_not_claimed_MAE_px_A_B_C": [6.375397954003881, 6.826478707114256, 7.262700737240492],
+    "held_jaw_MAE_px_A_B_C": [4.626769249124415, 4.783082325877076, 4.867201854155437],
+    "held_ear_omitted_contour_px_A_B_C": [1.3339780134739139, 1.337247680916401, 1.3476195686521588]
+  },
+  "physical_and_mechanical_metrics": {
+    "flare_ratio_A_B_C": [1.4839376822322394, 1.0801675809740159, 1.0700749954298312],
+    "C_lower_width_over_A": 0.6783724508743705,
+    "neck_p95_degrees_A_B_C": [8.306378717537472, 14.640123372664013, 14.413584151835627],
+    "joint_p95_degrees_A_B_C": [10.356097409066344, 12.864349057891133, 15.79558051873551],
+    "C_neck_max_degrees": 61.888750212736184,
+    "C_new_neck_above40_edge_ids": 17,
+    "C_new_joint_above40_edge_ids": 25,
+    "all_C_new_regional_edge_ids_independently_matched": true,
+    "global_max_degrees_A_C": [137.90707702232282, 137.61681673553954],
+    "global_new_above40_edge_count": 25
+  },
+  "verdict": {
+    "primary_gates_passed": 6,
+    "primary_gates_total": 9,
+    "failed": ["held neck error (13.92% increase)", "physical neck curvature", "physical broader joint curvature"],
+    "scientific_result": "Reject C; mechanical narrowing does not establish source fidelity or joint smoothness.",
+    "visual_review": "Both actual boards independently inspected. C narrows the bow-tie flare, but side and oblique neck become visibly puckered and locally constricted, unlike the smoother source transition. The rest of the head remains an unaccepted static carrier.",
+    "limitations": "Same previously reviewed AI video, estimated fixed cameras, historical shape-only holdout, unknown hidden collar and cut. The artificial bottom cap is excluded from regional curvature gates, and the global high-angle crease persists. Strict zero crossings and the coarse 170-degree fold count do not establish general smoothness, complete shape, likeness or animation readiness."
+  }
+}

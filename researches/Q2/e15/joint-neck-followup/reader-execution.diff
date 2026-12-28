@@ -1,0 +1,39 @@
+--- original/make_reader.py
++++ current/make_reader.py
+@@ -1,7 +1,9 @@
+ """Build and execute the one extension section, append these cells to canonical e15."""
+ from pathlib import Path
+ import nbformat as n
+-from nbclient import NotebookClient
++from IPython.core.interactiveshell import InteractiveShell
++from IPython.utils.capture import capture_output
++import os
+ p=Path(__file__).resolve().parent
+ m=n.v4.new_markdown_cell;c=n.v4.new_code_cell
+ cells=[
+@@ -50,6 +52,24 @@
+ 6/9 numeric gates and visual rejection. C's lower flare decreases substantially, but held neck edge error increases 13.9%, actual neck curvature fails, and 25 new broader transition edges exceed 40°. The prelocked six-control C2 field and its fairness objective do not make the physical inherited surface smooth. The strong lower-width prior also has no direct source truth beneath the collar. Keep the archived role, preserve this scoped negative and choose a coherent native jaw/neck transition rather than another iteration of the same narrowed cut. No refit or art promotion.""")
+ ]
+ nb=n.v4.new_notebook(cells=cells, metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'}})
+-NotebookClient(nb,timeout=60,kernel_name='python3',resources={'metadata':{'path':str(p)}}).execute()
++# Actual in-process IPython execution: default sandbox blocks the local
++# ZeroMQ kernel socket. Execute each source cell, capture native rich MIME
++# outputs and streams, check exceptions; no fabricated outputs.
++os.chdir(p)
++shell=InteractiveShell.instance()
++nb.metadata['execution_method']='Actual in-process IPython execution; local Jupyter socket denied'
++count=0
++for cell in nb.cells:
++    if cell.cell_type!='code': continue
++    count+=1
++    with capture_output(stdout=True,stderr=True,display=True) as cap:
++        executed=shell.run_cell(cell.source,store_history=False)
++    executed.raise_error()
++    cell.execution_count=count
++    if cap.stdout: cell.outputs.append(n.v4.new_output('stream',name='stdout',text=cap.stdout))
++    if cap.stderr: cell.outputs.append(n.v4.new_output('stream',name='stderr',text=cap.stderr))
++    for item in cap.outputs:
++        cell.outputs.append(n.v4.new_output('display_data',data=item.data,metadata=item.metadata))
++
+ n.write(nb,p/'extension-reader.ipynb')
+ print('Executed',len(cells),'cells')

@@ -1714,8 +1714,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Joined head and neck remove measured >60° folds on five heads. Shape gains are mixed; lower-neck source support is incomplete.",
-            "zh": "头颈连接使五个头模测得的 >60° 折角归零。形状提升不一，颈部下段参考不足。"
+            "en": "Joined head and neck remove measured >60° folds on five heads; accuracy mixed. Manju joint-neck follow-up passes only 6/9; rejected.",
+            "zh": "头颈连接使五个头模测得的 >60° 折角归零，精度提升不一。Manju 颌颈联合修正仅通过 6/9 项。"
           },
           "link": "researches/Q2/e15/experiment.ipynb",
           "details": {
@@ -1724,16 +1724,16 @@
               "zh": "将独立计算的颈部接至头模，能否消除下颌折叠同时保持准确形状？"
             },
             "comparison": {
-              "en": "Two known heads and three roles: head cut at chin, one radial surface cut lower, and separate head/neck surfaces connected by a loop. Same film observations.",
-              "zh": "两个已知头及三个角色：截在下巴、同一径向面向下延长、独立头颈面以环线连接；使用相同影片观测。"
+              "en": "Two known heads and three roles: head cut at chin, one radial surface cut lower, and separate head/neck surfaces connected by a loop. Same film observations. Follow-up: fixed Manju carrier A, lower-only B, six-control joint C, same native 10,224 triangles.",
+              "zh": "两个已知头及三个角色：截在下巴、同一径向面向下延长、独立头颈面以环线连接；使用相同影片观测。 后续 Manju：固定原头模 A、仅修正颈下段 B、六参数联合修正 C；均为同一原生 10,224 个三角面。"
             },
             "criteria": {
-              "en": "Descriptive actual mesh comparison, no universal preregistered numerical gate: bends >60°, crossings, true jaw/neck distance and omitted film outline; inspect from beneath.",
-              "zh": "描述性真实网格对照，无通用预注册数值线：统计>60°急折、穿插、真实颌颈距离及留出影片轮廓，并观察下方。"
+              "en": "Descriptive actual mesh comparison, no universal preregistered numerical gate: bends >60°, crossings, true jaw/neck distance and omitted film outline; inspect from beneath. Follow-up gates: ≥5% held neck-error reduction, neck and joint p95 ≤A+1°, no new >40° edges, preserved native topology and zero strict crossings.",
+              "zh": "描述性真实网格对照，无通用预注册数值线：统计>60°急折、穿插、真实颌颈距离及留出影片轮廓，并观察下方。 后续门槛：留出颈部误差至少降低 5%，颈部及连接区 p95 不超过 A+1°，无新增 >40° 边，保持原生拓扑及零严格穿插。"
             },
             "conclusion": {
-              "en": "Mixed: joined neck removed all >60° bends on five heads. Known jaw error improved 0.88→0.57% of head height on one, worsened 0.50→0.60% on the other; real-role below-chin truth is unavailable.",
-              "zh": "部分成立：头颈连接使五个样本>60°急折归零。一个已知头颌区误差0.88→0.57%头高，另一个0.50→0.60%恶化；角色下巴以下没有真实三维真值。"
+              "en": "Mixed: joined neck removed all >60° bends on five heads. Known jaw error improved 0.88→0.57% of head height on one, worsened 0.50→0.60% on the other; real-role below-chin truth is unavailable. Manju follow-up passes only 6/9: held neck MAE A/B/C 6.375/6.826/7.263 px (13 views, 219 slots); neck p95 8.31→14.41°, 25 new >40° joint edges despite reduced hidden-cut flare. No art adoption.",
+              "zh": "部分成立：头颈连接使五个样本>60°急折归零。一个已知头颌区误差0.88→0.57%头高，另一个0.50→0.60%恶化；角色下巴以下没有真实三维真值。 Manju 后续仅通过 6/9：13 个留出视角、219 个颈边采样点，A/B/C 平均误差 6.375/6.826/7.263 px；颈部 p95 8.31→14.41°，虽缩小不可见截口外扩，连接区仍新增 25 条 >40° 边。未采纳。"
             },
             "evidence": "researches/Q2/e15/experiment.ipynb"
           }
@@ -3942,6 +3942,25 @@
         "output": 3,
         "format": "image/png",
         "sha256": "123e8726acab9021f7a9df60d629fad96fbd3a9351d54b7647e415ba86a81a67"
+      }
+    },
+    {
+      "id": "q2-joint-neck-followup",
+      "qid": "Q2/e15",
+      "title": {
+        "en": "Manju: joint-neck follow-up",
+        "zh": "Manju：颌颈联合修正"
+      },
+      "caption": {
+        "en": "Actual matched source and native clay/wire from A/B/C. C reduces the unknown lower-cut flare but produces more wrinkles, worsens visible-neck MAE 6.375→7.263 px and adds 25 >40° joint edges; 6/9 gates, rejected.",
+        "zh": "真实配准参考与 A/B/C 原生灰模、线框。C 缩小未知的下端截口外扩，却产生更多皱褶，可见颈边误差 6.375→7.263 px，连接区新增 25 条 >40° 边；6/9 项通过，未采纳。"
+      },
+      "source": {
+        "notebook": "researches/Q2/e15/experiment.ipynb",
+        "cell": 16,
+        "output": 1,
+        "format": "image/jpeg",
+        "sha256": "67d06eaf7101c50f971c8e9a622dbf086c4708a8da25035aad83559937b36c7e"
       }
     },
     {

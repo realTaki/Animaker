@@ -1,0 +1,4 @@
+Notebook presentation-only operational note: the original nbclient route stopped before launching a local Jupyter kernel with `PermissionError: [Errno 1] Operation not permitted` in `jupyter_client/connect.py` line 753, `tmp_sock = socket.socket()`. No study candidate or measurement code was invoked. The narrow reader-only adapter executes the unchanged three notebook code cells directly with IPython in-process and captures their real rich outputs (no network/kernel socket). The original reader source can be reconstructed by reversing reader-execution.diff. Frozen study sources, candidate, metrics and actual images unchanged.
+
+Original reader SHA: `59e2f7ca5c5523ad1de8a9a539359a9b4f7e280dec5f79fd94ddccbfcd68fa30`
+Current reader SHA: `2e18615fa8d66cb81cd7a88a959fdb7d2d021195551c43fbd809e1372399edb1`
