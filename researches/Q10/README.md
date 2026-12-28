@@ -11,4 +11,4 @@
 - [e3 — Ink outlines from an enlarged shell on whole heads](e3/experiment.ipynb): completed, fails as registered. All torn corners close (420 and 110 to 0), yet 2 to 7% of the outline still has no ink, almost all of it where a neighbouring part covers the shell.
 - [e4](e4/README.md): painting a computed head from several AI pictures, doubled eye corners and chin underside (planned).
 
-- [e5 — Semantic lighting and stable face readability](e5/README.md): planned, source-method group G5.
+- [e5 — Semantic lighting and stable face readability](e5/experiment.ipynb): first actual matched fixed-geometry Willow head, normal-based toon vs a head-local semantic threshold. Held shade-edge contact 2.141%→.717%, unknown-light source-design BA .718→.777, moving-light response and ordinary default exact; 5/6 reject because fixed-world pose response .0416<.05. Six held regressions and flattened nose/pale ears; other G5 hair/cast/rim/material/rig comparisons remain open.

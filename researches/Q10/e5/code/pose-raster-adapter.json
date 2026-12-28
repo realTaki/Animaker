@@ -1,0 +1,26 @@
+{
+  "scope": "post-capture independent pose raster-support readback adapter only; preserve original held/source/sweep exact supports; no fit/rerender/gate changes",
+  "old": "rgb=decode(x[a]['color']);s,skin=shade(decode(x[a]['shade']));v=measure(rgb,o,r,s,skin)",
+  "new": "rgb=decode(x[a]['color']);s,skin=shade(decode(x[a]['shade']));mismatch=int((skin^(o==1)).sum())\n   if x['id'].startswith('pose') and mismatch:\n    assert mismatch<=1 and not np.any((o==1)&~skin)\n    skin=skin&(o==1);s=s&skin\n   v=measure(rgb,o,tuple(z&skin for z in r),s,skin);v['ownerShadeSupportMismatchPixels']=mismatch",
+  "originalScriptSHA256": "f3242e0ab0e030c21e5e754636e5ea994627b296d51fd552ad6a1e335612bcfe",
+  "derivativeScriptSHA256": "bb145357eeaa004340ed4b663c10fc4237d6176400b4a44e244582149f7d5bf8",
+  "actualCaptureSHA256": "0db610018e5fb173a789ae990d20febcb519a89c0c511b41b26a460a8bd60644",
+  "actualObservedMismatch": {
+    "poserest": [
+      1,
+      1,
+      0
+    ],
+    "poseco": [
+      1,
+      1,
+      0
+    ],
+    "allOtherCases": [
+      0,
+      0,
+      0
+    ]
+  },
+  "meaning": "A/shade skin XOR vs part owner, B likewise, A XOR B; one extra edge pixel only in the equal relative rig states. Restrict pose descriptive part/region to same true owner support, predeclared actual co-rotation eroded common mask unchanged."
+}

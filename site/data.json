@@ -1786,12 +1786,12 @@
             "en": "Semantic face lighting",
             "zh": "语义面部光影"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Compare fixed geometry under varied lighting and shadow.",
-            "zh": "固定几何，比较不同照明与阴影表达。"
+            "en": "Shade-edge encounters 2.14%→0.72%; fixed-world pose response misses target. 5/6 rejected.",
+            "zh": "五官附近硬阴影边缘占比 2.14%→0.72%；固定世界光下的头部转动响应未达标，5/6 未通过。"
           },
-          "link": "researches/Q10/e5/README.md"
+          "link": "researches/Q10/e5/experiment.ipynb"
         }
       ]
     }
@@ -2263,6 +2263,18 @@
       "caption": {
         "en": "Actual Willow native eye and blink: source-fit proxy gain is distinct from physical closure and portable behavior.",
         "zh": "真实 Willow 原生眼部与眨眼：源图轮廓改善、真实闭眼和可移植性分别评估。"
+      }
+    },
+    {
+      "id": "q10-semantic-light",
+      "qid": "Q10/e5",
+      "title": {
+        "en": "Actual fixed-geometry semantic lighting",
+        "zh": "真实固定几何与语义光影"
+      },
+      "caption": {
+        "en": "Same Willow head and light trials. Fewer feature-edge contacts, but local regressions, flatter nose and pose-response failure.",
+        "zh": "同一 Willow 头部与照明：五官边缘冲突减少，但局部退化、鼻部变平及姿态响应未通过。"
       }
     }
   ],
