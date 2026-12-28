@@ -1,0 +1,90 @@
+{
+  "scope": "Actual official CPU vs CUDA fitter. Both predictors and renderer CPU; both original default renderer invocations failed. Overlay is projected sparse landmark correspondence, not geometry rendering.",
+  "manualFeatureRole": "manual source mark to barycentric projected official sparse landmark",
+  "inputEquality": {
+    "pilot": "35e2904ce6418041abd5280ef327e5e42c7942fbbac1c805c8c126fdacd90299",
+    "manju": "e9c4aa5c54f65d4a6b48896c4ae982b5dc2c89fcbdf44ebb6ffe94ec4c8a2eaa",
+    "willow": "8d1be62ff0d3381862e797431e32e7e2b8bd106936a4c245def6d644b7c44eeb"
+  },
+  "originalReceiptSHA256": {
+    "cpu": "3b40829472e91e02086379b2be477f9114218bfc2bf88c0fbb2d794e7763ab72",
+    "gpu": "6c25e75a9024c48b19ab1c79b6a4a1cc43005a940e44d2cda1b2fbb1e88bd261"
+  },
+  "rows": [
+    {
+      "role": "pilot",
+      "arm": "cpu",
+      "initialManualPx": 62.47179688092905,
+      "finalManualPx": 64.98400559577061,
+      "initialDetectorPx": 19.084896087646484,
+      "finalDetectorPx": 2.2387826442718506,
+      "fitSeconds": 70.74247660800006,
+      "renderError": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "role": "pilot",
+      "arm": "gpu",
+      "initialManualPx": 61.17843384398095,
+      "finalManualPx": 64.97756917152903,
+      "initialDetectorPx": 19.455446243286133,
+      "finalDetectorPx": 2.240055799484253,
+      "fitSeconds": 29.722340228999997,
+      "renderError": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "role": "manju",
+      "arm": "cpu",
+      "initialManualPx": 72.57699071047199,
+      "finalManualPx": 72.87313097730981,
+      "initialDetectorPx": 29.890731811523438,
+      "finalDetectorPx": 2.205376148223877,
+      "fitSeconds": 68.48060261299997,
+      "renderError": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "role": "manju",
+      "arm": "gpu",
+      "initialManualPx": 72.60204894949011,
+      "finalManualPx": 72.89750518578774,
+      "initialDetectorPx": 29.848657608032227,
+      "finalDetectorPx": 2.2004761695861816,
+      "fitSeconds": 26.98943033399999,
+      "renderError": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "role": "willow",
+      "arm": "cpu",
+      "initialManualPx": 37.86856690619823,
+      "finalManualPx": 45.910591252113534,
+      "initialDetectorPx": 19.98046875,
+      "finalDetectorPx": 1.6586706638336182,
+      "fitSeconds": 68.78101114399999,
+      "renderError": "FileNotFoundError(2, 'No such file or directory')"
+    },
+    {
+      "role": "willow",
+      "arm": "gpu",
+      "initialManualPx": 42.676926158984635,
+      "finalManualPx": 45.91093027087117,
+      "initialDetectorPx": 17.24899673461914,
+      "finalDetectorPx": 1.6477415561676025,
+      "fitSeconds": 27.256982632000017,
+      "renderError": "FileNotFoundError(2, 'No such file or directory')"
+    }
+  ],
+  "originalImageHashes": {
+    "cpu/pilot-landmarks.png": "42f7ef7a74e363a1350cfadfd52950d0e3ba59e80e7f2db79d8d03f921ef8c5e",
+    "cpu/pilot-input.png": "b5271ee86ac6817cb01e83dc665578787ccee5ef366bf54506ea6cff709c3484",
+    "gpu/pilot-landmarks.png": "1d730887b9b42f6c44a6b855720ceada0e0eb3ad4d59c1bac7b184c161b660e1",
+    "gpu/pilot-input.png": "b5271ee86ac6817cb01e83dc665578787ccee5ef366bf54506ea6cff709c3484",
+    "cpu/manju-landmarks.png": "74c528849e26535d8655d19fbc3b55e65d357e457717ae29a2ae09c9bab55245",
+    "cpu/manju-input.png": "c4ddc939fbf1a944dc71a6a4c8fdf7a7f39795c157ec05aeada541bb2a97d606",
+    "gpu/manju-landmarks.png": "3e7f0c39991bb1aac76771a56835b1e751850a8ebe2b7d5e56b694a14c80da75",
+    "gpu/manju-input.png": "c4ddc939fbf1a944dc71a6a4c8fdf7a7f39795c157ec05aeada541bb2a97d606",
+    "cpu/willow-landmarks.png": "80c6220b56cf8f38f6a82ab3c4f8d8009e3e91c4ad486a030ed0acd40683a3af",
+    "cpu/willow-input.png": "80d98a9d777a565809b262ee8e1a9b30450684bbe8335f5c73a5a86e44945833",
+    "gpu/willow-landmarks.png": "a03afb97dc4177b3b3a3feb25177a6f5ddd309724a3938a78079a90c2524bb68",
+    "gpu/willow-input.png": "80d98a9d777a565809b262ee8e1a9b30450684bbe8335f5c73a5a86e44945833"
+  },
+  "comparisonSHA256": "dfce7978223096f4dab6f7b4b9ed95e08108151419d2a0b68a986fba9960cf51"
+}

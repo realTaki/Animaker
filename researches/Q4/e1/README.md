@@ -1,11 +1,28 @@
-# Q4/e1 — Acceptance in motion, not only in the rest pose
+# Q4/e1 — First actual Pilot oral-motion substage
+[Read the executed experiment notebook](experiment.ipynb). This completed actual physical substage tests oral morph geometry on Pilot; the broader Q4/e1 three-role reviewer and whole-animation benchmark remains in progress.
+## Method and result
+All historical heads share the exact directed 17,904 triangles, 8,954 vertices, seven named oral edge loops, UVs, and skin weights. The common local union selects 1,244 actual head triangles to test against the complete head. The source neutral artwork is context only. R192 detached pen intersects the moving skin in all 19 samples (130 strict pairs). R193 without pen is clean at rest; two of the 17 new interior morph weights have 6 and 22 strict head crossings, up to 30 at full opening. R194's coupled aperture geometry has zero strict head/pen crossings, zero local degenerate triangles, and strictly growing projected ring-4 area 7.526→67.150 mm² across the same samples.
+The matched R194-oldD arm holds exactly the R194 rest POSITION, directed indices, UV, normals, weights, and pigment constant, replacing only the actual R193 POSITION morph target on the same indexed topology. Crossings reappear at the same two new late weights (6/24), with 30 at full opening. This isolates POSITION morph target sensitivity within one real asset. It does not isolate the pigment treatment and is not a second independent role. R193's rest-relative minimum triangle normal dot is −0.891; R194 +0.063; R194-oldD −0.898. These are face rotation diagnostics, not continuous proof.
+The asset's native GLTFLoader capture was preregistered but the installed Chromium executable was unavailable. The independent VTK fallback also lacked a display. The actually executed second fallback used NumPy triangle depth raster with exact original POSITION/index/target data, 4 fixed held cameras × 3 weights × 4 arms × 2 styles = 96 images. These are head-only world-coordinate bind-space geometry/vertex tint checks using geometric normals. They omit texture, eye/hair geometry, the full rig and skin deformation. The comparison board combines actual source neutral crop, archived original ordinary-loader frontal screenshots, the new actual geometry projections, and absolute numerical curves. Source references for unseen expressions do not exist. The held stock-textured gate remains open, not passed; no general whole-character art or visibility guarantee follows.
+## External exact inputs
+Pass the three historical original Pilot GLBs by explicit path. Retained locally from Dec 27 original work:
+- R192: pilot-r192-subdiv.glb, SHA256 6aaa642db1cdfc65314b159363fd39cc49a7f5d9763d17503836ef3a1e3ca2b4; 23,121,084 B.
+- R193: pilot-r193-subdiv.glb, SHA256 5bc55dd48c403fb38bcf718d81e7478ff1ab1a7eb4342a447662484bb90cdd57; 23,107,232 B.
+- R194: anime-pilot-quad.glb, SHA256 e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775; 23,107,252 B. Source commit b0cc740892fc41d13bbca486bd19b93c4c60ca26 in the old role history; verified retained checkout exported this exact GLB. Canonical role model and original implementation live under tasks/pilot/model/oral-rest.ts and tasks/pilot/docs/portable-oral-seam.md. The old uncommitted R192/R193 source derivatives have not been regenerated from main: the exact original historical assets remain external inputs, not fabricated fresh versions.
+- Existing strict triangle verifier base/qa/strict_crossing_gate.py, exact historical SHA256 67459475126b63a0faef380e3437f00b0dd67541a7db2b31f9f82c8d0e06f36a. API uses strict noncoplanar interiors, excludes shared-index neighbors/tangencies and coplanar hits.
+- Optional visual-board external inputs: matching archived r192-mouth-stock/0-{0,1}-visible.png, r193-mouth-stock/0-{0,1}-visible.png, r194-mouth-stock/0-{0,1}-visible.png and original neutral author r194-primary-mouth.jpg. All source hashes are in oral-motion-actual-comparison.provenance.json. No historical GLBs or raw source images are distributed by this study.
+## Reproduce
+Dependencies Python + NumPy, SciPy, Pillow; exact historical gate above. Optional attempted stock Three.js 0.179.1 + Playwright + a functioning local Chromium. No fitting or random selection.
 
-**Status:** planned.
+    python -B evaluate.py --r192 "$R192" --r193 "$R193" --r194 "$R194" --strict_gate "$GATE" --out result-replay.json
+    python -B capture_software.py --r192 "$R192" --r193 "$R193" --r194 "$R194" --out held-replay
+    python -B make_board.py --legacy-fit "$LEGACY_STOCK" --r194 "$R194" --held held-replay --result result-replay.json --out comparison-replay.jpg
+    # Optional ordinary renderer after providing valid stock Chromium:
+    python -B capture.py --r192 "$R192" --r193 "$R193" --r194 "$R194" --three "$THREE_01791" --chromium "$CHROMIUM" --out stock-replay
 
-**Observed problem.** In the [nine-revision Willow build](../../Q7/e1/experiment.ipynb), the revision with the best rest-pose contour score was rejected as soon as the head tilted: the jaw line broke under the ear, the neck looked like a peg, and the profile mouth became a notch. The four-view overlays could not show any of it.
+The exact protocol, input identity and source locks are kept in prereg.sha256; final render-source lock is a record of post-failure deterministic output mechanisms and board presentation only. Scientific numbers should reproduce exactly except elapsed timing. The original browser failed before raster; the fixed camera list and source data were unchanged. No new model was accepted or promoted.
+## Reusable modeling decision
+Check semantic mouth geometry in both neutral and open shape; retain the actual connected oral rim and target the uncompressed valid cavity, rather than adding a neutral mesh sticker or displacing compressed neutral geometry independently. Paint facial expression marks on their moving carrier. Validate common directed topology and unchanged protected channels, then test sampled actual morph geometry and independent ordinary rendered views before calling the motion accepted. A single neutral overlay is a start, not a posed acceptance.
 
-**Question.** How small a set of posed close-ups catches the failures a reviewer sees in the finished animation?
-
-**Design.** On Pilot, Manju and Willow, compare (1) rest-pose overlays only, (2) rest pose plus a fixed pose set (head pitch ±20°, yaw ±60°, roll ±15°, arms raised, deep crouch), and (3) the full animation reviewed at 2 frames per second. A reviewer who cannot see which arm is which lists visible defects in the final animation; each arm is scored on how many it had already flagged, on false alarms, and on review time.
-
-**Success.** Arm 2 finds at least 80% of the defects found by arm 3 with no more than 12 images per character.
+## Next benchmark stage
+On Pilot, Manju and Willow, compare rest-pose overlays, a fixed pose set (head pitch ±20°, yaw ±60°, roll ±15°, arms raised, deep crouch), and full animation reviewed at 2 frames per second. Target at least 80% detection of defects identified by full review, within 12 images per role; track false alarms and time. The present oral result supplies a real failure mode and a working sampled physical-geometry gate.

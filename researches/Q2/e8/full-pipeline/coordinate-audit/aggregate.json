@@ -1,0 +1,315 @@
+{
+  "scope": "Same actual pinned source/crops and source official commit ROI preprocessing independently recreated via OpenCV; exact local TFLite GLR direct prediction (no GMR/JAX fit). Nearest sparse approximation is not dense truth; alternate axis checks are diagnostics only. Original full CPU v1 did not save full camera/vertices/actual dense targets, so no exact numerical full PnP/forward independent replay; neutral actual-model control verifies unit/projection conventions only.",
+  "actualModelSha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "GLRSha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+  "GLRMetadataSha256": "6e3426d4e9d84eeef0fc6fd29b00ed01ce7ea57d7da85e729a00c16bf41102b2",
+  "originalFullCPUReceiptSha256": "3b40829472e91e02086379b2be477f9114218bfc2bf88c0fbb2d794e7763ab72",
+  "originalFullCPUCodeSha256": "868cec09394dfd1b376a9e502164e8ca04bc01fb5e492ccb57075af8ec5642d1",
+  "originalConfigSha256": "fa4452242ce4c8262cb9b58c0bb202db9dec52886794810902bef788c7b109d5",
+  "officialSourceCommit": "69a73d4e70c0daacdb2af9e71cc8e52260868781",
+  "officialSourceAuditFiles": [
+    [
+      "gnm/prediction/fitter/camera.py",
+      "4d2766d3007bb28773e652a01b0ed443458d9edd",
+      "21b12444cf92bcf0e0d4d36370bd45fdf0d729f55167e30f885cdce1fba70c8e",
+      27949
+    ],
+    [
+      "gnm/prediction/fitter/forward.py",
+      "967accbbad458ec49a2cd4600daf1e55fd395666",
+      "fd9c876e7539740c3134a9972cd928297736386cc80e2bd7a82bf8b94861b60b",
+      6653
+    ],
+    [
+      "gnm/prediction/fitter/initialization/pnp.py",
+      "6e8cf16756c083d7368fa232e312e7f456d813c7",
+      "7218253960cad5663660632024d174d0fdf8b8cf49aade71b939db39f036b043",
+      17083
+    ],
+    [
+      "gnm/prediction/fitter/processors/intrinsics.py",
+      "92681680ef80f480c25ffad5bd6ee5faf3cfc2a9",
+      "ff7a69851f5dd6f31ef995494b504a660a04b88a2c79c98170c8ee064f6d2a68",
+      5308
+    ],
+    [
+      "gnm/prediction/fitter/processors/landmarks.py",
+      "02cc1fd73831145a43f2b840fcf346e8aacd474e",
+      "ed34f338c4d12ee54ad7ec4e6a1b5af1c3d158a3c5246c3fa483d652c84e45da",
+      13342
+    ],
+    [
+      "gnm/prediction/fitter/processors/pnp_initializer.py",
+      "c9994ce51d97d78b0134637377050a127f13b620",
+      "0affa53d678289041611aca791e55acedb645929a9a3713b43a20938240a0fb9",
+      20424
+    ],
+    [
+      "gnm/prediction/fitter/sample_data_loader.py",
+      "41c15b3970bf92bea9c21f371b6421eb766298ba",
+      "ae64e0c61744344ed50cb2826f395d4be95577db942d898b5465dbaf6918ca7f",
+      8886
+    ],
+    [
+      "gnm/prediction/predictors/core/rectangle.py",
+      "43f50c4299fc3baa195a18f3a00a4275ce4c8ce8",
+      "6dab460dbdc8b58b087740ccc51fac071cd377a89e7d04720a346486597037c2",
+      8532
+    ],
+    [
+      "gnm/prediction/predictors/core/region_of_interest.py",
+      "f041083127cef3964af162fd2b73800e9571a2eb",
+      "7433132a5d25941bddb171cb2176546f2ae1e98c4cf291faabd1a3679864e8cb",
+      17584
+    ],
+    [
+      "gnm/prediction/predictors/landmarks.py",
+      "02cc8ac217f81ea485de4992a1b8837c2018dbc5",
+      "35a243105be3aa52d984ad4fb9a0f9238d663bce0ab484035ac9ed958170cffc",
+      19124
+    ],
+    [
+      "gnm/prediction/predictors/roi_inference_model.py",
+      "40c1ba1b1e5c46321e7027e518b4767a106651f8",
+      "bf9ea495dafe7b1de240ad79a8c2eb8b738e01639539f22652fba53d8967fcbf",
+      15573
+    ]
+  ],
+  "runtime": {
+    "cv2": "4.11.0",
+    "numpy": "2.3.5",
+    "threads": 2
+  },
+  "actualBoardSha256": "00558a6e6822f465a68bf64978b02414ce583af0d58a346ddf3108b94945b4d4",
+  "fullPrivateReceiptSha256": "1aa0fad78c45ed9e3e6d4dc72ad7d67e947f60a8af7f34b7f2bed703c9788e21",
+  "sourceCodeSha256": "ffae4b2042224df73201fc53d4d042737630e8517a3507b905934ccf872b21d3",
+  "sparseMappingAllTwelveSameNearestAll729VsPrior663": true,
+  "maxNearestDistanceHeadH": 0.006176958791911602,
+  "cases": [
+    {
+      "role": "pilot",
+      "frame": 240,
+      "sourceRgbSha256": "35e2904ce6418041abd5280ef327e5e42c7942fbbac1c805c8c126fdacd90299",
+      "actualAffineRoundtripMaxPx": 6.103515625e-05,
+      "neutralActualModelPnP": {
+        "success": true,
+        "valid729Count": 716,
+        "inlierCount": 325,
+        "neutralGLRMeanReprojectionPx": 16.898126904586782,
+        "neutralGLRInlierMeanPx": 3.942022742843349,
+        "positiveDepthFraction": 1.0,
+        "numpyVsOpenCVProjectionMaxPx": 1.1368683772161603e-13
+      },
+      "coordinateAblationDiagnostic": {
+        "correctXYInverse": 64.97808526086136,
+        "noROIInverse": 177.2824371077643,
+        "swapXYThenInverse": 92.89646098003816,
+        "horizontalFlipThenInverse": 92.88385276499264,
+        "verticalFlipThenInverse": 117.67512928056277
+      },
+      "modes": {
+        "head": {
+          "manualMappedNearestMeanPx": 17.1146088090395,
+          "manualMappedConstituentAverageMeanPx": 17.276296553482727,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 19.994298934936523,
+          "cropRgbSha256": "35e2904ce6418041abd5280ef327e5e42c7942fbbac1c805c8c126fdacd90299",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "faceRegistered": {
+          "manualMappedNearestMeanPx": 83.36219025139764,
+          "manualMappedConstituentAverageMeanPx": 83.61423141331824,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 38.51163864135742,
+          "cropRgbSha256": "dfd26d9cb9ef9ed5f4e0530ceaa15fe5a0a2931ee2e758d8efe1e0e482d34f4e",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "officialROI": {
+          "manualMappedNearestMeanPx": 64.97808526086136,
+          "manualMappedConstituentAverageMeanPx": 65.16180634600327,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 36.66727828979492,
+          "cropRgbSha256": "0c284e7bd73af8daf05bcb9cf2647ce0d3ed7370f6cff44fa0c3c0a29c78875c"
+        }
+      },
+      "fullKaggleCPUv1": {
+        "manualInitialMeanPx": 62.47179688092905,
+        "manualFinalMeanPx": 64.98400559577061,
+        "denseInitialGLRMAE": 19.084896087646484,
+        "denseFinalGLRMAE": 2.2387826442718506,
+        "directOfficialROIGLRNearToFinalSparseMeanPx": 2.218109766947137,
+        "directOfficialROIGLRConstituentAverageToFinalSparseMeanPx": 2.0688372686434975,
+        "directFullHeadGLRToFinalSparseMeanPx": 51.15703841445822,
+        "denseDirectTargetApproxNearestToInitialSparseMeanPx": 14.03689496834381,
+        "manualMeanRecordedExact": true
+      }
+    },
+    {
+      "role": "manju",
+      "frame": 0,
+      "sourceRgbSha256": "e9c4aa5c54f65d4a6b48896c4ae982b5dc2c89fcbdf44ebb6ffe94ec4c8a2eaa",
+      "actualAffineRoundtripMaxPx": 1.52587890625e-05,
+      "neutralActualModelPnP": {
+        "success": true,
+        "valid729Count": 716,
+        "inlierCount": 257,
+        "neutralGLRMeanReprojectionPx": 29.498463022094207,
+        "neutralGLRInlierMeanPx": 4.145133314347986,
+        "positiveDepthFraction": 1.0,
+        "numpyVsOpenCVProjectionMaxPx": 1.4210854715202004e-13
+      },
+      "coordinateAblationDiagnostic": {
+        "correctXYInverse": 72.50185146605331,
+        "noROIInverse": 164.74745773883544,
+        "swapXYThenInverse": 93.8224709516388,
+        "horizontalFlipThenInverse": 98.1229320178478,
+        "verticalFlipThenInverse": 103.87701681079993
+      },
+      "modes": {
+        "head": {
+          "manualMappedNearestMeanPx": 52.441769801138946,
+          "manualMappedConstituentAverageMeanPx": 52.921867976716804,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 65.06952667236328,
+          "cropRgbSha256": "e9c4aa5c54f65d4a6b48896c4ae982b5dc2c89fcbdf44ebb6ffe94ec4c8a2eaa",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "faceRegistered": {
+          "manualMappedNearestMeanPx": 85.44584839044315,
+          "manualMappedConstituentAverageMeanPx": 85.91083972183357,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 61.691009521484375,
+          "cropRgbSha256": "7f99169837c361d334d1d5d8faa788c0a21697fc5f8ee57cdcb9e097f32578e8",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "officialROI": {
+          "manualMappedNearestMeanPx": 72.50185146605331,
+          "manualMappedConstituentAverageMeanPx": 72.88747651938479,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 54.05312728881836,
+          "cropRgbSha256": "54e602138201387d99323598dcc033251b044919397582d3576c7311bbe336c3"
+        }
+      },
+      "fullKaggleCPUv1": {
+        "manualInitialMeanPx": 72.57699071047199,
+        "manualFinalMeanPx": 72.87313097730981,
+        "denseInitialGLRMAE": 29.890731811523438,
+        "denseFinalGLRMAE": 2.205376148223877,
+        "directOfficialROIGLRNearToFinalSparseMeanPx": 2.2096532290465944,
+        "directOfficialROIGLRConstituentAverageToFinalSparseMeanPx": 2.1092445109221316,
+        "directFullHeadGLRToFinalSparseMeanPx": 22.152200267540255,
+        "denseDirectTargetApproxNearestToInitialSparseMeanPx": 8.215583467268404,
+        "manualMeanRecordedExact": true
+      }
+    },
+    {
+      "role": "willow",
+      "frame": 0,
+      "sourceRgbSha256": "8d1be62ff0d3381862e797431e32e7e2b8bd106936a4c245def6d644b7c44eeb",
+      "actualAffineRoundtripMaxPx": 3.0517578125e-05,
+      "neutralActualModelPnP": {
+        "success": true,
+        "valid729Count": 729,
+        "inlierCount": 254,
+        "neutralGLRMeanReprojectionPx": 20.67211780460965,
+        "neutralGLRInlierMeanPx": 4.994731928158258,
+        "positiveDepthFraction": 1.0,
+        "numpyVsOpenCVProjectionMaxPx": 1.7053025658242404e-13
+      },
+      "coordinateAblationDiagnostic": {
+        "correctXYInverse": 46.075427365515885,
+        "noROIInverse": 105.23030685084275,
+        "swapXYThenInverse": 90.23107468123028,
+        "horizontalFlipThenInverse": 91.00419506018311,
+        "verticalFlipThenInverse": 109.97021184045563
+      },
+      "modes": {
+        "head": {
+          "manualMappedNearestMeanPx": 20.874219308607355,
+          "manualMappedConstituentAverageMeanPx": 21.056023710895506,
+          "within5Nearest": 1,
+          "nearestMeanSigmaPx": 23.61738395690918,
+          "cropRgbSha256": "8d1be62ff0d3381862e797431e32e7e2b8bd106936a4c245def6d644b7c44eeb",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "faceRegistered": {
+          "manualMappedNearestMeanPx": 31.20305785183119,
+          "manualMappedConstituentAverageMeanPx": 31.55085204382063,
+          "within5Nearest": 1,
+          "nearestMeanSigmaPx": 58.860164642333984,
+          "cropRgbSha256": "555d414f2aec7179b2a02c377a8d9458e0b65d827041e974aa813e9397c4f0fa",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "officialROI": {
+          "manualMappedNearestMeanPx": 46.075427365515885,
+          "manualMappedConstituentAverageMeanPx": 46.4143977576742,
+          "within5Nearest": 0,
+          "nearestMeanSigmaPx": 77.92574310302734,
+          "cropRgbSha256": "e849d2180e09ba043f689acaf98f302bf0aec86ceaf4f5ce9bc23ac9015297f5"
+        }
+      },
+      "fullKaggleCPUv1": {
+        "manualInitialMeanPx": 37.86856690619823,
+        "manualFinalMeanPx": 45.910591252113534,
+        "denseInitialGLRMAE": 19.98046875,
+        "denseFinalGLRMAE": 1.6586706638336182,
+        "directOfficialROIGLRNearToFinalSparseMeanPx": 2.142927092760806,
+        "directOfficialROIGLRConstituentAverageToFinalSparseMeanPx": 2.0320461134285415,
+        "directFullHeadGLRToFinalSparseMeanPx": 34.75075180417501,
+        "denseDirectTargetApproxNearestToInitialSparseMeanPx": 14.205379688750448,
+        "manualMeanRecordedExact": true
+      }
+    },
+    {
+      "role": "human",
+      "frame": null,
+      "sourceRgbSha256": "6321b6738805b8862d8cdcfc591e1a9a3b676bc6c68803b383bca2b79867861f",
+      "actualAffineRoundtripMaxPx": 3.0517578125e-05,
+      "neutralActualModelPnP": {
+        "success": true,
+        "valid729Count": 721,
+        "inlierCount": 543,
+        "neutralGLRMeanReprojectionPx": 6.065263330159543,
+        "neutralGLRInlierMeanPx": 4.133741272302164,
+        "positiveDepthFraction": 1.0,
+        "numpyVsOpenCVProjectionMaxPx": 1.1368683772161603e-13
+      },
+      "coordinateAblationDiagnostic": {
+        "correctXYInverse": 9.564216161299067,
+        "noROIInverse": 56.472090403471945,
+        "swapXYThenInverse": 86.68560159323455,
+        "horizontalFlipThenInverse": 90.56929762121757,
+        "verticalFlipThenInverse": 113.97088842232999
+      },
+      "modes": {
+        "head": {
+          "manualMappedNearestMeanPx": 9.505794571198258,
+          "manualMappedConstituentAverageMeanPx": 9.568817111601243,
+          "within5Nearest": 3,
+          "nearestMeanSigmaPx": 1.0714565515518188,
+          "cropRgbSha256": "6321b6738805b8862d8cdcfc591e1a9a3b676bc6c68803b383bca2b79867861f",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "faceRegistered": {
+          "manualMappedNearestMeanPx": 9.832150839337894,
+          "manualMappedConstituentAverageMeanPx": 9.91255696620476,
+          "within5Nearest": 4,
+          "nearestMeanSigmaPx": 1.2947102785110474,
+          "cropRgbSha256": "17b7b1e024ad2b025d0ff6df6e81cfa8faf40b977b2299ba6f8af05d5a499409",
+          "priorRecordedMaeDifference": 0.0
+        },
+        "officialROI": {
+          "manualMappedNearestMeanPx": 9.564216161299067,
+          "manualMappedConstituentAverageMeanPx": 9.588090983628765,
+          "within5Nearest": 4,
+          "nearestMeanSigmaPx": 1.200767993927002,
+          "cropRgbSha256": "083e8ee98f419d5b24476ffe599bce622af25945e466347c747f0934b7da3baa"
+        }
+      }
+    }
+  ],
+  "provenance": {
+    "humanControl": "Exact pinned repository sample image_01.jpg from Google/GNM 69a73d4e; human image not needed for public numeric report. Use existing source license/provenance review before redistribution of photo.",
+    "animeInputs": "Three existing role turntable source frames at exact original crop and RGB hash. No new image generation or acquisition."
+  }
+}

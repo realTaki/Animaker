@@ -1,0 +1,205 @@
+{
+  "scope": "same frozen original low spatial cage and same CC2 topology, actual source silhouette only; no anatomy ground truth",
+  "baseline": {
+    "V": 6433,
+    "T": 12800,
+    "boundaryVertices": 64,
+    "strict": 0,
+    "strictPairs": [],
+    "minArea2World": 4.447601927582624e-06,
+    "midfaceNormalTurns": {
+      "count": 3011,
+      "p95": 3.9602864673029634,
+      "max": 7.412197259515495,
+      "over40": 0
+    }
+  },
+  "candidate": {
+    "V": 6433,
+    "T": 12800,
+    "boundaryVertices": 64,
+    "strict": 0,
+    "strictPairs": [],
+    "minArea2World": 4.447601927582624e-06,
+    "midfaceNormalTurns": {
+      "count": 3006,
+      "p95": 4.342997517878179,
+      "max": 56.439540110422314,
+      "over40": 4
+    }
+  },
+  "normalDotMin": 0.6003295547744373,
+  "negativeFaceNormals": 0,
+  "changedVertices": 527,
+  "maxPhysicalMm": 14.96505627592465,
+  "sideLocal": {
+    "before": {
+      "allMAE": 11.16581867697962,
+      "count": 24,
+      "perImage": {
+        "2": {
+          "mae": 11.207485343646288,
+          "count": 12
+        },
+        "4": {
+          "mae": 11.124152010312955,
+          "count": 12
+        }
+      }
+    },
+    "after": {
+      "allMAE": 2.534955544539508,
+      "count": 24,
+      "perImage": {
+        "2": {
+          "mae": 2.4835530818386835,
+          "count": 12
+        },
+        "4": {
+          "mae": 2.586358007240333,
+          "count": 12
+        }
+      }
+    },
+    "gain": 0.7729718153344383
+  },
+  "regression": {
+    "0": {
+      "initial": {
+        "allMAE": 2.657372095857346,
+        "count": 86,
+        "perImage": {
+          "0": {
+            "mae": 2.657372095857346,
+            "count": 86
+          }
+        }
+      },
+      "candidate": {
+        "allMAE": 2.6573721016890395,
+        "count": 86,
+        "perImage": {
+          "0": {
+            "mae": 2.6573721016890395,
+            "count": 86
+          }
+        }
+      }
+    },
+    "1": {
+      "initial": {
+        "allMAE": 6.629540331884429,
+        "count": 90,
+        "perImage": {
+          "1": {
+            "mae": 6.629540331884429,
+            "count": 90
+          }
+        }
+      },
+      "candidate": {
+        "allMAE": 6.518672445022832,
+        "count": 90,
+        "perImage": {
+          "1": {
+            "mae": 6.518672445022832,
+            "count": 90
+          }
+        }
+      }
+    },
+    "2": {
+      "initial": {
+        "allMAE": 2.516583224721415,
+        "count": 118,
+        "perImage": {
+          "2": {
+            "mae": 2.516583224721415,
+            "count": 118
+          }
+        }
+      },
+      "candidate": {
+        "allMAE": 2.0434384527546845,
+        "count": 118,
+        "perImage": {
+          "2": {
+            "mae": 2.0434384527546845,
+            "count": 118
+          }
+        }
+      }
+    },
+    "3": {
+      "initial": {
+        "allMAE": 2.966154840275369,
+        "count": 86,
+        "perImage": {
+          "3": {
+            "mae": 2.966154840275369,
+            "count": 86
+          }
+        }
+      },
+      "candidate": {
+        "allMAE": 2.9661548344436754,
+        "count": 86,
+        "perImage": {
+          "3": {
+            "mae": 2.9661548344436754,
+            "count": 86
+          }
+        }
+      }
+    },
+    "4": {
+      "initial": {
+        "allMAE": 2.5042149401754465,
+        "count": 118,
+        "perImage": {
+          "4": {
+            "mae": 2.5042149401754465,
+            "count": 118
+          }
+        }
+      },
+      "candidate": {
+        "allMAE": 2.035826707997399,
+        "count": 118,
+        "perImage": {
+          "4": {
+            "mae": 2.035826707997399,
+            "count": 118
+          }
+        }
+      }
+    },
+    "5": {
+      "initial": {
+        "allMAE": 5.594155231591239,
+        "count": 90,
+        "perImage": {
+          "5": {
+            "mae": 5.594155231591239,
+            "count": 90
+          }
+        }
+      },
+      "candidate": {
+        "allMAE": 5.5682043765069205,
+        "count": 90,
+        "perImage": {
+          "5": {
+            "mae": 5.5682043765069205,
+            "count": 90
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "sideLocal20Percent": true,
+    "twoOriginalObliquesNoRegress0p75": true,
+    "physical": true
+  }
+}

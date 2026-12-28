@@ -31,3 +31,5 @@ python replay.py --repo /path/to/animake --baseline /path/to/original/anime-pilo
 ```
 
 Append `--prepare-only` to verify and stage inputs without rendering or solving. An independent owner preparation reproduced all 24 actual decoded source image bytes, the pinned historical source and exact baseline GLB; the original full study receipts remain the measured candidate evidence. Pass `--baseline-render /path/to/baseline-actual` to reuse the exact original PNG/JSON instead of rendering the baseline. Archived scientific result bytes and figures are the original study; fresh replay output stays in the requested work directory.
+
+The following [fresh spatial quad-cage study](../spatial-cage/README.md) builds a coherent new carrier and tests a local anatomy field. It provides a cleaner scoped scaffold, while the visible nasal and throat result still fails despite improved side contours.
