@@ -1,6 +1,6 @@
 # Q7 — Prompting/skills alone vs. dedicated algorithms on the same AI agent
 
-**Status:** planned; one uncontrolled retrospective (`e1`) recorded.
+**Status:** three-arm comparison planned; one uncontrolled retrospective (`e1`) and one small pilot (`e2`) recorded.
 
 **Question.** Which alignment, diagnosis, and reconstruction tasks can a strong coding agent solve using structured modeling skills and prompting alone, and where do prebuilt specialized algorithms (e.g., `Q1/e4` camera auditing, `Q3/e4` layered hair fitting, crossing gates) provide measurable gains in accuracy, editability, or speed?
 
