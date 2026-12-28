@@ -28,6 +28,7 @@ Reusable operators live in `base/`; character profiles and inputs stay in `tasks
 | Hair locks | `neutral-study/swept-ribbon.mjs`, `neutral-study/traced-lock.mjs`, `fit/mask_row_inverse.py` | Supply Bézier or traced rails, width/thickness profiles, layer order, stable transport, tip treatment and clearance; use a true single apex for pointed locks |
 | Volumes & rig | `model/body.ts`, `model/hand.ts`, `rig/humanoid.ts`, `model/weights.ts`, `motion/springs.ts` | Supply profiles, joint positions, rest pose, limits, and spring parameters |
 | Cloth & hardware | `garments/pattern.ts`, `model/seams.ts`, `model/rigid-part.ts` | Supply patterns, ease, hems, attachments, and collision checks |
+| Pictures & measuring | `qa/render_views.py`, `qa/panel_check.py`, `qa/morph_sweep.py`, `qa/posed_glb.py`, `fit/guidance_maps.py`, `fit/normal_integration.py` | Supply the GLB, panel boxes, morph or clip names, part labels; see [steps a tool measures](measured-steps.md) |
 | Finish | `drawing/toon-program.ts`, `model/contact-shade.ts`, `drawing/ribbon-atlas.ts` | Supply palettes, face-shadow map, masks, UVs, and standard-GLB fallback check |
 
 
@@ -47,6 +48,7 @@ Put reusable geometry, fitting, drawing, and rig operators in `base/`, and keep 
 
 Useful repo checks:
 - Core unit & decoupling suite: `npm test`
+- Every measuring command by step: [steps a tool measures](measured-steps.md)
 - Shape-only topology/attribute preservation check:
   ```sh
   python base/qa/topology_gate.py old.glb new.glb --node "mesh name" --keep TEXCOORD_0 --keep JOINTS_0 --keep WEIGHTS_0
