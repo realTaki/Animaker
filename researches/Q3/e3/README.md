@@ -44,7 +44,7 @@ python run.py --stored-results
 
 ### Replay actual historical inputs
 
-Python 3.12, NumPy 2.3.5, SciPy 1.17.0, Pillow 13, Playwright 1.62; Node 24.24.0 and historical role dependency versions (Three.js 0.179.1, esbuild 0.28.2) installed in the external authorized role checkout. The historical role layout was reference/manju from original commit 93fa05b2340cf823bf69ca91dd304821aadca59b; its reachable successor [166661b](https://github.com/realTaki/Animaker/tree/166661b445d227bb5f4a21f2b21d464235b3d103) has the exact same Git tree 69f006ee59d83c34c8c0481a64dda485b19114f3 and original layered-hair.mjs SHA-256 3505604ecaf63e28fbd6a85759cf85bf0ac752ef31bc86bbcabf1d224e3b7a46. Use that historical source in a temporary external checkout. Current consolidated scratch/manju has different module bytes and is not this exact historical replay. Use `--role-dir` explicitly if the role folder is relocated. The runner refuses to label a differing role source an exact historical replay.
+Python 3.12, NumPy 2.3.5, SciPy 1.17.0, Pillow 13, Playwright 1.62; Node 24.24.0 and historical role dependency versions (Three.js 0.179.1, esbuild 0.28.2) installed in the external authorized role checkout. The historical role layout was reference/manju from original commit 93fa05b2340cf823bf69ca91dd304821aadca59b; its reachable successor [166661b](https://github.com/realTaki/animake/tree/166661b445d227bb5f4a21f2b21d464235b3d103) has the exact same Git tree 69f006ee59d83c34c8c0481a64dda485b19114f3 and original layered-hair.mjs SHA-256 3505604ecaf63e28fbd6a85759cf85bf0ac752ef31bc86bbcabf1d224e3b7a46. Use that historical source in a temporary external checkout. Current consolidated tasks/manju has different module bytes and is not this exact historical replay. Use `--role-dir` explicitly if the role folder is relocated. The runner refuses to label a differing role source an exact historical replay.
 
 For an authorized compatible role checkout, its own current R85 commands generate the ordinary asset and audit into new private locations:
 
@@ -57,7 +57,7 @@ node tools/manju/current.mjs audit  /private/r85/rear85-final-audit
 The historical real source reference frames, calibrated camera metadata and actual model ID frames must be supplied externally, in the exact original relative layout and SHA values listed in `private-input-identities.json`. They are not reconstructable from the aggregate. The runner uses private links to original validated input bytes, not copied media or a source backup.
 
 ```sh
-python run.py --role-root /private/compatible-Animaker \
+python run.py --role-root /private/compatible-Animake \
   --private-input-dir /private/r85 \
   --workdir /tmp/new-r85-diagnostic-private \
   --chromium /path/to/existing/chromium

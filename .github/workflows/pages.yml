@@ -1,4 +1,4 @@
-name: Animaker research progress
+name: Animake research progress
 on:
   push:
     branches: [main]
@@ -7,7 +7,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: animaker-pages
+  group: animake-pages
   cancel-in-progress: true
 jobs:
   build:

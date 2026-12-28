@@ -8,7 +8,7 @@ Read the single executed [experiment notebook](experiment.ipynb) for the real-mo
 - source_capture.py: prepare actual visible semantic observations and source-derived non-cue context; separately capture new held actual source only after fit freeze.
 - fit.py, evaluate.py: original actual analytic ray/ellipsoid fit, visibility-aware triage and fixed held evaluation.
 - result.json, history.json: actual aggregate, per-view outcomes, source hashes and provenance. Private target geometry and candidate parameters remain external.
-- willow-observations.json, willow_board.py: genuine AI-design observations and presentation from [canonical inputs](../../../scratch/willow/inputs/README.md).
+- willow-observations.json, willow_board.py: genuine AI-design observations and presentation from [canonical inputs](../../../tasks/willow/inputs/README.md).
 
 ## Actual replay
 
@@ -18,7 +18,7 @@ Use Python 3 with NumPy, SciPy, Pillow and DejaVu Sans fonts. Use fresh private 
     python fit.py --prepared "$PREPARED" --out "$CANDIDATE"
     python source_capture.py held --source "$SOURCE" --out "$HELD" --freeze "$CANDIDATE/freeze.json"
     python evaluate.py --prepared "$PREPARED" --candidate "$CANDIDATE" --held "$HELD" --out "$EVALUATION"
-    python willow_board.py --inputs ../../../scratch/willow/inputs/views/body --out "$PRIVATE_WILLOW_BOARD"
+    python willow_board.py --inputs ../../../tasks/willow/inputs/views/body --out "$PRIVATE_WILLOW_BOARD"
 
 Original frozen code/config/protocol are unchanged; portable preregistration manifest replaces only absolute input prefixes with aliases. Original historical hash is in history.json. Candidate/receipt hashes include elapsed time: fresh replay may differ in hash while preserving all observations, parameters, metrics and pixels. Verify the full fresh fit-camera pair roster against config, not yaw alone. Willow presentation uses original source image bytes and Nimbus Sans font (URW Base35).
 

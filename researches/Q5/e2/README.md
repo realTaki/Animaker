@@ -29,7 +29,7 @@ The 0.15 (part) and 0.05 (outline) margins and the solid-run crown rule were set
 
 ## Worked case: which hip is the sword on?
 
-Outlines cannot see a part drawn on the wrong side *inside* the body. A coarse 3D model can. In [full-body-four-view.png](../../../scratch/willow/inputs/views/body/full-body-four-view.png) the front and back panels put the sword on the wearer's left hip. The side panel faces image right, so it shows the wearer's **right** side, yet it draws the whole scabbard on top.
+Outlines cannot see a part drawn on the wrong side *inside* the body. A coarse 3D model can. In [full-body-four-view.png](../../../tasks/willow/inputs/views/body/full-body-four-view.png) the front and back panels put the sword on the wearer's left hip. The side panel faces image right, so it shows the wearer's **right** side, yet it draws the whole scabbard on top.
 
 We built a 3D character from this sheet with the sword on the left hip and counted visible scabbard pixels: front 3,442; left side 1,590; **right side 154**; back 0. The side panel therefore contradicts the front panel. Both Gemini sheets are coherent by eye: full scabbard from the left, only the hilt or nothing from the right. Panel readings here are by eye, one part on three sheets; automatic part segmentation remains open.
 

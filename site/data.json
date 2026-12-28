@@ -2,16 +2,16 @@
   "edition": "2026-12-28",
   "ui": {
     "title": {
-      "en": "Animaker — From concept to editable 3D",
-      "zh": "Animaker — 从概念设计到可编辑三维模型"
+      "en": "Animake — From concept to editable 3D",
+      "zh": "Animake — 从概念设计到可编辑三维模型"
     },
     "brandTag": {
-      "en": "INVERSE MODELING",
-      "zh": "逆向建模"
+      "en": "3D MODELING RESEARCH",
+      "zh": "三维建模研究"
     },
     "navStudio": {
-      "en": "Studio",
-      "zh": "角色"
+      "en": "Tasks",
+      "zh": "建模任务"
     },
     "navResearch": {
       "en": "Research",
@@ -30,20 +30,20 @@
       "zh": "由画入形。"
     },
     "heroIntro": {
-      "en": "Editable anime characters from a handful of views.",
-      "zh": "用少量视图，重建可编辑的动漫角色。"
+      "en": "What helps agents make beautiful, editable 3D from designs?",
+      "zh": "什么能帮助智能体将设计变成精美、可编辑的三维模型？"
     },
     "heroCta": {
-      "en": "See the studies",
-      "zh": "查看角色"
+      "en": "Explore the tasks",
+      "zh": "查看建模任务"
     },
     "heroCaption": {
       "en": "Current study renders · 35°",
       "zh": "当前研究模型 · 35°"
     },
     "studioTitle": {
-      "en": "Character studies",
-      "zh": "角色研究"
+      "en": "Modeling tasks",
+      "zh": "建模任务"
     },
     "studioIntro": {
       "en": "The reference stays fixed; rotate the model.",
@@ -70,8 +70,8 @@
       "zh": "参考 · 正面"
     },
     "roleOpen": {
-      "en": "Study",
-      "zh": "研究"
+      "en": "Task",
+      "zh": "任务"
     },
     "roleStatus": {
       "en": "Art review open",
@@ -198,8 +198,8 @@
       "zh": "跳至正文"
     },
     "homeLabel": {
-      "en": "Animaker home",
-      "zh": "Animaker 首页"
+      "en": "Animake home",
+      "zh": "Animake 首页"
     },
     "navLabel": {
       "en": "Main navigation",
@@ -255,14 +255,14 @@
         "en": "Export checked; artistic likeness not yet accepted. Captured 28 Dec 2026, 00:03 UTC.",
         "zh": "导出已核验；整体美术尚未验收。截图：2026.12.28 00:03 UTC。"
       },
-      "links": "scratch/pilot/README.md",
+      "links": "tasks/pilot/README.md",
       "snapshot": {
         "revision": "R212 geometry / R216 export entry",
         "captureUTC": "2026-12-28T00:03:00Z",
         "glbSHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
         "bytes": 23118640,
         "artisticGate": "not accepted",
-        "sourceReceipt": "scratch/pilot/migration-receipt.json"
+        "sourceReceipt": "tasks/pilot/migration-receipt.json"
       },
       "shortRevision": "R212 / R216"
     },
@@ -282,14 +282,14 @@
         "en": "Export checked; artistic likeness not yet accepted. Captured 28 Dec 2026, 00:03 UTC.",
         "zh": "导出已核验；整体美术尚未验收。截图：2026.12.28 00:03 UTC。"
       },
-      "links": "scratch/manju/README.md",
+      "links": "tasks/manju/README.md",
       "snapshot": {
         "revision": "R85",
         "captureUTC": "2026-12-28T00:03:00Z",
         "glbSHA256": "bb2fb4fe3984f2419f7bbef62568c39b30a0d54bcc6c86a0d5d8a37462eb4de2",
         "bytes": 8419392,
         "artisticGate": "not accepted",
-        "sourceReceipt": "scratch/manju/migration-receipt.json"
+        "sourceReceipt": "tasks/manju/migration-receipt.json"
       },
       "shortRevision": "R85"
     },
@@ -309,14 +309,14 @@
         "en": "Export checked; artistic likeness not yet accepted. Captured 28 Dec 2026, 00:03 UTC.",
         "zh": "导出已核验；整体美术尚未验收。截图：2026.12.28 00:03 UTC。"
       },
-      "links": "scratch/willow/README.md",
+      "links": "tasks/willow/README.md",
       "snapshot": {
         "revision": "R49",
         "captureUTC": "2026-12-28T00:03:00Z",
         "glbSHA256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
         "bytes": 17491472,
         "artisticGate": "not accepted",
-        "sourceReceipt": "scratch/willow/migration-receipt.json"
+        "sourceReceipt": "tasks/willow/migration-receipt.json"
       },
       "shortRevision": "R49"
     }
@@ -746,6 +746,34 @@
       "status": "planned",
       "link": "researches/Q8/README.md",
       "experiments": []
+    },
+    {
+      "id": "Q9",
+      "title": {
+        "en": "Practical modeling tools",
+        "zh": "实用建模工具"
+      },
+      "summary": {
+        "en": "Compare tools and reusable templates on the same character task.",
+        "zh": "在同一角色任务比较工具和可复用模板。"
+      },
+      "status": "active",
+      "link": "researches/Q9/README.md",
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Willow hair operators",
+            "zh": "Willow 发束算子"
+          },
+          "status": "active",
+          "summary": {
+            "en": "Actual sweep vs NURBS and loft; protocol locked.",
+            "zh": "实际扫掠、NURBS 与 Loft 对照，方案已锁定。"
+          },
+          "link": "researches/Q9/e1/README.md"
+        }
+      ]
     }
   ],
   "figures": [

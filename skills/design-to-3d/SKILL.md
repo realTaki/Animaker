@@ -5,7 +5,7 @@ description: Model, revise, or verify an editable 3D asset from concept art or m
 
 # Design to usable 3D
 
-Build an editable 3D asset that holds up across views. Animaker currently focuses on stylized anime heads and hair from concept art and AI-generated multiview references, though the workflow below also extends to props, bodies, and clothing.
+Build an editable 3D asset that holds up across views. Animake currently focuses on stylized anime heads and hair from concept art and AI-generated multiview references. The standardized tasks evaluate what an agent can achieve with its own modeling, shared templates, source asset packs and specialized tools; the workflow also extends to props, bodies, and clothing.
 
 **Tooling note:** This skill provides a concrete **template route** designed for general AI agents and non-expert 3D workflows (defaulting to static multiview AI images + CPU scripts, with optional 360° video or GPU priors). Three.js and lightweight CPU authoring form the supported baseline; Blender is an optional enhanced backend for native mesh editing, UVs, rigging, modifiers and simulation. Choose the modeling tools best suited to the task, including your own. Keep the shared editable-asset contracts, standard export, neutral and toon rendering, and measured QA consistent across backends.
 
@@ -57,7 +57,7 @@ For a revision, keep verified work and restart at the earliest failing stage. Se
 
 ## Shared repository operators & QA
 
-Put reusable geometry, fitting, drawing, and rig operators in `base/`, and keep character-specific calibration, profiles, and inputs in `scratch/<role>/`. See the [operator map](references/checkpoints.md#map-the-operation-to-the-repository) before duplicating existing utilities.
+Put reusable geometry, fitting, drawing, and rig operators in `base/`, and keep character-specific calibration, profiles, and inputs in `tasks/<role>/`. See the [operator map](references/checkpoints.md#map-the-operation-to-the-repository) before duplicating existing utilities.
 
 Useful repo checks:
 - Core unit & decoupling suite: `npm test`

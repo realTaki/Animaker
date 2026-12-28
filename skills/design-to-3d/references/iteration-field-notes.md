@@ -36,4 +36,4 @@ Lessons from a nine-revision agent build of an animated Willow ([measured retros
 | Knees | Single joint looked folded | A short arc through the knee |
 | Cloth and hair in dance | Passed in front of the body and tangled | Keep hair below the shoulders and coat below the waist behind the body plane |
 
-Still unsolved: [a fringe that shows the brow in profile](../../../researches/Q3/e6/README.md), [painted vs. fixed eyes](../../../researches/Q2/e8/README.md), and [a small pose set for acceptance](../../../researches/Q4/e1/README.md).
+Still unsolved: [a fringe that shows the brow in profile](../../../researches/Q3/e6/README.md), [painted vs. fixed eyes](../../../researches/Q2/e7/README.md), and [a small pose set for acceptance](../../../researches/Q4/e1/README.md).

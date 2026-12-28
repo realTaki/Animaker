@@ -20,7 +20,7 @@ sys.path.insert(0, str(ROOT / 'base' / 'qa'))
 from opposite_views import crown_part, foreground  # noqa: E402
 from sheet_overlay import slide  # noqa: E402
 
-SHEET = 'scratch/willow/inputs/views/body/full-body-four-view.png'
+SHEET = 'tasks/willow/inputs/views/body/full-body-four-view.png'
 BOXES = {'front': (.02, .265), 'oblique': (.27, .51), 'side': (.51, .69), 'back': (.73, 1.0)}
 HEIGHT = 600  # crown-to-sole, px
 SHOWN = (2, 3, 5, 8, 9)  # revisions drawn in the figure

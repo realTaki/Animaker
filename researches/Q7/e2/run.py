@@ -29,7 +29,7 @@ from read_fbx import read_fbx  # noqa: E402
 from mesh_report import is_clean, mesh_report, read_glb  # noqa: E402
 from section_rows import extents, loft, rows_from_views, squareness, write_glb  # noqa: E402
 
-SHEET = 'scratch/willow/inputs/views/head-bald/inferred-neutral-eight-view-v2.png'
+SHEET = 'tasks/willow/inputs/views/head-bald/inferred-neutral-eight-view-v2.png'
 TOP, BOTTOM = 70, 460  # sheet rows used: just above the crown to the neck
 COLUMNS = {0: (50, 370), 45: (420, 750), 90: (800, 1130)}
 EARS = (190, 270)  # rows, after TOP, where ears hide the cheek in the front view
@@ -211,7 +211,7 @@ def head(name, height=700, folder=None):
     """Real head as triangles in pixels: x, y down from the crown, z front."""
     h = {**HEADS, **GAME}[name]
     if name == 'Willow cage':  # this repository's own hand-authored cage
-        data = ROOT / 'scratch/willow/profile'
+        data = ROOT / 'tasks/willow/profile'
         v = np.array(json.loads((data / 'head-cage-vertices.json').read_text()))
         faces = json.loads((data / 'head-cage-topology.json').read_text())['faces']
         tri = np.array([[f[0], f[i], f[i + 1]] for f in faces for i in range(1, len(f) - 1)])

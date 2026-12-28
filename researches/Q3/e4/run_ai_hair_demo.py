@@ -24,7 +24,7 @@ import camera_audit as ca
 from compositional_hair import fit_hair_arm, rasterize_mask_fast
 
 PUBLIC_SHEETS = [
-    ("manju_head_hair", "scratch/manju/inputs/views/head-with-hair/generated-eight-view.png"),
+    ("manju_head_hair", "tasks/manju/inputs/views/head-with-hair/generated-eight-view.png"),
     ("lumine_ai_head_hair", "references/hjt/generated/head-with-hair-eight-view-ai.png"),
 ]
 NOMINAL_YAWS = tuple(float(i * 45) for i in range(8))
