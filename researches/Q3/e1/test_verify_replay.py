@@ -70,6 +70,20 @@ class VerifyReplayTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "method count mismatch"):
             verify(self.work)
 
+    def test_two_pendant_exact_measured_result_and_wrong_outcome(self):
+        self.name = "two-pendant"
+        self.path = self.work / "code/ayaka/q3-two-side-locks-real-feasibility-v1/evaluation/receipt.json"
+        self.path.parent.mkdir(parents=True)
+        self.ref = self.archive[self.name]
+        result = {k: self.ref[k] for k in ("sourceScope", "sourceTopology", "sourceClearance", "sourceStats", "results", "gate")}
+        result["numericPass"] = self.ref["strictPass"]
+        self.declare(self.make_result(result))
+        self.assertEqual(set(verify(self.work)), {"two-pendant"})
+        result["numericPass"] = True
+        self.declare(self.make_result(result))
+        with self.assertRaisesRegex(ValueError, "strict outcome"):
+            verify(self.work)
+
     def test_valid_subset_and_undeclared_file(self):
         self.declare(self.make_result(self.result()))
         self.assertEqual(set(verify(self.work)), {self.name})

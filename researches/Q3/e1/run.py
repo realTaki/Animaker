@@ -14,6 +14,7 @@ STUDIES={
  'adaptive':('ayaka','q3-adaptive-camera-real-v1'),
  'visible-selection':('ayaka','q3-visible-marker-selection-real-v1'),
  'targeted-side':('ayaka','q3-targeted-side-views-real-v1'),
+ 'two-pendant':('ayaka','q3-two-side-locks-real-feasibility-v1'),
  'visual-hull':('keqing','q3-real-v1'),
  'smooth-distal':('keqing','q3-smooth-real-v1'),
  'known-light':('keqing','q3-camber-real-v1'),
@@ -86,6 +87,11 @@ def experiment(name,d,args,env):
    for idx in [0,1]:run([sys.executable,d/'capture_extra.py',arm,str(idx)],d,env)
   run([sys.executable,d/'fit_extra.py'],d,env)
   run([sys.executable,d/'freeze.py'],d,env)
+ elif name=='two-pendant':
+  for script in ['capture_existing_masks.py','assess_support.py','observe.py']:run([sys.executable,d/script],d,env)
+  run([sys.executable,d/'fit.py','A'],d,env)
+  run([sys.executable,d/'fit.py','B'],d,env)
+  run([sys.executable,d/'freeze.py'],d,env)
  elif name=='adaptive':
   run([sys.executable,d/'acquire.py','M'],d,env);run([sys.executable,d/'acquire.py','H'],d,env);make_freeze(d)
  run([sys.executable,d/'evaluate.py'],d,env)
@@ -108,7 +114,7 @@ def main():
  work=args.workdir.resolve()
  repo=next((p for p in HERE.parents if (p/'base/qa/strict_crossing_gate.py').is_file()),None)
  if work.exists() or (repo is not None and (work==repo or repo in work.parents)) or HERE in work.parents:raise SystemExit('Use a NEW PRIVATE directory OUTSIDE the repository.')
- selected=list(STUDIES)if args.study=='all'else ([k for k,v in STUDIES.items()if v[0]=='keqing']if args.study=='all-keqing'else (['visible-selection','targeted-side']if args.study=='targeted-side'else [args.study]))
+ selected=list(STUDIES)if args.study=='all'else ([k for k,v in STUDIES.items()if v[0]=='keqing']if args.study=='all-keqing'else (['visible-selection','targeted-side','two-pendant']if args.study=='two-pendant'else (['visible-selection','targeted-side']if args.study=='targeted-side'else [args.study])))
  ids=json.loads((RECEIPTS/'source-identities.json').read_text())
  for asset in {STUDIES[n][0]for n in selected}:
   src=getattr(args,asset+'_fbx')
@@ -123,7 +129,7 @@ def main():
   args.visible_marks=args.visible_marks.resolve()
   if sha(args.visible_marks)!='edf77fa0ddc2bd98a52e91afe57febe9de8944b28e32309009021c26a5948234':raise SystemExit('Visible marks SHA differs from historical 16-mark input.')
  env=os.environ.copy()
- if ('cluster'in selected or EARLY.intersection(selected)) and not args.prepare_only:
+ if ('cluster'in selected or 'two-pendant'in selected or EARLY.intersection(selected)) and not args.prepare_only:
   qa=(args.qa_dir.resolve()if args.qa_dir else (repo/'base/qa'if repo else None))
   if not qa or not (qa/'strict_crossing_gate.py').is_file():raise SystemExit('Selected geometry studies need canonical --qa-dir <Animaker>/base/qa.')
   env['ANIMAKER_QA_DIR']=str(qa)

@@ -1148,5 +1148,947 @@
     "frozenHeldScreenshotSHA256": "614a623623703e5e11068e9b8ca2cd97beb6e4abe6e91f88c189b761ae4767e7",
     "scope": "Sparse fixed actual source-visible marker recovery, no automatically inferred identities, no 3D hair surface or role promotion. Matched two additional acquisitions; full point RMS worsens within predeclared tolerance. Prior B8 evaluated on these new held cameras; historical held not used in selection.",
     "independentAudit": "Independent pre-held actual policy enumeration from frozen eight-view records reproduced all 92/91 candidate scores and selected angles, chronology and 21-file freeze plus original base hashes verified, all 16 initial source-ray component mappings checked. Final independent actual new training and held continuous foremost + pixel-center component visibility and source 3D/held projection errors reproduce every metric and all eight true gates. No refit or held-dependent tuning. Scoped point acquisition coverage result only."
+  },
+  "two-pendant": {
+    "sourceScope": "actual cut C2/C3 pendant middle only, hair-material actual context; no upper/lower source endpoints or full hair",
+    "sourceTopology": [
+      {
+        "vertices": 28,
+        "triangles": 40,
+        "components": 1,
+        "Euler": 0,
+        "boundaryEdges": 16,
+        "boundaryVertices": 16,
+        "unused": 0,
+        "nonManifold": 0,
+        "badWinding": 0,
+        "degenerate": 0,
+        "minAreaM2": 7.640187678360464e-06,
+        "strictSelfPairs": 0,
+        "boundaryOnlyExpected": false
+      },
+      {
+        "vertices": 28,
+        "triangles": 40,
+        "components": 1,
+        "Euler": 0,
+        "boundaryEdges": 16,
+        "boundaryVertices": 16,
+        "unused": 0,
+        "nonManifold": 0,
+        "badWinding": 0,
+        "degenerate": 0,
+        "minAreaM2": 7.640187680592628e-06,
+        "strictSelfPairs": 0,
+        "boundaryOnlyExpected": false
+      }
+    ],
+    "sourceClearance": {
+      "byPartPair": {},
+      "internalPairs": 0,
+      "interPartPairs": 0,
+      "contextPairs": 0,
+      "total": 0
+    },
+    "sourceStats": {
+      "hairVertices": 2107,
+      "hairTriangles": 3855,
+      "hairComponents": 23,
+      "visibleContextVertices": 13563,
+      "visibleContextTriangles": 19197,
+      "selectedPhysicalComponents": 4,
+      "selectedTriangles": 2573
+    },
+    "results": {
+      "A": {
+        "parts": [
+          {
+            "component": 2,
+            "trueSurfaceRMSMm": 1.7872873966714888,
+            "physical": {
+              "topology": {
+                "vertices": 85,
+                "triangles": 128,
+                "components": 1,
+                "Euler": 1,
+                "boundaryEdges": 40,
+                "boundaryVertices": 40,
+                "unused": 0,
+                "nonManifold": 0,
+                "badWinding": 0,
+                "degenerate": 0,
+                "minAreaM2": 9.377688643454373e-06,
+                "strictSelfPairs": 0,
+                "boundaryOnlyExpected": true
+              },
+              "continuity": {
+                "maxFineCenterTurnDegrees": 0.166904688895156,
+                "maxWidthAxisStepDegrees": 0.09135008688113645,
+                "normalLongitudinalP95Degrees": 0.3399839899960811,
+                "minHalfWidthMm": 5.451369607452142,
+                "maxCamberMm": 0.3376037609551213,
+                "rootAndEndYMaxError": 0.0
+              },
+              "pass": true
+            },
+            "fit": {
+              "component": 2,
+              "fitSeconds": 3.4557186659949366,
+              "optimizerNfev": 8,
+              "trueFunctionCalls": 168,
+              "cost": 4.579833121322138,
+              "status": 2,
+              "anchorCount": 0
+            },
+            "held": [
+              {
+                "angle": [
+                  18,
+                  -12
+                ],
+                "sourcePixels": 387,
+                "candidatePixels": 604,
+                "sharedPixels": 383,
+                "IoU": 0.6299342105263158,
+                "depthMAEMm": 2.5751314960019887,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  78,
+                  18
+                ],
+                "sourcePixels": 356,
+                "candidatePixels": 211,
+                "sharedPixels": 210,
+                "IoU": 0.5882352941176471,
+                "depthMAEMm": 4.393238909178029,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  138,
+                  6
+                ],
+                "sourcePixels": 396,
+                "candidatePixels": 407,
+                "sharedPixels": 386,
+                "IoU": 0.9256594724220624,
+                "depthMAEMm": 2.4095362712492743,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  198,
+                  -18
+                ],
+                "sourcePixels": 371,
+                "candidatePixels": 604,
+                "sharedPixels": 369,
+                "IoU": 0.6089108910891089,
+                "depthMAEMm": 1.9874827284636682,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  258,
+                  12
+                ],
+                "sourcePixels": 369,
+                "candidatePixels": 201,
+                "sharedPixels": 200,
+                "IoU": 0.5405405405405406,
+                "depthMAEMm": 3.085456578400959,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  318,
+                  -6
+                ],
+                "sourcePixels": 396,
+                "candidatePixels": 407,
+                "sharedPixels": 386,
+                "IoU": 0.9256594724220624,
+                "depthMAEMm": 2.995156384342434,
+                "evaluable": true
+              }
+            ],
+            "evaluableCameras": 6,
+            "sourceSupportedCameras": 6,
+            "meanHeldIoU": 0.7031566468529563,
+            "meanHeldDepthMAEMm": 2.9076670612727256
+          },
+          {
+            "component": 3,
+            "trueSurfaceRMSMm": 1.517654897709784,
+            "physical": {
+              "topology": {
+                "vertices": 85,
+                "triangles": 128,
+                "components": 1,
+                "Euler": 1,
+                "boundaryEdges": 40,
+                "boundaryVertices": 40,
+                "unused": 0,
+                "nonManifold": 0,
+                "badWinding": 0,
+                "degenerate": 0,
+                "minAreaM2": 7.98525453274818e-06,
+                "strictSelfPairs": 0,
+                "boundaryOnlyExpected": true
+              },
+              "continuity": {
+                "maxFineCenterTurnDegrees": 0.16812002221142058,
+                "maxWidthAxisStepDegrees": 1.4179867027591149,
+                "normalLongitudinalP95Degrees": 3.736306527728546,
+                "minHalfWidthMm": 4.412106223891701,
+                "maxCamberMm": 3.4999999999999996,
+                "rootAndEndYMaxError": 0.0
+              },
+              "pass": true
+            },
+            "fit": {
+              "component": 3,
+              "fitSeconds": 6.507655110995984,
+              "optimizerNfev": 13,
+              "trueFunctionCalls": 273,
+              "cost": 2.865906986257174,
+              "status": 2,
+              "anchorCount": 0
+            },
+            "held": [
+              {
+                "angle": [
+                  18,
+                  -12
+                ],
+                "sourcePixels": 415,
+                "candidatePixels": 434,
+                "sharedPixels": 392,
+                "IoU": 0.8577680525164114,
+                "depthMAEMm": 0.8232923436414649,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  78,
+                  18
+                ],
+                "sourcePixels": 279,
+                "candidatePixels": 182,
+                "sharedPixels": 180,
+                "IoU": 0.6405693950177936,
+                "depthMAEMm": 1.2654949861121432,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  138,
+                  6
+                ],
+                "sourcePixels": 441,
+                "candidatePixels": 428,
+                "sharedPixels": 412,
+                "IoU": 0.9015317286652079,
+                "depthMAEMm": 3.733024728809185,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  198,
+                  -18
+                ],
+                "sourcePixels": 421,
+                "candidatePixels": 430,
+                "sharedPixels": 394,
+                "IoU": 0.862144420131291,
+                "depthMAEMm": 3.919639630451675,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  258,
+                  12
+                ],
+                "sourcePixels": 268,
+                "candidatePixels": 179,
+                "sharedPixels": 173,
+                "IoU": 0.6313868613138686,
+                "depthMAEMm": 1.8301433122985153,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  318,
+                  -6
+                ],
+                "sourcePixels": 441,
+                "candidatePixels": 428,
+                "sharedPixels": 412,
+                "IoU": 0.9015317286652079,
+                "depthMAEMm": 0.7727986659301544,
+                "evaluable": true
+              }
+            ],
+            "evaluableCameras": 6,
+            "sourceSupportedCameras": 6,
+            "meanHeldIoU": 0.7991553643849634,
+            "meanHeldDepthMAEMm": 2.057398944540523
+          }
+        ],
+        "clearance": {
+          "byPartPair": {},
+          "internalPairs": 0,
+          "interPartPairs": 0,
+          "contextPairs": 0,
+          "total": 0
+        },
+        "heldGap": [
+          {
+            "angle": [
+              18,
+              -12
+            ],
+            "trueGapPixels": 4140,
+            "falseFill": 99
+          },
+          {
+            "angle": [
+              78,
+              18
+            ],
+            "trueGapPixels": 613,
+            "falseFill": 2
+          },
+          {
+            "angle": [
+              138,
+              6
+            ],
+            "trueGapPixels": 3227,
+            "falseFill": 19
+          },
+          {
+            "angle": [
+              198,
+              -18
+            ],
+            "trueGapPixels": 4101,
+            "falseFill": 106
+          },
+          {
+            "angle": [
+              258,
+              12
+            ],
+            "trueGapPixels": 575,
+            "falseFill": 4
+          },
+          {
+            "angle": [
+              318,
+              -6
+            ],
+            "trueGapPixels": 3227,
+            "falseFill": 19
+          }
+        ],
+        "contextVisible": [
+          {
+            "angle": [
+              18,
+              -12
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              }
+            ]
+          },
+          {
+            "angle": [
+              78,
+              18
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 72,
+                "candidateVisiblePixels": 38,
+                "contextVisibleIoU": 0.5277777777777778
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 279,
+                "candidateVisiblePixels": 182,
+                "contextVisibleIoU": 0.6405693950177936
+              }
+            ]
+          },
+          {
+            "angle": [
+              138,
+              6
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 441,
+                "candidateVisiblePixels": 428,
+                "contextVisibleIoU": 0.9015317286652079
+              }
+            ]
+          },
+          {
+            "angle": [
+              198,
+              -18
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 368,
+                "candidateVisiblePixels": 601,
+                "contextVisibleIoU": 0.6069651741293532
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 6,
+                "candidateVisiblePixels": 17,
+                "contextVisibleIoU": 0.35294117647058826
+              }
+            ]
+          },
+          {
+            "angle": [
+              258,
+              12
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 369,
+                "candidateVisiblePixels": 201,
+                "contextVisibleIoU": 0.5405405405405406
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 240,
+                "candidateVisiblePixels": 168,
+                "contextVisibleIoU": 0.6721311475409836
+              }
+            ]
+          },
+          {
+            "angle": [
+              318,
+              -6
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 373,
+                "candidateVisiblePixels": 389,
+                "contextVisibleIoU": 0.9438775510204082
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              }
+            ]
+          }
+        ],
+        "meanRMSMm": 1.6524711471906364,
+        "meanHeldIoU": 0.7511560056189599,
+        "meanHeldDepthMAEMm": 2.4825330029066244,
+        "totalGapPixels": 15883,
+        "totalGapFill": 249
+      },
+      "B": {
+        "parts": [
+          {
+            "component": 2,
+            "trueSurfaceRMSMm": 1.4465950064904212,
+            "physical": {
+              "topology": {
+                "vertices": 85,
+                "triangles": 128,
+                "components": 1,
+                "Euler": 1,
+                "boundaryEdges": 40,
+                "boundaryVertices": 40,
+                "unused": 0,
+                "nonManifold": 0,
+                "badWinding": 0,
+                "degenerate": 0,
+                "minAreaM2": 7.363317436642318e-06,
+                "strictSelfPairs": 0,
+                "boundaryOnlyExpected": true
+              },
+              "continuity": {
+                "maxFineCenterTurnDegrees": 0.18046683550356224,
+                "maxWidthAxisStepDegrees": 0.8515807871687213,
+                "normalLongitudinalP95Degrees": 4.98391491665606,
+                "minHalfWidthMm": 4.010081539108054,
+                "maxCamberMm": 3.499969790382906,
+                "rootAndEndYMaxError": 0.0
+              },
+              "pass": true
+            },
+            "fit": {
+              "component": 2,
+              "fitSeconds": 16.792853610008024,
+              "optimizerNfev": 45,
+              "trueFunctionCalls": 825,
+              "cost": 3.5358271110508896,
+              "status": 0,
+              "anchorCount": 2
+            },
+            "held": [
+              {
+                "angle": [
+                  18,
+                  -12
+                ],
+                "sourcePixels": 387,
+                "candidatePixels": 460,
+                "sharedPixels": 377,
+                "IoU": 0.8021276595744681,
+                "depthMAEMm": 3.9168540028039533,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  78,
+                  18
+                ],
+                "sourcePixels": 356,
+                "candidatePixels": 257,
+                "sharedPixels": 257,
+                "IoU": 0.7219101123595506,
+                "depthMAEMm": 4.526153930583381,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  138,
+                  6
+                ],
+                "sourcePixels": 396,
+                "candidatePixels": 321,
+                "sharedPixels": 321,
+                "IoU": 0.8106060606060606,
+                "depthMAEMm": 0.7041203556922857,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  198,
+                  -18
+                ],
+                "sourcePixels": 371,
+                "candidatePixels": 449,
+                "sharedPixels": 360,
+                "IoU": 0.782608695652174,
+                "depthMAEMm": 0.8027570655239501,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  258,
+                  12
+                ],
+                "sourcePixels": 369,
+                "candidatePixels": 267,
+                "sharedPixels": 265,
+                "IoU": 0.7142857142857143,
+                "depthMAEMm": 0.8569343053382775,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  318,
+                  -6
+                ],
+                "sourcePixels": 396,
+                "candidatePixels": 321,
+                "sharedPixels": 321,
+                "IoU": 0.8106060606060606,
+                "depthMAEMm": 4.348810170983633,
+                "evaluable": true
+              }
+            ],
+            "evaluableCameras": 6,
+            "sourceSupportedCameras": 6,
+            "meanHeldIoU": 0.7736907171806714,
+            "meanHeldDepthMAEMm": 2.525938305154247
+          },
+          {
+            "component": 3,
+            "trueSurfaceRMSMm": 1.591011229965177,
+            "physical": {
+              "topology": {
+                "vertices": 85,
+                "triangles": 128,
+                "components": 1,
+                "Euler": 1,
+                "boundaryEdges": 40,
+                "boundaryVertices": 40,
+                "unused": 0,
+                "nonManifold": 0,
+                "badWinding": 0,
+                "degenerate": 0,
+                "minAreaM2": 7.777354664405881e-06,
+                "strictSelfPairs": 0,
+                "boundaryOnlyExpected": true
+              },
+              "continuity": {
+                "maxFineCenterTurnDegrees": 0.25945725058686253,
+                "maxWidthAxisStepDegrees": 0.23868376372088806,
+                "normalLongitudinalP95Degrees": 4.588005967239554,
+                "minHalfWidthMm": 4.175270582766557,
+                "maxCamberMm": 3.4910909264325554,
+                "rootAndEndYMaxError": 0.0
+              },
+              "pass": true
+            },
+            "fit": {
+              "component": 3,
+              "fitSeconds": 16.113834805000806,
+              "optimizerNfev": 45,
+              "trueFunctionCalls": 765,
+              "cost": 4.347700517627435,
+              "status": 0,
+              "anchorCount": 2
+            },
+            "held": [
+              {
+                "angle": [
+                  18,
+                  -12
+                ],
+                "sourcePixels": 415,
+                "candidatePixels": 464,
+                "sharedPixels": 372,
+                "IoU": 0.7337278106508875,
+                "depthMAEMm": 3.97958412290581,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  78,
+                  18
+                ],
+                "sourcePixels": 279,
+                "candidatePixels": 224,
+                "sharedPixels": 209,
+                "IoU": 0.7108843537414966,
+                "depthMAEMm": 3.3614576043493547,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  138,
+                  6
+                ],
+                "sourcePixels": 441,
+                "candidatePixels": 409,
+                "sharedPixels": 399,
+                "IoU": 0.88470066518847,
+                "depthMAEMm": 0.979334400542136,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  198,
+                  -18
+                ],
+                "sourcePixels": 421,
+                "candidatePixels": 464,
+                "sharedPixels": 373,
+                "IoU": 0.728515625,
+                "depthMAEMm": 0.9799428833403956,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  258,
+                  12
+                ],
+                "sourcePixels": 268,
+                "candidatePixels": 218,
+                "sharedPixels": 204,
+                "IoU": 0.723404255319149,
+                "depthMAEMm": 1.2153950749373277,
+                "evaluable": true
+              },
+              {
+                "angle": [
+                  318,
+                  -6
+                ],
+                "sourcePixels": 441,
+                "candidatePixels": 409,
+                "sharedPixels": 399,
+                "IoU": 0.88470066518847,
+                "depthMAEMm": 3.7796273826784508,
+                "evaluable": true
+              }
+            ],
+            "evaluableCameras": 6,
+            "sourceSupportedCameras": 6,
+            "meanHeldIoU": 0.7776555625147455,
+            "meanHeldDepthMAEMm": 2.3825569114589125
+          }
+        ],
+        "clearance": {
+          "byPartPair": {},
+          "internalPairs": 0,
+          "interPartPairs": 0,
+          "contextPairs": 0,
+          "total": 0
+        },
+        "heldGap": [
+          {
+            "angle": [
+              18,
+              -12
+            ],
+            "trueGapPixels": 4140,
+            "falseFill": 105
+          },
+          {
+            "angle": [
+              78,
+              18
+            ],
+            "trueGapPixels": 613,
+            "falseFill": 0
+          },
+          {
+            "angle": [
+              138,
+              6
+            ],
+            "trueGapPixels": 3227,
+            "falseFill": 3
+          },
+          {
+            "angle": [
+              198,
+              -18
+            ],
+            "trueGapPixels": 4101,
+            "falseFill": 106
+          },
+          {
+            "angle": [
+              258,
+              12
+            ],
+            "trueGapPixels": 575,
+            "falseFill": 0
+          },
+          {
+            "angle": [
+              318,
+              -6
+            ],
+            "trueGapPixels": 3227,
+            "falseFill": 3
+          }
+        ],
+        "contextVisible": [
+          {
+            "angle": [
+              18,
+              -12
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              }
+            ]
+          },
+          {
+            "angle": [
+              78,
+              18
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 72,
+                "candidateVisiblePixels": 54,
+                "contextVisibleIoU": 0.75
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 279,
+                "candidateVisiblePixels": 224,
+                "contextVisibleIoU": 0.7108843537414966
+              }
+            ]
+          },
+          {
+            "angle": [
+              138,
+              6
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 441,
+                "candidateVisiblePixels": 409,
+                "contextVisibleIoU": 0.88470066518847
+              }
+            ]
+          },
+          {
+            "angle": [
+              198,
+              -18
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 368,
+                "candidateVisiblePixels": 448,
+                "contextVisibleIoU": 0.7855579868708972
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 6,
+                "candidateVisiblePixels": 8,
+                "contextVisibleIoU": 0.5555555555555556
+              }
+            ]
+          },
+          {
+            "angle": [
+              258,
+              12
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 369,
+                "candidateVisiblePixels": 267,
+                "contextVisibleIoU": 0.7142857142857143
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 240,
+                "candidateVisiblePixels": 182,
+                "contextVisibleIoU": 0.7583333333333333
+              }
+            ]
+          },
+          {
+            "angle": [
+              318,
+              -6
+            ],
+            "parts": [
+              {
+                "component": 2,
+                "sourceVisiblePixels": 373,
+                "candidateVisiblePixels": 305,
+                "contextVisibleIoU": 0.8176943699731903
+              },
+              {
+                "component": 3,
+                "sourceVisiblePixels": 0,
+                "candidateVisiblePixels": 0,
+                "contextVisibleIoU": null
+              }
+            ]
+          }
+        ],
+        "meanRMSMm": 1.5188031182277992,
+        "meanHeldIoU": 0.7756731398477085,
+        "meanHeldDepthMAEMm": 2.45424760830658,
+        "totalGapPixels": 15883,
+        "totalGapFill": 217
+      }
+    },
+    "gate": {
+      "bothPhysicalTopologyContinuity": true,
+      "bothActualClearance": true,
+      "absoluteRMS": true,
+      "absoluteDepth": false,
+      "absoluteIoU": true,
+      "heldCoverage": true,
+      "negativeSpace": false,
+      "relativeRMSGain": false,
+      "relativeDepthGain": false,
+      "relativeIoUNoRegression": true
+    },
+    "independentVisualGate": "FAIL for complete source-equivalent shape; some local C2 visual improvement",
+    "freezeSHA256": "f5818947ceca2fd30462c2f96bd649fb9a2a4e97724ee04d03e4cef442a55992",
+    "source": "ayaka",
+    "resultSHA256": "3b9aeb8b5aa074501cbe5cc022a56933dc6b0e75f8d3b91b0ca3ef81435ffef6",
+    "originalFreezeSHA256": "f5818947ceca2fd30462c2f96bd649fb9a2a4e97724ee04d03e4cef442a55992",
+    "strictPass": false,
+    "sourceAssistedOracle": true,
+    "independentAudit": "Original freeze, all six by two by three actual masks/true front-depth and deterministic ten-thousand-point RMS reproduced by independent inverse pixel-center renderer and actual full source-context canonical strict gate. Source cuts actual connected tube surfaces, two boundary rings each (Euler0). A/B open planar sheets Euler1, both zero self/inter/context crossings, exact six gates pass/four fail; actual B narrows purple C2 slab with some shading gain but other pendant does not improve. No refit/retune.",
+    "feasibility": {
+      "spanWorldYMetres": [
+        0.14,
+        0.25
+      ],
+      "stationsPerComponent": 12,
+      "localizedOf24": 23,
+      "maxSpatialSpanMm": 12,
+      "minMaxPositiveViews": 4,
+      "actualImageSampleCounts": [
+        560,
+        590
+      ],
+      "previouslySolvedSurfaceAnchorsPerComponent": [
+        2,
+        2
+      ],
+      "sameAcquiredCameras": 10,
+      "additionalActualHeldCameraPairs": 6
+    },
+    "actualRenderedScreenshotSHA256": {
+      "isolated": "cd5d934e321d84f244718d62b63d97d024a64517437fdd11d7c1c88836d72af7",
+      "context": "bf4a5c5541513ac5e2e27c2e69b6b87bcd859319623d375b5d760dca5df3fe58"
+    },
+    "decision": "Keep actual scoped negative. B modest C2 improvement, but mean RMS/depth gains do not meet prereg relative thresholds, C2 absolute depth and gap fail, and source annular topology is not represented by sheet family. No further accessory fit, whole natural hair or role promotion."
   }
 }
