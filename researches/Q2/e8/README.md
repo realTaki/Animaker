@@ -1,0 +1,21 @@
+# Q2/e8 — GNM human-head prior for stylized character reconstruction
+
+[Read the executed experiment notebook](experiment.ipynb). The lightweight actual Dot Cloud CPU study tests official GNM Shape v4 and GLR Edge XXS on three real Animake source turns. The exact source model is a fast editable parametric human prior; it is not yet an accepted anime initializer in these conditions. Independent full official GMR/JAX CPU/GPU trials are separate arms within this question.
+
+## Reproduce the actual CPU study
+
+Download the pinned official source/model weights into a fresh working folder using `acquire.py`; `prepare_inputs.py` retrieves the exact authorized public source videos and the official human image, decodes the prespecified frames and writes the original inspection grid. `prepare_registered.py` regenerates every exact selected PNG using the frozen crop rectangles and config, checking the historical hashes. The original decoder/version and dependency record matter for exact crop replay. Supply the original Python 3.12, NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0, FFmpeg (see environment.json) and the small dependencies in `requirements-minimal.txt`. The full TensorFlow/JAX GNM package installation is unnecessary for this lightweight path.
+
+From a fresh external working folder containing these source files:
+
+```sh
+python -m pip install --no-deps --target deps -r requirements-minimal.txt
+python acquire.py
+python prepare_inputs.py
+python prepare_registered.py
+OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2 PYTHONPATH=deps:upstream python run.py
+```
+
+The original frozen source and input manifests are unchanged. The replay writes actual source and candidate arrays only under the local fresh work folder; the notebook reads the compact aggregate and ordinary comparison image. See [protocol](protocol.md), [input provenance](input-acquisition.json), [official source and weight digests](acquisition.json) and [full result](result.json). The full-pipeline comparison code is under [kaggle](kaggle/).
+
+The original source-only manifest was independently verified at transfer (SHA-256 dfd6b0fb9c0428c274cf260e4b920da118d8882992e9e4c06a71f785f6957200). The notebook was independently executed from the real aggregate and exact ordinary comparison image.

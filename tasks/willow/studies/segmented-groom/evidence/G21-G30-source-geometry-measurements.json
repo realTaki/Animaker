@@ -5,14 +5,14 @@
   "eye_recipe": "Actual same physical head P/I independently rastered with all opaque triangles at exact stock close camera 295\u00d7374, height .46m, center(0,1.612,0); near-eye iris/sclera ID pixel counts head only and with actual hair, no back-face filter (geometric conservative). Not photorealistic gaze or camera truth.",
   "rows": [
     {
-      "candidate": "G18",
-      "actual_screenshot_sha256": "7734abd1a4af52c1b46bbf62861bca861b9c343ba8523713510ba66b38b7b3de",
+      "candidate": "G21",
+      "actual_screenshot_sha256": "5a3c6fdd5136ac249b2359e11639823452144a5e91cbc0872be3334e2aaea21e",
       "rear_nominal_source_silhouette": {
-        "iou": 0.825883292022014,
-        "missing_fraction": 0.11607464028776979,
-        "extra_fraction": 0.07027877697841727,
-        "lower_iou": 0.8205049471170249,
-        "lower_missing_fraction": 0.12913271772587362
+        "iou": 0.8339250078773238,
+        "missing_fraction": 0.10748651079136691,
+        "extra_fraction": 0.07025629496402877,
+        "lower_iou": 0.8338109860116001,
+        "lower_missing_fraction": 0.11500995835596596
       },
       "actual_eye_visibility": [
         {
@@ -74,14 +74,83 @@
       ]
     },
     {
-      "candidate": "G21",
-      "actual_screenshot_sha256": "5a3c6fdd5136ac249b2359e11639823452144a5e91cbc0872be3334e2aaea21e",
+      "candidate": "G28",
+      "actual_screenshot_sha256": "9f7c8eb3f4bef4effb60f93ed209de504bb77ed933d68a7509a3e52822a1ff2a",
       "rear_nominal_source_silhouette": {
-        "iou": 0.8339250078773238,
-        "missing_fraction": 0.10748651079136691,
+        "iou": 0.8340300388614641,
+        "missing_fraction": 0.10737410071942446,
         "extra_fraction": 0.07025629496402877,
-        "lower_iou": 0.8338109860116001,
-        "lower_missing_fraction": 0.11500995835596596
+        "lower_iou": 0.8339815762538383,
+        "lower_missing_fraction": 0.11482889733840304
+      },
+      "actual_eye_visibility": [
+        {
+          "yaw": 45,
+          "near_eye": "R",
+          "visible_without_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "visible_with_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        },
+        {
+          "yaw": 90,
+          "near_eye": "R",
+          "visible_without_hair_pixels": {
+            "iris": 246,
+            "sclera": 184
+          },
+          "visible_with_hair_pixels": {
+            "iris": 246,
+            "sclera": 184
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        },
+        {
+          "yaw": -90,
+          "near_eye": "L",
+          "visible_without_hair_pixels": {
+            "iris": 247,
+            "sclera": 183
+          },
+          "visible_with_hair_pixels": {
+            "iris": 247,
+            "sclera": 173
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 0.9453551912568307
+        },
+        {
+          "yaw": -45,
+          "near_eye": "L",
+          "visible_without_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "visible_with_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "candidate": "G30",
+      "actual_screenshot_sha256": "9e0a8812f394ae682b512a3af03a2fa758b1005edb865c5c00e87c9b97c3a5f8",
+      "rear_nominal_source_silhouette": {
+        "iou": 0.8337948976166499,
+        "missing_fraction": 0.10651978417266188,
+        "extra_fraction": 0.07158273381294963,
+        "lower_iou": 0.8336000544792128,
+        "lower_missing_fraction": 0.11345283360492486
       },
       "actual_eye_visibility": [
         {

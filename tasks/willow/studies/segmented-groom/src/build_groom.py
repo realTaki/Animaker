@@ -271,7 +271,14 @@ def outer_bang_ring(name,y,row,width):
   d=side_surface_x(y,z,sign)+.004+min(.005,width*.11)*arch**1.2
   d+=min(.0028,width*.09)*arch**.8 if front else -.0003*arch
   out.append([sign*d,y,z])
- return (1-blend)*row+blend*np.asarray(out)
+ section=(1-blend)*row+blend*np.asarray(out)
+ # Source f239 broad outer forelocks have two gentle curved flow ridges, not
+ # a uniformly flat sheet. Raise the original outer skin by a small bounded
+ # crescent relief (same topology, no new separate floating sliver).
+ for j,(u,fr) in enumerate(zip(U,UP)):
+  if not fr:continue
+  arch=ramp(u);rad=unit(np.array([section[j,0],0.,section[j,2]]));gain=smooth(1.683,1.642,y);det=.0020*min(1.,width/.03)*gain*arch*(np.exp(-((u+.43)/.29)**2)+np.exp(-((u-.40)/.29)**2));section[j]+=rad*det
+ return section
 def outer_bang_tip(name,x,y,z):
  if not name.startswith(('B1','B5')):return np.asarray([x,y,z])
  sign=-1 if name.startswith('B1')else 1;zc=outer_bang_depth(y,sign)
@@ -308,8 +315,8 @@ source_bang('B3 center swept feather',
  [[275,69],[254,101],[233,153],[234,194],[250,237],[276,277],[303,295]],
  [[275,69],[286,92],[274,143],[269,187],[278,237],[291,277],[303,295]],.010)
 source_bang('B4 right central feather',
- [[281,71],[264,105],[272,157],[286,207],[319,251],[374,284]],
- [[281,71],[320,103],[351,152],[378,205],[384,248],[374,284]],.008)
+ [[281,71],[297,105],[306,157],[319,207],[350,251],[374,284]],
+ [[281,71],[320,103],[344,152],[367,205],[382,248],[374,284]],.008)
 source_bang('B5 right outer bang',
  [[291,74],[329,111],[372,169],[401,232],[414,286],[413,323],[405,359]],
  [[291,74],[343,96],[401,145],[438,208],[453,265],[440,319],[405,359]],.0015)
@@ -404,7 +411,7 @@ def back_sheet_row(y,xl,xr,level,inner=False,side=0):
   row.append([x,y,z])
  return np.asarray(row)
 
-def actual_rear_leaf(name,idx):
+def actual_rear_leaf(name,idx,return_geometry=False):
  left,right=[np.asarray(x,float)for x in BACK_RAILS[name]];assert np.array_equal(left[0],right[0])and np.array_equal(left[-1],right[-1]);lf=PchipInterpolator(left[:,1],left[:,0]);rf=PchipInterpolator(right[:,1],right[:,0]);last=left[-1];tip_y=BACK_TOP-(last[1]-BACK_CENTER[1])*BACK_S;tip_x=back_x(last[0]);ys=CROWN_Y+[1.673,1.661,1.649,1.637,1.625,1.613,1.601,1.589,1.577,1.565,1.553,1.541,1.529,1.517,1.505,1.493,1.481,1.469,1.457]+np.linspace(1.457,tip_y,26)[1:-1].tolist()
  def lower(y):
   sy=back_pixel_y(y);raw=np.clip(sy,left[0,1]+.01,left[-1,1]-.001);cut=np.clip(sy,102,256);l=float(lf(raw));r=float(rf(raw));g=smooth(1.47,1.42,y)
@@ -422,8 +429,45 @@ def actual_rear_leaf(name,idx):
   else:row=(1-g)*common_crown_row(y,name)+g*lower(y)
   rows.append(row)
  tip=np.array([tip_x,tip_y,back_z(tip_y,tip_x)+[.016,-.004,0.,-.005,.014][idx]])
+ if return_geometry:return rows,tip,ys
  emit(name,'rear-length',CROWN_ROOT,rows,tip,{'actual_rear_source_frame':599,'source_left_rail_px':left.tolist(),'source_right_rail_px':right.tolist(),'source_profile_frame':559,'shared_upper_stations_y_m':ys[:30],'source':'actual rear S-wave projected rail and profile posterior depth; five independently closed tapered crescent leaves, shared physical boundaries above transition'})
-for i,name in enumerate(BACK_RAILS):actual_rear_leaf(name,i)
+# Actual F599/F379 central top feather tapers to x≈220,y≈242 instead
+# of one uninterrupted plate from crown to lower hem. Keep the original
+# central crown sector, taper its own feather; a separate lower curved
+# crescent begins at an actual anterior vertex behind the top feather.
+CENTRAL_TOP_LEFT=np.array([[205,100],[201,133],[202,155],[208,181],[214,205],[218,228],[220,246]],float)
+CENTRAL_TOP_RIGHT=np.array([[205,100],[247,133],[247,155],[244,181],[235,205],[226,228],[220,246]],float)
+CENTRAL_LOWER_LEFT=np.array([[221,170],[200,191],[198,211],[190,235],[185,257],[199,285],[219,305],[232,329],[224,355],[214,378],[214,399],[238,409]],float)
+CENTRAL_LOWER_RIGHT=np.array([[221,170],[254,191],[259,211],[261,239],[266,265],[253,290],[246,311],[248,333],[246,365],[252,399],[238,409]],float)
+def central_top_feather(name):
+ left,right=CENTRAL_TOP_LEFT,CENTRAL_TOP_RIGHT;lf=PchipInterpolator(left[:,1],left[:,0]);rf=PchipInterpolator(right[:,1],right[:,0]);pt=left[-1];tip_y=BACK_TOP-(pt[1]-BACK_CENTER[1])*BACK_S;tip_x=back_x(pt[0]);ys=CROWN_Y+[1.673,1.661,1.649,1.637,1.625,1.613,1.601,1.589,1.577,1.565,1.553]+np.linspace(1.553,tip_y,13)[1:-1].tolist()
+ rows=[]
+ for y in ys:
+  g=smooth(1.613,1.54,y)
+  if g==0:row=common_crown_row(y,name)
+  else:
+   py=back_pixel_y(y);v=np.clip(py,left[0,1]+.01,left[-1,1]-.001);v2=np.clip(py,102,256);l=float(lf(v));r=float(rf(v));blend=smooth(1.577,1.495,y)
+   l=(1-blend)*float(BACK_FUN[2](v2))+blend*l;r=(1-blend)*float(BACK_FUN[3](v2))+blend*r
+   low=back_sheet_row(y,back_x(l),back_x(r),-.005*smooth(1.577,1.49,y))
+   row=(1-g)*common_crown_row(y,name)+g*low if g<1 else low
+  rows.append(row)
+ tip=np.array([tip_x,tip_y,back_z(tip_y,tip_x)-.005]);emit(name,'rear-length',CROWN_ROOT,rows,tip,{'actual_rear_source_frame':599,'actual_close_rear_frame':379,'source_left_rail_px':left.tolist(),'source_right_rail_px':right.tolist(),'source':'Actual short central upper feather ends near f599 x220,y246; common original crown sector, independent tapered posterior layer, no full-length plate.'})
+def central_lower_feather():
+ parent=next(t for t in meshes if t['name']=='R3 broad central S');v=np.asarray(parent['P']);rr=v[np.abs(v[:,1]-1.577)<1e-7];assert len(rr)==12;root=rr[np.argmax(rr[:,2]-.6*np.abs(rr[:,0]))];y0=root[1]
+ # The original G21 long S-wave rail is already validated for coverage and
+ # shape. Reuse its *procedural* lower section generator, not old mesh data.
+ # A newly separated shorter top feather and exact lower parent attachment
+ # preserve the original lower envelope instead of inventing a second broad
+ # unrelated patch. Slight positive depth only while upper feather overlaps.
+ old_rows,old_tip,old_y=actual_rear_leaf('R3 broad central S',2,True);sel=[i for i,y in enumerate(old_y)if y<y0-1e-8];keep=sel[:6]+np.array(sel[6:])[np.unique(np.round(np.linspace(0,len(sel[6:])-1,min(20,len(sel[6:])))).astype(int))].tolist();rows=[]
+ for i in keep:
+  y=old_y[i];row=old_rows[i].copy();depth=.016*(1-smooth(1.560,1.577,y))*smooth(1.365,1.465,y);row[:,2]+=depth
+  rows.append(row)
+ emit('R6 central lower S curl','rear-length',root,rows,old_tip,{'actual_rear_source_frame':599,'original_G21_lower_source_rails_px':BACK_RAILS['R3 broad central S'],'physical_attachment':{'parent_clump':parent['name'],'exact_parent_vertex_m':root.tolist()},'source':'Actual validated lower S-wave procedural rails reused; short upper feather physically separate. Old shared lower envelope preserved, modest anterior layer separation only in upper overlap.'})
+for i,name in enumerate(BACK_RAILS):
+ if i==2:central_top_feather(name)
+ else:actual_rear_leaf(name,i)
+
 def free_leaf(name,family,K,n_pref,s_hint,steps,z_level=None):
  K=np.array(K,float);rt=K[0,:3];tip=K[-1,:3]
  rows,tip,fr=free_rows(rt,None,K,np.array(s_hint,float),np.array(n_pref,float),steps,root=True,flat=family=='inner',z_level=z_level)
@@ -480,6 +524,21 @@ free_leaf('L1 left delicate outer arc','temples',[
 cow=np.array([[.005,1.783,.014,0,0,0],[-.017,1.808,.015,.008,.002,.0025],[-.032,1.840,.016,.019,.003,.003],[-.014,1.871,.017,.018,.003,.003],[.022,1.881,.018,.013,.002,.002],[.049,1.867,.019,.006,.0015,.0015],[.056,1.852,.019,0,0,0]],float)
 cr,cd=ray_skin(0,0);cow[:,:3]+=cr+cd*.0075-cow[0,:3]
 free_leaf('A1 spring cowlick','cowlick',cow,[0,0,1],[1,0,0],24)
+# Actual f239 slender center-right secondary sweep, observed as a separate
+# narrow taper beside the dominant B4 lock (tip ≈x344,y287). Root adheres to
+# exact existing B4 crown section, not a whole extra cap.
+def center_front_wisp():
+ parent=next(q for q in meshes if q['name']=='B4 right central feather');v=np.asarray(parent['P']);r=v[abs(v[:,1]-1.745)<1e-7];assert len(r)==12
+ target=source_xy([292,108])[0];root=r[np.argmin(abs(r[:,0]-target)+.15*abs(r[:,2]-r[:,2].max()))];y0=root[1]
+ l=np.array([[292,108],[282,137],[287,176],[292,211],[307,244],[330,273],[346,287]],float);rr=np.array([[292,108],[305,137],[314,176],[321,211],[332,244],[342,273],[346,287]],float);lf=PchipInterpolator(l[:,1],l[:,0]);rf=PchipInterpolator(rr[:,1],rr[:,0]);pt=source_xy(l[-1]);y1=pt[1];rows=[]
+ for t in np.linspace(0,1,18)[1:-1]:
+  y=y0+(y1-y0)*t;sy=np.clip(((1.612-y)*proj_scale+374/2-source_shift[1])/source_scale,l[0,1]+.01,l[-1,1]-.001);xl=float(lf(sy));xr=float(rf(sy));w=max(.0002,(xr-xl)*source_scale/proj_scale);blend=smooth(0,.17,t);row=[]
+  for u,fr in zip(U,UP):
+   x,_=source_xy([xl+(xr-xl)*(u+1)/2,sy]);x=(1-blend)*root[0]+blend*x;arch=ramp(u);z=coherent_front_z(x,y)+.016+min(.0028,.14*w)*arch**1.1+(min(.0018,.12*w)*arch**.83 if fr else -.00025*arch);z=(1-blend)*root[2]+blend*z;row.append([x,y,z])
+  rows.append(np.asarray(row))
+ tip=np.array([pt[0],pt[1],coherent_front_z(*pt)+.016]);emit('B6 slender center sweep','bangs',root,rows,tip,{'actual_front_source_frame':239,'source_left_rail_px':l.tolist(),'source_right_rail_px':rr.tolist(),'physical_attachment':{'parent_clump':parent['name'],'exact_parent_vertex_m':root.tolist()},'source':'Actual narrow secondary tapered wisp beside main B4; fixed front depth and exact original crown attachment.'})
+central_lower_feather()
+center_front_wisp()
 # G12 targeted repair bands, based on actual G11 strict intersection witnesses.
 # Each band has lower-out/low/full-high/upper-out support; local lateral or
 # anterior shift vanishes outside it. Original clump root and apex remain
@@ -496,8 +555,8 @@ for m,a in zip(meshes,author):
  # endpoints stay exact: these are separately authored semantic closed leaves.
  w[0]=w[-1]=0.;v+=w[:,None]*delta[None,:];m['P']=v.tolist()
  a['localized_clearance_repair']={'band_support_y_m':band,'offset_m':delta.tolist(),'root_and_tip_exact':True,'original_source':'G11 actual strict interclump witnesses; no geometry moved outside the affected clump/band'}
-out={'schema':'willow-segmented-groom.v21','head_mesh_sha256':hashlib.sha256(HEAD.read_bytes()).hexdigest(),'reference_video_sha256':'e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b','design':'Original common-Y scalp-partitioned tapered clumps, synchronized shared crown sector boundaries, independent free curl guide knots and thin cambered crescent sections. No global scalp or backing mesh. Targeted smooth clearance shifts only in observed overlap bands and asymmetric late fringe taper corrections. Exact inverted actual physical crown boundary mapping from observed front seams, preserving shared boundaries. Actual rear F599 seam/S-wave rails and F559 posterior profile replace unrelated free rear strips, new independent lower secondary curls and source shoulder paths; physical tilted-crescent outer temple wrap protects eye visibility; rear clump side-depth sweep and real shoulder S curves; selected secondary locks re-traced from persistent interior F599 source coverage gaps in verified G16 stock rear silhouette. Actual both side source long region coverage corridors guide re-routed shoulder strands and two independent narrow nape transition crescents with fuller oriented depth volume; nape transition leaves deliberately assigned interior lateral depth ownership rather than intersecting side shoulder/rear layers. Nape transition roots attach to exact anterior vertices on the original outer rear leaves at the observed side emergence, removing redundant intersected upper paths. No global visible cap.','meshes':meshes}
+out={'schema':'willow-segmented-groom.v28-pre','head_mesh_sha256':hashlib.sha256(HEAD.read_bytes()).hexdigest(),'reference_video_sha256':'e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b','design':'Original common-Y scalp-partitioned tapered clumps, synchronized shared crown sector boundaries, independent free curl guide knots and thin cambered crescent sections. No global scalp or backing mesh. Targeted smooth clearance shifts only in observed overlap bands and asymmetric late fringe taper corrections. Exact inverted actual physical crown boundary mapping from observed front seams, preserving shared boundaries. Actual rear F599 seam/S-wave rails and F559 posterior profile replace unrelated free rear strips, new independent lower secondary curls and source shoulder paths; physical tilted-crescent outer temple wrap protects eye visibility; rear clump side-depth sweep and real shoulder S curves; selected secondary locks re-traced from persistent interior F599 source coverage gaps in verified G16 stock rear silhouette. Actual both side source long region coverage corridors guide re-routed shoulder strands and two independent narrow nape transition crescents with fuller oriented depth volume; nape transition leaves deliberately assigned interior lateral depth ownership rather than intersecting side shoulder/rear layers. Nape transition roots attach to exact anterior vertices on the original outer rear leaves at the observed side emergence, removing redundant intersected upper paths. The actual source central short swept upper feather and independently tapered lower S curl replace one full-length center plate at comparable combined topology budget; reuse of independently validated G21 lower procedural S-wave rails, earlier exact root and limited physical depth offset preserve prior coverage. No global visible cap.','meshes':meshes}
 D=P/'dist';D.mkdir(exist_ok=True)
-(D/'groom-G21.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
-(D/'groom-G21-authoring.json').write_text(json.dumps({'source':out['design'],'head_mesh_sha256':out['head_mesh_sha256'],'parts':author,'totalV':sum(x['V']for x in author),'totalT':sum(x['T']for x in author)},indent=2)+'\n')
-print('Actual',len(meshes),'clumps, V/T',sum(x['V']for x in author),sum(x['T']for x in author), 'sha',hashlib.sha256((D/'groom-G21.json').read_bytes()).hexdigest())
+(D/'groom-G28-pre.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
+(D/'groom-G28-pre-authoring.json').write_text(json.dumps({'source':out['design'],'head_mesh_sha256':out['head_mesh_sha256'],'parts':author,'totalV':sum(x['V']for x in author),'totalT':sum(x['T']for x in author)},indent=2)+'\n')
+print('Actual',len(meshes),'clumps, V/T',sum(x['V']for x in author),sum(x['T']for x in author), 'sha',hashlib.sha256((D/'groom-G28-pre.json').read_bytes()).hexdigest())

@@ -1,0 +1,779 @@
+{
+  "scope": "Exploratory actual three-role prior transfer with prospective frozen source views, manual sparse marks and model evaluation. Single-reader marks, approximate source yaw and style; not calibrated 3D truth. No GMR.",
+  "source_revision": "fe217c372de406426ac25dd5c3dd2dda14643ed4",
+  "upstream_commit": "69a73d4e70c0daacdb2af9e71cc8e52260868781",
+  "model_sha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "glr_sha256": "3bc19356b095dd4973e9781c771eb0838787f7dc5c3e1544b56c7670d01cb174",
+  "threads": 2,
+  "camera": {
+    "weak_perspective": true,
+    "yaw_window_deg": 25,
+    "pitch_deg": 12,
+    "roll_deg": 12,
+    "scale_px_range": [
+      150,
+      1200
+    ],
+    "view_registration_only_on_held_anchors": true
+  },
+  "fit": {
+    "head_identity_dims": 170,
+    "bounds": [
+      -3,
+      3
+    ],
+    "ridge_px_per_coefficient": 3,
+    "alternating_iterations": 12,
+    "early_stop_coeff_norm": 0.01,
+    "expression_zero": true
+  },
+  "points": {
+    "Louter": [
+      36
+    ],
+    "Linner": [
+      39
+    ],
+    "Lupper": [
+      37,
+      38
+    ],
+    "Llower": [
+      40,
+      41
+    ],
+    "Rinner": [
+      42
+    ],
+    "Router": [
+      45
+    ],
+    "Rupper": [
+      43,
+      44
+    ],
+    "Rlower": [
+      46,
+      47
+    ],
+    "nose": [
+      30
+    ],
+    "mouthL": [
+      48
+    ],
+    "mouthR": [
+      54
+    ],
+    "chin": [
+      8
+    ]
+  },
+  "glr": {
+    "resolution": 448,
+    "repeat_per_input": 3,
+    "warmup": 1,
+    "nearest_sparse_vertex_max_relative_head_height": 0.025
+  },
+  "measure": {
+    "held_nonregistration_mae_max_px": 7,
+    "held_relative_improvement_min": 0.15,
+    "require_all_three_roles": true,
+    "manual_point_tolerance_px": 5,
+    "model_runtime_repeats": 30
+  },
+  "roster": [
+    {
+      "role": "pilot",
+      "input": "pilot-001-crop.png",
+      "frame": 240,
+      "crop": [
+        45,
+        90,
+        675,
+        720
+      ],
+      "yaw_nominal": 0,
+      "near": "both",
+      "points": {
+        "Louter": [
+          137,
+          279
+        ],
+        "Linner": [
+          197,
+          286
+        ],
+        "Lupper": [
+          170,
+          269
+        ],
+        "Llower": [
+          170,
+          303
+        ],
+        "Rinner": [
+          255,
+          286
+        ],
+        "Router": [
+          314,
+          278
+        ],
+        "Rupper": [
+          286,
+          269
+        ],
+        "Rlower": [
+          285,
+          303
+        ],
+        "nose": [
+          226,
+          336
+        ],
+        "mouthL": [
+          207,
+          375
+        ],
+        "mouthR": [
+          246,
+          375
+        ],
+        "chin": [
+          223,
+          425
+        ]
+      },
+      "split": "fit",
+      "sha256": "b5271ee86ac6817cb01e83dc665578787ccee5ef366bf54506ea6cff709c3484",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    },
+    {
+      "role": "pilot",
+      "input": "pilot-003-crop.png",
+      "frame": 280,
+      "crop": [
+        45,
+        90,
+        675,
+        720
+      ],
+      "yaw_nominal": 35,
+      "near": "both",
+      "points": {
+        "Louter": [
+          208,
+          278
+        ],
+        "Linner": [
+          275,
+          287
+        ],
+        "Lupper": [
+          242,
+          268
+        ],
+        "Llower": [
+          244,
+          303
+        ],
+        "Rinner": [
+          323,
+          286
+        ],
+        "Router": [
+          359,
+          275
+        ],
+        "Rupper": [
+          337,
+          270
+        ],
+        "Rlower": [
+          337,
+          303
+        ],
+        "nose": [
+          321,
+          329
+        ],
+        "mouthL": [
+          280,
+          375
+        ],
+        "mouthR": [
+          312,
+          375
+        ],
+        "chin": [
+          295,
+          425
+        ]
+      },
+      "split": "fit",
+      "sha256": "f81ae749b70ae9a210a58d3054e20c0ecab377ef6c1c3a20e5493ea99bce3612",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    },
+    {
+      "role": "pilot",
+      "input": "pilot-011-crop.png",
+      "frame": 440,
+      "crop": [
+        45,
+        90,
+        675,
+        720
+      ],
+      "yaw_nominal": -55,
+      "near": "R",
+      "points": {
+        "Rinner": [
+          133,
+          282
+        ],
+        "Router": [
+          198,
+          277
+        ],
+        "Rupper": [
+          162,
+          267
+        ],
+        "Rlower": [
+          162,
+          303
+        ],
+        "nose": [
+          84,
+          325
+        ],
+        "mouthL": [
+          108,
+          373
+        ],
+        "mouthR": [
+          130,
+          373
+        ],
+        "chin": [
+          126,
+          425
+        ]
+      },
+      "split": "held",
+      "sha256": "8d3629f192396b75f983b0d05f167e3e806582fdb05bd4c5255d18b28be519fa",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Router",
+        "Rinner"
+      ]
+    },
+    {
+      "role": "manju",
+      "input": "manju-001-crop.png",
+      "frame": 0,
+      "crop": [
+        30,
+        55,
+        690,
+        715
+      ],
+      "yaw_nominal": 0,
+      "near": "both",
+      "points": {
+        "Louter": [
+          113,
+          281
+        ],
+        "Linner": [
+          189,
+          288
+        ],
+        "Lupper": [
+          155,
+          274
+        ],
+        "Llower": [
+          167,
+          313
+        ],
+        "Rinner": [
+          252,
+          279
+        ],
+        "Router": [
+          329,
+          260
+        ],
+        "Rupper": [
+          292,
+          261
+        ],
+        "Rlower": [
+          289,
+          301
+        ],
+        "nose": [
+          219,
+          327
+        ],
+        "mouthL": [
+          223,
+          363
+        ],
+        "mouthR": [
+          233,
+          363
+        ],
+        "chin": [
+          225,
+          406
+        ]
+      },
+      "split": "fit",
+      "sha256": "c4ddc939fbf1a944dc71a6a4c8fdf7a7f39795c157ec05aeada541bb2a97d606",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    },
+    {
+      "role": "manju",
+      "input": "manju-003-crop.png",
+      "frame": 40,
+      "crop": [
+        30,
+        55,
+        690,
+        715
+      ],
+      "yaw_nominal": 35,
+      "near": "both",
+      "points": {
+        "Louter": [
+          197,
+          273
+        ],
+        "Linner": [
+          275,
+          281
+        ],
+        "Lupper": [
+          243,
+          268
+        ],
+        "Llower": [
+          243,
+          312
+        ],
+        "Rinner": [
+          325,
+          280
+        ],
+        "Router": [
+          372,
+          267
+        ],
+        "Rupper": [
+          347,
+          266
+        ],
+        "Rlower": [
+          340,
+          304
+        ],
+        "nose": [
+          314,
+          326
+        ],
+        "mouthL": [
+          302,
+          364
+        ],
+        "mouthR": [
+          311,
+          364
+        ],
+        "chin": [
+          291,
+          406
+        ]
+      },
+      "split": "fit",
+      "sha256": "3a78927efc9800360f53275afc143e8da7a0d594b530c33c3617dce7d68793a7",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    },
+    {
+      "role": "manju",
+      "input": "manju-005-crop.png",
+      "frame": 80,
+      "crop": [
+        30,
+        55,
+        690,
+        715
+      ],
+      "yaw_nominal": -80,
+      "near": "R",
+      "points": {
+        "Rinner": [
+          109,
+          268
+        ],
+        "Router": [
+          159,
+          254
+        ],
+        "Rupper": [
+          131,
+          251
+        ],
+        "Rlower": [
+          132,
+          298
+        ],
+        "nose": [
+          73,
+          319
+        ],
+        "mouthL": [
+          103,
+          361
+        ],
+        "mouthR": [
+          107,
+          361
+        ],
+        "chin": [
+          117,
+          401
+        ]
+      },
+      "split": "held",
+      "sha256": "e83cdf8851b62c2dd96e7c89a511074034f59db0997ff886674b6449078968f5",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Router",
+        "Rinner"
+      ]
+    },
+    {
+      "role": "willow",
+      "input": "willow-001-crop.png",
+      "frame": 0,
+      "crop": [
+        360,
+        0,
+        920,
+        560
+      ],
+      "yaw_nominal": 0,
+      "near": "both",
+      "points": {
+        "Louter": [
+          111,
+          245
+        ],
+        "Linner": [
+          185,
+          251
+        ],
+        "Lupper": [
+          159,
+          227
+        ],
+        "Llower": [
+          159,
+          281
+        ],
+        "Rinner": [
+          263,
+          250
+        ],
+        "Router": [
+          337,
+          245
+        ],
+        "Rupper": [
+          290,
+          230
+        ],
+        "Rlower": [
+          290,
+          281
+        ],
+        "nose": [
+          225,
+          304
+        ],
+        "mouthL": [
+          206,
+          343
+        ],
+        "mouthR": [
+          245,
+          344
+        ],
+        "chin": [
+          224,
+          410
+        ]
+      },
+      "split": "fit",
+      "sha256": "80d98a9d777a565809b262ee8e1a9b30450684bbe8335f5c73a5a86e44945833",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    },
+    {
+      "role": "willow",
+      "input": "willow-003-crop.png",
+      "frame": 40,
+      "crop": [
+        360,
+        0,
+        920,
+        560
+      ],
+      "yaw_nominal": -35,
+      "near": "both",
+      "points": {
+        "Louter": [
+          80,
+          245
+        ],
+        "Linner": [
+          119,
+          251
+        ],
+        "Lupper": [
+          105,
+          228
+        ],
+        "Llower": [
+          105,
+          282
+        ],
+        "Rinner": [
+          180,
+          248
+        ],
+        "Router": [
+          258,
+          244
+        ],
+        "Rupper": [
+          211,
+          227
+        ],
+        "Rlower": [
+          212,
+          280
+        ],
+        "nose": [
+          129,
+          304
+        ],
+        "mouthL": [
+          131,
+          344
+        ],
+        "mouthR": [
+          164,
+          344
+        ],
+        "chin": [
+          164,
+          408
+        ]
+      },
+      "split": "fit",
+      "sha256": "c58b90a53274787ea5e51d7720227a3bc92ae3721bcf362184e15fe82a4f9753",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    },
+    {
+      "role": "willow",
+      "input": "willow-012-crop.png",
+      "frame": 220,
+      "crop": [
+        360,
+        0,
+        920,
+        560
+      ],
+      "yaw_nominal": 35,
+      "near": "L",
+      "points": {
+        "Louter": [
+          179,
+          246
+        ],
+        "Linner": [
+          256,
+          249
+        ],
+        "Lupper": [
+          225,
+          228
+        ],
+        "Llower": [
+          225,
+          280
+        ],
+        "Rinner": [
+          325,
+          248
+        ],
+        "Router": [
+          372,
+          244
+        ],
+        "Rupper": [
+          340,
+          229
+        ],
+        "Rlower": [
+          340,
+          280
+        ],
+        "nose": [
+          305,
+          303
+        ],
+        "mouthL": [
+          274,
+          343
+        ],
+        "mouthR": [
+          309,
+          342
+        ],
+        "chin": [
+          297,
+          409
+        ]
+      },
+      "split": "held",
+      "sha256": "c87daaa4542a12100cb9853c2a76eef486e6757debae47fee17b4d5f94e95cb0",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner"
+      ]
+    },
+    {
+      "role": "human",
+      "input": "human-crop.png",
+      "frame": null,
+      "crop": [
+        -40,
+        0,
+        424,
+        464
+      ],
+      "yaw_nominal": 0,
+      "near": "both",
+      "points": {
+        "Louter": [
+          143,
+          227
+        ],
+        "Linner": [
+          184,
+          230
+        ],
+        "Lupper": [
+          161,
+          217
+        ],
+        "Llower": [
+          161,
+          237
+        ],
+        "Rinner": [
+          241,
+          219
+        ],
+        "Router": [
+          291,
+          216
+        ],
+        "Rupper": [
+          267,
+          203
+        ],
+        "Rlower": [
+          267,
+          226
+        ],
+        "nose": [
+          216,
+          297
+        ],
+        "mouthL": [
+          185,
+          332
+        ],
+        "mouthR": [
+          264,
+          325
+        ],
+        "chin": [
+          240,
+          426
+        ]
+      },
+      "split": "control",
+      "sha256": "aa1089025dc54763f9d58620c4a47af549cc0ba67b439a2b3951cb7ea4faaf0e",
+      "registration_anchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner",
+        "Rinner",
+        "Router"
+      ]
+    }
+  ]
+}

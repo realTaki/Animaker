@@ -233,28 +233,6 @@
   "camera_height_m": 0.92,
   "rows": [
     {
-      "id": "G18",
-      "source_frame": 559,
-      "yaw_nominal": 90,
-      "source_crop_sha256": "6f2af0702324096969e521d4534ec6044fb0bcf0687845f69ce01ddd0103ae9c",
-      "source_mask_pixels": 13109,
-      "target_support_overlap": 0.8010527118773362,
-      "missing": 0.19894728812266382,
-      "union_iou": 0.621397715841174,
-      "extra": 0.2891143489205889
-    },
-    {
-      "id": "G19",
-      "source_frame": 559,
-      "yaw_nominal": 90,
-      "source_crop_sha256": "6f2af0702324096969e521d4534ec6044fb0bcf0687845f69ce01ddd0103ae9c",
-      "source_mask_pixels": 13109,
-      "target_support_overlap": 0.9027385765504615,
-      "missing": 0.09726142344953849,
-      "union_iou": 0.7172121212121212,
-      "extra": 0.25867724464108627
-    },
-    {
       "id": "G21",
       "source_frame": 559,
       "yaw_nominal": 90,
@@ -266,26 +244,26 @@
       "extra": 0.25867724464108627
     },
     {
-      "id": "G18",
-      "source_frame": 659,
-      "yaw_nominal": -90,
-      "source_crop_sha256": "525721a69445335c4319c7160137fc2e7f50672b82343ad6a99f1e960172e0b9",
-      "source_mask_pixels": 10470,
-      "target_support_overlap": 0.8520534861509074,
-      "missing": 0.14794651384909266,
-      "union_iou": 0.5802276422764228,
-      "extra": 0.4684813753581662
+      "id": "G28",
+      "source_frame": 559,
+      "yaw_nominal": 90,
+      "source_crop_sha256": "6f2af0702324096969e521d4534ec6044fb0bcf0687845f69ce01ddd0103ae9c",
+      "source_mask_pixels": 13109,
+      "target_support_overlap": 0.8993058204287131,
+      "missing": 0.1006941795712869,
+      "union_iou": 0.7304665716587149,
+      "extra": 0.23113891219772675
     },
     {
-      "id": "G19",
-      "source_frame": 659,
-      "yaw_nominal": -90,
-      "source_crop_sha256": "525721a69445335c4319c7160137fc2e7f50672b82343ad6a99f1e960172e0b9",
-      "source_mask_pixels": 10470,
-      "target_support_overlap": 0.9595988538681949,
-      "missing": 0.040401146131805156,
-      "union_iou": 0.6670871788061882,
-      "extra": 0.43849092645654253
+      "id": "G30",
+      "source_frame": 559,
+      "yaw_nominal": 90,
+      "source_crop_sha256": "6f2af0702324096969e521d4534ec6044fb0bcf0687845f69ce01ddd0103ae9c",
+      "source_mask_pixels": 13109,
+      "target_support_overlap": 0.9070867343046761,
+      "missing": 0.09291326569532382,
+      "union_iou": 0.7367866658405106,
+      "extra": 0.23113891219772675
     },
     {
       "id": "G21",
@@ -297,6 +275,28 @@
       "missing": 0.04126074498567335,
       "union_iou": 0.6664896089237102,
       "extra": 0.43849092645654253
+    },
+    {
+      "id": "G28",
+      "source_frame": 659,
+      "yaw_nominal": -90,
+      "source_crop_sha256": "525721a69445335c4319c7160137fc2e7f50672b82343ad6a99f1e960172e0b9",
+      "source_mask_pixels": 10470,
+      "target_support_overlap": 0.9587392550143267,
+      "missing": 0.04126074498567335,
+      "union_iou": 0.6829500612328208,
+      "extra": 0.4038204393505253
+    },
+    {
+      "id": "G30",
+      "source_frame": 659,
+      "yaw_nominal": -90,
+      "source_crop_sha256": "525721a69445335c4319c7160137fc2e7f50672b82343ad6a99f1e960172e0b9",
+      "source_mask_pixels": 10470,
+      "target_support_overlap": 0.9669531996179561,
+      "missing": 0.03304680038204393,
+      "union_iou": 0.6878184659283919,
+      "extra": 0.4058261700095511
     }
   ],
   "caveat": "Manual true source hair polygon + warm chroma, preserves larger gray holes. Not calibrated 3D truth, source video sides differ. Both source and prediction restricted to identical y>=175 source-plane support (corrected prior mismatch where only prediction was cropped). Target support overlap (recall) measures only the manually isolated long side region; off-target includes any other model hair outside this semantic region."
