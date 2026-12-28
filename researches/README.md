@@ -4,7 +4,7 @@ Animake studies what AI agents need to make beautiful, editable 3D characters fr
 
 Primary performance evidence comes from actual game-model benchmarks (known 3D ground truth) paired with real AI-generated multi-view references, plus blind evaluation on three independent character concepts (`Pilot`, `Manju`, `Willow`). Lightweight synthetic checks are used only for unit tests and math sanity checks.
 
-A **Q** is a research question; an **e** is a controlled experiment or ablation with defined inputs, comparisons, and measured outcomes. IDs stay stable across positive and negative results.
+A **Q** is a research question; an **e** is a controlled experiment or ablation with defined inputs, comparisons, and measured outcomes. IDs stay stable across positive and negative results. Link consequential skill recommendations to their relevant actual Q/e or reproducible role study and describe the tested conditions; use a new e when a meaningful, unresolved choice benefits from a controlled comparison. Carry measured findings into the skill; let recurring workflow failures and important untested recommendations guide the next real experiment. This keeps established evidence and useful artistic starting heuristics easy to distinguish.
 
 | Question | Focus | Current evidence |
 |---|---|---|
@@ -14,9 +14,10 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 | [Q4](Q4/README.md) | End-to-end quality, editability, and efficiency on independent character concepts | Planned |
 | [Q5](Q5/README.md) | Local semantic detail consistency, chirality, part count, and occlusion | [e1 coarse-model chirality and occlusion](Q5/e1/experiment.ipynb) (actual 4/4 coherent-negative stage; positive sensitivity open); [e2 opposite-view mirror check](Q5/e2/README.md) (eleven real AI sheets; positive, one blind spot); [e3 single/two anchor identity](Q5/e3/experiment.ipynb) (3/4, floor effect); [e4 temporal consistency](Q5/e4/experiment.ipynb) (negative actual Willow case) |
 | [Q6](Q6/README.md) | Coherent style drift and selecting consistent reference clusters | [e1 real reference families](Q6/e1/experiment.ipynb) (actual 4/7 negative; natural Willow, held Manju, real fixed-mesh controls) |
-| [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | [e1 nine-revision retrospective](Q7/e1/experiment.ipynb) (uncontrolled mask re-score archive); [e2 agent-tuned vs. outline-read head numbers](Q7/e2/experiment.ipynb) (one-agent pilot; tool closer on given views, not at an unseen angle; exported mesh checked on two sample and two game characters; fails on open face shells); three-arm comparison planned |
+| [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | [e1 nine-revision retrospective](Q7/e1/experiment.ipynb) (uncontrolled mask re-score archive); [e2 agent-tuned vs. outline-read head numbers](Q7/e2/experiment.ipynb) (one-agent pilot; tool closer on given views, not at an unseen angle; exported mesh checked on two sample and two game characters; fails on open face shells); [e3 heads from AI sheets and videos](Q7/e3/experiment.ipynb) (three own characters; unused panels mostly within 0.6 to 1.8% of height; bands on the surface still open); three-arm comparison planned |
 | [Q8](Q8/README.md) | Resource-efficient learned 3D generation and editable latent prediction | Planned / literature comparison |
 | [Q9](Q9/README.md) | Practical modeling tools, reusable starting assets, and optional authoring backends | [e1 actual Willow hair operator comparison](Q9/e1/experiment.ipynb) (NURBS 8/9, Loft 7/9; local geometry/UV comparison; whole-groom artistic redesign comes before design-quality comparison) |
+| [Q10](Q10/README.md) | Editable semantic appearance on fixed 3D geometry | [e1 Willow fixed skin pigment](Q10/e1/experiment.ipynb) (exploratory source-region gain; prospective 8-view export fidelity passes, original geometry exact) |
 
 ## Status legend
 

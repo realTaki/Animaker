@@ -39,3 +39,7 @@ The historical crop adapter checks each of the six exact JPEG hashes. The fresh-
 - For ordinary visual comparisons, the included `continuous-base-view.ts`, `continuous-eye-view.ts` and `continuous-optics-view.ts` render standard GLTFLoader scenes. Bundle the appropriate viewer with the repository's esbuild, provide the generated camera JSON, mesh JSON and base64 GLB in its `cameras`, `cage` and `base` script elements, and capture the 1680 × 1400 canvas. The corresponding `*-report.py` scripts compare the actual pixels and loader geometry using `ANIMAKE_WILLOW_STUDY_DIR` set to the generated output directory. This is a separate visual step from the six-export replay.
 
 See the [face topology workflow](../../../../skills/design-to-3d/references/topology-and-deformation.md#from-block-to-moving-apertures) for the reusable method. The role study retains original source and compact evidence; produce model and visual artifacts in your chosen output directory.
+
+## Fixed skin appearance
+
+The same exact final physical carrier is the input to [Q10/e1](../../../../researches/Q10/e1/experiment.ipynb). Its five additional source files fit and bake the editable skin pigment field and compare ordinary viewer output; the experiment keeps physical geometry and all unaffected materials unchanged. The notebook contains the actual appearance evidence and optional replay entry.

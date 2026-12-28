@@ -1,0 +1,9 @@
+# Q10 — Editable semantic appearance on fixed 3D geometry
+
+**Question.** Which combination of surface-attached pigment, stylized shadow fields, authored normals, and optional lighting produces coherent and editable anime character appearance while preserving an independently evaluated physical model?
+
+**Hypothesis.** A color region attached to a semantic surface can express design-specific cheek, lid, iris and neck shading more consistently than a generic normal-light threshold when the reference contains persistent graphic shadow shapes. Dynamic lighting and outlines can remain independently adjustable layers. Compare fixed-geometry baselines and identical cameras, preserving the existing topology, optical components and material/rig contracts.
+
+**Metrics.** Actual observed-region color and mask agreement, unseen-for-appearance view comparisons, component and accessor identity, texture/UV mapping, ordinary-loader appearance fidelity from additional directions, and motion/light responsiveness when required by the intended asset. Distinguish source-image appearance matching from physical geometry recovery and from predicting scene illumination.
+
+- [e1 — Fixed skin pigment on the original Willow carrier](e1/experiment.ipynb): exploratory source appearance (four fit and two appearance-check frames) improved the two observed shade-region IoUs from .374/.243 to .780/.804; the prospectively frozen eight-camera static export comparison passed ten numeric gates and all eight independent visual pairs. All 47 original accessors and geometry stayed exact. The measured scope is fixed surface color and standard-loader portability; whole-face art and dynamic light response are separate questions.
