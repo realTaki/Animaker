@@ -16,3 +16,5 @@
 - [e8](e8/experiment.ipynb): one large hair sheet vs. separate locks, built from a drawing — **mixed**: locks won 14 of 16 blind pairs (AI judge), match the drawn tips and run faster, but their outline at untouched angles is 0.9 points of head height worse.
 
 - [e9 — Editable groom control and reuse](e9/experiment.ipynb): actual six native locks, closed paired-rail cubic crescent versus flat card, relative shape gains on both roles; absolute 51/59 reject and three new Willow contact categories. B root-cap orientation caveat; no donor transfer. Phase II same native smooth/flat/wire visual cues: flat rejects (Willow recall 94.26→80.91%, Manju width abstains), wire exposes rows but not semantic rail identity. Group G2.
+
+Related source-budget evidence: [Q9/e12 native complexity census](../Q9/e12/experiment.ipynb) measures four game-converted sources (4.6–14.8k pure-hair triangles; 8–14 exact-position vertex masses) and eight correlated VRoid-template sources (8.9–28.7k; 60–132 masses). These are actual source topology proxies, not authored locks, quality or a universal groom count.

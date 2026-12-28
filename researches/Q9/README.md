@@ -20,6 +20,8 @@
 
 - [e11 — Continuous anatomical body junctions: observation qualification](e11/experiment.ipynb): two actual frozen input checks fail, 222/328→323/328 valid supports; both arms recover 56/56, but shoulder-near torso 3/8 misses ≥6/8. No candidate fit, export, held pose or topology evaluation. Anatomical connected-body hypothesis remains unmeasured.
 
+- [e12 — Native source complexity census](e12/experiment.ipynb): mixed/observational. 18 original files, 16 representative characters plus excluded variants/bodies; median 42,554.5 T native total. Game-converted versus correlated VRoid-template pure-hair shares16.63%/53.05% and exact-position masses8–14/60–132. Unknown semantic residuals retained; connectivity is not authored lock count, no quality/fit gate.
+
 ## Candidate Three.js agent tools
 
 - [Google Three-Live](https://github.com/google/three-live/tree/9c1ab42abb134be10b156c7d41d0e7432531b63a) ([Apache-2.0](https://github.com/google/three-live/blob/9c1ab42abb134be10b156c7d41d0e7432531b63a/LICENSE)) documents an agent-oriented sandbox, portable CPU CLI/stdio MCP, multi-angle renders, spatial checks, reference comparisons and GLB/USDZ export. This is a promising replacement for some custom browser-capture plumbing. Its documented runtime uses Three.js r171; Animake currently pins r179. Evaluate actual character attributes, material/skin/morph support, export fidelity and diagnostic cost on the same approved source before choosing the integration. Its domain kits and optional image-to-scene route are distinct from semantic anime likeness modeling.

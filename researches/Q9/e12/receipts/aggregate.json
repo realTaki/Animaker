@@ -1,0 +1,582 @@
+{
+  "definitions": {
+    "native_triangle_total": "actual triangulated equivalent per native source mesh primitive/FBX authoring polygons; includes hidden/overlap, not dynamic optimized GPU count",
+    "face_skin": "carrier surface incl joined ears/neck if source mesh; no pretend separation",
+    "head_mixed": "known head/face domain with unresolved inner/optical component allocation",
+    "hair": "explicit hair geometry, excludes named headwear/accessories; mixed only separately",
+    "unclassified": "actual triangles retained in residual instead of inferred semantic assignment",
+    "morph_slots": "unique target index per rendered mesh node, summed over mesh nodes; not per primitive repeat; nonzero for used POSITION arrays where GLB read",
+    "bone_counts": "source unique skin joints, not humanoid mapping count; FBX uses source joint names",
+    "source_classes": "VRoid-correlated template, CC0 custom, game conversion, AI-generation claim not verified process; descriptive sample only",
+    "license": "Parent verified catalog 2026-12-28; embedded metadata also recorded, not IP ownership certification."
+  },
+  "descriptive_statistics": {
+    "all_representative": {
+      "characters": 16,
+      "native_total_T": {
+        "n": 16,
+        "median": 42554.5,
+        "min": 14423.0,
+        "max": 181335.0
+      },
+      "head_known_T": {
+        "n": 15,
+        "median": 7144.0,
+        "min": 3022.0,
+        "max": 18234.0
+      },
+      "face_skin_T": {
+        "n": 15,
+        "median": 4232.0,
+        "min": 2128.0,
+        "max": 5062.0
+      },
+      "pure_hair_T": {
+        "n": 15,
+        "median": 14825.0,
+        "min": 2345.0,
+        "max": 28698.0
+      },
+      "hair_percent_of_total": {
+        "n": 15,
+        "median": 31.544888888888888,
+        "min": 14.231118430776377,
+        "max": 56.24898686983303
+      },
+      "hair_exact_vertex_masses": {
+        "n": 15,
+        "median": 61.0,
+        "min": 7.0,
+        "max": 132.0
+      },
+      "hair_exact_edge_islands": {
+        "n": 15,
+        "median": 63.0,
+        "min": 7.0,
+        "max": 132.0
+      },
+      "body_skin_T_fully_classified_only": {
+        "n": 12,
+        "median": 10027.0,
+        "min": 2780.0,
+        "max": 16732.0
+      },
+      "clothing_T_fully_classified_only": {
+        "n": 12,
+        "median": 3563.5,
+        "min": 598.0,
+        "max": 81373.0
+      },
+      "active_positive_skin_bones": {
+        "n": 16,
+        "median": 103.0,
+        "min": 58.0,
+        "max": 494.0
+      },
+      "native_nonzero_position_targets": {
+        "n": 16,
+        "median": 56.0,
+        "min": 0.0,
+        "max": 603.0
+      }
+    },
+    "source_classes": {
+      "AI-generation claim": {
+        "characters": 1,
+        "native_total_T": {
+          "n": 1,
+          "median": 181335.0,
+          "min": 181335.0,
+          "max": 181335.0
+        },
+        "head_known_T": {
+          "n": 1,
+          "median": 8656.0,
+          "min": 8656.0,
+          "max": 8656.0
+        },
+        "face_skin_T": {
+          "n": 1,
+          "median": 5062.0,
+          "min": 5062.0,
+          "max": 5062.0
+        },
+        "pure_hair_T": null,
+        "hair_percent_of_total": null,
+        "hair_exact_vertex_masses": null,
+        "hair_exact_edge_islands": null,
+        "body_skin_T_fully_classified_only": {
+          "n": 1,
+          "median": 15708.0,
+          "min": 15708.0,
+          "max": 15708.0
+        },
+        "clothing_T_fully_classified_only": {
+          "n": 1,
+          "median": 81373.0,
+          "min": 81373.0,
+          "max": 81373.0
+        },
+        "active_positive_skin_bones": {
+          "n": 1,
+          "median": 230.0,
+          "min": 230.0,
+          "max": 230.0
+        },
+        "native_nonzero_position_targets": {
+          "n": 1,
+          "median": 118.0,
+          "min": 118.0,
+          "max": 118.0
+        }
+      },
+      "CC0 custom": {
+        "characters": 3,
+        "native_total_T": {
+          "n": 3,
+          "median": 54413.0,
+          "min": 14423.0,
+          "max": 58189.0
+        },
+        "head_known_T": {
+          "n": 3,
+          "median": 6754.0,
+          "min": 3022.0,
+          "max": 18234.0
+        },
+        "face_skin_T": {
+          "n": 3,
+          "median": 2510.0,
+          "min": 2128.0,
+          "max": 3306.0
+        },
+        "pure_hair_T": {
+          "n": 3,
+          "median": 9134.0,
+          "min": 2345.0,
+          "max": 9647.0
+        },
+        "hair_percent_of_total": {
+          "n": 3,
+          "median": 16.258753380018028,
+          "min": 15.697124886146867,
+          "max": 17.72921912043078
+        },
+        "hair_exact_vertex_masses": {
+          "n": 3,
+          "median": 20.0,
+          "min": 7.0,
+          "max": 61.0
+        },
+        "hair_exact_edge_islands": {
+          "n": 3,
+          "median": 26.0,
+          "min": 7.0,
+          "max": 63.0
+        },
+        "body_skin_T_fully_classified_only": {
+          "n": 3,
+          "median": 16704.0,
+          "min": 2780.0,
+          "max": 16732.0
+        },
+        "clothing_T_fully_classified_only": {
+          "n": 3,
+          "median": 14109.0,
+          "min": 3658.0,
+          "max": 19504.0
+        },
+        "active_positive_skin_bones": {
+          "n": 3,
+          "median": 73.0,
+          "min": 58.0,
+          "max": 100.0
+        },
+        "native_nonzero_position_targets": {
+          "n": 3,
+          "median": 502.0,
+          "min": 0.0,
+          "max": 603.0
+        }
+      },
+      "VRoid template": {
+        "characters": 8,
+        "native_total_T": {
+          "n": 8,
+          "median": 41751.5,
+          "min": 28125.0,
+          "max": 52872.0
+        },
+        "head_known_T": {
+          "n": 8,
+          "median": 7264.0,
+          "min": 7138.0,
+          "max": 7483.0
+        },
+        "face_skin_T": {
+          "n": 8,
+          "median": 4232.0,
+          "min": 4232.0,
+          "max": 4232.0
+        },
+        "pure_hair_T": {
+          "n": 8,
+          "median": 21922.0,
+          "min": 8872.0,
+          "max": 28698.0
+        },
+        "hair_percent_of_total": {
+          "n": 8,
+          "median": 53.05145017086825,
+          "min": 31.544888888888888,
+          "max": 56.24898686983303
+        },
+        "hair_exact_vertex_masses": {
+          "n": 8,
+          "median": 80.0,
+          "min": 60.0,
+          "max": 132.0
+        },
+        "hair_exact_edge_islands": {
+          "n": 8,
+          "median": 80.0,
+          "min": 60.0,
+          "max": 132.0
+        },
+        "body_skin_T_fully_classified_only": {
+          "n": 8,
+          "median": 9672.0,
+          "min": 5706.0,
+          "max": 10934.0
+        },
+        "clothing_T_fully_classified_only": {
+          "n": 8,
+          "median": 2524.5,
+          "min": 598.0,
+          "max": 4840.0
+        },
+        "active_positive_skin_bones": {
+          "n": 8,
+          "median": 98.0,
+          "min": 75.0,
+          "max": 134.0
+        },
+        "native_nonzero_position_targets": {
+          "n": 8,
+          "median": 56.0,
+          "min": 54.0,
+          "max": 56.0
+        }
+      },
+      "game conversion": {
+        "characters": 4,
+        "native_total_T": {
+          "n": 4,
+          "median": 52221.0,
+          "min": 28039.0,
+          "max": 94722.0
+        },
+        "head_known_T": {
+          "n": 3,
+          "median": 4892.0,
+          "min": 4708.0,
+          "max": 6968.0
+        },
+        "face_skin_T": {
+          "n": 3,
+          "median": 2422.0,
+          "min": 2176.0,
+          "max": 2634.0
+        },
+        "pure_hair_T": {
+          "n": 4,
+          "median": 9461.5,
+          "min": 4568.0,
+          "max": 14825.0
+        },
+        "hair_percent_of_total": {
+          "n": 4,
+          "median": 16.63192102923416,
+          "min": 14.231118430776377,
+          "max": 20.484441496711437
+        },
+        "hair_exact_vertex_masses": {
+          "n": 4,
+          "median": 14.0,
+          "min": 8.0,
+          "max": 14.0
+        },
+        "hair_exact_edge_islands": {
+          "n": 4,
+          "median": 15.0,
+          "min": 8.0,
+          "max": 47.0
+        },
+        "body_skin_T_fully_classified_only": null,
+        "clothing_T_fully_classified_only": null,
+        "active_positive_skin_bones": {
+          "n": 4,
+          "median": 318.0,
+          "min": 156.0,
+          "max": 494.0
+        },
+        "native_nonzero_position_targets": {
+          "n": 4,
+          "median": 68.5,
+          "min": 58.0,
+          "max": 116.0
+        }
+      }
+    },
+    "explicit_animal_appendage_roles": {
+      "characters": 7,
+      "native_total_T": {
+        "n": 7,
+        "median": 50216.0,
+        "min": 14423.0,
+        "max": 94722.0
+      },
+      "head_known_T": {
+        "n": 6,
+        "median": 7216.0,
+        "min": 3022.0,
+        "max": 7483.0
+      },
+      "face_skin_T": {
+        "n": 6,
+        "median": 4232.0,
+        "min": 2128.0,
+        "max": 4232.0
+      },
+      "pure_hair_T": {
+        "n": 7,
+        "median": 20935.0,
+        "min": 2345.0,
+        "max": 28698.0
+      },
+      "hair_percent_of_total": {
+        "n": 7,
+        "median": 51.68497716331317,
+        "min": 14.231118430776377,
+        "max": 56.24898686983303
+      },
+      "hair_exact_vertex_masses": {
+        "n": 7,
+        "median": 71.0,
+        "min": 7.0,
+        "max": 132.0
+      },
+      "hair_exact_edge_islands": {
+        "n": 7,
+        "median": 71.0,
+        "min": 7.0,
+        "max": 132.0
+      },
+      "body_skin_T_fully_classified_only": {
+        "n": 6,
+        "median": 10027.0,
+        "min": 2780.0,
+        "max": 16732.0
+      },
+      "clothing_T_fully_classified_only": {
+        "n": 6,
+        "median": 2111.5,
+        "min": 598.0,
+        "max": 19504.0
+      },
+      "active_positive_skin_bones": {
+        "n": 7,
+        "median": 100.0,
+        "min": 58.0,
+        "max": 156.0
+      },
+      "native_nonzero_position_targets": {
+        "n": 7,
+        "median": 56.0,
+        "min": 0.0,
+        "max": 502.0
+      }
+    },
+    "other_or_unclassified_appendage_roles": {
+      "characters": 9,
+      "native_total_T": {
+        "n": 9,
+        "median": 41577.0,
+        "min": 28039.0,
+        "max": 181335.0
+      },
+      "head_known_T": {
+        "n": 9,
+        "median": 7144.0,
+        "min": 4708.0,
+        "max": 18234.0
+      },
+      "face_skin_T": {
+        "n": 9,
+        "median": 4232.0,
+        "min": 2176.0,
+        "max": 5062.0
+      },
+      "pure_hair_T": {
+        "n": 8,
+        "median": 11979.5,
+        "min": 4568.0,
+        "max": 22116.0
+      },
+      "hair_percent_of_total": {
+        "n": 8,
+        "median": 26.014665192800162,
+        "min": 15.697124886146867,
+        "max": 54.982100238663485
+      },
+      "hair_exact_vertex_masses": {
+        "n": 8,
+        "median": 60.5,
+        "min": 8.0,
+        "max": 86.0
+      },
+      "hair_exact_edge_islands": {
+        "n": 8,
+        "median": 61.5,
+        "min": 8.0,
+        "max": 86.0
+      },
+      "body_skin_T_fully_classified_only": {
+        "n": 6,
+        "median": 9799.0,
+        "min": 5706.0,
+        "max": 16704.0
+      },
+      "clothing_T_fully_classified_only": {
+        "n": 6,
+        "median": 4700.0,
+        "min": 2792.0,
+        "max": 81373.0
+      },
+      "active_positive_skin_bones": {
+        "n": 9,
+        "median": 134.0,
+        "min": 73.0,
+        "max": 494.0
+      },
+      "native_nonzero_position_targets": {
+        "n": 9,
+        "median": 66.0,
+        "min": 54.0,
+        "max": 603.0
+      }
+    }
+  },
+  "method_cautions": [
+    "No population inference from convenience sample, no quality labels or GPU budget equivalency. Counts include all source triangles (hidden, alternate expressions, overlap), not active visible/optimized triangles.",
+    "VRoid template family 8 rows shares exact 4232T skin +1696T mouth allocation; two Miry models also share strongly similar hair connectivity per independent receipt, so sample rows not statistically independent.",
+    "Hair exact-position vertex-connected masses and edge islands are topology proxies; a connected cap/ponytail can represent several visual locks, separate front/back hair sheets can visually be one lock. No claim of authored/guided strand count.",
+    "Unknown residual always retained. Pure hair stats exclude Lily mixed 75598T hair+beret. Head stats exclude Karyl unresolved material. Full source counts are read, not guessed from site render or marketing.",
+    "No source mesh/texture arrays or restricted derivative outputs in this census. Braid read-only scalar only, Pee source-specific pixiv preset restrictions."
+  ],
+  "roster": {
+    "source_files": 18,
+    "source_bytes": 1059762224,
+    "representative_roles": 16,
+    "same_character_variants": 5,
+    "body_only": 2
+  },
+  "source_inputs": [
+    {
+      "filename": "Akane_1.1_patch.zip",
+      "bytes": 15544955,
+      "sha256": "26b728809cccd7aa3e8c7746a5b0a4c0dd6528cd22b1e80da375bc14348bed36"
+    },
+    {
+      "filename": "GirlA_kemomimi.vrm",
+      "bytes": 2619432,
+      "sha256": "3e8227dc015855987713dda4cac03ef842a403b700d86ac8c3cedd13738a24f2"
+    },
+    {
+      "filename": "Sick_v1.1.zip",
+      "bytes": 427459734,
+      "sha256": "6748f6429066febdb889021279dd23df7208e83c905dc027c4d9fb43fc28fab8"
+    },
+    {
+      "filename": "SiroinoSotai_1.0.zip",
+      "bytes": 202144789,
+      "sha256": "c4ec2093659a75ca0c69ff18bed15ccd5f9d1a87136eded2d6c47bed63321c0a"
+    },
+    {
+      "filename": "akane_ver1.0.zip",
+      "bytes": 132924646,
+      "sha256": "eedd44f313915ebec25be135aa33c0844433b257324f0f07999a202914560518"
+    },
+    {
+      "filename": "Bunny-Motherpecker.vrm",
+      "bytes": 16373108,
+      "sha256": "53c9082c92eabccdb5a6bdbb5df64cae20d81cf6116eb1b6b6c7b21467ffec93"
+    },
+    {
+      "filename": "Karyl.vrm",
+      "bytes": 35406692,
+      "sha256": "a6082bd0498c20415181bec04835ce9c009e9c125a7462e7cc524f07c51c0433"
+    },
+    {
+      "filename": "Lily-Neural4D.vrm",
+      "bytes": 44322024,
+      "sha256": "8eebbcd290e0d9987fc3b7a487c23505826efa49a6ce61293f758fc604b4d480"
+    },
+    {
+      "filename": "Miku39s.vrm",
+      "bytes": 16155404,
+      "sha256": "82d72018ade9ba2dcb1628ff3c9d418648441422c5fe7e0b147b61f83d924997"
+    },
+    {
+      "filename": "Pee-AvatarSample-A.vrm",
+      "bytes": 17093536,
+      "sha256": "8fa54b3a91843e6d6085021acbd65ce0c2dd4b73598ed24af12357b436faf2fc"
+    },
+    {
+      "filename": "Carlotta.vrm",
+      "bytes": 48370256,
+      "sha256": "cfe44a45f37cbd96566819e8d950da501fbcaf60145893d743b4bc34964acf76"
+    },
+    {
+      "filename": "March7th.vrm",
+      "bytes": 11454968,
+      "sha256": "bfe319dc4872dec8d54d398910c5c894e9b6c8f9b0b5b7068dcc46ac5682e311"
+    },
+    {
+      "filename": "Miry-imagine-anime.vrm",
+      "bytes": 12434928,
+      "sha256": "efdfc7e11e26dbfb5ca21c6d2ffef9037a120b0f463b21b3f9cd7b7411579b23"
+    },
+    {
+      "filename": "Miry-romance-bunny.vrm",
+      "bytes": 11640596,
+      "sha256": "aa7cd2e2b5c221dc11b9eb975e1296e047252d516394df8da1d776524f847237"
+    },
+    {
+      "filename": "SilverWolf.vrm",
+      "bytes": 14648440,
+      "sha256": "15e6068a250887d97177c624e6f451fb9b428d417bf5c2880233c027158cdfd4"
+    },
+    {
+      "filename": "Akari-Kira.vrm",
+      "bytes": 17783548,
+      "sha256": "a1e886307bcaa2753e0e2377eb06c7eeedf47a01a2d4198b25a098695e69c27c"
+    },
+    {
+      "filename": "Kimi.vrm",
+      "bytes": 18268728,
+      "sha256": "27893f3d507d2bf41296ec36dff0401b69ce6458df63398bd6f84caa475f82cb"
+    },
+    {
+      "filename": "Braid-ecchi-chan.vrm",
+      "bytes": 15116440,
+      "sha256": "181610a3f857b672fed280b5ebaa1c244b3be7fe5c8b92b3ee18ac31ae49f86d"
+    }
+  ],
+  "independent_hair_scalar_receipt_sha256": [
+    "6215c15172a4abf3b29c37c0d51a790026625a17beda8e4cb022c90df1a68627",
+    "0aa44f4028b7358f82c83cff1f2171efa9fd22d03cfd65d615f1a43eba719fdc",
+    "b4510d2ab709074e6bd878285dc8dd1ed5e566e7e046a04a97ecce9c2107f787"
+  ],
+  "source_hash_note": "Exact-position hair masses are scalar source aggregates, not authored lock counts. Three independent hair receipts cover 14 direct VRMs; whole census validation here is aggregate arithmetic only. Original geometry and source-level detailed receipts remain external."
+}

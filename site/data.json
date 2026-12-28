@@ -3979,6 +3979,38 @@
             },
             "evidence": "researches/Q9/e11/experiment.ipynb"
           }
+        },
+        {
+          "id": "e12",
+          "title": {
+            "en": "Native anime character budget census",
+            "zh": "真实动漫角色面数与组件普查"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "16 full roles, native median 42.6k T. Game hair 4.6–14.8k vs VRoid-template 8.9–28.7k. Observations, not a quality gate.",
+            "zh": "16个完整角色，原生面数中位42.6k三角面。游戏转换发型4.6–14.8k，VRoid模板8.9–28.7k；观测而非质量门槛。"
+          },
+          "link": "researches/Q9/e12/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "How should actual source complexity and semantic component allocations inform a first editable character budget?",
+              "zh": "真实源模型复杂度与语义部件分配，如何指导首版可编辑角色的面数预算？"
+            },
+            "comparison": {
+              "en": "18 external files, 16 representative full roles (3 CC0 custom, 4 game conversions, 8 correlated VRoid templates, 1 claimed AI source); 5 alternate deliveries and 2 headless bodies excluded.",
+              "zh": "18个外部文件，16个代表完整角色（3个自制CC0、4个游戏转换、8个相关VRoid模板、1个声称AI生成）；5种同角色交付和2个无头素体不计入。"
+            },
+            "criteria": {
+              "en": "Descriptive native triangle/semantic counts with residuals, nonzero morphs, actual weighted joints and exact-position hair vertex masses vs edge islands. Not visual lock counts, quality ratings or a controlled fit.",
+              "zh": "描述性原生三角面/语义分配与未分类余量、非零形变、实际权重骨骼、精确位置焊接的发束连通体与共享边面岛；非视觉发束数、质量评分或拟合对照。"
+            },
+            "conclusion": {
+              "en": "Pooled median42,554.5T; game pure-hair median16.63% of total vs VRoid53.05%. Karyl14,884T residual (head incomplete), Lily75,598T hair+beret excluded from pure hair. Correlated small sample; use class- and role-specific budgets, not acceptance thresholds.",
+              "zh": "全体中位42,554.5三角面；游戏转换纯发占比中位16.63%、VRoid53.05%。Karyl余量14,884三角面（头部不完整），Lily发型+贝雷帽75,598三角面不计纯发。小样本且相关，按来源风格/角色分配，不能作验收阈值。"
+            },
+            "evidence": "researches/Q9/e12/experiment.ipynb"
+          }
         }
       ]
     },
@@ -4993,6 +5025,18 @@
       "caption": {
         "en": "CC0 native mesh: incomplete rear face, separate ear/fur pieces and closed 320T tail; actual source rigid Head/Hips attachment only.",
         "zh": "CC0 原生网格：后颅缺口、独立兽耳和绒毛薄片、封闭320三角面尾巴；实测仅头/髋刚性绑定。"
+      }
+    },
+    {
+      "id": "q9-native-reference-census",
+      "qid": "Q9/e12",
+      "title": {
+        "en": "Observed native complexity by source class",
+        "zh": "各来源类别的原生复杂度统计"
+      },
+      "caption": {
+        "en": "16 actual full roles, mutually exclusive triangle budgets, pure or mixed hair and exact-position connectivity. Residual retained; no art-quality ranking or hidden-mesh inference.",
+        "zh": "16个真实完整角色，互斥面数分配、纯发或混合发型、精确位置连通统计。保留未知余量；非美术排名或隐藏网格推断。"
       }
     }
   ],
