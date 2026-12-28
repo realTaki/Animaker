@@ -17,7 +17,7 @@ Lessons from a nine-revision agent build of an animated Willow ([measured retros
    python base/qa/sheet_overlay.py SHEET.png RENDER.png overlay.png --box 0.02,0,0.265,1
    ```
 
-   It keeps one scale and one foot line on purpose. Stretching each view to fit hides proportion errors.
+   It keeps one scale and one foot line on purpose. Stretching each view to fit hides proportion errors. [`panel_check.py`](../qa-export-tools/measured-steps.md#every-round-of-shaping) renders the GLB at the panel's angle itself and adds the numbers for rule 3.
 2. **Overlay the inside lines too.** Outlines can match while eyes sit too low. Crop the face and repeat at 3–5x.
 3. **Write the numbers down and compare with the last round,** including after animation-only changes. Our fit lost most of its gain while everyone was looking at the dance.
 4. **Then leave the rest pose.** Check head up, down and turned, arms raised and a crouch, in close-up. Neck joins, profile mouths, hair through armpits and coats wrapping legs only appear there.
