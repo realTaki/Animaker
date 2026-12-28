@@ -12,56 +12,16 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
-from scipy import ndimage as ndi
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'base' / 'qa'))
-from opposite_views import crown_part, foreground  # noqa: E402
-from sheet_overlay import slide  # noqa: E402
+from opposite_views import foreground  # noqa: E402
+from panel_check import HEIGHT, align, canvas, crown_to_sole, resize, score  # noqa: E402
 
 SHEET = 'tasks/willow/inputs/views/body/full-body-four-view.png'
 BOXES = {'front': (.02, .265), 'oblique': (.27, .51), 'side': (.51, .69), 'back': (.73, 1.0)}
-HEIGHT = 600  # crown-to-sole, px
 SHOWN = (2, 3, 5, 8, 9)  # revisions drawn in the figure
-
-
-def crown_to_sole(mask):
-    ys = np.flatnonzero(mask.any(axis=1))
-    part, _ = crown_part(mask, .17)
-    return ys[0] + (0 if part is None else part.shape[0]), ys[-1] + 1
-
-
-def resize(mask, scale):
-    h, w = mask.shape
-    return np.asarray(Image.fromarray(mask).resize((round(w * scale), round(h * scale)))) > 0
-
-
-def canvas(mask):
-    """Sole on a common line, horizontally centred, on a 760 x 720 canvas."""
-    out = np.zeros((720, 760), bool)
-    ys, xs = np.nonzero(mask)
-    m = mask[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
-    m = m[-700:]
-    x = (760 - m.shape[1]) // 2
-    out[710 - m.shape[0]:710, x:x + m.shape[1]] = m
-    return out
-
-
-def align(ref, model):
-    moved = slide(model, max(range(-60, 61), key=lambda s: (slide(model, s) & ref).sum()))
-    if moved.sum() != model.sum():
-        raise ValueError('figure left the canvas while aligning; use a wider canvas')
-    return moved
-
-
-def score(ref, model):
-    edge = lambda m: m & ~ndi.binary_erosion(m)
-    a, b = edge(ref), edge(model)
-    d = np.r_[ndi.distance_transform_edt(~b)[a], ndi.distance_transform_edt(~a)[b]] / HEIGHT * 100
-    return {'iou': round(float((ref & model).sum() / (ref | model).sum()), 4),
-            'contour_median_pct_height': round(float(np.median(d)), 2),
-            'contour_p95_pct_height': round(float(np.percentile(d, 95)), 2)}
 
 
 def difference(ref, model):

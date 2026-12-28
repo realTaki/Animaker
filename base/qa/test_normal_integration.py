@@ -1,0 +1,72 @@
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fit'))
+from guidance_maps import decode, depth_map, normal_map  # noqa: E402
+from normal_integration import integrate, outline_limits, seat  # noqa: E402
+
+N = 161
+
+
+def ball(radius=60., cx=0., cz=0.):
+    """Mask, normals (right, up, towards the viewer) and depth of a sphere in pixels."""
+    x, y = np.meshgrid(np.arange(N) + .5 - N / 2 - cx, N / 2 - np.arange(N) - .5)
+    m = x * x + y * y < radius ** 2
+    z = np.sqrt(np.maximum(radius ** 2 - x * x - y * y, 0))
+    n = np.where(m[..., None], np.stack([x, y, z], 2) / radius, 0)
+    return m, n, np.where(m, z + cz, np.nan)
+
+
+def paint(n, m):
+    return np.where(m[..., None], np.round((n + 1) * 127.5), 0).astype(np.uint8)
+
+
+class GuidanceMaps(unittest.TestCase):
+    def test_a_good_map_passes_and_each_fault_is_named(self):
+        m, n, _ = ball()
+        self.assertEqual(normal_map(paint(n, m))['problems'], [])
+        for change, word in (([1, -1, 1], 'green'), ([-1, 1, 1], 'red'), ([1, 1, -1], 'faces away')):
+            self.assertIn(word, ' '.join(normal_map(paint(n * change, m))['problems']))
+        self.assertTrue(any('not directions' in p for p in normal_map(paint(n * .3, m))['problems']))
+        unit, length = decode(paint(n, m))
+        self.assertLess(np.abs(length[m] - 1).max(), .02)
+        self.assertLess(np.abs(unit - n)[m].max(), .02)
+
+    def test_depth(self):
+        m, _, z = ball()
+        grey = np.where(m, 60 + 2 * np.nan_to_num(z), 0).astype(np.uint8)[..., None].repeat(3, 2)
+        self.assertEqual(depth_map(grey)['problems'], [])
+        self.assertTrue(depth_map(np.where(m[..., None], [200, 120, 90], 0).astype(np.uint8))['problems'])
+
+
+class NormalIntegration(unittest.TestCase):
+    def views(self, m):
+        turn = lambda d: np.array([[np.cos(d), 0, -np.sin(d)], [0, 1, 0], [np.sin(d), 0, np.cos(d)]])
+        return [(turn(np.radians(a)), m) for a in (0, 45, 90, -45)]
+
+    def test_a_ball_comes_back(self):
+        m, n, z = ball()
+        low, high = outline_limits(self.views(m), 0)
+        self.assertTrue((low[m] <= z[m] + 1.5).all() and (high[m] >= z[m] - 1.5).all())
+        depth, region, info = integrate(m, n, m.astype(np.uint8), low, high)
+        middle = m & (n[..., 2] > .3)
+        self.assertLess(np.abs((depth - z)[middle] - np.median((depth - z)[middle])).max(), 1.)
+        self.assertLess(abs(np.median((depth - z)[middle])), 6)
+        self.assertLess(np.nanmax(np.abs(seat(depth, region, z) - z)[middle]), 1.)
+        self.assertLess(info['slope_rms'], .1)
+
+    def test_a_part_in_front_needs_its_own_label(self):
+        """A card 40 pixels in front of a wall, both facing us: nothing in the normals says there is a step."""
+        card = np.zeros((N, N), bool)
+        card[40:120, 50:110] = True
+        true, normal = np.where(card, 40., 0.), np.tile([0., 0., 1.], (N, N, 1))
+        for label, good in ((card.astype(int), True), (np.zeros((N, N), int), False)):
+            depth, region, _ = integrate(np.ones((N, N), bool), normal, label, np.full((N, N), -100.), np.full((N, N), 100.))
+            self.assertEqual(np.abs(seat(depth, region, true) - true).max() < 1e-6, good)
+
+
+if __name__ == '__main__':
+    unittest.main()
