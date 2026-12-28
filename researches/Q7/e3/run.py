@@ -182,8 +182,8 @@ class Free:
         w, f, b = sample(rows, self.k * self.H)
         return np.r_[w, f, b, np.full(len(self.k), .5), np.full(len(self.k), p), np.interp(self.nose * self.H, ridge[:, 0], ridge[:, 1], left=0, right=0)]
 
-    def fit(self, start, masks, yaws):
-        """Shape, one slide and a small angle correction per frame, by robust least squares."""
+    def fit(self, start, masks, yaws, turn=True):
+        """Shape, one slide and (with `turn`) a small angle correction per frame, by robust least squares."""
         H, K, F = self.H, len(self.k), len(masks)
         y = np.unique(np.linspace(3, H - 3, 56).astype(int))
         seen = [mask_extents(m, y) for m in masks]
@@ -196,7 +196,7 @@ class Free:
         ears = (self.k >= EARS[self.name][0] - .02) & (self.k <= EARS[self.name][1] + .02)
 
         def split(v):
-            return start + v[:n] * scale, rough + v[n:n + F] * 10, slide + v[-F:] * 5
+            return start + v[:n] * scale, rough + v[n:n + F] * 10 * turn, slide + v[-F:] * 5
 
         def residual(v):
             q, yaw, move = split(v)
