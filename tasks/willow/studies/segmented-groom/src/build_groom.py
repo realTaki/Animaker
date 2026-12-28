@@ -399,7 +399,7 @@ def back_sheet_row(y,xl,xr,level,inner=False,side=0):
    factor=smooth(1.60,1.46,y)*min(1.,wid/.035);z+=abs(side)*.080*factor*(1-np.sign(side)*u)/2
   # Broad thin crescent, gentle bulge toward the viewer of the rear. The
   # two thin surfaces meet at boundaries and taper to one terminal vertex.
-  bow=min(.013,.27*wid)*arch**1.35;th=min(.0035,.14*wid)*arch**.83
+  bow=min(.021,.35*wid)*arch**1.32*(1+.19*u*np.sin((1.60-y)*13.0));th=min(.0037,.14*wid)*arch**.83
   z-=bow+(th if front else -.00025*arch)
   row.append([x,y,z])
  return np.asarray(row)
@@ -450,11 +450,25 @@ secondary_rear_leaf('U1 left underlayer',[[262,212],[256,240],[257,270],[252,285
 secondary_rear_leaf('U2 center underlayer',[[185,205],[176,225],[175,255],[178,285],[183,315],[170,345],[169,360],[174,375],[175,390],[192,398],[205,405]],[[185,205],[193,225],[189,255],[206,285],[232,315],[234,345],[228,360],[219,375],[218,390],[212,398],[205,405]])
 secondary_rear_leaf('U3 right underlayer',[[130,235],[115,255],[116,270],[118,285],[126,300],[125,315],[116,330],[118,345],[117,360],[123,375],[141,383]],[[130,235],[131,255],[140,270],[146,285],[150,300],[148,315],[142,330],[150,345],[148,360],[146,375],[141,383]])
 free_leaf('S1 left shoulder S','side-length',[
- [-.107,1.690,-.056,0,0,0],[-.146,1.567,-.025,.016,.0025,.0026],[-.100,1.488,.012,.025,.006,.0032],
- [-.116,1.418,.052,.029,.007,.003],[-.165,1.35,.028,.026,.006,.003],[-.146,1.291,-.008,.018,.004,.0026],[-.126,1.246,.018,.008,.002,.002],[-.151,1.263,.038,0,0,0]],[-.80,0,.60],[1,0,0],26)
+ [-.107,1.690,-.056,0,0,0],[-.146,1.567,-.025,.016,.0025,.0026],[-.100,1.488,-.012,.026,.007,.0032],
+ [-.116,1.418,-.039,.031,.008,.003],[-.165,1.35,-.069,.030,.008,.003],[-.146,1.291,-.088,.022,.005,.0026],[-.126,1.246,-.071,.009,.002,.002],[-.151,1.263,-.062,0,0,0]],[-.80,0,.60],[1,0,0],26)
 free_leaf('S2 right shoulder S','side-length',[
- [.107,1.690,-.056,0,0,0],[.148,1.568,-.026,.017,.0025,.0026],[.108,1.488,.009,.027,.006,.0032],
- [.120,1.418,.049,.031,.007,.003],[.171,1.348,.027,.028,.006,.003],[.145,1.291,-.010,.019,.004,.0026],[.130,1.252,.020,.008,.002,.002],[.155,1.267,.041,0,0,0]],[.80,0,.60],[1,0,0],26)
+ [.107,1.690,-.056,0,0,0],[.148,1.568,-.026,.017,.0025,.0026],[.108,1.488,.006,.027,.007,.0032],
+ [.120,1.418,-.032,.031,.008,.003],[.171,1.348,-.074,.031,.008,.003],[.145,1.291,-.087,.023,.005,.0026],[.130,1.252,-.076,.009,.002,.002],[.155,1.267,-.065,0,0,0]],[.80,0,.60],[1,0,0],26)
+# Attach the two independent nape transition leaves to exact original outer
+# rear vertices near their physical visible emergence at y=1.589. Earlier
+# trial duplicated an entire upper path and crossed the outer crown shell
+# y1.58..1.64; source observed corridor only starts below ear, y≈1.52.
+# The root is now a real source-owned shared geometric point, not a floating
+# tape or a full hidden redundant clump from the top of the head.
+def attach_nape(name,outer,sign,post):
+ q=next(t for t in meshes if t['name'].startswith(outer));V=np.asarray(q['P']);band=V[abs(V[:,1]-1.589)<1e-7];assert len(band)==12
+ root=band[np.argmax(band[:,2])];free_leaf(name,'side-length',[[*root,0,0,0]]+post,[sign*.95,0,.18],[0,0,sign*-1],25)
+ author[-1]['physical_attachment']={'parent_clump':q['name'],'exact_parent_vertex_m':root.tolist(),'source':'Observed profile nape/side hair starts behind ear; exact parent anterior surface attachment and no duplicate upper crown strip.'}
+attach_nape('M1 left nape transition','R5',-1,[
+ [-.104,1.555,-.052,.012,.0035,.0026],[-.087,1.519,-.052,.031,.006,.0030],[-.073,1.477,-.043,.033,.007,.0031],[-.088,1.428,-.050,.027,.006,.0029],[-.105,1.367,-.078,.022,.005,.0027],[-.104,1.314,-.088,.012,.003,.002],[-.119,1.290,-.078,0,0,0]])
+attach_nape('M2 right nape transition','R1',1,[
+ [.106,1.555,-.050,.014,.0035,.0026],[.089,1.519,-.048,.032,.006,.0030],[.075,1.477,-.041,.034,.007,.0031],[.090,1.428,-.048,.028,.006,.0029],[.108,1.367,-.079,.024,.005,.0027],[.105,1.314,-.089,.013,.003,.002],[.121,1.287,-.079,0,0,0]])
 free_leaf('C1 left exposed ear curl','temples',[
  [-.115,1.642,-.022,0,0,0],[-.128,1.58,-.038,.009,.0015,.002],[-.130,1.544,-.010,.008,.0015,.002],[-.126,1.523,.011,.006,.001,.0015],[-.106,1.519,.026,.004,.001,.001],[-.098,1.529,.032,0,0,0]],[-.65,0,.76],[1,0,0],18)
 free_leaf('C2 right short cheek curl','temples',[
@@ -471,6 +485,9 @@ free_leaf('A1 spring cowlick','cowlick',cow,[0,0,1],[1,0,0],24)
 # anterior shift vanishes outside it. Original clump root and apex remain
 # attached. Deliberate cowlick root overlap is retained for later attachment.
 REPAIR={k:v for k,v in {'R1': ([1.45, 1.525, 1.588, 1.613], [0.024, 0.0, 0.0]), 'R3': ([1.45, 1.538, 1.578, 1.613], [-0.016, 0.0, 0.0]), 'R4': ([1.45, 1.54, 1.59, 1.613], [0.0, 0.0, 0.0]), 'R5': ([1.45, 1.535, 1.589, 1.613], [-0.008, 0.0, 0.0]), 'T1': ([1.55, 1.619, 1.659, 1.667], [-0.008, 0.0, 0.0]), 'T2': ([1.59, 1.638, 1.663, 1.671], [0.00565685424949238, 0.0, -0.00565685424949238]), 'U1': ([1.49, 1.535, 1.589, 1.614], [0.0, 0.0, 0.0]), 'U2': ([1.5, 1.548, 1.575, 1.612], [0.0, 0.0, -0.016]), 'U3': ([1.49, 1.534, 1.588, 1.614], [-0.008, 0.0, 0.0]), 'S1': ([1.49, 1.56, 1.678, 1.69], [-0.024, 0.0, 0.0]), 'S2': ([1.51, 1.6, 1.679, 1.69], [0.008, 0.0, 0.0]), 'C1': ([1.53, 1.575, 1.624, 1.642], [0.0, 0.0, 0.016]), 'C2': ([1.55, 1.59, 1.623, 1.642], [-0.008, 0.0, 0.0])}.items() if k.startswith(('C','T'))}
+REPAIR['U3']=([1.38,1.405,1.420,1.445],[0.,0.,.008])
+REPAIR['S1']=([1.507,1.539,1.678,1.690],[-.01131370849898476,0.,-.01131370849898476])
+REPAIR['S2']=([1.535,1.575,1.680,1.690],[0.,0.,-.016])
 for m,a in zip(meshes,author):
  code=m['name'].split()[0]
  if code not in REPAIR:continue
@@ -479,8 +496,8 @@ for m,a in zip(meshes,author):
  # endpoints stay exact: these are separately authored semantic closed leaves.
  w[0]=w[-1]=0.;v+=w[:,None]*delta[None,:];m['P']=v.tolist()
  a['localized_clearance_repair']={'band_support_y_m':band,'offset_m':delta.tolist(),'root_and_tip_exact':True,'original_source':'G11 actual strict interclump witnesses; no geometry moved outside the affected clump/band'}
-out={'schema':'willow-segmented-groom.v17','head_mesh_sha256':hashlib.sha256(HEAD.read_bytes()).hexdigest(),'reference_video_sha256':'e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b','design':'Original common-Y scalp-partitioned tapered clumps, synchronized shared crown sector boundaries, independent free curl guide knots and thin cambered crescent sections. No global scalp or backing mesh. Targeted smooth clearance shifts only in observed overlap bands and asymmetric late fringe taper corrections. Exact inverted actual physical crown boundary mapping from observed front seams, preserving shared boundaries. Actual rear F599 seam/S-wave rails and F559 posterior profile replace unrelated free rear strips, new independent lower secondary curls and source shoulder paths; physical tilted-crescent outer temple wrap protects eye visibility; rear clump side-depth sweep and real shoulder S curves; selected secondary locks re-traced from persistent interior F599 source coverage gaps in verified G16 stock rear silhouette.','meshes':meshes}
+out={'schema':'willow-segmented-groom.v21','head_mesh_sha256':hashlib.sha256(HEAD.read_bytes()).hexdigest(),'reference_video_sha256':'e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b','design':'Original common-Y scalp-partitioned tapered clumps, synchronized shared crown sector boundaries, independent free curl guide knots and thin cambered crescent sections. No global scalp or backing mesh. Targeted smooth clearance shifts only in observed overlap bands and asymmetric late fringe taper corrections. Exact inverted actual physical crown boundary mapping from observed front seams, preserving shared boundaries. Actual rear F599 seam/S-wave rails and F559 posterior profile replace unrelated free rear strips, new independent lower secondary curls and source shoulder paths; physical tilted-crescent outer temple wrap protects eye visibility; rear clump side-depth sweep and real shoulder S curves; selected secondary locks re-traced from persistent interior F599 source coverage gaps in verified G16 stock rear silhouette. Actual both side source long region coverage corridors guide re-routed shoulder strands and two independent narrow nape transition crescents with fuller oriented depth volume; nape transition leaves deliberately assigned interior lateral depth ownership rather than intersecting side shoulder/rear layers. Nape transition roots attach to exact anterior vertices on the original outer rear leaves at the observed side emergence, removing redundant intersected upper paths. No global visible cap.','meshes':meshes}
 D=P/'dist';D.mkdir(exist_ok=True)
-(D/'groom-G17.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
-(D/'groom-G17-authoring.json').write_text(json.dumps({'source':out['design'],'head_mesh_sha256':out['head_mesh_sha256'],'parts':author,'totalV':sum(x['V']for x in author),'totalT':sum(x['T']for x in author)},indent=2)+'\n')
-print('Actual',len(meshes),'clumps, V/T',sum(x['V']for x in author),sum(x['T']for x in author), 'sha',hashlib.sha256((D/'groom-G17.json').read_bytes()).hexdigest())
+(D/'groom-G21.json').write_text(json.dumps(out,separators=(',',':'))+'\n')
+(D/'groom-G21-authoring.json').write_text(json.dumps({'source':out['design'],'head_mesh_sha256':out['head_mesh_sha256'],'parts':author,'totalV':sum(x['V']for x in author),'totalT':sum(x['T']for x in author)},indent=2)+'\n')
+print('Actual',len(meshes),'clumps, V/T',sum(x['V']for x in author),sum(x['T']for x in author), 'sha',hashlib.sha256((D/'groom-G21.json').read_bytes()).hexdigest())

@@ -13,7 +13,7 @@ Use the stages relevant to your current task. Put cheap, diagnostic gates before
 
 ## 2. Stage snapshots (recommended milestones)
 
-At each stage, save the visible-edge wireframe, neutral shading, and current material pass from the same cameras.
+Start each static shape iteration with the fixed-camera CPU silhouettes. At meaningful milestones, save the visible-edge wireframe, neutral shading, and current material pass from the same cameras.
 
 | Stage | Character focus | Prop / assembly focus | Useful artifacts to inspect |
 |---|---|---|---|
@@ -64,6 +64,12 @@ Use [base/qa/multiview_diagnostics.py](../../../base/qa/multiview_diagnostics.py
 
 ## 6. Lighting, animation, and export checks
 
+- **Routine native static contours:** Use the [official Three-Live release](https://github.com/google/three-live/releases/tag/v2.0.1) in a persistent CPU Node-engine MCP session. Give it trusted local camera scripts with the selected GLB as an opaque silhouette asset, fixed camera and matching pixel dimensions. Keep the source GLB and its material intact; create the mask variant as a diagnostic copy. The [batch entry](../../../tools/qa/native-contour-batch.py) renders the camera roster in one session:
+  ```sh
+  python tools/qa/native-contour-batch.py --asset-dir ./dist/current-assets \
+    --width 280 --height 350 --out ./dist/contour-check ./dist/cameras/*-mask.js
+  ```
+  [Q9/e4](../../../researches/Q9/e4/experiment.ipynb) gives the actual scene/mask recipe and measured evidence: eight bit-identical cold/warm masks in 0.646 s and native-vs-stock silhouette IoU at least .99765. A subsequent run of the shared batch entry produced all eight original PNG bytes in 1.170 s on PHX. Compare the predicted masks with registered references and continue editing within the same rapid loop. At milestones review ordinary GLTFLoader color/rig output and physical contacts independently; the native renderer's current material/rig behavior differs. Choose a Blender or other standard viewer when it suits the author's toolchain.
 - **Three common-camera diagnostic passes**: Render true clay with independent neutral material, unlit evaluated base color (including any correction masks), and final toon/ink. Inspect clay for folds, holes and normals, color for baked shadows/UV contamination, and final shading for light response. Trace the actual node path: an emission output fed by diffuse lighting remains light-dependent. A simple two-tone preview is usually sufficient during iteration. Sweep the key light around a fixed head/camera and orbit the camera around a fixed head/light.
 - **Surface-attached graphic color**: When a reference shows a deliberate shade band that persists across views, keep the physical model fixed and fit a smooth semantic color region to the visible, registered source pixels. Compare against a simple normal-light toon pass first. Bake the chosen field into the part UVs or a rest-surface color attribute for portable fixed appearance; keep separately responsive light/outline passes for scenes that need them. Check the original geometry/accessor identity, real color boundaries and ordinary viewer output from new camera directions. [Q10/e1](../../../researches/Q10/e1/experiment.ipynb) measures this workflow on original Willow skin while keeping optics and physical geometry exact. Its angular UV fold shares left and right only because the learned fixed field is symmetric; choose side-preserving UV islands or face-corner charts for unilateral markings or asymmetric pigment, and inspect adjacent faces and the actual exported seam under the intended field.
 - **Face-shadow map**: One implementation authors a scalar threshold field in face UVs. Express the surface-to-light vector in the head frame, use the signed horizontal angle to pick a side, and compare its normalized magnitude to the threshold with a narrow smooth transition. Handle overhead light and the center crossing explicitly, and author both sides for asymmetric faces.

@@ -13,7 +13,7 @@ Visit the [interactive research progress page](https://realtaki.github.io/animak
 1. **Generate multiview references**: Expand the design image into matched views (typically 8 orientations around the orbit plus close-ups of occluded parts; optionally a 360° turnaround video). For heads, separate neutral bald and styled-hair passes when helpful.
 2. **Audit and register views**: Check for mirrored/duplicated views and yaw drift, then establish a shared camera/scale registration before fitting.
 3. **Build editable geometry**: Start from coarse whole-head and major hair-layer structure, adapt topology and density to shape and deformation needs, and keep authoring representations cleanly editable (e.g., parametric cages, swept ribbons, or Blender/Python/Three.js meshes).
-4. **Iterate with diagnostics**: Compare registered projections, wireframes, clay shading, and stylized materials separately; evaluate held-out views and pose/expression clearance before finalizing.
+4. **Iterate with diagnostics**: Use the persistent Three-Live CPU path for repeated registered static contours. Check surface form in clay and wireframe, then evaluate the ordinary exported material, held views and pose/expression clearance.
 5. **Share reusable operators**: Put role-independent geometry, fitting, hair, material, rig, and QA operators in `base/`, and keep character-specific profiles and inputs under `tasks/<role>/`.
 
 ## Repository layout
@@ -52,11 +52,18 @@ Compare two neutral-rest GLBs with:
 python base/qa/topology_gate.py OLD.glb NEW.glb --node Face --keep JOINTS_0 --keep WEIGHTS_0
 ```
 
-Add `--keep TEXCOORD_0` when preserving UVs. For an optional WebGL shadow-material check (requires Playwright, Pillow, NumPy):
+Add `--keep TEXCOORD_0` when preserving UVs.
+
+### Fast static verification
+
+Use the [official Three-Live release](https://github.com/google/three-live/releases/tag/v2.0.1) with a local asset folder and your fixed-camera scene scripts:
 
 ```sh
-CHROMIUM_PATH=/path/to/chromium python tools/qa/check-shadow-material.py
+python tools/qa/native-contour-batch.py --asset-dir ./dist/current-assets \
+  --width 280 --height 350 --out ./dist/current-contours ./dist/cameras/*-mask.js
 ```
+
+The helper opens one official Node-engine MCP process and records each actual PNG hash and timing. Pass `--cli /path/to/three-live-cli` if the executable is outside PATH. [Q9/e4](researches/Q9/e4/experiment.ipynb) measures this path on an actual Willow head. For final appearance, deformation and exported-geometry identity, use the [independent standard-viewer acceptance checks](base/qa/geometry-receipt.md). Neither the core build nor its tests requires a browser.
 
 ## Origin & License
 

@@ -42,7 +42,9 @@ image output separately.
 
 `npm run check:geometry-receipt` and the Python unit tests validate a fixed
 cross-language known digest and malformed/incorrect input rejection.
-For actual ordinary GLBs, the generic optional fixture:
+## Optional final standard-viewer checks
+
+After the routine native contour pass, a standard viewer is useful for independently checking actual exported geometry identity, materials and motion. For ordinary GLBs, the generic optional loader receipt fixture:
 
 ```sh
 python -B tools/qa/check-geometry-receipt-browser.py \
@@ -56,3 +58,6 @@ The independent audit reads the raw node's triangle/POSITION accessors;
 the browser reads the corresponding live loaded object's attributes. Supply names from the actual selected asset; the shared fixture is asset-independent. The output directory must be fresh: a previous HTML, PNG or receipt causes an early rejection, preserving prior evidence and preventing a failed re-run from appearing successful. The fixture expects both assets to have the specified
 nodes, but different geometry for its negative case. It requires Playwright
 and local software/hardware WebGL-capable Chromium.
+
+
+For a final WebGL material diagnostic, `tools/qa/check-shadow-material.py` compares actual shadow/material behavior (Playwright, Pillow and NumPy). The role-specific `tasks/pilot/tools/qa/check-current-pilot.py` checks actual loaded pose and expression changes. These viewer checks address separate output contracts; static camera contours use the lightweight native path described in [Q9/e4](../../researches/Q9/e4/experiment.ipynb).

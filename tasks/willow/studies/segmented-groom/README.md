@@ -1,30 +1,33 @@
-# Willow G18 original hair work in progress
+# Willow G21 layered groom study
 
-This is the current original Willow groom authoring source and a separate art-stage reference for the complete character. The groom has 23 independently closed clumps, 16,560 triangles, independently tapered end topology and overlapping visible crown pieces. It uses the exact existing FB7 physical head as a read-only external input. Its portable stock presentation attaches to the exact 9f00 ear-pigment head. Keep the earlier full-role export as its own complete snapshot while the new head/hair assembly is refined.
+The current role study develops the complete flowing hair composition from the Willow reference turntable. Twenty-five independently shaped closed clumps (17,712 triangles) form the crown, fringe, side and rear layers. The latest combined preview uses the exact current 00f8 head, with the body and artistic finish still in progress.
 
-## Actual method and limitations
+## Shape the nape and side corridor
 
-- Original design video source frames F239/F319/F419 guide short fringe and profile. F599 actual rear body reference provides five outer S-wave double rails and staggered lower independent secondary curls. F559 provides actual side depth observation. Source camera angles are estimates, not calibrated 3D truth.
-- One common physical upper boundary station chart coordinates the separate clumps; lower sections follow tapered true crescent profiles. Side-oriented leaves sweep depth, and outer bangs wrap behind the physical near-eye profile by continuous cross-section construction rather than per-vertex clamping.
-- After actual stock rendering, gap-guided secondary rails fill persistent F599 interior undercoverage; local G17→G18 witness-specific offsets keep root/tip, topology, UV, and pigment. Exact head/self guards reject harmful local edits. Near-visible witnesses are conservative opaque z-buffer depth checks, not proof of an aesthetic defect or animation safety.
-- G14→G18 strict hair/hair312→88, self31→18, head0→0. Near +90 iris visible78/246→246/246. Nominal F599 lower mask IoU .8047→.8205. Positive profile close outer contour MAE worsens4.09→12.82px; source close/body generation differs. Still provisional: rear tips are broad and angular, fine silhouette/strand layering and color need art refinement. Use the new assembly as a provisional artistic candidate for subsequent reference-led revisions.
+Compare front, profile and rear source frames together. Let the shoulder locks turn toward the back below the neck, and introduce lower transition leaves where the source calls for coverage. Attach each leaf to its actual parent lock at the lower transition rather than repeating the upper route. This preserves the clearer upper layering while filling the side corridor.
 
-## Replay
+In the actual fixed-head comparison, G19's duplicated upper path raised intersections to 887; G20 reduced them to 368. G21 retains the G18 count of 88 hair/hair and 18 local self-crossing pairs, with zero hair/head and new nape/outer-layer crossings. Inspect the individual tips and remaining overlaps during the next art pass.
 
-Use the registered Willow video and exact original head geometry from the separate [continuous face study](../semantic-face-patch/README.md). The required SHA-256 values and original input roles are in [inputs-receipt.json](inputs-receipt.json). A fresh external replay recreates the 12 source crops, original G17 and current G18 geometry, then the portable pigment GLB.
+| Current actual measure | G18 | G21 |
+|---|---:|---:|
+| Side source coverage, +90° | 80.11% | 89.98% |
+| Side source coverage, −90° | 85.21% | 95.87% |
+| Lower rear silhouette IoU | .8205 | .8338 |
+| Closed clumps | 23 | 25 |
 
-From repository root, with its existing Three.js r179 dependencies and Python NumPy/SciPy/Pillow/OpenCV:
+The side masks use the same source-plane support for source and model after correcting a prior unequal cutoff. Both profiles retain the visible near iris. These AI reference frames provide approximate directions and silhouettes; hair length and pose vary across frames. The controlled comparison uses the earlier FB7 head. The latest site preview instead uses the independently checked 00f8 head with zero measured strict contacts across its 15 parts and all 25 hair clumps.
 
-```bash
+## Reproduce the current build
+
+The [input receipt](inputs-receipt.json) pins the registered source video, the earlier exact physical FB7 head and the strict geometry gate. With the repository's Node dependencies and Python environment, run the source-only build in a fresh output directory:
+
+```sh
 python tasks/willow/studies/segmented-groom/replay.py \
-  --head-mesh /path/to/exact/continuous-face-features-mesh.json \
-  --head-glb /path/to/exact/continuous-ear-portable.glb \
+  --head-mesh /path/to/continuous-face-features-mesh.json \
+  --head-glb /path/to/continuous-ear-portable.glb \
   --out /path/to/new-groom-output
 ```
 
-The wrapper uses the exact authorized task video by default; `--video` accepts another location containing those same bytes. It checks the head/video and shared strict gate hashes, preserves the author's original source files and existing Node dependencies, and compares all four output hashes. Optional original measurements and viewer code are in `src/`.
-The checked dependency and strict gate versions reproduce the original numerical geometry. The generated GLBs and reference crops belong in the chosen external replay folder; retain the source and compact evidence here. For ordinary render validation, bundle `src/viewer_crossings.ts` using installed esbuild, create the self-contained HTML with `src/prepare_crossing_viewer.py G18`, and use a newly created isolated headless Chrome profile. `src/capture_local_cdp.mjs` confirms exact page URL, canvas size, actual embedded GLB SHA and optional exact head SHA prior to capturing. A stale profile was caught by identical screenshots from different candidate hashes and Chromium SingletonLock error; all reported reference and candidate captures here were regenerated fresh with exact loaded payloads. `src/viewer_bust.ts` is a 0/+45 small preview. `measure_rear_and_eyes.py G18` replays current actual silhouette and eye-coverage metrics after the stock screenshot. Historical comparison scripts expect G14 source evidence and are supplied as the exact measured role-local comparison provenance, not a second maintained authoring entry.
+The independent replay reproduced all 12 source crops, the G21 control JSON, geometry GLB and fixed-pigment GLB byte for byte. It generates the physical audit and standard export alongside the editable source. The [replay receipt](evidence/owner-replay-receipt.json), [side coverage](evidence/G18-G19-G21-side-corridor-receipt.json), [geometry audit](evidence/geometry-audit-G21.json), [visible crossings](evidence/visible-crossing-G21-aggregate.json), [head attachment check](evidence/head-current-00f8-attachment-contact.json) and [actual capture receipt](evidence/stock-capture-G21-receipt.json) detail the measured result. Run the included measurement and viewer scripts with the corresponding actual captures for fuller visual inspection.
 
-`source-relocation-receipt.json` maps original exact source hashes to portable source hashes, only explicit external path relocation. Evidence JSON contains actual source-derived aggregates with no raw external geometry arrays. The [public progress site](https://realtaki.github.io/animake/#role-willow) shows the actual current G18 0°/45° bust render, with the original 9f00 attached head identified separately from the newer bare head.
-
-The independent [clean source replay receipt](evidence/owner-replay-receipt.json) records 12 exact decoded source crops and four exact historical authored/exported artifacts; the actual [stock appearance receipt](evidence/stock-capture-receipt.json) identifies the original ordinary-render evidence.
+The earlier G17/G18 builder, evidence and comparison source remain available in the [G18 checkpoint](https://github.com/realTaki/animake/tree/85942fc353253991212253b08758c6f223ea2e3f/tasks/willow/studies/segmented-groom). The current builder creates G21 directly. The production task entry remains the established complete-role export.

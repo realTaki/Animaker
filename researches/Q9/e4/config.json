@@ -1,0 +1,110 @@
+{
+  "id": "Q9/e4 native CPU verification on actual Willow",
+  "official": {
+    "release": "v2.0.1",
+    "sourceCommit": "ca01ccb70c4928ca0947e303138f466b6c992e59",
+    "mainObserved": "9c1ab42abb134be10b156c7d41d0e7432531b63a",
+    "linuxAarch64Sha256": "776889c27ea298201d4336179a9a66ac2ebb4cedee2e311b1b142858ee0823ed",
+    "bytes": 15528648,
+    "license": "Apache-2.0"
+  },
+  "input": {
+    "headSha256": "46439898a8b3aae02315dc3136d5933d009820c3ad9ae6ea008ffcff800da126",
+    "rigSha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+    "crossingPositiveSha256": "66bfa28f97bbdb3061e58ec63d179b5714a22be3063599fd0206f3b2754f4d49",
+    "sourceCameraSha256": "7a564d441a8e87d645ae2ae5c21de02aa6178a62cf362988cad7200fc04bc401",
+    "frames": [
+      0,
+      50,
+      80,
+      140,
+      190,
+      210
+    ],
+    "sourceRgbSha256": [
+      "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215",
+      "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266",
+      "0af955f907a3427d4d08ca9875bd1961f9557447dc10033d35f6da3e891aa17f",
+      "fda75d232c4b594b7712bdc86748c4cc47f20ae4482cb4f8980b109aa1233b5d",
+      "beffd6cc1094269609ce4447cdde3eb2a2a2eb16a475b1a491c29555cb05551d",
+      "b28acc2dd82c389eea66b9919d65c77ab0e930943528b89c9c5d68080c44af1e"
+    ],
+    "sourceMaskSha256": [
+      "88fe08b1aadfc9786d6fd1a0fd30c3add6f1d861fc0c82b7108505cc4e27b750",
+      "3c1a924fec99c3ce9d689dd672bae599f84671edd9759b73d0ef211eed25f6fd",
+      "985c9029a7040f796e674023d0be67d224a50d6c3ff883bcad82bc72c44fb400",
+      "e783d7fd5b6429267ad8df82af38d5040cf999004a515166715ed82b9b0355ab",
+      "0fc22f9dd86b854961ae68905fb06f187a9cd0676e0eff7c103546000ec73219",
+      "c6dba61192e446f72ff10d8a7f357b618923290089012b1290c53e7e4deee8cb"
+    ]
+  },
+  "camera": {
+    "width": 280,
+    "height": 350,
+    "target": [
+      0,
+      1.615,
+      0
+    ],
+    "orthoHeightReference": 0.414,
+    "distance": 4,
+    "near": 0.1,
+    "far": 1000,
+    "extra": [
+      {
+        "yaw": -30,
+        "pitch": 12,
+        "shiftX": 0
+      },
+      {
+        "yaw": 65,
+        "pitch": -15,
+        "shiftX": 0
+      }
+    ]
+  },
+  "lights": {
+    "hemi": [
+      16775406,
+      11708839,
+      1.3
+    ],
+    "key": [
+      16774884,
+      1.7,
+      2,
+      3,
+      4
+    ],
+    "fill": [
+      14542591,
+      0.9,
+      -4,
+      2,
+      1
+    ]
+  },
+  "clayHex": "d4c9bb",
+  "nativeMaskRule": "R-G>=76 and R-B>=76; no component deletion; stock mask red>=128 with solid black background",
+  "sourceRoiYExclusive": 320,
+  "geometryGate": {
+    "minIoU": 0.98,
+    "maxBidirectionalContourP95Px": 1.5,
+    "maxSourceIouDifference": 0.01
+  },
+  "rgbGate": {
+    "maxEachInteriorMae255": 5,
+    "maxEachP95": 20
+  },
+  "repeat": {
+    "cameraIndex": 2,
+    "modes": [
+      "color",
+      "clay",
+      "mask"
+    ],
+    "exactNativePng": true
+  },
+  "strictGateSha256": "21ffac1bfb38eb94ba8c066911c193da1b5b05a8484c00a01f5659f9583031e8",
+  "stockThreeVersion": "0.179.1"
+}

@@ -1,0 +1,13 @@
+# Q9/e4 — Native CPU camera verification using Three-Live
+
+[Open the executed experiment notebook](experiment.ipynb) for the complete actual source/stock/native comparisons, numerical results, optional local replay and practical recommendation.
+
+The original head, full rig, prior Q9/e1 comparison GLB, and derived viewer GLBs remain external inputs or local replay outputs. The code verifies their source hashes. This research uses one released Linux ARM64 binary; it neither installs a mandatory runtime dependency nor changes production model exports.
+
+- Official [Three-Live release v2.0.1](https://github.com/google/three-live/releases/tag/v2.0.1), source [immutable release tag commit](https://github.com/google/three-live/tree/ca01ccb70c4928ca0947e303138f466b6c992e59), Apache-2.0. See upstream-source.sha256 for exact inspected source.
+- Locked native primary, stock/evaluation, and bounded follow-up protocol files and source hashes are separate. The original primary receipt is SHA 48f70ddf0bac30423d497e831e3b6e44efb30aa7cdc483e15d0a3f65ff260e06. Published result replaces only the three input runtime path strings; all metrics/gates unchanged.
+- Inputs: current actual independent Willow broad-orbit-full static GLB 46439898…, actual wardrobe rig 3a81d995…, actual Q9/e1 B-rest 66bfa28f…, historical six source images/masks and camera estimates as config.json. Obtain original role-study candidate and Q9/e1 actual original replay locally, not from a new model/generator. Full hash check fails closed.
+- Runtime: Python 3 with numpy/scipy/Pillow (shared QA environment); Node 22 and original Three.js 0.179.1/esbuild, native release CLI (no Rust/install/Chrome required for native path), optional local isolated Chromium for stock comparator. On PHX browser use the authorized isolated headless profile directory; no signed-in user profile.
+- Reproduce with actual external inputs: run_native.py --help, run_stock.py --help, evaluate.py --help, diagnose_export.py --help, followup.py --help, make_board.py --help. Execute in the order shown in the notebook. The persistent MCP helper in followup.py uses one local stdio process, --engine node, explicit approved --asset-dir, initialize, notifications/initialized, eight three_live_render calls, then clean stdin/close; actual PNG readback is byte checked against cold Boa.
+
+The [independent persistent-MCP replay](owner-mcp-replay.json) regenerated the exact actual mask GLB and all eight original camera scripts and verified all eight new PNG bytes against both the original cold and persistent runs. Timing was 0.692 seconds for the fresh eight-view process on PHX. This is a focused renderer-evidence replay, separate from the original complete geometry/color/rig comparison.
