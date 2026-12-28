@@ -18,6 +18,7 @@
 - [e10](e10/experiment.ipynb): smooth contour-defined base plus bounded local normal relief (actual HJT 4/5 and native Manju 3/5 primary gates; both rejected).
 - [e11](e11/experiment.ipynb): actual HJT comparative ear gates fail; Manju oblique placement improves projected support/root but leaf geometry remains; generated normal relief fails 6/7.
 - [e12](e12/experiment.ipynb): actual generated depth anchors fail 4/8; near-held normal-only 9.08 mm vs depth 30.48 mm and combined 29.68 mm. Nine actual role map pairs align coarsely but optical gradients conflict. Depth Anything V2 Small beats ImageGen depth 6/6 (30.76→8.38 mm on seven-arm near-held support); joint vs normal-only fails 3/5.
+- [e14](e14/experiment.ipynb): real ears grown out of a computed head from three loops traced in one side picture. Closed with the head, about 3% of ear height from two known ears, painted copy removed. Most of the outline gain comes from any ear that stands out as the front picture says; a traced cheek line removes most of the 7% of extra width beside the ears.
 - [e15](e15/experiment.ipynb): chin, jaw underside and neck of a computed head. Two joined forms remove all folds on five heads; the gain in accuracy is uneven.
 - [e16](e16/README.md): eye and mouth openings in a computed head (planned).
 
