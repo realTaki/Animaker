@@ -558,5 +558,442 @@
     "balancedMaxCount": 1,
     "noHeldOrXYZOrTriangulation": true,
     "notEightAcquisitionEvidence": true
+  },
+  "visual-hull": {
+    "source": "keqing",
+    "resultSHA256": "51c5de28ee1bb3a40f087213870222eec2d23eb48397f4e9db9a17c7e89feb8c",
+    "originalFreezeSHA256": "4463c69173ee0685fd58d6f13785e770a46490aae87d9bef83a6de946c497739",
+    "strictPass": false,
+    "scope": "actual real isolated tail; approximate closed hull, no production role",
+    "gate": {
+      "heldIoU": true,
+      "gapReduction": true,
+      "surfaceRMS": true,
+      "comparableMesh": false
+    },
+    "independentAudit": "Original actual freeze/result independently verified previously. Clean source-derived training input preparation (and known-light image-only normal cue where applicable) replayed byte/array exact in this archival extension; no new historical model fit or held evaluation.",
+    "methods": [
+      {
+        "method": "A",
+        "meanIoU": 0.8933664445788845,
+        "meanDepthMAE_mm": 14.331996669322562,
+        "surfaceRMS_mm": 9.120337232856407,
+        "gapSourcePixels": 5735,
+        "gapFalseFill": 5702,
+        "topology": {
+          "V": 600,
+          "T": 1200,
+          "components": 1,
+          "unused": 0,
+          "boundary": 0,
+          "edgeIncidenceNot2": 0,
+          "windingDisagreement": 0,
+          "Euler": 0,
+          "areaMin": 2.1933878912236966e-06,
+          "degenerate": 0,
+          "finite": true,
+          "strictCrossingPairs": 0
+        }
+      },
+      {
+        "method": "B",
+        "meanIoU": 0.9221849637396198,
+        "meanDepthMAE_mm": 11.132129550020988,
+        "surfaceRMS_mm": 7.119166656788319,
+        "gapSourcePixels": 5735,
+        "gapFalseFill": 2905,
+        "topology": {
+          "V": 498,
+          "T": 1200,
+          "components": 26,
+          "unused": 0,
+          "boundary": 0,
+          "edgeIncidenceNot2": 0,
+          "windingDisagreement": 0,
+          "Euler": -102,
+          "areaMin": 8.461831005443037e-11,
+          "degenerate": 0,
+          "finite": true,
+          "strictCrossingPairs": 115
+        }
+      }
+    ]
+  },
+  "smooth-distal": {
+    "source": "keqing",
+    "resultSHA256": "f562360752bd330e94822ff4292b678961b342ab30428924cb1ae9b052ac185b",
+    "originalFreezeSHA256": "f2bdd01c7ea149779edcf74cc105c7e6bf0a9a66c70b783462deea6182417e27",
+    "strictPass": false,
+    "scope": "one selected actual distal tip; root open; no whole hair",
+    "gate": {
+      "heldIoU": true,
+      "heldDepth": false,
+      "surfaceRMS": false,
+      "gap": null,
+      "topology": true,
+      "continuity": true
+    },
+    "independentAudit": "Original actual freeze/result independently verified previously. Clean source-derived training input preparation (and known-light image-only normal cue where applicable) replayed byte/array exact in this archival extension; no new historical model fit or held evaluation.",
+    "methods": [
+      {
+        "method": "continuous cubic ribbon",
+        "meanIoU": 0.9335847341686727,
+        "meanDepthMAE_mm": 4.041541256383317,
+        "surfaceRMS_mm": 2.7938669661887614,
+        "gapSourcePixels": 0,
+        "gapFalseFill": 0,
+        "topology": {
+          "V": 481,
+          "T": 948,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 12,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 2.4351909088519653e-07,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 12
+        },
+        "frames": {
+          "maxTurn": 6.044213777393808,
+          "p95Turn": 6.021069695090876,
+          "maxRollStep": 6.031290638763372,
+          "minAdjacentWidthDot": 0.9873576122593828,
+          "maxCurvatureWidth": 0.6750754647771099,
+          "positiveInterior": true,
+          "tailMonotone": true,
+          "tipWidth": 0.0,
+          "frameFinite": true
+        }
+      }
+    ]
+  },
+  "known-light": {
+    "source": "keqing",
+    "resultSHA256": "268dd9f3c71a5b0b868a1ff178e5c89cfcc96a226699c8eafba4ae20f6ae7174",
+    "originalFreezeSHA256": "346e718443b9a4b3fda916b6bfca27a164a7748e31929c7cc5de5cdc9f95889d",
+    "strictPass": false,
+    "scope": "one separate actual real source strand; controlled known-light only",
+    "gate": {
+      "depthGain": false,
+      "rmsGain": false,
+      "absoluteShape": true,
+      "heldIoU": false,
+      "topology": true,
+      "continuity": true,
+      "normalCue": true,
+      "gap": null
+    },
+    "independentAudit": "Original actual freeze/result independently verified previously. Clean source-derived training input preparation (and known-light image-only normal cue where applicable) replayed byte/array exact in this archival extension; no new historical model fit or held evaluation.",
+    "methods": [
+      {
+        "method": "A",
+        "meanIoU": 0.9503256319543919,
+        "meanDepthMAE_mm": 0.7896704103290154,
+        "surfaceRMS_mm": 0.6944935750756347,
+        "observedNormalMAE": 26.39978102224911,
+        "cueCoverage": 0.9933701657458563,
+        "topology": {
+          "V": 161,
+          "T": 312,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 8,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 1.1510968035319776e-06,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 8
+        },
+        "topoPass": true,
+        "continuityPass": true
+      },
+      {
+        "method": "B",
+        "meanIoU": 0.9306188516067384,
+        "meanDepthMAE_mm": 1.0131258216105035,
+        "surfaceRMS_mm": 0.8511272085425768,
+        "observedNormalMAE": 21.870077578620577,
+        "cueCoverage": 0.9922651933701657,
+        "topology": {
+          "V": 161,
+          "T": 312,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 8,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 1.0107025175613444e-06,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 8
+        },
+        "topoPass": true,
+        "continuityPass": true
+      }
+    ]
+  },
+  "rich-section": {
+    "source": "keqing",
+    "resultSHA256": "95026e9c0bfa0a84255266b0142f1f9e0408cbec3222b5831a5596c006ef096d",
+    "originalFreezeSHA256": "d2504c2f30a4f854ecc9ed3c0dedcd39f14f243f338762ab51960f40729ad98b",
+    "strictPass": false,
+    "scope": "separate actual third-longest strand, primary masks-only richer family; secondary known-light interaction",
+    "gate": {
+      "depthGain": true,
+      "rmsGain": true,
+      "absoluteShape": true,
+      "heldIoU": true,
+      "topology": true,
+      "continuity": true,
+      "roughness": false,
+      "gap": null
+    },
+    "independentAudit": "Original actual freeze/result independently verified previously. Clean source-derived training input preparation (and known-light image-only normal cue where applicable) replayed byte/array exact in this archival extension; no new historical model fit or held evaluation.",
+    "methods": [
+      {
+        "method": "A0",
+        "meanIoU": 0.9019977178259558,
+        "meanDepthMAE_mm": 2.3341524226075103,
+        "surfaceRMS_mm": 1.9013844803941875,
+        "observedNormalMAE": 31.983177135704782,
+        "cueCoverage": 0.9914004914004914,
+        "topology": {
+          "V": 161,
+          "T": 312,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 8,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 1.0730372189615766e-06,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 8
+        },
+        "topoPass": true,
+        "continuityPass": true,
+        "roughness": {
+          "maxLongitudinalNormalTurn": 71.73787635055727,
+          "p95LongitudinalNormalTurn": 19.39935934357879,
+          "maxHStep": 0.0,
+          "maxCStep": 0.0,
+          "positiveH": true
+        },
+        "roughnessPass": false
+      },
+      {
+        "method": "R0",
+        "meanIoU": 0.9502255966517441,
+        "meanDepthMAE_mm": 0.7496457257169284,
+        "surfaceRMS_mm": 0.6881302761820829,
+        "observedNormalMAE": 21.94694818358848,
+        "cueCoverage": 0.9987714987714987,
+        "topology": {
+          "V": 161,
+          "T": 312,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 8,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 1.1512550249155113e-06,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 8
+        },
+        "topoPass": true,
+        "continuityPass": true,
+        "roughness": {
+          "maxLongitudinalNormalTurn": 23.03361807282813,
+          "p95LongitudinalNormalTurn": 12.300332939660676,
+          "maxHStep": 0.00565831531188743,
+          "maxCStep": 0.03697837478268903,
+          "positiveH": true
+        },
+        "roughnessPass": true
+      },
+      {
+        "method": "A1",
+        "meanIoU": 0.9208948750624416,
+        "meanDepthMAE_mm": 1.160382229884062,
+        "surfaceRMS_mm": 0.9223320592763389,
+        "observedNormalMAE": 17.953593060979674,
+        "cueCoverage": 1.0,
+        "topology": {
+          "V": 161,
+          "T": 312,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 8,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 1.424653072403714e-06,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 8
+        },
+        "topoPass": true,
+        "continuityPass": true,
+        "roughness": {
+          "maxLongitudinalNormalTurn": 32.83974948586706,
+          "p95LongitudinalNormalTurn": 12.252125332861173,
+          "maxHStep": 0.0,
+          "maxCStep": 0.0,
+          "positiveH": true
+        },
+        "roughnessPass": true
+      },
+      {
+        "method": "R1",
+        "meanIoU": 0.9251391217138188,
+        "meanDepthMAE_mm": 1.0564958885575084,
+        "surfaceRMS_mm": 0.8646005750905441,
+        "observedNormalMAE": 17.481414192614693,
+        "cueCoverage": 1.0,
+        "topology": {
+          "V": 161,
+          "T": 312,
+          "components": 1,
+          "Euler": 1,
+          "unused": 0,
+          "boundaryEdges": 8,
+          "boundaryComponents": 1,
+          "boundaryAllDegree2": true,
+          "boundaryExactlyRoot": true,
+          "nonManifold": 0,
+          "badWinding": 0,
+          "finite": true,
+          "degenerate": 0,
+          "minArea": 1.2750420823422437e-06,
+          "strictCrossingPairs": 0,
+          "tipIncidence": 8
+        },
+        "topoPass": true,
+        "continuityPass": true,
+        "roughness": {
+          "maxLongitudinalNormalTurn": 30.560189127690478,
+          "p95LongitudinalNormalTurn": 11.920052671077327,
+          "maxHStep": 0.006440071235006228,
+          "maxCStep": 0.047810816425158637,
+          "positiveH": true
+        },
+        "roughnessPass": true
+      }
+    ],
+    "secondaryInteraction": {
+      "meanDepthMAE": 0.001480620355564028,
+      "surfaceRMS": 0.0011555227200263098,
+      "meanIoU": -0.043983632174411036,
+      "R1vsR0_practicalNumeric": false
+    }
+  },
+  "visible-selection": {
+    "source": "ayaka",
+    "resultSHA256": "29dc4f031853a295bd4d90e6fc72dfd53a0a021911124fd288553adf072514da",
+    "originalFreezeSHA256": "511fa2cd1a1ae36e49d7216032b79624929f7806718ffc2ea377d5f3d191c31b",
+    "actualSource": {
+      "hairVertices": 2107,
+      "hairTriangles": 3855,
+      "hairComponents": 23,
+      "visibleContextVertices": 13563,
+      "visibleContextTriangles": 19197,
+      "selectedPhysicalComponents": 4,
+      "selectedTriangles": 2573
+    },
+    "gate": {
+      "coverage": false,
+      "gain": true,
+      "componentBalance": false,
+      "absolute3D": true,
+      "no3DRegression": true,
+      "absoluteHeld": true,
+      "noHeldRegression": true
+    },
+    "strictPass": false,
+    "sourceAssistedOracle": true,
+    "methods": [
+      {
+        "method": "A",
+        "target": 16,
+        "validSourceMarkers": 16,
+        "observations": 22,
+        "accepted": 4,
+        "coverage": 0.25,
+        "acceptedPerComponent": [
+          2,
+          1,
+          1,
+          0
+        ],
+        "trueRmsMm": 0.5452966594548948,
+        "trueP95Mm": 0.6507424714404574,
+        "heldVisiblePredictions": 5,
+        "heldTrueObservable": 12,
+        "heldMeanPx": 0.46538015902645513,
+        "heldMaxPx": 0.609584748738894,
+        "fitSeconds": 0.0011765460076276213
+      },
+      {
+        "method": "B",
+        "target": 16,
+        "validSourceMarkers": 16,
+        "observations": 44,
+        "accepted": 9,
+        "coverage": 0.5625,
+        "acceptedPerComponent": [
+          4,
+          4,
+          1,
+          0
+        ],
+        "trueRmsMm": 0.36893656745117315,
+        "trueP95Mm": 0.5123475185442782,
+        "heldVisiblePredictions": 19,
+        "heldTrueObservable": 27,
+        "heldMeanPx": 0.42543148807943254,
+        "heldMaxPx": 0.6775611710892452,
+        "fitSeconds": 0.001124628004617989
+      }
+    ],
+    "annotation": {
+      "rawMarkCount": 16,
+      "valid": 16,
+      "elapsedUpperBoundSeconds": 103.324524,
+      "externalManualMarkInputSHA256": "edf77fa0ddc2bd98a52e91afe57febe9de8944b28e32309009021c26a5948234"
+    },
+    "independentAudit": "Independent actual source raster/forefront triangle ray mapping for all sixteen initial selected pixels, all 12 by 2 actual marker observation sets, true independent LS/held errors and gate outcomes reproduced; all source component labels valid and no duplicates. Strict FAIL coverage/balance, evidence valid; no retune. Original and clean shared source renderer/solver replay exact deterministic actual fields."
   }
 }

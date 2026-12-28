@@ -8,9 +8,33 @@ def clean(x):
  if isinstance(x,dict):return {k:clean(v)for k,v in x.items()if k not in ['runtimeSeconds','fitSeconds','acquisitionWallSeconds','frozen','captureSeconds','totalAcquisitionWallSeconds','timestampNs','observedOnly','fitWall','fitCPU']}
  if isinstance(x,list):return [clean(v)for v in x]
  return x
+EARLY={'visual-hull','smooth-distal','known-light','rich-section'}
+def verify_early(name,b,stored):
+ # Match actual historical evaluator schema to stored measured scalar results.
+ methods=stored['methods']; expected={m['method'] for m in methods}
+ if name=='smooth-distal':
+  if len(methods)!=1:raise ValueError('Smooth distal aggregate must contain one method.')
+  rows={methods[0]['method']: b}
+ else:
+  rows=b.get('results')
+  if not isinstance(rows,dict) or set(rows)!=expected:raise ValueError(f'{name}: historical method set mismatch.')
+ for m in methods:
+  x=rows[m['method']]
+  if name=='visual-hull':
+   actual={'meanIoU':x['meanHeldIoU'],'meanDepthMAE_mm':x['meanDepthMAE']*1000,'surfaceRMS_mm':x['surfaceRMS']*1000,'gapSourcePixels':x['sumSourceGapPixels'],'gapFalseFill':x['sumFalseGapFill'],'topology':x['topology']}
+  elif name=='smooth-distal':
+   actual={'meanIoU':x['meanHeldIoU'],'meanDepthMAE_mm':x['meanDepthMAE']*1000,'surfaceRMS_mm':x['surfaceRMS']*1000,'gapSourcePixels':x['gapSourcePixels'],'gapFalseFill':x['gapFalseFill'],'topology':x['candidateTopology'],'frames':x['frames']}
+  else:
+   actual={k:x[k] for k in ('meanIoU','observedNormalMAE','cueCoverage','topology','topoPass','continuityPass')}
+   actual.update(meanDepthMAE_mm=x['meanDepthMAE']*1000,surfaceRMS_mm=x['surfaceRMS']*1000)
+   if name=='rich-section':actual.update(roughness=x['roughness'],roughnessPass=x['roughnessPass'])
+  want={k:v for k,v in m.items()if k!='method'}
+  if actual!=want:raise ValueError(f'{name}: measured result mismatch for {m["method"]}.')
+ if name=='rich-section' and b.get('secondaryInteraction')!=stored.get('secondaryInteraction'):
+  raise ValueError('Rich-section secondary interaction differs.')
 def verify(work,orig_keqing=None,orig_ayaka=None):
  W=Path(work)/'code';R=json.loads((HERE/'receipts/aggregate-results.json').read_text());allout={}
- studies=[('cluster','keqing','q3-cluster-real-v1'),('correspondence','keqing','q3-correspondence-real-v1'),('oracle-ids','keqing','q3-oracle-ids-real-v1'),('visible-ridges','keqing','q3-visible-ridges-real-v1'),('adaptive','ayaka','q3-adaptive-camera-real-v1')]
+ studies=[('cluster','keqing','q3-cluster-real-v1'),('correspondence','keqing','q3-correspondence-real-v1'),('oracle-ids','keqing','q3-oracle-ids-real-v1'),('visible-ridges','keqing','q3-visible-ridges-real-v1'),('adaptive','ayaka','q3-adaptive-camera-real-v1'),('visible-selection','ayaka','q3-visible-marker-selection-real-v1'),('visual-hull','keqing','q3-real-v1'),('smooth-distal','keqing','q3-smooth-real-v1'),('known-light','keqing','q3-camber-real-v1'),('rich-section','keqing','q3-rich-real-v1')]
  receipt_path=Path(work)/'replay-receipt.json'
  if not receipt_path.is_file():
   raise ValueError('Completed replay-receipt.json required; run the actual experiment first.')
@@ -18,7 +42,7 @@ def verify(work,orig_keqing=None,orig_ayaka=None):
  if not isinstance(declared,dict) or not declared or set(declared)-{name for name,_,_ in studies}:
   raise ValueError('Replay receipt must declare a nonempty known study subset.')
  for name,asset,sub in studies:
-  rep=W/asset/sub;result_filename='result.json'if name=='cluster'else 'receipt.json';path=rep/'evaluation'/result_filename
+  rep=W/asset/sub;result_filename='result.json'if name=='cluster'or name in EARLY else 'receipt.json';path=rep/'evaluation'/result_filename
   if name not in declared:
    if path.exists():raise ValueError(f'{name}: undeclared evaluation exists.')
    continue
@@ -27,9 +51,11 @@ def verify(work,orig_keqing=None,orig_ayaka=None):
   if not isinstance(recorded,dict) or recorded.get('replayResultSHA256')!=sha(path) or recorded.get('historicalResultSHA256')!=stored['resultSHA256']:
    raise ValueError(f'{name}: replay or historical result hash mismatch.')
   b=json.loads(path.read_text())
-  if recorded.get('gate')!=b.get('gate') or b.get('gate')!=stored['gate']:
+  gate=b.get('primaryGate'if name=='rich-section'else 'gate')
+  if recorded.get('gate')!=gate or gate!=stored['gate']:
    raise ValueError(f'{name}: gate mismatch.')
-  if name=='cluster':
+  if name in EARLY:verify_early(name,b,stored)
+  elif name=='cluster':
    if not isinstance(b.get('results'),dict) or set(b['results'])!={m['method'] for m in stored['methods']}:
     raise ValueError(f'{name}: method set mismatch.')
    for m in stored['methods']:
@@ -41,12 +67,12 @@ def verify(work,orig_keqing=None,orig_ayaka=None):
     raise ValueError(f'{name}: method count mismatch.')
    for x,m in zip(b['methods'],stored['methods']):
     for k,v in clean(m).items():
-     if k=='acceptedPerComponent':
+     if k=='acceptedPerComponent' and k not in x:
       assert v==[sum(q['accepted'] and q['component']==j for q in x['byMarker'])for j in range(4)]
      else:assert k in x and clean(x[k])==v,(name,k)
   info={'storedAggregateAndAllGateFlagsExact':True,'originalReceiptSHA256':stored['resultSHA256'],'cleanReplayReceiptSHA256':sha(path)}
   root=orig_keqing if asset=='keqing'else orig_ayaka
-  if root is not None:
+  if root is not None and name not in EARLY:
    orig=Path(root)/sub;a=json.loads((orig/'evaluation'/result_filename).read_text());assert clean(a)==clean(b),(name,'deterministic result')
    train_png=list((orig/'train').rglob('*.png'));identical=sum(sha(p)==sha(rep/'train'/p.relative_to(orig/'train'))for p in train_png);assert identical==len(train_png),(name,'train png')
    candidate_meshes=candidate_json=0

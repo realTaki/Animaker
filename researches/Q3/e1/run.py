@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Replay original real Q3/e1 experiments in a fresh private OUTSIDE-repository directory."""
 from __future__ import annotations
-import argparse,hashlib,json,os,shutil,subprocess,sys,time
+import argparse,hashlib,json,os,shutil,subprocess,sys,time,importlib.util
 from pathlib import Path
 import numpy as np
 HERE=Path(__file__).resolve().parent
@@ -11,7 +11,13 @@ STUDIES={
  'correspondence':('keqing','q3-correspondence-real-v1'),
  'oracle-ids':('keqing','q3-oracle-ids-real-v1'),
  'visible-ridges':('keqing','q3-visible-ridges-real-v1'),
- 'adaptive':('ayaka','q3-adaptive-camera-real-v1')}
+ 'adaptive':('ayaka','q3-adaptive-camera-real-v1'),
+ 'visible-selection':('ayaka','q3-visible-marker-selection-real-v1'),
+ 'visual-hull':('keqing','q3-real-v1'),
+ 'smooth-distal':('keqing','q3-smooth-real-v1'),
+ 'known-light':('keqing','q3-camber-real-v1'),
+ 'rich-section':('keqing','q3-rich-real-v1')}
+EARLY={'visual-hull','smooth-distal','known-light','rich-section'}
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def array_digest(p):
  a=np.load(p);h=hashlib.sha256()
@@ -53,6 +59,13 @@ def cluster_freeze(d):
 def experiment(name,d,args,env):
  for dd in ['train','candidate','evaluation','preflight','annotation']:(d/dd).mkdir(exist_ok=False)
  # acquire.py expects train/H and train/M absent, which holds.
+ if name in EARLY:
+  helper=d.parents[1]/'early_runner.py'
+  spec=importlib.util.spec_from_file_location('original_early_runner',helper)
+  module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+  result=module.actual_run(name,d,env,args.blender)
+  gate=json.loads(result.read_text())['primaryGate'if name=='rich-section'else 'gate']
+  return {'privateResultPath':str(result),'replayResultSHA256':sha(result),'gate':gate}
  if name=='cluster':
   for script in ['capture_train.py','track_observations.py','track_lower_dense.py','fit_cluster.py']:run([sys.executable,d/script],d,env)
   cluster_freeze(d)
@@ -62,6 +75,10 @@ def experiment(name,d,args,env):
   run([sys.executable,d/'correspondence.py'],d,env);make_freeze(d)
  elif name in ['oracle-ids','visible-ridges']:
   run([sys.executable,d/'capture.py'],d,env);run([sys.executable,d/'fit.py'],d,env);make_freeze(d)
+ elif name=='visible-selection':
+  run([sys.executable,d/'initial_capture.py'],d,env)
+  shutil.copyfile(args.visible_marks,d/'annotation/marks.json')
+  run([sys.executable,d/'marker_capture.py'],d,env);run([sys.executable,d/'solve.py'],d,env);make_freeze(d)
  elif name=='adaptive':
   run([sys.executable,d/'acquire.py','M'],d,env);run([sys.executable,d/'acquire.py','H'],d,env);make_freeze(d)
  run([sys.executable,d/'evaluate.py'],d,env)
@@ -71,6 +88,7 @@ def main():
  a=argparse.ArgumentParser(description=__doc__)
  a.add_argument('--study',choices=list(STUDIES)+['all-keqing','all'],default='all')
  a.add_argument('--keqing-fbx',type=Path);a.add_argument('--ayaka-fbx',type=Path);a.add_argument('--manual-marks',type=Path,help='External private 172 marks JSON, original exact hash required for reproduction.')
+ a.add_argument('--visible-marks',type=Path,help='Exact external private 16 visible selection marks JSON.')
  a.add_argument('--workdir',type=Path,help='Fresh outside-repository private output directory (must not exist).')
  a.add_argument('--blender',default='blender');a.add_argument('--qa-dir',type=Path,help='Path to canonical Animaker base/qa; auto-detected from repository parents.')
  a.add_argument('--prepare-only',action='store_true',help='Verify/extract actual external source only, not a replay.')
@@ -93,10 +111,14 @@ def main():
   if not args.manual_marks or not args.manual_marks.is_file():raise SystemExit('Exact correspondence replay also requires external private manual mark input; stored results remain accessible without them.')
   args.manual_marks=args.manual_marks.resolve()
   if sha(args.manual_marks)!=aggregate['correspondence']['annotation']['externalManualMarkInputSHA256']:raise SystemExit('Manual marks SHA differs from historical 172-point input. Do not label a new annotation as exact replay.')
+ if 'visible-selection'in selected and not args.prepare_only:
+  if not args.visible_marks or not args.visible_marks.is_file():raise SystemExit('Exact visible-selection replay requires external private visible marks; stored results remain accessible.')
+  args.visible_marks=args.visible_marks.resolve()
+  if sha(args.visible_marks)!='edf77fa0ddc2bd98a52e91afe57febe9de8944b28e32309009021c26a5948234':raise SystemExit('Visible marks SHA differs from historical 16-mark input.')
  env=os.environ.copy()
- if 'cluster'in selected and not args.prepare_only:
+ if ('cluster'in selected or EARLY.intersection(selected)) and not args.prepare_only:
   qa=(args.qa_dir.resolve()if args.qa_dir else (repo/'base/qa'if repo else None))
-  if not qa or not (qa/'strict_crossing_gate.py').is_file():raise SystemExit('Cluster needs canonical --qa-dir <Animaker>/base/qa.')
+  if not qa or not (qa/'strict_crossing_gate.py').is_file():raise SystemExit('Selected geometry studies need canonical --qa-dir <Animaker>/base/qa.')
   env['ANIMAKER_QA_DIR']=str(qa)
  work.mkdir(mode=0o700);code=work/'code';shutil.copytree(HERE/'code',code)
  for asset in sorted({STUDIES[n][0]for n in selected}):source_prepare(asset,getattr(args,asset+'_fbx'),code,args.blender,ids[asset],env)
