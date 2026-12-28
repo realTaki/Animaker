@@ -865,10 +865,10 @@
             "en": "GNM head prior",
             "zh": "GNM 脸模先验"
           },
-          "status": "negative",
+          "status": "mixed",
           "summary": {
-            "en": "6.6 ms mesh; wider bounds still fail. Full CPU fit worsens source alignment.",
-            "zh": "网格 6.6 ms；放宽参数仍未通过。完整 CPU 拟合使参考对齐变差。"
+            "en": "HRNet landmarks improve; matched human-prior and native shape fits still fail art.",
+            "zh": "HRNet关键点改善；真人先验和原生脸模拟合均未通过美术。"
           },
           "link": "researches/Q2/e8/experiment.ipynb"
         }
@@ -964,9 +964,23 @@
         "en": "Whole-form visual quality, topology, editability, deformation and CPU-first efficiency across independent characters.",
         "zh": "比较独立角色的整体视觉质量、拓扑、可编辑性、形变与 CPU 优先效率。"
       },
-      "status": "planned",
+      "status": "active",
       "link": "researches/Q4/README.md",
-      "experiments": []
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Oral motion",
+            "zh": "口部形变"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Pilot: rest misses crossings; coupled mouth is clean at all 19 sampled weights.",
+            "zh": "Pilot：静止检查漏掉穿插；连通口腔在19个权重上均为零穿插。"
+          },
+          "link": "researches/Q4/e1/experiment.ipynb"
+        }
+      ]
     },
     {
       "id": "Q5",
@@ -1243,12 +1257,12 @@
             "en": "Lighting normals",
             "zh": "光照法线"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Compare normals for smooth graphic shading.",
-            "zh": "比较法线对平滑卡通阴影的影响。"
+            "en": "Default 7/8 gates; blind readability prefers Laplacian on both roles.",
+            "zh": "默认法线7/8；两角色盲评均偏好拉普拉斯的阴影可读性。"
           },
-          "link": "researches/Q10/e2/README.md"
+          "link": "researches/Q10/e2/experiment.ipynb"
         },
         {
           "id": "e3",
@@ -1452,12 +1466,36 @@
       "id": "q2-gnm-prior",
       "qid": "Q2/e8",
       "title": {
-        "en": "A fast human prior, tested on anime",
-        "zh": "快速真人先验遇上动漫"
+        "en": "Accurate landmarks ≠ a good shape",
+        "zh": "关键点准确 ≠ 好看的形状"
       },
       "caption": {
-        "en": "Actual mean, bounded and wider fitted GNM meshes. More shape freedom increases folds without meeting the held target.",
-        "zh": "真实平均、有限及放宽 GNM 拟合网格。更大参数范围引入折叠，仍未达到留出目标。"
+        "en": "Actual HRNet targets versus manual targets on the same GNM base. Both remain unrealistic; native shape fitting has its own comparison.",
+        "zh": "同一GNM基模的真实HRNet/人工关键点拟合，均未达到动漫形态；原生脸模另有独立对照。"
+      }
+    },
+    {
+      "id": "q4-oral-motion",
+      "qid": "Q4/e1",
+      "title": {
+        "en": "A mouth that stays open cleanly",
+        "zh": "稳定的口部开合"
+      },
+      "caption": {
+        "en": "Actual Pilot sampled morphs: connected cavity passes; old delta crosses.",
+        "zh": "Pilot 真实形变：连通口腔通过，旧形变产生穿插。"
+      }
+    },
+    {
+      "id": "q10-normal-field",
+      "qid": "Q10/e2",
+      "title": {
+        "en": "Lighting normals on fixed geometry",
+        "zh": "固定几何的光照法线"
+      },
+      "caption": {
+        "en": "Actual Willow and Manju: partial blend reduces stray patches; blind readability favors Laplacian.",
+        "zh": "真实 Willow 与 Manju：半强度减少碎片，盲评更偏好拉普拉斯。"
       }
     }
   ],

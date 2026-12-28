@@ -1,0 +1,2538 @@
+{
+  "scope": "Same exact original C96 bound/fit and camera registration algorithm, replacement actual HRNet observations only; prior manual C96 candidate exact re-forward. No held evaluated.",
+  "privatePredictionSha256": "c26c2288932149864d0861eab4da9c9c2b4d21306b2e82c80a4783058bda5067",
+  "modelColdLoadSeconds": 0.8037311669904739,
+  "topologySha256": "8340922b49e0a8a5520748e4f42e02a48ed5ab3c8441d0f1d4c06893cf30dd0d",
+  "roles": {
+    "pilot": {
+      "hrnet": {
+        "bound": 3.0,
+        "maxIterations": 96,
+        "iterations": 57,
+        "lastCoefficientDelta": 0.009504089349329135,
+        "convergedOriginalTolerance": true,
+        "identityRms": 0.7320986948039256,
+        "identityMaxAbs": 2.9999999999999982,
+        "identityAtBoundCount": 1,
+        "identityAbsAbove3Count": 0,
+        "fitSeconds": 1.0658006259909598,
+        "finalOfficialEvaluationSeconds": 0.0067987749935127795,
+        "sparseOfficialDeviationHeadH": 1.5593116216988667e-07,
+        "initialObjective": [
+          6400.569027056201,
+          0.0,
+          6400.569027056201
+        ],
+        "finalObjective": [
+          925.4942153222506,
+          820.0318033684257,
+          1745.5260186906762
+        ],
+        "train": [
+          {
+            "frame": 240,
+            "count": 12,
+            "maePx": 4.950911763543914,
+            "maxPx": 10.480561492048905,
+            "cameraYawDeg": -0.9750355561136547,
+            "cameraPitchDeg": 11.999999999999998,
+            "cameraScalePx": 671.6831651018316,
+            "keys": [
+              "Louter",
+              "Linner",
+              "Lupper",
+              "Llower",
+              "Rinner",
+              "Router",
+              "Rupper",
+              "Rlower",
+              "nose",
+              "mouthL",
+              "mouthR",
+              "chin"
+            ]
+          },
+          {
+            "frame": 280,
+            "count": 12,
+            "maePx": 5.763072393053704,
+            "maxPx": 11.805013391014269,
+            "cameraYawDeg": 33.68757213464768,
+            "cameraPitchDeg": 7.419908541429734,
+            "cameraScalePx": 663.8028194356373,
+            "keys": [
+              "Louter",
+              "Linner",
+              "Lupper",
+              "Llower",
+              "Rinner",
+              "Router",
+              "Rupper",
+              "Rlower",
+              "nose",
+              "mouthL",
+              "mouthR",
+              "chin"
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "iteration": 1,
+            "lastDeltaNorm": 9.819144800823565,
+            "energy": [
+              1684.5205321808442,
+              867.7404415758643,
+              2552.2609737567086
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 3.9518392328778766e-11,
+            "solverIterations": 7
+          },
+          {
+            "iteration": 2,
+            "lastDeltaNorm": 2.610721475369861,
+            "energy": [
+              1382.590812499183,
+              874.647730886392,
+              2257.2385433855748
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.5468006609976826e-11,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 3,
+            "lastDeltaNorm": 0.5858977942136194,
+            "energy": [
+              1317.3266973341988,
+              871.6105259383652,
+              2188.937223272564
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.0335989574267161e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 4,
+            "lastDeltaNorm": 0.371198805342973,
+            "energy": [
+              1275.6484789315982,
+              861.4618780288703,
+              2137.1103569604684
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.0716598955439044e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 5,
+            "lastDeltaNorm": 0.3069940399767848,
+            "energy": [
+              1242.084553399669,
+              849.6978454939853,
+              2091.7823988936543
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 6.966871524127782e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 6,
+            "lastDeltaNorm": 0.2825224007822526,
+            "energy": [
+              1212.7133127927132,
+              838.4006594289721,
+              2051.1139722216853
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 4.639844064513454e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 7,
+            "lastDeltaNorm": 0.2655624665221639,
+            "energy": [
+              1186.1206169490285,
+              828.2871135988944,
+              2014.407730547923
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 8.359535286217579e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 8,
+            "lastDeltaNorm": 0.25079704232247235,
+            "energy": [
+              1161.7846812559155,
+              819.4138429342438,
+              1981.1985241901593
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 8.469669410260394e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 9,
+            "lastDeltaNorm": 0.23724452591898576,
+            "energy": [
+              1139.4000266085882,
+              811.7075789609166,
+              1951.1076055695048
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 6.288303211476887e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 10,
+            "lastDeltaNorm": 0.22467311817123872,
+            "energy": [
+              1118.751230614907,
+              805.0577139885982,
+              1923.808944603505
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 8.682832230988424e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 11,
+            "lastDeltaNorm": 0.21297521779925643,
+            "energy": [
+              1099.6675663846172,
+              799.3494620860278,
+              1899.017028470645
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 7.702283255639486e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 12,
+            "lastDeltaNorm": 0.20206753356192672,
+            "energy": [
+              1082.0048348849393,
+              794.4751485770593,
+              1876.4799834619985
+            ],
+            "atBound": 0,
+            "solverStatus": 3,
+            "solverOptimality": 7.148059921746608e-12,
+            "solverIterations": 0
+          },
+          {
+            "iteration": 13,
+            "lastDeltaNorm": 0.2378512102068378,
+            "energy": [
+              1067.254886538563,
+              789.4885165454144,
+              1856.7434030839772
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 5.652574949891135e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 14,
+            "lastDeltaNorm": 0.2585504379233683,
+            "energy": [
+              1054.4720559526431,
+              785.6854593437802,
+              1840.1575152964233
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 6.312895321533967e-12,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 15,
+            "lastDeltaNorm": 0.23396631960801786,
+            "energy": [
+              1042.8799359115822,
+              783.2988926701,
+              1826.1788285816822
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.032734590385305e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 16,
+            "lastDeltaNorm": 0.21339350107049762,
+            "energy": [
+              1032.4112984952421,
+              781.9506230806088,
+              1814.3619215758508
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.083514336130042e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 17,
+            "lastDeltaNorm": 0.19531650376663762,
+            "energy": [
+              1022.9621384784223,
+              781.3877780589077,
+              1804.34991653733
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.4991013496794723e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 18,
+            "lastDeltaNorm": 0.17914780781406472,
+            "energy": [
+              1014.4247901432598,
+              781.4257874947813,
+              1795.8505776380412
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.7621253551259201e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 19,
+            "lastDeltaNorm": 0.16456972823831034,
+            "energy": [
+              1006.699185162686,
+              781.9235168351022,
+              1788.6227019977882
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.4695008285965562e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 20,
+            "lastDeltaNorm": 0.15136571440999272,
+            "energy": [
+              999.6958813037617,
+              782.7703906075589,
+              1782.4662719113205
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.2178260758212975e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 21,
+            "lastDeltaNorm": 0.1393693400727838,
+            "energy": [
+              993.3360724962474,
+              783.8787312126724,
+              1777.2148037089198
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.235872424789682e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 22,
+            "lastDeltaNorm": 0.12844481142543968,
+            "energy": [
+              987.5508015714073,
+              785.1784941117625,
+              1772.7292956831698
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.4955535227065184e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 23,
+            "lastDeltaNorm": 0.11847677880322927,
+            "energy": [
+              982.2795964068541,
+              786.6137377490361,
+              1768.8933341558902
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.810909673085285e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 24,
+            "lastDeltaNorm": 0.10936640377057091,
+            "energy": [
+              977.4695185961647,
+              788.1396537320662,
+              1765.609172328231
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 5.281932188443461e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 25,
+            "lastDeltaNorm": 0.10102742744293954,
+            "energy": [
+              973.0739685730372,
+              789.7205631603081,
+              1762.7945317333451
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 9.445282483475995e-13,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 26,
+            "lastDeltaNorm": 0.09338434978583797,
+            "energy": [
+              969.0519317878961,
+              791.3280671624304,
+              1760.3799989503266
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.588456846058008e-12,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 27,
+            "lastDeltaNorm": 0.0863703275954637,
+            "energy": [
+              965.3670977261597,
+              792.9397890316444,
+              1758.306886757804
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.6240885734770567e-12,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 28,
+            "lastDeltaNorm": 0.0799266547446143,
+            "energy": [
+              961.987318912745,
+              794.5381646131324,
+              1756.5254835258775
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 4.382507753899611e-12,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 29,
+            "lastDeltaNorm": 0.07400046041720733,
+            "energy": [
+              958.8840586326298,
+              796.1095486992087,
+              1754.9936073318386
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 7.644461681945986e-12,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 30,
+            "lastDeltaNorm": 0.0685454094568118,
+            "energy": [
+              956.0318326429806,
+              797.6435729291613,
+              1753.675405572142
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.3467217629145489e-11,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 31,
+            "lastDeltaNorm": 0.06351924823934835,
+            "energy": [
+              953.4079003390087,
+              799.1324546754453,
+              1752.540355014454
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.4288289603977872e-11,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 32,
+            "lastDeltaNorm": 0.05888487451696658,
+            "energy": [
+              950.9918757516712,
+              800.5705617562193,
+              1751.5624375078905
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 5.705974822625704e-11,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 33,
+            "lastDeltaNorm": 0.0546083451616609,
+            "energy": [
+              948.7655495515153,
+              801.9538966522803,
+              1750.7194462037955
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.6022806552279597e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 34,
+            "lastDeltaNorm": 0.05065941495665555,
+            "energy": [
+              946.7124371943511,
+              803.2799632823551,
+              1749.9924004767063
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.533241509421829e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 35,
+            "lastDeltaNorm": 0.047011062035148654,
+            "energy": [
+              944.8177996887007,
+              804.5472704959329,
+              1749.3650701846336
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.0265200803561684e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 36,
+            "lastDeltaNorm": 0.04363707635504413,
+            "energy": [
+              943.0682133420407,
+              805.7553282371297,
+              1748.8235415791705
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.0085002810874367e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 37,
+            "lastDeltaNorm": 0.040516150106843236,
+            "energy": [
+              941.4516272034291,
+              806.9042668240703,
+              1748.3558940274993
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.020733660551904e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 38,
+            "lastDeltaNorm": 0.03762784352452348,
+            "energy": [
+              939.9570503967886,
+              807.9948493463702,
+              1747.9518997431587
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.3626227375202115e-12,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 39,
+            "lastDeltaNorm": 0.03495334668340766,
+            "energy": [
+              938.574582455479,
+              809.028193583447,
+              1747.602776038926
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.2036715145437963e-11,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 40,
+            "lastDeltaNorm": 0.03247584903488586,
+            "energy": [
+              937.2951674124431,
+              810.0058078461323,
+              1747.3009752585754
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 8.144401969429847e-11,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 41,
+            "lastDeltaNorm": 0.030179909815220195,
+            "energy": [
+              936.1105713258751,
+              810.9294356237037,
+              1747.0400069495788
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.8971325146075218e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 42,
+            "lastDeltaNorm": 0.02805131407601434,
+            "energy": [
+              935.0133189445467,
+              811.80096604766,
+              1746.8142849922067
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.089515869495065e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 43,
+            "lastDeltaNorm": 0.026077231831583395,
+            "energy": [
+              933.9965634022514,
+              812.6224369183018,
+              1746.6190003205531
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.8021433123215382e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 44,
+            "lastDeltaNorm": 0.024245883600789265,
+            "energy": [
+              933.05404075918,
+              813.3959676134998,
+              1746.4500083726798
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 8.969194501939992e-14,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 45,
+            "lastDeltaNorm": 0.02254641713465682,
+            "energy": [
+              932.1800318458885,
+              814.1237062432278,
+              1746.3037380891165
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.8148351859219272e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 46,
+            "lastDeltaNorm": 0.02096900702990916,
+            "energy": [
+              931.3692756903891,
+              814.8078329397033,
+              1746.1771086300923
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.67808355824013e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 47,
+            "lastDeltaNorm": 0.019504174211420637,
+            "energy": [
+              930.6170167848941,
+              815.4504454254306,
+              1746.0674622103247
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 5.051928746392946e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 48,
+            "lastDeltaNorm": 0.018143974329913937,
+            "energy": [
+              929.9188164762443,
+              816.0536884069585,
+              1745.9725048832029
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 2.8198056650154306e-12,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 49,
+            "lastDeltaNorm": 0.01688033858977913,
+            "energy": [
+              929.2706069867377,
+              816.6196482745269,
+              1745.8902552612644
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 1.337060402401778e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 50,
+            "lastDeltaNorm": 0.01570628872465248,
+            "energy": [
+              928.6686911432489,
+              817.1503107975218,
+              1745.8190019407707
+            ],
+            "atBound": 1,
+            "solverStatus": 1,
+            "solverOptimality": 5.5335494512365374e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 51,
+            "lastDeltaNorm": 0.014615231533026497,
+            "energy": [
+              928.1096121064475,
+              817.6476544114066,
+              1745.757266517854
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 2.0216558371366677e-10,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 52,
+            "lastDeltaNorm": 0.01360122351291531,
+            "energy": [
+              927.5902201466401,
+              818.1135502202668,
+              1745.703770366907
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 6.599234908260586e-10,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 53,
+            "lastDeltaNorm": 0.01265853428413254,
+            "energy": [
+              927.1076110398624,
+              818.5497975133811,
+              1745.6574085532434
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 1.945133291166754e-09,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 54,
+            "lastDeltaNorm": 0.011782030595631146,
+            "energy": [
+              926.659074967783,
+              818.9581498431421,
+              1745.617224810925
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 5.226296138019919e-09,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 55,
+            "lastDeltaNorm": 0.01096698988674791,
+            "energy": [
+              926.2421594300474,
+              819.3402329097809,
+              1745.5823923398284
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 1.2908129958540979e-08,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 56,
+            "lastDeltaNorm": 0.010207621057577906,
+            "energy": [
+              925.854617976526,
+              819.6975817113043,
+              1745.5521996878304
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 2.9525560458351707e-08,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 57,
+            "lastDeltaNorm": 0.009504089349329135,
+            "energy": [
+              925.4942153222506,
+              820.0318033684257,
+              1745.5260186906762
+            ],
+            "atBound": 1,
+            "solverStatus": 2,
+            "solverOptimality": 6.298283035123001e-08,
+            "solverIterations": 10
+          }
+        ]
+      },
+      "manualExactExistingOfficialPAndSparse": true,
+      "manualExistingCandidateSha256": "92d6896aa1d8133ec447b133ad9213d78de917caff1d53de152e4eb90cb0d285",
+      "hrnetCandidateCoeffSHA256": "7e6d98ad032d2f4fa1f37bad07e898360fb83a82151aa67a96717e3ae2c899e3",
+      "hrnetCandidateVSHA256": "706eea71936464c872e40f950e19ebdd3826e2856c506536e890cd0a4c3d84be",
+      "hrnetTrainingAgainstManualNotObjective": [
+        {
+          "frame": 240,
+          "count": 12,
+          "maePx": 5.65840753467062,
+          "maxPx": 10.733621458039703,
+          "cameraYawDeg": -0.9750355561136547,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 671.6831651018316,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 280,
+          "count": 12,
+          "maePx": 7.034770399694906,
+          "maxPx": 10.675801849815404,
+          "cameraYawDeg": 33.68757213464768,
+          "cameraPitchDeg": 7.419908541429734,
+          "cameraScalePx": 663.8028194356373,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        }
+      ],
+      "manualTrainingAgainstManual": [
+        {
+          "frame": 240,
+          "count": 12,
+          "maePx": 4.451519368070778,
+          "maxPx": 8.817090465900506,
+          "cameraYawDeg": 0.2579634145758192,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 685.5271734033676,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 280,
+          "count": 12,
+          "maePx": 6.527769153554064,
+          "maxPx": 10.228431831678366,
+          "cameraYawDeg": 31.888591204887298,
+          "cameraPitchDeg": 6.626266934015205,
+          "cameraScalePx": 680.7550949570796,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        }
+      ]
+    },
+    "manju": {
+      "hrnet": {
+        "bound": 3.0,
+        "maxIterations": 96,
+        "iterations": 46,
+        "lastCoefficientDelta": 0.009508392783188846,
+        "convergedOriginalTolerance": true,
+        "identityRms": 1.193684876100281,
+        "identityMaxAbs": 2.9999999999999996,
+        "identityAtBoundCount": 13,
+        "identityAbsAbove3Count": 0,
+        "fitSeconds": 1.5091252499987604,
+        "finalOfficialEvaluationSeconds": 0.01136584600317292,
+        "sparseOfficialDeviationHeadH": 6.893394842444334e-08,
+        "initialObjective": [
+          17515.0589308046,
+          0.0,
+          17515.0589308046
+        ],
+        "finalObjective": [
+          2740.5858530805867,
+          2180.0718826487305,
+          4920.657735729317
+        ],
+        "train": [
+          {
+            "frame": 0,
+            "count": 12,
+            "maePx": 10.086802744927732,
+            "maxPx": 17.707125833389213,
+            "cameraYawDeg": -4.824803595847062,
+            "cameraPitchDeg": 7.112472681563916,
+            "cameraScalePx": 755.2084308210029,
+            "keys": [
+              "Louter",
+              "Linner",
+              "Lupper",
+              "Llower",
+              "Rinner",
+              "Router",
+              "Rupper",
+              "Rlower",
+              "nose",
+              "mouthL",
+              "mouthR",
+              "chin"
+            ]
+          },
+          {
+            "frame": 40,
+            "count": 12,
+            "maePx": 8.459465835217658,
+            "maxPx": 15.760121703032565,
+            "cameraYawDeg": 27.41401592583274,
+            "cameraPitchDeg": 11.231692712658846,
+            "cameraScalePx": 685.5618633004157,
+            "keys": [
+              "Louter",
+              "Linner",
+              "Lupper",
+              "Llower",
+              "Rinner",
+              "Router",
+              "Rupper",
+              "Rlower",
+              "nose",
+              "mouthL",
+              "mouthR",
+              "chin"
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "iteration": 1,
+            "lastDeltaNorm": 15.239915225373284,
+            "energy": [
+              4914.206707888772,
+              2090.2951446890793,
+              7004.501852577851
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 8.087350650042314e-14,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 2,
+            "lastDeltaNorm": 1.7157465754641026,
+            "energy": [
+              4413.240914811873,
+              2073.777984320723,
+              6487.018899132596
+            ],
+            "atBound": 12,
+            "solverStatus": 2,
+            "solverOptimality": 3.559027448727442e-08,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 3,
+            "lastDeltaNorm": 2.700640077700847,
+            "energy": [
+              3992.13997817716,
+              2022.4569552321389,
+              6014.596933409299
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 1.7786079998089807e-11,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 4,
+            "lastDeltaNorm": 1.152473811937512,
+            "energy": [
+              3739.289391020809,
+              2016.5365304683319,
+              5755.8259214891405
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.9587701245215904e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 5,
+            "lastDeltaNorm": 1.0982041451970435,
+            "energy": [
+              3578.0977481355353,
+              1987.7791042328113,
+              5565.876852368347
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 3.197969071386848e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 6,
+            "lastDeltaNorm": 0.929606961976951,
+            "energy": [
+              3444.8822144411106,
+              1975.9886798639486,
+              5420.870894305059
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 1.6760296002746772e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 7,
+            "lastDeltaNorm": 0.8031078066265551,
+            "energy": [
+              3332.247363136742,
+              1976.4298775148004,
+              5308.677240651543
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 2.921475135633404e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 8,
+            "lastDeltaNorm": 0.6997734276743653,
+            "energy": [
+              3235.9163025143307,
+              1985.1239302903634,
+              5221.040232804694
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 4.728894518608409e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 9,
+            "lastDeltaNorm": 0.6133211715344844,
+            "energy": [
+              3152.862843412871,
+              1999.174300713996,
+              5152.037144126867
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 1.157696204656337e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 10,
+            "lastDeltaNorm": 0.5401168661712715,
+            "energy": [
+              3080.798702851319,
+              2016.5328389718486,
+              5097.331541823168
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 2.2367053525576502e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 11,
+            "lastDeltaNorm": 0.4776128396555958,
+            "energy": [
+              3017.9346814350356,
+              2035.7680470547682,
+              5053.702728489804
+            ],
+            "atBound": 12,
+            "solverStatus": 1,
+            "solverOptimality": 3.6065907759854787e-11,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 12,
+            "lastDeltaNorm": 0.46001809079833944,
+            "energy": [
+              2972.491262035741,
+              2048.6137293457045,
+              5021.104991381446
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.7107473473681963e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 13,
+            "lastDeltaNorm": 0.4088724348652853,
+            "energy": [
+              2937.372009729396,
+              2060.2382350447233,
+              4997.61024477412
+            ],
+            "atBound": 13,
+            "solverStatus": 2,
+            "solverOptimality": 2.7080100548725927e-09,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 14,
+            "lastDeltaNorm": 0.341951099958204,
+            "energy": [
+              2908.7021615391086,
+              2071.6162328052205,
+              4980.318394344329
+            ],
+            "atBound": 14,
+            "solverStatus": 1,
+            "solverOptimality": 4.102721690006282e-12,
+            "solverIterations": 14
+          },
+          {
+            "iteration": 15,
+            "lastDeltaNorm": 0.2948447990708071,
+            "energy": [
+              2886.4069187458635,
+              2081.1518300100533,
+              4967.558748755917
+            ],
+            "atBound": 14,
+            "solverStatus": 1,
+            "solverOptimality": 5.6792439547161064e-11,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 16,
+            "lastDeltaNorm": 0.24811341014747784,
+            "energy": [
+              2869.2371674240812,
+              2088.786256532299,
+              4958.02342395638
+            ],
+            "atBound": 13,
+            "solverStatus": 2,
+            "solverOptimality": 3.950701854782815e-08,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 17,
+            "lastDeltaNorm": 0.21398841810800373,
+            "energy": [
+              2855.2470698169864,
+              2095.4703792216305,
+              4950.717449038617
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.0984319419053163e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 18,
+            "lastDeltaNorm": 0.1867719600187866,
+            "energy": [
+              2842.6808967188185,
+              2102.279465535902,
+              4944.96036225472
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.4319029598045634e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 19,
+            "lastDeltaNorm": 0.1668987617488606,
+            "energy": [
+              2831.391175027658,
+              2108.954372324919,
+              4940.345547352577
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.965563767460589e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 20,
+            "lastDeltaNorm": 0.15080386560082804,
+            "energy": [
+              2821.2566463458134,
+              2115.3560447616946,
+              4936.612691107508
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.4522430747716395e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 21,
+            "lastDeltaNorm": 0.13660463169552184,
+            "energy": [
+              2812.179725992728,
+              2121.4027318583294,
+              4933.582457851057
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 7.314475254791966e-12,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 22,
+            "lastDeltaNorm": 0.12354545619494836,
+            "energy": [
+              2804.0679410693524,
+              2127.052989532877,
+              4931.120930602229
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.9673659640829113e-12,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 23,
+            "lastDeltaNorm": 0.11143125061594104,
+            "energy": [
+              2796.8299096150818,
+              2132.2925135590326,
+              4929.122423174114
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.3241525028730568e-12,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 24,
+            "lastDeltaNorm": 0.10018766817660443,
+            "energy": [
+              2790.379293920208,
+              2137.122341389798,
+              4927.501635310005
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 6.416213352814535e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 25,
+            "lastDeltaNorm": 0.09002791189760923,
+            "energy": [
+              2784.6277235519146,
+              2141.5598933,
+              4926.187616851915
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.3338556280210653e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 26,
+            "lastDeltaNorm": 0.08081923055921522,
+            "energy": [
+              2779.4981609822767,
+              2145.6247186762675,
+              4925.122879658544
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.8108737233896816e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 27,
+            "lastDeltaNorm": 0.07252186535776321,
+            "energy": [
+              2774.920977054733,
+              2149.339472282724,
+              4924.2604493374565
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.2034817048340725e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 28,
+            "lastDeltaNorm": 0.06507106948860106,
+            "energy": [
+              2770.833961579269,
+              2152.7280882932837,
+              4923.562049872553
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.2443447766404557e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 29,
+            "lastDeltaNorm": 0.058391390619105296,
+            "energy": [
+              2767.1820962038787,
+              2155.8144707840484,
+              4922.9965669879275
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.390222304657282e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 30,
+            "lastDeltaNorm": 0.05235175275797339,
+            "energy": [
+              2763.9189562453594,
+              2158.619968778577,
+              4922.538925023937
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.1850919211745456e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 31,
+            "lastDeltaNorm": 0.04701982051131216,
+            "energy": [
+              2760.9984265353564,
+              2161.1699404139754,
+              4922.168366949332
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.7657207837497713e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 32,
+            "lastDeltaNorm": 0.042232829873802724,
+            "energy": [
+              2758.3834652679216,
+              2163.484860348099,
+              4921.86832561602
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 5.75526975059572e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 33,
+            "lastDeltaNorm": 0.03793869129103327,
+            "energy": [
+              2756.0409845223894,
+              2165.5843967241703,
+              4921.62538124656
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.0607312891440923e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 34,
+            "lastDeltaNorm": 0.03408832390132291,
+            "energy": [
+              2753.9413282732685,
+              2167.487349016178,
+              4921.428677289447
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.0152016842200487e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 35,
+            "lastDeltaNorm": 0.03062866143335806,
+            "energy": [
+              2752.0590531700363,
+              2169.210342478262,
+              4921.269395648298
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.9182642848797145e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 36,
+            "lastDeltaNorm": 0.02747139863305517,
+            "energy": [
+              2750.372751028588,
+              2170.767764520478,
+              4921.140515549067
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.356093957600697e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 37,
+            "lastDeltaNorm": 0.02470979269354969,
+            "energy": [
+              2748.858933821513,
+              2172.1771859484593,
+              4921.036119769972
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.5106323712431197e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 38,
+            "lastDeltaNorm": 0.0222251044401014,
+            "energy": [
+              2747.499756982722,
+              2173.451794086516,
+              4920.951551069238
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.483479813382669e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 39,
+            "lastDeltaNorm": 0.019987528775041376,
+            "energy": [
+              2746.2792895196467,
+              2174.6037555271605,
+              4920.883045046807
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.701555794989287e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 40,
+            "lastDeltaNorm": 0.01797849151332783,
+            "energy": [
+              2745.1830438544685,
+              2175.644501462815,
+              4920.827545317283
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 2.527328873618938e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 41,
+            "lastDeltaNorm": 0.016171488371857272,
+            "energy": [
+              2744.198175715522,
+              2176.584405616252,
+              4920.782581331774
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.8983938719457884e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 42,
+            "lastDeltaNorm": 0.014546727888213463,
+            "energy": [
+              2743.3132053747377,
+              2177.4329472050276,
+              4920.746152579765
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.446678386237871e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 43,
+            "lastDeltaNorm": 0.01308525912674643,
+            "energy": [
+              2742.517814807238,
+              2178.1988252791534,
+              4920.716640086392
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.6980244283643646e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 44,
+            "lastDeltaNorm": 0.011719243344014613,
+            "energy": [
+              2741.8048956747366,
+              2178.88787447153,
+              4920.692770146266
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 1.3678345860171505e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 45,
+            "lastDeltaNorm": 0.010558533681803381,
+            "energy": [
+              2741.163165675918,
+              2179.5102556225706,
+              4920.673421298488
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.903046464496269e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 46,
+            "lastDeltaNorm": 0.009508392783188846,
+            "energy": [
+              2740.5858530805867,
+              2180.0718826487305,
+              4920.657735729317
+            ],
+            "atBound": 13,
+            "solverStatus": 1,
+            "solverOptimality": 3.4909012480674296e-13,
+            "solverIterations": 10
+          }
+        ]
+      },
+      "manualExactExistingOfficialPAndSparse": true,
+      "manualExistingCandidateSha256": "28aa77b3682fd6952c7251fe27c41d39faa41da633d5bc37922c2a185b1fc08a",
+      "hrnetCandidateCoeffSHA256": "eb3df2c83d6d73ee7350aa49ad08b576655b336e1abbf8485eadc5870798198f",
+      "hrnetCandidateVSHA256": "3595fce1135b9c083f7447df347dd2b1346f4f2893dfeddbc5e5d584b92b872e",
+      "hrnetTrainingAgainstManualNotObjective": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 10.31786470676905,
+          "maxPx": 19.082987922269897,
+          "cameraYawDeg": -4.824803595847062,
+          "cameraPitchDeg": 7.112472681563916,
+          "cameraScalePx": 755.2084308210029,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 10.68768844378352,
+          "maxPx": 17.009710627986095,
+          "cameraYawDeg": 27.41401592583274,
+          "cameraPitchDeg": 11.231692712658846,
+          "cameraScalePx": 685.5618633004157,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        }
+      ],
+      "manualTrainingAgainstManual": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 10.243318257994042,
+          "maxPx": 16.517641615921672,
+          "cameraYawDeg": -4.341648231207189,
+          "cameraPitchDeg": 3.1418746176529257,
+          "cameraScalePx": 777.7606540261621,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 9.23361711182555,
+          "maxPx": 17.22159793908503,
+          "cameraYawDeg": 22.731939813186752,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 706.2498476140074,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        }
+      ]
+    },
+    "willow": {
+      "hrnet": {
+        "bound": 3.0,
+        "maxIterations": 96,
+        "iterations": 51,
+        "lastCoefficientDelta": 0.009971983253315709,
+        "convergedOriginalTolerance": true,
+        "identityRms": 1.0306773989955023,
+        "identityMaxAbs": 2.9999999999999996,
+        "identityAtBoundCount": 8,
+        "identityAbsAbove3Count": 0,
+        "fitSeconds": 1.8745190249901498,
+        "finalOfficialEvaluationSeconds": 0.007935592002468184,
+        "sparseOfficialDeviationHeadH": 1.5405864924045165e-07,
+        "initialObjective": [
+          12798.348249494524,
+          0.0,
+          12798.348249494524
+        ],
+        "finalObjective": [
+          2430.3171047646915,
+          1625.3127282242046,
+          4055.629832988896
+        ],
+        "train": [
+          {
+            "frame": 0,
+            "count": 12,
+            "maePx": 8.294625860285809,
+            "maxPx": 18.14361288687704,
+            "cameraYawDeg": -0.7286583485651101,
+            "cameraPitchDeg": 6.116405720405499,
+            "cameraScalePx": 792.2486008476005,
+            "keys": [
+              "Louter",
+              "Linner",
+              "Lupper",
+              "Llower",
+              "Rinner",
+              "Router",
+              "Rupper",
+              "Rlower",
+              "nose",
+              "mouthL",
+              "mouthR",
+              "chin"
+            ]
+          },
+          {
+            "frame": 40,
+            "count": 12,
+            "maePx": 8.588290820789585,
+            "maxPx": 16.873061617404453,
+            "cameraYawDeg": -33.60212643186421,
+            "cameraPitchDeg": 6.953683534902441,
+            "cameraScalePx": 771.2542836806952,
+            "keys": [
+              "Louter",
+              "Linner",
+              "Lupper",
+              "Llower",
+              "Rinner",
+              "Router",
+              "Rupper",
+              "Rlower",
+              "nose",
+              "mouthL",
+              "mouthR",
+              "chin"
+            ]
+          }
+        ],
+        "trace": [
+          {
+            "iteration": 1,
+            "lastDeltaNorm": 13.124921841673263,
+            "energy": [
+              3861.9419103933305,
+              1550.372160150287,
+              5412.314070543618
+            ],
+            "atBound": 6,
+            "solverStatus": 2,
+            "solverOptimality": 1.3535704595786394e-10,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 2,
+            "lastDeltaNorm": 1.2935863126172509,
+            "energy": [
+              3573.468216538755,
+              1589.3728401981514,
+              5162.8410567369065
+            ],
+            "atBound": 7,
+            "solverStatus": 1,
+            "solverOptimality": 2.170630145062573e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 3,
+            "lastDeltaNorm": 0.639483221761363,
+            "energy": [
+              3442.1657707522763,
+              1585.1079602815505,
+              5027.273731033827
+            ],
+            "atBound": 7,
+            "solverStatus": 1,
+            "solverOptimality": 1.2426658970692535e-12,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 4,
+            "lastDeltaNorm": 0.583123869716108,
+            "energy": [
+              3327.132027954609,
+              1577.8245500819614,
+              4904.95657803657
+            ],
+            "atBound": 7,
+            "solverStatus": 1,
+            "solverOptimality": 5.874416077328758e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 5,
+            "lastDeltaNorm": 0.5497241110306136,
+            "energy": [
+              3225.479556686821,
+              1569.4074240014409,
+              4794.886980688262
+            ],
+            "atBound": 7,
+            "solverStatus": 2,
+            "solverOptimality": 3.117891589054851e-07,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 6,
+            "lastDeltaNorm": 0.49671680737002516,
+            "energy": [
+              3135.804852186069,
+              1561.0699348282394,
+              4696.874787014309
+            ],
+            "atBound": 7,
+            "solverStatus": 1,
+            "solverOptimality": 5.83898222921296e-11,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 7,
+            "lastDeltaNorm": 0.4412152158386792,
+            "energy": [
+              3055.8626102570465,
+              1553.519043691821,
+              4609.381653948867
+            ],
+            "atBound": 7,
+            "solverStatus": 1,
+            "solverOptimality": 3.666607716610427e-11,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 8,
+            "lastDeltaNorm": 0.40365123188435803,
+            "energy": [
+              2984.6817565860088,
+              1546.3933445897505,
+              4531.075101175759
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 9.579798513849336e-14,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 9,
+            "lastDeltaNorm": 0.4630708943930668,
+            "energy": [
+              2924.0715527297925,
+              1538.716638517318,
+              4462.78819124711
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.0216425093097943e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 10,
+            "lastDeltaNorm": 0.4281727044112301,
+            "energy": [
+              2869.514389388527,
+              1534.021180877638,
+              4403.535570266165
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 6.30920764289364e-11,
+            "solverIterations": 8
+          },
+          {
+            "iteration": 11,
+            "lastDeltaNorm": 0.3971758821681646,
+            "energy": [
+              2820.1659431238777,
+              1531.8963171676176,
+              4352.0622602914955
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.760023984273749e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 12,
+            "lastDeltaNorm": 0.36888666776046775,
+            "energy": [
+              2775.3851214330753,
+              1531.9136358563449,
+              4307.29875728942
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.0536014329124593e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 13,
+            "lastDeltaNorm": 0.34292094374151094,
+            "energy": [
+              2734.648552854366,
+              1533.6793577631609,
+              4268.327910617527
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 3.816787209736985e-13,
+            "solverIterations": 9
+          },
+          {
+            "iteration": 14,
+            "lastDeltaNorm": 0.31903886558761607,
+            "energy": [
+              2697.513198511759,
+              1536.8498689824755,
+              4234.363067494234
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.6896748896737007e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 15,
+            "lastDeltaNorm": 0.29704260080617,
+            "energy": [
+              2663.5975698134453,
+              1541.132193083482,
+              4204.729762896927
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 3.279330528487854e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 16,
+            "lastDeltaNorm": 0.2767601658642788,
+            "energy": [
+              2632.5694118216143,
+              1546.279798980068,
+              4178.849210801683
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 5.722069296949867e-13,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 17,
+            "lastDeltaNorm": 0.28493893934537173,
+            "energy": [
+              2606.650886323302,
+              1550.279399323218,
+              4156.93028564652
+            ],
+            "atBound": 9,
+            "solverStatus": 1,
+            "solverOptimality": 3.9352586399140667e-13,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 18,
+            "lastDeltaNorm": 0.28022717021369237,
+            "energy": [
+              2584.505267196531,
+              1554.364400666168,
+              4138.869667862698
+            ],
+            "atBound": 9,
+            "solverStatus": 1,
+            "solverOptimality": 2.6627838878758183e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 19,
+            "lastDeltaNorm": 0.2504055554817056,
+            "energy": [
+              2564.827682942231,
+              1559.093340657466,
+              4123.921023599697
+            ],
+            "atBound": 9,
+            "solverStatus": 1,
+            "solverOptimality": 3.810769174488974e-13,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 20,
+            "lastDeltaNorm": 0.226276474488412,
+            "energy": [
+              2547.2359467685096,
+              1564.2853027134563,
+              4111.521249481966
+            ],
+            "atBound": 9,
+            "solverStatus": 1,
+            "solverOptimality": 6.5921072938749924e-12,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 21,
+            "lastDeltaNorm": 0.20526610011792215,
+            "energy": [
+              2531.457949947435,
+              1569.7623501228875,
+              4101.220300070322
+            ],
+            "atBound": 9,
+            "solverStatus": 1,
+            "solverOptimality": 4.576480581024108e-13,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 22,
+            "lastDeltaNorm": 0.18655759605903993,
+            "energy": [
+              2517.2756324070315,
+              1575.3759536093642,
+              4092.6515860163954
+            ],
+            "atBound": 9,
+            "solverStatus": 1,
+            "solverOptimality": 1.8697356961898236e-13,
+            "solverIterations": 13
+          },
+          {
+            "iteration": 23,
+            "lastDeltaNorm": 0.16974805169771195,
+            "energy": [
+              2504.5170383457917,
+              1580.998056306502,
+              4085.5150946522936
+            ],
+            "atBound": 9,
+            "solverStatus": 2,
+            "solverOptimality": 1.8396025238667497e-08,
+            "solverIterations": 15
+          },
+          {
+            "iteration": 24,
+            "lastDeltaNorm": 0.15449660504616275,
+            "energy": [
+              2493.4301585502108,
+              1586.1307565366271,
+              4079.5609150868377
+            ],
+            "atBound": 7,
+            "solverStatus": 2,
+            "solverOptimality": 1.2476554368334402e-07,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 25,
+            "lastDeltaNorm": 0.1477384116218487,
+            "energy": [
+              2485.1229853858454,
+              1589.62239316719,
+              4074.745378553035
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.373684857168481e-13,
+            "solverIterations": 12
+          },
+          {
+            "iteration": 26,
+            "lastDeltaNorm": 0.14172082450360357,
+            "energy": [
+              2478.7399423788975,
+              1592.24891852733,
+              4070.9888609062273
+            ],
+            "atBound": 8,
+            "solverStatus": 2,
+            "solverOptimality": 1.1872239726184016e-08,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 27,
+            "lastDeltaNorm": 0.12233051696937335,
+            "energy": [
+              2473.1529718154666,
+              1594.868903259056,
+              4068.0218750745225
+            ],
+            "atBound": 8,
+            "solverStatus": 2,
+            "solverOptimality": 8.740383926239686e-10,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 28,
+            "lastDeltaNorm": 0.10745507603614321,
+            "energy": [
+              2468.238085932845,
+              1597.4177475214105,
+              4065.6558334542556
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 1.0099926291373329e-11,
+            "solverIterations": 11
+          },
+          {
+            "iteration": 29,
+            "lastDeltaNorm": 0.09528247350120665,
+            "energy": [
+              2463.8954377453697,
+              1599.8614460085741,
+              4063.756883753944
+            ],
+            "atBound": 8,
+            "solverStatus": 2,
+            "solverOptimality": 1.0890437498658569e-08,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 30,
+            "lastDeltaNorm": 0.08497204066734654,
+            "energy": [
+              2460.045542254844,
+              1602.1802243989769,
+              4062.2257666538208
+            ],
+            "atBound": 8,
+            "solverStatus": 2,
+            "solverOptimality": 3.224940716026384e-10,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 31,
+            "lastDeltaNorm": 0.07606490790236156,
+            "energy": [
+              2456.6231931983525,
+              1604.363768693304,
+              4060.9869618916564
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 5.771762333681523e-12,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 32,
+            "lastDeltaNorm": 0.06827445251512658,
+            "energy": [
+              2453.5737637626353,
+              1606.40825925959,
+              4059.9820230222253
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.015082748199407e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 33,
+            "lastDeltaNorm": 0.061400154028592877,
+            "energy": [
+              2450.8516204525486,
+              1608.3135301216846,
+              4059.165150574233
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.7594565921401247e-13,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 34,
+            "lastDeltaNorm": 0.0552984335362529,
+            "energy": [
+              2448.417510045941,
+              1610.0825961539665,
+              4058.5001061999073
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 7.004004537393667e-12,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 35,
+            "lastDeltaNorm": 0.04985730655897327,
+            "energy": [
+              2446.237939046855,
+              1611.720069599834,
+              4057.958008646689
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.728461589399298e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 36,
+            "lastDeltaNorm": 0.0449908227000303,
+            "energy": [
+              2444.2832892369415,
+              1613.2324253496975,
+              4057.5157145866388
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 5.2172460000971896e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 37,
+            "lastDeltaNorm": 0.04062183479347461,
+            "energy": [
+              2442.529324165125,
+              1614.6252382076366,
+              4057.1545623727616
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 7.325473658991178e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 38,
+            "lastDeltaNorm": 0.03669741435645536,
+            "energy": [
+              2440.953400537193,
+              1615.9060821939638,
+              4056.8594827311567
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 8.607560206726848e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 39,
+            "lastDeltaNorm": 0.033163493315371995,
+            "energy": [
+              2439.5367781321243,
+              1617.081494893582,
+              4056.618273025706
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 8.977533143642168e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 40,
+            "lastDeltaNorm": 0.0299803088406898,
+            "energy": [
+              2438.26189721838,
+              1618.1591194341474,
+              4056.421016652527
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 8.428611176041425e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 41,
+            "lastDeltaNorm": 0.02710901705145969,
+            "energy": [
+              2437.1140916043323,
+              1619.1455615878203,
+              4056.2596531921527
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 7.679592743689968e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 42,
+            "lastDeltaNorm": 0.024517833090932823,
+            "energy": [
+              2436.079833952659,
+              1620.047780095066,
+              4056.127614047725
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 6.88025417731193e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 43,
+            "lastDeltaNorm": 0.022177440105242557,
+            "energy": [
+              2435.1476923915525,
+              1620.8718534286918,
+              4056.0195458202443
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 6.120288299500907e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 44,
+            "lastDeltaNorm": 0.02006303967839103,
+            "energy": [
+              2434.3070725933885,
+              1621.6240080646874,
+              4055.931080658076
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 5.4163895731572353e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 45,
+            "lastDeltaNorm": 0.01815229359671679,
+            "energy": [
+              2433.5486623359157,
+              1622.3099877211052,
+              4055.858650057021
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 4.787406968761141e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 46,
+            "lastDeltaNorm": 0.016425286558911956,
+            "energy": [
+              2432.86415369509,
+              1622.9351855813386,
+              4055.7993392764283
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 4.242190716501402e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 47,
+            "lastDeltaNorm": 0.014863393201169278,
+            "energy": [
+              2432.246210911063,
+              1623.5045554684052,
+              4055.750766379468
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 3.825066182999854e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 48,
+            "lastDeltaNorm": 0.013450586278959939,
+            "energy": [
+              2431.688252843025,
+              1624.0227306414515,
+              4055.710983484477
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 3.482453422311204e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 49,
+            "lastDeltaNorm": 0.012173189598533604,
+            "energy": [
+              2431.1841934016547,
+              1624.4942035475997,
+              4055.6783969492544
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 3.182954196163097e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 50,
+            "lastDeltaNorm": 0.011017699185265323,
+            "energy": [
+              2430.7286806276616,
+              1624.9230216363298,
+              4055.6517022639914
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.922233123207025e-11,
+            "solverIterations": 10
+          },
+          {
+            "iteration": 51,
+            "lastDeltaNorm": 0.009971983253315709,
+            "energy": [
+              2430.3171047646915,
+              1625.3127282242046,
+              4055.629832988896
+            ],
+            "atBound": 8,
+            "solverStatus": 1,
+            "solverOptimality": 2.696183185928412e-11,
+            "solverIterations": 10
+          }
+        ]
+      },
+      "manualExactExistingOfficialPAndSparse": true,
+      "manualExistingCandidateSha256": "4053d7634e267e6b6b16257fe4d7b705931361611568c3ff2e6155668c144433",
+      "hrnetCandidateCoeffSHA256": "c99a58339a534ce5ec49ab86e547626ccde19b6418411a4433840fafeff20660",
+      "hrnetCandidateVSHA256": "6ac674fdcd15238198a66016c9ca4c3b255b5d84df2f5b01436462ee6c3a6c04",
+      "hrnetTrainingAgainstManualNotObjective": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 9.539602039325105,
+          "maxPx": 17.13589945918848,
+          "cameraYawDeg": -0.7286583485651101,
+          "cameraPitchDeg": 6.116405720405499,
+          "cameraScalePx": 792.2486008476005,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 10.958758587785844,
+          "maxPx": 16.71316749637035,
+          "cameraYawDeg": -33.60212643186421,
+          "cameraPitchDeg": 6.953683534902441,
+          "cameraScalePx": 771.2542836806952,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        }
+      ],
+      "manualTrainingAgainstManual": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 8.341443282245578,
+          "maxPx": 14.996368489930344,
+          "cameraYawDeg": -0.02062773151273185,
+          "cameraPitchDeg": 6.486673565968542,
+          "cameraScalePx": 832.9804690019329,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 9.0119118530336,
+          "maxPx": 15.385072299398823,
+          "cameraYawDeg": -32.18774587570851,
+          "cameraPitchDeg": 8.157113074135223,
+          "cameraScalePx": 804.8459421384466,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        }
+      ]
+    }
+  }
+}

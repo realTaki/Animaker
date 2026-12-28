@@ -1,0 +1,416 @@
+{
+  "scope": "Actual two-view HRNet-observation replacement into original small bounded human GNM neutral C96 fit. Same per-arm alternating camera method/nominal angles/bounds, independently re-estimated camera numeric values. Actual held manual registration-only anchors and non-anchor score, previously seen source but no held shape objective. Prior manual C96 exact artifact reused and re-forwarded. No expression/pose/GMR/mesh tuning. Strict intersections existing anatomy; skin_exterior group self separately; shared-index/tangent/coplanar omitted. No artistic acceptance.",
+  "freezeSha256": "238363f3a13c004c6a5c669721044a1cb83d028f908948a7eb60d629b57d4473",
+  "trainingReceiptSha256": "6d131007597954c790ad19c63170bf8cbbcb1bb0f63a9f115088a26e616894f5",
+  "priorManualC96ResultSha256": "70f8c44c280bfb59e41912be35a0849db3a8f0d681017a3ffd730def4cc5568d",
+  "roles": {
+    "pilot": {
+      "meanHeld": {
+        "frame": 440,
+        "count": 4,
+        "maePx": 16.216929346922182,
+        "maxPx": 24.373617073197753,
+        "cameraYawDeg": -38.14741863203542,
+        "cameraPitchDeg": 11.999999991860587,
+        "cameraScalePx": 496.6138209569271,
+        "keys": [
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "manualC96Held": {
+        "frame": 440,
+        "count": 4,
+        "maePx": 13.336285443547723,
+        "maxPx": 17.15742978704822,
+        "cameraYawDeg": -30.208832769572865,
+        "cameraPitchDeg": -6.147669778698124,
+        "cameraScalePx": 704.7474950109954,
+        "keys": [
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "hrnetC96Held": {
+        "frame": 440,
+        "count": 4,
+        "maePx": 13.4712908514297,
+        "maxPx": 18.474307652045727,
+        "cameraYawDeg": -30.000000005106674,
+        "cameraPitchDeg": -4.986330608513657,
+        "cameraScalePx": 687.1937564405797,
+        "keys": [
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "relativeHRNetGainVsManual": -0.010123164238906879,
+      "manualOriginalHeldGate": false,
+      "hrnetOriginalHeldGate": false,
+      "manualGeometry": {
+        "strictWholePairs": 2547,
+        "strictSkinExteriorSelfPairs": 183,
+        "degenerateArea2LE1e-14": 0,
+        "trianglesAreaRatioBelow0.1": 12,
+        "negativeFacetDotVsMeanCount": 91,
+        "maxDisplacementHeadH": 0.090434843611623,
+        "widthRatioVsMean": 1.0606837272644043,
+        "heightRatioVsMean": 0.935635507106781,
+        "geometryCheckSeconds": 13.143993741992745
+      },
+      "hrnetGeometry": {
+        "strictWholePairs": 2260,
+        "strictSkinExteriorSelfPairs": 120,
+        "degenerateArea2LE1e-14": 0,
+        "trianglesAreaRatioBelow0.1": 4,
+        "negativeFacetDotVsMeanCount": 22,
+        "maxDisplacementHeadH": 0.09515022537307624,
+        "widthRatioVsMean": 1.053503394126892,
+        "heightRatioVsMean": 0.9312257766723633,
+        "geometryCheckSeconds": 11.121415986999637,
+        "newStrictWholePairsVsManual": 811,
+        "removedStrictWholePairsVsManual": 1098,
+        "newExteriorStrictPairsVsManual": 77,
+        "removedExteriorStrictPairsVsManual": 140
+      },
+      "sameModelAndTopology": true,
+      "manualHeldCamera": [
+        -30.208832769572865,
+        -6.147669778698124,
+        11.999999999953994,
+        704.7474950109954,
+        108.95638157718469,
+        312.37536136276856
+      ],
+      "hrnetHeldCamera": [
+        -30.000000005106674,
+        -4.986330608513657,
+        11.999999999999902,
+        687.1937564405797,
+        107.65389318975492,
+        312.2781082837287
+      ],
+      "manualFitSourceCamera": [
+        [
+          0.2579634145758192,
+          11.999999999999998,
+          -0.22041816373434453,
+          685.5271734033676,
+          226.44792563398937,
+          312.41955362773217
+        ],
+        [
+          31.888591204887298,
+          6.626266934015205,
+          0.6955007611636491,
+          680.7550949570796,
+          298.01766509131596,
+          310.91111972784455
+        ]
+      ],
+      "hrnetFitSourceCamera": [
+        [
+          -0.9750355561136547,
+          11.999999999999998,
+          0.22746888831374654,
+          671.6831651018316,
+          226.58956233888767,
+          311.4987383218265
+        ],
+        [
+          33.68757213464768,
+          7.419908541429734,
+          0.32508136153699124,
+          663.8028194356373,
+          297.71609764324205,
+          311.05840404330974
+        ]
+      ]
+    },
+    "manju": {
+      "meanHeld": {
+        "frame": 80,
+        "count": 4,
+        "maePx": 19.77857760997727,
+        "maxPx": 33.93472610281123,
+        "cameraYawDeg": -55.00000000000405,
+        "cameraPitchDeg": 11.999999997580115,
+        "cameraScalePx": 454.44517972891674,
+        "keys": [
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "manualC96Held": {
+        "frame": 80,
+        "count": 4,
+        "maePx": 12.222517148933937,
+        "maxPx": 23.204566247668023,
+        "cameraYawDeg": -55.000000000000256,
+        "cameraPitchDeg": 10.256862567779837,
+        "cameraScalePx": 723.9471578622155,
+        "keys": [
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "hrnetC96Held": {
+        "frame": 80,
+        "count": 4,
+        "maePx": 12.477678621546652,
+        "maxPx": 23.42916013553104,
+        "cameraYawDeg": -55.00000000000001,
+        "cameraPitchDeg": 11.302022925303117,
+        "cameraScalePx": 704.380852488121,
+        "keys": [
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "relativeHRNetGainVsManual": -0.0208763440053729,
+      "manualOriginalHeldGate": false,
+      "hrnetOriginalHeldGate": false,
+      "manualGeometry": {
+        "strictWholePairs": 3689,
+        "strictSkinExteriorSelfPairs": 332,
+        "degenerateArea2LE1e-14": 0,
+        "trianglesAreaRatioBelow0.1": 186,
+        "negativeFacetDotVsMeanCount": 305,
+        "maxDisplacementHeadH": 0.11455116262573752,
+        "widthRatioVsMean": 1.041374683380127,
+        "heightRatioVsMean": 0.9378107786178589,
+        "geometryCheckSeconds": 12.741388511989499
+      },
+      "hrnetGeometry": {
+        "strictWholePairs": 3270,
+        "strictSkinExteriorSelfPairs": 263,
+        "degenerateArea2LE1e-14": 0,
+        "trianglesAreaRatioBelow0.1": 135,
+        "negativeFacetDotVsMeanCount": 229,
+        "maxDisplacementHeadH": 0.11306411278957727,
+        "widthRatioVsMean": 1.0244063138961792,
+        "heightRatioVsMean": 0.9288583397865295,
+        "geometryCheckSeconds": 12.222742963989731,
+        "newStrictWholePairsVsManual": 1331,
+        "removedStrictWholePairsVsManual": 1750,
+        "newExteriorStrictPairsVsManual": 117,
+        "removedExteriorStrictPairsVsManual": 186
+      },
+      "sameModelAndTopology": true,
+      "manualHeldCamera": [
+        -55.000000000000256,
+        10.256862567779837,
+        11.999999999999998,
+        723.9471578622155,
+        91.56763940581878,
+        296.31162328870187
+      ],
+      "hrnetHeldCamera": [
+        -55.00000000000001,
+        11.302022925303117,
+        11.999999999999998,
+        704.380852488121,
+        91.8736619414556,
+        296.8185572102536
+      ],
+      "manualFitSourceCamera": [
+        [
+          -4.341648231207189,
+          3.1418746176529257,
+          4.861837259117007,
+          777.7606540261621,
+          222.79180218472533,
+          303.9811899984758
+        ],
+        [
+          22.731939813186752,
+          11.999999999999998,
+          2.345452194342439,
+          706.2498476140074,
+          300.30640805939845,
+          305.28364095003025
+        ]
+      ],
+      "hrnetFitSourceCamera": [
+        [
+          -4.824803595847062,
+          7.112472681563916,
+          4.73189740834384,
+          755.2084308210029,
+          224.87827321570842,
+          305.8368442147736
+        ],
+        [
+          27.41401592583274,
+          11.231692712658846,
+          1.8327282361739468,
+          685.5618633004157,
+          301.89050002232506,
+          306.7455384330986
+        ]
+      ]
+    },
+    "willow": {
+      "meanHeld": {
+        "frame": 220,
+        "count": 8,
+        "maePx": 30.245745772614143,
+        "maxPx": 53.573783252599455,
+        "cameraYawDeg": 21.087732985712908,
+        "cameraPitchDeg": 11.999999999999998,
+        "cameraScalePx": 572.7145582473572,
+        "keys": [
+          "Lupper",
+          "Llower",
+          "Rinner",
+          "Router",
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "manualC96Held": {
+        "frame": 220,
+        "count": 8,
+        "maePx": 16.217312305643595,
+        "maxPx": 31.56375092866178,
+        "cameraYawDeg": 10.855655965168628,
+        "cameraPitchDeg": 11.999999999999998,
+        "cameraScalePx": 868.1698240471259,
+        "keys": [
+          "Lupper",
+          "Llower",
+          "Rinner",
+          "Router",
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "hrnetC96Held": {
+        "frame": 220,
+        "count": 8,
+        "maePx": 17.866806989117414,
+        "maxPx": 34.76087782124554,
+        "cameraYawDeg": 10.186885393182576,
+        "cameraPitchDeg": 11.999999999999998,
+        "cameraScalePx": 835.6439402500846,
+        "keys": [
+          "Lupper",
+          "Llower",
+          "Rinner",
+          "Router",
+          "Rupper",
+          "Rlower",
+          "mouthL",
+          "mouthR"
+        ]
+      },
+      "relativeHRNetGainVsManual": -0.10171196388071022,
+      "manualOriginalHeldGate": false,
+      "hrnetOriginalHeldGate": false,
+      "manualGeometry": {
+        "strictWholePairs": 3364,
+        "strictSkinExteriorSelfPairs": 262,
+        "degenerateArea2LE1e-14": 0,
+        "trianglesAreaRatioBelow0.1": 64,
+        "negativeFacetDotVsMeanCount": 208,
+        "maxDisplacementHeadH": 0.09944567194299771,
+        "widthRatioVsMean": 1.0561869144439697,
+        "heightRatioVsMean": 0.9303590655326843,
+        "geometryCheckSeconds": 12.6028804499947
+      },
+      "hrnetGeometry": {
+        "strictWholePairs": 2832,
+        "strictSkinExteriorSelfPairs": 174,
+        "degenerateArea2LE1e-14": 0,
+        "trianglesAreaRatioBelow0.1": 43,
+        "negativeFacetDotVsMeanCount": 122,
+        "maxDisplacementHeadH": 0.0940285544224503,
+        "widthRatioVsMean": 1.050408124923706,
+        "heightRatioVsMean": 0.9310086965560913,
+        "geometryCheckSeconds": 14.310729114993592,
+        "newStrictWholePairsVsManual": 1392,
+        "removedStrictWholePairsVsManual": 1924,
+        "newExteriorStrictPairsVsManual": 130,
+        "removedExteriorStrictPairsVsManual": 218
+      },
+      "sameModelAndTopology": true,
+      "manualHeldCamera": [
+        10.855655965168628,
+        11.999999999999998,
+        3.6289177894239826,
+        868.1698240471259,
+        293.38422814752846,
+        274.2367897102494
+      ],
+      "hrnetHeldCamera": [
+        10.186885393182576,
+        11.999999999999998,
+        2.1300527602183443,
+        835.6439402500846,
+        294.6739407451752,
+        275.26304306945946
+      ],
+      "manualFitSourceCamera": [
+        [
+          -0.02062773151273185,
+          6.486673565968542,
+          0.0958240169339089,
+          832.9804690019329,
+          224.61220930940593,
+          278.5942623968989
+        ],
+        [
+          -32.18774587570851,
+          8.157113074135223,
+          0.7871544799709572,
+          804.8459421384466,
+          150.10127486084045,
+          278.6084417531885
+        ]
+      ],
+      "hrnetFitSourceCamera": [
+        [
+          -0.7286583485651101,
+          6.116405720405499,
+          0.28414202396370963,
+          792.2486008476005,
+          224.8549780051376,
+          279.315403489976
+        ],
+        [
+          -33.60212643186421,
+          6.953683534902441,
+          0.7818606211254822,
+          771.2542836806952,
+          149.54240662899997,
+          279.48583038133575
+        ]
+      ]
+    }
+  },
+  "manualOriginalAllThreePass": false,
+  "hrnetOriginalAllThreePass": false,
+  "runtime": {
+    "numpy": "2.3.5",
+    "architecture": "x86_64",
+    "threads": 2,
+    "peakRSSMiB": 292.2578125
+  },
+  "boardSha256": "0d0fae9bcefa577c3c5f138516f94fdaaf5a4d93fe1df7fecf9af6cd020fea3a"
+}

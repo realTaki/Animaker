@@ -1,0 +1,140 @@
+{
+  "scope": "Actual HRNet source observation replacement into prior GNM custom neutral C96. Same existing actual historical role crops, source observed near-front 0/\u00b135 fit per role, fixed manual bbox for HRNet only; no automatic detection. Prior original manual C96 artifact preserved as exact matched comparison. Actual historical held manual score, no held inference or shape use; not new blind sources. No GMR, GPU, new weights, expression or parameter tuning.",
+  "preregisteredUTC": "2026-12-28T05:30:52.316160+00:00",
+  "originalConfigSha256": "fa4452242ce4c8262cb9b58c0bb202db9dec52886794810902bef788c7b109d5",
+  "originalGNMCodeSha256": "f8b68e2d12c82e3ff1d4502ee6e554506dd76d27e9a3a0c48a4816f91a3d2ec3",
+  "originalModelSha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "hrnetModelSha256": "e71271376406a743c01528a0460637fcc06e72aeeea583f85007cc72dc8b7a4a",
+  "priorHRNetFrontalReceiptSha256": "396328bde35b60d832966596d220980360fc03c9a392d6810823ee52335d05d3",
+  "priorHRNetObliqueReceiptSha256": "3f51e6d68ed38c3b10e1906bd2e14bcccf188d01d8e7949fe84c1ce3eb26ea67",
+  "priorSensitivityCodeSha256": "8e58b59650996cc5cb56be5674d0af7b507c09d58b48995eaca7644f5932b024",
+  "priorSensitivityFreezeSha256": "2d56b39163aab4dc47e16c7fb2b108d7c33847ea40bfe7213908129567a53b1a",
+  "priorSensitivityResultSha256": "70f8c44c280bfb59e41912be35a0849db3a8f0d681017a3ffd730def4cc5568d",
+  "strictGateSha256": "4204fede715e5206901397319e660751fbf72c2168a40cf807ad2c4418ff2a9c",
+  "extractScriptSha256": "fd5856f51c23f1f5db89479f92e10dc6d693ec00158f71961af3be39f254499c",
+  "fitScriptSha256": "1d5555550c3ecdc860817e706b9c65fe2faf35d9efd0aa9e5e76bcf95b31d7fe",
+  "manualSemanticIndexMap": {
+    "Louter": 11,
+    "Linner": 13,
+    "Lupper": 12,
+    "Llower": 15,
+    "Rinner": 17,
+    "Router": 19,
+    "Rupper": 18,
+    "Rlower": 21,
+    "nose": 23,
+    "mouthL": 24,
+    "mouthR": 26,
+    "chin": 2
+  },
+  "trainingRoster": [
+    {
+      "role": "pilot",
+      "frame": 240,
+      "input": "pilot-001-crop.png",
+      "sourcePngSha256": "b5271ee86ac6817cb01e83dc665578787ccee5ef366bf54506ea6cff709c3484",
+      "sourceRgbSha256": "35e2904ce6418041abd5280ef327e5e42c7942fbbac1c805c8c126fdacd90299",
+      "nominalYaw": 0
+    },
+    {
+      "role": "pilot",
+      "frame": 280,
+      "input": "pilot-003-crop.png",
+      "sourcePngSha256": "f81ae749b70ae9a210a58d3054e20c0ecab377ef6c1c3a20e5493ea99bce3612",
+      "sourceRgbSha256": "29c7ede0aa1aa7fcb25746f4c70f4e71ce08d89fe5c7e2d57c77ca16a5250028",
+      "nominalYaw": 35
+    },
+    {
+      "role": "manju",
+      "frame": 0,
+      "input": "manju-001-crop.png",
+      "sourcePngSha256": "c4ddc939fbf1a944dc71a6a4c8fdf7a7f39795c157ec05aeada541bb2a97d606",
+      "sourceRgbSha256": "e9c4aa5c54f65d4a6b48896c4ae982b5dc2c89fcbdf44ebb6ffe94ec4c8a2eaa",
+      "nominalYaw": 0
+    },
+    {
+      "role": "manju",
+      "frame": 40,
+      "input": "manju-003-crop.png",
+      "sourcePngSha256": "3a78927efc9800360f53275afc143e8da7a0d594b530c33c3617dce7d68793a7",
+      "sourceRgbSha256": "e0e0c5b44804ecf66c483ad854427d0d403d5259564d46db1e34ff1191934554",
+      "nominalYaw": 35
+    },
+    {
+      "role": "willow",
+      "frame": 0,
+      "input": "willow-001-crop.png",
+      "sourcePngSha256": "80d98a9d777a565809b262ee8e1a9b30450684bbe8335f5c73a5a86e44945833",
+      "sourceRgbSha256": "8d1be62ff0d3381862e797431e32e7e2b8bd106936a4c245def6d644b7c44eeb",
+      "nominalYaw": 0
+    },
+    {
+      "role": "willow",
+      "frame": 40,
+      "input": "willow-003-crop.png",
+      "sourcePngSha256": "c58b90a53274787ea5e51d7720227a3bc92ae3721bcf362184e15fe82a4f9753",
+      "sourceRgbSha256": "49edc7b8bbee610c083c83b7f7562c664a2373f025101c1fdbd24edcfdd2f4dc",
+      "nominalYaw": -35
+    }
+  ],
+  "heldRoster": [
+    {
+      "role": "pilot",
+      "frame": 440,
+      "sourcePngSha256": "8d3629f192396b75f983b0d05f167e3e806582fdb05bd4c5255d18b28be519fa",
+      "registrationAnchors": [
+        "nose",
+        "chin",
+        "Router",
+        "Rinner"
+      ],
+      "nonRegistrationLabels": [
+        "Rupper",
+        "Rlower",
+        "mouthL",
+        "mouthR"
+      ]
+    },
+    {
+      "role": "manju",
+      "frame": 80,
+      "sourcePngSha256": "e83cdf8851b62c2dd96e7c89a511074034f59db0997ff886674b6449078968f5",
+      "registrationAnchors": [
+        "nose",
+        "chin",
+        "Router",
+        "Rinner"
+      ],
+      "nonRegistrationLabels": [
+        "Rupper",
+        "Rlower",
+        "mouthL",
+        "mouthR"
+      ]
+    },
+    {
+      "role": "willow",
+      "frame": 220,
+      "sourcePngSha256": "c87daaa4542a12100cb9853c2a76eef486e6757debae47fee17b4d5f94e95cb0",
+      "registrationAnchors": [
+        "nose",
+        "chin",
+        "Louter",
+        "Linner"
+      ],
+      "nonRegistrationLabels": [
+        "Lupper",
+        "Llower",
+        "Rinner",
+        "Router",
+        "Rupper",
+        "Rlower",
+        "mouthL",
+        "mouthR"
+      ]
+    }
+  ],
+  "parameters": "Exact existing C96 objective and code, 170 first identity PC, \u00b13, 3px ridge, <=96 iterations with .01 norm early stop, actual zero expression; same source camera initial nominal/bounds and same per-view alternating fit procedure. Camera numerical values separately estimated per observation arm (not forced equality). No weighting by raw heatmap score, only replace 12 direct point coordinates. Manual arm prior exact C96 artifact, no re-fitting; real official forward checked.",
+  "fitSeparation": "HRNet only 6 train images, verify exact prior observed per-label error values, freeze private predicted coordinate file before shape fit. Fit uses only new point target dictionary; all manual held anchors/withheld scores opened only in evaluate stage after joint SHA. No raw coordinate/shape/weight assets published.",
+  "metrics": "Primary actual held non-registration mean Euclidean px vs exact manual C96 and original mean. Original >=15% mean gain and \u22647px all 3 gate retained. Training target objective/time/camera and separate manual train comparison. Full actual geometry strict pairs and official skin_exterior same-component self relative to manual C96; area ratios/relative facet dot not proof of topology flip; visual source vs original neutral/manual/HRNet ordinary original clay plus held overlay. Avoid promoting lower scalar error if actual visual/geometry fails."
+}
