@@ -244,6 +244,123 @@
       "sha256": "42e03086e6dcabe41e5187483179dd0682e7fd7fee083e1d3a24ef729c484365",
       "source_catalogue_url": "https://hjtstudio.com/gi/10000014",
       "source_fbx_sha256": "27d225483af9bf96186000e7f12e8dee76efae73c4b833faeb1c322adf2e0e98"
+    },
+    {
+      "path": "fischl-identity-single-anchor-ai.png",
+      "kind": "eight-view generated local-identity study input",
+      "source_model_id": "10000031",
+      "source_model_name": "Fischl Default, full head identity-detail matte crop (not isolated hair only)",
+      "source_catalogue_url": "https://hjtstudio.com/gi/10000031",
+      "source_fbx_sha256": "6902ca6811b5251e594e0087e9bebaac699689bc784821c42013b2d14fd6ed5f",
+      "generator": "OpenAI ImageGen, one call per arm; exact model version/seed not exposed; original response retained",
+      "generation_source_filename": "L8X.png",
+      "condition": "A: single actual frontal anchor",
+      "source_anchors": [
+        {
+          "variant": "identity_detail_front",
+          "kind": "actual private matte head diagnostic render",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 640,
+          "height": 640,
+          "sha256": "7150300d226dd5c6ac029923054a17d1e678d7e8885841158ec158762c6616ee"
+        }
+      ],
+      "generator_intent": "Generate the same eight requested mixed-yaw/elevation diagnostic panels with unchanged prompt; compare local asymmetry visibility and identity, not calibrated 3D truth.",
+      "nominal_yaw_degrees_row_major": [
+        0,
+        45,
+        90,
+        180,
+        -90,
+        -45,
+        45,
+        -45
+      ],
+      "nominal_elevation_degrees": null,
+      "nominal_elevation_degrees_row_major": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        25
+      ],
+      "crop_rules": "Original genuine generated RGB sheet archived unchanged.",
+      "limitations": "One stochastic output per arm; nominal angles are not measured, pose/visibility/style differences retained. No raw source anchor or mesh included.",
+      "research_receipt": "researches/Q5/e3/receipts/generation-receipt.json",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "bytes": 1415143,
+      "sha256": "291fc74448ad62c49e8bb9e659af653158b2c3feb44960ba64eaa323522f4b8f"
+    },
+    {
+      "path": "fischl-identity-two-anchor-ai.png",
+      "kind": "eight-view generated local-identity study input",
+      "source_model_id": "10000031",
+      "source_model_name": "Fischl Default, full head identity-detail matte crop (not isolated hair only)",
+      "source_catalogue_url": "https://hjtstudio.com/gi/10000031",
+      "source_fbx_sha256": "6902ca6811b5251e594e0087e9bebaac699689bc784821c42013b2d14fd6ed5f",
+      "generator": "OpenAI ImageGen, one call per arm; exact model version/seed not exposed; original response retained",
+      "generation_source_filename": "V2N.png",
+      "condition": "B: same frontal and one informative actual oblique anchor",
+      "source_anchors": [
+        {
+          "variant": "identity_detail_front",
+          "kind": "actual private matte head diagnostic render",
+          "yaw_degrees": 0,
+          "elevation_degrees": 0,
+          "width": 640,
+          "height": 640,
+          "sha256": "7150300d226dd5c6ac029923054a17d1e678d7e8885841158ec158762c6616ee"
+        },
+        {
+          "variant": "identity_detail_oblique",
+          "kind": "actual private matte head diagnostic render",
+          "yaw_degrees": 45,
+          "elevation_degrees": -25,
+          "width": 640,
+          "height": 640,
+          "sha256": "51fb95aeccaae0dceb598aac26e862297c0756ab402ffe6e544da00f28277e10"
+        }
+      ],
+      "generator_intent": "Generate the same eight requested mixed-yaw/elevation diagnostic panels with unchanged prompt; compare local asymmetry visibility and identity, not calibrated 3D truth.",
+      "nominal_yaw_degrees_row_major": [
+        0,
+        45,
+        90,
+        180,
+        -90,
+        -45,
+        45,
+        -45
+      ],
+      "nominal_elevation_degrees": null,
+      "nominal_elevation_degrees_row_major": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        25,
+        25
+      ],
+      "crop_rules": "Original genuine generated RGB sheet archived unchanged.",
+      "limitations": "One stochastic output per arm; nominal angles are not measured, pose/visibility/style differences retained. No raw source anchor or mesh included.",
+      "research_receipt": "researches/Q5/e3/receipts/generation-receipt.json",
+      "image": {
+        "width": 1774,
+        "height": 887,
+        "format": "PNG"
+      },
+      "bytes": 1456264,
+      "sha256": "5a986fb8152163e021c6b0dc2d5b42351d5b982e198b601f30ccdb5c513ce337"
     }
   ]
 }

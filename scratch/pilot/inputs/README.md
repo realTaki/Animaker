@@ -25,7 +25,7 @@ Keep generated models, masks, renders, and diagnostics under `dist/` rather than
 - [views/head-bald/bare-eight-view.png](views/head-bald/bare-eight-view.png): Eight labelled horizontal directions; actual angles not calibrated
 - [topology/bare-head-quad-flow-guide.png](topology/bare-head-quad-flow-guide.png): Front, three-quarter, profile, back; actual angles not calibrated
 - [turntables/gemini-head-hair-bare-body.mp4](turntables/gemini-head-hair-bare-body.mp4): Intended three separate near-360 studies; visible front, side, back directions; angles not uniform/calibrated and some abrupt changes.
-- [turntables/gemini-head-hair-earlier.mp4](turntables/gemini-head-hair-earlier.mp4): Intended hair turntable, actual nonuniform and not calibrated.
+- [turntables/gemini-head-hair-earlier.mp4](turntables/gemini-head-hair-earlier.mp4): Intended hair turntable, actual nonuniform and not calibrated. Near-identical to the first 240 frames of the combined video (median pixel error 1.545/255, matching timestamps); count as one video observation pending independent generation provenance.
 
 ## Missing or unresolved
 

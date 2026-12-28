@@ -36,7 +36,7 @@ Reusable briefs for delegating specific stages to an AI agent or image generator
 
 ### Layered hair (or feathers / overlapping plates)
 
-> Starting from the fitted bare head, build the scalp cap, inner underlayer, and outer fringe/side/rear locks with clear IDs and over/under ordering. Check root attachment, part gaps, twist continuity, tip convergence (single apex rather than degenerate zero-area rings), ear exposure, and nape spacing from front, profile, and rear views. When the [flat-backed tapered lock](../../../base/neutral-study/tapered-lock.md) suits the design, budget `2 × positive stations × section edges` export triangles per lock for its closed single-tip topology, and confirm the count in the exported GLB. Add highlights and ink last.
+> Starting from the fitted bare head and matching source views, sketch the part and flowing fringe, side and rear masses. Try the [editable piece workflow](topology-and-deformation.md#hair-and-layered-strips): a small composition of broad cubic-Bézier or traced-rail pieces, each with width, thickness, thin crescent/leaf section, stable transport, tapered tip and clear layer order. Use a concealed liner for any genuine coverage gaps. Review the actual white/clay mesh and section profiles across front, profile, oblique and rear views, then evaluate texture, broad highlights and shadow separately. For a closed single-tip [tapered lock](../../../base/neutral-study/tapered-lock.md), budget `2 × positive stations × section edges` exported triangles and check the actual GLB. Let the design and quality checks choose the piece count and density.
 
 ### Body, garments, and props
 
