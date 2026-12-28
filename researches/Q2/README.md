@@ -10,5 +10,6 @@
 - [e2](e2/experiment.ipynb): independent thin EyeStar plane and curved eyelid crease (completed positive).
 - [e3](e3/experiment.ipynb): iris-base outline, interior marker, and multi-axis domain ablations (negative for full rear coverage).
 - [e4](e4/experiment.ipynb): actual Fischl eyepatch depth identifiability (mixed; oracle tracks improve front depth, extreme grazing remains ambiguous).
+- [e5](e5/experiment.ipynb): actual Barbara RGB-only track qualification (negative: 5 tracks, 2 families; 6/3 required; no fit or held geometry).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.

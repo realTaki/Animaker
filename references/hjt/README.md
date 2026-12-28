@@ -38,6 +38,22 @@ Raw `.fbx` meshes and game textures are loaded locally during experiments and ke
 - `face_bare` = IDs 1–6 (note: removing hair leaves an **open front-facing layered face shell**, not a closed bald skull; evaluate visible surfaces rather than closed volume).
 - `head_hair` = IDs 1–9 (`4,190 V / 5,633 T`).
 
+## Shared face-shell architecture across three actual models
+
+A position-welded physical-component comparison of [Lumine](https://hjtstudio.com/gi/10000007), [Fischl](https://hjtstudio.com/gi/10000031), and [Keqing](https://hjtstudio.com/gi/10000042), in their original aligned rest coordinates. The largest connected component of each Face is the shared open skin shell; separate mouth-interior islands and the rest of the head are excluded from these counts.
+
+| Actual source | Largest welded Face shell | Largest welded Face_Eye region |
+|---|---:|---:|
+| Lumine | 572 V / 1,042 T | 726 V / 1,390 T |
+| Fischl | 572 V / 1,042 T | 558 V / 1,066 T |
+| Keqing | 572 V / 1,042 T | 735 V / 1,380 T |
+
+Every welded main-shell vertex has a nearest counterpart within 0.01 mm in both directions for all three pairs. Lumine/Fischl triangle incidence agrees after correspondence; Keqing uses some different diagonals (unordered incidence Jaccard 0.8185), so common positions alone do not establish equal topology. Across 3,072 area samples per direction per pair, the main-shell point-to-triangle distance P95 is at most 0.0242 mm (sampled maximum up to 0.710 mm in pairs with different triangle incidence); the wide eye-region P95 spans 1.070–2.527 mm. In rectangular normalized regions filtered to forward facets, measured physical dihedral tails are stronger around the eye belt than on the broader brow/cheek transitions. These are geometric observations from three related source assets rather than target dimensions, a universal face topology, or an authored-normal/motion comparison.
+
+![Actual fixed neutral geometry: shared main Face shell wire overlays, separate Face_Eye wire variants, and assembled source clay views](shared-face-eye-module-comparison.jpg)
+
+The visible edge overlays show why separating a broad binocular skin patch from a common surrounding shell is a useful architecture. Design an original family of editable base faces with shared semantic interfaces, rather than copying the observed mesh or enforcing its vertex counts. See [the modeling pattern](../../skills/design-to-3d/references/topology-and-deformation.md#production-reference-patterns). The visual board is ordinary diagnostic rendering of the original source. [HJT source attribution](https://hjtstudio.com/sources) identifies publisher-owned reference assets; no source mesh, exact coordinate data or game textures are distributed. Original aggregate receipt SHA-256: `817651cd320349841a957a2d1fdc8c302a31f7cfcb3c239381efa8a141a0988c`; analysis board SHA-256: `893a4e00cdb985118495fd0cb33f549ab2afb97c4e0b2368f4e13a9e2a2a3391`.
+
 ## Calibrated orthographic camera recipe
 
 Shared world target and scale across all head variants (`+Z` up, `-Y` front):

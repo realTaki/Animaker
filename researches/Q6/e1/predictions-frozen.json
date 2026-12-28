@@ -1,0 +1,2547 @@
+{
+  "config_sha256": "26b5a8fb60b15b2428360e35146a60431681299ea3a45d51c47a38f237e19c09",
+  "measurements_sha256": "6ba64397531c2f4ced78f9dddee0926827ceffec04b97dfbf729e93846078674",
+  "rows": [
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "DGHY7M",
+      "arms": {
+        "B0": {
+          "id": "DGHY7M",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.27871787805243686
+            },
+            "X": {
+              "body": 1.5033885806258085
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.27871787805243686
+            },
+            "X": {
+              "head_ratio": 1.5033885806258085
+            }
+          },
+          "distances": {
+            "Y": 0.27871787805243686,
+            "X": 1.5033885806258085
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 1.2246707025733716
+        },
+        "B1": {
+          "id": "DGHY7M",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.27871787805243686
+            },
+            "X": {
+              "body": 1.5033885806258085
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.27871787805243686,
+              "neck_level": 0.08607402317774757,
+              "waist_level": 0.00406513522938079,
+              "wrist_level": 0.025851652921429956,
+              "knee_level": 0.08073253655023899
+            },
+            "X": {
+              "head_ratio": 1.5033885806258085,
+              "neck_level": 0.584677552410745,
+              "waist_level": 0.4301433341625675,
+              "wrist_level": 0.08327060131864425,
+              "knee_level": 0.022528712842419252
+            }
+          },
+          "distances": {
+            "Y": 0.09508824518624684,
+            "X": 0.5248017562720368
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 0.42971351108579003
+        },
+        "C": {
+          "id": "DGHY7M",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_chin",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.06938988130533286,
+              "face": 0.0951469232309509,
+              "hair": 0.03197937031863478,
+              "clothes": 0.3501946451371301
+            },
+            "X": {
+              "body": 0.2760338395034363,
+              "face": 0.204756593576436,
+              "hair": 0.8054842932776637,
+              "clothes": 0.38365505119375054
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.27871787805243686,
+              "torso_ratio": 0.06938988130533286,
+              "leg_ratio": 0.0024087604979951736,
+              "eye_aperture": 0.14433234758694666,
+              "eye_chin": 0.04596149887495515,
+              "hair_extent": 0.03197937031863478,
+              "lower_garment": 0.06151050718520167,
+              "upper_garment": 0.3501946451371301,
+              "outer_garment": 0.39396897577927137
+            },
+            "X": {
+              "head_ratio": 1.5033885806258085,
+              "torso_ratio": 0.19897635482092854,
+              "leg_ratio": 0.2760338395034363,
+              "eye_aperture": 0.3969533781364978,
+              "eye_chin": 0.012559809016374213,
+              "hair_extent": 0.8054842932776637,
+              "lower_garment": 0.22399299505347298,
+              "upper_garment": 0.38365505119375054,
+              "outer_garment": 0.4316119325929693
+            }
+          },
+          "distances": {
+            "Y": 0.13667770499801216,
+            "X": 0.4174824443878216
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.28080473938980943
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_chin",
+          "hair_extent",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment"
+        ],
+        "pooled": 0.2954243268216071,
+        "family": {
+          "Y": 0.15316265163754494,
+          "X": 0.47029513713565574
+        },
+        "deployed_C": 0.2954243268216071
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "TXXWRC",
+      "arms": {
+        "B0": {
+          "id": "TXXWRC",
+          "arm": "B0",
+          "sector": "rear",
+          "common_features": [],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "B1": {
+          "id": "TXXWRC",
+          "arm": "B1",
+          "sector": "rear",
+          "common_features": [
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {
+              "waist_level": 0.31753239566164326,
+              "wrist_level": 0.09396348275827175,
+              "knee_level": 0.036922468813731235
+            },
+            "X": {
+              "waist_level": 0.7517408650535916,
+              "wrist_level": 0.20308573699834595,
+              "knee_level": 0.09512629252155097
+            }
+          },
+          "distances": {
+            "Y": 0.14947278241121542,
+            "X": 0.3499842981911629
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.20051151577994747
+        },
+        "C": {
+          "id": "TXXWRC",
+          "arm": "C",
+          "sector": "rear",
+          "common_features": [
+            "leg_ratio",
+            "hair_extent",
+            "lower_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.18940126603538926,
+              "hair": 0.33034360796711404,
+              "clothes": 0.11817347456193586
+            },
+            "X": {
+              "body": 0.4678438660368207,
+              "hair": 0.44316131499191486,
+              "clothes": 0.2806559624302072
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "leg_ratio": 0.18940126603538926,
+              "hair_extent": 0.33034360796711404,
+              "lower_garment": 0.11817347456193586
+            },
+            "X": {
+              "leg_ratio": 0.4678438660368207,
+              "hair_extent": 0.44316131499191486,
+              "lower_garment": 0.2806559624302072
+            }
+          },
+          "distances": {
+            "Y": 0.21263944952147973,
+            "X": 0.3972203811529809
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.1845809316315012
+        }
+      },
+      "residual": {
+        "common_features": [
+          "leg_ratio",
+          "hair_extent",
+          "lower_garment"
+        ],
+        "pooled": 0.19481537934819262,
+        "family": {
+          "Y": 0.21263944952147973,
+          "X": 0.3972203811529809
+        },
+        "deployed_C": 0.19481537934819262
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "PM9HCM",
+      "arms": {
+        "B0": {
+          "id": "PM9HCM",
+          "arm": "B0",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.40741241789278515
+            },
+            "X": {
+              "body": 1.6320831204661568
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.40741241789278515
+            },
+            "X": {
+              "head_ratio": 1.6320831204661568
+            }
+          },
+          "distances": {
+            "Y": 0.40741241789278515,
+            "X": 1.6320831204661568
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 1.2246707025733716
+        },
+        "B1": {
+          "id": "PM9HCM",
+          "arm": "B1",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "width_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.40741241789278515
+            },
+            "X": {
+              "body": 1.6320831204661568
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.40741241789278515,
+              "width_ratio": 0.1530131547647673,
+              "neck_level": 0.3480144860820841,
+              "waist_level": 0.10318476730616921,
+              "wrist_level": 0.05994876877251458,
+              "knee_level": 0.05875691287614514
+            },
+            "X": {
+              "head_ratio": 1.6320831204661568,
+              "width_ratio": 0.5020478388130611,
+              "neck_level": 1.0187660616705767,
+              "waist_level": 0.5373932366981176,
+              "wrist_level": 0.16907102301258878,
+              "knee_level": 0.11696073658396487
+            }
+          },
+          "distances": {
+            "Y": 0.18838841794907757,
+            "X": 0.662720336207411
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 0.47433191825833343
+        },
+        "C": {
+          "id": "PM9HCM",
+          "arm": "C",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_aspect",
+            "eye_chin",
+            "hair_extent",
+            "hair_cap",
+            "hair_bulk",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment",
+            "sleeve_width"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.12854020633842705,
+              "face": 0.14429559526535451,
+              "hair": 0.5766846688027504,
+              "clothes": 0.18172017925297693
+            },
+            "X": {
+              "body": 0.3413201823482574,
+              "face": 1.2624996669799653,
+              "hair": 1.6144105669067161,
+              "clothes": 0.26952397315588494
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.40741241789278515,
+              "torso_ratio": 0.12854020633842705,
+              "leg_ratio": 0.06287758234682593,
+              "eye_aperture": 0.14429559526535451,
+              "eye_aspect": 0.0012137485656528654,
+              "eye_chin": 2.1489020870580724,
+              "hair_extent": 0.26019070122100957,
+              "hair_cap": 0.5766846688027504,
+              "hair_bulk": 1.8986536684754074,
+              "lower_garment": 0.14651290006782508,
+              "upper_garment": 0.1710307569439783,
+              "outer_garment": 0.19240960156197556,
+              "sleeve_width": 0.3696839509944496
+            },
+            "X": {
+              "head_ratio": 1.6320831204661568,
+              "torso_ratio": 0.0010462671771686398,
+              "leg_ratio": 0.3413201823482574,
+              "eye_aperture": 0.3969901304580899,
+              "eye_aspect": 1.2624996669799653,
+              "eye_chin": 2.1155003971994915,
+              "hair_extent": 0.5133142217380193,
+              "hair_cap": 1.6144105669067161,
+              "hair_bulk": 2.597140724872986,
+              "lower_garment": 0.3089953879360964,
+              "upper_garment": 0.2044911630005987,
+              "outer_garment": 0.2300525583756735,
+              "sleeve_width": 0.6273502070904957
+            }
+          },
+          "distances": {
+            "Y": 0.2578101624148772,
+            "X": 0.871938597347706
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 0.6141284349328288,
+          "votes": {
+            "body": 0.21277997600983034,
+            "face": 1.1182040717146107,
+            "hair": 1.0377258981039659,
+            "clothes": 0.08780379390290802
+          }
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_aspect",
+          "eye_chin",
+          "hair_extent",
+          "hair_cap",
+          "hair_bulk",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment",
+          "sleeve_width"
+        ],
+        "pooled": 0.6462757481064718,
+        "family": {
+          "Y": 0.5006467604257319,
+          "X": 0.9111688149653627
+        },
+        "deployed_C": 0.5006467604257319
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "MSHJTE",
+      "arms": {
+        "B0": {
+          "id": "MSHJTE",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.40741095263281846
+            },
+            "X": {
+              "body": 1.63208165520619
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.40741095263281846
+            },
+            "X": {
+              "head_ratio": 1.63208165520619
+            }
+          },
+          "distances": {
+            "Y": 0.40741095263281846,
+            "X": 1.63208165520619
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 1.2246707025733716
+        },
+        "B1": {
+          "id": "MSHJTE",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.40741095263281846
+            },
+            "X": {
+              "body": 1.63208165520619
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.40741095263281846,
+              "neck_level": 0.23763980959868686,
+              "waist_level": 0.10318679408270101,
+              "wrist_level": 0.059949890528234004,
+              "knee_level": 0.02651939276184373
+            },
+            "X": {
+              "head_ratio": 1.63208165520619,
+              "neck_level": 0.9083913851871794,
+              "waist_level": 0.5373952634746493,
+              "wrist_level": 0.1690721447683082,
+              "knee_level": 0.08472321646966346
+            }
+          },
+          "distances": {
+            "Y": 0.16694136792085681,
+            "X": 0.6663327330211981
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 0.4993913651003413
+        },
+        "C": {
+          "id": "MSHJTE",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_chin",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.06287880339679863,
+              "face": 0.6648790323951457,
+              "hair": 0.046837667965764496,
+              "clothes": 0.08992801161893506
+            },
+            "X": {
+              "body": 0.3413214033982301,
+              "face": 0.7745254550622289,
+              "hair": 0.7266672549932645,
+              "clothes": 0.12338841767555546
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.40741095263281846,
+              "torso_ratio": 0.035297179125888256,
+              "leg_ratio": 0.06287880339679863,
+              "eye_aperture": 0.14429559526534846,
+              "eye_chin": 1.185462469524943,
+              "hair_extent": 0.046837667965764496,
+              "lower_garment": 0.08992570519087048,
+              "upper_garment": 0.08992801161893506,
+              "outer_garment": 0.10116901307130194
+            },
+            "X": {
+              "head_ratio": 1.63208165520619,
+              "torso_ratio": 0.09428929438970743,
+              "leg_ratio": 0.3413214033982301,
+              "eye_aperture": 0.39699013045809595,
+              "eye_chin": 1.152060779666362,
+              "hair_extent": 0.7266672549932645,
+              "lower_garment": 0.07255678267740083,
+              "upper_garment": 0.12338841767555546,
+              "outer_garment": 0.1388119698849999
+            }
+          },
+          "distances": {
+            "Y": 0.21613087884416096,
+            "X": 0.4914756327823197
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.2753447539381587
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_chin",
+          "hair_extent",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment"
+        ],
+        "pooled": 0.34685547978187087,
+        "family": {
+          "Y": 0.24035615531029653,
+          "X": 0.5197964098166451
+        },
+        "deployed_C": 0.34685547978187087
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "MRUX5V",
+      "arms": {
+        "B0": {
+          "id": "MRUX5V",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.9104578150858589
+            },
+            "X": {
+              "body": 0.31421288748751275
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.9104578150858589
+            },
+            "X": {
+              "head_ratio": 0.31421288748751275
+            }
+          },
+          "distances": {
+            "Y": 0.9104578150858589,
+            "X": 0.31421288748751275
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 0.5962449275983461
+        },
+        "B1": {
+          "id": "MRUX5V",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.9104578150858589
+            },
+            "X": {
+              "body": 0.31421288748751275
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.9104578150858589,
+              "neck_level": 0.5471397036099706,
+              "waist_level": 0.4028741425770181,
+              "wrist_level": 0.10853749887186423,
+              "knee_level": 0.01645936316200895
+            },
+            "X": {
+              "head_ratio": 0.31421288748751275,
+              "neck_level": 0.12361187197852212,
+              "waist_level": 0.0313343268149302,
+              "wrist_level": 0.0005847553682099734,
+              "knee_level": 0.04174446054581079
+            }
+          },
+          "distances": {
+            "Y": 0.39709370466134414,
+            "X": 0.10229766043899717
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.29479604422234695
+        },
+        "C": {
+          "id": "MRUX5V",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_chin",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.25753129126378366,
+              "face": 1.0293940890414952,
+              "hair": 1.2069537738123892,
+              "clothes": 0.03348370856010585
+            },
+            "X": {
+              "body": 0.06331748293075812,
+              "face": 0.7420503812504825,
+              "hair": 0.4334488508533604,
+              "clothes": 0.06322370255449226
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.9104578150858589,
+              "torso_ratio": 0.1929039564463538,
+              "leg_ratio": 0.25753129126378366,
+              "eye_aperture": 1.3076308641828587,
+              "eye_chin": 0.7511573139001317,
+              "hair_extent": 1.2069537738123892,
+              "lower_garment": 0.18851071901613897,
+              "upper_garment": 0.02976329649787187,
+              "outer_garment": 0.03348370856010585
+            },
+            "X": {
+              "head_ratio": 0.31421288748751275,
+              "torso_ratio": 0.06331748293075812,
+              "leg_ratio": 0.020911308737647794,
+              "eye_aperture": 0.7663451384594142,
+              "eye_chin": 0.7177556240415508,
+              "hair_extent": 0.4334488508533604,
+              "lower_garment": 0.026028231147867675,
+              "upper_garment": 0.06322370255449226,
+              "outer_garment": 0.0711266653738038
+            }
+          },
+          "distances": {
+            "Y": 0.6318407156694434,
+            "X": 0.3255101043972733
+          },
+          "decision": "abstain",
+          "reason": "insufficient_coherent_votes",
+          "margin": 0.30633061127217015,
+          "votes": {
+            "body": 0.19421380833302554,
+            "face": 0.2873437077910127,
+            "hair": 0.7735049229590288,
+            "clothes": -0.029739993994386413
+          }
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_chin",
+          "hair_extent",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment"
+        ],
+        "pooled": 0.37136190210564335,
+        "family": {
+          "Y": 0.5420436376406104,
+          "X": 0.27515221017626756
+        },
+        "deployed_C": 0.37136190210564335
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "YPH6Z7",
+      "arms": {
+        "B0": {
+          "id": "YPH6Z7",
+          "arm": "B0",
+          "sector": "rear",
+          "common_features": [],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "B1": {
+          "id": "YPH6Z7",
+          "arm": "B1",
+          "sector": "rear",
+          "common_features": [
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {
+              "waist_level": 0.06173661604899998,
+              "wrist_level": 0.052480385549991126,
+              "knee_level": 0.13123155733605943
+            },
+            "X": {
+              "waist_level": 0.4959450854409483,
+              "wrist_level": 0.16160263979006534,
+              "knee_level": 0.0730277336282397
+            }
+          },
+          "distances": {
+            "Y": 0.08181618631168351,
+            "X": 0.24352515295308444
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.16170896664140094
+        },
+        "C": {
+          "id": "YPH6Z7",
+          "arm": "C",
+          "sector": "rear",
+          "common_features": [
+            "leg_ratio",
+            "hair_extent",
+            "lower_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.037806884062743795,
+              "hair": 1.3126147316856234,
+              "clothes": 0.6472439956726405
+            },
+            "X": {
+              "body": 0.31624948406417525,
+              "hair": 0.5391098087265944,
+              "clothes": 0.8097264835409118
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "leg_ratio": 0.037806884062743795,
+              "hair_extent": 1.3126147316856234,
+              "lower_garment": 0.6472439956726405
+            },
+            "X": {
+              "leg_ratio": 0.31624948406417525,
+              "hair_extent": 0.5391098087265944,
+              "lower_garment": 0.8097264835409118
+            }
+          },
+          "distances": {
+            "Y": 0.6658885371403359,
+            "X": 0.5550285921105605
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.11085994502977536
+        }
+      },
+      "residual": {
+        "common_features": [
+          "leg_ratio",
+          "hair_extent",
+          "lower_garment"
+        ],
+        "pooled": 0.610458564625448,
+        "family": {
+          "Y": 0.6658885371403359,
+          "X": 0.5550285921105605
+        },
+        "deployed_C": 0.610458564625448
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "L46BRJ",
+      "arms": {
+        "B0": {
+          "id": "L46BRJ",
+          "arm": "B0",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.1844469117904177
+            },
+            "X": {
+              "body": 0.040223790782953905
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.1844469117904177
+            },
+            "X": {
+              "head_ratio": 0.040223790782953905
+            }
+          },
+          "distances": {
+            "Y": 1.1844469117904177,
+            "X": 0.040223790782953905
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 1.1442231210074638
+        },
+        "B1": {
+          "id": "L46BRJ",
+          "arm": "B1",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "width_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.1844469117904177
+            },
+            "X": {
+              "body": 0.040223790782953905
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.1844469117904177,
+              "width_ratio": 0.19352730102942806,
+              "neck_level": 0.6446036972843221,
+              "waist_level": 0.3502963643105798,
+              "wrist_level": 0.07335620348999669,
+              "knee_level": 0.04784573770234742
+            },
+            "X": {
+              "head_ratio": 0.040223790782953905,
+              "width_ratio": 0.1555073830188658,
+              "neck_level": 0.026147878304170574,
+              "waist_level": 0.08391210508136848,
+              "wrist_level": 0.035766050750077515,
+              "knee_level": 0.010358086005472316
+            }
+          },
+          "distances": {
+            "Y": 0.41567936926784865,
+            "X": 0.05865254899048477
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 0.3570268202773639
+        },
+        "C": {
+          "id": "L46BRJ",
+          "arm": "C",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_aspect",
+            "eye_chin",
+            "hair_extent",
+            "hair_cap",
+            "hair_bulk",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment",
+            "sleeve_width"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.22273562225851817,
+              "face": 0.8157972992565917,
+              "hair": 0.6762704487860661,
+              "clothes": 0.04183875638988911
+            },
+            "X": {
+              "body": 0.0557069777429133,
+              "face": 0.35978985507281147,
+              "hair": 0.6100591848918091,
+              "clothes": 0.07450099522546388
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.1844469117904177,
+              "torso_ratio": 0.010244702015439108,
+              "leg_ratio": 0.22273562225851817,
+              "eye_aperture": 0.3543820582772412,
+              "eye_aspect": 0.9014960633415009,
+              "eye_chin": 0.8157972992565917,
+              "hair_extent": 1.383564107850838,
+              "hair_cap": 0.6762704487860661,
+              "hair_bulk": 0.24317719456840248,
+              "lower_garment": 0.02977008584277543,
+              "upper_garment": 0.04794004021255985,
+              "outer_garment": 0.053932545239129825,
+              "sleeve_width": 0.035737472567218376
+            },
+            "X": {
+              "head_ratio": 0.040223790782953905,
+              "torso_ratio": 0.11934177150015657,
+              "leg_ratio": 0.0557069777429133,
+              "eye_aperture": 0.18690366744620324,
+              "eye_aspect": 0.35978985507281147,
+              "eye_chin": 0.7823956093980108,
+              "hair_extent": 0.6100591848918091,
+              "hair_cap": 0.3614554493178996,
+              "hair_bulk": 0.9416642509659812,
+              "lower_garment": 0.1327124020254959,
+              "upper_garment": 0.014479634155939447,
+              "outer_garment": 0.016289588425431878,
+              "sleeve_width": 1.0327716306521637
+            }
+          },
+          "distances": {
+            "Y": 0.4391605316727663,
+            "X": 0.27501425323324946
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.16414627843951685
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_aspect",
+          "eye_chin",
+          "hair_extent",
+          "hair_cap",
+          "hair_bulk",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment",
+          "sleeve_width"
+        ],
+        "pooled": 0.3278884349208643,
+        "family": {
+          "Y": 0.4584226578466692,
+          "X": 0.3579841394136746
+        },
+        "deployed_C": 0.3278884349208643
+      }
+    },
+    {
+      "dataset": "Manju",
+      "kind": "held_ai",
+      "query": "LFR2RV",
+      "arms": {
+        "B0": {
+          "id": "LFR2RV",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.3186806248719551
+            },
+            "X": {
+              "body": 0.09400992229858351
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.3186806248719551
+            },
+            "X": {
+              "head_ratio": 0.09400992229858351
+            }
+          },
+          "distances": {
+            "Y": 1.3186806248719551,
+            "X": 0.09400992229858351
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 1.2246707025733716
+        },
+        "B1": {
+          "id": "LFR2RV",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.3186806248719551
+            },
+            "X": {
+              "body": 0.09400992229858351
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.3186806248719551,
+              "neck_level": 0.7409464363832182,
+              "waist_level": 0.4551192849678948,
+              "wrist_level": 0.03799029580413264,
+              "knee_level": 0.14130530841768899
+            },
+            "X": {
+              "head_ratio": 0.09400992229858351,
+              "neck_level": 0.07019486079472559,
+              "waist_level": 0.020910815575946505,
+              "wrist_level": 0.07113195843594156,
+              "knee_level": 0.08310148470986925
+            }
+          },
+          "distances": {
+            "Y": 0.538808390088978,
+            "X": 0.06786980836301329
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 0.4709385817259647
+        },
+        "C": {
+          "id": "LFR2RV",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_chin",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.29247085229517866,
+              "face": 0.14880722582754516,
+              "hair": 1.2069537738123892,
+              "clothes": 0.05392757200507747
+            },
+            "X": {
+              "body": 0.02738919734779947,
+              "face": 0.14278419946928922,
+              "hair": 0.4334488508533604,
+              "clothes": 0.016284615191379526
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.3186806248719551,
+              "torso_ratio": 0.10219727616779621,
+              "leg_ratio": 0.29247085229517866,
+              "eye_aperture": 0.2933667341492686,
+              "eye_chin": 0.004247717505821702,
+              "hair_extent": 1.2069537738123892,
+              "lower_garment": 0.10857117999199344,
+              "upper_garment": 0.047935619560068865,
+              "outer_garment": 0.05392757200507747
+            },
+            "X": {
+              "head_ratio": 0.09400992229858351,
+              "torso_ratio": 0.02738919734779947,
+              "leg_ratio": 0.014028252293747195,
+              "eye_aperture": 0.2479189915741758,
+              "eye_chin": 0.03764940736440264,
+              "hair_extent": 0.4334488508533604,
+              "lower_garment": 0.053911307876277875,
+              "upper_garment": 0.014475213503448468,
+              "outer_garment": 0.016284615191379526
+            }
+          },
+          "distances": {
+            "Y": 0.4255398559850476,
+            "X": 0.15497671571545715
+          },
+          "decision": "abstain",
+          "reason": "ambiguous_margin",
+          "margin": 0.2705631402695905
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_chin",
+          "hair_extent",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment"
+        ],
+        "pooled": 0.20605711750367853,
+        "family": {
+          "Y": 0.3809279278177277,
+          "X": 0.10434619536701943
+        },
+        "deployed_C": 0.20605711750367853
+      }
+    },
+    {
+      "dataset": "Willow",
+      "kind": "discovery",
+      "query": "CHTCY4",
+      "arms": {
+        "B0": {
+          "id": "CHTCY4",
+          "arm": "B0",
+          "sector": "rear",
+          "common_features": [],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "B1": {
+          "id": "CHTCY4",
+          "arm": "B1",
+          "sector": "rear",
+          "common_features": [
+            "wrist_level"
+          ],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {
+              "wrist_level": 0.11470547365080834
+            },
+            "X": {
+              "wrist_level": 0.31673669366354334
+            }
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "C": {
+          "id": "CHTCY4",
+          "arm": "C",
+          "sector": "rear",
+          "common_features": [
+            "hair_extent",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "hair": 1.5526850711581213,
+              "clothes": 0.6199759840817144
+            },
+            "X": {
+              "hair": 0.029644287193809998,
+              "clothes": 1.1975593331569951
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "hair_extent": 1.5526850711581213,
+              "outer_garment": 0.6199759840817144
+            },
+            "X": {
+              "hair_extent": 0.029644287193809998,
+              "outer_garment": 1.1975593331569951
+            }
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        }
+      },
+      "residual": {
+        "common_features": [
+          "hair_extent",
+          "outer_garment"
+        ],
+        "pooled": 0.8351440253007552,
+        "family": {
+          "Y": 1.0863305276199178,
+          "X": 0.6136018101754026
+        },
+        "deployed_C": 0.8351440253007552
+      }
+    },
+    {
+      "dataset": "Willow",
+      "kind": "discovery",
+      "query": "9YYFFT",
+      "arms": {
+        "B0": {
+          "id": "9YYFFT",
+          "arm": "B0",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.4462990234784181
+            },
+            "X": {
+              "body": 2.379297930902853
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.4462990234784181
+            },
+            "X": {
+              "head_ratio": 2.379297930902853
+            }
+          },
+          "distances": {
+            "Y": 0.4462990234784181,
+            "X": 2.379297930902853
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 1.9329989074244347
+        },
+        "B1": {
+          "id": "9YYFFT",
+          "arm": "B1",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "width_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.4462990234784181
+            },
+            "X": {
+              "body": 2.379297930902853
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.4462990234784181,
+              "width_ratio": 0.2160440826014487,
+              "neck_level": 0.16849772927111836,
+              "waist_level": 0.011246189951943006,
+              "wrist_level": 0.07895880675802935,
+              "knee_level": 0.02105405586313632
+            },
+            "X": {
+              "head_ratio": 2.379297930902853,
+              "width_ratio": 0.9239231774575674,
+              "neck_level": 1.6558295137420391,
+              "waist_level": 1.3440237820929892,
+              "wrist_level": 0.35248336055632234,
+              "knee_level": 0.43926482023747737
+            }
+          },
+          "distances": {
+            "Y": 0.15701664798734896,
+            "X": 1.1824704308315412
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 1.0254537828441923
+        },
+        "C": {
+          "id": "9YYFFT",
+          "arm": "C",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_aspect",
+            "eye_chin",
+            "hair_extent",
+            "hair_cap",
+            "hair_bulk",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment",
+            "sleeve_width"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 0.10151048868917675,
+              "face": 0.5920276589448239,
+              "hair": 0.5368311887636029,
+              "clothes": 0.2152935283218203
+            },
+            "X": {
+              "body": 0.9933687237422426,
+              "face": 1.5626038706031904,
+              "hair": 1.1162516586591928,
+              "clothes": 0.45893895524046285
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 0.4462990234784181,
+              "torso_ratio": 0.10151048868917675,
+              "leg_ratio": 0.00953545319507254,
+              "eye_aperture": 0.01988754295164248,
+              "eye_aspect": 0.5920276589448239,
+              "eye_chin": 0.7165440658093338,
+              "hair_extent": 0.3526525219396278,
+              "hair_cap": 0.5368311887636029,
+              "hair_bulk": 1.8061713166339521,
+              "lower_garment": 0.3100527177464131,
+              "upper_garment": 0.09167987729004191,
+              "outer_garment": 0.12053433889722756,
+              "sleeve_width": 1.3972452642170623
+            },
+            "X": {
+              "head_ratio": 2.379297930902853,
+              "torso_ratio": 0.8576472760566138,
+              "leg_ratio": 0.9933687237422426,
+              "eye_aperture": 1.5626038706031904,
+              "eye_aspect": 2.438347055878157,
+              "eye_chin": 0.4710233954907231,
+              "hair_extent": 1.934981880291559,
+              "hair_cap": 1.1162516586591928,
+              "hair_bulk": 0.5669990380372125,
+              "lower_garment": 0.6292675750591177,
+              "upper_garment": 0.46082890030287255,
+              "outer_garment": 0.45704901017805316,
+              "sleeve_width": 0.34975191980466036
+            }
+          },
+          "distances": {
+            "Y": 0.36141571617985596,
+            "X": 1.0327908020612722
+          },
+          "decision": "Y",
+          "reason": "accepted",
+          "margin": 0.6713750858814163,
+          "votes": {
+            "body": 0.8918582350530658,
+            "face": 0.9705762116583665,
+            "hair": 0.5794204698955899,
+            "clothes": 0.24364542691864255
+          }
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_aspect",
+          "eye_chin",
+          "hair_extent",
+          "hair_cap",
+          "hair_bulk",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment",
+          "sleeve_width"
+        ],
+        "pooled": 0.6690952656723212,
+        "family": {
+          "Y": 0.5000747275812611,
+          "X": 1.0936475565389576
+        },
+        "deployed_C": 0.5000747275812611
+      }
+    },
+    {
+      "dataset": "Willow",
+      "kind": "discovery",
+      "query": "5LQY5V",
+      "arms": {
+        "B0": {
+          "id": "5LQY5V",
+          "arm": "B0",
+          "sector": "rear",
+          "common_features": [],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "B1": {
+          "id": "5LQY5V",
+          "arm": "B1",
+          "sector": "rear",
+          "common_features": [
+            "wrist_level"
+          ],
+          "group_distances": {
+            "Y": {},
+            "X": {}
+          },
+          "per_feature_distances": {
+            "Y": {
+              "wrist_level": 0.46566280174629976
+            },
+            "X": {
+              "wrist_level": 0.03422063443194808
+            }
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "C": {
+          "id": "5LQY5V",
+          "arm": "C",
+          "sector": "rear",
+          "common_features": [
+            "hair_extent",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "Y": {
+              "hair": 1.0134328817807723,
+              "clothes": 1.189412747730148
+            },
+            "X": {
+              "hair": 0.568896476571159,
+              "clothes": 1.7669960968054288
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "hair_extent": 1.0134328817807723,
+              "outer_garment": 1.189412747730148
+            },
+            "X": {
+              "hair_extent": 0.568896476571159,
+              "outer_garment": 1.7669960968054288
+            }
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        }
+      },
+      "residual": {
+        "common_features": [
+          "hair_extent",
+          "outer_garment"
+        ],
+        "pooled": 0.8502363124362975,
+        "family": {
+          "Y": 1.1014228147554601,
+          "X": 1.167946286688294
+        },
+        "deployed_C": 0.8502363124362975
+      }
+    },
+    {
+      "dataset": "Willow",
+      "kind": "discovery",
+      "query": "5HZF23",
+      "arms": {
+        "B0": {
+          "id": "5HZF23",
+          "arm": "B0",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.931559877402138
+            },
+            "X": {
+              "body": 0.0014390300222966168
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.931559877402138
+            },
+            "X": {
+              "head_ratio": 0.0014390300222966168
+            }
+          },
+          "distances": {
+            "Y": 1.931559877402138,
+            "X": 0.0014390300222966168
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 1.9301208473798415
+        },
+        "B1": {
+          "id": "5HZF23",
+          "arm": "B1",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "width_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.931559877402138
+            },
+            "X": {
+              "body": 0.0014390300222966168
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.931559877402138,
+              "width_ratio": 0.5574205897533702,
+              "neck_level": 1.36827653621161,
+              "waist_level": 1.360100381175854,
+              "wrist_level": 0.5740663597190669,
+              "knee_level": 0.39515152813945864
+            },
+            "X": {
+              "head_ratio": 0.0014390300222966168,
+              "width_ratio": 0.1504585051027485,
+              "neck_level": 0.11905524825931066,
+              "waist_level": 0.027322789034807858,
+              "wrist_level": 0.14262419240471522,
+              "knee_level": 0.06516734796115503
+            }
+          },
+          "distances": {
+            "Y": 1.031095878733583,
+            "X": 0.08434451879750565
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 0.9467513599360775
+        },
+        "C": {
+          "id": "5HZF23",
+          "arm": "C",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "eye_aperture",
+            "eye_aspect",
+            "eye_chin",
+            "hair_extent",
+            "hair_cap",
+            "hair_bulk",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment",
+            "sleeve_width"
+          ],
+          "group_distances": {
+            "Y": {
+              "body": 1.0803833308548314,
+              "face": 1.3298557882832156,
+              "hair": 1.6726627498172442,
+              "clothes": 0.7037631249099039
+            },
+            "X": {
+              "body": 0.017544072586192044,
+              "face": 0.6304013407344291,
+              "hair": 0.4360015992072793,
+              "clothes": 0.12854475814641558
+            }
+          },
+          "per_feature_distances": {
+            "Y": {
+              "head_ratio": 1.931559877402138,
+              "torso_ratio": 1.0803833308548314,
+              "leg_ratio": 1.0013773431333621,
+              "eye_aperture": 1.193043725095231,
+              "eye_aspect": 2.399973374088552,
+              "eye_chin": 1.3298557882832156,
+              "hair_extent": 1.146327759144652,
+              "hair_cap": 1.6726627498172442,
+              "hair_bulk": 2.269418402033001,
+              "lower_garment": 0.7683647963908685,
+              "upper_garment": 0.4552830428909996,
+              "outer_garment": 0.6391614534289394,
+              "sleeve_width": 1.5859731481372634
+            },
+            "X": {
+              "head_ratio": 0.0014390300222966168,
+              "torso_ratio": 0.12122556610904076,
+              "leg_ratio": 0.017544072586192044,
+              "eye_aperture": 0.3496726025563168,
+              "eye_aspect": 0.6304013407344291,
+              "eye_chin": 1.0843351179646048,
+              "hair_extent": 0.4360015992072793,
+              "hair_cap": 0.019579902394448487,
+              "hair_bulk": 1.0302461234362614,
+              "lower_garment": 0.17095549641466226,
+              "upper_garment": 0.08613401987816892,
+              "outer_garment": 0.06157810435365868,
+              "sleeve_width": 0.5384798037248615
+            }
+          },
+          "distances": {
+            "Y": 1.1966662484662987,
+            "X": 0.30312294266857903
+          },
+          "decision": "X",
+          "reason": "accepted",
+          "margin": 0.8935433057977196,
+          "votes": {
+            "body": 1.0628392582686395,
+            "face": 0.6994544475487865,
+            "hair": 1.2366611506099647,
+            "clothes": 0.5752183667634883
+          }
+        }
+      },
+      "residual": {
+        "common_features": [
+          "head_ratio",
+          "torso_ratio",
+          "leg_ratio",
+          "eye_aperture",
+          "eye_aspect",
+          "eye_chin",
+          "hair_extent",
+          "hair_cap",
+          "hair_bulk",
+          "lower_garment",
+          "upper_garment",
+          "outer_garment",
+          "sleeve_width"
+        ],
+        "pooled": 0.7247706704697136,
+        "family": {
+          "Y": 1.3441065223615614,
+          "X": 0.34981482918324774
+        },
+        "deployed_C": 0.34981482918324774
+      }
+    },
+    {
+      "dataset": "Fischl",
+      "kind": "known_same",
+      "query": "Fischl-1",
+      "arms": {
+        "B0": {
+          "id": "Fischl-1",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.0
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "B1": {
+          "id": "Fischl-1",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "neck_level": 0.05747256917117416,
+              "wrist_level": 0.0,
+              "knee_level": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.01436814229279354
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Fischl-1",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "hair_extent"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0,
+              "hair": 0.02676589294315394
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "hair_extent": 0.02676589294315394
+            }
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Fischl",
+      "kind": "known_same",
+      "query": "Fischl-3",
+      "arms": {
+        "B0": {
+          "id": "Fischl-3",
+          "arm": "B0",
+          "sector": "rear",
+          "common_features": [],
+          "group_distances": {
+            "same": {}
+          },
+          "per_feature_distances": {
+            "same": {}
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "B1": {
+          "id": "Fischl-3",
+          "arm": "B1",
+          "sector": "rear",
+          "common_features": [
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {}
+          },
+          "per_feature_distances": {
+            "same": {
+              "waist_level": 0.4696066039864527,
+              "wrist_level": 0.0,
+              "knee_level": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.1565355346621509
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Fischl-3",
+          "arm": "C",
+          "sector": "rear",
+          "common_features": [
+            "leg_ratio",
+            "hair_extent"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.2624882013058577,
+              "hair": 0.13518445581707156
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "leg_ratio": 0.2624882013058577,
+              "hair_extent": 0.13518445581707156
+            }
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Fischl",
+      "kind": "known_same",
+      "query": "Fischl-4",
+      "arms": {
+        "B0": {
+          "id": "Fischl-4",
+          "arm": "B0",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.0
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "B1": {
+          "id": "Fischl-4",
+          "arm": "B1",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "width_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "width_ratio": 0.3279866946872634,
+              "neck_level": 0.05747256917117601,
+              "waist_level": 0.0,
+              "wrist_level": 0.0,
+              "knee_level": 0.09276598062406503
+            }
+          },
+          "distances": {
+            "same": 0.07970420741375074
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Fischl-4",
+          "arm": "C",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "hair_extent",
+            "hair_cap",
+            "hair_bulk",
+            "lower_garment",
+            "upper_garment",
+            "sleeve_width"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0,
+              "hair": 0.1538606416463706,
+              "clothes": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "torso_ratio": 0.0,
+              "leg_ratio": 0.0,
+              "hair_extent": 0.08163626666441696,
+              "hair_cap": 0.39002222234469425,
+              "hair_bulk": 0.1538606416463706,
+              "lower_garment": 0.0,
+              "upper_garment": 0.0,
+              "sleeve_width": 0.21626397675826148
+            }
+          },
+          "distances": {
+            "same": 0.051286880548790194
+          },
+          "decision": "same",
+          "reason": "inside_reference_bound"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Fischl",
+      "kind": "known_same",
+      "query": "Fischl-5",
+      "arms": {
+        "B0": {
+          "id": "Fischl-5",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.0
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "B1": {
+          "id": "Fischl-5",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "neck_level": 0.1708537689320666,
+              "waist_level": 0.11990696915831953,
+              "wrist_level": 0.0,
+              "knee_level": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.05815214761807723
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Fischl-5",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0648516233389305,
+              "hair": 0.08163626666441696,
+              "clothes": 0.2610768521691299
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "torso_ratio": 0.10178385978934094,
+              "leg_ratio": 0.0648516233389305,
+              "hair_extent": 0.08163626666441696,
+              "lower_garment": 0.3237185584117761,
+              "upper_garment": 0.19843514592648376
+            }
+          },
+          "distances": {
+            "same": 0.13585491405749248
+          },
+          "decision": "same",
+          "reason": "inside_reference_bound"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Lumine",
+      "kind": "known_same",
+      "query": "Lumine-1",
+      "arms": {
+        "B0": {
+          "id": "Lumine-1",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.0
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "B1": {
+          "id": "Lumine-1",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "neck_level": 0.1133811997608906,
+              "waist_level": 0.0,
+              "wrist_level": 0.0,
+              "knee_level": 0.031152902211144716
+            }
+          },
+          "distances": {
+            "same": 0.028906820394407062
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Lumine-1",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0,
+              "hair": 0.07326213057718375,
+              "clothes": 0.10194037371681959
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "torso_ratio": 0.12232844846018351,
+              "leg_ratio": 0.0,
+              "hair_extent": 0.07326213057718375,
+              "lower_garment": 0.26346426215346896,
+              "upper_garment": 0.10194037371681959,
+              "outer_garment": 0.0833382211967687
+            }
+          },
+          "distances": {
+            "same": 0.058400834764667786
+          },
+          "decision": "same",
+          "reason": "inside_reference_bound"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Lumine",
+      "kind": "known_same",
+      "query": "Lumine-3",
+      "arms": {
+        "B0": {
+          "id": "Lumine-3",
+          "arm": "B0",
+          "sector": "rear",
+          "common_features": [],
+          "group_distances": {
+            "same": {}
+          },
+          "per_feature_distances": {
+            "same": {}
+          },
+          "distances": {},
+          "decision": "abstain",
+          "reason": "insufficient_observable_features"
+        },
+        "B1": {
+          "id": "Lumine-3",
+          "arm": "B1",
+          "sector": "rear",
+          "common_features": [
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {}
+          },
+          "per_feature_distances": {
+            "same": {
+              "neck_level": 0.1133811997608906,
+              "waist_level": 0.0,
+              "wrist_level": 0.0,
+              "knee_level": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.02834529994022265
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Lumine-3",
+          "arm": "C",
+          "sector": "rear",
+          "common_features": [
+            "torso_ratio",
+            "leg_ratio",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.061164224230091754,
+              "hair": 0.8584848438523289,
+              "clothes": 0.558249864014463
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "torso_ratio": 0.12232844846018351,
+              "leg_ratio": 0.0,
+              "hair_extent": 0.8584848438523289,
+              "lower_garment": 2.177081257086706,
+              "upper_garment": 0.10194037371681959,
+              "outer_garment": 0.558249864014463
+            }
+          },
+          "distances": {
+            "same": 0.4926329773656279
+          },
+          "decision": "same",
+          "reason": "inside_reference_bound"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Lumine",
+      "kind": "known_same",
+      "query": "Lumine-4",
+      "arms": {
+        "B0": {
+          "id": "Lumine-4",
+          "arm": "B0",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.0
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "B1": {
+          "id": "Lumine-4",
+          "arm": "B1",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "width_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "width_ratio": 0.04081561251304877,
+              "neck_level": 0.0,
+              "waist_level": 0.0,
+              "wrist_level": 0.0,
+              "knee_level": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.006802602085508129
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Lumine-4",
+          "arm": "C",
+          "sector": "profile",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "hair_extent",
+            "hair_cap",
+            "hair_bulk",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment",
+            "sleeve_width"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0,
+              "hair": 0.26671848156441835,
+              "clothes": 0.1796515834851648
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "torso_ratio": 0.0,
+              "leg_ratio": 0.0,
+              "hair_extent": 0.00040114331714876294,
+              "hair_cap": 0.26671848156441835,
+              "hair_bulk": 0.98355946873671,
+              "lower_garment": 0.6640390311100013,
+              "upper_garment": 0.0,
+              "outer_garment": 0.0833382211967687,
+              "sleeve_width": 0.2759649457735609
+            }
+          },
+          "distances": {
+            "same": 0.14879002168319438
+          },
+          "decision": "same",
+          "reason": "inside_reference_bound"
+        }
+      },
+      "residual": null
+    },
+    {
+      "dataset": "Lumine",
+      "kind": "known_same",
+      "query": "Lumine-5",
+      "arms": {
+        "B0": {
+          "id": "Lumine-5",
+          "arm": "B0",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.0
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "B1": {
+          "id": "Lumine-5",
+          "arm": "B1",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "neck_level",
+            "waist_level",
+            "wrist_level",
+            "knee_level"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "neck_level": 0.1133811997608906,
+              "waist_level": 0.0,
+              "wrist_level": 0.0,
+              "knee_level": 0.0
+            }
+          },
+          "distances": {
+            "same": 0.022676239952178122
+          },
+          "decision": "same",
+          "reason": "absolute_distance"
+        },
+        "C": {
+          "id": "Lumine-5",
+          "arm": "C",
+          "sector": "oblique",
+          "common_features": [
+            "head_ratio",
+            "torso_ratio",
+            "leg_ratio",
+            "hair_extent",
+            "lower_garment",
+            "upper_garment",
+            "outer_garment"
+          ],
+          "group_distances": {
+            "same": {
+              "body": 0.0,
+              "hair": 0.07326213057718375,
+              "clothes": 0.10194037371681959
+            }
+          },
+          "per_feature_distances": {
+            "same": {
+              "head_ratio": 0.0,
+              "torso_ratio": 0.12232844846018351,
+              "leg_ratio": 0.0,
+              "hair_extent": 0.07326213057718375,
+              "lower_garment": 0.26346426215346896,
+              "upper_garment": 0.10194037371681959,
+              "outer_garment": 0.0833382211967687
+            }
+          },
+          "distances": {
+            "same": 0.058400834764667786
+          },
+          "decision": "same",
+          "reason": "inside_reference_bound"
+        }
+      },
+      "residual": null
+    }
+  ],
+  "seconds": 0.006996992000495084
+}

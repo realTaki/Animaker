@@ -514,6 +514,19 @@
             "zh": "真实眼罩：理想对应点使正面深度误差 14.68→0.49 mm；掠射仍不明确。"
           },
           "link": "researches/Q2/e4/experiment.ipynb"
+        },
+        {
+          "id": "e5",
+          "title": {
+            "en": "RGB track qualification",
+            "zh": "图像特征资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Barbara: 5 tracks, 2 families; 6/3 needed. No fit or held scoring.",
+            "zh": "Barbara：5条轨迹、2类特征，低于6/3门槛。未拟合或留出评分。"
+          },
+          "link": "researches/Q2/e5/experiment.ipynb"
         }
       ]
     },
@@ -675,9 +688,23 @@
         "en": "Identify internally consistent reference clusters instead of averaging incompatible visual styles.",
         "zh": "识别内部一致的参考图簇，而非混合不兼容视觉风格。"
       },
-      "status": "planned",
+      "status": "active",
       "link": "researches/Q6/README.md",
-      "experiments": []
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Reference-family assignment",
+            "zh": "参考风格簇选择"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "4/7; held Manju semantic groups 1/8 correct vs ratio 6/8.",
+            "zh": "4/7；留出Manju语义分组正确1/8，比例基线6/8。"
+          },
+          "link": "researches/Q6/e1/experiment.ipynb"
+        }
+      ]
     },
     {
       "id": "Q7",
