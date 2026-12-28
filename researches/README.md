@@ -14,7 +14,7 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 | [Q4](Q4/README.md) | End-to-end quality, editability, and efficiency on independent character concepts | Planned |
 | [Q5](Q5/README.md) | Local semantic detail consistency, chirality, part count, and occlusion | `e1` archived synthetic note; [e2 opposite-view mirror check](Q5/e2/README.md) (eleven real AI sheets; positive, one blind spot); [e3 single/two anchor identity](Q5/e3/experiment.ipynb) (3/4, floor effect); [e4 temporal consistency](Q5/e4/experiment.ipynb) (negative actual Willow case) |
 | [Q6](Q6/README.md) | Coherent style drift and selecting consistent reference clusters | Identified on real references; controlled evaluation planned |
-| [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | [e1 nine-revision retrospective](Q7/e1/README.md) (uncontrolled); [e2 agent-tuned vs. outline-read head numbers](Q7/e2/README.md) (one-agent pilot; tool closer on given views, not at an unseen angle); three-arm comparison planned |
+| [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | [e1 nine-revision retrospective](Q7/e1/experiment.ipynb) (uncontrolled mask re-score archive); [e2 agent-tuned vs. outline-read head numbers](Q7/e2/experiment.ipynb) (one-agent pilot; tool closer on given views, not at an unseen angle; exported mesh checked on two real heads); three-arm comparison planned |
 | [Q8](Q8/README.md) | Resource-efficient learned 3D generation and editable latent prediction | Planned / literature comparison |
 
 ## Status legend

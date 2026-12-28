@@ -2,7 +2,7 @@
 
 **Status:** planned.
 
-**Observed problem.** AI sheets rarely draw one 3D eye: the profile eye is a different drawing from the front eye. The [nine-revision Willow build](../../Q7/e1/README.md) redraws eyes and mouth on the face texture as the head turns, which matched the sheet's front, oblique and side drawings closely but cannot be exported as a plain GLB. The repository's Willow uses fixed sclera, iris and lid geometry, which exports and blinks normally.
+**Observed problem.** AI sheets rarely draw one 3D eye: the profile eye is a different drawing from the front eye. The [nine-revision Willow build](../../Q7/e1/experiment.ipynb) redraws eyes and mouth on the face texture as the head turns, which matched the sheet's front, oblique and side drawings closely but cannot be exported as a plain GLB. The repository's Willow uses fixed sclera, iris and lid geometry, which exports and blinks normally.
 
 **Question.** How much likeness does fixed geometry give up, and can a few yaw-driven morph targets recover it while staying portable?
 

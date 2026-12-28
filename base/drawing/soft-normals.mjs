@@ -13,20 +13,27 @@ export function softNormals(positions, normals, {center, radii, mask = () => 1})
     return unit(normals[i].map((v, a) => v * (1 - k) + e[a] * k));
   });
 }
-/** Bakes the usual "face shadow map": one number per vertex for a light circling
- * at head height from the front (0) to the back (1) on the +x side. The vertex
- * is lit while the light's position is below its number. Mirror x for the other
- * side. Because it is one number, a shadow edge can only sweep once.
+/** Bakes a "face shadow map" for a light circling at head height from the front
+ * (0) to the back (1) on the +x side. Each vertex gets [on, off]: it is lit
+ * while on <= light <= off, and never when on equals off. Mirror x for the other
+ * side. Points that face forward start lit, so `on` is 0 and the usual
+ * one-number map is just `off`; side and back points need both numbers.
+ * `bias` is the brightness needed to count as lit. It cannot be negative,
+ * because a point could then be lit during two separate stretches.
  */
-export function shadowThresholds(normals, {bias = 0, steps = 90} = {}) {
+export function shadowIntervals(normals, {bias = 0} = {}) {
+  if (!(bias >= 0 && bias < 1)) throw Error('bias must be at least 0 and below 1');
   return normals.map(n => {
-    let last = 0;
-    for (let i = 0; i <= steps; i++) {
-      const a = Math.PI * i / steps;
-      if (n[0] * Math.sin(a) + n[2] * Math.cos(a) <= bias) break;
-      last = (i + 1) / (steps + 1);
+    if (!n.every(Number.isFinite)) throw Error('Invalid normal');
+    // n . light = level * cos(angle - facing), so the lit stretch is centred on `facing`.
+    const level = Math.hypot(n[0], n[2]);
+    if (level <= Math.max(bias, 1e-9)) return [0, 0];
+    const facing = Math.atan2(n[0], n[2]), half = Math.acos(bias / level);
+    for (const turn of [0, 2 * Math.PI]) {
+      const on = Math.max(0, facing + turn - half) / Math.PI, off = Math.min(Math.PI, facing + turn + half) / Math.PI;
+      if (off - on > 1e-9) return [on, off];
     }
-    return last;
+    return [0, 0];
   });
 }
 /** Number of separate lit and shaded patches; 2 is a clean light/shadow split. */

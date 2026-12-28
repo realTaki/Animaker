@@ -2,7 +2,7 @@
 
 **Status:** planned.
 
-**Observed problem.** In the [nine-revision Willow build](../../Q7/e1/README.md) the fringe was painted on one puffy shell and cut out along the drawing. It worked from the front and moved cheaply. From the side the shell's thickness stood in front of the brow, and its lower edge read as the rim of a helmet. Raising the edge for side views reduced this but never showed the brow, in any revision.
+**Observed problem.** In the [nine-revision Willow build](../../Q7/e1/experiment.ipynb) the fringe was painted on one puffy shell and cut out along the drawing. It worked from the front and moved cheaply. From the side the shell's thickness stood in front of the brow, and its lower edge read as the rim of a helmet. Raising the edge for side views reduced this but never showed the brow, in any revision.
 
 **Question.** At similar cost, which fringe keeps the front drawing *and* shows forehead and brow between the locks in profile?
 

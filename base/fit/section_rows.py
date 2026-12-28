@@ -12,6 +12,9 @@ things that stick out of the section must be skipped by height. A nose must be
 skipped too: it is a narrow ridge on the centre line, and folding it into f
 would push the whole face forward. It comes back as `ridge`, rows of (y, extra).
 """
+import json
+import struct
+
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
@@ -125,12 +128,21 @@ def squareness(rows, oblique, yaw, ridge=None, choices=np.arange(.6, 1.21, .02))
 def loft(rows, p=.82, levels=40, around=48, ridge=None, ridge_width=.12):
     """Closed quad/triangle mesh: vertices (x, y, z) and faces, outward for y up.
 
+    An end row of zero size (w = 0 and f = b, such as the crown) becomes one
+    shared point. An end that is only a line, or a point or line in the middle,
+    has no solid shape and is refused.
     Image rows grow downwards, so negate y before lofting pixels. The ridge
     fades out over `ridge_width` half widths from the centre line.
     """
+    if levels < 3 or around < 3 or not p > 0:
+        raise ValueError('need at least 3 levels, 3 points around and p > 0')
     ys = np.asarray(rows, float)[:, 0]
     y = np.linspace(ys.min(), ys.max(), levels)
     w, f, b = sample(rows, y)
+    small = 1e-6 * max(w.max(), (f - b).max(), 1e-300)
+    flat_w, flat_z = w <= small, f - b <= small
+    if (flat_w | flat_z)[1:-1].any() or (flat_w != flat_z).any():
+        raise ValueError('a section has no area; only an end may shrink, and then to a point')
     angle = np.arange(around) / around * 2 * np.pi
     x, z = section(w, f, b, p, angle)
     z += ridge_at(ridge, y)[:, None] * np.exp(-(x / np.maximum(w * ridge_width, 1e-9)[:, None]) ** 2) * (np.cos(angle) > 0)
@@ -141,6 +153,38 @@ def loft(rows, p=.82, levels=40, around=48, ridge=None, ridge_width=.12):
              for i in range(levels - 1) for a, b in zip(j, k)]
     lo, hi = len(ring), len(ring) + 1
     top = (levels - 1) * around
+    ends = np.array([ring[:around].mean(0), ring[top:].mean(0)])
     faces += [[lo, b, a] for a, b in zip(j, k)] + [[hi, top + a, top + b] for a, b in zip(j, k)]
-    ends = [ring[:around].mean(0), ring[top:].mean(0)]
-    return np.vstack([ring, ends]), [[int(v) for v in f] for f in faces]
+    # A ring of zero size is one place: send its indices to the end point and drop what collapses.
+    index = np.arange(len(ring) + 2)
+    for flat, first, end in ((flat_w[0], 0, lo), (flat_w[-1], top, hi)):
+        if flat:
+            index[first:first + around] = end
+            ends[end - lo] = [0, y[0 if end == lo else -1], (f + b)[0 if end == lo else -1] / 2]
+    faces = [list(dict.fromkeys(int(index[v]) for v in face)) for face in faces]
+    faces = [face for face in faces if len(face) > 2]
+    vertices = np.vstack([ring, ends])
+    used = np.unique(np.concatenate(faces))
+    place = np.zeros(len(vertices), int)
+    place[used] = np.arange(len(used))
+    return vertices[used], [[int(place[v]) for v in face] for face in faces]
+
+
+def triangles(faces):
+    return np.array([[f[0], f[i], f[i + 1]] for f in faces for i in range(1, len(f) - 1)])
+
+
+def write_glb(path, vertices, faces, name='mesh'):
+    """Smallest useful GLB: one mesh with float32 positions and uint32 triangles."""
+    v, t = np.asarray(vertices, '<f4'), triangles(faces).astype('<u4')
+    doc = {'asset': {'version': '2.0'}, 'scene': 0, 'scenes': [{'nodes': [0]}], 'nodes': [{'mesh': 0, 'name': name}],
+           'meshes': [{'primitives': [{'attributes': {'POSITION': 0}, 'indices': 1}]}],
+           'buffers': [{'byteLength': v.nbytes + t.nbytes}],
+           'bufferViews': [{'buffer': 0, 'byteLength': v.nbytes, 'target': 34962}, {'buffer': 0, 'byteOffset': v.nbytes, 'byteLength': t.nbytes, 'target': 34963}],
+           'accessors': [{'bufferView': 0, 'componentType': 5126, 'count': len(v), 'type': 'VEC3', 'min': v.min(0).tolist(), 'max': v.max(0).tolist()},
+                         {'bufferView': 1, 'componentType': 5125, 'count': t.size, 'type': 'SCALAR'}]}
+    text = json.dumps(doc).encode()
+    text += b' ' * (-len(text) % 4)
+    chunks = struct.pack('<I4s', len(text), b'JSON') + text + struct.pack('<I4s', v.nbytes + t.nbytes, b'BIN\0') + v.tobytes() + t.tobytes()
+    with open(path, 'wb') as out:
+        out.write(struct.pack('<4sII', b'glTF', 2, 12 + len(chunks)) + chunks)

@@ -26,8 +26,8 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 
 ## Head
 
-- Describe it with rows of three numbers (half width, front, back) and let [`rows_from_views`](../../../base/fit/section_rows.py) read them from the front and side outlines. This was two to three times closer than an agent's hand tuning on those views, but not at an unseen angle. **[measured, [Q7/e2](../../../researches/Q7/e2/README.md)]**
-- Skip the ears, keep the nose as a narrow ridge, and set the squareness from one 45° outline. **[measured, Q7/e2]**
+- Describe it with rows of three numbers (half width, front, back) and let [`rows_from_views`](../../../base/fit/section_rows.py) read them from the front and side outlines. This was about twice as close as an agent's hand tuning on those views, but no better at an unseen angle. **[measured, [Q7/e2](../../../researches/Q7/e2/experiment.ipynb)]**
+- Skip the ears, keep the nose as a narrow ridge, and set the squareness from one 45° outline. On three heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two real character heads. On the real heads about 0.7% of height remained, or 0.5 to 0.6% with the ear rows left out. **[measured, Q7/e2]**
 - These rows give a base form. Cut eye and mouth openings afterwards, following [topology and deformation](topology-and-deformation.md).
 
 ## Eyes, mouth and ears
@@ -41,9 +41,9 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 
 ## Hair
 
-- Follow the [piece-first hair guide](topology-and-deformation.md#hair-and-layered-strips): roughly a dozen to twenty broad pieces, each with thickness, one tapered tip and a root buried in the scalp or liner. **[general]**
+- Follow the [piece-first hair guide](topology-and-deformation.md#hair-and-layered-strips): broad separate pieces, each with thickness, one tapered tip and a root buried in the scalp or liner. A dozen to twenty is a common start, not a target; the drawing and the checks decide the count. **[general]**
 - Do not make long hair from one large sheet. We did, over 26 guide chains, and a reviewer rejected it. The comparison is planned as [Q3/e8](../../../researches/Q3/e8/README.md). **[seen]**
-- [`layoutLocks`](../../../base/neutral-study/hair-layout.mjs) places the first draft, and [`taperedLockData`](../../../base/neutral-study/tapered-lock.md) makes each solid. The sample's 22 locks cover the back of the scalp. **[measured]** It only spaces roots evenly, so use it for blocking out: replace its curves with ones traced from the drawing, vary widths and lengths, then run the [crossing gate](../../../base/qa/triangle-crossings.md), because neighbouring locks can touch.
+- [`layoutLocks`](../../../base/neutral-study/hair-layout.mjs) places the first draft, and [`taperedLockData`](../../../base/neutral-study/tapered-lock.md) makes each solid. **It is for blocking out, not a hairstyle and not a default.** Its 22-lock sample exports as clean closed solids and hides the back of the scalp from six cameras, but 77 of its 231 lock pairs cut through each other. **[measured]** Replace the curves with ones traced from the drawing, vary widths and lengths, separate the crossing pairs with the [crossing gate](../../../base/qa/triangle-crossings.md), and compare at angles you did not model from.
 - Shift outer locks half a step so they cover the gaps below. Mix wide, middle and thin locks; equal widths look like a comb. **[general]**
 
 ## Body, joints and hands
@@ -62,9 +62,13 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 ## Cartoon shading and ink
 
 - A two-tone shader turns small bumps into stains. [`softNormals`](../../../base/drawing/soft-normals.mjs) lights the face as if it were a smooth egg and leaves the shape alone. On a bumpy test face the worst case fell from four light and shadow patches to two. **[measured]** Keep the real normals on ears and neck.
-- For full control, bake a face shadow map: one number per point for the light angle at which it turns dark. `shadowThresholds` makes a first version to paint over. **[general]**
-- Outlines made from an enlarged copy tear at hard edges and colour seams. [`outlineShell`](../../../base/drawing/outline-shell.mjs) moves all copies of a corner together, so the gap is zero. **[measured]**
+- For full control, bake a face shadow map: the light angles at which each point turns bright and dark. `shadowIntervals` makes a first version to paint over. Points facing forward need only the second number. **[general]**
+- Outlines made from an enlarged copy tear at hard edges and colour seams. [`outlineShell`](../../../base/drawing/outline-shell.mjs) moves all copies of a corner together, even when they ask for different widths, so the gap is zero. **[measured]**
 - Draw the outer line thicker than inner lines, thin it towards lock tips, and tie its width to screen size with limits. **[general]**
+
+## Check the exported file
+
+Check the file you hand over, not only the numbers in memory. [`mesh_report.py`](../../../base/qa/mesh_report.py) reads a GLB back and counts holes, zero-size triangles, folds, wrongly turned faces and self crossings: `python base/qa/mesh_report.py MODEL.glb --check`. Open sheets such as an eye lid fail `--check` on purpose; read the counts instead.
 
 ## Order of work
 

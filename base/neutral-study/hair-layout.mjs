@@ -1,4 +1,5 @@
-/** Lays out a hairstyle as separate tapered locks in layers.
+/** Blocks out separate tapered locks in layers. A starting point, not a hairstyle:
+ * roots are evenly spaced and neighbouring locks may cut through each other.
  *
  * Every lock is its own closed solid with thickness, a buried root and a single
  * pointed tip; this file only decides where they go. The solid itself comes

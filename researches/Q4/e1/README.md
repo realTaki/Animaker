@@ -2,7 +2,7 @@
 
 **Status:** planned.
 
-**Observed problem.** In the [nine-revision Willow build](../../Q7/e1/README.md), the revision with the best rest-pose contour score was rejected as soon as the head tilted: the jaw line broke under the ear, the neck looked like a peg, and the profile mouth became a notch. The four-view overlays could not show any of it.
+**Observed problem.** In the [nine-revision Willow build](../../Q7/e1/experiment.ipynb), the revision with the best rest-pose contour score was rejected as soon as the head tilted: the jaw line broke under the ear, the neck looked like a peg, and the profile mouth became a notch. The four-view overlays could not show any of it.
 
 **Question.** How small a set of posed close-ups catches the failures a reviewer sees in the finished animation?
 

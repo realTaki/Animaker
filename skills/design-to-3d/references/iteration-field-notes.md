@@ -1,6 +1,6 @@
 # Field notes: working from one AI sheet with a non-expert
 
-Lessons from a nine-revision agent build of an animated Willow ([measured retrospective](../../../researches/Q7/e1/README.md)). Except where a measurement is linked, these are experience from one character, not tested rules.
+Lessons from a nine-revision agent build of an animated Willow ([measured retrospective](../../../researches/Q7/e1/experiment.ipynb)). Except where a measurement is linked, these are experience from one character, not tested rules.
 
 ## Before modeling
 
@@ -32,7 +32,7 @@ Lessons from a nine-revision agent build of an animated Willow ([measured retros
 | Neck | Fixed cylinder broke when the head moved | Lower end follows the shoulders, upper end starts inside the jaw, blended between |
 | Eyes in motion | Correct calm eyes looked sleepy in the film | Treat the sheet's eye as the calm pose; arch the upper lid for energy and lower the inner corners for anger |
 | Hair ink | Many short, thick inner lines read as scratches | Heavy continuous outline, few long thin inner lines, nearly one flat colour |
-| Long hair | Even strands looked like wires, so we merged them into one large sheet, which then read as a slab | Not solved in these nine revisions. Do not copy the sheet; use roughly a dozen to twenty separate, layered locks with thickness, tapered tips and buried roots |
+| Long hair | Even strands looked like wires, so we merged them into one large sheet, which then read as a slab | Not solved in these nine revisions. Do not copy the sheet; use separate, layered locks with thickness, tapered tips and buried roots |
 | Knees | Single joint looked folded | A short arc through the knee |
 | Cloth and hair in dance | Passed in front of the body and tangled | Keep hair below the shoulders and coat below the waist behind the body plane |
 

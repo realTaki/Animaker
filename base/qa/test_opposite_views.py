@@ -7,7 +7,7 @@ from PIL import Image, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from opposite_views import check, crop_panel
-from sheet_overlay import compare
+from sheet_overlay import compare, slide
 
 
 def figure(hook=1, nose=1, width=1.0):
@@ -49,8 +49,29 @@ class SheetOverlay(unittest.TestCase):
     def test_width_error_is_not_scaled_away(self):
         board, n = compare(figure(), figure(width=1.25), height=300, width=360)
         self.assertLess(n['outline_iou'], .9)
-        self.assertEqual(board.size, (4 * 360, 320))
+        self.assertEqual((board.width % 4, board.height), (0, 320))
+        self.assertGreater(board.width, 4 * 360)
         self.assertTrue((np.asarray(board) == (225, 0, 40)).all(axis=2).any())
+
+    def test_nothing_wraps_around_the_canvas(self):
+        a = np.zeros((2, 6), bool)
+        a[:, 4:] = True
+        self.assertEqual(slide(a, 1)[0].tolist(), [False] * 5 + [True])
+        self.assertEqual(slide(a, -5)[0].tolist(), [True] + [False] * 5)
+        self.assertTrue((slide(a, 0) == a).all())
+
+    def test_score_does_not_depend_on_canvas_width(self):
+        # A long sleeve on one side only: aligning the bodies pushes it past the edge of a tight canvas.
+        def body(sleeve):
+            im = Image.new('RGB', (420, 340), (250, 245, 235))
+            d = ImageDraw.Draw(im)
+            d.rectangle((150, 20, 270, 320), fill=(90, 90, 120))
+            if sleeve:
+                d.rectangle((270, 60, 330, 110), fill=(90, 90, 120))
+            return im
+        tight, wide = (compare(body(True), body(False), height=300, width=w)[1] for w in (190, 400))
+        self.assertEqual(tight, wide)
+        self.assertGreater(abs(tight['reference_shift_px']), 20)
 
 
 if __name__ == '__main__':

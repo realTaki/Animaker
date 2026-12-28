@@ -1,4 +1,5 @@
 import sys
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
@@ -6,7 +7,10 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fit'))
-from section_rows import extents, loft, rows_from_views, squareness
+from section_rows import extents, loft, rows_from_views, squareness, triangles, write_glb
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from mesh_report import is_clean, mesh_report, read_glb
 
 ROWS = np.array([[0, 5, 5, -5], [40, 60, 55, -70], [90, 70, 68, -80], [140, 55, 66, -60], [170, 25, 50, -35], [200, 24, 10, -40]], float)
 RIDGE = np.array([[100, 0], [115, 14], [130, 0]], float)
@@ -50,6 +54,33 @@ class SectionRows(unittest.TestCase):
         self.assertGreater(volume, 0)
         plain, _ = loft(rows)
         self.assertGreater((v[:, 2] - plain[:, 2]).max(), 10)
+
+    def exported(self, *args, **kw):
+        """Report on the mesh as read back from a GLB file."""
+        with tempfile.TemporaryDirectory() as d:
+            write_glb(Path(d) / 'head.glb', *loft(*args, **kw))
+            return mesh_report(*read_glb(Path(d) / 'head.glb')['mesh/0'])
+
+    def test_exported_heads_are_clean_solids(self):
+        up = ROWS * [-1, 1, 1, 1]
+        crown = np.vstack([up, [2, 0, 0, 0]])
+        both = np.vstack([crown, [-215, 0, -15, -15]])
+        for name, rows, points in (('open crown', up, 2), ('pointed crown', crown, 2), ('pointed both ends', both, 2)):
+            for p in (.6, .82, 1, 1.2):
+                r = self.exported(rows * [.001] * 4, p, ridge=RIDGE * [-.001, .001])
+                self.assertTrue(is_clean(r), (name, p, r))
+        one, _ = loft(crown)
+        self.assertEqual(int((one[:, 1] == 2).sum()), 1)
+
+    def test_report_sees_a_collapsed_ring(self):
+        v, faces = loft(ROWS * [-1, 1, 1, 1])
+        v[v[:, 1] == v[:, 1].max()] = [0, 1, 0]
+        self.assertGreater(mesh_report(v, triangles(faces))['zeroArea'], 0)
+
+    def test_line_ends_and_pinched_middles_are_rejected(self):
+        for rows in ([[0, 0, 5, -5], [1, 5, 5, -5]], [[0, 5, 0, 0], [1, 5, 5, -5]], [[0, 5, 5, -5], [1, 0, 0, 0], [2, 5, 5, -5]]):
+            with self.assertRaises(ValueError):
+                loft(rows, levels=41)
 
     def test_bad_rows_are_rejected(self):
         with self.assertRaises(ValueError):

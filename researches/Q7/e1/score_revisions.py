@@ -18,6 +18,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / 'base' / 'qa'))
 from opposite_views import crown_part, foreground  # noqa: E402
+from sheet_overlay import slide  # noqa: E402
 
 SHEET = 'scratch/willow/inputs/views/body/full-body-four-view.png'
 BOXES = {'front': (.02, .265), 'oblique': (.27, .51), 'side': (.51, .69), 'back': (.73, 1.0)}
@@ -48,7 +49,10 @@ def canvas(mask):
 
 
 def align(ref, model):
-    return np.roll(model, max(range(-60, 61), key=lambda s: (np.roll(model, s, 1) & ref).sum()), 1)
+    moved = slide(model, max(range(-60, 61), key=lambda s: (slide(model, s) & ref).sum()))
+    if moved.sum() != model.sum():
+        raise ValueError('figure left the canvas while aligning; use a wider canvas')
+    return moved
 
 
 def score(ref, model):

@@ -51,12 +51,29 @@ def fit(rgb, height, width):
     return im, np.asarray(m)
 
 
+def slide(a, shift):
+    """Move an image sideways. What leaves one edge is dropped; it never comes back on the other."""
+    out = np.zeros_like(a)
+    if shift > 0:
+        out[:, shift:] = a[:, :-shift]
+    elif shift < 0:
+        out[:, :shift] = a[:, -shift:]
+    else:
+        out[:] = a
+    return out
+
+
 def compare(reference, render, height=900, width=800):
     """Return the four-image board and the numbers. Inputs are RGB images."""
     (a, ma), (b, mb) = fit(reference, height, width), fit(render, height, width)
     # One horizontal shift only: scale and foot line stay fixed, so proportion errors remain visible.
-    shift = max(range(-width // 8, width // 8 + 1), key=lambda s: int((np.roll(ma, s, 1) & mb).sum()))
-    ma, lines = np.roll(ma, shift, 1), np.roll(ink(a), shift, 1)
+    # Search up to half the wider figure, with a margin that large, so no part can leave the canvas.
+    margin = int(max(m.any(0).sum() for m in (ma, mb))) // 2
+    wide = ((0, 0), (margin, margin))
+    ma, mb, lines = np.pad(ma, wide), np.pad(mb, wide), np.pad(ink(a), wide)
+    a, b = (Image.fromarray(np.pad(np.asarray(im), (*wide, (0, 0)), mode='edge')) for im in (a, b))
+    shift = max(range(-margin, margin + 1), key=lambda s: int((slide(ma, s) & mb).sum()))
+    ma, lines = slide(ma, shift), slide(lines, shift)
     over = np.array(b)
     over[lines & ndi.binary_dilation(ma, iterations=2)] = (225, 0, 40)
     diff = np.full(over.shape, 255, np.uint8)
