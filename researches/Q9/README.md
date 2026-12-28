@@ -13,7 +13,7 @@
 
 - [e5](e5/experiment.ipynb): actual rig roundtrip rejected both Blender 4.3.2 (compatibility export) and 5.2.6 LTS (pristine export). Actual Head scale 1.12→1.00, 30/34 zero rest mappings, mapped Walk max 19.386 mm; resource/presence checks alone insufficient.
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
-- [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
+- [e7](e7/experiment.ipynb): actual same fixed low native Pilot hair 55,456→32,272 triangles, painted ribbons30,912→7,728. Equal 1024² atlas: B practical repack+resampling improves occupancy/mip risk but held albedo worsens (.499365→.525730), rejected; C same-layout local color transfer passes narrowly (.441579) relative to B. Absolute gain vs A .058/255, art essentially unchanged; native binding/motion exact, no relevant normal map to transfer.
 - [e8](e8/experiment.ipynb): six actual native edits across 12 reopened scenes exactly match; original SIGINT lifecycle misses the latency gate (17.62 s), separately locked terminate/wait repeat 2.745 s vs repeated CLI 10.379 s, batch 2.014 s. Warm edit 12.52 ms.
 - [e9 — Connected palm and digit starting cages](e9/experiment.ipynb): actual equal-budget Pilot hand, 4/8 and visual reject; joint-band edge p95 42.35→29.93°, but source deviation and new palm/thumb contacts fail. Other connected body/foot methods remain open (G1).
 - [e10 — Layered hair and garment dynamics](e10/experiment.ipynb): actual Willow motion, rest-relative local contact projection reduces excess by 75.04%, but a repeated new head pair makes 11/12 reject. Actual soft attachment transition and secondary motion need joint evaluation (G4).

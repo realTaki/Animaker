@@ -12,7 +12,7 @@
 - [e4](e4/experiment.ipynb): actual Fischl eyepatch depth identifiability (mixed; oracle tracks improve front depth, extreme grazing remains ambiguous).
 - [e5](e5/experiment.ipynb): actual Barbara RGB-only track qualification (negative: 5 tracks, 2 families; 6/3 required; no fit or held geometry).
 - [e6](e6/experiment.ipynb): actual face-family topology and native morph contracts (two VRoid variants share all nine index buffers; Godette provides an independent low-poly contrast; three related HJT eye modules share a 98-triangle orbital transition band).
-- [e7](e7/README.md): painted view-dependent features vs. fixed 3D features (planned).
+- [e7](e7/experiment.ipynb): actual fixed eye vs projected paint and viewer-driven yaw morph on Willow (3/5 reject). Held union error A/B/C 15.379/2.702/11.755 px; B retains ghosting, C plain GLB equals A and the driven closed blink introduces 63 strict pairs.
 - [e8](e8/experiment.ipynb): actual GNM human-head prior (CPU mesh evaluation 6.6 ms; all absolute held gates fail even with broader coefficients; matched CPU/CUDA full fit worsens manual alignment; CUDA 2.38–2.54× faster; actual Pilot ROI correction 64.98→17.32 px, still realistic; HRNet anime landmark alternative passes 3+6 observed views; manual/HRNet shaped fits still visibly fail both human prior and native test).
 - [e9](e9/experiment.ipynb): actual normal-to-depth integration (true split normals 5/5; one generated front 6/6; three generated views 10/10, held depth MAE 16.23→9.22 mm under exact camera/mask/semantic support; visible point estimates retain layer seams, not a complete mesh).
 - [e10](e10/experiment.ipynb): smooth contour-defined base plus bounded local normal relief (actual HJT 4/5 and native Manju 3/5 primary gates; both rejected).

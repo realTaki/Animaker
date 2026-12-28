@@ -1,0 +1,206 @@
+{
+  "experiment": "Q2/e7 \u2014 actual Willow near-eye fixed geometry vs projected paint vs yaw-driven morph",
+  "scope": "One prospective bounded near-eye comparison on the exact current canonical rigged native Willow. Earlier Q7/e1 archived screenshots/outlines only, no original painted renderer to replay. This is a new representative semantic paint method, not a reproduction. The newer independent bare head WIP has no authentic native blink; the canonical rigged Willow is selected for matched original playback. Other eye and mouth stay physically unchanged. Existing source video and camera anchors are historical; held images are withheld only from this procedure, NOT pristine source generalization or calibrated truth.",
+  "canonicalCommit": "e9e627c3342a5b247ff8b6d45dda78515f7ddc8e",
+  "sourceVideoSha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+  "nativeGlbSha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "physicalSource": "tasks/willow original current dist/willow/willow-wardrobe.glb; all 13 original native actions including Natural blink; external exact asset only",
+  "priorEvidence": [
+    "researches/Q7/e1/experiment.ipynb (nine historical outline masks, no actual renderer)",
+    "researches/Q10/e1/experiment.ipynb (true fixed unlit pigment portability, not view-driven)",
+    "tasks/willow/studies/semantic-face-patch (actual newer static physical eye/lip/ear WIP, no native blink)"
+  ],
+  "trueSourceCamera": {
+    "units": "meters / actual 280 \u00d7 350, ortho height .414, center (0,1.615,0), +Y up, +Z front",
+    "fixedTrainingAnchors": [
+      {
+        "frame": 0,
+        "yaw": 0.0,
+        "shiftX": 0.0,
+        "roi": [
+          161,
+          160,
+          229,
+          205
+        ]
+      },
+      {
+        "frame": 50,
+        "yaw": 51.67052115425805,
+        "shiftX": 1.1694318060330091,
+        "roi": [
+          87,
+          158,
+          146,
+          205
+        ]
+      },
+      {
+        "frame": 80,
+        "yaw": 95.85609787537707,
+        "shiftX": -0.4502390914602327,
+        "roi": [
+          47,
+          159,
+          81,
+          206
+        ]
+      }
+    ],
+    "heldFrames": [
+      25,
+      35,
+      65,
+      72
+    ],
+    "fixedInterpolation": "Piecewise linear in video frame between three historical estimated yaw and horizontal shift anchors. No per-arm or held camera re-estimation. ROI corners likewise interpolate and round to nearest integer (half-up). Near side is native side +1 only, yaw 0 to positive profile.",
+    "sourceRegistration": "original authorized 1280x720 silent video; original affine u=(x-640)*250/460+140, v=40+(y-52)*250/460; transform to 840x1050 bilinear then 280x350 LANCZOS, PNG, same decode rule train and held; historical reference camera approximate and no pose ground truth"
+  },
+  "observation": {
+    "trainRasterSHA256": {
+      "0": "f25bbc750414673c94373ca664fccd46ed630d15a4a57f6b406f346f60cb171d",
+      "50": "c4e7adae8fd0b3be820616b7b9674b0bfbde20a7c09737b474c97c910935e761",
+      "80": "82d20bb713027f302a14782f8fdd4062ed29ac49e3a674005f6693c755091c75"
+    },
+    "classes": "Visible RGB proxy; inside fixed near-eye ROI: blue if B-R>=8 and B-G>=-3; dark if non-blue and BT.601 luminance<130; white if neither and min(R,G,B)>=208 and R-B<=18. Other 0. The blue proxy is not complete physical iris/limbus, dark includes visible eye ink and any dark eye pixels. Exclude background and neighboring eye by fixed ROI, no manual held labels or retuning. Actual A/C/B use identical RGB thresholds only where actual semantic ID pass identifies near displayed eye. Additionally report exclusive actual physical iris/white/ink ID area, not equate to source chromatic truth. Source cleanup: use one-pixel 8-neighbor dilation to connect label-support fragments, connected components with 8-neighbor connectivity, choose largest merged component by original labeled pixel count, retain only original labeled pixels in that component. No held manual edits. Record retention. Primary actual A/C true visible near GPU ID classes, B actual rendered paint ID. RGB same threshold inside actual ID only secondary.",
+    "trainingOnly": "Read only f0/50/80 source crop and stock A's actual normal color and semantic ID train rows. Source label masks, per-label appearance pixels, same A near visible label pixels. All source data and decoded/camera-dependent textures external; public output includes only ordinary actual comparison screenshots and scalar aggregates."
+  },
+  "native": {
+    "head": 322,
+    "near": [
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341
+    ],
+    "paintedNear": [
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340
+    ],
+    "mouth": [
+      323,
+      324,
+      325,
+      326
+    ],
+    "sceneHeadNodes": [
+      322,
+      323,
+      324,
+      325,
+      326,
+      327,
+      328,
+      329,
+      330,
+      331,
+      332,
+      333,
+      334,
+      335,
+      336,
+      337,
+      338,
+      339,
+      340,
+      341,
+      342,
+      343,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      351
+    ],
+    "labelID": {
+      "white": [
+        333
+      ],
+      "iris": [
+        334,
+        335,
+        336,
+        337,
+        338
+      ],
+      "ink": [
+        339,
+        340
+      ],
+      "mouth": [
+        323,
+        324,
+        325
+      ]
+    },
+    "blinkClip": "Natural blink",
+    "blinkTimesSeconds": [
+      0,
+      0.34,
+      0.44,
+      0.77,
+      1.0
+    ],
+    "blinkYaw": 45.0,
+    "nativeClipFullBlinkTime": 0.44
+  },
+  "arms": {
+    "A": "Exact canonical stock fixed native GLB. Display original near/far eye/head/ear/lip physical surfaces and original materials in actual ordinary loader. No fitted parameters, original Natural blink.",
+    "B": "New camera-conditioned near-eye 2D semantic paint representative on the same native physical head and existing white-of-eye carrier. Repaint near native optical region as head material, hide original near iris/lash/fold material geometry at rest (other eye, brow, mouth untouched). Render live projector shader on actual visible skin or white carrier, not a composited screenshot/background. Three train-only source masks/observed RGB palettes normalized to combined eye support bounding box on 96x64 chart; interpolate bbox and normalized per-class signed distances + actual color in fixed positive yaw using cubic smoothstep interpolation. Chart reconstructs source semantic labels, choose most-positive signed distance and zero screen outside support; use nearest admitted source color sample per label + interpolation, no held pixels. Runtime-only blend, sample actual true visible surface with depth/occlusion. Original blink clip drives native lid; fade projected paint by 1-native Blink weight, return original eyelid ink/fold at closed state using continuous opacity. This is a painted closure, not proof of physical aperture. B not embeddable as plain camera-reactive glTF.",
+    "C": "Exact A native GLB with 3 appended same-index POSITION and NORMAL relative yaw morphs on head + actual near eye meshes. From actual training semantic ID label union centroid and 2\u201398 percentile bbox, compute dx,dy centroid shift clipped \u00b17px, sx/sy width/height ratios clipped [0.68,1.45]/[0.70,1.30]. Four parameters per knot, no optimization of held. At each knot common near-eye physical screen-tangent affine displacement in actual world +Y/+camera-right, multiply by one spatial C2 taper centered at actual near white carrier bbox center: x full .030 outer .052m, Y full .031 outer .050m, smooth front Z support .065-.095m. Same field on actual physical skin/sclera/iris/lash/brow; mouth/far/head remainder protected. Deformation parameter scaling if maximum true delta exceeds .012m; apply one common scalar to all affine deltas per knot. Convert back to mesh coordinates through actual per-vertex skin transform, actual same region near skin must be Head-rigid. Normals transformed inverse-transpose actual spatial map Jacobian (finite differences 1e-5m) and normalized. Preserve all original P/N/I/UV/skin/accessors and original morph payloads; append only relative target data + metadata + padded original weight samplers (old columns bit exact, added yaw weights zero). Optional positive-yaw live driver cubic smoothstep weights between 3 knots, set after native AnimationMixer; ordinary stock GLB default yaw0 weights all zero, matches exact old appearance; yaw orientation driver is NOT contained in GLB."
+  },
+  "heldDefinition": "Only after B template/C actual GLB + exact training artifacts/code frozen. Open f25/35/65/72 exact actual source, generate once. Held source cameras estimated, no claim clean historical blind data or metric head truth. Source f0/50/80 scored as train only. Full 1-degree diagnostic yaw sweep 0..96 uses actual rendered semantic ID, not new source observations.",
+  "metrics": {
+    "appearance": "Primary source observed cleaned semantic label union/iris/dark/white vs actual rendered GPU ID classes A/C/B, same fixed projected camera; true anatomical iris includes dark limbus/highlight vs source blue proxy, explicitly approximate. Secondary same RGB thresholds inside actual near ID region, preserves palette diagnosis. For each mask boundary (8-neighbor erosion), symmetric mean unsigned contour distance in pixels and both signed directed boundary means from signed distance field (positive outside), IoU; empty source label not scored, empty actual candidate = W/H canvas diagonal penalty. Primary held equal-frame mean of union and iris contour distances; dark & white guard separately.",
+    "transition": "Actual renderer ID masks per integer yaw 0..96 (A/B/C) on same piecewise yaw-interpolated source shift. Adjacent union mask centroid jump where both nonempty; absent\u2192present transitions explicitly record. Adjacent symmetric difference fraction/(union area) and C max adjacent actual yaw delta vertex in meters at driver weights. No new per-angle targets.",
+    "blink": "Actual native Natural blink AnimationMixer at +45\u00b0 t=[0,.34,.44,.77,1]. Actual near-eye iris and sclera visibility ID before/fully closed/reopened. For B visibility of painted features only, not material aperture; native blink fade is explicit viewer logic. A/C actual physical iris+sclera pixel counts, close at0.44 original native max, compare reopen with actual t0.",
+    "physical": "At 0\u00b0, mid0/51.67,51.67\u00b0, mid51.67/95.86,95.86\u00b0 open and +45\u00b0 closed, exact actual candidate same-index physical affected triangles vs corresponding A using same original blink targets. Actual near skin/sclera/iris (head322,333,334,335) union via selected face touch of changed support; no-new canonical strict pair IDs, new degenerates area2<=1e-12, actual changed facet normal dot positive, area ratio >=.20. Decorative ink/blush excluded from physical strict but report actual rendered appearance; not full head clearance.",
+    "portability": "Read exact standard candidate with actual original stock GLTFLoader; base P/N/I and original morphs, weights metadata, every original native clip old weight values exact; all unchanged binary prefix. Default C yaw weights 0, no custom driver, actual native A/C RGB and IDs unchanged at three training and four held cameras, actual native A/C blink playback with yaw weights zero at +45. C live driver opt-in separate. Mouth actual visible ID pixel equality all arms across train/held, max zero difference; don't claim mouth view-fitting.",
+    "gates": [
+      {
+        "id": "likeness",
+        "test": "C held combined union+iris mean contour error <=.85 A; no dark or white label average regression >.8px. B evaluated same meaningful metric but no forced superiority; report absolute and relative, do not choose candidate by held."
+      },
+      {
+        "id": "transition",
+        "test": "C max adjacent actual driver vertex delta<=.0015m, all adjacent valid union centroid jumps<=A+2px, no C disappearances where A visible. C actual mask jump at knot-nearest two intervals<=A+0.15 fraction. B separate descriptive."
+      },
+      {
+        "id": "blink",
+        "test": "C actual physical iris+sclera closed<=max(5,Aclosed+5) pixels and <=10% Copen, reopen t1 equals C t0 label mask; plain default native A/C identical at blink times; B visibly paint-fade diagnostic only."
+      },
+      {
+        "id": "physical",
+        "test": "All predeclared true actual local physical samples no new strict pairs/degenerate, no inverted changed physical facet, min changed area ratio >=.20."
+      },
+      {
+        "id": "portability",
+        "test": "All original source geometry/attrs and morph payloads and old weight values exact, all original 13 clips imported, candidate default plain actual A/C all7 RGB/ID pixel exact incl mouth and same native blink at5 times. Mouth ID actual all arms across train/held exact."
+      },
+      {
+        "id": "visual",
+        "test": "Independent actual source and A/B/C viewed before promotion; no forced pose-dependent match or new seam, appearance recognizable, closure credible. B is nonportable, C live driver optional; strict overall only if all C numeric gates plus independent visual. Keep any negatives no tuning."
+      }
+    ]
+  },
+  "decision": "One locked fit and evaluation; source-specific near-eye representation trade-off. Report baseline and all original failures. No reroll/retroactive tuning, no repeat other role head geometry or Q4 semantic animation. No user-facing screenshot until root/owner review; one current Q2/e7 Notebook with actual data/plots and source-only runner, no raw asset or source crop/labels in repo.",
+  "amendmentBeforeFit": {
+    "priorProtocolSHA256": "a38acb754a9ffdec61c9013b26f8062f956a6373b500abd2a61012ef7a6c62b0",
+    "reason": "Actual training-only native color capture shows warm true sclera but original RGB white threshold admits only4/2/2 pixels; isolated source ROI outline flecks also visible. No candidate ever constructed, no held frames extracted or viewed. To measure shape rather than palette, primary uses source observed semantic color mask (remove disconnected outline flecks) vs true visible GPU material semantic ID for A/C and actual painted ID for B. Secondary identical RGB proxy kept. Source iris visible blue is an approximation, not exact anatomical rim. This resolved method is frozen before any fit.",
+    "trainingExposure": "source f0/50/80, exact stock A capture only"
+  }
+}
