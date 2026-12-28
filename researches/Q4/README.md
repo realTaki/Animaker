@@ -10,10 +10,10 @@ See [inverse-modeling-research.md](../../skills/design-to-3d/references/inverse-
 
 - [e1](e1/experiment.ipynb): actual Pilot oral motion detects intermediate crossings missed at rest; shared-cavity morph gives zero sampled crossings, matched old delta reintroduces them. Whole-character stock motion review remains open.
 
-- [e2](e2/README.md): lash-tuft attachment and eyelid/closed/smile motion (active).
-- [e3](e3/README.md): reusable teeth/tongue base, lower jaw-pivot control and bounded relief (active).
-- [e4](e4/README.md): personalized neutral-to-nine expression deltas versus generic presets (actual reference acquired; test pending).
-- [e5](e5/README.md): semantic retopology with UV/rig/morph transfer (planned).
+- [e2](e2/experiment.ipynb): actual rooted lash-tuft and source-specific closed/smile arms (both rejected; real physical crossing and collapse remain).
+- [e3](e3/experiment.ipynb): actual R194 modular mouth and jaw, C 5/8 and wider D 9/11 rejected; real oral/head crossings remain.
+- [e4](e4/experiment.ipynb): first personalized brow-only substage, held arc 15.87→8.69 px; both native animated arms fail clearance; bounded repair infeasible.
+- [e5](e5/README.md): semantic retopology with UV/rig/morph transfer (active).
 - [e6](e6/README.md): standardized moving showcase versus still review as a defect detector (planned).
 
 ## Shared actual Pilot facial-reference inputs

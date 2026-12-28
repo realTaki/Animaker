@@ -18,3 +18,7 @@ npm run manju:test
 Build outputs write to untracked `dist/manju/`. Historical snapshot commit: `eddf0b159dbad0dc18681c24f4c8196acbe8e128` (tree `2ade14aa36fdec8749f3156d943931787b6855a4`).
 
 **Current modeling study:** [M5 fresh continuous carrier and true optical aperture](studies/continuous-aperture/README.md). The scoped physical aperture passes; the complete art remains unaccepted because the carrier's transverse cheek/muzzle junction has visible discontinuity. The released role is unchanged.
+
+### Native continuous-head refinement (research)
+
+[Actual full-head role study](studies/native-complete-head/README.md): completes the independently authored native face with a posterior carrier, ear/neck interfaces and an additional local rear-seam refinement. The current research candidate R3 retains prior front components and improves the 56 physical shared-edge turn band; original whole-role production export and final art status remain unchanged.
