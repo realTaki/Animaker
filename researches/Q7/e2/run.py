@@ -4,6 +4,9 @@ Two scores are kept apart. `registered` slides the model sideways to its best
 place in every view, which is all an uncalibrated AI sheet allows. `fixed`
 uses the known camera and never moves anything. Each is measured on the ideal
 cross-sections and on the mesh that `loft` writes to a GLB file.
+
+Game heads need FBX files that you have downloaded yourself:
+    python run.py --game FOLDER --output game-heads.json
 """
 import argparse
 import hashlib
@@ -16,10 +19,13 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage as ndi
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 sys.path[:0] = [str(ROOT / 'base' / 'fit'), str(ROOT / 'base' / 'qa')]
+from read_fbx import read_fbx  # noqa: E402
 from mesh_report import is_clean, mesh_report, read_glb  # noqa: E402
 from section_rows import extents, loft, rows_from_views, squareness, write_glb  # noqa: E402
 
@@ -29,10 +35,12 @@ COLUMNS = {0: (50, 370), 45: (420, 750), 90: (800, 1130)}
 EARS = (190, 270)  # rows, after TOP, where ears hide the cheek in the front view
 NOSE = (206, 288)  # rows from the nose bridge to the upper lip in the side view
 
-# Level views 0 and 90 give the rows and 45 gives p. All others were left alone until the scores were written.
-LEVEL = [(yaw, 0) for yaw in (0, 45, 90, 23, 68, 113, 135, 158)]
-RAISED = [(0, 25), (45, 25), (135, 25), (45, -25), (90, -25)]
-USED = LEVEL[:3]
+# Level views 0 and 90 give the rows and 45 gives p. The others play no part in the fit.
+# A level outline at 180 - a is the mirror image of the one at a when the head is symmetric, and so is (a + 180, -e)
+# of (a, e), so only views that show something new are listed: 0 to 90 when level, and no (90, -25) beside (90, 25).
+USED = [(0, 0), (90, 0), (45, 0)]
+LEVEL = [(yaw, 0) for yaw in (11, 23, 34, 56, 68, 79)]
+RAISED = [(0, 25), (0, -25), (45, 25), (45, -25), (90, 25)]
 
 SAMPLES = 'https://raw.githubusercontent.com/vrm-c/vrm-specification/94e82dd346fa6cf0337c4421728640e5252dd38e/samples/'
 # Ear and nose ranges are fractions of the height, read from the front and side outlines only, before any score.
@@ -42,6 +50,18 @@ HEADS = {
                  'parts': [('head', 0), ('head', 1)], 'neck': 1.302, 'ears': (.52, .75), 'nose': (.62, .76)},
     'pixiv sample': {'url': SAMPLES + 'VRM1_Constraint_Twist_Sample/vrm/VRM1_Constraint_Twist_Sample.vrm', 'sha256': '12c2b97e95e700783a6a550dc0eee2d7880aeedccef9ae67bc4c5a2f0f2631a2', 'credit': 'VRM1_Constraint_Twist_Sample (c) 2022 pixiv Inc., VRM Public License 1.0',
                      'parts': [('Face', 2), ('Face', 3), ('Body', 0), ('Body', 4)], 'neck': 1.325, 'ears': (.45, .72), 'nose': (.61, .72)},
+}
+# Genshin Impact heads from HJT Studio (https://hjtstudio.com/gi/10000007 and /10000027). Publisher-owned: the files,
+# and pictures of them, stay out of this repository. Parts are (node, slot, triangle count of a connected piece or None).
+# These heads have no skull: the face is an open shell and the hair closes the back.
+LUMINE = '4ff5fbe182b1c16824cf5f661973b6d204281eb5cef58ad83edc26baf069d254'
+NINGGUANG = 'f0fe5bcc8024ce0e3247df672189b1bc9dfad778c1ce898e5e5a11e537c8880d'
+FACE = [('Face', 0, None), ('Face_Eye', 0, None), ('Brow', 0, None)]
+GAME = {
+    'Lumine, face shell': {'fbx': LUMINE, 'parts': [*FACE, ('Body', 1, 448)], 'neck': 1.285, 'ears': (.42, .68), 'nose': (.58, .72)},
+    'Lumine, with hair': {'fbx': LUMINE, 'parts': [*FACE, ('Body', 1, 448), ('Body', 0, 1702), ('Body', 0, 215), ('Body', 0, 156)], 'neck': 1.285, 'nose': (.665, .78)},
+    'Ningguang, face shell': {'fbx': NINGGUANG, 'parts': FACE, 'neck': 1.474, 'nose': (.61, .80)},
+    'Ningguang, with hair': {'fbx': NINGGUANG, 'parts': [*FACE, ('Body', 0, 2592)], 'neck': 1.474, 'nose': (.689, .822)},
 }
 
 
@@ -165,14 +185,40 @@ def cut(v, tri, floor):
     return out, np.arange(len(out)).reshape(-1, 3)
 
 
-def head(name, height=700):
+def piece(mesh, slot, count):
+    """Triangles of one material slot, or its connected piece with `count` triangles."""
+    tri = mesh['triangles'][mesh['slot'] == slot]
+    if count is None:
+        return tri
+    _, weld = np.unique(mesh['points'], axis=0, return_inverse=True)
+    t = weld.reshape(-1)[tri]
+    pairs = coo_matrix((np.ones(2 * len(t)), (np.r_[t[:, 0], t[:, 1]], np.r_[t[:, 1], t[:, 2]])), shape=(weld.max() + 1,) * 2)
+    label = connected_components(pairs)[1][t[:, 0]]
+    found = [k for k, n in zip(*np.unique(label, return_counts=True)) if n == count]
+    if len(found) != 1:
+        raise ValueError(f'expected one piece of {count} triangles')
+    return tri[label == found[0]]
+
+
+def game_file(folder, sha256):
+    for path in sorted(Path(folder).rglob('*.fbx')):
+        if hashlib.sha256(path.read_bytes()).hexdigest() == sha256:
+            return path
+    raise FileNotFoundError(f'no FBX with SHA-256 {sha256} in {folder}')
+
+
+def head(name, height=700, folder=None):
     """Real head as triangles in pixels: x, y down from the crown, z front."""
-    h = HEADS[name]
+    h = {**HEADS, **GAME}[name]
     if name == 'Willow cage':  # this repository's own hand-authored cage
         data = ROOT / 'scratch/willow/profile'
         v = np.array(json.loads((data / 'head-cage-vertices.json').read_text()))
         faces = json.loads((data / 'head-cage-topology.json').read_text())['faces']
         tri = np.array([[f[0], f[i], f[i + 1]] for f in faces for i in range(1, len(f) - 1)])
+    elif 'fbx' in h:
+        meshes = read_fbx(game_file(folder, h['fbx']))
+        soup = np.vstack([meshes[node]['points'][piece(meshes[node], slot, count)] for node, slot, count in h['parts']]).reshape(-1, 3)
+        v, tri = cut(soup, np.arange(len(soup)).reshape(-1, 3), h['neck'])
     else:
         meshes, parts, n = read_glb(fetch(name)), [], 0
         for node, k in h['parts']:
@@ -184,56 +230,71 @@ def head(name, height=700):
     return np.stack([v[:, 0], v[:, 1].max() - v[:, 1], v[:, 2]], 1) * scale, tri
 
 
-def head_study(name, height=700):
-    v, tri = head(name, height)
-    shape, at = (height + 500, 1100), (550, 250)  # one camera for reference and model; nothing is moved
-    truth = {view: silhouette(v, tri, shape, *view, at) for view in LEVEL + RAISED}
+def fit(name, truth, height=700):
+    """Rows, nose ridge and squareness from the three used outlines."""
+    h = {**HEADS, **GAME}[name]
+    k = height / 390 if name == 'Willow cage' else height
+    ears = [tuple(np.array(h['ears']) * k)] if 'ears' in h else []
     level = {yaw: truth[yaw, 0][250:250 + height] for yaw in (0, 45, 90)}
-    h, k = HEADS[name], height if name != 'Willow cage' else 1
-    span = lambda r: (r[0] * k, r[1] * k)
-    if name == 'Willow cage':
-        span = lambda r: tuple(np.array(r) * height / 390)
-    ears = [span(h['ears'])] if 'ears' in h else []
-    rows, ridge = rows_from_views(level[0], level[90], ears, [span(h['nose'])], 2, axis=shape[1] / 2)
-    fitted, _ = squareness(rows, level[45], 45, ridge)
-    ear_rows = [int(r + 250) for r in ears[0]] if ears else None
+    rows, ridge = rows_from_views(level[0], level[90], ears, [tuple(np.array(h['nose']) * k)], 2, axis=550)
+    return rows, ridge, squareness(rows, level[45], 45, ridge)[0], ears
+
+
+def head_study(name, height=700, folder=None):
+    v, tri = head(name, height, folder)
+    shape, at = (height + 500, 1100), (550, 250)  # one camera for reference and model; nothing is moved
+    truth = {view: silhouette(v, tri, shape, *view, at) for view in USED + LEVEL + RAISED}
+    rows, ridge, fitted, ears = fit(name, truth, height)
     out = []
     for p, why in ((1.0, 'ellipse'), (.82, "agent's habit"), (fitted, 'fitted on 45')):
-        a = {'p': p, 'why': why, 'rows': len(rows)}
-        a['sections'] = {str(y): distance(np.pad(ideal(rows, (height, shape[1]), y, p, ridge, 550), ((250, 250), (0, 0))), truth[y, e]) for y, e in LEVEL}
-        for label, size in (('mesh', {}), ('fine_mesh', {'levels': 160, 'around': 192, 'check': False})):
-            mv, mt, clean = exported(rows, p, ridge, **size)
-            got = {view: silhouette(mv, mt, shape, *view, at) for view in truth}
-            a[label] = {f'{y},{e}': distance(got[y, e], truth[y, e]) for y, e in truth}
-            a[label + '_triangles'] = len(mt)
-            if label == 'mesh':
-                a['mesh_clean_glb'] = clean
-            if label == 'mesh' and ear_rows:
-                a['mesh_without_ear_rows'] = {f'{y},{e}': distance(got[y, e], truth[y, e], ear_rows) for y, e in truth if e == 0}
+        mv, mt, clean = exported(rows, p, ridge)
+        got = {view: silhouette(mv, mt, shape, *view, at) for view in truth}
+        a = {'p': p, 'why': why, 'rows': len(rows), 'mesh_triangles': len(mt), 'mesh_clean_glb': clean,
+             'sections': {f'{y},{e}': distance(np.pad(ideal(rows, (height, shape[1]), y, p, ridge, 550), ((250, 250), (0, 0))), truth[y, e]) for y, e in USED + LEVEL},
+             'mesh': {f'{y},{e}': distance(got[y, e], truth[y, e]) for y, e in truth}}
+        if ears:
+            a['mesh_without_ear_rows'] = {f'{y},{e}': distance(got[y, e], truth[y, e], [int(r + 250) for r in ears[0]]) for y, e in USED + LEVEL}
         out.append(a)
     return {'head': name, 'triangles': len(tri), 'arms': out}
 
 
 def average(scores, views):
-    return float(np.mean([scores[v if isinstance(v, str) else f'{v[0]},{v[1]}']['mean'] for v in views]))
+    picked = [scores[f'{y},{e}'] for y, e in views]
+    return float(np.mean([s['mean'] if isinstance(s, dict) else s for s in picked]))
 
 
 def study():
     return {'sheet': sheet_study(), 'heads': [head_study(name) for name in HEADS]}
 
 
+def means(h):
+    """Short record: mean error per view only."""
+    short = lambda scores: {view: s['mean'] for view, s in scores.items()}
+    return {**h, 'arms': [{k: short(v) if isinstance(v, dict) else v for k, v in a.items() if k not in ('sections', 'mesh_triangles')} | {'sections_level': round(average(a['sections'], LEVEL), 3)} for a in h['arms']]}
+
+
+def show(heads):
+    for h in heads:
+        for a in h['arms']:
+            print(f"{h['head']:22} p={a['p']:<5}{a['why']:14} used {average(a['mesh'], USED):.2f} | untouched level: sections {average(a['sections'], LEVEL):.2f} mesh {average(a['mesh'], LEVEL):.2f}"
+                  f" | untouched raised: mesh {average(a['mesh'], RAISED):.2f} | clean {a['mesh_clean_glb']}"
+                  + (f" | level without ears {average(a['mesh_without_ear_rows'], LEVEL):.2f}" if 'mesh_without_ear_rows' in a else ''))
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--output', type=Path)
+    ap.add_argument('--game', type=Path, metavar='FOLDER', help='score only the game heads, from FBX files found in this folder')
     args = ap.parse_args()
-    result = study()
+    if args.game:
+        result = [head_study(name, folder=args.game) for name in GAME]
+        text = '[\n' + ',\n'.join(json.dumps(means(h)) for h in result) + '\n]\n'
+        show(result)
+    else:
+        result = study()
+        text = json.dumps(result, indent=1) + '\n'
+        for r in result['sheet']:
+            print(f"{r['arm']:26}{r['rows']:3} rows  clean {r['clean_glb']}  " + '  '.join(f"{k}: {r['sections'][k]['mean']:.2f} -> mesh {r['mesh'][k]['mean']:.2f}" for k in r['mesh']))
+        show(result['heads'])
     if args.output:
-        args.output.write_text(json.dumps(result, indent=1) + '\n')
-    for r in result['sheet']:
-        print(f"{r['arm']:26}{r['rows']:3} rows  clean {r['clean_glb']}  " + '  '.join(f"{k}: {r['sections'][k]['mean']:.2f} -> mesh {r['mesh'][k]['mean']:.2f}" for k in r['mesh']))
-    held = [v for v in LEVEL if v not in USED]
-    for h in result['heads']:
-        for a in h['arms']:
-            row = [average(a['mesh'], USED), average(a['sections'], [str(y) for y, _ in held]), average(a['mesh'], held), average(a['fine_mesh'], held), average(a['mesh'], RAISED), average(a['fine_mesh'], RAISED)]
-            print(f"{h['head']:13} p={a['p']:<5}{a['why']:14} used {row[0]:.2f} | held level: sections {row[1]:.2f} mesh {row[2]:.2f} fine {row[3]:.2f} | raised: mesh {row[4]:.2f} fine {row[5]:.2f} | clean {a['mesh_clean_glb']}"
-                  + (f" | held level without ears {average(a['mesh_without_ear_rows'], held):.2f}" if 'mesh_without_ear_rows' in a else ''))
+        args.output.write_text(text)

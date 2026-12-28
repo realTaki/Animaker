@@ -27,7 +27,7 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 ## Head
 
 - Describe it with rows of three numbers (half width, front, back) and let [`rows_from_views`](../../../base/fit/section_rows.py) read them from the front and side outlines. This was about twice as close as an agent's hand tuning on those views, but no better at an unseen angle. **[measured, [Q7/e2](../../../researches/Q7/e2/experiment.ipynb)]**
-- Skip the ears, keep the nose as a narrow ridge, and set the squareness from one 45° outline. On three heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two real character heads. On the real heads about 0.7% of height remained, or 0.5 to 0.6% with the ear rows left out. **[measured, Q7/e2]**
+- Skip the ears, keep the nose as a narrow ridge, and set the squareness from one 45° outline. On three closed heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two sample characters, where about 0.8% of height remained. **It fails on open face shells**, which is how game faces are often built: two Genshin faces were off by 2 to 3% at untouched angles. Model a closed skull first. **[measured, Q7/e2]**
 - These rows give a base form. Cut eye and mouth openings afterwards, following [topology and deformation](topology-and-deformation.md).
 
 ## Eyes, mouth and ears
