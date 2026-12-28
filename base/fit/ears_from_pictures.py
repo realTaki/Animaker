@@ -54,6 +54,7 @@ class Head:
         found = [n for n in places if n.get('name') == node] or (places if len(places) == 1 else [])
         if len(found) != 1:
             raise SystemExit(f"which mesh is the head? Set \"node\" in the marks to one of {[n.get('name') for n in places]}")
+        self.node_index = next(i for i, n in enumerate(doc['nodes']) if n is found[0])
         self.mesh = doc['meshes'][found[0]['mesh']]
         if len(self.mesh['primitives']) != 1 or 'skin' in found[0] or self.mesh['primitives'][0].get('targets'):
             raise SystemExit('the head must be one mesh with one material, without skin and morph targets: add the ears before rigging')
@@ -480,7 +481,15 @@ def save(path, head, v, tri, normal, uv, sheet):
     def view(data, stride=None):
         blocks.append(data + b'\0' * (-len(data) % 4))
         return {'buffer': 0, 'byteOffset': sum(map(len, blocks[:-1])), 'byteLength': len(data), **({'byteStride': stride} if stride else {})}
-    mesh = next(m for m, old in zip(doc['meshes'], glb.doc['meshes']) if old is head.mesh)
+    node = doc['nodes'][head.node_index]
+    mesh_index = node['mesh']
+    mesh = doc['meshes'][mesh_index]
+    # glTF nodes may instance the same mesh. Give the selected node its own copy
+    # before replacing the primitive so the other nodes keep their source mesh.
+    if any(i != head.node_index and n.get('mesh') == mesh_index for i, n in enumerate(doc['nodes'])):
+        mesh = copy.deepcopy(mesh)
+        node['mesh'] = len(doc['meshes'])
+        doc['meshes'].append(mesh)
     part = mesh['primitives'][0]
     for key in ('indices', 'attributes', 'material'):
         part.pop(key, None)

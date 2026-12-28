@@ -29,7 +29,7 @@ def oval(middle, half, count=20):
 LOOPS = {'outer': oval(*EAR), 'hollow': oval([163, -9], [24, 12], 14), 'bowl': oval([169, -6], [12, 6], 10)}
 
 
-def head_file(path, scale=.01, levels=40, around=64):
+def head_file(path, scale=.01, levels=40, around=64, shared_mesh=False):
     """Ellipsoid with a texture that has a drawn ear on both sides, and a second mesh that has to survive."""
     up, turn = np.linspace(0, np.pi, levels + 1), np.arange(around + 1) / around * 2 * np.pi
     p = np.stack([np.sin(up)[:, None] * np.sin(turn), np.cos(up)[:, None] * np.ones(around + 1), np.sin(up)[:, None] * np.cos(turn)], -1) * HALF
@@ -46,10 +46,11 @@ def head_file(path, scale=.01, levels=40, around=64):
     near = np.hypot((y - EAR[0][0]) / EAR[1][0], (z - EAR[0][1]) / EAR[1][1])
     picture = np.where((np.abs(near - 1) < .1)[..., None], INK, SKIN).astype(np.uint8)
     ear_paint.write_glb(path, p.reshape(-1, 3) * scale, p.reshape(-1, 3) / np.linalg.norm(p, axis=-1).reshape(-1, 1), uv.reshape(-1, 2), tri, Image.fromarray(picture))
-    # a second node that shares the file: the same mesh, small and moved, under another name
+    # A second node: either an instance of the same glTF mesh or a separate mesh object.
     g = GLB(path)
-    g.doc['nodes'] = [{'mesh': 0, 'name': 'head', 'translation': [0, 1.5, .2], 'scale': [2, 2, 2]}, {'mesh': 1, 'name': 'eye', 'scale': [.1, .1, .1]}]
-    g.doc['meshes'].append(json.loads(json.dumps(g.doc['meshes'][0])))
+    g.doc['nodes'] = [{'mesh': 0, 'name': 'head', 'translation': [0, 1.5, .2], 'scale': [2, 2, 2]}, {'mesh': 0 if shared_mesh else 1, 'name': 'eye', 'scale': [.1, .1, .1]}]
+    if not shared_mesh:
+        g.doc['meshes'].append(json.loads(json.dumps(g.doc['meshes'][0])))
     g.doc['scenes'][0]['nodes'] = [0, 1]
     text = json.dumps(g.doc).encode()
     text += b' ' * (-len(text) % 4)
@@ -122,6 +123,46 @@ class EarsFromPictures(unittest.TestCase):
     def test_other_meshes_are_kept(self):
         a, b = (read_glb(self.folder / f)['eye/0'] for f in ('head.glb', 'out.glb'))
         np.testing.assert_allclose(a[0], b[0])
+        np.testing.assert_array_equal(a[1], b[1])
+
+    def test_shared_mesh_instance_is_kept(self):
+        source, output = (self.folder / n for n in ('shared.glb', 'shared-out.glb'))
+        head_file(source, shared_mesh=True)
+        marks_file = self.folder / 'shared-marks.json'
+        marks_file.write_text(json.dumps(marks()))
+        checks, _ = make(marks_file, source, None, output)
+        self.assertEqual([t for ok, t in checks if not ok], [])
+        before, after = GLB(source), GLB(output)
+        self.assertEqual(before.node('head')['mesh'], before.node('eye')['mesh'])
+        self.assertNotEqual(after.node('head')['mesh'], after.node('eye')['mesh'])
+        self.assertEqual(before.node('eye'), after.node('eye'))
+        # Node identity and transform remain unchanged; only its mesh reference may change.
+        self.assertEqual({k: v for k, v in before.node('head').items() if k != 'mesh'},
+                         {k: v for k, v in after.node('head').items() if k != 'mesh'})
+        self.assertEqual(before.doc['scenes'], after.doc['scenes'])
+        av, ai = read_glb(source)['eye/0']
+        bv, bi = read_glb(output)['eye/0']
+        np.testing.assert_array_equal(av, bv)
+        np.testing.assert_array_equal(ai, bi)
+        pa, pb = (g.doc['meshes'][g.node('eye')['mesh']]['primitives'][0] for g in (before, after))
+        self.assertEqual(set(pa['attributes']), set(pb['attributes']))
+        for a in pa['attributes']:
+            self.assertEqual(before.values(pa['attributes'][a]), after.values(pb['attributes'][a]), a)
+        self.assertEqual(before.values(pa['indices']), after.values(pb['indices']))
+        ma, mb = (g.doc['materials'][p['material']] for g, p in ((before, pa), (after, pb)))
+        self.assertEqual(ma, mb)
+
+        def image_bytes(g, material):
+            texture = g.doc['textures'][material['pbrMetallicRoughness']['baseColorTexture']['index']]
+            image = g.doc['images'][texture['source']]
+            view = g.doc['bufferViews'][image['bufferView']]
+            start = view.get('byteOffset', 0)
+            return bytes(g.bin[start:start + view['byteLength']])
+
+        self.assertEqual(image_bytes(before, ma), image_bytes(after, mb))
+        # The selected head still receives precisely the nominal ear result.
+        a, b = (read_glb(f)['head/0'] for f in (self.folder / 'out.glb', output))
+        np.testing.assert_array_equal(a[0], b[0])
         np.testing.assert_array_equal(a[1], b[1])
 
     def test_drawn_ear_is_gone_and_the_side_picture_is_on_the_ear(self):
