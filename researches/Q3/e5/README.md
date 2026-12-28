@@ -1,35 +1,29 @@
-# Q3/e5 — Multi-primitive compositional editable hair (crown-core separation + competing volumetric masses and tapered locks)
+# Q3/e5 — Multi-primitive compositional editable hair (crown-top separation + competing volumetric masses and tapered locks)
 
-**Current study: [experiment notebook](experiment.ipynb).** Open the notebook directly to inspect the executed 3D model-vs-generated hair renders, error diagnostics, and live `efb09d6` AI-sheet replay.
+**Current study: [experiment notebook](experiment.ipynb).** Open the executed notebook to inspect the deterministic known-geometry replay proof, 3D model-vs-generated hair renders, Ningguang mechanism ablation, and live-verified `efb09d6` public AI-sheet comparison.
 
-**Status:** completed — across three known-geometry reference hair subsets (Lumine `hair_cap`, Lumine `full_hair`, and Ningguang `upper_hair`) under a matched `≤ 1,680 T` ceiling and shared Layer-1 shell grid, adding mask-only crown-top separation and a 3D-triangulated sculpted volumetric mass/bun primitive (`Arm 4`) resolves [Q3/e4](../e4/README.md)'s Ningguang Layer-2 regression and achieves the best `Val2 IoU`, `Held11 IoU`, `Held8 IoU`, and `3D Sym RMS/H` across all three hairstyles. Elevated frontal-view (`+25°`) hole filling remains an open single-layer limitation, and corrected same-sheet generated-AI holdout tests confirm that un-segmented full-head silhouettes still require hair-vs-face isolation before isolated hair gains translate end-to-end.
+**Status: experimental research scaffold (NOT a default production hairstyle solver).** Across three known-geometry reference hair subsets (Lumine `hair_cap`, Lumine `full_hair`, and Ningguang `upper_hair`) under a shared `≤ 1,680 T` ceiling (with differing active triangle counts, controls, and compute across arms), the **Arm 4 package** (crown-top separation + 3D residual proposals + sculpted volumetric masses + tapered locks) improves `Val2 IoU`, `Held11 IoU`, `Held8 IoU`, and `3D Sym RMS/H` over Arms 1–3 on all three subsets, and a post-review Ningguang mechanism ablation confirms that **both** crown-top separation and volumetric masses are jointly required to reduce 3D surface error (`0.02627`) and hole false-fill (`10.33%`). However, `Arm 4` degrades hole false-fill on Lumine `hair_cap` (`3.89% → 10.35%`), exhibits detached/floating volumetric masses near lower lock tips, retains `72.7%–100.0%` elevated frontal `(0°, +25°)` hole false-fill, and remains prerequisite-blocked on un-segmented full-head AI sheets (`0 px` interior holes).
 
-## 1. Scientific question & hypothesis
+## 1. Scientific question & package-level comparison framing
 
-In [Q3/e4](../e4/README.md), Layer 1 (`open-front arched shell + smooth lower nape inner lining`) reduced 3D symmetric surface error and pooled hole false-fill on both Lumine `hair_cap` and Ningguang `upper_hair`, but Layer 2 (`tapered hanging ribbon locks`) improved Lumine while degrading Ningguang (`Held11 IoU 0.8280 → 0.8065`, `3D RMS/H 0.02590 → 0.03182`). Two structural causes were identified:
+In [Q3/e4](../e4/experiment.ipynb), Layer 1 (`open-front arched shell + smooth lower nape inner lining`) reduced 3D surface error and pooled hole false-fill on both Lumine `hair_cap` and Ningguang `upper_hair`, whereas Layer 2 (`tapered hanging ribbon locks`) improved Lumine but degraded Ningguang (`Held11 IoU 0.8280 → 0.8065`, `3D RMS/H 0.02590 → 0.03182`).
 
-1. **Grid confounding & crown stretching:** `Q3/e4` used different Layer-1 mesh grids between `Arm 2` (`16×36`) and `Arm 3` (`15×34`), and pinned the shell apex to the global silhouette top `z_top`, stretching the cranial dome upward whenever an off-axis high bun protruded above the head crown.
-2. **Single-primitive Layer-2 mismatch:** Representing all multi-view residuals with downward-hanging cylindrical ribbons forces compact off-axis volumetric features (high buns, chignons, side loops) to be approximated by drooping strands.
+`Q3/e5` tests a **package-level upgrade (`Arm 4`)** against strictly nested Layer-1 baselines (`Arms 2–3` sharing the exact `15×34` shell + `152 T` nape = `1,138 T` grid) under a common `≤ 1,680 T` ceiling:
+- **Important comparison caveat:** The four arms share a `1,680 T` upper ceiling, **not** matched active triangle counts, control counts (`14` to `85`), or optimization compute (`~16 s` to `~61 s` CPU). `Arm 4` simultaneously changes cranial apex selection (`z_crown_top`), 3D residual proposal seeding, volumetric mass primitives (`80 T`, 9 controls), active degrees of freedom, and evaluation budget. We therefore report the primary four-arm sweep as a **package-level comparison**, and provide an explicit factorized mechanism ablation on Ningguang `upper_hair` in Section 3D to separate the contributions of crown separation vs. volumetric masses.
 
-**Hypothesis:** Under a strictly nested Layer-1 grid (`15×34` shell + `152 T` nape = `1,138 T`) and common `≤ 1,680 T` pure-CPU mask-only ceiling:
-1. Detecting off-axis upper crown protrusions strictly from the 6-view filled visual hull (`occ_z < 0.50` above the cranial dome by `≥ 0.05 H`) separates the cranial dome apex (`z_crown_top`) from elevated buns without per-character rules.
-2. Letting **3D multi-view residual-triangulated volumetric hair masses** (`80 T`, 9 controls, restricted outside the front face-window opening) compete directly against **tapered hanging hair locks** (`44 T`, 7 controls, 2D + 3D-triangulated seeds) on the same Fit6 hole-aware objective will:
-   - recover Ningguang's off-axis high bun and reverse `Q3/e4`'s Layer-2 regression on `upper_hair`,
-   - recover Lumine's long detached cheek/shoulder side locks on `full_hair` (`hair_cap + side_lock_1 + side_lock_2`), and
-   - maintain or improve accuracy on Lumine `hair_cap` without breaking validation-based arm selection.
+## 2. Frozen solver behavior & exact implementation notes
 
-## 2. Frozen protocol & four nested arms (`≤ 1,680 T`, pure CPU, mask-only)
+The frozen solver [`compositional_hair.py`](compositional_hair.py) (SHA256 `ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579`) is preserved byte-for-byte from the original study. Reviewers and future authors should note three exact implementation behaviors that are narrower than high-level geometric intuitions:
 
-All four arms fit strictly from **6 level orthographic masks** (`0°, ±45°, ±90°, 180°` at `128×128`), use zero 3D ground truth during fitting, apply zero per-character hyperparameter retuning, and enforce `T ≤ 1,680`:
+1. **Crown-top separation only (lower core-hem separation is NOT active):** Although the docstring of `build_radial_shell_mesh` (line 332) mentions `z_hull_hem_core`, the actual frozen code always reads `env["z_hull_hem"]` (line 347) and hardcodes `"crown_separated_bot": False` (line 1021). Lower-hem clipping was tested during `Fit6 + Val2` development and rejected because it degraded Ningguang `Fit6` hole fill (`0.158 → 0.318`) and Lumine `full_hair` `Val2 IoU` (`0.8172 → 0.8133`). Only upper crown-top separation (`z_crown_top`, triggered when 6-view filled hull occupancy drops `< 0.50` by `≥ 0.05 H` below `z_top`) is active in this study. Any future lower-core hem separation will be evaluated as a separate explicitly recorded candidate.
+2. **Front face-window check is a seed-center heuristic, NOT a hard geometric clearance constraint:** In `propose_3d_residual_primitives` (lines 726–747), only the *initial* voxel-component centroid `(c_x, c_y, c_z)` of a volumetric mass candidate is filtered outside the front face window. Subsequent coordinate optimization (lines 903–927) and joint polish (lines 950–965) accept center/radius updates purely by Fit6 loss without enforcing a volume-footprint clearance gate. Consequently, a mass seeded outside the face window can expand into or across the opening during optimization—directly explaining why `Arm 4` increases Lumine `hair_cap` `Held11` pooled hole false-fill from `3.89%` (`Arm 3`) to `10.35%`.
+3. **3D residual proposals fall back from `≥ 2` views to `≥ 1` view:** In `propose_3d_residual_primitives` (lines 702–704), the voxel grid first tests `in_gt & (res_cnt >= 2)` (genuine multi-view residual triangulation), but falls back to `in_gt & (res_cnt >= 1)` whenever fewer than 6 voxels pass. Thus not every volumetric mass or 3D lock proposal is genuinely multi-view triangulated; single-view residual proposals combined with the absence of a root/shell attachment constraint directly explain the small detached/floating terracotta ellipsoids visible near lower lock tips in Figures 1 and 2.
 
-- **Arm 1 (`arm1_radial_closed`, 1,260 T, 14 controls):** Single-valued closed radial shell (`18×36`, Q3/e2 class baseline).
-- **Arm 2 (`arm2_arched_shell`, 1,138 T, 18 controls):** Shared Layer-1 open-front arched cranial shell (`15×34 = 986 T`) + smooth lower nape inner lining (`152 T`).
-- **Arm 3 (`arm3_ribbon_only`, ≤ 1,680 T, `18 + 7L` controls):** Exact same Layer-1 grid (`1,138 T`) + greedy tapered hanging ribbon locks (`44 T` each, monotonic Fit6 acceptance `Δloss ≥ 0.0007`).
-- **Arm 4 (`arm4_multi_primitive`, ≤ 1,680 T, `18 + 9M + 7L` controls):** Mask-only crown-top separated Layer-1 (`1,138 T`) + competitive Layer-2 combining tapered hanging locks (`44 T`, `Δloss ≥ 0.0007`) and 3D-triangulated sculpted volumetric masses (`80 T`, `Δloss ≥ 0.0015`, triangle-parsimony factor `(80/44)^0.45`, max 4 masses, constrained outside the open front face window).
+## 3. Known-geometry evaluation & deterministic replay proof (`640×640`)
 
-Frozen solver (`compositional_hair.py`, SHA256 `ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579`) was developed solely on `Fit6 + Val2`, then evaluated once at full `640×640` across `Val2` (`[(45,-25), (-90,25)]`), `Held11` (`[(±22.5,0), (±67.5,0), (±112.5,0), (±157.5,0), (0,25), (0,-25), (180,25)]`), `Held8` (`[(15,20), (-15,-20), (75,-15), (-75,15), (135,20), (-135,-20), (165,-10), (-165,10)]`), 3D symmetric surface distance (`15,000` area-weighted points/mesh, `seed=42`, normalized by `H_part`), and structural proxies (inward-facing area % and multi-hit radial ray %). Both **pooled** (pixel-weighted) and **macro** (view-mean) hole false-fill rates are reported, including the elevated frontal `(0°, +25°)` view.
+All known-geometry numbers in [`actual-summary.json`](actual-summary.json) are now backed by the archived original executable driver [`run_known_geometry_eval.py`](run_known_geometry_eval.py), FBX loader/metrics module [`hjt_eval_kit.py`](hjt_eval_kit.py), figure renderer [`render_figures.py`](render_figures.py), and strict verifier [`verify_replay.py`](verify_replay.py). Private third-party game-model FBX files remain strictly outside Git per [`docs/licensing-and-provenance.md`](../../../docs/licensing-and-provenance.md), with exact SHA256 checksums, byte sizes, subset selectors, bounding-box targets/scales, camera splits, and `seed=42` pinned in [`external-input-identities.json`](external-input-identities.json).
 
-## 3. Known-geometry evaluation across three actual reference hair subsets (`640×640`)
+- **Deterministic replay proof ([`known-geometry-replay-proof.json`](known-geometry-replay-proof.json)):** Re-executing `run_known_geometry_eval.py` from scratch on the verified external Lumine (`4ff5fbe1...`, `1,217,168 B`) and Ningguang (`f0fe5bcc...`, `1,286,784 B`) FBX files reproduced **`1166` exact discrete fields** and **`1897` floating-point metrics** across all 3 subsets × 4 arms with **`max_abs_diff = 0.0`** (excluding `runtime_sec` / `total_wall_sec`; wall time `243.88 s`).
 
 ### 3A. Lumine (`10000007`) `hair_cap` (`1,702 T`, `H = 0.27488 m`, bob + bangs)
 
@@ -37,83 +31,119 @@ Frozen solver (`compositional_hair.py`, SHA256 `ee22a09eb81529191a4c90b787c163df
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | `Q3/e2` Fixed-hem (published) | 1,680 | 16 | 0.7129 | 91.79% | 0.8161 | 99.99% / — | — | 0.0749 | — | — | 0.05788 | — | — |
 | Arm 1 (Radial closed) | 1,260 (0/0) | 14 | 0.8685 | 100.00% | 0.8862 | 100.00% / 100.00% | 100.00% | 0.0489 | 0.8990 | 100.00% / 100.00% | 0.04222 | 0.09279 | 17.7 |
-| Arm 2 (Arched shell) | 1,138 (0/0) | 18 | 0.8149 | 1.66% | 0.8654 | **2.00%** / **25.55%** | 100.00% | 0.0461 | 0.8755 | **10.64%** / **64.25%** | 0.03583 | 0.07579 | 18.5 |
-| Arm 3 (Ribbon only) | 1,270 (0/3) | 39 | 0.8411 | 6.66% | 0.8822 | 3.89% / 27.35% | 100.00% | 0.0428 | 0.8878 | 11.66% / 66.09% | 0.03242 | 0.06857 | 27.8 |
-| **Arm 4 (Multi-primitive)** | **1,634 (4/4)** | **82** | **0.8739** | 14.56% | **0.9017** | 10.35% / 32.51% | 100.00% | **0.0414** | **0.9061** | 16.54% / 73.51% | **0.02900** | **0.06030** | **58.3** |
+| Arm 2 (Arched shell) | 1,138 (0/0) | 18 | 0.8149 | 1.73% | 0.8654 | 2.00% / 25.55% | 100.00% | 0.0461 | 0.8755 | 10.64% / 64.25% | 0.03583 | 0.07579 | 18.5 |
+| Arm 3 (Ribbon only) | 1,270 (0/3) | 39 | 0.8411 | 6.68% | 0.8822 | 3.89% / 27.35% | 100.00% | 0.0428 | 0.8878 | 11.66% / 66.09% | 0.03242 | 0.06857 | 27.8 |
+| **Arm 4 (Multi-primitive)** | **1,634 (4/4)** | **82** | **0.8739** | 14.56% | **0.9017** | 10.35% / 32.51% | 100.00% | 0.0414 | **0.9061** | 16.54% / 73.51% | **0.02900** | 0.06030 | 58.3 |
 
 ### 3B. Lumine (`10000007`) `full_hair` (`2,073 T`, `H = 0.36391 m`, `hair_cap + side_lock_1 + side_lock_2`)
 
 | Arm | Tris (M/L) | Controls | Val2 IoU ↑ | Val2 HF (pool) ↓ | **Held11 IoU ↑** | **Held11 HF pool / macro ↓** | **(0°,+25°) HF ↓** | **Held11 Depth/H ↓** | **Held8 IoU ↑** | **Held8 HF pool / macro ↓** | **3D Sym RMS/H ↓** | **3D P95/H ↓** | CPU (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Arm 1 (Radial closed) | 1,260 (0/0) | 14 | 0.8210 | 100.00% | 0.8101 | 97.31% / 97.32% | 99.59% | 0.0440 | 0.8202 | 98.79% / 82.89% | 0.04135 | 0.10023 | 18.2 |
-| Arm 2 (Arched shell) | 1,138 (0/0) | 18 | 0.7694 | 11.01% | 0.7844 | 24.07% / 45.71% | **72.73%** | 0.0407 | 0.8001 | 14.86% / 65.66% | 0.03647 | 0.08045 | 17.5 |
-| Arm 3 (Ribbon only) | 1,490 (0/8) | 74 | 0.8174 | 4.69% | 0.8477 | 22.75% / 43.70% | 72.87% | 0.0345 | 0.8566 | 14.17% / **60.88%** | 0.02740 | **0.05970** | 36.4 |
-| **Arm 4 (Multi-primitive)** | **1,606 (2/7)** | **85** | **0.8302** | **4.63%** | **0.8553** | **20.87%** / **42.24%** | **72.73%** | **0.0338** | **0.8621** | **13.12%** / 61.65% | **0.02738** | 0.05981 | **59.7** |
+| Arm 2 (Arched shell) | 1,138 (0/0) | 18 | 0.7694 | 11.00% | 0.7844 | 24.07% / 45.71% | 72.73% | 0.0407 | 0.8001 | 14.86% / 65.66% | 0.03647 | 0.08045 | 17.5 |
+| Arm 3 (Ribbon only) | 1,490 (0/8) | 74 | 0.8174 | 4.70% | 0.8477 | 22.75% / 43.70% | 72.87% | 0.0345 | 0.8566 | 14.17% / 60.88% | 0.02740 | 0.05970 | 36.4 |
+| **Arm 4 (Multi-primitive)** | **1,606 (2/7)** | **85** | **0.8302** | 4.58% | **0.8553** | 20.87% / 42.24% | 72.73% | 0.0338 | **0.8621** | 13.12% / 61.65% | **0.02738** | 0.05981 | 59.7 |
 
 ### 3C. Ningguang (`10000027`) `upper_hair` (`2,396 T`, `H = 0.44800 m`, `hair_main[z≥1.36] + hair_bun`, zero retuning)
 
 | Arm | Tris (M/L) | Controls | Val2 IoU ↑ | Val2 HF (pool) ↓ | **Held11 IoU ↑** | **Held11 HF pool / macro ↓** | **(0°,+25°) HF ↓** | **Held11 Depth/H ↓** | **Held8 IoU ↑** | **Held8 HF pool / macro ↓** | **3D Sym RMS/H ↓** | **3D P95/H ↓** | CPU (s) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Arm 1 (Radial closed) | 1,260 (0/0) | 14 | 0.7950 | 63.36% | 0.8170 | 57.20% / 62.11% | **50.70%** | 0.0464 | 0.8205 | 60.83% / 68.37% | 0.03082 | 0.07022 | 16.2 |
-| Arm 2 (Arched shell) | 1,138 (0/0) | 18 | 0.7867 | 12.66% | 0.8073 | 15.98% / 38.12% | 96.25% | **0.0438** | 0.8132 | 18.32% / 30.88% | 0.02831 | 0.06077 | 21.0 |
-| Arm 3 (Ribbon only) | 1,402 (0/6) | 60 | 0.7891 | 24.42% | 0.8108 | 24.45% / 52.22% | 96.48% | 0.0557 | 0.8160 | 24.62% / 30.71% | 0.02847 | 0.06397 | 34.3 |
-| **Arm 4 (Multi-primitive)** | **1,634 (4/4)** | **82** | **0.8243** | **3.79%** | **0.8376** | **10.33%** / **37.30%** | 96.17% | 0.0446 | **0.8384** | **11.25%** / **24.93%** | **0.02627** | **0.05968** | **60.8** |
+| Arm 1 (Radial closed) | 1,260 (0/0) | 14 | 0.7950 | 63.36% | 0.8170 | 57.20% / 62.11% | 50.70% | 0.0464 | 0.8205 | 60.83% / 68.37% | 0.03082 | 0.07022 | 16.2 |
+| Arm 2 (Arched shell) | 1,138 (0/0) | 18 | 0.7867 | 12.68% | 0.8073 | 15.98% / 38.12% | 96.25% | 0.0438 | 0.8132 | 18.32% / 30.88% | 0.02831 | 0.06077 | 21.0 |
+| Arm 3 (Ribbon only) | 1,402 (0/6) | 60 | 0.7891 | 24.39% | 0.8108 | 24.45% / 52.22% | 96.48% | 0.0557 | 0.8160 | 24.62% / 30.71% | 0.02847 | 0.06397 | 34.3 |
+| **Arm 4 (Multi-primitive)** | **1,634 (4/4)** | **82** | **0.8243** | 3.85% | **0.8376** | 10.33% / 37.30% | 96.17% | 0.0446 | **0.8384** | 11.25% / 24.93% | **0.02627** | 0.05968 | 60.8 |
 
-**Key findings & honest limits on known geometry:**
-- **Resolves Q3/e4's Ningguang Layer-2 regression:** Mask-only crown separation automatically triggered on Ningguang (`crown_separated_top = True`, estimating `z_crown_top = 1.7453 m` vs. GT `hair_main` top `1.742 m`, `3.3 mm` accuracy from 6 masks alone) while staying inactive (`False`) on both Lumine subsets. `Arm 4` improves Ningguang over both `Arm 2` and `Arm 3` across `Val2 IoU` (`+0.0376` / `+0.0352`), `Held11 IoU` (`+0.0303` / `+0.0268`), `Held8 IoU` (`+0.0252` / `+0.0224`), pooled and macro hole false-fill (`Held11` pooled `15.98%/24.45% → 10.33%`; `Held8` macro `30.88%/30.71% → 24.93%`), and `3D Sym RMS/H` (`0.02831/0.02847 → 0.02627`).
-- **Unanimous validation-set selection without a separate structural gate:** Unlike `Q3/e4` (where `Arm 1` had higher `Val2 IoU` than `Arm 3` on Lumine), `Arm 4` achieves the highest `Val2 IoU` of **all four arms** — including `Arm 1` — on all three hairstyles (`0.8739`, `0.8302`, `0.8243`) while keeping `Val2` hole false-fill low (`14.6%`, `4.6%`, `3.8%`).
-- **Long detached hanging locks (`Lumine full_hair`):** `Arm 4` automatically allocates 7 tapered locks and 2 volumetric masses (`1,606 T`), beating `Arm 1`, `Arm 2`, and `Arm 3` on `Held11 IoU` (`0.8553`), `Held8 IoU` (`0.8621`), `Held11` pooled/macro hole false-fill (`20.87% / 42.24%`), `Held11 Depth/H` (`0.0338`), and `3D Sym RMS/H` (`0.02738`).
-- **Explicit trade-offs and open limits:**
-  1. On `Lumine hair_cap`, adding 4 volumetric masses alongside 4 locks cuts 3D RMS/H (`0.03242 → 0.02900`, `-49.9%` vs. `Q3/e2`) and breaks `0.90` on `Held11 IoU` (`0.9017`), but increases `Held11` pooled hole false-fill from `3.89%` (`Arm 3`) to `10.35%` (`macro 27.35% → 32.51%`).
-  2. **Elevated frontal `(0°, +25°)` view remains unfilled-hole limited** (`100.0%` on Lumine `hair_cap`, `72.7%` on Lumine `full_hair`, `96.2%` on Ningguang `upper_hair`), because from `+25°` above the brow, the single-layer back/crown shell projects directly behind the small upper opening.
-  3. The arms share a `≤ 1,680 T` ceiling but differ in active controls (`14` to `85`) and runtime (`~17 s` to `~61 s` CPU). Named OBJ groups and inward/multi-hit proxies measure compositional representation, not physical head/cloth clearance or artist edit ergonomics.
+### 3D. Post-review mechanism ablation on Ningguang `upper_hair` (`ablation_ningguang_mechanisms.py`)
 
-## 3.5. Visual 3D comparison & failure-mode diagnosis (Model Hair vs. Generated Hair)
+To disentangle which component inside the `Arm 4` package resolves Ningguang's `Q3/e4` Layer-2 regression without modifying the frozen solver hash, [`ablation_ningguang_mechanisms.py`](ablation_ningguang_mechanisms.py) evaluates factorized `(crown_sep, use_3d_lock_seeds, allow_mass)` switches under the identical `≤ 1,680 T` ceiling and `640×640` + 3D evaluation protocol (asserting both endpoints `arm3_ribbon_only` and `arm4_multi_primitive` match `actual-summary.json` identically; receipt [`ningguang-mechanism-ablation.json`](ningguang-mechanism-ablation.json)):
 
-Quantitative IoU and 3D RMS/H tables alone hide concrete visual defects. Side-by-side 3D clay renders (ground-truth mesh in warm neutral clay, zero game textures; reconstructed arms color-coded by editable semantic primitive) and pixel-level error maps make both the gains and the remaining geometry flaws explicit:
+| Variant (`crown_sep`, `3d_lock_seeds`, `allow_mass`) | Tris (M/L) | Controls | Val2 IoU ↑ | Val2 HF ↓ | Held11 IoU ↑ | Held11 HF pool / macro ↓ | Held8 IoU ↑ | 3D Sym RMS/H ↓ | 3D P95/H ↓ |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Arm 3 baseline (`crown=F, 3D-lock=F, mass=F`) | 1,402 (0/6) | 60 | 0.7891 | 24.39% | 0.8108 | 24.45% / 52.22% | 0.8160 | 0.02847 | 0.06397 |
+| Crown-only (`crown=T, 3D-lock=F, mass=F`) | 1,314 (0/4) | 46 | 0.7934 | 9.88% | 0.7975 | 15.38% / 28.94% | 0.8066 | 0.03271 | 0.07140 |
+| Crown + 3D lock seeds (`crown=T, 3D-lock=T, mass=F`) | 1,314 (0/4) | 46 | 0.7934 | 9.88% | 0.7975 | 15.38% / 28.94% | 0.8066 | 0.03271 | 0.07140 |
+| Mass-only (`crown=F, 3D-lock=T, mass=T`) | 1,678 (4/5) | 89 | 0.8238 | 13.12% | 0.8399 | 20.89% / 39.63% | 0.8399 | 0.02902 | 0.06116 |
+| **Arm 4 package (`crown=T, 3D-lock=T, mass=T`)** | 1,634 (4/4) | 82 | 0.8243 | 3.85% | 0.8376 | 10.33% / 37.30% | 0.8384 | 0.02627 | 0.05968 |
+
+**Mechanism finding (clear synergistic interaction):**
+- **Crown-only (`ablation_crown_only`) fails on its own:** Lowering the shell apex to `z_crown_top` without a volumetric mass primitive removes the stretched dome over the bun while 44 T hanging ribbons cannot replace it, degrading `Held11 IoU` (`0.8108 → 0.7975`) and `3D Sym RMS/H` (`0.02847 → 0.03271`), although pooled hole fill improves (`24.45% → 15.38%`). Enabling 3D lock seeds alone (`ablation_crown_3dlocks`) produces identical output on Ningguang.
+- **Mass-only (`ablation_mass_only`) lifts silhouette IoU (`0.8399`) but fails to fix 3D error or hole fill:** Without crown-top separation, the cranial shell remains stretched into the high bun; adding 4 volumetric masses + 5 locks (`1,678 T`, `89 ctrl`) achieves high silhouette IoU (`0.8399`) but *worsens* `3D Sym RMS/H` (`0.02902`, worse than both `Arm 2` `0.02831` and `Arm 3` `0.02847`) and leaves `Held11` pooled hole fill at `20.89%`.
+- **Both together (`Arm 4`) are required:** Combining crown-top separation with volumetric masses retains the high silhouette IoU (`0.8376`) while dropping `3D Sym RMS/H` by `-9.5%` vs. mass-only (`0.02902 → 0.02627`), halving `Held11` pooled hole fill (`20.89% → 10.33%`), and using fewer triangles/controls (`1,634 T / 82 ctrl` vs. `1,678 T / 89 ctrl`).
+
+## 4. Visual 3D comparison, failure modes & production acceptance gate
 
 ![Figure 1: Lumine 3D Hair Comparison — Ground Truth vs. Nested Arms](figures/lumine_hair_3d_comparison.png)
 
 ![Figure 2: Ningguang High-Bun 3D Comparison — Ground Truth vs. Nested Arms](figures/ningguang_hair_3d_comparison.png)
 
-![Figure 3: Diagnostic Silhouette, Hole-Fill, Signed Depth Error, and Elevated Frontal Failure Mode](figures/error_and_hole_diagnostics.png)
+![Figure 3: Diagnostic Silhouette, Hole-Fill, and Elevated (0°, +25°) Failure Mode](figures/error_and_hole_diagnostics.png)
 
-**Visual diagnosis exposed directly by 3D renders:**
-- **Floating / detached volumetric masses (`Arm 4`):** Because the `80 T` volumetric mass primitive currently lacks a surface-attachment constraint to the cranial shell or parent locks, greedy silhouette optimization occasionally places small detached terracotta ellipsoids near lower cheek/lock tips (visible on Lumine `hair_cap`, Lumine `full_hair`, and Ningguang's lower side curtains) rather than smoothly rooted hair volume.
-- **High-bun shape fidelity on Ningguang:** `Arm 4` accurately isolates the cranial dome (`z_crown_top = 1.7453 m` vs. GT `1.742 m`, dashed blue line) and recovers the upper bun mass where `Arm 3` failed with drooping locks, but a single ellipsoid knob still under-represents the wide bow-shaped chignon silhouette.
-- **Elevated frontal `(0°, +25°)` failure mode:** In the rightmost red-bordered column of Figure 3, looking downward at `+25°` projects the single-layer back/nape shell directly behind the small upper brow opening (`72.7%–100.0%` hole false-fill).
+**Visual diagnosis & required production acceptance gate:**
+1. **Floating / detached volumetric masses (`Arm 4`):** Lacking a physical attachment constraint and allowing `≥ 1`-view fallback seeds, the greedy optimizer places small detached terracotta ellipsoids near lower cheek/lock tips on all three subsets.
+2. **Lumine `hair_cap` hole-fill regression (`3.89% → 10.35%`):** Because face-window filtering applies only to initial seed centers (not post-optimization volume footprints), `Arm 4` partially encroaches on the open face arch on Lumine `hair_cap`.
+3. **Elevated frontal `(0°, +25°)` single-layer limitation:** Across all three subsets, looking down at `+25°` projects the single-layer back/nape shell behind the small upper brow opening (`72.73%–100.00%` hole false-fill).
+4. **Production acceptance gate (why `Q3/e5` stays an experimental scaffold):** Highest silhouette IoU alone is insufficient for production hair generation. Promotion to a default hairstyle representation requires passing explicit checks for **(a) physical root/shell anchoring** (zero detached floating components), **(b) geometric clearance & collision/visible-gap checks** (including hard post-optimization face-window clearance), and **(c) held oblique and elevated visual inspection** alongside 3D surface metrics.
 
-## 4. Corrected prospective generated-sheet comparison (`efb09d6` protocol)
+## 5. Corrected prospective public AI-sheet comparison (`efb09d6` protocol)
 
-To avoid the camera-handoff and in-sample evaluation bugs audited in commit `efb09d6`, `run_ai_hair_demo.py` adopts the exact prospective same-sheet holdout protocol (`FIT_PANELS = [0, 1, 2, 4, 5, 7]`, `HELD_PANELS = [3, 6]` withheld from all geometry fits, reading actual `Q1/e4` `audit_status == "VALID"`, `estimated_yaw`, and `estimated_dx`, and scoring both common held gauges). Complete receipt: [`corrected-sheet-receipt.json`](corrected-sheet-receipt.json).
+[`run_ai_hair_demo.py`](run_ai_hair_demo.py) (SHA256 `f809ba4239ececbd337d912dd124817b6f34c6da077f009a0a7d3079606e466e`, preserved unmodified) executes the `efb09d6` protocol: full-sheet `Q1/e4` camera audit (transductive same-sheet camera estimation, honoring `audit_status == "VALID"`), strict geometry holdout on panels `[3, 6]`, and scoring across both common held gauges (`nominal` and `estimated`). Receipt: [`corrected-sheet-receipt.json`](corrected-sheet-receipt.json).
 
-| Public AI Sheet (Q1 conflicts) | Gauge | `Arm 3` Raw (6 fit) | `Arm 3` Clean Nom | `Arm 3` Clean Est | `Arm 4` Raw (6 fit) | `Arm 4` Clean Nom | `Arm 4` Clean Est |
+| Public AI Sheet (Q1 conflicts) | Common Held Gauge | `Arm 3` Raw (6 fit) | `Arm 3` Clean Nom | `Arm 3` Clean Est | `Arm 4` Raw (6 fit) | `Arm 4` Clean Nom | `Arm 4` Clean Est |
 |---|---|---:|---:|---:|---:|---:|---:|
-| `manju_head_hair` (`[5, 7]`, 4 clean) | nominal | 0.87218 | 0.84352 | 0.85281 | **0.87437** | 0.83819 | 0.84919 |
-| `manju_head_hair` (`[5, 7]`, 4 clean) | estimated | 0.87022 | 0.84366 | 0.85309 | **0.87275** | 0.83819 | 0.84988 |
-| `lumine_ai_head_hair` (`[7]`, 5 clean) | nominal | **0.87239** | 0.80966 | 0.79879 | **0.87239** | 0.81174 | **0.82807** |
-| `lumine_ai_head_hair` (`[7]`, 5 clean) | estimated | **0.88124** | 0.81006 | 0.79946 | **0.88124** | 0.81174 | **0.83049** |
-| `pilot_head_hair` (`[1, 2, 3]*`, 4 clean) | nominal | **0.87367** | 0.81315 | 0.76552 | **0.87367** | 0.81315 | 0.76164 |
-| `pilot_head_hair` (`[1, 2, 3]*`, 4 clean) | estimated | 0.80997 | 0.82507 | 0.84678 | 0.80997 | 0.82507 | **0.84990** |
+| `manju_head_hair` (`[5, 7]`, 4 clean) | nominal | 0.87218 | 0.84352 | 0.85281 | 0.87437 | 0.83819 | 0.84919 |
+| `manju_head_hair` (`[5, 7]`, 4 clean) | estimated | 0.87022 | 0.84366 | 0.85309 | 0.87275 | 0.83819 | 0.84988 |
+| `lumine_ai_head_hair` (`[7]`, 5 clean) | nominal | 0.87239 | 0.80966 | 0.79879 | 0.87239 | 0.81174 | 0.82807 |
+| `lumine_ai_head_hair` (`[7]`, 5 clean) | estimated | 0.88124 | 0.81006 | 0.79946 | 0.88124 | 0.81174 | 0.83049 |
+| `pilot_head_hair` (`[1, 2, 3]*`, 4 clean) | nominal | 0.87367 | 0.81315 | 0.76552 | 0.87367 | 0.81315 | 0.76164 |
+| `pilot_head_hair` (`[1, 2, 3]*`, 4 clean) | estimated | 0.80997 | 0.82507 | 0.84678 | 0.80997 | 0.82507 | 0.84990 |
 
-*\*Note on `pilot_head_hair`: held panel `3` is itself flagged as a conflict by `Q1/e4`, explaining why the `estimated` and `nominal` gauges move in opposite directions.*
+*\*Note on `pilot_head_hair`: held panel `3` is itself flagged as a conflict by `Q1/e4`, so the `nominal` and `estimated` gauges move in opposite directions. Keep comparisons strictly within the same common gauge.*
 
-**Honest generated-sheet takeaway:**
-- Under matched clean-view + `Q1/e4` camera estimates, `Arm 4` substantially outperforms `Arm 3` on `lumine_ai_head_hair` (`+0.02928` nominal, `+0.03103` estimated, turning the offset handoff from negative to positive: `0.81174 → 0.83049`) and edges `Arm 3` on `pilot_head_hair` estimated gauge (`0.84990` vs `0.84678`, `+0.03993` over raw nominal), while trailing `Arm 3` slightly on `manju_head_hair` (`0.84988` vs `0.85309`).
-- Consistent with `efb09d6`, dropping flagged panels on un-segmented full-head silhouettes reduces training view count (`6 → 4–5`) and leaves `clean` arms below 6-view `raw_nominal` on `manju` and `lumine_ai`. Because these sheets contain full head silhouettes (solid faces filling the interior window) without 3D ground truth, **2D hair-vs-face semantic segmentation** (tracked in [Issue #2](https://github.com/realTaki/Animaker/issues/2) Job 1) remains a prerequisite for testing open-front compositional hair directly on generated character sheets.
+**Honest same-gauge takeaways & limitations:**
+- **Within-gauge comparisons only:** Under clean views + `Q1/e4` camera estimates, `Arm 4` improves over `Arm 3` on `lumine_ai_head_hair` (`+0.02928` in the nominal gauge: `0.79879 → 0.82807`; `+0.03103` in the estimated gauge: `0.79946 → 0.83049`), edges `Arm 3` on `pilot_head_hair` in the estimated gauge (`0.84990` vs. `0.84678`, which is `+0.03993` over `raw_nominal` *evaluated in the same estimated gauge*, `0.80997` — not a cross-gauge gain over raw nominal's `0.87367` nominal-gauge score), and trails `Arm 3` slightly on `manju_head_hair` (`0.84988` vs. `0.85309` estimated; `0.84919` vs. `0.85281` nominal).
+- **Disclosed scope limits:** (1) All 8 panels participate in the `Q1/e4` camera audit (transductive same-sheet audit; only geometry fitting holds out `[3, 6]`). (2) Dropping conflict panels reduces training view count (`6 → 4–5`), leaving clean arms below 6-view `raw_nominal` on `manju` and `lumine_ai` within both gauges. (3) All three public AI sheets contain full-head silhouettes (`0 px` interior holes because the solid face fills the front arch); **2D hair-vs-face semantic segmentation** ([Issue #2](https://github.com/realTaki/Animaker/issues/2) Job 1) remains a prerequisite for testing open-front hair reconstruction directly on generated character sheets.
 
-![Figure 4: Public AI Character Sheets vs. Arm 4 Reconstructed 3D Meshes](figures/public_ai_sheets_vs_3d.png)
+![Figure 4: Q3/e5 Known-Geometry Quantitative Metrics Summary](q3_e5_summary.png)
 
-![Figure 5: Q3/e5 Quantitative Metrics Summary](q3_e5_summary.png)
+## 6. Provenance, verification & reproduction
 
-## 5. Provenance, receipts & reproduction
+- **Frozen solver (unmodified):** [`compositional_hair.py`](compositional_hair.py) — SHA256 `ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579`
+- **Public AI runner (unmodified):** [`run_ai_hair_demo.py`](run_ai_hair_demo.py) — SHA256 `f809ba4239ececbd337d912dd124817b6f34c6da077f009a0a7d3079606e466e`
+- **Known-geometry driver & loader:** [`run_known_geometry_eval.py`](run_known_geometry_eval.py), [`hjt_eval_kit.py`](hjt_eval_kit.py), [`render_figures.py`](render_figures.py)
+- **Strict replay verifier & mechanism ablation:** [`verify_replay.py`](verify_replay.py), [`ablation_ningguang_mechanisms.py`](ablation_ningguang_mechanisms.py)
+- **Receipts:** [`external-input-identities.json`](external-input-identities.json), [`actual-summary.json`](actual-summary.json), [`known-geometry-replay-proof.json`](known-geometry-replay-proof.json), [`ningguang-mechanism-ablation.json`](ningguang-mechanism-ablation.json), [`corrected-sheet-receipt.json`](corrected-sheet-receipt.json)
 
-- Frozen solver: [`compositional_hair.py`](compositional_hair.py) (SHA256 `ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579`).
-- Known-geometry aggregate receipt: [`actual-summary.json`](actual-summary.json) (aggregate & per-view scalars only; zero copyrighted game geometry, textures, or raw renders).
-- Corrected prospective generated-sheet receipt: [`corrected-sheet-receipt.json`](corrected-sheet-receipt.json).
-- Public CLI & unit tests (pure CPU, zero private assets):
-  ```bash
-  python3 -m unittest discover -s researches/Q3/e5 -p 'test_*.py' -v
-  jupyter execute --timeout=300 --output=experiment-replay researches/Q3/e5/experiment.ipynb
-  python3 researches/Q3/e5/run_ai_hair_demo.py --output-dir /tmp/q3-e5-replay
-  ```
+### Public reproduction commands (zero private assets)
+
+```bash
+python -m pip install -r base/qa/requirements.txt -r researches/requirements-notebook.txt
+python3 -m unittest discover -s researches/Q3/e5 -p 'test_*.py' -v
+
+# Execute the full notebook (public AI replay is split into 3 per-sheet cells of ~65-95 s each;
+# total notebook wall time ~230 s; --timeout=900 provides generous per-cell headroom):
+jupyter execute --timeout=900 --output=experiment-replay researches/Q3/e5/experiment.ipynb
+
+# Or run the public AI-sheet CLI directly and verify every metric against corrected-sheet-receipt.json:
+python3 researches/Q3/e5/run_ai_hair_demo.py --output-dir /tmp/q3-e5-ai-replay
+python3 researches/Q3/e5/verify_replay.py --mode ai --live /tmp/q3-e5-ai-replay/receipt.json
+```
+
+### Known-geometry reproduction commands (requires external private HJT FBX files)
+
+```bash
+python3 researches/Q3/e5/run_known_geometry_eval.py \
+  --lumine-fbx /path/to/Avatar_Girl_Sword_PlayerGirl.fbx \
+  --ningguang-fbx /path/to/Avatar_Lady_Catalyst_Ningguang.fbx \
+  --output-dir /tmp/q3-e5-known-replay \
+  --verify-against researches/Q3/e5/actual-summary.json \
+  --save-meshes
+
+python3 researches/Q3/e5/render_figures.py \
+  --mesh-cache /tmp/q3-e5-known-replay/meshes_cache.pkl \
+  --summary-json /tmp/q3-e5-known-replay/replayed-summary.json \
+  --output-dir /tmp/q3-e5-known-replay/figures
+
+python3 researches/Q3/e5/ablation_ningguang_mechanisms.py \
+  --ningguang-fbx /path/to/Avatar_Lady_Catalyst_Ningguang.fbx \
+  --output /tmp/q3-e5-known-replay/ningguang-mechanism-ablation.json
+```

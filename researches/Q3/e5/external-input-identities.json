@@ -1,0 +1,94 @@
+{
+  "experiment": "Q3/e5",
+  "note": "Private third-party game-model FBX files are kept strictly outside Git per docs/licensing-and-provenance.md. Checksums and deterministic subset selectors below pin the exact external inputs used for actual-summary.json.",
+  "pinned_code": {
+    "compositional_hair.py": "ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579",
+    "run_ai_hair_demo.py": "f809ba4239ececbd337d912dd124817b6f34c6da077f009a0a7d3079606e466e",
+    "camera_audit.py": "b9370cc7513880330f225d88a0799e71d56ed90852d8ddc0cb334f803ef7c67f"
+  },
+  "private_external_assets": {
+    "lumine_10000007": {
+      "expected_filename": "Avatar_Girl_Sword_PlayerGirl.fbx",
+      "bytes": 1217168,
+      "sha256": "4ff5fbe182b1c16824cf5f661973b6d204281eb5cef58ad83edc26baf069d254",
+      "subsets": {
+        "lumine_hair_cap": {
+          "selector": "Body material slot 0 connected island 0 (largest vertex-count component)",
+          "gt_tris": 1702,
+          "H_part_m": 0.274882,
+          "span_m": 0.287113,
+          "target_m": [
+            0.006427,
+            -0.004373,
+            1.418506
+          ],
+          "scale128": 356.654057,
+          "scale640": 1783.270284
+        },
+        "lumine_full_hair": {
+          "selector": "Body material slot 0 connected islands [0, 1, 2] (hair_cap + side_lock_1 + side_lock_2)",
+          "gt_tris": 2073,
+          "H_part_m": 0.363907,
+          "span_m": 0.363907,
+          "target_m": [
+            0.006427,
+            -0.004373,
+            1.373994
+          ],
+          "scale128": 281.390586,
+          "scale640": 1406.952931
+        }
+      }
+    },
+    "ningguang_10000027": {
+      "expected_filename": "Avatar_Lady_Catalyst_Ningguang.fbx",
+      "bytes": 1286784,
+      "sha256": "f0fe5bcc8024ce0e3247df672189b1bc9dfad778c1ce898e5e5a11e537c8880d",
+      "subsets": {
+        "ningguang_upper_hair": {
+          "selector": "Body material slot 0 island 0 (hair_main, triangle centroid z >= 1.36 m) + island 1 (hair_bun)",
+          "gt_tris": 2396,
+          "H_part_m": 0.447996,
+          "span_m": 0.447996,
+          "target_m": [
+            0.0,
+            -0.016576,
+            1.578244
+          ],
+          "scale128": 228.573357,
+          "scale640": 1142.866786
+        }
+      }
+    }
+  },
+  "public_ai_sheets": {
+    "manju_head_hair": {
+      "source": "scratch/manju/inputs/views/head-with-hair/generated-eight-view.png",
+      "sha256": "3e3ba413f44da26063a2322e77bd647c67180a3687a811e805b554be8b071a6e"
+    },
+    "lumine_ai_head_hair": {
+      "source": "references/hjt/generated/head-with-hair-eight-view-ai.png",
+      "sha256": "c94af686a32ea15d40eb8d6808f033d203427752041f234351e25335f669a40c"
+    },
+    "pilot_head_hair": {
+      "source": "scratch/pilot/inputs/views/head-with-hair/head-eight-view.png",
+      "sha256": "9b957aa0cf79d0351601b8f132550bbced1dfca99f828421c1c86f70cd061119"
+    }
+  },
+  "evaluation_config": {
+    "fit_resolution": 128,
+    "eval_resolution": 640,
+    "hole_min_px_at_640": 200,
+    "surface_3d_n_samples": 15000,
+    "surface_3d_seed": 42,
+    "census_ray_grid": {
+      "n_theta": 30,
+      "theta_deg_range": [
+        15,
+        165
+      ],
+      "n_phi": 48,
+      "multi_hit_min_sep_m": 0.005
+    }
+  }
+}

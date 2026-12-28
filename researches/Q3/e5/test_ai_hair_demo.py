@@ -1,5 +1,6 @@
-"""Model-free camera handoff, offset, split, abstention, and primitive geometry regression tests."""
+"""Model-free camera handoff, offset, split, abstention, primitive geometry, and replay-verifier tests."""
 import copy
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -7,6 +8,9 @@ from pathlib import Path
 import numpy as np
 import compositional_hair as ch
 import run_ai_hair_demo as demo
+import verify_replay as vr
+
+HERE = Path(__file__).resolve().parent
 
 
 class CameraHandoffAndPrimitiveTests(unittest.TestCase):
@@ -67,7 +71,6 @@ class CameraHandoffAndPrimitiveTests(unittest.TestCase):
         tris = ch.build_editable_volumetric_mass(env, np.array([0.1, 0.2, 0.3, 0.12, 0.10, 0.14, 0.2, -0.1, 0.15]))
         self.assertEqual(len(tris), 80)
         self.assertTrue(np.all(np.isfinite(tris)))
-        # Outward normals: (centroid - mass_center) . normal > 0 for all triangles
         ctr = np.array([0.1, 0.2, 0.3])
         nrm = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0])
         dots = np.sum(nrm * (tris.mean(axis=1) - ctr[None, :]), axis=1)
@@ -88,6 +91,50 @@ class CameraHandoffAndPrimitiveTests(unittest.TestCase):
             self.assertIn("g cranial_shell", txt)
             self.assertIn("g hair_mass_01", txt)
             self.assertIn("g hair_lock_01", txt)
+
+
+class ReplayVerifierTests(unittest.TestCase):
+    def test_ai_replay_verifier_ignores_timings_and_catches_drift(self):
+        frozen = json.loads((HERE / "corrected-sheet-receipt.json").read_text())
+        live = copy.deepcopy(frozen)
+        live["sheets"]["manju_head_hair"]["arms"]["arm4_clean_camera_estimates"]["runtime_sec"] += 99.5
+        res = vr.verify_ai_replay(live, frozen, check_disk_hashes=True, atol=1e-12)
+        self.assertEqual(res["status"], "VERIFIED")
+        self.assertEqual(res["max_abs_diff"], 0.0)
+        self.assertGreater(res["checked_floats"], 100)
+
+        # Metric drift must fail
+        drifted = copy.deepcopy(frozen)
+        drifted["sheets"]["pilot_head_hair"]["arms"]["arm4_clean_camera_estimates"]["held_estimated_gauge"]["mean_iou"] += 1e-6
+        with self.assertRaises(vr.ReplayMismatchError):
+            vr.verify_ai_replay(drifted, frozen, check_disk_hashes=False, atol=1e-12)
+
+        # Camera estimate drift must fail
+        cam_drift = copy.deepcopy(frozen)
+        cam_drift["sheets"]["manju_head_hair"]["estimated_dx_128"][0] += 1
+        with self.assertRaises(vr.ReplayMismatchError):
+            vr.verify_ai_replay(cam_drift, frozen, check_disk_hashes=False, atol=1e-12)
+
+        # Pinned hash drift must fail
+        sha_drift = copy.deepcopy(frozen)
+        sha_drift["solver_sha256"] = "0" * 64
+        with self.assertRaises(vr.ReplayMismatchError):
+            vr.verify_ai_replay(sha_drift, frozen, check_disk_hashes=True, atol=1e-12)
+
+    def test_known_geometry_verifier_ignores_timings_and_catches_drift(self):
+        frozen = json.loads((HERE / "actual-summary.json").read_text())
+        live = copy.deepcopy(frozen)
+        live["total_wall_sec"] = 999.0
+        live["ningguang_upper_hair"]["arms"]["arm4_multi_primitive"]["runtime_sec"] = 123.4
+        res = vr.verify_known_geometry_replay(live, frozen, check_disk_hashes=True, atol=1e-5)
+        self.assertEqual(res["status"], "VERIFIED")
+        self.assertEqual(res["max_abs_diff"], 0.0)
+        self.assertGreater(res["checked_floats"], 1000)
+
+        drifted = copy.deepcopy(frozen)
+        drifted["ningguang_upper_hair"]["arms"]["arm4_multi_primitive"]["surface_3d"]["sym_rms_over_H"] += 0.0005
+        with self.assertRaises(vr.ReplayMismatchError):
+            vr.verify_known_geometry_replay(drifted, frozen, check_disk_hashes=False, atol=1e-5)
 
 
 if __name__ == "__main__":
