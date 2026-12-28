@@ -1,0 +1,2034 @@
+{
+  "input_sha256": {
+    "protocol": "b7ffea4c8dc960fdf1e866ff2c9a6e16adf8d7fc93dfe936b104819aeddccc5b",
+    "scores": "51c2053af24abce4e50ddaa2a16f09cd4ce70bf89055dcad3ca7dbe6b56efa5e",
+    "author": "301674be07a73827071c33cf5e55a0d38aa80eb65429f79fcc00aaa7c5f0ec0a",
+    "qa": "61e5f6a6b8786d2edb4e62e8f6cc244127d2dc81f83587075660c31b0d934c7d",
+    "roster": "79d8031cb335e0b2b3222fab55b8f2badc0b47eba3f2b9b8224d117e2b2da02f"
+  },
+  "raw_agreement": {
+    "exact": 89,
+    "total": 105
+  },
+  "consensus_counts": {
+    "ordinary": 104,
+    "J": 1
+  },
+  "train_count": 50,
+  "confirmation_count": 38,
+  "discovery_count": 17,
+  "confirmation_consensus_counts": {
+    "ordinary": 38
+  },
+  "methods": {
+    "A": {
+      "threshold": 0.19744178652763367,
+      "calibration_count": 50,
+      "calibration_false_alerts": 2,
+      "confirmation_coverage": 1.0,
+      "confirmation_fp": 0,
+      "confirmation_fp_pairs": [],
+      "confirmation_negatives": 38,
+      "confirmation_unknown": 0,
+      "confirmation_tp": 0,
+      "confirmation_positives": 0,
+      "discovery_score": 0.18851104378700256,
+      "discovery_prediction": "ordinary",
+      "discovery_rank_all": 11,
+      "discovery_valid_coverage": null
+    },
+    "B": {
+      "threshold": 0.051328668370842934,
+      "calibration_count": 50,
+      "calibration_false_alerts": 2,
+      "confirmation_coverage": 1.0,
+      "confirmation_fp": 7,
+      "confirmation_fp_pairs": [
+        [
+          647,
+          648
+        ],
+        [
+          650,
+          651
+        ],
+        [
+          652,
+          653
+        ],
+        [
+          653,
+          654
+        ],
+        [
+          654,
+          655
+        ],
+        [
+          655,
+          656
+        ],
+        [
+          659,
+          660
+        ]
+      ],
+      "confirmation_negatives": 38,
+      "confirmation_unknown": 0,
+      "confirmation_tp": 0,
+      "confirmation_positives": 0,
+      "discovery_score": 0.11942602694034576,
+      "discovery_prediction": "alert",
+      "discovery_rank_all": 1,
+      "discovery_valid_coverage": null
+    },
+    "C": {
+      "threshold": 0.044370273128151894,
+      "calibration_count": 50,
+      "calibration_false_alerts": 2,
+      "confirmation_coverage": 1.0,
+      "confirmation_fp": 8,
+      "confirmation_fp_pairs": [
+        [
+          647,
+          648
+        ],
+        [
+          651,
+          652
+        ],
+        [
+          652,
+          653
+        ],
+        [
+          653,
+          654
+        ],
+        [
+          654,
+          655
+        ],
+        [
+          655,
+          656
+        ],
+        [
+          656,
+          657
+        ],
+        [
+          659,
+          660
+        ]
+      ],
+      "confirmation_negatives": 38,
+      "confirmation_unknown": 0,
+      "confirmation_tp": 0,
+      "confirmation_positives": 0,
+      "discovery_score": null,
+      "discovery_prediction": "unknown",
+      "discovery_rank_all": null,
+      "discovery_valid_coverage": 0.46776522284996863
+    }
+  },
+  "gate": {
+    "C_detects_discovery": false,
+    "C_false_alerts_reduce_50pct_and_at_least1": false,
+    "C_confirmation_coverage_ge90pct": true
+  },
+  "primary_pass": false,
+  "held_sensitivity_identifiable": false,
+  "rows": [
+    {
+      "window": "bald-control",
+      "frames": [
+        20,
+        21
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.09448801726102829,
+      "B": 0.025426870211958885,
+      "C": 0.014483994338661432,
+      "C_min_coverage": 0.964742415183135,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        21,
+        22
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.10746916383504868,
+      "B": 0.02509250771254301,
+      "C": 0.01541247172281146,
+      "C_min_coverage": 0.9645931444453022,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        22,
+        23
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.09472529590129852,
+      "B": 0.023498172871768475,
+      "C": 0.014823590405285358,
+      "C_min_coverage": 0.9647958002007258,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        23,
+        24
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.09987235069274902,
+      "B": 0.024866899475455284,
+      "C": 0.016150333918631077,
+      "C_min_coverage": 0.9638309989671515,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        24,
+        25
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.1084405779838562,
+      "B": 0.025649736635386944,
+      "C": 0.016376368701457977,
+      "C_min_coverage": 0.9634388878161807,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        25,
+        26
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.11467807739973068,
+      "B": 0.026270445436239243,
+      "C": 0.017177044413983822,
+      "C_min_coverage": 0.9630809939063842,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        26,
+        27
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.09891427308320999,
+      "B": 0.024267549626529217,
+      "C": 0.01597746228799224,
+      "C_min_coverage": 0.9608807389086412,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        27,
+        28
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.09955437481403351,
+      "B": 0.024164232425391674,
+      "C": 0.016195363365113735,
+      "C_min_coverage": 0.960580993061327,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        28,
+        29
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.10422159731388092,
+      "B": 0.022719042375683784,
+      "C": 0.016446983441710472,
+      "C_min_coverage": 0.9583897027559816,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        29,
+        30
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.1070183590054512,
+      "B": 0.024706481024622917,
+      "C": 0.01637476123869419,
+      "C_min_coverage": 0.9591450216450217,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-control",
+      "frames": [
+        30,
+        31
+      ],
+      "scope": "control",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.10802187025547028,
+      "B": 0.02305690012872219,
+      "C": 0.01502596028149128,
+      "C_min_coverage": 0.9612772329839138,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        171,
+        172
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.12704366445541382,
+      "B": 0.024433049373328686,
+      "C": 0.015581442043185234,
+      "C_min_coverage": 0.9614657450701362,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        172,
+        173
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1287786066532135,
+      "B": 0.021054113283753395,
+      "C": 0.014288631733506918,
+      "C_min_coverage": 0.9612290582739622,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        173,
+        174
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1303863376379013,
+      "B": 0.025455337949097157,
+      "C": 0.016247956547886133,
+      "C_min_coverage": 0.9594437649670596,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        174,
+        175
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.11684539914131165,
+      "B": 0.022139228880405426,
+      "C": 0.014547590166330338,
+      "C_min_coverage": 0.9582132713658662,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        175,
+        176
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.11463678628206253,
+      "B": 0.027227692306041718,
+      "C": 0.018459836021065712,
+      "C_min_coverage": 0.9568932401706829,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        176,
+        177
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.13666768372058868,
+      "B": 0.028814204037189484,
+      "C": 0.018635619431734085,
+      "C_min_coverage": 0.9583185600767514,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        177,
+        178
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.13996580243110657,
+      "B": 0.025769599713385105,
+      "C": 0.016849826090037823,
+      "C_min_coverage": 0.9544383593201881,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        178,
+        179
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1440921276807785,
+      "B": 0.026452386751770973,
+      "C": 0.016501102596521378,
+      "C_min_coverage": 0.9534331245006937,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        179,
+        180
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.12300858646631241,
+      "B": 0.02678738161921501,
+      "C": 0.017714492976665497,
+      "C_min_coverage": 0.9468835088756148,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        180,
+        181
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.12181422859430313,
+      "B": 0.025340490974485874,
+      "C": 0.015353435650467873,
+      "C_min_coverage": 0.9517130326080048,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        181,
+        182
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.11044158041477203,
+      "B": 0.02950322814285755,
+      "C": 0.015546496491879225,
+      "C_min_coverage": 0.9450278736395009,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        182,
+        183
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.10332924872636795,
+      "B": 0.023241570219397545,
+      "C": 0.016074345912784338,
+      "C_min_coverage": 0.9425831719205636,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "bald-eye-reveal",
+      "frames": [
+        183,
+        184
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.09016353636980057,
+      "B": 0.028145489282906055,
+      "C": 0.016740113496780396,
+      "C_min_coverage": 0.9449677158139238,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        328,
+        329
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18612855672836304,
+      "B": 0.04734370671212673,
+      "C": 0.03508327901363373,
+      "C_min_coverage": 0.8775983005330875,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        329,
+        330
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.19550654292106628,
+      "B": 0.046846916899085045,
+      "C": 0.03884363733232021,
+      "C_min_coverage": 0.8697470240479357,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        330,
+        331
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18423713743686676,
+      "B": 0.045393211767077446,
+      "C": 0.03899788483977318,
+      "C_min_coverage": 0.8849732235632644,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        331,
+        332
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.19026756286621094,
+      "B": 0.047714803367853165,
+      "C": 0.0405750572681427,
+      "C_min_coverage": 0.8727349548386069,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        332,
+        333
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.19744178652763367,
+      "B": 0.04556015320122242,
+      "C": 0.035214440897107124,
+      "C_min_coverage": 0.8872724381906352,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        333,
+        334
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18982332944869995,
+      "B": 0.04742462746798992,
+      "C": 0.03750157728791237,
+      "C_min_coverage": 0.8881936844776451,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        334,
+        335
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.20112337172031403,
+      "B": 0.04270357824862003,
+      "C": 0.034731561318039894,
+      "C_min_coverage": 0.894614472123369,
+      "A_decision": "alert",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        335,
+        336
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18982842564582825,
+      "B": 0.044078972190618515,
+      "C": 0.039426883682608604,
+      "C_min_coverage": 0.8827476392673806,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        336,
+        337
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18021345138549805,
+      "B": 0.036490123718976974,
+      "C": 0.03174777328968048,
+      "C_min_coverage": 0.8933928359859405,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        337,
+        338
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.19079861044883728,
+      "B": 0.04127627797424793,
+      "C": 0.031252927146852016,
+      "C_min_coverage": 0.8989332808502263,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        338,
+        339
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18658089637756348,
+      "B": 0.040726274251937866,
+      "C": 0.03213584050536156,
+      "C_min_coverage": 0.9003216695433861,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        339,
+        340
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18510518968105316,
+      "B": 0.04185304418206215,
+      "C": 0.03918786719441414,
+      "C_min_coverage": 0.8815554651053571,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-first-side",
+      "frames": [
+        340,
+        341
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18028974533081055,
+      "B": 0.03998205438256264,
+      "C": 0.03564326651394367,
+      "C_min_coverage": 0.8960345069653526,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        412,
+        413
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1903543770313263,
+      "B": 0.048774510622024536,
+      "C": 0.03862955421209335,
+      "C_min_coverage": 0.8516242751713231,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        413,
+        414
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1781913936138153,
+      "B": 0.05109074525535107,
+      "C": 0.043787965551018715,
+      "C_min_coverage": 0.8483717690374903,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        414,
+        415
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18145936727523804,
+      "B": 0.047827472910284996,
+      "C": 0.044370273128151894,
+      "C_min_coverage": 0.8509669984634912,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        415,
+        416
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18820977210998535,
+      "B": 0.051328668370842934,
+      "C": 0.04359135217964649,
+      "C_min_coverage": 0.8190358550337375,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        416,
+        417
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17835749685764313,
+      "B": 0.04730351269245148,
+      "C": 0.04238251782953739,
+      "C_min_coverage": 0.8384698120717836,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        417,
+        418
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17996326088905334,
+      "B": 0.04330282099545002,
+      "C": 0.03837714344263077,
+      "C_min_coverage": 0.8370796588609918,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        418,
+        419
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.19825014472007751,
+      "B": 0.04530121199786663,
+      "C": 0.03707583621144295,
+      "C_min_coverage": 0.8551822705904637,
+      "A_decision": "alert",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        419,
+        420
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17221581935882568,
+      "B": 0.04788466542959213,
+      "C": 0.04462712071835995,
+      "C_min_coverage": 0.8362530665837393,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "alert"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        420,
+        421
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18634089827537537,
+      "B": 0.04876174405217171,
+      "C": 0.04245324432849884,
+      "C_min_coverage": 0.8597576672902328,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        421,
+        422
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18517157435417175,
+      "B": 0.057298680767416954,
+      "C": 0.049729008227586746,
+      "C_min_coverage": 0.8570374311359775,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        422,
+        423
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18714767694473267,
+      "B": 0.050677867606282234,
+      "C": 0.04218354448676109,
+      "C_min_coverage": 0.8587125681938672,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        423,
+        424
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1818627566099167,
+      "B": 0.05332209914922714,
+      "C": 0.04285223223268986,
+      "C_min_coverage": 0.8230327966810647,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "hair-opposite-side",
+      "frames": [
+        424,
+        425
+      ],
+      "scope": "validation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1832679808139801,
+      "B": 0.050831252709031105,
+      "C": 0.04315628297626972,
+      "C_min_coverage": 0.8417828294877475,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        560,
+        561
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15269909799098969,
+      "B": 0.049728332087397575,
+      "C": 0.041104983538389206,
+      "C_min_coverage": 0.9047754548650051,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        561,
+        562
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15312500298023224,
+      "B": 0.04414217174053192,
+      "C": 0.03946790657937527,
+      "C_min_coverage": 0.9168535965305817,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        562,
+        563
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14382658898830414,
+      "B": 0.04090479575097561,
+      "C": 0.03597040846943855,
+      "C_min_coverage": 0.9298020014178083,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        563,
+        564
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14008376002311707,
+      "B": 0.04796276614069939,
+      "C": 0.041333653032779694,
+      "C_min_coverage": 0.9289509392012294,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        564,
+        565
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1623161882162094,
+      "B": 0.051871657371520996,
+      "C": 0.0400778092443943,
+      "C_min_coverage": 0.9097066562713186,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        565,
+        566
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17516851425170898,
+      "B": 0.06220700778067112,
+      "C": 0.05803187936544418,
+      "C_min_coverage": 0.9058892015135345,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        566,
+        567
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18075472116470337,
+      "B": 0.0556474681943655,
+      "C": 0.0485928263515234,
+      "C_min_coverage": 0.8977942712098576,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        567,
+        568
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1605680137872696,
+      "B": 0.06490030139684677,
+      "C": 0.0552945788949728,
+      "C_min_coverage": 0.8647214010997744,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        568,
+        569
+      ],
+      "scope": "discovery",
+      "author": "J",
+      "qa": "J",
+      "consensus": "J",
+      "A": 0.18851104378700256,
+      "B": 0.11942602694034576,
+      "C": null,
+      "C_min_coverage": 0.46776522284996863,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "unknown"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        569,
+        570
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15632149577140808,
+      "B": 0.056268079206347466,
+      "C": 0.044587392359972,
+      "C_min_coverage": 0.9244840961986036,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        570,
+        571
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15334439277648926,
+      "B": 0.05225366912782192,
+      "C": 0.041746970266103745,
+      "C_min_coverage": 0.9275313500022967,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        571,
+        572
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15238970518112183,
+      "B": 0.053326694294810295,
+      "C": 0.043536776676774025,
+      "C_min_coverage": 0.9243071331213085,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        572,
+        573
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15855289995670319,
+      "B": 0.05080631002783775,
+      "C": 0.04082539305090904,
+      "C_min_coverage": 0.9305642773840496,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        573,
+        574
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1670977622270584,
+      "B": 0.05343632772564888,
+      "C": 0.04309042915701866,
+      "C_min_coverage": 0.9342124693582209,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        574,
+        575
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17866626381874084,
+      "B": 0.04874775931239128,
+      "C": 0.04269887134432793,
+      "C_min_coverage": 0.9323816460305899,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        575,
+        576
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18349355459213257,
+      "B": 0.05047311261296272,
+      "C": 0.04223005287349224,
+      "C_min_coverage": 0.9350565567072384,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-discovery",
+      "frames": [
+        576,
+        577
+      ],
+      "scope": "discovery",
+      "author": "S",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.16864165663719177,
+      "B": 0.04423832334578037,
+      "C": 0.03953239694237709,
+      "C_min_coverage": 0.9421389512949854,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        632,
+        633
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15827718377113342,
+      "B": 0.03865370526909828,
+      "C": 0.03343110904097557,
+      "C_min_coverage": 0.9524871707150189,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        633,
+        634
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15613150596618652,
+      "B": 0.04038565419614315,
+      "C": 0.033640507608652115,
+      "C_min_coverage": 0.9510092370851865,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        634,
+        635
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14740826189517975,
+      "B": 0.040769198909401894,
+      "C": 0.03296690434217453,
+      "C_min_coverage": 0.9497430356425495,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        635,
+        636
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14427395164966583,
+      "B": 0.04265150614082813,
+      "C": 0.03752073273062706,
+      "C_min_coverage": 0.9430308489079037,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        636,
+        637
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15554919838905334,
+      "B": 0.04380836710333824,
+      "C": 0.036981718614697456,
+      "C_min_coverage": 0.9553731726083611,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        637,
+        638
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1488017737865448,
+      "B": 0.04464411363005638,
+      "C": 0.03719073161482811,
+      "C_min_coverage": 0.9555440010399064,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        638,
+        639
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1546078473329544,
+      "B": 0.04170420579612255,
+      "C": 0.034631410613656044,
+      "C_min_coverage": 0.9548940595346419,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        639,
+        640
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15392640233039856,
+      "B": 0.04849274270236492,
+      "C": 0.04119507223367691,
+      "C_min_coverage": 0.9509588226549724,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        640,
+        641
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1529054343700409,
+      "B": 0.05014272965490818,
+      "C": 0.039058711379766464,
+      "C_min_coverage": 0.9511966701352758,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        641,
+        642
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1727941334247589,
+      "B": 0.049825988709926605,
+      "C": 0.03822845779359341,
+      "C_min_coverage": 0.95183742488752,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        642,
+        643
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.18897861242294312,
+      "B": 0.04879836365580559,
+      "C": 0.03938620910048485,
+      "C_min_coverage": 0.9521221889630823,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        643,
+        644
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17266543209552765,
+      "B": 0.050100525841116905,
+      "C": 0.04309749975800514,
+      "C_min_coverage": 0.9451364457544927,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-rear-side",
+      "frames": [
+        644,
+        645
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.13788297772407532,
+      "B": 0.04299428313970566,
+      "C": 0.0364364068955183,
+      "C_min_coverage": 0.9460625674217907,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        647,
+        648
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.16403575241565704,
+      "B": 0.05242394469678402,
+      "C": 0.047094570472836494,
+      "C_min_coverage": 0.9479976090854751,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        648,
+        649
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17377963662147522,
+      "B": 0.04763114079833031,
+      "C": 0.03874108009040356,
+      "C_min_coverage": 0.9453117097676927,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        649,
+        650
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1805504560470581,
+      "B": 0.04899142496287823,
+      "C": 0.040049925446510315,
+      "C_min_coverage": 0.9466419765787082,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        650,
+        651
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17672079801559448,
+      "B": 0.05235208012163639,
+      "C": 0.041590943932533264,
+      "C_min_coverage": 0.944257551724739,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        651,
+        652
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14164623618125916,
+      "B": 0.05051099322736263,
+      "C": 0.04690287262201309,
+      "C_min_coverage": 0.9420743570695815,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        652,
+        653
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.13981901109218597,
+      "B": 0.05723373964428902,
+      "C": 0.049509936943650246,
+      "C_min_coverage": 0.9401247703752206,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        653,
+        654
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.15170548856258392,
+      "B": 0.06203561834990978,
+      "C": 0.051746634766459465,
+      "C_min_coverage": 0.929193721467416,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        654,
+        655
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14716097712516785,
+      "B": 0.05762831121683121,
+      "C": 0.046989258378744125,
+      "C_min_coverage": 0.9243554387458587,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        655,
+        656
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1532851755619049,
+      "B": 0.05365208722651005,
+      "C": 0.049713119864463806,
+      "C_min_coverage": 0.9185046378712639,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        656,
+        657
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.1794629544019699,
+      "B": 0.04864071123301983,
+      "C": 0.0473682526499033,
+      "C_min_coverage": 0.9278700333636639,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        657,
+        658
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.17690972983837128,
+      "B": 0.049912264570593834,
+      "C": 0.04294316843152046,
+      "C_min_coverage": 0.9175420067210753,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        658,
+        659
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.13750511407852173,
+      "B": 0.05093640647828579,
+      "C": 0.04285795986652374,
+      "C_min_coverage": 0.9197803903309665,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-sword-reveal",
+      "frames": [
+        659,
+        660
+      ],
+      "scope": "confirmation",
+      "author": "V",
+      "qa": "V",
+      "consensus": "ordinary",
+      "A": 0.14488869905471802,
+      "B": 0.06123366020619869,
+      "C": 0.050282225012779236,
+      "C_min_coverage": 0.9120742176682359,
+      "A_decision": "ordinary",
+      "B_decision": "alert",
+      "C_decision": "alert"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        707,
+        708
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.060921113938093185,
+      "B": 0.03632104769349098,
+      "C": 0.029845664277672768,
+      "C_min_coverage": 0.9380587324576737,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        708,
+        709
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.0502859465777874,
+      "B": 0.029215827584266663,
+      "C": 0.02498011291027069,
+      "C_min_coverage": 0.9446872268697715,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        709,
+        710
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.041396189481019974,
+      "B": 0.02636121306568384,
+      "C": 0.02260030433535576,
+      "C_min_coverage": 0.946836676074631,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        710,
+        711
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.02927873283624649,
+      "B": 0.02190052904188633,
+      "C": 0.019173813983798027,
+      "C_min_coverage": 0.9476222002923064,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        711,
+        712
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.022385619580745697,
+      "B": 0.018398767337203026,
+      "C": 0.01576286554336548,
+      "C_min_coverage": 0.951005260593035,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        712,
+        713
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.05458027124404907,
+      "B": 0.02357987593859434,
+      "C": 0.019473622553050518,
+      "C_min_coverage": 0.9494092548001947,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        713,
+        714
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.0775534063577652,
+      "B": 0.020477689802646637,
+      "C": 0.017154079861938953,
+      "C_min_coverage": 0.9501184095724792,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        714,
+        715
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.09240707010030746,
+      "B": 0.016591466031968594,
+      "C": 0.014345893636345863,
+      "C_min_coverage": 0.95058240828314,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        715,
+        716
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.11378073692321777,
+      "B": 0.023990842513740063,
+      "C": 0.019888684153556824,
+      "C_min_coverage": 0.9482752200196125,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        716,
+        717
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.1258976310491562,
+      "B": 0.01876787096261978,
+      "C": 0.015785844530910254,
+      "C_min_coverage": 0.9476407387235728,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        717,
+        718
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.13638174533843994,
+      "B": 0.02232703659683466,
+      "C": 0.018930370919406414,
+      "C_min_coverage": 0.9476569058318107,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    },
+    {
+      "window": "body-return-front",
+      "frames": [
+        718,
+        719
+      ],
+      "scope": "confirmation",
+      "author": "S",
+      "qa": "S",
+      "consensus": "ordinary",
+      "A": 0.144961878657341,
+      "B": 0.0241191778331995,
+      "C": 0.020214328542351723,
+      "C_min_coverage": 0.9472135708394371,
+      "A_decision": "ordinary",
+      "B_decision": "ordinary",
+      "C_decision": "ordinary"
+    }
+  ]
+}
