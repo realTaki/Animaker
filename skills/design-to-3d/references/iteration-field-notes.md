@@ -1,6 +1,6 @@
 # Field notes: working from one AI sheet with a non-expert
 
-Lessons from a nine-revision agent build of an animated Willow ([measured retrospective](../../../researches/Q7/e1/experiment.ipynb)). Except where a measurement is linked, these are experience from one character, not tested rules.
+Lessons from a nine-revision agent build of an animated Willow ([measured retrospective](../../../researches/Q7/e1/experiment.ipynb)). Except where a measurement is linked, these are experience from one character, not tested rules. Whether they help another agent is planned as [Q7/e5](../../../researches/Q7/e5/README.md).
 
 ## Before modeling
 

@@ -50,20 +50,20 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 
 - Changing a finished base body is usually faster for a beginner than starting from nothing. Keep its edge layout, change proportions with named numbers, and check its licence before publishing. **[general]**
 - Give every elbow, knee and finger joint at least three edge loops, better five, with one on the joint. **[general]**
-- Plain skinning thins a joint: 71% of its depth is left halfway through a 90° bend, 38% at 135°. [`bendCorrection`](../../../base/rig/bend-correction.mjs) returns the corrective shape that brings it back to 100% on a test tube. **[measured]** It does not add muscle bulge or stop skin crossing inside a tight bend.
+- Plain skinning thins a joint: 71% of its depth is left halfway through a 90° bend, 38% at 135°. [`bendCorrection`](../../../base/rig/bend-correction.mjs) returns the corrective shape that brings it back to 100% on a test tube. **[measured; real joints are planned as [Q9/e2](../../../researches/Q9/e2/README.md)]** It does not add muscle bulge or stop skin crossing inside a tight bend.
 - Spread a wrist twist over one or two extra forearm bones instead of one joint. **[general]**
 
 ## Clothes
 
-- Draw the two border lines of a panel and fill the space with [`edgeSheet`](../../../base/garments/edge-sheet.mjs). It adds folds that grow towards the hem, gives the cloth thickness, and pushes it off simple body shapes. **[measured on one sample: closed, 6 mm clearance]**
+- Draw the two border lines of a panel and fill the space with [`edgeSheet`](../../../base/garments/edge-sheet.mjs). It adds folds that grow towards the hem, gives the cloth thickness, and pushes it off simple body shapes. **[measured on one sample: closed, 6 mm clearance; a real garment is planned as [Q9/e3](../../../researches/Q9/e3/README.md)]**
 - Start tight clothes as a copy of the body surface moved outwards. Then hide or delete the skin that can never be seen, so it cannot poke through. **[general]**
 - Clearance in the rest pose proves nothing about motion. Check a crouch, raised arms and a turn. **[seen]**
 
 ## Cartoon shading and ink
 
-- A two-tone shader turns small bumps into stains. [`softNormals`](../../../base/drawing/soft-normals.mjs) lights the face as if it were a smooth egg and leaves the shape alone. On a bumpy test face the worst case fell from four light and shadow patches to two. **[measured]** Keep the real normals on ears and neck.
+- A two-tone shader turns small bumps into stains. [`softNormals`](../../../base/drawing/soft-normals.mjs) lights the face as if it were a smooth egg and leaves the shape alone. On a bumpy test face the worst case fell from four light and shadow patches to two. **[measured; real faces are planned as [Q10/e2](../../../researches/Q10/e2/README.md)]** Keep the real normals on ears and neck.
 - For full control, bake a face shadow map: the light angles at which each point turns bright and dark. `shadowIntervals` makes a first version to paint over. Points facing forward need only the second number. **[general]**
-- Outlines made from an enlarged copy tear at hard edges and colour seams. [`outlineShell`](../../../base/drawing/outline-shell.mjs) moves all copies of a corner together, even when they ask for different widths, so the gap is zero. **[measured]**
+- Outlines made from an enlarged copy tear at hard edges and colour seams. [`outlineShell`](../../../base/drawing/outline-shell.mjs) moves all copies of a corner together, even when they ask for different widths, so the gap is zero. **[measured on sample shapes; whole heads are planned as [Q10/e3](../../../researches/Q10/e3/README.md)]**
 - Draw the outer line thicker than inner lines, thin it towards lock tips, and tie its width to screen size with limits. **[general]**
 
 ## Check the exported file

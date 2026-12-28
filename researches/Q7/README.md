@@ -11,3 +11,5 @@
 **Comparison design.** Hold the underlying agent model fixed across three arms with identical reference inputs and coding tools: (1) plain agent, (2) agent + `skills/design-to-3d/`, and (3) agent + skill + prebuilt specialized tools. Compare geometric accuracy, conflict detection, editability, wall-clock time, token/compute cost, and human intervention count on actual game-model and AI-reference benchmarks.
 
 - [e1](e1/experiment.ipynb) (mask re-score archive): nine revisions of one agent-built Willow. The first overlay round cut contour error from 1.39% to 1.05% of height; later animation work lost most of the gain unnoticed.
+- [e4](e4/README.md): horizontal bands on heads computed from outlines (in progress).
+- [e5](e5/README.md): do the field notes and the beginner guide help another agent? (planned).
