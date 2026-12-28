@@ -1,6 +1,17 @@
-# Q10/e2 — Smooth lighting normals on real faces
+# Q10/e2, second run — Smooth lighting normals on the finished heads
 
 **Status:** completed on two heads. The claim **fails as registered**: the stains go, but the nose shadow goes with them.
+
+**Why a second run.** Two agents ran this registered question on the same morning without knowing of each other. The [first run](../README.md) reached main first and is the main entry. It used bare work-in-progress heads and one light height; this one uses the exported Willow and Manju characters and three light heights. Protocol, code and data are independent.
+
+| | First run | This run |
+|---|---|---|
+| Verdict on the default | rejected | rejected |
+| Reason | on Willow, more stray patches than Laplacian smoothing | nose shadow gone at every light direction |
+| Nose relief left at full strength | 42 of 90 views and lights (Willow), 40 of 122 (Manju) | 0 of 20 and 0 of 64 light directions |
+| Preferred picture | Laplacian, by an independent blind reviewer | full strength, by the author's own blind ranking |
+
+The nose numbers do not contradict each other: the first run counts any mixed light on the nose in eight views, this one counts only a real shadow beside the nose in the front view. For the preference, trust the first run more, because its reviewer had not written the test.
 
 **Claim to test.** Lighting a face as if it were a smooth egg ([`softNormals`](../../../../base/drawing/soft-normals.mjs)) removes stains from two-tone shading without losing the shape. So far measured on one bumpy test face (worst case from four light and shadow patches to two).
 
@@ -38,7 +49,7 @@
 - **Keeping the nose (arm 5)** brings the shadow back in only 4 of 20 and 10 of 64 directions, and leaves a lit island on the nose when the light comes from the side (second and fourth row).
 - **Preference** over eight scenes, best to worst mean place: arm 2 (1.4), arm 4 and arm 5 (2.6 each), half strength (3.6), geometric (4.8). Arm 5 came first in three front views and last in two side views. One AI judge, blind to the labels but the author of this test ([judge.json](judge.json)); not a human preference.
 
-**Practical rule.** Use `softNormals` at full strength for the face, and do not expect a nose shadow from it. Draw that shadow as a separate shape or in a face shadow map. On Manju, whose face relief is rougher, the gain is large; on an already smooth face like Willow's it is small.
+**Practical rule.** `softNormals` clears stains, most on a rough face like Manju's, but do not expect a nose shadow from it. Draw that shadow as a separate shape or in a face shadow map. Compare it with plain Laplacian smoothing first: that comes close without an egg or a mask, and the first run's reviewer liked it better.
 
 **Limits.** Two heads by the same workflow, without hair. No cast shadows and no bias or ramp: a pixel is lit or not. The optional sample head with authored normals was not added. One reference line was added after the first run, to learn the lowest possible count ("floor" in [result.json](result.json)); no threshold was changed.
 

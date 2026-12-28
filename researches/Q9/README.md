@@ -7,8 +7,8 @@
 **Metrics.** Actual matched-view visual quality, physical topology and attachment, local edit response and collateral changes, control count, render/export compatibility, runtime, integration effort, and human edits. Record the tool's capabilities and cost separately from the agent-skill comparison in [Q7](../Q7/README.md).
 
 - [e1 — Actual Willow hair operator comparison](e1/experiment.ipynb): completed; both alternatives miss the preregistered criteria (NURBS 8/9, Loft 7/9). NURBS improves sampled smoothness but requires intersection and edit checks; Loft preserves section positions but changes contact and native UV correspondence. This measures localized operator behavior on an early groom, whose crown and appended curls still need whole-form redesign. First validate the complete layered hairstyle, then make artistic-quality operator comparisons.
-- [e2](e2/README.md): corrective bend shapes on a real elbow and knee (planned).
-- [e3](e3/README.md): cloth panels between two border lines on a real garment (planned).
+- [e2 — Corrective bend shapes on a real elbow and knee](e2/README.md): completed, holds. At 90° the joint keeps 98 and 99% of its depth against 72 and 71% for plain skinning; two more edge loops change nothing. The hollow behind the knee is not filled.
+- [e3 — Cloth panels between two border lines](e3/README.md): completed, holds once the arms are listed as things to avoid (added after the first run; without them the coat cuts into the arm). Outline within 0.1% of the hand-made coat and closer on the cape, with fewer hand-set values; one view of each panel fits worse, and there is no cloth motion.
 - [e4 — Native CPU camera verification with Three-Live](e4/experiment.ipynb): actual eight-view fixed silhouettes pass (IoU at least .99765; P95 boundary 1 px); one persistent local MCP process takes 0.646 s for the eight exact masks versus 12.424 s using cold calls. Original color/clay parity and native rig validation miss their gates. Use the optional headless route for repeated static projection evidence, alongside ordinary material/motion and strict physical geometry checks.
 
 ## Candidate Three.js agent tools
