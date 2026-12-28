@@ -20,7 +20,7 @@ Visit the [interactive research progress page](https://realtaki.github.io/Animak
 
 - `base/`: reusable, role-independent geometry, fitting, drawing, rigging, motion, web host, and QA modules.
 - [`references/`](references/README.md): known-geometry benchmark metadata ([HJT catalog](references/hjt/README.md)), AI-generated reference sheets, and literature notes.
-- [`researches/`](researches/README.md): research questions (`Q1`–`Q8`) and experiments (`e1`–`e4`) with code and measured results.
+- [`researches/`](researches/README.md): research questions (`Q1`–`Q8`) and experiments (`e1`–`e6`) with code and measured results.
 - [`scratch/`](scratch/README.md): independent character studies ([Pilot](scratch/pilot/README.md), [Manju](scratch/manju/README.md), [Willow](scratch/willow/README.md)), each with its own profiles, local adapters, and `inputs/`.
 - `skills/design-to-3d/`: reusable agent modeling skill, topology/deformation guide, anti-pitfall checklists, and prompt templates.
 - `tools/`: shared build and QA scripts.

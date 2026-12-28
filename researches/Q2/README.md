@@ -10,5 +10,6 @@
 - [e2](e2/experiment.ipynb): independent thin EyeStar plane and curved eyelid crease (completed positive).
 - [e3](e3/experiment.ipynb): iris-base outline, interior marker, and multi-axis domain ablations (negative for full rear coverage).
 - [e4](e4/README.md): fixed-camera identifiability mechanism note (archived synthetic check).
+- [e5](e5/README.md): painted view-dependent features vs. fixed 3D features (planned).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.

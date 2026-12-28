@@ -10,3 +10,4 @@
 - [e2](e2/README.md): single-valued radial cap/fringe disk (negative: fills `99.99%` of held face-window holes).
 - [e3](e3/experiment.ipynb): continuous cross-layer clearance diagnosis and exact actual replay on Manju R85 hair meshes.
 - [e4](e4/experiment.ipynb): compositional layered editable hair (open-front shell + nape inner lining + residual-driven tapered bangs locks, `<= 1,680 T`, pure CPU, mask-only) — **completed positive**: drops Lumine held hole false-fill `99.99% -> 4.69%` and 3D RMS/H `0.05788 -> 0.03001`, cross-tested on Ningguang (`10000027`) and negative corrected geometry-held AI-sheet comparisons, with actual visual evidence inline.
+- [e6](e6/README.md): fringe that keeps the brow visible in profile (planned).
