@@ -70,3 +70,15 @@ For actual physical stage/raw sweep diagnosis only (no source frame/Chromium inp
 The role-free [continuous coupled clearance contract](../../../base/neutral-study/continuous-cross-layer-clearance.md) records the next geometry hypothesis. No synthetic experiment result is used here.
 
 Original source handoff SHA-256 1c37181a6062bc0d4e46e5c9301bc1001004e7ded55b47e3533d415c7cc49e69 and manifest 7b4db290e397d8dd26a92daa616d389b07092c6a3fd3d0d9f10011ee9b77dfe1. The source executables, instrumentation patch, input/result receipts and single actual screenshot are unchanged.
+
+## Same physical geometry: Barbara authored normal field
+
+The current executed notebook also presents a controlled real Barbara fixed-normal study (3/6, rejected). Area normals vs a local compatible root blend are compared with the independently held original authored normals. Mean angular error 6.005° → 5.553°; held-light pixel error improves only 1.86% / 2.33%. The actual geometry, existing contact pairs, silhouette and protected corners remain fixed. Broad authored shading is visibly smoother; local transfer alone is insufficient. See [actual comparison](actual-barbara-normal-comparison.jpg), [source-free receipt](receipts/barbara-normal-actual-aggregate.json) and [method protocol](code/barbara-normal/protocol.md).
+
+```sh
+python run.py --study barbara-normal --stored-results
+python run.py --study barbara-normal --blender /path/to/blender \
+  --barbara-fbx /path/to/authorized/source.fbx --workdir /path/to/new/external/study
+```
+
+Blender 4.3.2 uses the existing exact shared source inspector. `--scope diagnosis` runs preflight/candidate/freeze; default `--scope all` adds the actual held evaluator. The author clean-replayed actual source preparation and candidate artifacts byte-for-byte, and independent QA reproduced the original held metrics. Original frozen source lineage and input identities are recorded in `receipts/barbara-normal-*`; the private original mesh and measured normals remain external.
