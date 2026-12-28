@@ -1,9 +1,5 @@
-# Q2/e4 — Fixed-camera identifiability mechanisms
+# Q2/e4 — Fixed-camera depth identifiability
 
-**Status:** active — real-data follow-up queued after the current head reconstruction work.
+**Completed: mixed actual evidence.** The real-source repeat uses Fischl's isolated 45-vertex/50-triangle eyepatch, fixed editable depth-chart representation, known cameras, and controlled oracle 2D correspondences. Mixed-axis silhouette observations improve frontal depth; oracle tracks improve it substantially in matched arms. Mixed + oracle does not dominate horizontal + oracle and extreme grazing angles remain ambiguous.
 
-**Question.** When can calibrated silhouettes determine an editable depth surface, and when do visible interior correspondences or grazing-angle views supply the missing information?
-
-**Next experiment.** Use actual known-geometry anime head components and a real editable candidate family. Hold camera and representation fixed while comparing silhouette-only observations, observed interior correspondences, and informative oblique/grazing views at a controlled budget. Measure held silhouette support, true surface/depth error, visible-region coverage, conditioning and geometric validity. Select the actual component and freeze its protocol after reviewing the current reconstruction evidence.
-
-This general head-surface identifiability question complements rather than repeats [e3's iris-specific observations and domain test](../e3/experiment.ipynb). See [orthographic observability](../../../base/fit/orthographic-observability.md). The earlier synthetic mechanism check remains in Git history; no real-data result is recorded yet.
+[Read the current experiment, inline actual comparison, plots, and optional full replay](experiment.ipynb). The [preregistration](preregister.json), [driver](run_actual.py), [aggregate](aggregate.json) and [audit summary](independent-validation.json) are the source-only study. The earlier synthetic mechanism check remains in Git history. This tests a different actual component from the [Q2/e3 iris experiments](../e3/experiment.ipynb), not an end-to-end AI image reconstruction.

@@ -1,9 +1,7 @@
 # Q1/e2 — Sector-sensitive camera abstention
 
-**Status:** active — independent real-data repeat queued.
+**Completed: negative primary result (4/6).** The real-data repeat replaces the historic synthetic check using a known-template silhouette matcher. All three arms accept five beneficial and zero harmful corrections on 19 known source queries; the primary gain cannot be established at this floor. Whole-region omission raises six additional warnings on actual AI sheets with unknown true yaw.
 
-**Question.** Does checking camera sensitivity to missing angular sectors or feature regions prevent harmful pose corrections when AI reference features drift or disagree?
+[Read the complete current experiment, inline figures, and replay instructions](experiment.ipynb). The [frozen protocol](protocol.md), [exact source roster](source-roster.json), [original driver](run.py), and recorded fit/result JSON support independent reproduction. Authorized external source observations are required for a full replay; fill `config.example.json` and set `ANIMAKER_Q1E2_CONFIG` before running the notebook, or execute the three driver stages documented there.
 
-**Next experiment.** Compare the shared-camera marker/silhouette baseline with a sector-sensitive abstention policy using actual game-model renders with known camera truth and genuine AI-generated references. Use the same input observations and candidate budgets across arms. Separate fit, threshold selection, and held evaluation before measuring true camera error, harmful corrections, conditional error, and coverage. Assess uncalibrated AI views using held evidence rather than treating their nominal yaw as true.
-
-This is a pose-correction/abstention test distinct from [e1 source calibration](../e1/experiment.ipynb) and [e4 silhouette weighting](../e4/experiment.ipynb). See the [camera calibration method](../../../skills/design-to-3d/references/rigid-source-calibration.md). The earlier synthetic mechanism check remains in Git history. The real-data protocol, inputs and results will be recorded here after execution.
+Related: [e1 source calibration](../e1/experiment.ipynb), [e4 silhouette weighting](../e4/experiment.ipynb), and [camera calibration method](../../../skills/design-to-3d/references/rigid-source-calibration.md). The prior synthetic check remains in Git history.

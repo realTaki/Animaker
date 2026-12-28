@@ -1,0 +1,139 @@
+{
+  "scope": "Historical genuine AI-generated full-body sheets; independent current visual check, not calibrated ground truth or held statistical positives. All drawings retained as original canonical input files.",
+  "canonical_root": "scratch/willow/inputs/views/body",
+  "sheets": [
+    {
+      "file": "full-body-four-view.png",
+      "sha256": "e7effcb7a7478ec68ab92e141b17ca1a076adb5b6c42720273884f3b52882a28",
+      "label": "Earlier GPT four-view",
+      "image_size": [
+        1536,
+        1024
+      ],
+      "panels": [
+        {
+          "pose": "Front",
+          "finding": "Hilt and belt attachment viewer-right: wearer-left anchor.",
+          "visible": "full sword",
+          "classification": "left anchor"
+        },
+        {
+          "pose": "Oblique, nose right",
+          "finding": "Camera nominally toward wearer-right: sword drawn in front of near flank, depth/attachment uncertain.",
+          "visible": "full sword",
+          "classification": "ambiguous"
+        },
+        {
+          "pose": "Profile, nose right",
+          "finding": "Far-side left attachment should be behind hip in strict right profile; long scabbard appears across near thigh. Apparent anomaly; actual yaw, pose and cape/leg depth unavailable.",
+          "visible": "full sword",
+          "classification": "candidate conflict; not confirmed"
+        },
+        {
+          "pose": "Rear",
+          "finding": "Small lower shaft/tip at viewer-left through cape, consistent with wearer-left. Attachment occluded.",
+          "visible": "partial lower shaft",
+          "classification": "consistent side cue, attachment unknown"
+        }
+      ],
+      "presentation_crop_x_edges": [
+        0,
+        412,
+        770,
+        1111,
+        1536
+      ]
+    },
+    {
+      "file": "gemini-four-view-alternative-a.jpg",
+      "sha256": "f48551bdbfea91e282535c25a77d11c0d560922c9d5e31e44a5d6d910da2072b",
+      "label": "Gemini alternative A",
+      "image_size": [
+        2688,
+        1512
+      ],
+      "panels": [
+        {
+          "pose": "Front",
+          "finding": "Hilt and scabbard viewer-right: wearer-left anchor.",
+          "visible": "full sword",
+          "classification": "left anchor"
+        },
+        {
+          "pose": "Profile, nose left",
+          "finding": "Camera toward wearer-left: full sword visible on near side.",
+          "visible": "full sword",
+          "classification": "consistent"
+        },
+        {
+          "pose": "Rear",
+          "finding": "Scabbard viewer-left, same wearer-left; hilt partially behind cape.",
+          "visible": "lower scabbard",
+          "classification": "consistent side cue"
+        },
+        {
+          "pose": "Profile, nose right",
+          "finding": "Only protruding hilt/guard on far side; scabbard hidden behind body/cape.",
+          "visible": "partial hilt",
+          "classification": "ordinary occlusion plausible"
+        }
+      ],
+      "presentation_crop_x_edges": [
+        0,
+        790,
+        1340,
+        2010,
+        2688
+      ]
+    },
+    {
+      "file": "gemini-four-view-alternative-b.jpg",
+      "sha256": "5a5eca5ac4466902f75e4c75f3448d49ca041b5657188490bcea14d254527708",
+      "label": "Gemini alternative B",
+      "image_size": [
+        2688,
+        1512
+      ],
+      "panels": [
+        {
+          "pose": "Front",
+          "finding": "Hilt and belt attachment viewer-right: wearer-left anchor.",
+          "visible": "full sword",
+          "classification": "left anchor"
+        },
+        {
+          "pose": "Profile, nose left",
+          "finding": "Camera toward wearer-left: long scabbard visible near hip.",
+          "visible": "full sword",
+          "classification": "consistent"
+        },
+        {
+          "pose": "Rear",
+          "finding": "Lower scabbard viewer-left, attachment obscured by cape.",
+          "visible": "partial lower shaft",
+          "classification": "consistent side cue"
+        },
+        {
+          "pose": "Profile, nose right",
+          "finding": "No sword visible; far-side body/cape occlusion plausible.",
+          "visible": "not discernible",
+          "classification": "ordinary occlusion plausible"
+        }
+      ],
+      "presentation_crop_x_edges": [
+        0,
+        738,
+        1330,
+        2010,
+        2688
+      ]
+    }
+  ],
+  "notes": [
+    "For an unmirrored person, frontal image right corresponds to wearer's left; rear image left remains wearer's left. Nose facing left/right implies approximate near-side camera, not exact yaw. No physical depth, camera calibration, or exact source pose is available for these generated drawings.",
+    "The earlier GPT right-facing profile is a useful observed candidate local contradiction; neither exact attachment depth nor a physically true 3D source is available. The two alternatives make the intended left-side design clearer, not a verified correction of the same generated subject.",
+    "Existing actual model Q5/e3 two independent Fischl AI sheets had zero confirmed contradictions; do not convert user-reported suspicion or this candidate into a ground-truth positive. No positive sensitivity estimate.",
+    "The current Willow wardrobe GLB has actual body/cape geometry but no sword/scabbard mesh; it cannot independently adjudicate sword occlusion or supply known true 3D target. Do not create a proxy and call it truth.",
+    "The comparison figure crops each source panel at manually observed gaps between characters solely for presentation; no geometric fit uses these crops or per-view scaling."
+  ]
+}

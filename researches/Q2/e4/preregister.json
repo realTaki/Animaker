@@ -1,0 +1,32 @@
+{
+  "schema": "Animaker-Q2-e4-real-fischl-v1",
+  "scope": "Private real-source known-camera identifiability experiment, not a production model or training target; no raw source redistribution. Different actual component from Lumine iris e3. Isolated double-sided geometry acquisition is an explicit controlled condition, not in-game occlusion or ordinary AI image input.",
+  "source": {
+    "character": "Fischl real preexisting HJT author/publisher asset, private reference only",
+    "geometry_json_sha256": "0cc731c0ebd4e849f14cef75d3d6e0d5179d46f6ea9183aaeda71dcd7c8df462",
+    "component_receipt_sha256": "574c481995a33c40d5a54cb3b3cc1616c1eaf03381ed4cc0876bddc931561745",
+    "fbx_sha256": "6902ca6811b5251e594e0087e9bebaac699689bc784821c42013b2d14fd6ed5f",
+    "camera_receipt_sha256": "e2ac4128978b1caeb5d2c70a109a988e839a9787865ce1ec6776427fc460abeb",
+    "component": "Body groups[0] components index15, positive-X actual 50 indexed triangle eye patch; exact receipt face IDs; not the 60T iris. Choose before any source fit or new held views.",
+    "axes": "original Blender imported world (X lateral, -Y forward, +Z up), metres"
+  },
+  "camera_acquisition": {
+    "resolution": 640,
+    "target_and_scale": "exact existing source camera receipt fixed head target and orthographic scale; no per-view crop/fit or pose changes other than known yaw/elevation",
+    "visibility": "actual original isolated triangle mesh rendered two-sided, nearest-depth z buffer; true pixel-center triangle/id/depth readback. Same two-sided condition for candidates. Only front-visible region depth scored; no unobserved complete thickness claim.",
+    "horizontal_train": [[0,0],[-15,0],[15,0],[-30,0],[30,0]],
+    "mixed_train": [[0,0],[-70,0],[70,0],[-35,25],[35,-25]],
+    "held": [[-45,0],[45,0],[-85,12],[85,-12],[0,35],[0,-35],[-25,-15],[25,15]],
+    "logical_split": "source files contain truth, but fit procedure receives only selected training masks and optional 2D marker tracks. Held masks and true depth/geometry comparison only after candidates frozen. One subject; no universal inference."
+  },
+  "candidate": {
+    "common_footprint": "from actual frontal isolated binary mask only: observed 2D bbox center, centroid, 64 angular rays sampled at 0.25 pixel, five concentric rings plus one center; fixed chart all arms. Verify a single connected visible region, radial support and actual planar front raster IoU >= 0.93. If not, reject this representation without adapting to held truth.",
+    "depth_field": "independent total-degree-3 normalized polynomial [1,u,v,u^2,uv,v^2,u^3,u^2v,uv^2,v^3] on fixed observed XY footprint, shared 10 coefficients; depth center known camera target Z; normalization by half max frontal bbox span. Bounds [-6,6] in scaled units. Not using original source vertices/triangles as candidate.",
+    "optimization": "actual source mask directional supports in 32 equally spaced screen directions; candidate exact projected triangle-vertex support; only if training mask convex hull IoU >= 0.90 for each view. Pixel-cell support uses 0.5(|dx|+|dy|). Same optimizer, weights, deterministic initial Z shifts [-2,0,2] and all other coeff zero, SciPy least_squares max_nfev160; normalized per-view rows, equal marker-group weight, fixed weak coeff regularization. No held tuning.",
+    "marker_control": "same 3x3 front bbox targets nearest to 2px-eroded source interior, deterministic unique separation >= 6px. Actual frontal source visible triangle depth gives true 3D point solely for observation generation; estimator sees front observed XY and real projected (x,y) at training cameras when depth-visible; oracle correspondences explicitly labeled. Marker arms require >=3 distinct marker identities visible in >=2 nonfront cameras; missing observations reported. No source marker depths used in fit."
+  },
+  "arms": ["H-mask", "H-mask+markers", "Mixed-mask", "Mixed-mask+markers"],
+  "fixed_regularizer": [0.0,0.025,0.025,0.07,0.07,0.07,0.14,0.14,0.14,0.14],
+  "metrics": ["training support residual and actual raster IoU", "observation-only Jacobian rank and condition", "held actual silhouette IoU and symmetric contour distance", "held common-visible depth RMSE and coverage", "true frontal visible-region axial depth RMSE/MAE using actual source raster (boundary eroded; non-evaluable omitted)", "candidate mesh area/orientation/crossing gate", "actual result figures"],
+  "interpretation": "Exploratory per-case benefit if marker or mixed-view arm reduces true frontal visible-depth RMSE >= 10% relative to matched base without >0.03 held mean IoU loss and invalid geometry. These are predeclared observations, no significance/general calibration claim. Preserve all failures and abstentions. Do not equate known-camera oracle markers to ordinary unspecified generated source."
+}
