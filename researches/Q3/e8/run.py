@@ -173,7 +173,7 @@ def draw(job):
     return picture(shared + [(v, t) for _, v, t in pieces], yaw, drawn=painted)[0]
 
 
-def blind(rest, turn, out, pool, seed=20261228):
+def blind(rest, turn, out, pool, seed=20261230):
     """Sixteen shuffled pairs. The key goes into its own file."""
     jobs, views = [], [('still', None, y) for y in STILL] + [('turn', m, y) for m, y in MOVING]
     paint = {k + 2: v for k, (_, v, _) in enumerate(rest['sheet'])}

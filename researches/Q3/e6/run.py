@@ -1,6 +1,6 @@
 """Q3/e6: which fringe keeps the front drawing and still shows the brow from the side?  See README.md.
 
-    python run.py [output folder]     (about a minute on four cores)
+    python run.py [output folder]     (about two minutes on four cores)
 """
 import json
 import sys
@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-from fringe import ARMS, READ, built, painter, pieces, shared, slid, traced, view
+from fringe import ARMS, HERE, READ, built, painter, pieces, shared, slid, traced, view
 from scene import INK, ROOT, head, join, picture, project, raster  # ../e8, on the path through fringe.py
 from board import board  # ../e8
 
@@ -76,7 +76,7 @@ def score(job):
 
 def measure(pool):
     out, jobs = {}, [(n, a, y) for n in NAMES for a in ARMS for y in sorted({*TURN, *(h['angle'] for h in READ[n]['held'])})]
-    seen = dict(zip(jobs, pool.map(score, jobs, chunksize=8)))
+    seen = dict(zip(jobs, pool.map(score, jobs, chunksize=4)))
     for name in NAMES:
         held, first = READ[name]['held'], None
         out[name] = {'drawing': {str(h['angle']): dict(zip(('brow drawn', 'brow with skin on both sides'), drawn_shares(h, seen[name, ARMS[0], h['angle']][2]))) for h in held}, 'arms': {}}
@@ -148,16 +148,16 @@ def reference(name, yaw, size, scale, centre):
 
 
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / 'dist/q3-e6'
+    out = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE
     out.mkdir(parents=True, exist_ok=True)
     with ProcessPoolExecutor(4) as pool:
         result = measure(pool)
         cols = [(n, y) for n in NAMES for y in (0, *(h['angle'] for h in READ[n]['held'][1:]))]
-        rows = [(None, False), *((a, False) for a in ARMS), (ARMS[2], True)]
+        rows = [(None, False), *((a, False) for a in ARMS), (ARMS[3], True)]
         cells = list(pool.map(shown, [(n, a, y, o) for a, o in rows for n, y in cols]))
     text = json.dumps(result, indent=1)
     (out / 'result.json').write_text(text + '\n')
-    names = ['drawing', '1 painted\nshell', '2 sliding\nedge', '3 separate\nlocks', '4 strip and\ntemple locks', 'arm 3, brow\ndrawn over\nthe hair']
+    names = ['drawing', '1 painted\nshell', '2 sliding\nedge', '3 separate\nlocks', '4 strip and\ntemple locks', 'arm 4, brow\ndrawn over\nthe hair']
     board([cells[i:i + len(cols)] for i in range(0, len(cells), len(cols))], names, [f'{n}, {y}°' for n, y in cols], width=1500, left=110).save(out / 'comparison.png', optimize=True)
     for name in NAMES:
         print(name, json.dumps(result[name]['drawing']))

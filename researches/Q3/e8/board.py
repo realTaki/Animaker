@@ -33,4 +33,4 @@ def board(rows, names, heads, width=1500, left=150):
         d.multiline_text((8, 30 + h * (i + .5)), name, 'black', font(14), 'lm')
         for j, pic in enumerate(row):
             im.paste(Image.fromarray(pic).resize((cell, h), Image.LANCZOS), (left + cell * j, 30 + h * i))
-    return im.quantize(200, method=Image.Quantize.MAXCOVERAGE, dither=Image.Dither.NONE)
+    return im.quantize(256, method=Image.Quantize.MAXCOVERAGE, kmeans=3, dither=Image.Dither.NONE)

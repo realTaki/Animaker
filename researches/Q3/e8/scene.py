@@ -122,7 +122,9 @@ class Shape:
 
     def __init__(self, power=.88):
         self.power = power
-        self.y = np.arange(-46., 497, 6)
+        crown = [(np.flatnonzero((panels()[k]['hair'] | panels()[k]['body']).sum(1) > 8)[0] - PLACE[k][1]) / SCALE for k in FITTED]
+        self.top = float(np.floor(min(crown))) - 1
+        self.y = np.arange(self.top + 4, 497, 6)
         side = {}
         for label in FITTED:
             h = panels()[label]['hair'] | panels()[label]['body']
@@ -144,12 +146,18 @@ class Shape:
             ok = np.isfinite(r)
             r = np.interp(self.y, self.y[ok], r[ok])
             rows.append(r)
-        # smoothed as squared reach from the axis under the crown, because a round top is straight in that measure
-        axis = np.array([0, 0, -15, -15.])[:, None]
-        r = np.c_[np.zeros(4), ndi.gaussian_filter1d((np.array(rows) - axis) ** 2, 2, axis=1, mode='nearest')]
-        r[2, self.y.searchsorted(200) + 1:] = ndi.gaussian_filter1d(r[2], 5, mode='nearest')[self.y.searchsorted(200) + 1:]
+        self.square, axis = self.even(np.array(rows))
         self.sign, self.axis = np.array([1, -1, 1, -1.]), axis[:, 0]
-        self.square = PchipInterpolator(np.r_[self.top, self.y], r, axis=1)
+
+    def even(self, rows):
+        """Smoothed as squared reach from the axis under the crown, because a round top is straight in that measure."""
+        axis = np.array([0, 0, -15, -15.])[:, None]
+        r = (rows - axis) ** 2
+        r = np.c_[2 * r[:, :1] - r[:, 6:0:-1], r, 2 * r[:, -1:] - r[:, -2:-8:-1]]  # its own continuation at both ends
+        r = np.c_[np.zeros(4), np.maximum(ndi.gaussian_filter1d(r, 1.5, axis=1)[:, 6:-6], 1)]
+        low = self.y.searchsorted(200) + 1
+        r[2, low:] = ndi.gaussian_filter1d(r[2], 5, mode='nearest')[low:]
+        return PchipInterpolator(np.r_[self.top, self.y], r, axis=1), axis
 
     def curve(self, y):
         shape = (4,) + (1,) * np.ndim(y)

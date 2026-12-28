@@ -1,6 +1,6 @@
 # Q3/e8 — One big hair sheet or separate locks?
 
-**Status:** in progress; protocol below fixed before the first scored run.
+**Status:** completed, **mixed**: separate locks look much better and cost no more, but their outline at new angles is 0.9 points worse, over the 0.5 allowed.
 
 **Observed problem.** An animated Willow built by an agent drew her long hair as two large sheets, one inside and one outside, stretched over 26 guide chains, with a painted, cut-out fringe. It was quick to simulate and hid gaps, but a reviewer rejected it: the sheet had no depth between locks, no overlaps and no real tips. The [hair guide](../../../skills/design-to-3d/references/hair/layered-locks.md#hair-and-layered-strips) advises separate pieces.
 
@@ -11,6 +11,48 @@
 **Measures.** Outline error at fitted and untouched angles, number of visible lock tips and overlaps against the drawing, crossings between locks at rest and in a head turn ([crossing gate](../../../base/qa/triangle-crossings.md)), triangles, simulation time, and a blind preference between renders in the same material.
 
 **Relation to [e7](../e7/experiment.ipynb).** e7 asks how well compact card representations reproduce existing game hair from known geometry. This experiment starts from a drawing and compares two ways of building. If e7 settles on a representation, arm 2 should use it.
+
+## Result
+
+![Drawing and every arm](comparison.png)
+
+| Arm | Pieces | Triangles | Outline error: fitted / check / **untouched** | Tips, untouched (drawing 6.5) | Inner lines, untouched (drawing 13.8) | ms per frame |
+|---|---|---|---|---|---|---|
+| 1 sheet | 3 | 30,318 | 2.3 / 5.0 / **4.0** | 1.5 | 1.7 | 0.9 |
+| 2a `hair-layout.mjs` as it comes | 33 | 10,560 | 8.3 / 8.6 / **10.3** | 5.0 | 6.4 | not timed |
+| 2b separate locks, by hand | 48 | 26,880 | 3.2 / 4.4 / **4.9** | **6.5** | **18.0** | 0.5 |
+| 3 solver of e4 | 4 | 1,226 | 3.3 / 4.6 / **7.0** | 3.0 | 1.6 | not timed |
+
+Outline error is in percent of the crown-to-chin height.
+
+| Rule | Asked | Found | |
+|---|---|---|---|
+| Blind preference | 6 of 8, painted 5 of 8 | 8 of 8, painted 6 of 8 | holds |
+| Tips and inner lines nearer the drawing | both | both | holds |
+| Outline at untouched angles | at most 0.5 worse than the sheet | 0.9 worse | **fails** |
+| Cost | 4 ms, 30,000 triangles | 0.5 ms, 26,880 | holds |
+
+- **What locks buy.** Real tips (as many as drawn, against 1.5 for the sheet) and lines between locks that hold from every side. The plain sheet lost all eight blind pairs.
+- **Painted lines rescue the sheet partly.** With the drawing's strands painted on, it won two of eight pairs: the right profile, where its flow round the ear is nearer to the drawing, and the straight back view.
+- **What locks cost.** Not speed: 48 locks with a chain each took 0.5 ms, less than the sheet's 0.9, because the sheet has more points to blend. The cost is hand work: 52 locks were traced, and 48 were still improving the check panels when the stopping rule ended.
+- **Outline.** The sheet is wider and unbroken, so its border stays closer at new angles. The locks lose most at the lower tips and where they part.
+- **Crossings.** Locks run through each other in 21,772 triangle pairs at rest (12,841 of them at the crown, where all roots meet) against 395 for the sheet. The head turn adds none. They do not show in one flat colour, but would with transparency or cloth-like shading. Dot's [segmented groom](../../../tasks/willow/studies/segmented-groom/) has far fewer; ordering the locks in depth, as it does, is the next step.
+- **Named defects.** From straight behind, the locks open a gap that shows the neck. On the right, two thin loops hang by the ear.
+- **The two automatic starts are not enough.** `hair-layout.mjs` gives a plausible straight cut that has nothing to do with this drawing. The e4 solver, made for a closed face opening, finds the mass (4 pieces, 32 values) but no locks.
+
+**Practical rule.** Build visible long hair from separate locks, and start from the drawing, not from the automatic layout. Lay them on one smooth outer shape read from four views, so that the outline is shared, and close the back with an inner sheet or liner down to the neck. Keep one large sheet for hair that is seen small, from behind, or under other hair, and then paint the strands on it.
+
+**Limits.** One character and one hairstyle, traced once by the agent that also judged the blind pairs; a person's choice is still missing. The 45° and 315° panels have a face at 20° but hair that looks nearer to 40°. The head has no shoulders, so hair in front of the body is only roughly placed. Tips and inner lines count, they do not say whether each tip is in the right place; the locks have about a third more inner line than the drawing.
+
+**Correction after the first scored run.** Two errors had hurt the sheet: the hair mask of the drawing cut off the fringe tips, and the shell hung in front of the temple. Both were repaired, the crown was rounded for all arms, and a new shuffled set was judged and everything scored again. First run: blind 8 and 7 of 8; untouched outline 4.4 (sheet) and 5.0 (locks); tips 3.0 and 8.0 against 7.5 drawn. The verdict was "mixed" both times, on the same rule. The judge of the second set knew the first result.
+
+## Run
+
+```bash
+python researches/Q3/e8/run.py                    # about two minutes on a CPU, four cores
+```
+
+Needs numpy, scipy, Pillow, opencv-python-headless and Node 22. All numbers: [result.json](result.json); traced locks: [locks.json](locks.json); blind choices: [judge.json](judge.json). The shuffled pairs and their key are written to `dist/q3-e8`.
 
 ## Details fixed before the first scored run
 

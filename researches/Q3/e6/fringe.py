@@ -8,7 +8,6 @@ import cv2
 import numpy as np
 from PIL import Image
 from scipy import ndimage as ndi
-from scipy.interpolate import PchipInterpolator
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / 'e8'))
@@ -34,7 +33,17 @@ def view(name, label):
     if name == 'Willow':
         d = panels()[label]
         at = (181, 147.5)[label // 90], (84, 85)[label // 90], SCALE
-        return d['hair'], d['ink'] & ~brow_line(name, label, d['hair'].shape, *at), *at
+        hair = d['hair'].copy()
+        if label == 0:  # colour alone loses the two slits and the edge under the brows, so the hand-read edge is used
+            edge = np.array(READ[name]['front']['edge'], float)
+            y, x = np.mgrid[:hair.shape[0], :hair.shape[1]]
+            u, y = (x - at[0]) / at[2], (y - at[1]) / at[2]
+            inside = (u >= edge[0, 0]) & (u <= edge[-1, 0]) & (y > 0) & (y < 200)
+            slit = np.zeros(hair.shape, np.uint8)
+            for gap in READ[name]['front']['gaps']:
+                cv2.fillPoly(slit, [np.round(np.array(gap) * at[2] + at[:2]).astype(np.int32)], 1)
+            hair = np.where(inside, (y <= np.interp(u, edge[:, 0], edge[:, 1])) & (slit == 0), hair)
+        return hair, d['ink'] & ~brow_line(name, label, d['hair'].shape, *at), *at
     sheet = Image.open(ROOT / 'tasks/pilot/inputs/views/head-with-hair/head-eight-view.png').convert('RGB')
     x, y, cx, cy = {0: (30, 0, 218, 36), 90: (1320, 440, 223, 30)}[label]
     p = np.asarray(sheet.crop((x, y, x + 430, y + 391))).astype(float)
@@ -87,12 +96,8 @@ class Envelope(Shape):
         for r in (left, right, front, back):
             ok = np.isfinite(r)
             full.append(np.interp(self.y, self.y[ok], r[ok]))
-        axis = np.array([0, 0, -15, -15.])[:, None]
-        r = (np.array(full) - axis) ** 2  # straight near a round top, so it is smoothed with its own continuation
-        r = np.c_[2 * r[:, :1] - r[:, 6:0:-1], r, 2 * r[:, -1:] - r[:, -2:-8:-1]]
-        r = np.c_[np.zeros(4), np.maximum(ndi.gaussian_filter1d(r, 1.5, axis=1)[:, 6:-6], 1)]
+        self.square, axis = self.even(np.array(full))
         self.sign, self.axis = np.array([1, -1, 1, -1.]), axis[:, 0]
-        self.square = PchipInterpolator(np.r_[self.top, self.y], r, axis=1)
 
 
 def facing(v, t):

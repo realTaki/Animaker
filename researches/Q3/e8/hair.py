@@ -70,8 +70,10 @@ def grid(shape, a, y, lift):
 def inside_drawing(p, a):
     """Signed distance (panel pixels) to the drawn hair, read from the fitted panel that each point faces."""
     side = np.round(np.degrees(a) / 90).astype(int) % 4 * 90
-    side[(p[:, 1] > 285) & (p[:, 2] > -30)] = 0  # below the chin the profiles show clothes here
-    out = np.zeros(len(p))
+    chin = (p[:, 1] > 285) & (p[:, 2] > -30)
+    side[chin] = 0  # below the chin the profiles show clothes here
+    temple = (side == 0) & ~chin & (np.abs(p[:, 0]) > 107)  # wider than the drawn fringe: the profile decides too
+    out = np.full(len(p), np.inf)
     for label in FITTED:
         h = panels()[label]['hair'].copy()
         if label != 0:  # clothes hide what is behind them: no reason to cut there
@@ -79,9 +81,9 @@ def inside_drawing(p, a):
             h[low:] |= panels()[label]['body'][low:]
         h = np.pad(h, ((0, 120), (0, 0)))
         d = ndi.gaussian_filter(ndi.distance_transform_edt(h) - ndi.distance_transform_edt(~h), 1.2)
-        on, t = side == label, np.radians(label)
+        on, t = (side == label) | temple & (label == (90 if label < 180 else 270)) & ((p[:, 0] > 0) == (label < 180)), np.radians(label)
         x, y = to_panel(label, p[on, 0] * np.cos(t) - p[on, 2] * np.sin(t), p[on, 1])
-        out[on] = ndi.map_coordinates(d, [y, x], order=1, mode='nearest')
+        out[on] = np.minimum(out[on], ndi.map_coordinates(d, [y, x], order=1, mode='nearest'))
     return out
 
 
@@ -116,11 +118,11 @@ def clip(v, t, f):
 def sheet(shape, cut=True):
     """Puffy shell with a cut-out face opening, and two long sheets over the 26 chains, as in the rejected build."""
     down = lambda a, b, n: a + (b - a) * np.linspace(0, 1, n) ** 1.5
-    y = down(-50., 215., 47)
+    y = down(shape.top, 215., 47)
     a = np.radians(np.linspace(-122, 122, 119))[None] * np.ones((len(y), 1))
     pieces = [('shell', *grid(shape, a, y, np.interp(np.abs(np.degrees(a)), [0, 88, 108], [-3., -3, -13]) - 10 * np.clip((y[:, None] - 120) / 50, 0, 1) * (np.abs(a) > .9)))]
     for name, lift in (('long outer', -3.), ('long inner', -19.)):
-        y = down(-50., 500., 56)
+        y = down(shape.top, 500., 56)
         start = np.interp(y, [0, 120, 180, 260, 350, 440], [104, 98, 72, 50, 30, 22])[:, None]
         u = np.linspace(0, 1, 97)[None]
         a = np.radians(start + u * (360 - 2 * start))
