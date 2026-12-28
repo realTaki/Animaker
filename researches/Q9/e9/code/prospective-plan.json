@@ -1,0 +1,73 @@
+{
+  "id": "Q9/e9",
+  "title": "Actual native hand: authored connected semantic starting cage vs existing implicit carved surface at matched runtime budget",
+  "status": "Prospective plan only, pending parent acceptance; no candidate geometry or held geometry evaluation generated",
+  "scope": "One actual left Pilot glove/hand and cuff. This is a starting-cage study, not another whole-head simplification or elbow corrective. Body and foot not claimed. No HJT/CC0 or synthetic replacement.",
+  "userReference": {
+    "privateProvenance": "Taki-supplied standalone public-peer hand geometry/topology illustration, 1920x1080, version 0, viewed directly in Library",
+    "observedDesignPrinciples": "Broad dorsal/palmar longitudinal quad strips merge into distinct finger roots; small radial web transition spans; thumb has its own side-root branching loop; close transverse visual rings at each finger flexion joint and tapered tips. The example is a bare hand with nails; Pilot remains its own designed glove. No copying polygons/coordinates or reference pixels in public outputs.",
+    "notTruth": "Single illustration without calibrated camera or posed ground truth; only topology/shape inspiration. Numeric source truth is the user's actual Pilot native hand."
+  },
+  "actualInputs": {
+    "sourceGLBSHA256": "e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775",
+    "sourceDescription": "Historical user-owned Pilot R194 native actual GLB; whole Torso node190 skin0, original author commit b0cc740892fc41d13bbca486bd19b93c4c60ca26; bind skeleton, real weights and 29 clips.",
+    "existingHandMethod": "base/model/hand.ts actual shared implicit profile palm plus five capsule-bone swept fields with melt/carve, source 2.7mm implicit extraction; body mesh already contains a connected hand island, so no false claim A disconnected.",
+    "handImplementationSHA256": "4a03aa19533785de90da656b0694753ab4b8fa7e85673305a4993c905fe4a363",
+    "profileSHA256": "49f83dd931c85adcd7f2879b0b4862b3b4ad1d220f0c4e43c60e13094ceec2dd",
+    "fingerProfileSHA256": "0152944c083b5ec09a2ac00764c4fecf3c2816e0a9941cfda509af2dfec24012",
+    "historicalStrictGateSHA256": "67459475126b63a0faef380e3437f00b0dd67541a7db2b31f9f82c8d0e06f36a",
+    "existingConstrainedQEMImplementationSHA256": "0c3961c9a8222b97df90ea1c2903b492401640ee2a8b5065eb021013231e28bc",
+    "isolatedSource": "Exact positional-weld connected component maximizing total actual left hand/finger skin ownership in actual Torso. Preflight component rank ID34; 4,648 raw render vertices, 4,489 exact-position welded physical vertices, 8,846 triangles, 13,334 undirected edges, Euler1, one closed 130-edge wrist/cuff boundary, no >2 incidence. An adjacent hem is separate. Do not collapse physical/render topology distinctions. Source 8 actual native vertex channels: P,N,UV0,color,JOINTS,WEIGHTS,skin-tone custom scalar,drawing custom VEC4.",
+    "bindCoordinate": "Use actual inverse bind matrices and authored original profile; hand local long axis maps actual local bone +Y, dorsal/profile y negative bone X, thumb-side/profile z bone +Z. Actual skin0 hand_l node87; five triplets index88-90, middle92-94, pinky96-98, ring100-102, thumb104-106; exact originals and fingertip leaf nodes used to establish semantics.",
+    "environment": "Dot Cloud only, existing Blender 5.2.6 LTS stock (7ff2de0bb2c1), NumPy/SciPy/Pillow and existing source-only geometry helpers; no install or new paid service."
+  },
+  "hypothesis": "At an identical 3,750-triangle physical hand budget, an independently authored explicit connected quad cage following semantic digit/web/knuckle edge flow can retain the actual source hand dimensions and native pose response within fixed tolerances, improve normalized crease-band smoothness versus geometry-QEM of the existing real carved surface, and provide a practical independently editable digit. Alternative: A preserves source shape/weights better because it follows the dense source; B may generate disconnected web/root, wrong finger silhouette or new folds despite intended loops. Neither outcome alone proves a universal hand method.",
+  "comparison": {
+    "source_reference": "Original actual immutable native hand, 8846T, held source truth for shape/pose only; not user art acceptance.",
+    "A": "Existing actual implicit carved hand physical surface, exact positional weld (wrist/cuff boundary locked); deterministic geometry-only constrained quadric collapse with actual existing Q4/e5 source routine, preserve original 130 boundary positions/ordered edges. Adapt only validated open-disk boundary contract, no new semantic loops or pose/objective information. Stop at exact 3,750T or fail feasible.",
+    "B": "Original independent hand control cage: dorsal/volar palm sheets 5 axial stations and 11 transverse columns, 2 thickness rows, front ports four disjoint 2x2-quad holes separated by three web columns, one 2x2-quad side opening (thumb) spanning interior two axial cells. Palm 88 dorsal+volar quads, 16 side quads minus 4 thumb port, six front web quads =106. Each port has shared 8-edge boundary. Five fingers use 8-point rounded elliptical/leaf sections, same authored actual bone centerline, fixed stable transported frame, eight axial spans with base, real PIP/DIP support rings and tapered terminal; 5*64Q=320Q. Four quads per true tapered tip cap, 20Q. Total author cage 460V/446Q, one 26-edge cuff opening. Independent source-driven rest-fit of controls only; one deterministic Catmull-Clark subdivision with documented open-boundary rule =1811V/1784Q=3568T, 52 cuff edges. Attach this ring to exact source 130-edge cuff with ordered arc-length zipper annular transition (182T, preserve all source cuff vertices and ordered edges). Final physical B1941V/3750T, exact disk Euler1. No overlapping independent cylinders, no new hidden membrane. A has identical count and interface.",
+    "restFit": "Use same actual role palm/GIRTH profile and actual native bind joint centers to initialize; rest source dorsal/palm/side segment support and semantic ray/slice correspondences only (source owned, allowed) calibrate width/height/taper. Never use posed source or any held result during fit. One bounded projection of authored cage controls toward source (max 2mm or <=25% local radius whichever smaller; source semantic digit restrictions and reject missing/ambiguous support), maintain shared palm/finger ports and cuff ring; no topology edits/higher subdivisions after first frozen construction. Explicitly record low cage controls, source observations, unsupported sections. If correspondence is inconsistent or no exact manifold budget, stop and report feasibility rather than add faces.",
+    "attributeContract": "Both arms use identical closest actual source native triangle/barycentric transfer (original source binds only), same top-four normalized joint weights with no mixing opposite hand, source cuff exact weights/positions and per-corner UV/drawing/material seam policy; physical vs render storage separately counted. Transfer normal/colors/UV and original custom attributes where valid, native skin primary. Preserve all unrelated actual original Torso vertices/triangles/attrs under remapping, unaffected native scene/bones/actions/binary prefix exactly. Export two ordinary full-scene native GLBs with only target component replacement; capture actual ordinary stock Blender import/native true clips. If consumer wrapper cannot validate correct skin/poses, report negative; no rebind or visual compensation.",
+    "secondaryEdit": "Only if primary candidate geometry is feasible, one small postfreeze non-production edit demonstration: same +10% index middle-phalanx local radial width (no bone movement, shared root locked) in both representations using identical source semantic region; B edits its original named control ring, A uses actual transferred semantic labels and same radial field. Record actual affected controls/vertices, width gain, unaffected palm/other digit coordinates and true rendered change. No retuning or new arm; optional diagnostic not substitute for held pose gate."
+  },
+  "actualHeldPoses": [
+    {
+      "clip": "Jump_Loop",
+      "selection": "nearest native timestamp to middle of clip; open-like",
+      "keyIndex": 37,
+      "timeSeconds": 1.2333333492279053,
+      "meanCurlDeg": 16.62090674595857
+    },
+    {
+      "clip": "Sprint_Loop",
+      "selection": "maximum exact native mean PIP+DIP curl over five fingers, earliest tie",
+      "keyIndex": 0,
+      "timeSeconds": 0.0,
+      "meanCurlDeg": 58.74090644043936
+    },
+    {
+      "clip": "Idle_Glove",
+      "selection": "maximum exact native mean PIP+DIP curl over five fingers, earliest tie",
+      "keyIndex": 86,
+      "timeSeconds": 1.4333332777023315,
+      "meanCurlDeg": 68.21539146857681
+    },
+    {
+      "clip": "Shot",
+      "selection": "maximum exact native mean PIP+DIP curl over five fingers, earliest tie; actual extreme grip",
+      "keyIndex": 3,
+      "timeSeconds": 0.05000000074505806,
+      "meanCurlDeg": 155.6064019310429
+    }
+  ],
+  "split": "Only exact actual original bind source P/I, profile and bind joint positions as input. The four fixed authentic pose timestamps were obtained solely from original skeletal rotation metadata; no posed geometry or images have been inspected. Native rest diagnostics and actual held poses rendered only after candidate freeze. Source native motion is evaluation truth for A/B fidelity, not anatomically ideal. User peer image is not used as calibrated or posed truth.",
+  "evaluation": {
+    "physicalBudgetHard": "Same actual physical 1941V/3750T, exactly one connected orientable disk, no degenerate/nonmanifold/winding errors; 130 original rim positions and ordered edges bit exact, common boundary+next-band actual geometric normals, no new topology defects; exact original unrelated and full native export readback.",
+    "shapeAndFeatureHard": "Same deterministic area-sample bidirectional nearest RMS against actual source bind ≤1.5mm and ≤A+1.0mm, symmetric per-direction p95≤3.0mm; actual true source rest silhouette mean IoU≥.90 in dorsal, palm, two obliques and lateral, fixed common camera/crop. In observed dorsal source interdigit gap ROIs using semantic fingertips/web landmarks fixed from bind, false fill fraction≤10% where measurable; abstain truly occluded gaps. Five actual source fingertip/support anchors, palm width/thickness and 3 transverse PIP/DIP widths per digit within max(2mm,10% source feature span), source exact wrist transition no visible tears. No claims of own-user-reference pixel alignment.",
+    "realSkinPoseHard": "Four fixed authentic held native poses. Same source-bind correspondence sample field; compare actual positional deformation P_pose−P_bind via source high vs candidate fields; B mean RMS≤A+0.8mm and each held≤A+1.5mm, held full-hand symmetric source surface RMS≤2.5mm, no missing/out-of-hand skin influences or output weight sum error>1e-6. Native stock actual parsed P/I/index counts/weights/action keys and same held actual outputs (raw/stock local max≤0.2mm). Freeze source-derived fixed semantic MCP/PIP/DIP bands in bind and compare actual physical adjacent dihedral per pose. Predicted ≥10% lower B mean p95 crest roughness relative A on semantic joint bands while no held joint-band p95 adverse >5deg. Report source,A,B distributions/occluded region.",
+    "contactHard": "Actual strict geometry in bind and each held pose, canonical Float64 same historical gate. B bind strict self0; on held no new anatomical crossing-category pair (each finger, palm, cuff, and actual neighboring hem/forearm/sleeve context) absent high actual source and A; B same-budget hand self/cuff cross counts ≤A+max(2,10% A) at each held, report actual source existing contacts separately. Different topology prevents exact A/B pair identity or unrestricted global claim; classify by fixed source-bind semantic region and exact physical witness. True source grip contact is not an automatic waiver. Context excludes untested whole-body and weapon surfaces; no whole-character collision guarantee.",
+    "visualHard": "Actual same-camera true source/A/B ordinary neutral and original source native poses plus raw triangle/quad control wire (original unrefined B cage separately, actual source high and A/B runtime wire), dorsal/palmar/side/3-quarter and open-grip closeups. Independent reviewer checks original user role silhouette, natural palm-to-digit and thumb webs, tapered digit width/length, knuckle curvature during motion and cuff seam; no bulb/cylinder, false web, visibly twisted joint or unrelated part regression. User peer screenshot is inspiration only, not public asset or numeric truth.",
+    "decision": "Positive only if exact budgets, connected shape/interface, all source/pose/physical/contact and actual visual gates pass; comparative roughness hypothesis tested separately from geometric feasibility. Negative/infeasible remains one e9 with specific mechanism; no held retuning, additional density, alternate role, or unbounded trials."
+  },
+  "deliverables": "One current English reader Notebook, actual original source/A/B matched render-clay/wire/native held board, actual aggregate metric table/plot, code/protocol/manifest and external exact source input entry. No original peer screenshot, raw proprietary mesh/geometry or extra Library copies in public repo. Sole owner integrates after independent QA."
+}

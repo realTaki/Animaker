@@ -1,0 +1,136 @@
+{
+  "parameterNames": [
+    "jawLowerX",
+    "jawMidX",
+    "noseZ",
+    "chinZ",
+    "throatAnteriorTangentH",
+    "throatNeckTangentH"
+  ],
+  "minimum": [
+    0,
+    0,
+    0,
+    0,
+    0.1,
+    0.08
+  ],
+  "maximum": [
+    0.08,
+    0.08,
+    0.065,
+    0.055,
+    0.24,
+    0.19
+  ],
+  "initial": [
+    0.037,
+    0.032,
+    0.023,
+    0.025,
+    0.19,
+    0.16
+  ],
+  "jawCentersYH": [
+    0.08,
+    0.14
+  ],
+  "jawSupportRadiiH": [
+    0.08,
+    0.1
+  ],
+  "jawLateralSmoothRangeH": [
+    0.035,
+    0.14
+  ],
+  "jawAnteriorSmoothRangeZH": [
+    -0.08,
+    0.12
+  ],
+  "noseQYWeight": {
+    "-3": 1,
+    "-2": 0.8,
+    "-1": 0
+  },
+  "noseQXWeight": {
+    "0": 1,
+    "1": 0.28
+  },
+  "chinQZWeight": {
+    "3": 1,
+    "4": 0.23
+  },
+  "chinQXWeight": {
+    "0": 1,
+    "1": 0.7,
+    "2": 0.3
+  },
+  "anteriorRootIDs": [
+    177,
+    183,
+    189,
+    195,
+    201
+  ],
+  "anteriorMeridianFeather": [
+    0.45,
+    0.9,
+    1,
+    0.9,
+    0.45
+  ],
+  "meridianCubicStations": [
+    0.56,
+    0.79
+  ],
+  "anteriorTangentYOverZ": 0.08,
+  "optimizerMaxActualCalls": 50,
+  "arcUniformSamples": 24,
+  "profileYSamplingPx": 0.75,
+  "curveRegionsH": {
+    "nose": [
+      0.17,
+      0.31
+    ],
+    "chin": [
+      0.022,
+      0.13
+    ],
+    "throat": [
+      -0.035,
+      0.07
+    ]
+  },
+  "jawSourceHeightH": [
+    0.08,
+    0.14
+  ],
+  "jawIntervalPaddingPx": 2,
+  "globalValidRows": [
+    25,
+    298
+  ],
+  "trainingSourceFrames": [
+    0,
+    138,
+    86,
+    176
+  ],
+  "comparisonOnlyFrames": [
+    45,
+    115
+  ],
+  "regressionFrames": [
+    76,
+    210
+  ],
+  "lossWeights": {
+    "jaw": 1.0,
+    "noseArc": 1.15,
+    "chinArc": 1.15,
+    "throatArc": 1.0,
+    "physicalThroatAngle": 0.1,
+    "regularize": 0.6
+  },
+  "optimizer": "single bounded deterministic finite-difference Gauss-Newton with actual residual call ledger, at most 6 steps and 50 total actual evaluations; initial fixed before fit"
+}

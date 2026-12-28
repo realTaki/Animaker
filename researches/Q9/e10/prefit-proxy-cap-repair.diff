@@ -1,0 +1,35 @@
+--- pre-cap/simulate.ts
++++ current/simulate.ts
+@@ -82,7 +82,7 @@
+ }
+ const gaps=Math.max(...radii)+cfg.proxy.radius_m+cfg.proxy.neighbor_rest_extra_m,lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];
+ for(let i=0;i<rest.length;i++) {const k=i%3;lo[k]=Math.min(lo[k],rest[i]-gaps);hi[k]=Math.max(hi[k],rest[i]+gaps);}
+-const proxy:any[]=[];const vox=cfg.proxy.voxel_m;
++let proxy:any[]=[];const vox=cfg.proxy.voxel_m;
+ for(const name of cfg.proxy.garment_names){
+  const m=nativeMeshes.get(name)!;assert(m,name);const n=m.geometry.attributes.position.count,ind=m.geometry.index;
+  let outer=m.geometry.userData.outerCount;let ids=outer?Array.from(new Set(Array.from(ind!.array.slice(0,outer)))).sort((a,b)=>a-b):Array.from({length:n},(_,i)=>i);
+@@ -90,9 +90,14 @@
+   const key=p.map(x=>Math.floor(x/vox)).join(',');if(cells.has(key))continue;cells.add(key);proxy.push({m,i,rest:p,name});
+  }
+ }
+-assert(proxy.length>0&&proxy.length<=cfg.proxy.max_points,'garment proxy budget '+proxy.length);
++const proxyCandidates=proxy.length;
++assert(proxyCandidates>0);
++if(proxyCandidates>cfg.proxy.max_points){
++ const full=proxy;proxy=Array.from({length:cfg.proxy.max_points},(_,i)=>full[Math.floor((i+.5)*full.length/cfg.proxy.max_points)]);
++}
++assert(proxy.length<=cfg.proxy.max_points&&new Set(proxy.map(p=>p.name)).size===cfg.proxy.garment_names.length,'fixed proxy cap coverage');
+ const packet=makePacket(rest,radii,proxy.map(p=>p.rest),cfg,chains.map((c:any)=>c.front));
+-const packetData={source_sha256:src.sha256,subjects,rest:Array.from(rest),proxy:proxy.map(({i,rest:p,name})=>({name,vertex:i,rest:p})),pair_count:packet.pairs.length,garment_constraints:packet.garments.length,pairs:packet.pairs,garments:packet.garments,len:packet.len,caps:packet.caps};
++const packetData={source_sha256:src.sha256,subjects,rest:Array.from(rest),proxy:proxy.map(({i,rest:p,name})=>({name,vertex:i,rest:p})),proxy_representatives_before_cap:proxyCandidates,pair_count:packet.pairs.length,garment_constraints:packet.garments.length,pairs:packet.pairs,garments:packet.garments,len:packet.len,caps:packet.caps};
+ json(join(out,'private-proxy-packet.json'),packetData);const packetSha=sha(readFileSync(join(out,'private-proxy-packet.json')));
+ console.log('proxy points',proxy.length,'pairs',packet.pairs.length,packet.garments.length);
+ const residual=new Float64Array(rest.length),decay=2**(-1/(120*cfg.projection.residual_half_life_s));
+@@ -145,5 +150,5 @@
+  assert(x.actual_A_sha256===y.actual_A_sha256&&x.actual_B_sha256===y.actual_B_sha256,'nonrepeat');
+  rows.push({...x,exact_deterministic_replay:true,repeat_timing_a_ms:y.timing_a_ms,repeat_timing_b_additional_ms:y.timing_b_additional_ms});
+ }
+-const receipt={source_sha256:src.sha256,native_verification_sha256:sha(readFileSync(join(out,'native-verification.json'))),private_proxy_packet_sha256:packetSha,proxy_count:proxy.length,segment_pairs:packet.pairs.length,garment_constraints:packet.garments.length,subject_names:subjects.map(x=>x.solid),conditions:rows,seconds:(performance.now()-timer)/1000};
++const receipt={source_sha256:src.sha256,native_verification_sha256:sha(readFileSync(join(out,'native-verification.json'))),private_proxy_packet_sha256:packetSha,proxy_count:proxy.length,proxy_representatives_before_cap:proxyCandidates,segment_pairs:packet.pairs.length,garment_constraints:packet.garments.length,subject_names:subjects.map(x=>x.solid),conditions:rows,seconds:(performance.now()-timer)/1000};
+ json(join(out,'freeze.json'),receipt);

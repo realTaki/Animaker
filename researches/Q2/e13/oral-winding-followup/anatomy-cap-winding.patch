@@ -1,0 +1,11 @@
+--- anatomy.py
++++ anatomy.py
+@@ -63,7 +63,7 @@
+  F=[]
+  for k in range(rings-1):F.extend(ring_bridge(np.arange(k*n,(k+1)*n),np.arange((k+1)*n,(k+2)*n)).tolist())
+  for i in range(n):
+-  j=(i+1)%n;F.extend([[top,i,j],[bottom,(rings-1)*n+j,(rings-1)*n+i]])
++  j=(i+1)%n;F.extend([[top,j,i],[bottom,(rings-1)*n+i,(rings-1)*n+j]])
+  F=np.asarray(F,int)
+  if vol(P,F)<0:F=F[:,::-1]
+  return P,F

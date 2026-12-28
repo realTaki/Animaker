@@ -7,16 +7,16 @@
 **Metrics.** Actual matched-view visual quality, physical topology and attachment, local edit response and collateral changes, control count, render/export compatibility, runtime, integration effort, and human edits. Record the tool's capabilities and cost separately from the agent-skill comparison in [Q7](../Q7/README.md).
 
 - [e1 — Actual Willow hair operator comparison](e1/experiment.ipynb): completed; both alternatives miss the preregistered criteria (NURBS 8/9, Loft 7/9). NURBS improves sampled smoothness but requires intersection and edit checks; Loft preserves section positions but changes contact and native UV correspondence. This measures localized operator behavior on an early groom, whose crown and appended curls still need whole-form redesign. First validate the complete layered hairstyle, then make artistic-quality operator comparisons.
-- [e2](e2/experiment.ipynb): actual native Pilot elbow/sleeve corrective (5/7 negative). Held local volume error −83.6%, area error −64.4%, new strict pairs 42–835. The separate simplified bend/thickness study in [PR #8](https://github.com/realTaki/animake/pull/8) remains pending review.
-- [e3](e3/experiment.ipynb): actual two-border broad cloth panels (negative in both Pilot and Willow; held contour misses, large strict self crossings; source/geometry replay exact).
+- [e2](e2/experiment.ipynb): actual native Pilot elbow/sleeve corrective (5/7 negative). Held local volume error −83.6%, area error −64.4%, new strict pairs 42–835. A separate [second run](e2/second-run/README.md) tests a different tool, the repository's `bendCorrection`, on one fixed hinge at Willow's sleeve and Pilot's knee: it keeps 98 and 99% of the depth at 90° against 72 and 71% for plain skinning, but swaps some old crossings for new ones, so by the first study's contact rule it would fail as well.
+- [e3](e3/experiment.ipynb): actual two-border broad cloth panels (negative in both Pilot and Willow; held contour misses, large strict self crossings; source/geometry replay exact). An independent [second run](e3/second-run/README.md) also rejects it and traces the self crossings to the wide arm capsules.
 - [e4 — Native CPU camera verification with Three-Live](e4/experiment.ipynb): actual eight-view fixed silhouettes pass (IoU at least .99765; P95 boundary 1 px); one persistent local MCP process takes 0.646 s for the eight exact masks versus 12.424 s using cold calls. Original color/clay parity and native rig validation miss their gates. Use the optional headless route for repeated static projection evidence, alongside ordinary material/motion and strict physical geometry checks.
 
 - [e5](e5/experiment.ipynb): actual rig roundtrip rejected both Blender 4.3.2 (compatibility export) and 5.2.6 LTS (pristine export). Actual Head scale 1.12→1.00, 30/34 zero rest mappings, mapped Walk max 19.386 mm; resource/presence checks alone insufficient.
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
 - [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
 - [e8](e8/experiment.ipynb): six actual native edits across 12 reopened scenes exactly match; original SIGINT lifecycle misses the latency gate (17.62 s), separately locked terminate/wait repeat 2.745 s vs repeated CLI 10.379 s, batch 2.014 s. Warm edit 12.52 ms.
-- [e9 — Connected body, palm and foot starting cages](e9/README.md): planned, source-method group G1.
-- [e10 — Layered hair and garment dynamics](e10/README.md): planned, source-method group G4.
+- [e9 — Connected palm and digit starting cages](e9/experiment.ipynb): actual equal-budget Pilot hand, 4/8 and visual reject; joint-band edge p95 42.35→29.93°, but source deviation and new palm/thumb contacts fail. Other connected body/foot methods remain open (G1).
+- [e10 — Layered hair and garment dynamics](e10/experiment.ipynb): actual Willow motion, rest-relative local contact projection reduces excess by 75.04%, but a repeated new head pair makes 11/12 reject. Actual soft attachment transition and secondary motion need joint evaluation (G4).
 
 ## Candidate Three.js agent tools
 
