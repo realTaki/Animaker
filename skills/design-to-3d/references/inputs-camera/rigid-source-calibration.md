@@ -2,7 +2,7 @@
 
 AI-generated turnarounds and multiview sheets often have yaw drift, duplicated panels, or subtle pose inconsistencies. Notably, a camera adjustment that improves sparse 2D landmark reprojection can sometimes make silhouettes *less* consistent across views—so it helps to check both landmarks and silhouette consistency before committing a shared camera change.
 
-For unsupervised 8-view sheet auditing (flip detection + leave-one-view-out visual-hull yaw calibration without manual landmarks), see [Q1/e4](../../../researches/Q1/e4/README.md). The landmark + visual-hull workflow below applies when calibrating turntable videos or feature-tracked sequences.
+For unsupervised 8-view sheet auditing (flip detection + leave-one-view-out visual-hull yaw calibration without manual landmarks), see [Q1/e4](../../../../researches/Q1/e4/README.md). The landmark + visual-hull workflow below applies when calibrating turntable videos or feature-tracked sequences.
 
 ## 1. Audit coverage and track persistent features
 

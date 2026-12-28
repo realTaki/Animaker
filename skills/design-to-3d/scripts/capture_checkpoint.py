@@ -1,4 +1,4 @@
-"""Capture one trusted, baked Blender snapshot. See references/checkpoints.md."""
+"""Capture one trusted, baked Blender snapshot. See references/qa-export-tools/checkpoints.md."""
 import hashlib
 import json
 import shutil

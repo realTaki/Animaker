@@ -1,10 +1,10 @@
 # Field notes: working from one AI sheet with a non-expert
 
-Lessons from a nine-revision agent build of an animated Willow ([measured retrospective](../../../researches/Q7/e1/experiment.ipynb)). Except where a measurement is linked, these are experience from one character, not tested rules. Whether they help another agent is planned as [Q7/e5](../../../researches/Q7/e5/README.md).
+Lessons from a nine-revision agent build of an animated Willow ([measured retrospective](../../../../researches/Q7/e1/experiment.ipynb)). Except where a measurement is linked, these are experience from one character, not tested rules. Whether they help another agent is planned as [Q7/e5](../../../../researches/Q7/e5/README.md).
 
 ## Before modeling
 
-1. **Check opposite panels.** Run [`opposite_views.py`](../../../base/qa/opposite_views.py) on each pair 180° apart. It found all five opposite-pair conflicts already noted by hand in the eleven sheets tested, but not a front-oblique labelled as a rear view, so also look for eyes or noses in "rear" panels ([evidence](../../../researches/Q5/e2/README.md)).
+1. **Check opposite panels.** Run [`opposite_views.py`](../../../../base/qa/opposite_views.py) on each pair 180° apart. It found all five opposite-pair conflicts already noted by hand in the eleven sheets tested, but not a front-oblique labelled as a rear view, so also look for eyes or noses in "rear" panels ([evidence](../../../../researches/Q5/e2/README.md)).
 2. **Settle left and right in words.** For each one-sided item (sword, bag, earring, parting) write "wearer's left" or "wearer's right" from the front view. A panel facing image right shows the wearer's right side. When a panel disagrees, ignore it for that part.
 3. **Say which source owns what.** With both a sheet and a film, let one own shape and the other own pose, camera and expression. When they disagree on shape, such as a rounder face, ask once.
 4. **Measure proportions as numbers.** Head count, shoulder, waist, hip, knee, boot top, cuff and hem, all in head heights. Our model looked plausible by eye at about 5.2 heads tall when the sheet was about 6.1.
@@ -36,4 +36,4 @@ Lessons from a nine-revision agent build of an animated Willow ([measured retros
 | Knees | Single joint looked folded | A short arc through the knee |
 | Cloth and hair in dance | Passed in front of the body and tangled | Keep hair below the shoulders and coat below the waist behind the body plane |
 
-Still unsolved: [a fringe that shows the brow in profile](../../../researches/Q3/e6/README.md), [painted vs. fixed eyes](../../../researches/Q2/e7/README.md), and [a small pose set for acceptance](../../../researches/Q4/e1/README.md).
+Still unsolved: [a fringe that shows the brow in profile](../../../../researches/Q3/e6/README.md), [painted vs. fixed eyes](../../../../researches/Q2/e7/README.md), and [a small pose set for acceptance](../../../../researches/Q4/e1/README.md).

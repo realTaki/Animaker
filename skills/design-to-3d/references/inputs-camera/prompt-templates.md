@@ -14,7 +14,7 @@ Reusable briefs for delegating specific stages to an AI agent or image generator
 
 ## 3 · Semantic topology and coarse base
 
-> Plan low-poly edge flow on front, three-quarter, and profile views, marking openings (eye sockets, mouth), bends, and feature lines (brow, nose bridge, ear, jaw). Build an editable coarse cage with clean opening loops, verify proportions and wireframe in clay across views, and settle the overall silhouette in the [whole-form visual review](checkpoints.md#4-whole-form-visual-review) before subdividing.
+> Plan low-poly edge flow on front, three-quarter, and profile views, marking openings (eye sockets, mouth), bends, and feature lines (brow, nose bridge, ear, jaw). Build an editable coarse cage with clean opening loops, verify proportions and wireframe in clay across views, and settle the overall silhouette in the [whole-form visual review](../qa-export-tools/checkpoints.md#4-whole-form-visual-review) before subdividing.
 
 ## 4 · Iterative sculpt / optimization round
 
@@ -34,7 +34,7 @@ Before expensive painting or dynamics on a full character, preview the assembled
 
 ### Study a process clip
 
-> Review [process video] end to end. Note the extraction method, sampled ranges, and enlarged transition frames. At [frame/time], separate visible geometry from captions and hypotheses, and identify wipes, disappearing grid patches, camera changes, and occluded roots or contacts. Turn each uncertain claim into a test you can run on your own object. See the [Cube to Sorin study](cube-to-sorin.md) for a worked example.
+> Review [process video] end to end. Note the extraction method, sampled ranges, and enlarged transition frames. At [frame/time], separate visible geometry from captions and hypotheses, and identify wipes, disappearing grid patches, camera changes, and occluded roots or contacts. Turn each uncertain claim into a test you can run on your own object. See the [Cube to Sorin study](../research/cube-to-sorin.md) for a worked example.
 
 ### Face & eye topology refinement
 
@@ -42,7 +42,7 @@ Before expensive painting or dynamics on a full character, preview the assembled
 
 ### Layered hair (or feathers / overlapping plates)
 
-> Starting from the fitted bare head and matching source views, sketch the part and flowing fringe, side and rear masses. Try the [editable piece workflow](topology-and-deformation.md#hair-and-layered-strips): a small composition of broad cubic-Bézier or traced-rail pieces, each with width, thickness, thin crescent/leaf section, stable transport, tapered tip and clear layer order. Use a concealed liner for any genuine coverage gaps. Review the actual white/clay mesh and section profiles across front, profile, oblique and rear views, then evaluate texture, broad highlights and shadow separately. For a closed single-tip [tapered lock](../../../base/neutral-study/tapered-lock.md), budget `2 × positive stations × section edges` exported triangles and check the actual GLB. Let the design and quality checks choose the piece count and density.
+> Starting from the fitted bare head and matching source views, sketch the part and flowing fringe, side and rear masses. Try the [editable piece workflow](../hair/layered-locks.md#hair-and-layered-strips): a small composition of broad cubic-Bézier or traced-rail pieces, each with width, thickness, thin crescent/leaf section, stable transport, tapered tip and clear layer order. Use a concealed liner for any genuine coverage gaps. Review the actual white/clay mesh and section profiles across front, profile, oblique and rear views, then evaluate texture, broad highlights and shadow separately. For a closed single-tip [tapered lock](../../../../base/neutral-study/tapered-lock.md), budget `2 × positive stations × section edges` exported triangles and check the actual GLB. Let the design and quality checks choose the piece count and density.
 
 ### Registered geometry guidance images (optional input)
 
@@ -50,7 +50,7 @@ Before expensive painting or dynamics on a full character, preview the assembled
 
 > Return a separate registered **relative-depth** image of that same view: grayscale, nearer surfaces brighter and farther surfaces darker, valid visible object distinct from the uniform background. Preserve depth discontinuities and occlusions between face, lids and optical parts. Keep the prompt's convention and each original output in the task input manifest. Use a calibrated range only when the actual source provides one; reserve the original RGB image and physical anchors for scale and layer alignment.
 
-Use the [task guidance-map contract](../../../tasks/README.md#registered-guidance-maps) and [Q2/e12](../../../researches/Q2/e12/README.md) to evaluate actual reliability and combining cues.
+Use the [task guidance-map contract](../../../../tasks/README.md#registered-guidance-maps) and [Q2/e12](../../../../researches/Q2/e12/README.md) to evaluate actual reliability and combining cues.
 
 ### Body, garments, and props
 

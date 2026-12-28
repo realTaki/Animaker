@@ -2,7 +2,7 @@
 
 **Status:** planned. No result yet.
 
-**Claim to test.** The [field notes](../../../skills/design-to-3d/references/iteration-field-notes.md) and the [beginner modeling guide](../../../skills/design-to-3d/references/modeling-methods.md) save an agent from mistakes. They come from one character and one agent, and [e1](../e1/experiment.ipynb) had no control arm.
+**Claim to test.** The [field notes](../../../skills/design-to-3d/references/research/iteration-field-notes.md) and the [beginner modeling guide](../../../skills/design-to-3d/references/research/beginner-modeling-methods.md) save an agent from mistakes. They come from one character and one agent, and [e1](../e1/experiment.ipynb) had no control arm.
 
 **Arms.** The same agent model, prompt, tools and time limit on the same task: (1) the skill without these two pages; (2) with them. At least three independent runs per arm.
 
