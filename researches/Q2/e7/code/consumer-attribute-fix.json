@@ -1,0 +1,15 @@
+{
+  "kind": "postfreeze technical consumer attribute compatibility, not fit/geometry/paint/metric change",
+  "old": "a.painter={hc,wc,hi,wi};",
+  "new": "wc.m.vertexColors=false; a.painter={hc,wc,hi,wi};",
+  "originalSourceSHA256": "fe28cc5621d1ed47c3629661077648ea93c17effce822aa616747517f877f3c2",
+  "derivativeSourceSHA256": "0734b272427ff93200b26f81ab77f7fac941036f1b3cbb7e4539740abf37559f",
+  "originalCandidateSHA256": "cb59623872b2d707e56da4a1d40bc7448661b1a3395779e798a3e623663acd79",
+  "originalPaintSHA256": "1678d451c054861bcd069fac301f0de1b613075a09092bf44fd2a0feb6152a07",
+  "originalResultSHA256": "363e38618a746f7a7b1decb562db0a7f900a8a0379462a90996439d67b52ef6d",
+  "originalStockSHA256": "8a87ec436a027bc871bee2f55d3df1a611c459ff47128ce6b45978cd7848cc95",
+  "originalBlinkSHA256": "ff9ffe9db3d3688ad99aa1676b0121d55f9b081e10d7e9b3f86a8f76a7cdaf7a",
+  "originalStockReceiptSHA256": "ecc5bb87834741a28fc8b730b4646fc5c79a5c353beed304c489f044d9f3defa",
+  "originalBlinkReceiptSHA256": "29732f5a4640f176b12664fe5c4d254d8e3fca6e775cfbdd9a101d94e412fa5c",
+  "reason": "Actual head material has COLOR_0 vertex color enabled; original actual white-of-eye carrier lacks COLOR_0, appearing black outside projected paint. Disable inherited vertexColors only on cloned B white carrier color material. ID carrier unchanged. A/C and all paint/image/morph inputs and physical gates unchanged."
+}

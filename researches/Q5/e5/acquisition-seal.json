@@ -1,0 +1,270 @@
+{
+  "prereg_sha256": "f98635a4e52fc28f18386e302b35879d968daf6f89e783f6f8405b60de4a8c4b",
+  "prompts_sha256": "e099fe28ad962f9f45d0c5f7044afe70731232e676001f64f78e94d514149741",
+  "acquired_calls": 8,
+  "successes": 8,
+  "failures": 0,
+  "rows": [
+    {
+      "role": "willow",
+      "arm": "A",
+      "start": "2026-12-28T15:27:40.853Z",
+      "end": "2026-12-28T15:28:26.075Z",
+      "output_default_name": "exec-153bba3e-44e8-46b8-9359-8ebaffb0d358.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/willow-A.png",
+      "source_refs": [
+        "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg"
+      ],
+      "raw_sha256": "2e917ff7b48fdd72366ed98b62d940d557aab5e2c1b9b7e4581d913764b894c0",
+      "bytes": 1166805,
+      "format": "PNG image data, 1448 x 1086, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+          "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29"
+        }
+      ],
+      "prompt_sha256": "b86bafd13f6f23f81267f4051535d20568623410b81779f68ebbde669c306d99",
+      "elapsed_seconds": 45.222,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "willow",
+      "arm": "B1",
+      "start": "2026-12-28T15:28:43.824Z",
+      "end": "2026-12-28T15:29:09.550Z",
+      "output_default_name": "exec-e6f11324-db9d-4638-9039-99f8e3a484dd.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/willow-B1.png",
+      "source_refs": [
+        "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg"
+      ],
+      "raw_sha256": "7e2bbc25ca79e4618a8d65cdb751300ee35417ae1afbde1bc9cc86ae6bd3e477",
+      "bytes": 1184187,
+      "format": "PNG image data, 1254 x 1254, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+          "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29"
+        }
+      ],
+      "prompt_sha256": "d780c9f0fba4e1114d5f48efe23535a1e893448c2fd34f9e24fb3217a09d5b3d",
+      "elapsed_seconds": 25.726,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "willow",
+      "arm": "B2",
+      "start": "2026-12-28T15:29:22.020Z",
+      "end": "2026-12-28T15:29:50.430Z",
+      "output_default_name": "exec-05a46ba0-a00f-4bb5-8019-b1aaedc0ff88.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/willow-B2.png",
+      "source_refs": [
+        "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+        "raw/willow-B1.png"
+      ],
+      "raw_sha256": "633e5cc4f7b424c8fe30b4f43a07f5da52c18937465ff51ddcfcb4893ac1ae46",
+      "bytes": 1345309,
+      "format": "PNG image data, 1254 x 1254, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+          "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29"
+        },
+        {
+          "path": "raw/willow-B1.png",
+          "sha256": "7e2bbc25ca79e4618a8d65cdb751300ee35417ae1afbde1bc9cc86ae6bd3e477"
+        }
+      ],
+      "prompt_sha256": "354e2ccde8c5d0b53ce41c115f162453d799d2f3ddf3d1cb1590c11276d68473",
+      "elapsed_seconds": 28.41,
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "willow",
+      "arm": "B3",
+      "start": "2026-12-28T15:30:06.291Z",
+      "end": "2026-12-28T15:30:41.449Z",
+      "output_default_name": "exec-d116af22-03b0-40e7-bd40-c61d56acf3fb.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/willow-B3.png",
+      "source_refs": [
+        "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+        "raw/willow-B1.png",
+        "raw/willow-B2.png"
+      ],
+      "raw_sha256": "48831b603a388de9ab4596d3cea783895a263e85f43684d9c51c5bfb08611708",
+      "bytes": 1240865,
+      "format": "PNG image data, 1448 x 1086, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+          "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29"
+        },
+        {
+          "path": "raw/willow-B1.png",
+          "sha256": "7e2bbc25ca79e4618a8d65cdb751300ee35417ae1afbde1bc9cc86ae6bd3e477"
+        },
+        {
+          "path": "raw/willow-B2.png",
+          "sha256": "633e5cc4f7b424c8fe30b4f43a07f5da52c18937465ff51ddcfcb4893ac1ae46"
+        }
+      ],
+      "prompt_sha256": "944f6427dc68fcd8c394a78aeaca3cc8bee8948c1ee9486e19883eda0218f5ce",
+      "elapsed_seconds": 35.158,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "manju",
+      "arm": "A",
+      "start": "2026-12-28T15:30:52.638Z",
+      "end": "2026-12-28T15:31:36.600Z",
+      "output_default_name": "exec-2b747e8d-d88f-484e-88e5-c9a0f0c7cabe.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/manju-A.png",
+      "source_refs": [
+        "tasks/manju/inputs/views/head-bald/front-from-turntable.png"
+      ],
+      "raw_sha256": "988e34fae980d54887b1de474964a106d703053df503d58c825270663357fc5a",
+      "bytes": 1156996,
+      "format": "PNG image data, 1448 x 1086, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+          "sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510"
+        }
+      ],
+      "prompt_sha256": "b86bafd13f6f23f81267f4051535d20568623410b81779f68ebbde669c306d99",
+      "elapsed_seconds": 43.962,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "manju",
+      "arm": "B1",
+      "start": "2026-12-28T15:31:49.954Z",
+      "end": "2026-12-28T15:32:14.857Z",
+      "output_default_name": "exec-5c5d23c1-bf8c-4022-90e6-c47f70718af2.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/manju-B1.png",
+      "source_refs": [
+        "tasks/manju/inputs/views/head-bald/front-from-turntable.png"
+      ],
+      "raw_sha256": "d2c7c9f10685e40a4fb850c97bc8d5ff4618d655cd06c8de8bd1e6a405ba7410",
+      "bytes": 1264749,
+      "format": "PNG image data, 1216 x 1293, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+          "sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510"
+        }
+      ],
+      "prompt_sha256": "d780c9f0fba4e1114d5f48efe23535a1e893448c2fd34f9e24fb3217a09d5b3d",
+      "elapsed_seconds": 24.903,
+      "width": 1216,
+      "height": 1293,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "manju",
+      "arm": "B2",
+      "start": "2026-12-28T15:32:28.793Z",
+      "end": "2026-12-28T15:33:00.859Z",
+      "output_default_name": "exec-efbe2aa7-f9f9-460d-b02f-046b4f069030.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/manju-B2.png",
+      "source_refs": [
+        "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+        "raw/manju-B1.png"
+      ],
+      "raw_sha256": "ad69a905669e188394585e7cd9734d17b65161a5c7a6f65869cd5815f722fd33",
+      "bytes": 1357473,
+      "format": "PNG image data, 1216 x 1294, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+          "sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510"
+        },
+        {
+          "path": "raw/manju-B1.png",
+          "sha256": "d2c7c9f10685e40a4fb850c97bc8d5ff4618d655cd06c8de8bd1e6a405ba7410"
+        }
+      ],
+      "prompt_sha256": "354e2ccde8c5d0b53ce41c115f162453d799d2f3ddf3d1cb1590c11276d68473",
+      "elapsed_seconds": 32.066,
+      "width": 1216,
+      "height": 1294,
+      "mode": "RGB",
+      "status": "raw-success"
+    },
+    {
+      "role": "manju",
+      "arm": "B3",
+      "start": "2026-12-28T15:33:17.307Z",
+      "end": "2026-12-28T15:34:01.694Z",
+      "output_default_name": "exec-1f412114-11bb-4814-9b06-76f567eb9dae.png",
+      "provider": "built-in image_gen.imagegen",
+      "raw": "raw/manju-B3.png",
+      "source_refs": [
+        "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+        "raw/manju-B1.png",
+        "raw/manju-B2.png"
+      ],
+      "raw_sha256": "506d3dcbb1efe8d435e1ac29cbce36cf55d273c59b61601d41e206eb28f2f38a",
+      "bytes": 1162568,
+      "format": "PNG image data, 1448 x 1086, 8-bit/color RGB, non-interlaced",
+      "actual_refs": [
+        {
+          "path": "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+          "sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510"
+        },
+        {
+          "path": "raw/manju-B1.png",
+          "sha256": "d2c7c9f10685e40a4fb850c97bc8d5ff4618d655cd06c8de8bd1e6a405ba7410"
+        },
+        {
+          "path": "raw/manju-B2.png",
+          "sha256": "ad69a905669e188394585e7cd9734d17b65161a5c7a6f65869cd5815f722fd33"
+        }
+      ],
+      "prompt_sha256": "944f6427dc68fcd8c394a78aeaca3cc8bee8948c1ee9486e19883eda0218f5ce",
+      "elapsed_seconds": 44.387,
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "status": "raw-success"
+    }
+  ],
+  "budget": {
+    "willow": {
+      "A_calls": 1,
+      "B_calls": 3,
+      "A_generation_seconds": 45.222,
+      "B_generation_seconds": 89.294
+    },
+    "manju": {
+      "A_calls": 1,
+      "B_calls": 3,
+      "A_generation_seconds": 43.962,
+      "B_generation_seconds": 101.356
+    }
+  },
+  "scope": "Observed built-in tool wall time, model revision/seed/cost not exposed. No rerolls. Exact raw returned files preserved."
+}

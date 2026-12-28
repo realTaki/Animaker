@@ -1,0 +1,11 @@
+--- original/native_glb.py
++++ repaired/native_glb.py
+@@ -87,7 +87,7 @@
+   t=np.arange(len(rows),dtype=np.float32)/12.;ta=add_arr(t,'SCALAR');channels=[];samplers=[]
+   for i,side in subjects.items():
+    vals=np.array([weights(r[side])for r in rows],np.float32).reshape(-1);ai=add_arr(vals,'SCALAR');si=len(samplers);samplers.append({'input':ta,'output':ai,'interpolation':'LINEAR'});channels.append({'sampler':si,'target':{'node':i,'path':'weights'}})
+-  rs=Rotation.from_quat(src.nodes[8]['rotation'])*Rotation.from_euler('y',[r['yaw']for r in rows],degrees=True);ai=add_arr(rs.as_quat().astype(np.float32),'VEC4');si=len(samplers);samplers.append({'input':ta,'output':ai,'interpolation':'LINEAR'});channels.append({'sampler':si,'target':{'node':8,'path':'rotation'}})
++  rs=Rotation.from_quat(src.nodes[8]['rotation'])*Rotation.from_euler('y',np.asarray([r['yaw']for r in rows])[:,None],degrees=True);ai=add_arr(rs.as_quat().astype(np.float32),'VEC4');si=len(samplers);samplers.append({'input':ta,'output':ai,'interpolation':'LINEAR'});channels.append({'sampler':si,'target':{'node':8,'path':'rotation'}})
+   d['animations'].append({'name':name,'samplers':samplers,'channels':channels});order.append({'name':name,'frames':len(rows)})
+  d['buffers'][0]['byteLength']=len(B);j=json.dumps(d,separators=(',',':'),ensure_ascii=False).encode();j+=b' '*((-len(j))%4);B.extend(b'\0'*((-len(B))%4))
+  data=struct.pack('<4sII',b'glTF',2,12+8+len(j)+8+len(B))+struct.pack('<II',len(j),0x4e4f534a)+j+struct.pack('<II',len(B),0x004e4942)+B

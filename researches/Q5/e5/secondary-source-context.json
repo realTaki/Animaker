@@ -1,0 +1,15 @@
+{
+  "scope": "Post-acquisition no-call descriptive corroboration only; no primary score, no side/hidden truth, not a second arm.",
+  "manju": {
+    "source_video_sha256": "3704afe9090198e4706e040338104d42416a4579e2a8ede9308501d397c630b6",
+    "source_video_registry_path": "tasks/manju/inputs/turntables/gemini-bald-bust.mp4",
+    "anchor_sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510",
+    "source_crop_convention": "Prior role study: x60..680, y40..760 then half resolution 310x360; approximate registered yaw; no target-specific deformation or roll correction.",
+    "frames": [
+      {"frame":40,"nominal_yaw_deg":-38.01309745744934,"actual_crop_sha256":"06746410d1acd1bd46c6d6e6eb0889af4ee1f53147e1f51793babffe1cbb01df","camera_receipt_sha256":"0dda40f87653f13eac3ba6f6f5fe29e3a6ba6f95b08c472c9496a6a0f9f9718e","visible_observation":"Actual source oblique: near (image-left in front) eye has long dark angular upper lash and pink iris with dark narrow vertical pupil and round lower pink highlight; lower lid line and several short lashes; farther eye narrower in projection. Ear/jaw/chin clearly visible, no amodal eyeball."},
+      {"frame":176,"nominal_yaw_deg":-90,"actual_crop_sha256":"b554f24c62867be775fa1477861d3bb617107158ec372627a508bb3574cd43cb","camera_receipt_sha256":"60d5d2c4dbe103c9e8dfaace09996901889bc390197bcac3e91c6de54a5bae11","visible_observation":"Actual near profile facing right: thin exposed pink iris slit, strong upper lash projection, smooth sloping cheek into small nose projection/chin, little brow visible. Far eye, complete pupil, hidden layer, rear ocular geometry unobserved. Cannot compare exact homologous profile if generated guide faces opposite way."}
+    ],
+    "limitation":"Same generated AI video, extra frames not consumed by A or B. They corroborate some observable details only, not independent ground-truth 3D or held eye anatomy. Source tilt/asymmetry varies with pose; no view-specific roll correction or mirrored profile declared truth."
+  },
+  "willow":{"scope":"Original anchor is a separate user-supplied alternate Gemini still. Other independent Willow generated turntable frames may differ in design; no same-geometry hidden or calibrated side truth. Only anchor-visible cues scored."}
+}
