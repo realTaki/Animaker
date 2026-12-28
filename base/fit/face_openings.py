@@ -146,6 +146,8 @@ def border(cells):
                 if p in step:
                     raise ValueError('the opening touches itself on this grid')
                 step[p] = q
+    if not step:
+        raise ValueError('the opening covers no grid cells')
     first = p = next(iter(step))
     loop = [p]
     while step[p] != first:
@@ -169,16 +171,34 @@ def cut(sheet, outlines, loops=(.009, .02), height=1.):
     count, faces, rings = levels * turns, [], {}
     sub = (np.arange(7) + .5) / 7
     for name, line in outlines.items():
-        curves = [np.asarray(line, float)] + [grown(np.asarray(line, float), d * height) for d in loops]
+        line = np.asarray(line, float)
+        if line.ndim != 2 or line.shape[1] != 2 or len(line) < 3 or not np.isfinite(line).all():
+            raise ValueError(f'{name}: trace a finite closed outline with at least three points')
+        with np.errstate(over='ignore', invalid='ignore'):
+            q = line - line[0]
+            area = (q[:, 0] * np.roll(q[:, 1], -1) - np.roll(q[:, 0], -1) * q[:, 1]).sum()
+        if not np.isfinite(area) or area == 0 or np.any(np.all(line == np.roll(line, 1, 0), axis=1)):
+            raise ValueError(f'{name}: the drawn outline is degenerate; trace an ordered nonzero-area loop')
+        curves = [line] + [grown(line, d * height) for d in loops]
+        if not all(np.isfinite(c).all() for c in curves):
+            raise ValueError(f'{name}: the grown outline is non-finite; check the loop widths')
         spots = [sheet.find(c) for c in curves]
+        if not all(s.shape == line.shape and np.isfinite(s).all() for s in spots):
+            raise ValueError(f'{name}: the outline or its extra loops lie outside the front surface; check the trace')
+        if any((s[:, 0] < 0).any() or (s[:, 0] > levels - 1).any() or (s[:, 1] < -shift).any() or (s[:, 1] >= turns - shift).any() for s in spots):
+            raise ValueError(f'{name}: the inverse outline lies outside the editable grid')
         reach = grown(spots[-1], .3)  # keep some room for the triangles between loop and grid
         a0, b0 = np.floor(spots[-1].min(0)).astype(int) - 1
         a1, b1 = np.ceil(spots[-1].max(0)).astype(int) + 1
+        if a0 < 0 or a1 >= levels - 1 or b0 + shift < 0 or b1 + shift >= turns:
+            raise ValueError(f'{name}: the outline leaves no grid margin for its extra loops')
         cells = np.zeros((levels - 1, turns), bool)
         for a in range(a0, a1 + 1):
             for b in range(b0, b1 + 1):
                 inside = np.stack(np.meshgrid(a + sub, b + sub, indexing='ij'), -1).reshape(-1, 2)
                 cells[a, b + shift] = within(reach, inside).any()
+        if not cells.any():
+            raise ValueError(f'{name}: the outline covers no grid cells; use a clearer trace or a finer grid')
         if (cells & gone).any():
             raise ValueError(f'{name} is too close to another opening for this grid')
         gone |= cells

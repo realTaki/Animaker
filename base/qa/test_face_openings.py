@@ -2,6 +2,8 @@
 import sys
 import tempfile
 import unittest
+import warnings
+from types import SimpleNamespace
 from pathlib import Path
 
 import numpy as np
@@ -9,7 +11,7 @@ from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / 'fit')]
-from face_openings import Sheet, closed_curve, cut, lens, on_ink, open_head, write_glb  # noqa: E402
+from face_openings import Sheet, border, closed_curve, cut, lens, on_ink, open_head, write_glb  # noqa: E402
 from mesh_report import mesh_report, read_glb  # noqa: E402
 
 H = 400.
@@ -64,6 +66,48 @@ class Openings(unittest.TestCase):
         rgb[50:53, 40:90] = rgb[50:53, 110:160] = 40  # drawn with a gap in the middle
         line = on_ink(rgb, np.array([[42., 46], [100, 47], [158, 46]]), 8)
         self.assertLess(np.abs(line[:, 1] - 51).max(), 1)
+
+
+class OpeningInputGuards(unittest.TestCase):
+    def test_outside_and_partial_inverse_rejected_before_integer_grid_index(self):
+        sheet = Sheet(egg())
+        line = eye(-60)
+        partial = line.copy()
+        partial[0, 0] = 1000.
+        with warnings.catch_warnings():
+            warnings.simplefilter('error', RuntimeWarning)
+            for invalid in (line + [1000., 0.], partial):
+                with self.subTest(invalid=invalid[0].tolist()):
+                    with self.assertRaisesRegex(ValueError, 'eye.R:.*outside the front surface'):
+                        cut(sheet, {'eye.R': invalid}, height=H)
+
+    def test_nonfinite_and_degenerate_trace_rejected(self):
+        sheet = Sheet(egg())
+        line = eye(-60)
+        nonfinite = line.copy()
+        nonfinite[0, 0] = np.nan
+        with self.assertRaisesRegex(ValueError, 'eye.R: trace a finite closed outline'):
+            cut(sheet, {'eye.R': nonfinite}, height=H)
+        for invalid in (np.array([[0., 1.], [1., 1.], [2., 1.]]), np.vstack([line, line[0]])):
+            with self.assertRaisesRegex(ValueError, 'eye.R: the drawn outline is degenerate'):
+                cut(sheet, {'eye.R': invalid}, height=H)
+
+    def test_finite_inverse_outside_grid_or_without_margin_rejected(self):
+        line = eye(-60)
+        t = np.arange(len(line)) / len(line) * 2 * np.pi
+        for r, expected in [(72., 'outside the editable grid'), (1.2, 'no grid margin')]:
+            uv = np.stack([r + .6 * np.cos(t), .6 * np.sin(t)], 1)
+            sheet = SimpleNamespace(levels=72, turns=72, find=lambda _: uv)
+            with self.assertRaisesRegex(ValueError, f'eye.R:.*{expected}'):
+                cut(sheet, {'eye.R': line}, height=H)
+
+    def test_collapsed_inverse_and_empty_border_report_no_cells(self):
+        line = eye(-60)
+        sheet = SimpleNamespace(levels=72, turns=72, find=lambda c: np.tile([20., 0.], (len(c), 1)))
+        with self.assertRaisesRegex(ValueError, 'eye.R:.*covers no grid cells'):
+            cut(sheet, {'eye.R': line}, height=H)
+        with self.assertRaisesRegex(ValueError, 'covers no grid cells'):
+            border(np.zeros((4, 5), bool))
 
 
 if __name__ == '__main__':
