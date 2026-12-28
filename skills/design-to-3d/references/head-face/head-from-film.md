@@ -132,11 +132,11 @@ So the outline carries the shape, and most rows only say where to look. The chee
 
 ## 6. Build and judge the result
 
-Start with the fresh `report.json`. `export validation` says whether the file is usable:
+Start with the fresh `report.json`. `export validation` says whether the file can be opened and edited, `surface status` whether its surface is ready for the next part:
 
-- **`PASS`**: the GLB read back with its four parts, clean rims (24+36+36 open edges on the head, 36 on each eye, 24 on the mouth pocket) and all faces turned outwards.
-- **`PASS` with `export warnings`**: usable too. The warnings name sharp folds and crossing surfaces, by part and with a place to look at. View it in plain shading. If it shows, move the row or line that the warning suggests and build again; this is easiest before ears and rigging. The heads of our five films had none, so a warning is worth a look. **[measured, Q2/e17]**
-- **`FAIL`**: the file needs a repair, and the command ends with an error. `export failures` lists the faults; correct the notes and build again.
+- **`PASS`, `CLEAN`**: the GLB read back with its four parts, clean rims (24+36+36 open edges on the head, 36 on each eye, 24 on the mouth pocket), neighbouring faces turned the same way and a head with positive volume.
+- **`PASS`, `NEEDS_REVIEW`**: a good base to edit. `export warnings` counts folds (neighbouring faces turned by more than 170°) and crossing surfaces, by part and with a place to look at. View it in plain shading, then move the row or line that the warning suggests and build again, or decide that the spot may stay. Settle this before you add ears, hair or a rig. The heads of our five films had none. **[measured, Q2/e17]**
+- **`FAIL`, `NEEDS_REPAIR`**: the file needs a repair, and the command ends with an error. `export failures` lists the faults; correct the notes and build again.
 - **`NOT_BUILT`**: this run stopped early, and any `head.glb` in the folder is an older one.
 
 Then compare these numbers with ours. The ranges are **[measured, Q2/e17]**, the advice is **[experience]**.
@@ -144,7 +144,7 @@ Then compare these numbers with ours. The ranges are **[measured, Q2/e17]**, the
 | In `report.json` | Ours | What to do with yours |
 |---|---|---|
 | `outline error on unused frames` | .17 to .27% of the height; .36 and .39% on films that wobbled by about .4% | above .5%, look for a jump without an entry in `turn`, or for something else in the outline, such as hair or a caption |
-| `frames with a trusted angle` | 61 to 97% of the frames | up to 40% without one is fine, as long as the front and the side frame have theirs |
+| `frames with a trusted angle` | 61 to 97% of the frames | Willow's head worked with 39% of the frames left without one. With a share like that, check first that the front, the side and the paint views around the head have trusted frames |
 | `head wider than the cheek line` | .1 to .6% of the height | if yours is higher, check the cheek line and the `ear` rows again |
 
 The outline error covers the silhouette outside the ear rows, with each view shifted sideways to fit. Judge neck, paint and eyes by looking.

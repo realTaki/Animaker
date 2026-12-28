@@ -179,6 +179,19 @@ class ExportGuards(unittest.TestCase):
         self.assertEqual([m.split(';')[0] for m in told],['head: 2 sharp folds','eye.R: 1 sharp folds','between the parts: 3 crossing triangle pairs'])
         self.assertIn('look at this eye',told[1])
 
+    def test_an_eye_moved_through_the_lid_is_found_between_the_parts(self):
+        parts, _ = open_head(egg(), H, {'eye.R': eye(-60), 'eye.L': eye(60)}, MOUTH,
+                            np.full((440,400,3),230,np.uint8), -200)
+        parts['eye.R']={**parts['eye.R'],'points':parts['eye.R']['points']+[.1*H,0,0]}
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'head.glb'
+            write_glb(path,parts,H,0,Image.new('RGB',(8,8),'white'))
+            each,together,failures,look_at=fh.export_gate(fh.read_glb(path))
+        self.assertEqual(failures,[])
+        self.assertEqual([r['selfCrossings'] for r in each.values()],[0]*4)
+        self.assertGreater(together['selfCrossings'],0)
+        self.assertEqual([m.split(':')[0] for m in look_at],['between the parts'])
+
     def test_cli_accepts_a_file_with_warnings(self):
         with tempfile.TemporaryDirectory() as d:
             report={'export validation':'PASS','angle found for the front frame':0.,'export failures':[],
@@ -190,7 +203,7 @@ class ExportGuards(unittest.TestCase):
                  redirect_stdout(said):
                 fh.main()
             self.assertIn('CHECK head: 2 sharp folds; look at the jaw',said.getvalue())
-            self.assertIn('head.glb is usable',said.getvalue())
+            self.assertIn('NEEDS_REVIEW: head.glb opens and can be edited',said.getvalue())
             self.assertEqual(json.loads((Path(d)/'report.json').read_text())['export warnings'],report['export warnings'])
 
     def test_cli_writes_rejected_report_and_nonzero_exit(self):

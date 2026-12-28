@@ -541,7 +541,7 @@ def outline_error(model, film, yaw, slides, frames, ear, low=None):
 EXPECTED_CYCLES = {'head': [24, 36, 36], 'eye.R': [36], 'eye.L': [36], 'mouth': [24]}
 EXPECTED_BOUNDARIES = {name: sum(cycles) for name, cycles in EXPECTED_CYCLES.items()}
 BROKEN = ('zeroArea', 'overSharedEdges', 'wronglyTurnedEdges')  # the file needs a repair
-WORTH_A_LOOK = {'folds': 'sharp folds', 'selfCrossings': 'crossing triangle pairs'}  # the file is usable, look at the place
+WORTH_A_LOOK = {'folds': 'sharp folds', 'selfCrossings': 'crossing triangle pairs'}  # the file can be edited, look at the place
 WHERE_TO_LOOK = {'head': 'look at the jaw, the neck and the rims of the openings from below and behind in plain shading; '
                          'then try throat, nape and cut a little higher, or more points at the eye corners',
                  'eye': 'look at this eye from the front and at 45 degrees; then try more points along its line',
@@ -550,7 +550,7 @@ WHERE_TO_LOOK = {'head': 'look at the jaw, the neck and the rims of the openings
 
 
 def worth_a_look(each, together):
-    """Folds and crossings in words, part by part, each with a place to look at. The GLB stays usable."""
+    """Folds and crossings in words, part by part, each with a place to look at. The GLB stays editable."""
     rows = [*each.items()]
     if together:
         rows.append(('between the parts', {k: together[k] - sum(r[k] for r in each.values()) for k in WORTH_A_LOOK}))
@@ -595,7 +595,7 @@ def export_gate(read):
 
     Returns the report of each part, the report of all parts together, failures and warnings. A failure means that the
     file needs a repair: parts, indices, rims, orientation, zero-area triangles or over-shared edges. A warning names folds
-    and crossings to look at in a usable file. Judge likeness, style and motion on the rendered head.
+    and crossings to look at in a file that can be edited. Judge likeness, style and motion on the rendered head.
     """
     each, failures, arrays, names = {}, [], [], set()
     for raw_name, (v, f) in read.items():
@@ -674,6 +674,7 @@ def build(notes, film, path):
               'zero-area triangles': sum(r['zeroArea'] for r in each.values()) if each else None,
               'over-shared edges': sum(r['overSharedEdges'] for r in each.values()) if each else None,
               'export validation': 'FAIL' if failures else 'PASS', 'export failures': failures, 'export warnings': look_at,
+              'surface status': 'NEEDS_REPAIR' if failures else 'NEEDS_REVIEW' if look_at else 'CLEAN',
               'read-back parts': each, 'read-back assembly': together,
               'paint angle offsets, degrees': {str(a): round(float((yaw[k] - a + 180) % 360 - 180), 2) for a, k in pick.items()},
               'paint frame trusted': {str(a): bool(sure[k]) for a, k in pick.items()},
@@ -751,7 +752,7 @@ def main():
         for message in report['export warnings']:
             print('CHECK ' + message)
         if report['export warnings']:
-            print('head.glb is usable; have a look at the places above.')
+            print('NEEDS_REVIEW: head.glb opens and can be edited; look at the places above before you add parts or a rig.')
         if shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser'):
             result_sheet(notes, film, args.out / 'head.glb', more['yaw'], more['model']).save(args.out / 'result.png')
 
