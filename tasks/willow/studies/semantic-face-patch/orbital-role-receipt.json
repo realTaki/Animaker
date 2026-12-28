@@ -1,0 +1,606 @@
+{
+  "scope": "Sequential retrospective original Willow role-study diagnosis. Same historical AI reference, same estimated cameras, not prospective randomized experiment; broad field and optical cup removal changed together. No production or final head acceptance. Source color is not actual source 3D; zero strict counts are tested geometric gate only.",
+  "inputExactHistoricalSha256": {
+    "continuous-face-features-mesh.json": "39b4b15ec3fd6bcb65dffcd29dcb85269a8057e61e468c2caa150f82032b5f5d",
+    "continuous-eyes-extracted-mesh.json": "ff89392eac28f8bb855d766248bbfd872085e9009df9630a61febb677a6c0238",
+    "continuous-base-local-c1-mesh.json": "8602eaf830e20a2dcd850c885d70b3221fec376b89b89115e658033a2a24a3d9",
+    "continuous-base-source-observations.json": "7a564d441a8e87d645ae2ae5c21de02aa6178a62cf362988cad7200fc04bc401",
+    "continuous-fixed-shade-receipt.json": "4845a657e18576d9444cea7c5028cda89dd924fe098cacccbee837cfe6085ad6",
+    "continuous-portable-shade.glb": "d70a872aca8feec154d2acc0b98da362e64d3ec0a6c61dec533479d274d78368",
+    "continuous-portable-shade-actual.png": "a74bd58513810105c07132f7bd76089f949f175f4a270240661d42f511b80d7c",
+    "source-bare-0.jpg": "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215",
+    "source-bare-50.jpg": "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266",
+    "source-bare-80.jpg": "0af955f907a3427d4d08ca9875bd1961f9557447dc10033d35f6da3e891aa17f",
+    "source-bare-140.jpg": "fda75d232c4b594b7712bdc86748c4cc47f20ae4482cb4f8980b109aa1233b5d",
+    "source-bare-190.jpg": "beffd6cc1094269609ce4447cdde3eb2a2a2eb16a475b1a491c29555cb05551d",
+    "source-bare-210.jpg": "b28acc2dd82c389eea66b9919d65c77ab0e930943528b89c9c5d68080c44af1e",
+    "base-source-mask-f0.png": "88fe08b1aadfc9786d6fd1a0fd30c3add6f1d861fc0c82b7108505cc4e27b750",
+    "base-source-mask-f50.png": "3c1a924fec99c3ce9d689dd672bae599f84671edd9759b73d0ef211eed25f6fd",
+    "base-source-mask-f80.png": "985c9029a7040f796e674023d0be67d224a50d6c3ff883bcad82bc72c44fb400",
+    "base-source-mask-f140.png": "e783d7fd5b6429267ad8df82af38d5040cf999004a515166715ed82b9b0355ab",
+    "base-source-mask-f190.png": "0fc22f9dd86b854961ae68905fb06f187a9cd0676e0eff7c103546000ec73219",
+    "base-source-mask-f210.png": "c6dba61192e446f72ff10d8a7f357b618923290089012b1290c53e7e4deee8cb"
+  },
+  "expectedActualGlbSha256": {
+    "continuous-ear-portable.glb": "9f00bc44787c7827f49b922abb562a15ff1010ab4c1828abe4e4c19177bea247",
+    "continuous-eye-depth-repair-physical-only.glb": "373946bcfecb0e58c360e9dd3e19cac9fb83469b28dac1c235a35c5664ec75f9",
+    "continuous-broad-orbit-physical-only.glb": "984b771abdb718ccba2c78af9d6adf3cc41c5ee9b9b14f330d8fab0c1269b26c",
+    "continuous-broad-orbit-full.glb": "46439898a8b3aae02315dc3136d5933d009820c3ad9ae6ea008ffcff800da126"
+  },
+  "actualOriginalReceiptSha256": {
+    "continuous-ear-appearance-receipt.json": "6487604c7a966ee2418e1deb191ed60511bf7be3be4e5851c4eeffe88ba1293a",
+    "continuous-ear-portable-receipt.json": "77b9b692bf09b169c41b2e3b14adc5a944a84c33b731a6563e1b965074a9d7e0",
+    "continuous-ear-portable-readback.json": "dd58deff2b3856d2050a14bd212ffffa99c93bb060b1f4a74a2fc6dba4bac09c",
+    "continuous-eye-depth-repair-receipt.json": "395a1a4e45148828bf92ef867a0a96dd757c9df245a2408174dda4fceeebecd2",
+    "continuous-broad-orbit-receipt.json": "93bb5c7033399a6cc00d86b8400890559d825bf5206cec967feae6d98863dfc6",
+    "continuous-broad-orbit-full-receipt.json": "bf95fab93e920ad1ed8d8a7685283812571d9bad5bc549480367805a3c72b2f0",
+    "continuous-broad-orbit-full-readback.json": "e04801a5478608de8668b6917264b11971fe1e6a724dee8446c4e7dff5e6de8a",
+    "continuous-broad-orbit-full-iris-readback.json": "c809ae2a0ba12d63e2703e06d468f472c12f22e4d8700f61c445e69cb7389253"
+  },
+  "actualPriorScreenshotSha256": {
+    "continuous-eye-depth-repair-physical-only-actual.png": "f25d36c4d96f26bdcfe6dffe4eb7151faaaa9369ddd2d8a9c9f142474aaf73f3",
+    "continuous-broad-orbit-physical-only-actual.png": "c27a73a92343e042337e1b0f309cdc83b34fd91aa80d145111ccf127ee71cc82",
+    "continuous-broad-orbit-full-actual.png": "9677a963263909b72eb40bbad5372c94c4ac323c03013b105ad8c06ff78ebdf7"
+  },
+  "earColorOnly": {
+    "geometryUnchanged": true,
+    "historicalTrain": [
+      0,
+      50,
+      80,
+      140
+    ],
+    "appearanceOnlyCheck": [
+      190,
+      210
+    ],
+    "actualStockRGB": {
+      "0": {
+        "actualSourceEarSamples": 1004,
+        "previousActualPBRRgbMAE": 49.104581673306775,
+        "newActualFixedEarRgbMAE": 13.083997343957503
+      },
+      "50": {
+        "actualSourceEarSamples": 1061,
+        "previousActualPBRRgbMAE": 59.241281809613575,
+        "newActualFixedEarRgbMAE": 12.867106503298775
+      },
+      "80": {
+        "actualSourceEarSamples": 1100,
+        "previousActualPBRRgbMAE": 66.68454545454546,
+        "newActualFixedEarRgbMAE": 9.64121212121212
+      },
+      "140": {
+        "actualSourceEarSamples": 1264,
+        "previousActualPBRRgbMAE": 78.12842827004219,
+        "newActualFixedEarRgbMAE": 20.0751582278481
+      },
+      "190": {
+        "actualSourceEarSamples": 1137,
+        "previousActualPBRRgbMAE": 64.4083846379361,
+        "newActualFixedEarRgbMAE": 10.415127528583993
+      },
+      "210": {
+        "actualSourceEarSamples": 1076,
+        "previousActualPBRRgbMAE": 62.133209417596035,
+        "newActualFixedEarRgbMAE": 12.27447335811648
+      }
+    }
+  },
+  "localRejected": {
+    "pupilXMAEpx": [
+      4.861334674002437,
+      0.850788788707872
+    ],
+    "physicalWeldedV": 1648,
+    "physicalT": 3264,
+    "neckBoundary": 30,
+    "strictPhysicalCrossings": 0,
+    "strictWithOldPigment": 16,
+    "pigmentLiftInfeasible": true
+  },
+  "broadCandidate": {
+    "pupilXMAEpx": [
+      4.861334674002437,
+      0.8531196050908054
+    ],
+    "physicalWeldedV": 1648,
+    "physicalT": 3264,
+    "neckBoundary": 30,
+    "strictPhysicalCrossings": 0,
+    "fixedEarMouthParentVertices": 51,
+    "strictFullAfterRecut": 0,
+    "pigmentTriangleCounts": [
+      307,
+      52,
+      325,
+      52
+    ],
+    "recutPhysicalExact": true
+  },
+  "independentReview": {
+    "receiptSha256": {
+      "actual-diagnostic": "63013d183846e913950a8fa29f2d66a303e80e4f9a34bc7c2d2e99e4d60c7049",
+      "actual-broad-diagnostic": "49d64cfa247de63800fa48ccbcd92b37935ac68ec55bea519500acffa2b19e08",
+      "actual-broad-physical-check": "c348c9605994304cfeca9ade305046fb6bb18ea871032b474b37c8daba4ee2ff",
+      "full-recut-check": "10ddd86ef09b0147bc0a7e9febc158524f2b8b7c41c0f88d95bbb9a496b6fe76"
+    },
+    "samePhysicalRegionEdgesLocalized": {
+      "brow_forehead": {
+        "old": {
+          "n": 93,
+          "p50": 4.59972681995221,
+          "p95": 10.742497298954847,
+          "max": 18.63772564965887
+        },
+        "new": {
+          "n": 93,
+          "p50": 7.9867263798936845,
+          "p95": 15.42665968783261,
+          "max": 16.47410060989633
+        },
+        "increase": {
+          "n": 93,
+          "p50": 0.7537998627650211,
+          "p95": 11.490780961762358,
+          "max": 13.341878283504482
+        },
+        "newOverOldPlus10deg": 12
+      },
+      "allAnterior": {
+        "old": {
+          "n": 560,
+          "p50": 4.270560418029829,
+          "p95": 19.162760541706863,
+          "max": 50.66428169676921
+        },
+        "new": {
+          "n": 560,
+          "p50": 5.806878404686305,
+          "p95": 22.48928015775827,
+          "max": 50.66428169676921
+        },
+        "increase": {
+          "n": 560,
+          "p50": 0.1162252751815176,
+          "p95": 10.675067456819567,
+          "max": 19.260954298879955
+        },
+        "newOverOldPlus10deg": 38
+      },
+      "central_bridge": {
+        "old": {
+          "n": 91,
+          "p50": 7.184535502441537,
+          "p95": 22.794498403036627,
+          "max": 50.66428169676921
+        },
+        "new": {
+          "n": 91,
+          "p50": 10.413348110383446,
+          "p95": 23.768536635056222,
+          "max": 50.66428169676921
+        },
+        "increase": {
+          "n": 91,
+          "p50": 0.33360945072885845,
+          "p95": 16.225964205249618,
+          "max": 19.260954298879955
+        },
+        "newOverOldPlus10deg": 14
+      },
+      "temple": {
+        "old": {
+          "n": 51,
+          "p50": 3.649638170784121,
+          "p95": 24.68850761552347,
+          "max": 28.929404773661084
+        },
+        "new": {
+          "n": 51,
+          "p50": 3.4510286869729034,
+          "p95": 23.830573490080738,
+          "max": 27.352129588094062
+        },
+        "increase": {
+          "n": 51,
+          "p50": 0.16833501684394228,
+          "p95": 2.0251924807116914,
+          "max": 2.406296616959959
+        },
+        "newOverOldPlus10deg": 0
+      },
+      "orbital_skin": {
+        "old": {
+          "n": 100,
+          "p50": 1.0070773433416418,
+          "p95": 12.074879303281932,
+          "max": 19.895179963645585
+        },
+        "new": {
+          "n": 100,
+          "p50": 1.3107395404639595,
+          "p95": 14.919796024197405,
+          "max": 20.500343753157875
+        },
+        "increase": {
+          "n": 100,
+          "p50": 0.11325041502298736,
+          "p95": 2.237609882461243,
+          "max": 13.714030364040195
+        },
+        "newOverOldPlus10deg": 4
+      },
+      "cheek_under_eye": {
+        "old": {
+          "n": 225,
+          "p50": 6.66046639996647,
+          "p95": 18.94418413368391,
+          "max": 48.19851064074555
+        },
+        "new": {
+          "n": 225,
+          "p50": 7.230454244294457,
+          "p95": 22.909865096855878,
+          "max": 48.19851064074555
+        },
+        "increase": {
+          "n": 225,
+          "p50": 0.04619912495171796,
+          "p95": 8.822303074221633,
+          "max": 15.325371907607718
+        },
+        "newOverOldPlus10deg": 8
+      }
+    },
+    "samePhysicalRegionEdgesBroad": {
+      "brow_forehead": {
+        "old": {
+          "n": 93,
+          "p50": 4.59972681995221,
+          "p95": 10.742497298954847,
+          "max": 18.63772564965887
+        },
+        "new": {
+          "n": 93,
+          "p50": 5.10783196237656,
+          "p95": 14.305496045781535,
+          "max": 20.36842405191651
+        },
+        "increase": {
+          "n": 93,
+          "p50": 0.8267494395721313,
+          "p95": 4.841551886197325,
+          "max": 6.012911743717153
+        },
+        "newOverOldPlus10deg": 0
+      },
+      "allAnterior": {
+        "old": {
+          "n": 560,
+          "p50": 4.270560418029829,
+          "p95": 19.162760541706863,
+          "max": 50.66428169676921
+        },
+        "new": {
+          "n": 560,
+          "p50": 4.1148190219467295,
+          "p95": 20.894784602706437,
+          "max": 54.80465342550169
+        },
+        "increase": {
+          "n": 560,
+          "p50": 0.18646366104801793,
+          "p95": 3.702474896751427,
+          "max": 7.569629842730784
+        },
+        "newOverOldPlus10deg": 0
+      },
+      "central_bridge": {
+        "old": {
+          "n": 91,
+          "p50": 7.184535502441537,
+          "p95": 22.794498403036627,
+          "max": 50.66428169676921
+        },
+        "new": {
+          "n": 91,
+          "p50": 7.569637120308352,
+          "p95": 24.32440199281413,
+          "max": 54.80465342550169
+        },
+        "increase": {
+          "n": 91,
+          "p50": 0.39401360098971305,
+          "p95": 4.656195791438029,
+          "max": 7.569629842730784
+        },
+        "newOverOldPlus10deg": 0
+      },
+      "temple": {
+        "old": {
+          "n": 51,
+          "p50": 3.649638170784121,
+          "p95": 24.68850761552347,
+          "max": 28.929404773661084
+        },
+        "new": {
+          "n": 51,
+          "p50": 3.621949798593813,
+          "p95": 29.9668840373522,
+          "max": 34.79503269635628
+        },
+        "increase": {
+          "n": 51,
+          "p50": 0.3448268617029333,
+          "p95": 5.278376421828732,
+          "max": 5.865627922695197
+        },
+        "newOverOldPlus10deg": 0
+      },
+      "orbital_skin": {
+        "old": {
+          "n": 100,
+          "p50": 1.0070773433416418,
+          "p95": 12.074879303281932,
+          "max": 19.895179963645585
+        },
+        "new": {
+          "n": 100,
+          "p50": 0.40245758412275334,
+          "p95": 9.488023941455712,
+          "max": 21.619158233957943
+        },
+        "increase": {
+          "n": 100,
+          "p50": 7.829410568468562e-06,
+          "p95": 2.1651181453374386,
+          "max": 3.2370653456237246
+        },
+        "newOverOldPlus10deg": 0
+      },
+      "cheek_under_eye": {
+        "old": {
+          "n": 225,
+          "p50": 6.66046639996647,
+          "p95": 18.94418413368391,
+          "max": 48.19851064074555
+        },
+        "new": {
+          "n": 225,
+          "p50": 4.529353686075059,
+          "p95": 21.05369906027847,
+          "max": 52.10176927263154
+        },
+        "increase": {
+          "n": 225,
+          "p50": 0.0647802417319625,
+          "p95": 2.479612177967215,
+          "max": 4.915443385065117
+        },
+        "newOverOldPlus10deg": 0
+      }
+    },
+    "independentSourceProfile": {
+      "0": {
+        "orbitalFace": {
+          "rows": 105,
+          "oldLeftRightMAEpx": [
+            2.4857142857142858,
+            3.2666666666666666
+          ],
+          "newLeftRightMAEpx": [
+            2.4857142857142858,
+            3.2666666666666666
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            0
+          ]
+        },
+        "headVisible": {
+          "rows": 255,
+          "oldLeftRightMAEpx": [
+            2.411764705882353,
+            2.7450980392156863
+          ],
+          "newLeftRightMAEpx": [
+            2.411764705882353,
+            2.7450980392156863
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            0
+          ]
+        }
+      },
+      "50": {
+        "orbitalFace": {
+          "rows": 105,
+          "oldLeftRightMAEpx": [
+            2.1523809523809523,
+            2.942857142857143
+          ],
+          "newLeftRightMAEpx": [
+            3.933333333333333,
+            2.942857142857143
+          ],
+          "actualMaxLeftRightChangePx": [
+            5,
+            0
+          ]
+        },
+        "headVisible": {
+          "rows": 255,
+          "oldLeftRightMAEpx": [
+            2.0352941176470587,
+            3.066666666666667
+          ],
+          "newLeftRightMAEpx": [
+            2.8941176470588235,
+            3.066666666666667
+          ],
+          "actualMaxLeftRightChangePx": [
+            5,
+            0
+          ]
+        }
+      },
+      "80": {
+        "orbitalFace": {
+          "rows": 105,
+          "oldLeftRightMAEpx": [
+            1.838095238095238,
+            0.8857142857142857
+          ],
+          "newLeftRightMAEpx": [
+            1.8857142857142857,
+            0.8857142857142857
+          ],
+          "actualMaxLeftRightChangePx": [
+            1,
+            0
+          ],
+          "sourceFrontProfileOldNewMAEpx": [
+            1.838095238095238,
+            1.8857142857142857
+          ]
+        },
+        "headVisible": {
+          "rows": 255,
+          "oldLeftRightMAEpx": [
+            1.768627450980392,
+            2.4
+          ],
+          "newLeftRightMAEpx": [
+            1.796078431372549,
+            2.4
+          ],
+          "actualMaxLeftRightChangePx": [
+            1,
+            0
+          ],
+          "sourceFrontProfileOldNewMAEpx": [
+            1.768627450980392,
+            1.796078431372549
+          ]
+        }
+      },
+      "140": {
+        "orbitalFace": {
+          "rows": 105,
+          "oldLeftRightMAEpx": [
+            2.3333333333333335,
+            2.419047619047619
+          ],
+          "newLeftRightMAEpx": [
+            2.3333333333333335,
+            2.419047619047619
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            0
+          ]
+        },
+        "headVisible": {
+          "rows": 255,
+          "oldLeftRightMAEpx": [
+            3.627450980392157,
+            2.1882352941176473
+          ],
+          "newLeftRightMAEpx": [
+            3.627450980392157,
+            2.1882352941176473
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            0
+          ]
+        }
+      },
+      "190": {
+        "orbitalFace": {
+          "rows": 105,
+          "oldLeftRightMAEpx": [
+            0.9904761904761905,
+            2.2
+          ],
+          "newLeftRightMAEpx": [
+            0.9904761904761905,
+            2.2
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            0
+          ],
+          "sourceFrontProfileOldNewMAEpx": [
+            2.2,
+            2.2
+          ]
+        },
+        "headVisible": {
+          "rows": 255,
+          "oldLeftRightMAEpx": [
+            2.611764705882353,
+            2.196078431372549
+          ],
+          "newLeftRightMAEpx": [
+            2.611764705882353,
+            2.196078431372549
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            0
+          ],
+          "sourceFrontProfileOldNewMAEpx": [
+            2.196078431372549,
+            2.196078431372549
+          ]
+        }
+      },
+      "210": {
+        "orbitalFace": {
+          "rows": 105,
+          "oldLeftRightMAEpx": [
+            3.057142857142857,
+            1.7619047619047619
+          ],
+          "newLeftRightMAEpx": [
+            3.057142857142857,
+            3.323809523809524
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            4
+          ]
+        },
+        "headVisible": {
+          "rows": 255,
+          "oldLeftRightMAEpx": [
+            3.4901960784313726,
+            1.992156862745098
+          ],
+          "newLeftRightMAEpx": [
+            3.4901960784313726,
+            2.7176470588235295
+          ],
+          "actualMaxLeftRightChangePx": [
+            0,
+            4
+          ]
+        }
+      }
+    },
+    "sourcePupilBoundedPerturbationDescription": "512 deterministic hypothetical camera yaw \u00b13\u00b0/shift \u00b11px (front fixed), source x\u00b11.5px; not statistical confidence or source truth",
+    "sourcePupilDepthP10P90PixelEquiv": [
+      75.63605097823873,
+      78.17320183133405
+    ],
+    "combinedPhysicalAndPigmentWeldedV": 2149,
+    "combinedT": 4000,
+    "strictCrossings": 0,
+    "maxPigmentHostResidualNm": 110.88493520605702
+  },
+  "visualVerdict": "Reject localized plateau as full candidate. Broad carrier removes visible rectangular depression and reduces localized physical angle regressions while nearly matching the same pupil-center target. Orbital region p95 improves, temple and some oblique visible supports regress. Source face, ear, jaw and optic silhouette still imperfect; do not adopt as production. Independent visual/readback verified this scoped result.",
+  "actualComparisonBoardSha256": "ab3902dcb3ba9e0ed75084c7a24d2fed1b083e077020a4326dc1d1f4c3a8ea28"
+}

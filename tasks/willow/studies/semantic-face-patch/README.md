@@ -43,3 +43,26 @@ See the [face topology workflow](../../../../skills/design-to-3d/references/topo
 ## Fixed skin appearance
 
 The same exact final physical carrier is the input to [Q10/e1](../../../../researches/Q10/e1/experiment.ipynb). Its five additional source files fit and bake the editable skin pigment field and compare ordinary viewer output; the experiment keeps physical geometry and all unaffected materials unchanged. The notebook contains the actual appearance evidence and optional replay entry.
+
+## Orbital depth: match the feature and the surrounding shape
+
+The [actual comparison](actual-orbital-comparison.jpg) shows a useful role-modeling diagnosis. Fit the pupil-center target using the registered source cameras, then evaluate the actual orbital surface, iris visibility and neighboring contours. The two sequential correction variants use the same source goal; their support fields and optical cups differ together.
+
+| Actual same-camera diagnostic | Original | Local depth plateau + separate cup | Broad continuous carrier + re-cut pigment |
+|---|---:|---:|---:|
+| Pupil center X mean absolute error | 4.861 px | 0.851 px | 0.853 px |
+| Physical dihedral P95 on the same 560 anterior edges | 19.16° | 22.49° | 20.89° |
+| Edges increasing more than 10° | — | 38 | 0 |
+| Orbital-skin physical dihedral P95 | 12.07° | 14.92° | 9.49° |
+
+The local plateau creates a visibly squared eye recess, despite its good center fit. The broad shape retains the actual 1,648-vertex / 3,264-triangle physical assembly and improves the orbital transition; the oblique contour and temple still need attention. Re-cut the existing pigment boundaries on the new physical parent facets after the broad edit: the combined 2,149-vertex / 4,000-triangle output had zero measured strict crossings. Separate ear-pigment fitting also improves observed ear color while retaining geometry. Keep these as role-study evidence toward the artistic target, not a matched causal comparison of the two changed controls.
+
+The [aggregate receipt](orbital-role-receipt.json), [source lineage](orbital-role-lineage.json), and [replay receipt](orbital-role-replay.json) preserve the actual evidence. After reproducing the exact historical continuous face and Q10/e1 output (including the source-view capture), regenerate the four geometry/export candidates in a fresh directory:
+
+```sh
+python tasks/willow/studies/semantic-face-patch/replay-orbital.py \
+  --previous-output /path/to/exact-prior-role-and-q10-output \
+  --out /path/to/new-orbital-study
+```
+
+The runner checks 19 historical input hashes, and both independent source replays matched all four original GLB byte hashes. The linked comparison uses the original actual source and clay/stock-loader screenshots.
