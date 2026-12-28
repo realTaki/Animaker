@@ -355,6 +355,130 @@
           "observation": "Two approximate frontal returns: sword remains depicted on wearer’s left, but head/body proportion, hair locks, garment folds and framing are not identical. Final frame shows boot tops but no complete feet. This is not a matched rigid-camera pair."
         }
       ]
+    },
+    {
+      "path": "views/head-bald/normal-map-three-view.png",
+      "kind": "ai-generated-normal-reference",
+      "source": "ChatGPT ImageGen, actual one sample from the specified registered neutral RGB source view(s)",
+      "original_filename": "normal-map-three-view.png",
+      "original_sha256": "f09ba99ba4d23d222538d582ab3242d3b3523d0a56deec42a6f78521c2182bac",
+      "coverage": "three-panel source order: front, oblique, profile; source estimated yaw 0.00°, 51.67°, 95.86°",
+      "notes": "Actual raw generated reference prior; check registration/valid support/feature drift, requested encoding and gauge before treating as a shape constraint. Exact original bytes; no reroll or postprocessing.",
+      "image": {
+        "width": 2172,
+        "height": 724,
+        "format": "PNG"
+      },
+      "transform": "original ImageGen output copied byte-for-byte",
+      "sha256": "f09ba99ba4d23d222538d582ab3242d3b3523d0a56deec42a6f78521c2182bac",
+      "bytes": 896772,
+      "guidance": {
+        "modality": "normal",
+        "layout": "3 panels, source order",
+        "generator_prompt_key": "sheet_normal",
+        "source_provenance": "tasks/geometry-guidance-provenance.json",
+        "source_frames": [
+          {
+            "frame": 0,
+            "yaw_deg": 0,
+            "size": [
+              840,
+              1050
+            ],
+            "sha256": "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215"
+          },
+          {
+            "frame": 50,
+            "yaw_deg": 51.67052115425805,
+            "size": [
+              840,
+              1050
+            ],
+            "sha256": "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266"
+          },
+          {
+            "frame": 80,
+            "yaw_deg": 95.85609787537707,
+            "size": [
+              840,
+              1050
+            ],
+            "sha256": "0af955f907a3427d4d08ca9875bd1961f9557447dc10033d35f6da3e891aa17f"
+          }
+        ],
+        "source_video": "tasks/willow/inputs/turntables/willow-gemini-turntable-silent.mp4",
+        "source_video_sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+        "encoding": {
+          "space": "camera_space",
+          "decode": "2*RGB/255-1",
+          "positive_x": "screen-right",
+          "positive_y": "screen-up",
+          "positive_z": "toward viewer",
+          "background": "requested black; use registered valid-object mask",
+          "verification": "requested coding, not physically calibrated"
+        }
+      }
+    },
+    {
+      "path": "views/head-bald/depth-map-three-view.png",
+      "kind": "ai-generated-depth-reference",
+      "source": "ChatGPT ImageGen, actual one sample from the specified registered neutral RGB source view(s)",
+      "original_filename": "depth-map-three-view.png",
+      "original_sha256": "99d5c71fc74daec91ea0552aaa6841e202e22278cb1cba23e5f1483bad459f0f",
+      "coverage": "three-panel source order: front, oblique, profile; source estimated yaw 0.00°, 51.67°, 95.86°",
+      "notes": "Actual raw generated reference prior; check registration/valid support/feature drift, requested encoding and gauge before treating as a shape constraint. Exact original bytes; no reroll or postprocessing.",
+      "image": {
+        "width": 1920,
+        "height": 819,
+        "format": "PNG"
+      },
+      "transform": "original ImageGen output copied byte-for-byte",
+      "sha256": "99d5c71fc74daec91ea0552aaa6841e202e22278cb1cba23e5f1483bad459f0f",
+      "bytes": 927082,
+      "guidance": {
+        "modality": "depth",
+        "layout": "3 panels, source order",
+        "generator_prompt_key": "sheet_depth",
+        "source_provenance": "tasks/geometry-guidance-provenance.json",
+        "source_frames": [
+          {
+            "frame": 0,
+            "yaw_deg": 0,
+            "size": [
+              840,
+              1050
+            ],
+            "sha256": "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215"
+          },
+          {
+            "frame": 50,
+            "yaw_deg": 51.67052115425805,
+            "size": [
+              840,
+              1050
+            ],
+            "sha256": "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266"
+          },
+          {
+            "frame": 80,
+            "yaw_deg": 95.85609787537707,
+            "size": [
+              840,
+              1050
+            ],
+            "sha256": "0af955f907a3427d4d08ca9875bd1961f9557447dc10033d35f6da3e891aa17f"
+          }
+        ],
+        "source_video": "tasks/willow/inputs/turntables/willow-gemini-turntable-silent.mp4",
+        "source_video_sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+        "encoding": {
+          "space": "camera_view_relative_depth",
+          "decode": "grayscale RGB; requested nearer brighter/farther darker",
+          "background": "requested black; use registered valid-object mask",
+          "gauge": "unknown relative depth; scale/offset require independent calibration",
+          "verification": "requested monotonic coding, not metric truth"
+        }
+      }
     }
   ],
   "missing_or_unresolved": {

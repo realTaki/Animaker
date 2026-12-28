@@ -1,0 +1,185 @@
+{
+  "scope": "Exploratory, not preregistered; no refit or model selection. Actual known source visible observed depth sign of >5mm adjacent steps and raw relative rank by actual oracle semantic part.",
+  "frozenResultSHA256": "927e804a3cfbde794cb9beb0c9acb18b4b516b0ed18ef8a8344d8d469a2e30bf",
+  "freezeSHA256": "815730852addbae96b8231b29e4caa5cfbc9520949c0fe38f6d899509fb798db",
+  "rows": [
+    {
+      "yaw": 0,
+      "sourceTruthSHA256": "3af9ebb04d360272b17088fe81cf217d323fa083ad32753901b8697ee0184fba",
+      "rawRankOverall": 0.24069665587374428,
+      "parts": [
+        {
+          "semanticPart": 1,
+          "count": 7797,
+          "rawRank": 0.34731670404265136
+        },
+        {
+          "semanticPart": 2,
+          "count": 6214,
+          "rawRank": 0.277731282187211
+        },
+        {
+          "semanticPart": 3,
+          "count": 126,
+          "rawRank": 0.25694661844151756
+        },
+        {
+          "semanticPart": 4,
+          "count": 176,
+          "rawRank": -0.5035829380369454
+        },
+        {
+          "semanticPart": 5,
+          "count": 480,
+          "rawRank": -0.40768614060012204
+        },
+        {
+          "semanticPart": 6,
+          "count": 2238,
+          "rawRank": 0.8947045125979068
+        }
+      ],
+      "stepGroups": {
+        "cross": {
+          "count": 357,
+          "arms": {
+            "A0-hull-front": {
+              "correct": 300,
+              "accuracy": 0.8403361344537815
+            },
+            "A1-hull-middle": {
+              "correct": 72,
+              "accuracy": 0.20168067226890757
+            },
+            "N-normal-only": {
+              "correct": 222,
+              "accuracy": 0.6218487394957983
+            },
+            "D-depth-only": {
+              "correct": 290,
+              "accuracy": 0.8123249299719888
+            },
+            "C-normal-depth": {
+              "correct": 194,
+              "accuracy": 0.5434173669467787
+            }
+          }
+        },
+        "same": {
+          "count": 683,
+          "arms": {
+            "A0-hull-front": {
+              "correct": 547,
+              "accuracy": 0.8008784773060029
+            },
+            "A1-hull-middle": {
+              "correct": 81,
+              "accuracy": 0.11859443631039532
+            },
+            "N-normal-only": {
+              "correct": 632,
+              "accuracy": 0.9253294289897511
+            },
+            "D-depth-only": {
+              "correct": 672,
+              "accuracy": 0.9838945827232797
+            },
+            "C-normal-depth": {
+              "correct": 673,
+              "accuracy": 0.9853587115666179
+            }
+          }
+        }
+      }
+    },
+    {
+      "yaw": 45,
+      "sourceTruthSHA256": "cde6bb076277d8e3b79b5a1985909008c5fa4905853f6838b3450513e4275d47",
+      "rawRankOverall": 0.3094065705966391,
+      "parts": [
+        {
+          "semanticPart": 1,
+          "count": 8293,
+          "rawRank": 0.031282743190679176
+        },
+        {
+          "semanticPart": 2,
+          "count": 4873,
+          "rawRank": -0.42221714907189944
+        },
+        {
+          "semanticPart": 3,
+          "count": 88,
+          "rawRank": 0.05468155618904902
+        },
+        {
+          "semanticPart": 4,
+          "count": 125,
+          "rawRank": 0.4451737287226173
+        },
+        {
+          "semanticPart": 5,
+          "count": 328,
+          "rawRank": 0.46568861201842265
+        },
+        {
+          "semanticPart": 6,
+          "count": 2717,
+          "rawRank": 0.5743644936626274
+        }
+      ],
+      "stepGroups": {
+        "cross": {
+          "count": 200,
+          "arms": {
+            "A0-hull-front": {
+              "correct": 71,
+              "accuracy": 0.355
+            },
+            "A1-hull-middle": {
+              "correct": 70,
+              "accuracy": 0.35
+            },
+            "N-normal-only": {
+              "correct": 133,
+              "accuracy": 0.665
+            },
+            "D-depth-only": {
+              "correct": 134,
+              "accuracy": 0.67
+            },
+            "C-normal-depth": {
+              "correct": 131,
+              "accuracy": 0.655
+            }
+          }
+        },
+        "same": {
+          "count": 480,
+          "arms": {
+            "A0-hull-front": {
+              "correct": 154,
+              "accuracy": 0.32083333333333336
+            },
+            "A1-hull-middle": {
+              "correct": 177,
+              "accuracy": 0.36875
+            },
+            "N-normal-only": {
+              "correct": 434,
+              "accuracy": 0.9041666666666667
+            },
+            "D-depth-only": {
+              "correct": 473,
+              "accuracy": 0.9854166666666667
+            },
+            "C-normal-depth": {
+              "correct": 466,
+              "accuracy": 0.9708333333333333
+            }
+          }
+        }
+      }
+    }
+  ]
+}

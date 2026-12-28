@@ -1,0 +1,217 @@
+{
+  "scope": "one inferred normal prior, no normal ground truth",
+  "normalInputSHA256": "44cbf75249505ebc2e5907d1bc9696d69a30b767e8384d8ea490cc821927493f",
+  "normalInputDimensions": [
+    1254,
+    1254
+  ],
+  "normalProtocolSHA256": "fc15c0a7abe283f0bb2178123ac3ceef3b5f49a4924523f40dedcc39340310fd",
+  "manjuFreezeSHA256": "82690607e4c1891c0e45254fcda8d6633d19ce0500fdb8722508d4a79efa3268",
+  "candidateInputSHA256": "323538b4d73db95853717aadaa7e492bf8e1a7a43bd307784a2478c00de478dc",
+  "normalCropSHA256": "84da0bd842f7039623ef20ebf1a0ee03197ff05c5be7ebb5e4fe617896fe46f6",
+  "sourceCameraSHA256": "79f7b5f401a69050aa9de76d817c7487e49ffae7f5b8133041b1eb39ae76ee24",
+  "cameraFrame": {
+    "right": [
+      -0.7773301439193294,
+      -0.6267917675094975,
+      -0.053758046250532994
+    ],
+    "up": [
+      -0.10367055735682655,
+      0.0433456030272361,
+      0.9936667319758321
+    ],
+    "towards": [
+      0.6204919523182226,
+      -0.7779802303918302,
+      0.09867369572381163
+    ],
+    "scalePixPerUnit": 0.2638795100915181
+  },
+  "eligibleVertices": 122,
+  "evidenceEdges": 378,
+  "incidentEdges": 402,
+  "sourceROIValidPixels": 1239,
+  "sourceROIPixels": 1239,
+  "normalRawMagnitudeRange": [
+    0.850202952001735,
+    1.0340679012773455
+  ],
+  "alignmentReview": "Single actual generated image has broadly registered helix/concha and lobe, but extraneous face/background gradients and uncertain normals; conservative source region excludes outside gradients. No warp or source depth.",
+  "abstained": false,
+  "metrics": {
+    "geometry": {
+      "V": 418,
+      "T": 832,
+      "Euler": 2,
+      "minDoubleAreaMm2": 35.41057683992441,
+      "signedVolumeMm3": 401423.7386703361,
+      "nonTwoIncidence": 0,
+      "windingBad": 0,
+      "connected": true,
+      "strictSelf": 0,
+      "finite": true,
+      "pass_": true
+    },
+    "base": {
+      "V": 418,
+      "T": 832,
+      "Euler": 2,
+      "minDoubleAreaMm2": 35.41057683992441,
+      "signedVolumeMm3": 391847.9181028583,
+      "nonTwoIncidence": 0,
+      "windingBad": 0,
+      "connected": true,
+      "strictSelf": 0,
+      "finite": true,
+      "pass_": true
+    },
+    "verticesMoved": 122,
+    "maxDeltaHeadHeight": 0.007514413876373937,
+    "maxProjectedF44ChangePx": 5.684341886080802e-14,
+    "fixedAllExact": true,
+    "rootExact": true,
+    "minOldNewFacetNormalDot": 0.7384630376006587,
+    "minAreaRatio": 0.9238321154967717,
+    "inferredNormalAngularErrorBeforeDeg": 15.759957461817105,
+    "inferredNormalAngularErrorAfterDeg": 17.423378525737615,
+    "inferredNormalAngularP95Before": 33.43183657153022,
+    "inferredNormalAngularP95After": 32.08961983754012,
+    "inferredGradientRMSBefore": 4.1688660345177695,
+    "inferredGradientRMSAfter": 2.977039854195404,
+    "sourceCheckBefore": [
+      {
+        "frame": 56,
+        "yaw": -57.51132370061575,
+        "visibleSupportMAE": 3.6673074432759445,
+        "maxSupport": 6.172681038155702,
+        "rootMeanPx": 6.061926378030883,
+        "rootErrorsPx": [
+          7.964398611756942,
+          4.159454144304823
+        ]
+      },
+      {
+        "frame": 66,
+        "yaw": -70.4402090148591,
+        "visibleSupportMAE": 6.885630351843666,
+        "maxSupport": 10.90140552135884,
+        "rootMeanPx": 8.881401709432176,
+        "rootErrorsPx": [
+          12.503388958878817,
+          5.2594144599855355
+        ]
+      },
+      {
+        "frame": 204,
+        "yaw": 322.8618807202344,
+        "visibleSupportMAE": 3.682895324065849,
+        "maxSupport": 8.600530988623575,
+        "rootMeanPx": 2.5327309952483827,
+        "rootErrorsPx": [
+          4.118209713444416,
+          0.9472522770523497
+        ]
+      },
+      {
+        "frame": 210,
+        "yaw": 333.65813061029655,
+        "visibleSupportMAE": 3.3320251578409055,
+        "maxSupport": 10.671421507142753,
+        "rootMeanPx": 2.6345353642688316,
+        "rootErrorsPx": [
+          3.209556479121402,
+          2.0595142494162615
+        ]
+      }
+    ],
+    "sourceCheckAfter": [
+      {
+        "frame": 56,
+        "yaw": -57.51132370061575,
+        "visibleSupportMAE": 3.6673074432759445,
+        "maxSupport": 6.172681038155702,
+        "rootMeanPx": 6.061926378030883,
+        "rootErrorsPx": [
+          7.964398611756942,
+          4.159454144304823
+        ]
+      },
+      {
+        "frame": 66,
+        "yaw": -70.4402090148591,
+        "visibleSupportMAE": 6.885630351843666,
+        "maxSupport": 10.90140552135884,
+        "rootMeanPx": 8.881401709432176,
+        "rootErrorsPx": [
+          12.503388958878817,
+          5.2594144599855355
+        ]
+      },
+      {
+        "frame": 204,
+        "yaw": 322.8618807202344,
+        "visibleSupportMAE": 3.682895324065849,
+        "maxSupport": 8.600530988623575,
+        "rootMeanPx": 2.5327309952483827,
+        "rootErrorsPx": [
+          4.118209713444416,
+          0.9472522770523497
+        ]
+      },
+      {
+        "frame": 210,
+        "yaw": 333.65813061029655,
+        "visibleSupportMAE": 3.3320251578409055,
+        "maxSupport": 10.671421507142753,
+        "rootMeanPx": 2.6345353642688316,
+        "rootErrorsPx": [
+          3.209556479121402,
+          2.0595142494162615
+        ]
+      }
+    ],
+    "sourceCheckSupportBefore": 4.391964569256592,
+    "sourceCheckSupportAfter": 4.391964569256592,
+    "sourceCheckRootBefore": 5.027648611745068,
+    "sourceCheckRootAfter": 5.027648611745068,
+    "solver": {
+      "status": 3,
+      "cost": 1860.0150269159992,
+      "optimality": 8.143485885625523e-14,
+      "iterations": 0,
+      "secs": 0.19199128699256107
+    }
+  },
+  "gates": {
+    "inputSupport": true,
+    "closedStrictTopology": true,
+    "fixedBoundaryAndProjection": true,
+    "physicalFacetGate": true,
+    "inferredNormalGain": false,
+    "inferredGradientGain": true,
+    "sourceContourNonregress": true
+  },
+  "overallNumeric": false,
+  "actualGLBSHA256": "def1876e2cb782376337ea602dd1f2cca7c8057fa8dbcad461aed3810eda2c45",
+  "candidateSHA256": "9548a0f46451b5566e3862d0b57d97c0aed04b9f9d52decca301989db47b59a1",
+  "GLBReadback": {
+    "PMatches": true,
+    "IMatches": true,
+    "NFinite": true,
+    "normalMaxUnitError": 5.960464477539063e-08,
+    "physical": {
+      "V": 418,
+      "T": 832,
+      "Euler": 2,
+      "minDoubleAreaMm2": 35.41052777937567,
+      "signedVolumeMm3": 401423.74440452893,
+      "nonTwoIncidence": 0,
+      "windingBad": 0,
+      "connected": true,
+      "strictSelf": 0,
+      "finite": true,
+      "pass_": true
+    }
+  }
+}

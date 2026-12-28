@@ -1,6 +1,6 @@
 # Q9/e3 — Cloth panels between two border lines on a real garment
 
-**Status:** planned. No result yet.
+**Status:** active; actual role study assigned, protocol/source being frozen. No measured result yet.
 
 **Claim to test.** [`edgeSheet`](../../../base/garments/edge-sheet.mjs) builds a usable loose panel from its two border lines. So far one sample panel was checked: closed, 6 mm clear of the body at rest.
 

@@ -1,0 +1,101 @@
+{
+  "scope": "Actual source mask and labels (oracle setup); previous fixed generated normal estimates only; no true normal/depth/source P/I in adapter output",
+  "train": [
+    {
+      "name": "train-00.npz",
+      "sha256": "52f3bad709afc4ec64634870a8b5f2321f40db73cd8a4c6cec8e656a39589d3a",
+      "camera": {
+        "yaw_deg": 0,
+        "elevation_deg": 0,
+        "R": [
+          [
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.0,
+            -1.0,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "source_mask_label_container_sha256": "61668d86b7d0b45389266db47aad84dbc0f88b72f833e9d3b6c045c73f4dc848"
+    },
+    {
+      "name": "train-01.npz",
+      "sha256": "78056b1037b1bf7db8e792f5d1a50db3902975ecdacf785fe9d70227cebe7d94",
+      "camera": {
+        "yaw_deg": 45,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.7071067811865476,
+            0.7071067811865475,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.7071067811865475,
+            -0.7071067811865476,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "source_mask_label_container_sha256": "59df8ce9a1722d3ae7cfa2888c40005e63d1a8c6f959c5413cfd46c60883aa94"
+    },
+    {
+      "name": "train-02.npz",
+      "sha256": "36ec634ce2dab385202d8d8331552ffc889a16faae563cc7acee971f4fb40c67",
+      "camera": {
+        "yaw_deg": -45,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.7071067811865476,
+            -0.7071067811865475,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            -0.7071067811865475,
+            -0.7071067811865476,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "source_mask_label_container_sha256": "c1f0253348e95eefc07c7a2c14108361acb50ef852b247a61e2ae25ca77261f9"
+    }
+  ],
+  "normal": [
+    {
+      "path": "generated-normal-00.npz",
+      "sha256": "23bc8479a5fc39ef1aa85a41ddf06f9c409fa67d3b8a530bcae03ac5baabd04a",
+      "original_registered_sha256": "23bc8479a5fc39ef1aa85a41ddf06f9c409fa67d3b8a530bcae03ac5baabd04a"
+    },
+    {
+      "path": "generated-normal-01.npz",
+      "sha256": "ff6a2cf38c1e93955cc8307fbc805d8ab92ed4cc102c13a649cecac12c15df88",
+      "original_registered_sha256": "ff6a2cf38c1e93955cc8307fbc805d8ab92ed4cc102c13a649cecac12c15df88"
+    }
+  ]
+}

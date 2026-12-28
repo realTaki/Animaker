@@ -1,0 +1,1539 @@
+{
+  "scope": "Actual source-registered independently generated maps, no metric 3D truth; positive slope is a consistency diagnostic",
+  "provenance_sha256": "1c0acc22d8ea4072c9064b4dcf8d8aff656afdda9364e72a9980140f5202af20",
+  "protocol_sha256": "d8593be0efb06dd100b7cd05ca0fd26a502983cf030fb740f410c1a3bbab55d3",
+  "source_annotations_sha256": "7e12b2faa9bb900715694a4905840a2eda2b9d9378f4d7eebf96c9758916865a",
+  "source_code_sha256": "5e2368eb65904cc1e77d4c1c9e7c465eb6b8e15356423791751bd89dafbd334b",
+  "roles": {
+    "pilot": {
+      "source_video_sha256": null,
+      "views": [
+        {
+          "frame": 240,
+          "estimated_yaw_deg": 0,
+          "source_sha256": "dd6f4bc696e4890f7166c2ddd8c0daefdd25c383398091339b46d225e99b2ad5",
+          "normal_image_sha256": "0793fefc02345b84d11252885028af27ec4eebda5f1cb002f50ea2a555358394",
+          "depth_image_sha256": "e667ada855b6ca39c376a054a4bc2b2a9fc03ba22c41a172c38fee753e59ad0d",
+          "normal_panel_size": [
+            724,
+            724
+          ],
+          "depth_panel_size": [
+            724,
+            724
+          ],
+          "normal_raw": {
+            "native_pixels": 201543,
+            "unit_075_125_fraction": 0.982058419295138,
+            "unit_090_110_fraction": 0.4963357695380142,
+            "norm_median": 0.8995620276553391,
+            "norm_p05_p95": [
+              0.795479345719039,
+              0.9867012681360708
+            ],
+            "positive_z_fraction": 0.9739211979577559
+          },
+          "depth_raw": {
+            "native_pixels": 213909,
+            "gray_channel_maxspread_2_fraction": 0.9936561808993544,
+            "range_p01_p99": [
+              0.15294117647058825,
+              0.8470588235294118
+            ],
+            "near_white_fraction": 0.0,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.8186615469958107,
+            "dx_px": 35.70655061433808,
+            "dy_px": 32.75797759010679,
+            "upper_boundary_fit_mae_px": 0.5045657108342907,
+            "source_upper_skull_width_px": 183.0,
+            "shift_pct_skull_width": [
+              19.51177629198802,
+              17.90053420224415
+            ],
+            "top_source_px": 50,
+            "top_raw_map_px": 22,
+            "fitted_upper_rows": 72
+          },
+          "registration_depth": {
+            "scale": 0.8303581316977033,
+            "dx_px": 33.270274068889734,
+            "dy_px": 34.50875330887452,
+            "upper_boundary_fit_mae_px": 0.48029698240015173,
+            "source_upper_skull_width_px": 183.0,
+            "shift_pct_skull_width": [
+              18.180477633273078,
+              18.85724224528662
+            ],
+            "top_source_px": 50,
+            "top_raw_map_px": 19,
+            "fitted_upper_rows": 72
+          },
+          "contour_normal": {
+            "upper_raw": 0.5739356516087097,
+            "upper_aligned": 0.9908971471471472,
+            "lower_raw": 0.821943832599119,
+            "lower_aligned": 0.9083138057361629,
+            "through_chin_raw": 0.7383629659377168,
+            "through_chin_aligned": 0.929801001098767,
+            "split_row": 128,
+            "chin_row": 320
+          },
+          "contour_depth": {
+            "upper_raw": 0.5626294270695057,
+            "upper_aligned": 0.9894184848768611,
+            "lower_raw": 0.8470905478285552,
+            "lower_aligned": 0.9121183174676373,
+            "through_chin_raw": 0.7479977063795942,
+            "through_chin_aligned": 0.9322335396461816,
+            "split_row": 128,
+            "chin_row": 320
+          },
+          "upper_normal_depth_iou": 0.9900814073173014,
+          "lower_normal_depth_iou": 0.9867699600268846,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 23353,
+            "direction_pixels": 23240,
+            "direction_mean_cosine": 0.6806399080814637,
+            "direction_median_angle_deg": 25.41087983586127,
+            "positive_direction_fraction": 0.8921256454388985,
+            "pearson_xy": [
+              0.5053663993648487,
+              0.34454652426426857
+            ],
+            "spearman_xy": [
+              0.8728247121383707,
+              0.655032215390813
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 40.245077553622274,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9392508629667256
+          },
+          "smooth_upper_skull": {
+            "pixels": 6239,
+            "direction_pixels": 6239,
+            "direction_mean_cosine": 0.9633278036072771,
+            "direction_median_angle_deg": 10.819983231075195,
+            "positive_direction_fraction": 1.0,
+            "pearson_xy": [
+              0.8486037036237793,
+              0.28126139563496716
+            ],
+            "spearman_xy": [
+              0.9513088336703915,
+              0.21860024711979575
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 489.76973695840366,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 17114,
+            "direction_pixels": 17001,
+            "direction_mean_cosine": 0.5768995527973303,
+            "direction_median_angle_deg": 35.135908444155014,
+            "positive_direction_fraction": 0.8525380859949415,
+            "pearson_xy": [
+              0.5482003401070298,
+              0.5226478176536409
+            ],
+            "spearman_xy": [
+              0.8825466298078729,
+              0.6224595404594571
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 31.332100066033902,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 6276,
+            "direction_pixels": 6275,
+            "direction_mean_cosine": 0.29553826916202786,
+            "direction_median_angle_deg": 58.3328810855449,
+            "positive_direction_fraction": 0.6881274900398406,
+            "pearson_xy": [
+              0.3654444784995065,
+              0.3573520562927943
+            ],
+            "spearman_xy": [
+              0.35615587126159404,
+              0.18054072949517766
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 20.497261942499243,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.0881316248028057
+          },
+          "ordering": {
+            "nose": 0.8412714358769735,
+            "cheeks": [
+              0.7352081038229474,
+              0.7152888783975702
+            ],
+            "nose_minus_cheek": 0.11602294476671471,
+            "forehead_samples_center_left_right": [
+              0.6148910291763344,
+              0.561623900682376,
+              0.5566452678188927
+            ],
+            "forehead_center_minus_lateral": 0.05575644492570009
+          }
+        },
+        {
+          "frame": 284,
+          "estimated_yaw_deg": -39.61,
+          "source_sha256": "ecf8597801f0413ef47000bac846b76b273ccd414a200dc64c0a8e8735aa0200",
+          "normal_image_sha256": "0793fefc02345b84d11252885028af27ec4eebda5f1cb002f50ea2a555358394",
+          "depth_image_sha256": "e667ada855b6ca39c376a054a4bc2b2a9fc03ba22c41a172c38fee753e59ad0d",
+          "normal_panel_size": [
+            724,
+            724
+          ],
+          "depth_panel_size": [
+            724,
+            724
+          ],
+          "normal_raw": {
+            "native_pixels": 216378,
+            "unit_075_125_fraction": 0.9858996755677564,
+            "unit_090_110_fraction": 0.5260839826599747,
+            "norm_median": 0.9043361730458851,
+            "norm_p05_p95": [
+              0.7994134720340356,
+              0.9779970744258615
+            ],
+            "positive_z_fraction": 0.977164961317694
+          },
+          "depth_raw": {
+            "native_pixels": 227218,
+            "gray_channel_maxspread_2_fraction": 0.9946395091938138,
+            "range_p01_p99": [
+              0.17647058823529413,
+              0.8222222222222222
+            ],
+            "near_white_fraction": 0.0,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.8610353964206466,
+            "dx_px": 35.008025679556226,
+            "dy_px": 31.23923060577823,
+            "upper_boundary_fit_mae_px": 0.39112376068264854,
+            "source_upper_skull_width_px": 214.0,
+            "shift_pct_skull_width": [
+              16.358890504465524,
+              14.597771311111321
+            ],
+            "top_source_px": 50,
+            "top_raw_map_px": 22,
+            "fitted_upper_rows": 85
+          },
+          "registration_depth": {
+            "scale": 0.877812900157493,
+            "dx_px": 29.702350505979307,
+            "dy_px": 33.15677520069556,
+            "upper_boundary_fit_mae_px": 0.5257575817065666,
+            "source_upper_skull_width_px": 214.0,
+            "shift_pct_skull_width": [
+              13.879603040177246,
+              15.493820187240917
+            ],
+            "top_source_px": 50,
+            "top_raw_map_px": 19,
+            "fitted_upper_rows": 85
+          },
+          "contour_normal": {
+            "upper_raw": 0.6324244529350469,
+            "upper_aligned": 0.993710261844534,
+            "lower_raw": 0.8488200794952331,
+            "lower_aligned": 0.94416,
+            "through_chin_raw": 0.7643579792912946,
+            "through_chin_aligned": 0.9599581489635329,
+            "split_row": 141,
+            "chin_row": 320
+          },
+          "contour_depth": {
+            "upper_raw": 0.6228512785427178,
+            "upper_aligned": 0.9914640808522261,
+            "lower_raw": 0.8770300957199114,
+            "lower_aligned": 0.9573924430674886,
+            "through_chin_raw": 0.7748517404383326,
+            "through_chin_aligned": 0.9682501686505778,
+            "split_row": 141,
+            "chin_row": 320
+          },
+          "upper_normal_depth_iou": 0.9925602347962597,
+          "lower_normal_depth_iou": 0.9638783269961977,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 31119,
+            "direction_pixels": 30625,
+            "direction_mean_cosine": 0.7388939445593777,
+            "direction_median_angle_deg": 22.283047384185615,
+            "positive_direction_fraction": 0.9222857142857143,
+            "pearson_xy": [
+              0.5101652351517229,
+              0.3353354030921277
+            ],
+            "spearman_xy": [
+              0.7441046695324843,
+              0.5868861353853143
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 72.94941684694751,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9000564794139441
+          },
+          "smooth_upper_skull": {
+            "pixels": 9750,
+            "direction_pixels": 9750,
+            "direction_mean_cosine": 0.9460137492817392,
+            "direction_median_angle_deg": 11.113375805538686,
+            "positive_direction_fraction": 1.0,
+            "pearson_xy": [
+              0.8874820928147927,
+              0.1613919784385414
+            ],
+            "spearman_xy": [
+              0.9359960325569353,
+              0.0480259837656395
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 481.42702910667634,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 21369,
+            "direction_pixels": 20875,
+            "direction_mean_cosine": 0.6421553531321671,
+            "direction_median_angle_deg": 29.78617220395861,
+            "positive_direction_fraction": 0.8859880239520959,
+            "pearson_xy": [
+              0.531984544634596,
+              0.40065628715601836
+            ],
+            "spearman_xy": [
+              0.705877965916689,
+              0.4968337971940935
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 53.87260965480406,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 4382,
+            "direction_pixels": 4210,
+            "direction_mean_cosine": 0.16508056867737536,
+            "direction_median_angle_deg": 75.35909437173582,
+            "positive_direction_fraction": 0.5859857482185273,
+            "pearson_xy": [
+              0.3999107674749,
+              0.28632875832643023
+            ],
+            "spearman_xy": [
+              0.3212424731412353,
+              0.2701620836390201
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 15.257778905695044,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.194219410106707
+          },
+          "ordering": {
+            "nose": 0.8773901083125408,
+            "cheeks": [
+              0.7557102310724825
+            ],
+            "nose_minus_cheek": 0.12167987724005835
+          }
+        },
+        {
+          "frame": 330,
+          "estimated_yaw_deg": -90,
+          "source_sha256": "21d5bcd8dcbf5b5db10a4000fef8ab78935b4cca4e46f142ca55dd1a7b83a923",
+          "normal_image_sha256": "0793fefc02345b84d11252885028af27ec4eebda5f1cb002f50ea2a555358394",
+          "depth_image_sha256": "e667ada855b6ca39c376a054a4bc2b2a9fc03ba22c41a172c38fee753e59ad0d",
+          "normal_panel_size": [
+            724,
+            724
+          ],
+          "depth_panel_size": [
+            724,
+            724
+          ],
+          "normal_raw": {
+            "native_pixels": 240137,
+            "unit_075_125_fraction": 0.986886652202701,
+            "unit_090_110_fraction": 0.4066928461669797,
+            "norm_median": 0.8863352399807198,
+            "norm_p05_p95": [
+              0.7836369629221327,
+              0.9753517489693698
+            ],
+            "positive_z_fraction": 0.984854478901627
+          },
+          "depth_raw": {
+            "native_pixels": 241294,
+            "gray_channel_maxspread_2_fraction": 0.9967591403018724,
+            "range_p01_p99": [
+              0.20392156862745098,
+              0.7477124183006536
+            ],
+            "near_white_fraction": 0.0,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.8327220870434393,
+            "dx_px": 50.38742443888001,
+            "dy_px": 31.73146963044508,
+            "upper_boundary_fit_mae_px": 0.9425337101107055,
+            "source_upper_skull_width_px": 226.0,
+            "shift_pct_skull_width": [
+              22.295320548176996,
+              14.040473287807556
+            ],
+            "top_source_px": 50,
+            "top_raw_map_px": 22,
+            "fitted_upper_rows": 90
+          },
+          "registration_depth": {
+            "scale": 0.8722872864839042,
+            "dx_px": 43.28636056104611,
+            "dy_px": 32.77819586129818,
+            "upper_boundary_fit_mae_px": 0.7098627500654832,
+            "source_upper_skull_width_px": 226.0,
+            "shift_pct_skull_width": [
+              19.15325688541863,
+              14.503626487300082
+            ],
+            "top_source_px": 50,
+            "top_raw_map_px": 19,
+            "fitted_upper_rows": 90
+          },
+          "contour_normal": {
+            "upper_raw": 0.6302194452910698,
+            "upper_aligned": 0.9871525484781173,
+            "lower_raw": 0.8374954852690779,
+            "lower_aligned": 0.9139159561510353,
+            "through_chin_raw": 0.7538071065989848,
+            "through_chin_aligned": 0.9385619330464473,
+            "split_row": 146,
+            "chin_row": 317
+          },
+          "contour_depth": {
+            "upper_raw": 0.6351928030448656,
+            "upper_aligned": 0.9878195127805112,
+            "lower_raw": 0.849789187169771,
+            "lower_aligned": 0.9491955969517358,
+            "through_chin_raw": 0.7618650074820824,
+            "through_chin_aligned": 0.9621385772308683,
+            "split_row": 146,
+            "chin_row": 317
+          },
+          "upper_normal_depth_iou": 0.9883023395320936,
+          "lower_normal_depth_iou": 0.9446977267049713,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 37144,
+            "direction_pixels": 36736,
+            "direction_mean_cosine": 0.6391034899912565,
+            "direction_median_angle_deg": 26.588656877873323,
+            "positive_direction_fraction": 0.8666975174216028,
+            "pearson_xy": [
+              0.3242632032032098,
+              0.33429056327469525
+            ],
+            "spearman_xy": [
+              0.6177374087568044,
+              0.6051594835686843
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 83.61442876985471,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9269140177387581
+          },
+          "smooth_upper_skull": {
+            "pixels": 12015,
+            "direction_pixels": 12015,
+            "direction_mean_cosine": 0.8469478694296428,
+            "direction_median_angle_deg": 18.214136619251246,
+            "positive_direction_fraction": 0.987016229712859,
+            "pearson_xy": [
+              0.7785040501652841,
+              0.21406667466746593
+            ],
+            "spearman_xy": [
+              0.7819808264028343,
+              0.18290830015499646
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 511.53020318147793,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 25129,
+            "direction_pixels": 24721,
+            "direction_mean_cosine": 0.5380861274674018,
+            "direction_median_angle_deg": 32.97127140580875,
+            "positive_direction_fraction": 0.8082197322114801,
+            "pearson_xy": [
+              0.31788806490277915,
+              0.29743307389434387
+            ],
+            "spearman_xy": [
+              0.6503989676393949,
+              0.4246118411584879
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 61.750081585806804,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 1350,
+            "direction_pixels": 1349,
+            "direction_mean_cosine": -0.2559163994634779,
+            "direction_median_angle_deg": 112.07636310201762,
+            "positive_direction_fraction": 0.37731653076352856,
+            "pearson_xy": [
+              -0.12594164257100735,
+              0.32727057636261947
+            ],
+            "spearman_xy": [
+              -0.2127185569868549,
+              0.13196022468908342
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": -3.29144346275741,
+            "slope_positive": false,
+            "normalized_RMS_using_one_role_scale": 1.2258878006466127
+          },
+          "ordering": {
+            "nose": null,
+            "cheeks": [
+              0.7156721497725433
+            ],
+            "nose_minus_cheek": null
+          }
+        }
+      ],
+      "pooled_positive_depth_gauge": {
+        "slope_unconstrained": 58.139236695840204,
+        "positive": true,
+        "pixels": 90601,
+        "note": "same scalar for three distinct view candidates, arbitrary intensity gauge; not metric depth"
+      }
+    },
+    "manju": {
+      "source_video_sha256": "3704afe9090198e4706e040338104d42416a4579e2a8ede9308501d397c630b6",
+      "views": [
+        {
+          "frame": 0,
+          "estimated_yaw_deg": 0,
+          "source_sha256": "df8ce481b855ed0da42df219a42d6b280ea63c77d27978578402a07daf689f24",
+          "normal_image_sha256": "ddcb6d37686fb9ad204c150a87fbdac6a6a41404e81dc858d7bea809efc2d8e6",
+          "depth_image_sha256": "f79798612fcc8e47f61301ea060ec50fa4e5dfd5666f9bbf71a5e4d36489b615",
+          "normal_panel_size": [
+            1254,
+            1254
+          ],
+          "depth_panel_size": [
+            724,
+            724
+          ],
+          "normal_raw": {
+            "native_pixels": 641709,
+            "unit_075_125_fraction": 0.9993579644355931,
+            "unit_090_110_fraction": 0.912158003082394,
+            "norm_median": 1.0134580752456714,
+            "norm_p05_p95": [
+              0.9594548625224603,
+              1.1123092348398598
+            ],
+            "positive_z_fraction": 1.0
+          },
+          "depth_raw": {
+            "native_pixels": 207234,
+            "gray_channel_maxspread_2_fraction": 0.995483366629028,
+            "range_p01_p99": [
+              0.20392156862745098,
+              0.8705882352941177
+            ],
+            "near_white_fraction": 0.0020797745543684916,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.9425705368897119,
+            "dx_px": 11.920427565383267,
+            "dy_px": 10.144964378665449,
+            "upper_boundary_fit_mae_px": 2.1965160542769495,
+            "source_upper_skull_width_px": 223.0,
+            "shift_pct_skull_width": [
+              5.345483213176353,
+              4.549311380567466
+            ],
+            "top_source_px": 54,
+            "top_raw_map_px": 44,
+            "fitted_upper_rows": 89
+          },
+          "registration_depth": {
+            "scale": 0.9316009242426695,
+            "dx_px": 12.24460706509335,
+            "dy_px": 24.755085937104877,
+            "upper_boundary_fit_mae_px": 2.2279500099632026,
+            "source_upper_skull_width_px": 223.0,
+            "shift_pct_skull_width": [
+              5.490855186140515,
+              11.100935397804877
+            ],
+            "top_source_px": 54,
+            "top_raw_map_px": 29,
+            "fitted_upper_rows": 89
+          },
+          "contour_normal": {
+            "upper_raw": 0.863444367213816,
+            "upper_aligned": 0.9618061860662187,
+            "lower_raw": 0.9167418365506044,
+            "lower_aligned": 0.9738456046987053,
+            "through_chin_raw": 0.8975577837224072,
+            "through_chin_aligned": 0.9696438379314716,
+            "split_row": 149,
+            "chin_row": 319
+          },
+          "contour_depth": {
+            "upper_raw": 0.7207279539676168,
+            "upper_aligned": 0.9616572778484463,
+            "lower_raw": 0.9341837677944167,
+            "lower_aligned": 0.9652496087387014,
+            "through_chin_raw": 0.8469739216007873,
+            "through_chin_aligned": 0.9640093688569158,
+            "split_row": 149,
+            "chin_row": 319
+          },
+          "upper_normal_depth_iou": 0.9942285258181371,
+          "lower_normal_depth_iou": 0.9714643786754074,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 32412,
+            "direction_pixels": 31739,
+            "direction_mean_cosine": 0.8083836473862688,
+            "direction_median_angle_deg": 14.949711858729897,
+            "positive_direction_fraction": 0.9458079964712184,
+            "pearson_xy": [
+              0.7037332724355865,
+              0.45451503836203355
+            ],
+            "spearman_xy": [
+              0.8604758099185363,
+              0.7524485161607463
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 62.90792842375969,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.8036151576246544
+          },
+          "smooth_upper_skull": {
+            "pixels": 14351,
+            "direction_pixels": 14351,
+            "direction_mean_cosine": 0.9678555335563198,
+            "direction_median_angle_deg": 6.917907872598252,
+            "positive_direction_fraction": 1.0,
+            "pearson_xy": [
+              0.9185149442899133,
+              0.7153096619769541
+            ],
+            "spearman_xy": [
+              0.96480960441189,
+              0.7019743087499289
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 144.78850764440418,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 18061,
+            "direction_pixels": 17388,
+            "direction_mean_cosine": 0.6767652301774811,
+            "direction_median_angle_deg": 29.534137832400997,
+            "positive_direction_fraction": 0.9010812054290315,
+            "pearson_xy": [
+              0.6778928403957303,
+              0.47343766852495306
+            ],
+            "spearman_xy": [
+              0.811086121413498,
+              0.5073234997836649
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 39.636479366019394,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 8376,
+            "direction_pixels": 8339,
+            "direction_mean_cosine": 0.24886594046006238,
+            "direction_median_angle_deg": 55.35681325188859,
+            "positive_direction_fraction": 0.6173402086581125,
+            "pearson_xy": [
+              0.03438441823140016,
+              0.44103791428727046
+            ],
+            "spearman_xy": [
+              0.03494848677653608,
+              0.4404922474659459
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 9.705437830407071,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.323167900643235
+          },
+          "ordering": {
+            "nose": 0.825125739887618,
+            "cheeks": [
+              0.6136390598397615,
+              0.7323723433932602
+            ],
+            "nose_minus_cheek": 0.1521200382711071,
+            "forehead_samples_center_left_right": [
+              0.6077358333473226,
+              0.5150135166054056,
+              0.5380530689707915
+            ],
+            "forehead_center_minus_lateral": 0.08120254055922405
+          }
+        },
+        {
+          "frame": 40,
+          "estimated_yaw_deg": -38.01309745744934,
+          "source_sha256": "dc9a002805a8d486c45ea79644fc792d37f6d17fbccbb801b72864a3a3cff369",
+          "normal_image_sha256": "8604c1e2e186283cb40cdff042dbea3d7fb65d7daad9cca03f14c463da85c4a2",
+          "depth_image_sha256": "f79798612fcc8e47f61301ea060ec50fa4e5dfd5666f9bbf71a5e4d36489b615",
+          "normal_panel_size": [
+            1254,
+            1254
+          ],
+          "depth_panel_size": [
+            724,
+            724
+          ],
+          "normal_raw": {
+            "native_pixels": 644712,
+            "unit_075_125_fraction": 0.9992337663949175,
+            "unit_090_110_fraction": 0.9434274528781844,
+            "norm_median": 1.0053528400262597,
+            "norm_p05_p95": [
+              0.9519239305481153,
+              1.0871377613305164
+            ],
+            "positive_z_fraction": 1.0
+          },
+          "depth_raw": {
+            "native_pixels": 217708,
+            "gray_channel_maxspread_2_fraction": 0.9960497547173278,
+            "range_p01_p99": [
+              0.23137254901960785,
+              0.8313725490196079
+            ],
+            "near_white_fraction": 0.0007073695041064178,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.9632984581761836,
+            "dx_px": 9.559839084403245,
+            "dy_px": 10.037202837703466,
+            "upper_boundary_fit_mae_px": 1.3584972273210132,
+            "source_upper_skull_width_px": 231.0,
+            "shift_pct_skull_width": [
+              4.138458478096643,
+              4.3451094535512835
+            ],
+            "top_source_px": 54,
+            "top_raw_map_px": 43,
+            "fitted_upper_rows": 92
+          },
+          "registration_depth": {
+            "scale": 0.9152757273748456,
+            "dx_px": 16.89748416405034,
+            "dy_px": 25.93147323032649,
+            "upper_boundary_fit_mae_px": 1.303853689288216,
+            "source_upper_skull_width_px": 231.0,
+            "shift_pct_skull_width": [
+              7.314928209545601,
+              11.225745987154324
+            ],
+            "top_source_px": 54,
+            "top_raw_map_px": 29,
+            "fitted_upper_rows": 92
+          },
+          "contour_normal": {
+            "upper_raw": 0.8713079114398521,
+            "upper_aligned": 0.9747206861528044,
+            "lower_raw": 0.9293719285628671,
+            "lower_aligned": 0.9610454108079586,
+            "through_chin_raw": 0.907607575729192,
+            "through_chin_aligned": 0.9658983960431726,
+            "split_row": 152,
+            "chin_row": 320
+          },
+          "contour_depth": {
+            "upper_raw": 0.7116499306065801,
+            "upper_aligned": 0.9774052890877173,
+            "lower_raw": 0.9088099373031525,
+            "lower_aligned": 0.9654228542662975,
+            "through_chin_raw": 0.826204443228267,
+            "through_chin_aligned": 0.9697024856905933,
+            "split_row": 152,
+            "chin_row": 320
+          },
+          "upper_normal_depth_iou": 0.9873546923731217,
+          "lower_normal_depth_iou": 0.9625273945118376,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 35856,
+            "direction_pixels": 35512,
+            "direction_mean_cosine": 0.6674967028642371,
+            "direction_median_angle_deg": 18.473850947316485,
+            "positive_direction_fraction": 0.8681854021175941,
+            "pearson_xy": [
+              0.4642794693951353,
+              0.2990707927297119
+            ],
+            "spearman_xy": [
+              0.6884343054748648,
+              0.6875884195183146
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 36.70651855470157,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9134596859354049
+          },
+          "smooth_upper_skull": {
+            "pixels": 15562,
+            "direction_pixels": 15562,
+            "direction_mean_cosine": 0.905380429794356,
+            "direction_median_angle_deg": 9.009107821171895,
+            "positive_direction_fraction": 0.9958231589769952,
+            "pearson_xy": [
+              0.9420466073251952,
+              0.5820460773576233
+            ],
+            "spearman_xy": [
+              0.9258038201493345,
+              0.43021554623535185
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 190.10696575442734,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 20294,
+            "direction_pixels": 19950,
+            "direction_mean_cosine": 0.48193547186240726,
+            "direction_median_angle_deg": 31.044989579868847,
+            "positive_direction_fraction": 0.7686215538847118,
+            "pearson_xy": [
+              0.42319466958110463,
+              0.21366530541363593
+            ],
+            "spearman_xy": [
+              0.5915762064236321,
+              0.5091830659872988
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 18.48630236017127,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 6838,
+            "direction_pixels": 6710,
+            "direction_mean_cosine": 0.09901616240509885,
+            "direction_median_angle_deg": 77.40975565933988,
+            "positive_direction_fraction": 0.5524590163934426,
+            "pearson_xy": [
+              0.17783829337944698,
+              -0.1787554031077498
+            ],
+            "spearman_xy": [
+              0.11713174712902266,
+              -0.0791483988083099
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 0.9503575333795429,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.6804183751044408
+          },
+          "ordering": {
+            "nose": 0.7743312103612319,
+            "cheeks": [
+              0.6624862664835373
+            ],
+            "nose_minus_cheek": 0.11184494387769461
+          }
+        },
+        {
+          "frame": 176,
+          "estimated_yaw_deg": -90,
+          "source_sha256": "b554f24c62867be775fa1477861d3bb617107158ec372627a508bb3574cd43cb",
+          "normal_image_sha256": "f586e6255df94f4ec3ccdb724871941924419d14f6de8f793583564480856147",
+          "depth_image_sha256": "f79798612fcc8e47f61301ea060ec50fa4e5dfd5666f9bbf71a5e4d36489b615",
+          "normal_panel_size": [
+            1164,
+            1351
+          ],
+          "depth_panel_size": [
+            724,
+            724
+          ],
+          "normal_raw": {
+            "native_pixels": 719347,
+            "unit_075_125_fraction": 0.9992743418683889,
+            "unit_090_110_fraction": 0.9173861849705358,
+            "norm_median": 1.0102968528470933,
+            "norm_p05_p95": [
+              0.8977137863993325,
+              1.089398777432151
+            ],
+            "positive_z_fraction": 0.9996538527303235
+          },
+          "depth_raw": {
+            "native_pixels": 219731,
+            "gray_channel_maxspread_2_fraction": 0.9981841433389007,
+            "range_p01_p99": [
+              0.19084967320261437,
+              0.6718954248366014
+            ],
+            "near_white_fraction": 0.0,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.962119900422162,
+            "dx_px": 9.6153778410032,
+            "dy_px": 8.772591759339699,
+            "upper_boundary_fit_mae_px": 1.6735416350388281,
+            "source_upper_skull_width_px": 230.0,
+            "shift_pct_skull_width": [
+              4.180599061305739,
+              3.8141703301476952
+            ],
+            "top_source_px": 51,
+            "top_raw_map_px": 44,
+            "fitted_upper_rows": 92
+          },
+          "registration_depth": {
+            "scale": 0.8683123336728813,
+            "dx_px": 30.925528188434974,
+            "dy_px": 25.78359614174512,
+            "upper_boundary_fit_mae_px": 1.616401772344855,
+            "source_upper_skull_width_px": 230.0,
+            "shift_pct_skull_width": [
+              13.445881821058684,
+              11.210259192063097
+            ],
+            "top_source_px": 51,
+            "top_raw_map_px": 29,
+            "fitted_upper_rows": 92
+          },
+          "contour_normal": {
+            "upper_raw": 0.8823189319878062,
+            "upper_aligned": 0.9772206892502788,
+            "lower_raw": 0.9346060478916295,
+            "lower_aligned": 0.969790593889461,
+            "through_chin_raw": 0.9156184986544004,
+            "through_chin_aligned": 0.9723693862580487,
+            "split_row": 149,
+            "chin_row": 315
+          },
+          "contour_depth": {
+            "upper_raw": 0.6927929413704956,
+            "upper_aligned": 0.9787221536472109,
+            "lower_raw": 0.8530795317798928,
+            "lower_aligned": 0.9502413311317159,
+            "through_chin_raw": 0.7891578151205235,
+            "through_chin_aligned": 0.9602309040305124,
+            "split_row": 149,
+            "chin_row": 315
+          },
+          "upper_normal_depth_iou": 0.9927934313899226,
+          "lower_normal_depth_iou": 0.9330969487729776,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 39531,
+            "direction_pixels": 39234,
+            "direction_mean_cosine": 0.42083292688393176,
+            "direction_median_angle_deg": 32.640958387579175,
+            "positive_direction_fraction": 0.731457409389815,
+            "pearson_xy": [
+              0.26001438567616414,
+              0.3043051041420226
+            ],
+            "spearman_xy": [
+              0.4977054838003534,
+              0.5822543573751124
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 41.46707109653038,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9651558610686725
+          },
+          "smooth_upper_skull": {
+            "pixels": 13873,
+            "direction_pixels": 13861,
+            "direction_mean_cosine": 0.7998231584980089,
+            "direction_median_angle_deg": 24.41148960254324,
+            "positive_direction_fraction": 0.9536829954548733,
+            "pearson_xy": [
+              0.8998304840041916,
+              0.4661228845877796
+            ],
+            "spearman_xy": [
+              0.7803747060283108,
+              0.433078690916621
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 386.03062700929564,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 25658,
+            "direction_pixels": 25373,
+            "direction_mean_cosine": 0.2137945947827722,
+            "direction_median_angle_deg": 56.39866951368553,
+            "positive_direction_fraction": 0.6100579356008355,
+            "pearson_xy": [
+              0.23473225348584303,
+              0.2218877054532394
+            ],
+            "spearman_xy": [
+              0.4695563029678117,
+              0.3769678386754008
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 18.55233281068133,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 1068,
+            "direction_pixels": 1061,
+            "direction_mean_cosine": 0.5450576395018233,
+            "direction_median_angle_deg": 45.33696561356375,
+            "positive_direction_fraction": 0.882186616399623,
+            "pearson_xy": [
+              0.0629607372604295,
+              0.06883079570378406
+            ],
+            "spearman_xy": [
+              0.29139683181684484,
+              0.3443521455015526
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 29.996690473311894,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9375303076213158
+          },
+          "ordering": {
+            "nose": null,
+            "cheeks": [
+              0.6669961283165785
+            ],
+            "nose_minus_cheek": null
+          }
+        }
+      ],
+      "pooled_positive_depth_gauge": {
+        "slope_unconstrained": 44.60516147916975,
+        "positive": true,
+        "pixels": 106485,
+        "note": "same scalar for three distinct view candidates, arbitrary intensity gauge; not metric depth"
+      }
+    },
+    "willow": {
+      "source_video_sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+      "views": [
+        {
+          "frame": 0,
+          "estimated_yaw_deg": 0,
+          "source_sha256": "0bd5a5d11a53c69071fb21c9a6a149298dff4711aa2e0ba48ffdf4846a2ea215",
+          "normal_image_sha256": "f09ba99ba4d23d222538d582ab3242d3b3523d0a56deec42a6f78521c2182bac",
+          "depth_image_sha256": "99d5c71fc74daec91ea0552aaa6841e202e22278cb1cba23e5f1483bad459f0f",
+          "normal_panel_size": [
+            724,
+            724
+          ],
+          "depth_panel_size": [
+            640,
+            819
+          ],
+          "normal_raw": {
+            "native_pixels": 240469,
+            "unit_075_125_fraction": 0.9729320619289804,
+            "unit_090_110_fraction": 0.6580598746615988,
+            "norm_median": 0.9413316865475333,
+            "norm_p05_p95": [
+              0.7861449211091901,
+              1.1008577271774729
+            ],
+            "positive_z_fraction": 1.0
+          },
+          "depth_raw": {
+            "native_pixels": 258715,
+            "gray_channel_maxspread_2_fraction": 0.9954196702935663,
+            "range_p01_p99": [
+              0.32679738562091504,
+              0.9228758169934641
+            ],
+            "near_white_fraction": 4.6383085634771856e-05,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.8618761374727021,
+            "dx_px": 28.15214813818592,
+            "dy_px": 29.49741372083904,
+            "upper_boundary_fit_mae_px": 0.9913986771285199,
+            "source_upper_skull_width_px": 216.0,
+            "shift_pct_skull_width": [
+              13.033401915826815,
+              13.656210055944001
+            ],
+            "top_source_px": 43,
+            "top_raw_map_px": 16,
+            "fitted_upper_rows": 86
+          },
+          "registration_depth": {
+            "scale": 1.001103637739987,
+            "dx_px": 2.3602187239802244,
+            "dy_px": 17.446015472959484,
+            "upper_boundary_fit_mae_px": 1.0140579682569135,
+            "source_upper_skull_width_px": 216.0,
+            "shift_pct_skull_width": [
+              1.0926938536945483,
+              8.076859015259021
+            ],
+            "top_source_px": 43,
+            "top_raw_map_px": 26,
+            "fitted_upper_rows": 86
+          },
+          "contour_normal": {
+            "upper_raw": 0.6392129549016193,
+            "upper_aligned": 0.9854221502328406,
+            "lower_raw": 0.8594107769806136,
+            "lower_aligned": 0.9507585761657423,
+            "through_chin_raw": 0.7781881242172196,
+            "through_chin_aligned": 0.9612631406716571,
+            "split_row": 135,
+            "chin_row": 320
+          },
+          "contour_depth": {
+            "upper_raw": 0.7947066464602728,
+            "upper_aligned": 0.982727333826198,
+            "lower_raw": 0.9196240952603315,
+            "lower_aligned": 0.969994246260069,
+            "through_chin_raw": 0.8758627227910505,
+            "through_chin_aligned": 0.9738109148048913,
+            "split_row": 135,
+            "chin_row": 320
+          },
+          "upper_normal_depth_iou": 0.9913072776280324,
+          "lower_normal_depth_iou": 0.9308102223240889,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 28566,
+            "direction_pixels": 28185,
+            "direction_mean_cosine": 0.765756494947691,
+            "direction_median_angle_deg": 20.713481654236922,
+            "positive_direction_fraction": 0.9321270179173319,
+            "pearson_xy": [
+              0.8483673925440849,
+              0.46372661178536556
+            ],
+            "spearman_xy": [
+              0.904759432281,
+              0.7995197796284206
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 80.5596943495882,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.7771771567746012
+          },
+          "smooth_upper_skull": {
+            "pixels": 10924,
+            "direction_pixels": 10924,
+            "direction_mean_cosine": 0.9270346201567715,
+            "direction_median_angle_deg": 16.11936984558438,
+            "positive_direction_fraction": 1.0,
+            "pearson_xy": [
+              0.939347080188271,
+              0.9142633088470656
+            ],
+            "spearman_xy": [
+              0.9335568251192297,
+              0.8978293613825931
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 202.87191057224848,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 17642,
+            "direction_pixels": 17261,
+            "direction_mean_cosine": 0.6636881188522159,
+            "direction_median_angle_deg": 27.965927876496057,
+            "positive_direction_fraction": 0.8891721221250217,
+            "pearson_xy": [
+              0.8421892569377394,
+              0.3100510861138751
+            ],
+            "spearman_xy": [
+              0.9145407401941444,
+              0.6049396274208277
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 44.6662579206938,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 11150,
+            "direction_pixels": 11043,
+            "direction_mean_cosine": 0.4940916437307666,
+            "direction_median_angle_deg": 41.129614609475716,
+            "positive_direction_fraction": 0.7955265779226659,
+            "pearson_xy": [
+              0.5472041075833672,
+              0.523527229077041
+            ],
+            "spearman_xy": [
+              0.6587757278906431,
+              0.3110420306548836
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 27.084045515337735,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.231884492810126
+          },
+          "ordering": {
+            "nose": 0.9757249881895811,
+            "cheeks": [
+              0.7835916294492337,
+              0.7781667118750095
+            ],
+            "nose_minus_cheek": 0.19484581752745944,
+            "forehead_samples_center_left_right": [
+              0.7557801157206991,
+              0.6620964967360193,
+              0.6512831371553135
+            ],
+            "forehead_center_minus_lateral": 0.09909029877503273
+          }
+        },
+        {
+          "frame": 50,
+          "estimated_yaw_deg": 51.67052115425805,
+          "source_sha256": "982474b81471ca50943861f927e89ae8f8608cfdbd20225647b0a55e1bc22266",
+          "normal_image_sha256": "f09ba99ba4d23d222538d582ab3242d3b3523d0a56deec42a6f78521c2182bac",
+          "depth_image_sha256": "99d5c71fc74daec91ea0552aaa6841e202e22278cb1cba23e5f1483bad459f0f",
+          "normal_panel_size": [
+            724,
+            724
+          ],
+          "depth_panel_size": [
+            640,
+            819
+          ],
+          "normal_raw": {
+            "native_pixels": 256602,
+            "unit_075_125_fraction": 0.9647079913640579,
+            "unit_090_110_fraction": 0.6438882004037381,
+            "norm_median": 0.9320719767993461,
+            "norm_p05_p95": [
+              0.7702563771771602,
+              1.1129726812271792
+            ],
+            "positive_z_fraction": 1.0
+          },
+          "depth_raw": {
+            "native_pixels": 265337,
+            "gray_channel_maxspread_2_fraction": 0.9967023068776688,
+            "range_p01_p99": [
+              0.25098039215686274,
+              0.8588235294117647
+            ],
+            "near_white_fraction": 4.8994297817492475e-05,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.8350587502876123,
+            "dx_px": 35.76453136074295,
+            "dy_px": 30.664633228154543,
+            "upper_boundary_fit_mae_px": 0.9434515953745608,
+            "source_upper_skull_width_px": 232.0,
+            "shift_pct_skull_width": [
+              15.415746276182308,
+              13.217514322480406
+            ],
+            "top_source_px": 43,
+            "top_raw_map_px": 16,
+            "fitted_upper_rows": 92
+          },
+          "registration_depth": {
+            "scale": 0.9904983810533338,
+            "dx_px": 4.868355186760323,
+            "dy_px": 16.559254291991557,
+            "upper_boundary_fit_mae_px": 1.1128794980644159,
+            "source_upper_skull_width_px": 232.0,
+            "shift_pct_skull_width": [
+              2.098428959810484,
+              7.13760960861705
+            ],
+            "top_source_px": 43,
+            "top_raw_map_px": 27,
+            "fitted_upper_rows": 92
+          },
+          "contour_normal": {
+            "upper_raw": 0.6339059943477614,
+            "upper_aligned": 0.985092010249243,
+            "lower_raw": 0.8237624755504288,
+            "lower_aligned": 0.9166616954005846,
+            "through_chin_raw": 0.7472966901302981,
+            "through_chin_aligned": 0.9398398358909622,
+            "split_row": 141,
+            "chin_row": 318
+          },
+          "contour_depth": {
+            "upper_raw": 0.8117619047619048,
+            "upper_aligned": 0.9833236490412551,
+            "lower_raw": 0.9187507407846391,
+            "lower_aligned": 0.9591710758377425,
+            "through_chin_raw": 0.8777124278512457,
+            "through_chin_aligned": 0.967284794065977,
+            "split_row": 141,
+            "chin_row": 318
+          },
+          "upper_normal_depth_iou": 0.985282140779523,
+          "lower_normal_depth_iou": 0.9269229632694069,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 34494,
+            "direction_pixels": 33835,
+            "direction_mean_cosine": 0.4913386749927772,
+            "direction_median_angle_deg": 41.509655732394855,
+            "positive_direction_fraction": 0.8003251071375794,
+            "pearson_xy": [
+              0.6487811377228514,
+              0.5282198828371294
+            ],
+            "spearman_xy": [
+              0.8008071820082485,
+              0.7778160125202075
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 88.6683606948824,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.8470186246196486
+          },
+          "smooth_upper_skull": {
+            "pixels": 12702,
+            "direction_pixels": 12687,
+            "direction_mean_cosine": 0.7188664309209992,
+            "direction_median_angle_deg": 35.18211937379164,
+            "positive_direction_fraction": 0.9348151651296602,
+            "pearson_xy": [
+              0.8858554464404804,
+              0.8311586845392144
+            ],
+            "spearman_xy": [
+              0.9722903673332428,
+              0.9400198795981699
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 228.36343905235762,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 21792,
+            "direction_pixels": 21148,
+            "direction_mean_cosine": 0.3548413873314688,
+            "direction_median_angle_deg": 48.329723189729435,
+            "positive_direction_fraction": 0.719642519387176,
+            "pearson_xy": [
+              0.5522838595721942,
+              0.26247501914320603
+            ],
+            "spearman_xy": [
+              0.6733739536234646,
+              0.5080711101953498
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 50.81604087880625,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 5851,
+            "direction_pixels": 5753,
+            "direction_mean_cosine": -0.029178784139054642,
+            "direction_median_angle_deg": 93.96987521171964,
+            "positive_direction_fraction": 0.46445332869807054,
+            "pearson_xy": [
+              0.3211038948364491,
+              0.4075992600589283
+            ],
+            "spearman_xy": [
+              0.2965622060604106,
+              0.2490015976957373
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 12.933069651525475,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.6146793280955838
+          },
+          "ordering": {
+            "nose": 0.9337310668576718,
+            "cheeks": [
+              0.7774944928872054
+            ],
+            "nose_minus_cheek": 0.15623657397046642
+          }
+        },
+        {
+          "frame": 80,
+          "estimated_yaw_deg": 95.85609787537707,
+          "source_sha256": "0af955f907a3427d4d08ca9875bd1961f9557447dc10033d35f6da3e891aa17f",
+          "normal_image_sha256": "f09ba99ba4d23d222538d582ab3242d3b3523d0a56deec42a6f78521c2182bac",
+          "depth_image_sha256": "99d5c71fc74daec91ea0552aaa6841e202e22278cb1cba23e5f1483bad459f0f",
+          "normal_panel_size": [
+            724,
+            724
+          ],
+          "depth_panel_size": [
+            640,
+            819
+          ],
+          "normal_raw": {
+            "native_pixels": 262393,
+            "unit_075_125_fraction": 0.9709062360657487,
+            "unit_090_110_fraction": 0.6744006128212262,
+            "norm_median": 0.9374681847734964,
+            "norm_p05_p95": [
+              0.7795443221843796,
+              1.0960977233561258
+            ],
+            "positive_z_fraction": 1.0
+          },
+          "depth_raw": {
+            "native_pixels": 280065,
+            "gray_channel_maxspread_2_fraction": 0.9979647581811365,
+            "range_p01_p99": [
+              0.18169934640522878,
+              0.8091503267973856
+            ],
+            "near_white_fraction": 0.0,
+            "far_black_fraction": 0.0
+          },
+          "registration_normal": {
+            "scale": 0.8159707680150858,
+            "dx_px": 34.091767744776604,
+            "dy_px": 30.129657820559977,
+            "upper_boundary_fit_mae_px": 1.0322742063510593,
+            "source_upper_skull_width_px": 231.0,
+            "shift_pct_skull_width": [
+              14.758341015054807,
+              13.043141913662328
+            ],
+            "top_source_px": 43,
+            "top_raw_map_px": 16,
+            "fitted_upper_rows": 92
+          },
+          "registration_depth": {
+            "scale": 0.9307645611137195,
+            "dx_px": 11.730052578397947,
+            "dy_px": 19.28333026255858,
+            "upper_boundary_fit_mae_px": 0.9831850124243394,
+            "source_upper_skull_width_px": 231.0,
+            "shift_pct_skull_width": [
+              5.07794483913331,
+              8.347762018423627
+            ],
+            "top_source_px": 43,
+            "top_raw_map_px": 26,
+            "fitted_upper_rows": 92
+          },
+          "contour_normal": {
+            "upper_raw": 0.6288372774562239,
+            "upper_aligned": 0.9847522236340533,
+            "lower_raw": 0.8163470275957722,
+            "lower_aligned": 0.905387303436226,
+            "through_chin_raw": 0.742288326870768,
+            "through_chin_aligned": 0.9319897781391567,
+            "split_row": 141,
+            "chin_row": 318
+          },
+          "contour_depth": {
+            "upper_raw": 0.7680193279942732,
+            "upper_aligned": 0.9849272349272349,
+            "lower_raw": 0.9330600325714606,
+            "lower_aligned": 0.9437231963123961,
+            "through_chin_raw": 0.8694212024497542,
+            "through_chin_aligned": 0.9575523811369759,
+            "split_row": 141,
+            "chin_row": 318
+          },
+          "upper_normal_depth_iou": 0.9905687669964706,
+          "lower_normal_depth_iou": 0.9564417177914111,
+          "both_registration_gate": true,
+          "smooth": {
+            "pixels": 39123,
+            "direction_pixels": 38875,
+            "direction_mean_cosine": 0.18382679011192982,
+            "direction_median_angle_deg": 67.75168163817149,
+            "positive_direction_fraction": 0.6217106109324759,
+            "pearson_xy": [
+              0.36509469553661306,
+              0.5396731879014428
+            ],
+            "spearman_xy": [
+              0.5363413303770866,
+              0.7848473590867896
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 59.562388327314785,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 0.9483951702696154
+          },
+          "smooth_upper_skull": {
+            "pixels": 13088,
+            "direction_pixels": 13086,
+            "direction_mean_cosine": 0.32431846688615223,
+            "direction_median_angle_deg": 64.71600010198034,
+            "positive_direction_fraction": 0.7337612715879566,
+            "pearson_xy": [
+              0.8534919038139789,
+              0.7077181233022803
+            ],
+            "spearman_xy": [
+              0.9577062298711592,
+              0.8768282985311068
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 211.74892777467434,
+            "slope_positive": true
+          },
+          "smooth_lower_skin": {
+            "pixels": 26035,
+            "direction_pixels": 25789,
+            "direction_mean_cosine": 0.11253771018376374,
+            "direction_median_angle_deg": 72.15504950208046,
+            "positive_direction_fraction": 0.5648532319981387,
+            "pearson_xy": [
+              0.19468485676624242,
+              0.450371076028187
+            ],
+            "spearman_xy": [
+              0.27478657269080303,
+              0.6360726176483742
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 33.879604063348104,
+            "slope_positive": true
+          },
+          "eye_region": {
+            "pixels": 2312,
+            "direction_pixels": 2270,
+            "direction_mean_cosine": -0.066558507681474,
+            "direction_median_angle_deg": 100.02151749952813,
+            "positive_direction_fraction": 0.4590308370044053,
+            "pearson_xy": [
+              -0.024715103302941042,
+              0.3438776593437956
+            ],
+            "spearman_xy": [
+              -0.08234608523054238,
+              0.26374956829004026
+            ],
+            "unconstrained_slope_normal_per_depth_gradient": 3.2549976129813003,
+            "slope_positive": true,
+            "normalized_RMS_using_one_role_scale": 1.3830966292226983
+          },
+          "ordering": {
+            "nose": null,
+            "cheeks": [
+              0.6999216887117837
+            ],
+            "nose_minus_cheek": null
+          }
+        }
+      ],
+      "pooled_positive_depth_gauge": {
+        "slope_unconstrained": 77.14527569116822,
+        "positive": true,
+        "pixels": 100895,
+        "note": "same scalar for three distinct view candidates, arbitrary intensity gauge; not metric depth"
+      }
+    }
+  }
+}

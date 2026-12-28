@@ -2,7 +2,7 @@
 
 **Status:** planned.
 
-**Observed problem.** An animated Willow built by an agent drew her long hair as two large sheets, one inside and one outside, stretched over 26 guide chains, with a painted, cut-out fringe. It was quick to simulate and hid gaps, but a reviewer rejected it: the sheet had no depth between locks, no overlaps and no real tips. The [hair guide](../../../skills/design-to-3d/references/topology-and-deformation.md#hair-and-layered-strips) advises separate pieces.
+**Observed problem.** An animated Willow built by an agent drew her long hair as two large sheets, one inside and one outside, stretched over 26 guide chains, with a painted, cut-out fringe. It was quick to simulate and hid gaps, but a reviewer rejected it: the sheet had no depth between locks, no overlaps and no real tips. The [hair guide](../../../skills/design-to-3d/references/hair/layered-locks.md#hair-and-layered-strips) advises separate pieces.
 
 **Question.** On the same head and the same reference, how much do separate locks gain, and what do they cost?
 

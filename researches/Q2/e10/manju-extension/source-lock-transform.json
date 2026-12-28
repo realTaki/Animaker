@@ -1,0 +1,19 @@
+{
+  "original_sha256": "647875259430370bdf35c5c715363a4e82ec7bc1af87f88b98ee3e1917f38c61",
+  "final_sha256": "ee3138b95a398a8a0ff9b5adde878fe0eb8567e79c35d77410c61108c33406ba",
+  "inverse_literal_replacements": [
+    [
+      "/usr/share/fonts/opentype/urw-base35/NimbusSans-Regular.otf",
+      "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    ],
+    [
+      "candidate=dict(np.load(p));P=candidate['P'].astype(float);assert np.array_equal(candidate['F'],F) and np.array_equal(P[candidate['support']==0],P0[candidate['support']==0])",
+      "x=dict(np.load(p));P=x['P'].astype(float);assert np.array_equal(x['F'],F) and np.array_equal(P[x['support']==0],P0[x['support']==0])"
+    ],
+    [
+      "np.asarray(candidate['support']==0) if arm!='A-base'",
+      "np.asarray(x['support']==0) if arm!='A-base'"
+    ]
+  ],
+  "scope": "Name collision only before held, font path only after score. Reversible, exact original lock."
+}

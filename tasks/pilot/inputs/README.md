@@ -31,3 +31,12 @@ Keep generated models, masks, renders, and diagnostics under `dist/` rather than
 
 - **independent original source film**: Not located. Original creator authored static concept/normal sheets verified; the Gemini files are not originals.
 - **rotation coverage**: Hair/bald/body intended coverage is present; verify measured camera/poses before accepting as full consistent 360.
+
+## Registered head normal/depth guidance (2026-12-28)
+
+Actual generated geometry-prior inputs for the same bare-head source views. Exact [shared generation prompts, source frames, conventions and hashes](../../geometry-guidance-provenance.json); source yaw is estimated and output registration can drift. The original generated files are preserved once.
+
+- [Camera-space normal map (three-view sheet)](views/head-bald/normal-map-three-view.png): three-panel source order: front, oblique, profile; source estimated yaw 0.00°, -39.61°, -90.00°.
+- [Relative depth map (three-view sheet)](views/head-bald/depth-map-three-view.png): three-panel source order: front, oblique, profile; source estimated yaw 0.00°, -39.61°, -90.00°.
+
+See the [registered guidance map contract](../../README.md#registered-guidance-maps) and [paired shape-cue study](../../../researches/Q2/e12/README.md); these are predicted inputs for testing, not measured normal/depth truth.

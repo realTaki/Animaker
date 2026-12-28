@@ -15,11 +15,14 @@
 - [e7](e7/README.md): painted view-dependent features vs. fixed 3D features (planned).
 - [e8](e8/experiment.ipynb): actual GNM human-head prior (CPU mesh evaluation 6.6 ms; all absolute held gates fail even with broader coefficients; matched CPU/CUDA full fit worsens manual alignment; CUDA 2.38–2.54× faster; actual Pilot ROI correction 64.98→17.32 px, still realistic; HRNet anime landmark alternative passes 3+6 observed views; manual/HRNet shaped fits still visibly fail both human prior and native test).
 - [e9](e9/experiment.ipynb): actual normal-to-depth integration (true split normals 5/5; one generated front 6/6; three generated views 10/10, held depth MAE 16.23→9.22 mm under exact camera/mask/semantic support; visible point estimates retain layer seams, not a complete mesh).
-- [e10](e10/README.md): smooth contour-defined base plus bounded local normal relief (active).
-- [e11](e11/README.md): oblique ear reconstruction and depth-guided attachment (active).
+- [e10](e10/experiment.ipynb): smooth contour-defined base plus bounded local normal relief (actual HJT 4/5 and native Manju 3/5 primary gates; both rejected).
+- [e11](e11/experiment.ipynb): actual HJT comparative ear gates fail; Manju oblique placement improves projected support/root but leaf geometry remains; generated normal relief fails 6/7.
+- [e12](e12/experiment.ipynb): actual generated depth anchors fail 4/8; near-held normal-only 9.08 mm vs depth 30.48 mm and combined 29.68 mm. Nine actual role map pairs align coarsely but optical gradients conflict; dedicated predictor follow-up active.
 - [e15](e15/README.md): chin, jaw underside and neck of a computed head (active).
 - [e16](e16/README.md): eye and mouth openings in a computed head (planned).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 
 The [actual Willow continuous-carrier role study](../../tasks/willow/studies/semantic-face-patch/README.md) adds an exploratory engineering result: local cuts preserve most parent facets and unchanged position/normal values through a shared physical assembly. A useful next controlled comparison is same-carrier extraction versus a separately fitted patch and transition collar, on a visually coherent shared face with matched feature controls. Compare retained geometry, the physical seam and neighboring normal bands, held contours, and local edit response.
+
+[e13](e13/README.md): semantic modular vs whole-head-first construction (planned matched actual role study; separate from topology family observation and retopology).

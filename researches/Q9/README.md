@@ -8,8 +8,12 @@
 
 - [e1 — Actual Willow hair operator comparison](e1/experiment.ipynb): completed; both alternatives miss the preregistered criteria (NURBS 8/9, Loft 7/9). NURBS improves sampled smoothness but requires intersection and edit checks; Loft preserves section positions but changes contact and native UV correspondence. This measures localized operator behavior on an early groom, whose crown and appended curls still need whole-form redesign. First validate the complete layered hairstyle, then make artistic-quality operator comparisons.
 - [e2](e2/README.md): corrective bend shapes on a real elbow and knee (planned).
-- [e3](e3/README.md): cloth panels between two border lines on a real garment (planned).
+- [e3](e3/README.md): cloth panels between two border lines on a real garment (active; actual role panel study assigned).
 - [e4 — Native CPU camera verification with Three-Live](e4/experiment.ipynb): actual eight-view fixed silhouettes pass (IoU at least .99765; P95 boundary 1 px); one persistent local MCP process takes 0.646 s for the eight exact masks versus 12.424 s using cold calls. Original color/clay parity and native rig validation miss their gates. Use the optional headless route for repeated static projection evidence, alongside ordinary material/motion and strict physical geometry checks.
+
+- [e5](e5/README.md): rig/weight stress and animation export/reimport (active).
+- [e6](e6/README.md): actual body-to-garment morph follow (planned).
+- [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
 
 ## Candidate Three.js agent tools
 

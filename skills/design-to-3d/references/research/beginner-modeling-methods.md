@@ -1,0 +1,85 @@
+# Modeling methods for beginners
+
+What to build each part from, in which order, and what usually goes wrong. Each statement carries one label:
+
+- **[measured]** has a number in this repository.
+- **[seen]** happened in one agent-built character, without a controlled test.
+- **[general]** is common 3D character practice that we have not tested here.
+
+![Examples of the helpers](modeling-methods.png)
+
+The picture comes from `python tools/qa/draw-modeling-methods.py OUT.png`; `npm run check:modeling-methods` tests the helpers.
+
+## Which drawing to believe
+
+When panels disagree, choose the clearest supported view for each geometric feature and cross-check corresponding evidence in the other views. **[general]**
+
+| Question | Believe |
+|---|---|
+| Widths, left or right side, eye spacing | Front |
+| Depth of forehead, nose, chin and skull | Side |
+| How square the head is, cheek line | 45° view |
+| Back hair, coat back | Back |
+| Pose and expression | Coherent film or key art, with stable sheet panels as cross-checks |
+
+For one-sided items, confirm handedness using the front, back and visible asymmetric details in trustworthy views; choose one coherent placement in the shared rest model. An ambiguous panel is an opportunity to obtain a clearer view or retain an uncertainty band.
+
+## Head
+
+- Describe it with rows of three numbers (half width, front, back) and let [`rows_from_views`](../../../../base/fit/section_rows.py) read them from the front and side outlines. This was about twice as close as an agent's hand tuning on those views, but no better at an unseen angle. **[measured, [Q7/e2](../../../../researches/Q7/e2/experiment.ipynb)]**
+- For the initial envelope, isolate the skull outline from ears, keep the nose as a narrow ridge, and estimate squareness from one 45° outline. On three closed heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two sample characters, where about 0.8% of height remained. A closed skull is the appropriate support for this section formula; two open Genshin face shells were off by 2 to 3% at untouched angles, motivating a separate open-surface representation when that design is desired. **[measured, Q7/e2]**
+- Use a calibrated normal field to recover local facial relief after the silhouette blockout. Integrate slopes within continuous semantic regions, anchor their relative depths with trustworthy correspondences, and fit a coherent editable carrier to those cues. Three actual generated maps in [Q2/e9](../../../../researches/Q2/e9/experiment.ipynb) improved near-held visible depth 16.23→9.22 mm with exact known masks/cameras; the point reconstruction retained optical-layer seams. **[measured, Q2/e9]**
+- These rows give a base form. Cut eye and mouth openings afterwards, following [topology and deformation](../head-face/base-carrier.md).
+- For genuine generated sheets and turntables, use the row-based fit as a quick **coarse initializer**, registering source poses and separating the smooth whole-head envelope from semantic features. [Q7/e3](../../../../researches/Q7/e3/experiment.ipynb) found lower second-half registered outline errors with half a turn than with three frames on Pilot, Manju and Willow. With frozen frame angles only Willow gained, so an uneven turntable needs its angles measured first ([Q7/e4](../../../../researches/Q7/e4/experiment.ipynb)): AI turntables start slowly and run unevenly, and angles read by eye were 7 to 8° off on average. [`turntable_angles.py`](../../../../base/fit/turntable_angles.py) reads them from marks on the face and ears ([Q1/e5](../../../../researches/Q1/e5/experiment.ipynb)); leave out the frames it does not trust. With measured angles half a turn beat three well-chosen frames on Manju, not on Willow or Pilot. Camera angles and lateral slides were optimized and ear rows excluded, so inspect the real clay, separate physical eye/ear/mouth structures and independent views before refining color. **[measured, Q7/e3]**
+- If the bare shape shows horizontal bands, do not ask for more views from above. Fit the whole head as one smooth surface with [`outline_surface.py`](../../../../base/fit/outline_surface.py) and use `feature_smoothing` so the nose is not worn away. This about halved the bands on two sample characters; on a faceted low-poly head it did not pay off. Judge it in plain shading, because the outline score hardly changes. **[measured, [Q7/e4](../../../../researches/Q7/e4/experiment.ipynb)]**
+- When you paint a head from a front and a side picture, let one picture own each whole eye and remove the second copy from the other ([`paint_views.py`](../../../../base/fit/paint_views.py)). A join that crosses the eye corner draws it twice, and a join further out brings in ear and jaw lines. No level picture shows the underside of the chin: choose its colour on purpose and look at it from below. **[measured, [Q10/e4](../../../../researches/Q10/e4/experiment.ipynb)]**
+
+## Eyes, mouth and ears
+
+- Set the eye back into a shallow socket. The upper lid should overhang the iris and cast a soft shade on it. **[general]**
+- Keep eye white, iris, pupil, highlight and lashes as separate layers, so each can be moved or hidden. **[general]**
+- Close the eye mostly with the upper lid, along a curve over the eyeball. A lid moved in a straight line cuts through the eye halfway. Check the half-closed pose. **[general]**
+- Put two or three closed edge loops around the mouth and each eye. Without them corners tear or crease when they open. **[general]**
+- Place the ear from the side view: usually between brow and nose base, just behind the middle of the head, tilted slightly back. Many drawings differ, so measure first. **[general]**
+- Starting points here: `base/model/orbital.ts`, `fixed-eye.ts` and `auricle.ts`.
+
+## Hair
+
+- Follow the [piece-first hair guide](../hair/layered-locks.md#hair-and-layered-strips): broad separate pieces, each with thickness, one tapered tip and a root buried in the scalp or liner. A dozen to twenty is a common start, not a target; the drawing and the checks decide the count. **[general]**
+- For long hair, prefer many independently editable flowing major pieces that form the crown and layered silhouette. A previous single large sheet over 26 guide chains missed the reviewer’s artistic target. The comparison is planned as [Q3/e8](../../../../researches/Q3/e8/README.md). **[seen]**
+- [`layoutLocks`](../../../../base/neutral-study/hair-layout.mjs) places the first draft, and [`taperedLockData`](../../../../base/neutral-study/tapered-lock.md) makes each solid. Use the first layout as a blockout for choosing flow and spacing. Its 22-lock sample exports as clean closed solids and hides the back of the scalp from six cameras, while 77 of its 231 lock pairs still require clearance edits. **[measured]** Replace the curves with ones traced from the drawing, vary widths and lengths, separate the crossing pairs with the [crossing gate](../../../../base/qa/triangle-crossings.md), and compare at angles you did not model from.
+- Shift outer locks half a step so they cover the gaps below. Mix wide, middle and thin locks; equal widths look like a comb. **[general]**
+
+## Body, joints and hands
+
+- Changing a finished base body is usually faster for a beginner than starting from nothing. Keep its edge layout, change proportions with named numbers, and check its licence before publishing. **[general]**
+- Give every elbow, knee and finger joint at least three edge loops, better five, with one on the joint. **[general]**
+- Plain skinning thins a joint: 71% of its depth is left halfway through a 90° bend, 38% at 135°. [`bendCorrection`](../../../../base/rig/bend-correction.mjs) returns the corrective shape that brings it back to 100% on a test tube. **[measured; real joints are planned as [Q9/e2](../../../../researches/Q9/e2/README.md)]** It does not add muscle bulge or stop skin crossing inside a tight bend.
+- Spread a wrist twist over one or two extra forearm bones instead of one joint. **[general]**
+
+## Clothes
+
+- Draw the two border lines of a panel and fill the space with [`edgeSheet`](../../../../base/garments/edge-sheet.mjs). It adds folds that grow towards the hem, gives the cloth thickness, and pushes it off simple body shapes. **[measured on one sample: closed, 6 mm clearance; a real garment is planned as [Q9/e3](../../../../researches/Q9/e3/README.md)]**
+- Start tight clothes as a copy of the body surface moved outwards. Then hide or delete the skin that can never be seen, so it cannot poke through. **[general]**
+- Clearance in the rest pose proves nothing about motion. Check a crouch, raised arms and a turn. **[seen]**
+
+## Cartoon shading and ink
+
+- A two-tone shader turns small bumps into graphic shade patches. [`softNormals`](../../../../base/drawing/soft-normals.mjs) offers a separately editable lighting-normal field on fixed geometry. Try partial, region-aware blending, keeping useful nose/jaw relief and physical normals on ears and neck. In the actual matched [Q10/e2](../../../../researches/Q10/e2/experiment.ipynb) two-role light sweep, the default reduced the worst shade jump but failed its Willow comparison against Laplacian smoothing; half strength reduced stray patches on both heads, while mixed nose relief also declined. The subsequent blind direct-light review preferred ordinary Laplacian on both roles (2.5/4 and 3.5/4 board votes); compare the actual region, light sweep and feature readability before choosing a field.
+- For full control, bake a face shadow map: the light angles at which each point turns bright and dark. `shadowIntervals` makes a first version to paint over. Points facing forward need only the second number. **[general]**
+- Outlines made from an enlarged copy tear at hard edges and colour seams. [`outlineShell`](../../../../base/drawing/outline-shell.mjs) moves all copies of a corner together, even when they ask for different widths, so the gap is zero. **[measured on sample shapes; whole heads are planned as [Q10/e3](../../../../researches/Q10/e3/README.md)]**
+- Draw the outer line thicker than inner lines, thin it towards lock tips, and tie its width to screen size with limits. **[general]**
+
+## Check the exported file
+
+Check the file you hand over, not only the numbers in memory. [`mesh_report.py`](../../../../base/qa/mesh_report.py) reads a GLB back and counts holes, zero-size triangles, folds, wrongly turned faces and self crossings, with node and rest-pose transforms applied: `python base/qa/mesh_report.py MODEL.glb --check`. Open sheets such as an eye lid fail `--check` on purpose; read the counts instead.
+
+## Order of work
+
+1. Settle contradictions between drawings, and proportions in head heights.
+2. Bare head from rows, checked at front, side and 45°.
+3. Body and joints, checked in a bend.
+4. Eyes, mouth and ears.
+5. Hair in layers, then clothes.
+6. Shading and ink last, since they can hide a wrong shape.
+7. After every step, overlay the drawing in red and compare the number with the last round.

@@ -52,3 +52,12 @@ The original source bytes, including AAC audio, remain in the original private a
 - **head bald turntable**: Present; nominal directions only.
 - **full body turntable**: Clothed turn present, but feet/lower-leg coverage is missing. The third study also has temporal detail and camera/framing inconsistencies.
 - **head bald view coverage**: The actual clip includes side/rear directions; earlier still sheets have nonuniform/repeated rear-oblique labels (225 may repeat 135). These remain uncalibrated and potentially inconsistent.
+
+## Registered head normal/depth guidance (2026-12-28)
+
+Actual generated geometry-prior inputs for the same bare-head source views. Exact [shared generation prompts, source frames, conventions and hashes](../../geometry-guidance-provenance.json); source yaw is estimated and output registration can drift. The original generated files are preserved once.
+
+- [Camera-space normal map (three-view sheet)](views/head-bald/normal-map-three-view.png): three-panel source order: front, oblique, profile; source estimated yaw 0.00°, 51.67°, 95.86°.
+- [Relative depth map (three-view sheet)](views/head-bald/depth-map-three-view.png): three-panel source order: front, oblique, profile; source estimated yaw 0.00°, 51.67°, 95.86°.
+
+See the [registered guidance map contract](../../README.md#registered-guidance-maps) and [paired shape-cue study](../../../researches/Q2/e12/README.md); these are predicted inputs for testing, not measured normal/depth truth.

@@ -4,4 +4,4 @@
 
 [Read the complete current experiment, inline figures, and replay instructions](experiment.ipynb). The [frozen protocol](protocol.md), [exact source roster](source-roster.json), [original driver](run.py), and recorded fit/result JSON support independent reproduction. Authorized external source observations are required for a full replay; fill `config.example.json` and set `ANIMAKER_Q1E2_CONFIG` before running the notebook, or execute the three driver stages documented there.
 
-Related: [e1 source calibration](../e1/experiment.ipynb), [e4 silhouette weighting](../e4/experiment.ipynb), and [camera calibration method](../../../skills/design-to-3d/references/rigid-source-calibration.md). The prior synthetic check remains in Git history.
+Related: [e1 source calibration](../e1/experiment.ipynb), [e4 silhouette weighting](../e4/experiment.ipynb), and [camera calibration method](../../../skills/design-to-3d/references/inputs-camera/rigid-source-calibration.md). The prior synthetic check remains in Git history.
