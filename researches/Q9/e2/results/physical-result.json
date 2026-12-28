@@ -1,0 +1,918 @@
+{
+  "scope": "Actual closed distal material slab and local physical geometry with identical source indices. Original raw skin/sleeve only; no full elbow volume truth, contact clearance outside tested domains or art guarantee.",
+  "freezeSHA256": "6372b450e5dbd109b668f68b9d95a4876dfd800bb407a82ddf35a8c031ec69b1",
+  "sourceSHA256": "e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775",
+  "rest": {
+    "slabV": 98,
+    "slabT": 192,
+    "slabVolumeCm3": 55.85393671194228,
+    "projectedAreasMm2": [
+      2924.6488027031414,
+      2816.208849061759,
+      2583.825193158651
+    ],
+    "sectionCounts": [
+      32,
+      32,
+      32
+    ],
+    "sectionDepthMetres": [
+      0,
+      0.01,
+      0.02
+    ],
+    "exactSeamRestWeld": true,
+    "sourceNegativeUpperSlicesExcluded": true
+  },
+  "rows": [
+    {
+      "clip": "Sprint_Loop",
+      "time": 0.5298113226890564,
+      "key": 48,
+      "angleDeg": 112.0389253170268,
+      "role": "train",
+      "actualBakedWeight": 1.0,
+      "arms": {
+        "A": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 26.07467516692149,
+            "dihedralMax": 163.34610445281461,
+            "minDoubleAreaMm2": 4.4695024315998575,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 36.838346685441486,
+            "volumeRatio": 0.6595479003642903,
+            "volumeAbsLogError": 0.41620067812902717,
+            "projectedAreasMm2": [
+              1684.1589942374712,
+              1665.476110500982,
+              1544.6323791261566
+            ],
+            "areaRatios": [
+              0.5758499935721743,
+              0.5913894173920545,
+              0.5978083901403131
+            ],
+            "areaAbsLogError": 0.5305578800393831,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.14764686983059,
+            "dihedralMax": 177.6518263953491,
+            "minDoubleAreaMm2": 0.044603067765738816,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 16481,
+            "seconds": 5.267030928996974,
+            "counts": {
+              "skinSelf": 154,
+              "coatSelf": 2545,
+              "skinCoat": 700
+            }
+          }
+        },
+        "B": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 27.789323661933008,
+            "dihedralMax": 168.00330363633094,
+            "minDoubleAreaMm2": 5.22081262753985,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 51.120740928749846,
+            "volumeRatio": 0.9152576154550549,
+            "volumeAbsLogError": 0.08854970638810405,
+            "projectedAreasMm2": [
+              2853.58600850344,
+              2427.305300552174,
+              1721.1960844426299
+            ],
+            "areaRatios": [
+              0.9757021102383231,
+              0.8619052885089998,
+              0.666142620251534
+            ],
+            "areaAbsLogError": 0.19315310979882536,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.14943197159385,
+            "dihedralMax": 179.0057370531974,
+            "minDoubleAreaMm2": 0.044602214026734734,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 16481,
+            "seconds": 6.628729310003109,
+            "counts": {
+              "skinSelf": 146,
+              "coatSelf": 2629,
+              "skinCoat": 539
+            }
+          }
+        }
+      },
+      "strictPairChanges": {
+        "skinSelf": {
+          "before": 154,
+          "after": 146,
+          "same": 135,
+          "removed": 19,
+          "new": 11
+        },
+        "coatSelf": {
+          "before": 2545,
+          "after": 2629,
+          "same": 2101,
+          "removed": 444,
+          "new": 528
+        },
+        "skinCoat": {
+          "before": 700,
+          "after": 539,
+          "same": 270,
+          "removed": 430,
+          "new": 269
+        }
+      },
+      "newDegenerate": {
+        "Torso": 0,
+        "Coat": 0
+      },
+      "camera": {
+        "target": [
+          0.18680858682852403,
+          1.0408072768490328,
+          0.21591696049861472
+        ],
+        "direction": [
+          0.9430168212453559,
+          0.3084455084483307,
+          0.12482244656453126
+        ],
+        "orthographicHeight": 0.27,
+        "up": [
+          -0.04058796021557708,
+          -0.26570000587323633,
+          0.96320097817875
+        ]
+      },
+      "seconds": 12.248244625996449
+    },
+    {
+      "clip": "Walk_Loop",
+      "time": 0.8303571343421936,
+      "key": 75,
+      "angleDeg": 41.396267559504174,
+      "role": "held",
+      "actualBakedWeight": 0.14604412019252777,
+      "arms": {
+        "A": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 23.987421346527476,
+            "dihedralMax": 58.953639511624914,
+            "minDoubleAreaMm2": 5.220807520161092,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 52.29473914101086,
+            "volumeRatio": 0.9362766927372118,
+            "volumeAbsLogError": 0.06584423429040286,
+            "projectedAreasMm2": [
+              2745.9438150218302,
+              2661.395729644656,
+              2456.070214851335
+            ],
+            "areaRatios": [
+              0.9388969412272198,
+              0.9450278272264216,
+              0.9505558740407127
+            ],
+            "areaAbsLogError": 0.056766266536968514,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 35.939199719370734,
+            "dihedralMax": 177.65182639541186,
+            "minDoubleAreaMm2": 0.04460306776562712,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 16693,
+            "seconds": 5.306538909004303,
+            "counts": {
+              "skinSelf": 84,
+              "coatSelf": 1720,
+              "skinCoat": 67
+            }
+          }
+        },
+        "B": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 24.512158575965614,
+            "dihedralMax": 44.011458362380466,
+            "minDoubleAreaMm2": 5.220808266063537,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 55.782486229390486,
+            "volumeRatio": 0.9987207619237246,
+            "volumeAbsLogError": 0.001280056999776539,
+            "projectedAreasMm2": [
+              3014.9242013590756,
+              2818.639417140589,
+              2488.830415871151
+            ],
+            "areaRatios": [
+              1.030867090288754,
+              1.0008630638596423,
+              0.9632348281381329
+            ],
+            "areaAbsLogError": 0.02290700708766627,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 35.9406675692846,
+            "dihedralMax": 177.6517504734389,
+            "minDoubleAreaMm2": 0.04460294307953987,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 16693,
+            "seconds": 5.0398305950075155,
+            "counts": {
+              "skinSelf": 85,
+              "coatSelf": 1706,
+              "skinCoat": 53
+            }
+          }
+        }
+      },
+      "strictPairChanges": {
+        "skinSelf": {
+          "before": 84,
+          "after": 85,
+          "same": 84,
+          "removed": 0,
+          "new": 1
+        },
+        "coatSelf": {
+          "before": 1720,
+          "after": 1706,
+          "same": 1671,
+          "removed": 49,
+          "new": 35
+        },
+        "skinCoat": {
+          "before": 67,
+          "after": 53,
+          "same": 47,
+          "removed": 20,
+          "new": 6
+        }
+      },
+      "newDegenerate": {
+        "Torso": 0,
+        "Coat": 0
+      },
+      "camera": {
+        "target": [
+          0.19435820553199826,
+          1.0779359975541833,
+          0.07652991712868706
+        ],
+        "direction": [
+          0.7623111802386269,
+          0.3557890307391607,
+          0.5406439032199293
+        ],
+        "orthographicHeight": 0.27,
+        "up": [
+          0.018301136455600685,
+          -0.8468603159420796,
+          0.5315003985764402
+        ]
+      },
+      "seconds": 10.690529760991922
+    },
+    {
+      "clip": "Trot_Loop",
+      "time": 0.6626865863800049,
+      "key": 60,
+      "angleDeg": 84.91929142857978,
+      "role": "held",
+      "actualBakedWeight": 0.5944091081619263,
+      "arms": {
+        "A": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 25.125994665998874,
+            "dihedralMax": 149.96007470206996,
+            "minDoubleAreaMm2": 1.8139824487210847,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 43.320810838314124,
+            "volumeRatio": 0.7756089076000902,
+            "volumeAbsLogError": 0.2541068708935016,
+            "projectedAreasMm2": [
+              2198.6060378056713,
+              2153.4173762880155,
+              1987.8296937833807
+            ],
+            "areaRatios": [
+              0.7517504446255507,
+              0.7646511646341295,
+              0.7693359825760181
+            ],
+            "areaAbsLogError": 0.27197130174209017,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 35.942620389140366,
+            "dihedralMax": 178.47573298128373,
+            "minDoubleAreaMm2": 0.04460306776565237,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 14452,
+            "seconds": 3.8545800520078046,
+            "counts": {
+              "skinSelf": 117,
+              "coatSelf": 2014,
+              "skinCoat": 378
+            }
+          }
+        },
+        "B": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 26.737042139130352,
+            "dihedralMax": 178.30762220590393,
+            "minDoubleAreaMm2": 2.8397620182823364,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 54.47044325231475,
+            "volumeRatio": 0.975230153126669,
+            "volumeAbsLogError": 0.025081781351875724,
+            "projectedAreasMm2": [
+              3090.671000908856,
+              2704.179310260926,
+              2109.2281413159435
+            ],
+            "areaRatios": [
+              1.0567665416963112,
+              0.9602197334057251,
+              0.8163199843784609
+            ],
+            "areaAbsLogError": 0.09958526954073799,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.145128642331464,
+            "dihedralMax": 177.65151738437635,
+            "minDoubleAreaMm2": 0.04460256029037723,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 14456,
+            "seconds": 4.289955436004675,
+            "counts": {
+              "skinSelf": 122,
+              "coatSelf": 1812,
+              "skinCoat": 216
+            }
+          }
+        }
+      },
+      "strictPairChanges": {
+        "skinSelf": {
+          "before": 117,
+          "after": 122,
+          "same": 103,
+          "removed": 14,
+          "new": 19
+        },
+        "coatSelf": {
+          "before": 2014,
+          "after": 1812,
+          "same": 1653,
+          "removed": 361,
+          "new": 159
+        },
+        "skinCoat": {
+          "before": 378,
+          "after": 216,
+          "same": 58,
+          "removed": 320,
+          "new": 158
+        }
+      },
+      "newDegenerate": {
+        "Torso": 0,
+        "Coat": 0
+      },
+      "camera": {
+        "target": [
+          0.2083006054234017,
+          1.0712936914068343,
+          0.08077182273327953
+        ],
+        "direction": [
+          0.9375592772513974,
+          0.3357259753503758,
+          0.0909432301761724
+        ],
+        "orthographicHeight": 0.27,
+        "up": [
+          0.12819384509686105,
+          -0.5765811663510525,
+          0.8069203781591725
+        ]
+      },
+      "seconds": 8.437117244000547
+    },
+    {
+      "clip": "Jog_Loop",
+      "time": 0.6131147742271423,
+      "key": 55,
+      "angleDeg": 107.60710545761924,
+      "role": "held",
+      "actualBakedWeight": 0.9282344579696655,
+      "arms": {
+        "A": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 25.719058294781867,
+            "dihedralMax": 173.43793487600433,
+            "minDoubleAreaMm2": 2.9996334595695866,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 37.853383868386686,
+            "volumeRatio": 0.6777209646583989,
+            "volumeAbsLogError": 0.38901963230541636,
+            "projectedAreasMm2": [
+              1775.2631455613443,
+              1751.9607328909192,
+              1623.6001331535629
+            ],
+            "areaRatios": [
+              0.6070004521296835,
+              0.6220990085570529,
+              0.6283707340002979
+            ],
+            "areaAbsLogError": 0.4795022367203658,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.146516276432244,
+            "dihedralMax": 177.65182639536917,
+            "minDoubleAreaMm2": 0.044603067765735374,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 15816,
+            "seconds": 7.105113425990567,
+            "counts": {
+              "skinSelf": 146,
+              "coatSelf": 2449,
+              "skinCoat": 663
+            }
+          }
+        },
+        "B": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 27.949688752925823,
+            "dihedralMax": 178.52428753559846,
+            "minDoubleAreaMm2": 5.220812261005122,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 51.80755270129412,
+            "volumeRatio": 0.9275541842016126,
+            "volumeAbsLogError": 0.07520406658252647,
+            "projectedAreasMm2": [
+              2915.4915105935156,
+              2487.029099636848,
+              1792.365205287905
+            ],
+            "areaRatios": [
+              0.9968689259027743,
+              0.8831124511470165,
+              0.6936867130306097
+            ],
+            "areaAbsLogError": 0.16439118798437893,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.149085506816405,
+            "dihedralMax": 177.65134383729367,
+            "minDoubleAreaMm2": 0.04460227529464087,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 15842,
+            "seconds": 6.439951277003274,
+            "counts": {
+              "skinSelf": 139,
+              "coatSelf": 2526,
+              "skinCoat": 503
+            }
+          }
+        }
+      },
+      "strictPairChanges": {
+        "skinSelf": {
+          "before": 146,
+          "after": 139,
+          "same": 134,
+          "removed": 12,
+          "new": 5
+        },
+        "coatSelf": {
+          "before": 2449,
+          "after": 2526,
+          "same": 2008,
+          "removed": 441,
+          "new": 518
+        },
+        "skinCoat": {
+          "before": 663,
+          "after": 503,
+          "same": 232,
+          "removed": 431,
+          "new": 271
+        }
+      },
+      "newDegenerate": {
+        "Torso": 0,
+        "Coat": 0
+      },
+      "camera": {
+        "target": [
+          0.2045420702458547,
+          1.0559689126761616,
+          0.12106116749436613
+        ],
+        "direction": [
+          0.9389446467219404,
+          0.3338970187390997,
+          0.08304053991486218
+        ],
+        "orthographicHeight": 0.27,
+        "up": [
+          0.054779720996746474,
+          -0.38334236811167294,
+          0.9219803745080767
+        ]
+      },
+      "seconds": 14.151169831005973
+    },
+    {
+      "clip": "Guard",
+      "time": 0.28333333134651184,
+      "key": 17,
+      "angleDeg": 93.15937334734502,
+      "role": "held",
+      "actualBakedWeight": 0.708728015422821,
+      "arms": {
+        "A": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 25.625680446573107,
+            "dihedralMax": 132.5314636318882,
+            "minDoubleAreaMm2": 3.629234778311547,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 41.14065112319822,
+            "volumeRatio": 0.7365756747885923,
+            "volumeAbsLogError": 0.3057432991539986,
+            "projectedAreasMm2": [
+              2040.3133380230367,
+              2000.8936301405458,
+              1859.8268593436824
+            ],
+            "areaRatios": [
+              0.6976267838166595,
+              0.7104919192364438,
+              0.7197959305714866
+            ],
+            "areaAbsLogError": 0.3435520848856189,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 35.943630792538805,
+            "dihedralMax": 177.6518263953951,
+            "minDoubleAreaMm2": 0.044603067765624976,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 15916,
+            "seconds": 4.144646661996376,
+            "counts": {
+              "skinSelf": 127,
+              "coatSelf": 2232,
+              "skinCoat": 469
+            }
+          }
+        },
+        "B": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 27.279214668954314,
+            "dihedralMax": 166.2610249573445,
+            "minDoubleAreaMm2": 5.220811139905078,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 53.411251349626674,
+            "volumeRatio": 0.9562665497525561,
+            "volumeAbsLogError": 0.04471858706037704,
+            "projectedAreasMm2": [
+              3030.9980444949674,
+              2622.9838722299546,
+              1999.110914739921
+            ],
+            "areaRatios": [
+              1.036363081165004,
+              0.9313882644406225,
+              0.7737020755247247
+            ],
+            "areaAbsLogError": 0.12112166338156831,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.14878397121699,
+            "dihedralMax": 177.65145795351134,
+            "minDoubleAreaMm2": 0.04460246269253292,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 15916,
+            "seconds": 5.12299016599718,
+            "counts": {
+              "skinSelf": 134,
+              "coatSelf": 2169,
+              "skinCoat": 301
+            }
+          }
+        }
+      },
+      "strictPairChanges": {
+        "skinSelf": {
+          "before": 127,
+          "after": 134,
+          "same": 107,
+          "removed": 20,
+          "new": 27
+        },
+        "coatSelf": {
+          "before": 2232,
+          "after": 2169,
+          "same": 1793,
+          "removed": 439,
+          "new": 376
+        },
+        "skinCoat": {
+          "before": 469,
+          "after": 301,
+          "same": 51,
+          "removed": 418,
+          "new": 250
+        }
+      },
+      "newDegenerate": {
+        "Torso": 0,
+        "Coat": 0
+      },
+      "camera": {
+        "target": [
+          0.2523892554379373,
+          1.1834436723089865,
+          -0.2206676212702467
+        ],
+        "direction": [
+          0.6825715996840155,
+          0.5806908105024791,
+          0.4437276122834572
+        ],
+        "orthographicHeight": 0.27,
+        "up": [
+          0.6816573753363656,
+          -0.7247983470312063,
+          -0.10005287997038456
+        ]
+      },
+      "seconds": 9.536813037004322
+    },
+    {
+      "clip": "Shot",
+      "time": 0.7166666388511658,
+      "key": 43,
+      "angleDeg": 109.00184846997763,
+      "role": "held",
+      "actualBakedWeight": 0.9506089091300964,
+      "arms": {
+        "A": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 26.07467516692237,
+            "dihedralMax": 164.5564820855104,
+            "minDoubleAreaMm2": 4.862318948832984,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 37.34760756021678,
+            "volumeRatio": 0.668665626074507,
+            "volumeAbsLogError": 0.4024711553491576,
+            "projectedAreasMm2": [
+              1729.126799695589,
+              1705.1863600384281,
+              1593.389829536788
+            ],
+            "areaRatios": [
+              0.5912254483674836,
+              0.6054900227326975,
+              0.6166786490648446
+            ],
+            "areaAbsLogError": 0.5035607592354765,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.14565705733376,
+            "dihedralMax": 177.65182639536587,
+            "minDoubleAreaMm2": 0.04460306776557234,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 15317,
+            "seconds": 4.83606853200763,
+            "counts": {
+              "skinSelf": 149,
+              "coatSelf": 2486,
+              "skinCoat": 624
+            }
+          }
+        },
+        "B": {
+          "Torso": {
+            "localFaces": 923,
+            "edgeCount": 1336,
+            "dihedralP95": 27.99981917022919,
+            "dihedralMax": 163.11804031823627,
+            "minDoubleAreaMm2": 4.156544995134276,
+            "localDegenerate": 0
+          },
+          "material": {
+            "volumeCm3": 51.274330228514444,
+            "volumeRatio": 0.9180074538515267,
+            "volumeAbsLogError": 0.08554976873063842,
+            "projectedAreasMm2": [
+              2866.9283676245145,
+              2444.3488615627703,
+              1763.8572220155402
+            ],
+            "areaRatios": [
+              0.9802641482884105,
+              0.8679572405921255,
+              0.6826534653682497
+            ],
+            "areaAbsLogError": 0.18110465053666133,
+            "materialDuplicatePoseMaxMm": 0.0
+          },
+          "Coat": {
+            "localFaces": 10465,
+            "edgeCount": 15422,
+            "dihedralP95": 36.147771741169606,
+            "dihedralMax": 177.65133220538237,
+            "minDoubleAreaMm2": 0.04460225619320322,
+            "localDegenerate": 0
+          },
+          "contacts": {
+            "chosenTriangles": 11388,
+            "aabbKeptTriangles": 15340,
+            "seconds": 5.873322100000223,
+            "counts": {
+              "skinSelf": 146,
+              "coatSelf": 2568,
+              "skinCoat": 468
+            }
+          }
+        }
+      },
+      "strictPairChanges": {
+        "skinSelf": {
+          "before": 149,
+          "after": 146,
+          "same": 129,
+          "removed": 20,
+          "new": 17
+        },
+        "coatSelf": {
+          "before": 2486,
+          "after": 2568,
+          "same": 2016,
+          "removed": 470,
+          "new": 552
+        },
+        "skinCoat": {
+          "before": 624,
+          "after": 468,
+          "same": 202,
+          "removed": 422,
+          "new": 266
+        }
+      },
+      "newDegenerate": {
+        "Torso": 0,
+        "Coat": 0
+      },
+      "camera": {
+        "target": [
+          0.23537661088468986,
+          1.0859015308416777,
+          0.0915090282988568
+        ],
+        "direction": [
+          0.819583862775735,
+          0.43471341267617813,
+          0.37323791436165216
+        ],
+        "orthographicHeight": 0.27,
+        "up": [
+          -0.06662668625443548,
+          -0.5746922677345657,
+          0.8156529176585192
+        ]
+      },
+      "seconds": 11.003694576997077
+    }
+  ],
+  "heldAggregate": {
+    "volumeAbsLogErrorA": 0.2834370383984954,
+    "volumeAbsLogErrorB": 0.04636685214503884,
+    "volumeNonregressedWithTolerance": 5,
+    "areaAbsLogErrorA": 0.331070529824104,
+    "areaAbsLogErrorB": 0.11782195570620257
+  },
+  "heldPhysicalGates": {
+    "volumeGainAnd4of5": true,
+    "areaGainNoRegress": true,
+    "noNewStrictOrDegenerate": false,
+    "noLocalDihedralAdverseOver5deg": true
+  }
+}

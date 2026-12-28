@@ -9,10 +9,6 @@ portable Animake edgeSheet implementation, with no added paid service and
 no third-party mesh. Both original native authored garments remain the
 comparison, not an art or collision-free release.
 
-**Second run.** An [independent run](second-run/README.md) on the same two panels also rejects
-the claim, after its outline reader was corrected. It swaps the inputs of both runs one at a time:
-most self crossings below come from the wide capsules, not from the two borders.
-
 ![Actual original reference, native, two borders, and two borders + folds](results/actual-static-comparison.jpg)
 
 ## Actual inputs and fixed paired intervention

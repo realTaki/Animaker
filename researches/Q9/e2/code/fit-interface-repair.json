@@ -1,0 +1,7 @@
+{
+  "scope": "Preheld interface-only correction after teacher actual native Float32 axis conversion. No candidate emitted, no held geometry read. Local fit support threshold unchanged 3e-7m, global unrelated source readback threshold 1e-6m. Actual raw/Blender index all exact; global source discrepancy Torso .477um, Coat .358um; actual local .238um each; local native LBS discrepancy Torso .280um, Coat .335um. Scientific protocol unchanged.",
+  "oldSourceSHA256": "af943d23b334ea6e72ebb247866b8a567aba1d9fc0bbac060e55028aa97d5d35",
+  "newSourceSHA256": "e4cd395fe11132345f5683afcb0a10a475137a23ad00ff348feb5771b2efea0c",
+  "exactOldLine": "assert np.array_equal(F,T[name+'_I']) and np.max(np.abs(base-P))<3e-7, (name,np.max(np.abs(base-P)))",
+  "exactNewLine": "assert np.array_equal(F,T[name+'_I']) and np.max(np.abs(base[sel]-P[sel]))<3e-7 and np.max(np.abs(base-P))<1e-6, (name,np.max(np.abs(base-P)))"
+}

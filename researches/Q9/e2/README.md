@@ -1,15 +1,23 @@
-# Q9/e2 — Corrective bend shapes on real character joints
+# Q9/e2 — Native elbow corrective on the actual Pilot R194 rig
 
-**Status:** evidence ready. First actual native elbow trial frozen; author handoff and owner review pending.
+**Strict negative, with substantial local volume gain.** One actual native sprint bend (112.04°) supplies a fixed Blender 5.2.6 Preserve Volume teacher. A is the existing linear-blend skinning, B a single shared angle-driven corrective shape on the original two actual skinned meshes (skin/Torso 26,579V/46,359T and visible Coat 36,683V/64,336T). The topology and all original weights/indices/animation channels remain exact; six actual original actions add standard glTF morph weight tracks. There is no remodeling, optimizer sweep or production change.
 
-**Second run.** An [independent run](second-run/README.md) on Willow's elbow (sleeve) and Pilot's knee (trousers) is complete: the claim holds there. At 90° the joint keeps 98 and 99% of its depth, against 72 and 71% with plain skinning; two more loops change nothing. The hollow behind the knee is not filled.
+This tests the elbow correction workflow suggested by [EL4CTEO/blender-skills](https://github.com/EL4CTEO/blender-skills), pinned d26a1324ab74b5e1b952b1f7d5e776231d3aae8e, `skills/blender-character-rigging/SKILL.md`: local joint rotation correctives, stress pose validation and export of supported channels. This is an independently implemented real-asset comparison, not a claim to reproduce a specific upstream corrective.
 
-**Claim to test.** [`bendCorrection`](../../../base/rig/bend-correction.mjs) keeps a bent elbow or knee from thinning. So far this is measured only on a test tube (71% to 100% of joint depth at 90°).
+The exact original negative prefit guard remains binding: the skin correction max is 20.91mm; visible sleeve max54.98mm, 9 rows ≥50mm, one near-reversed geometric normal min dot−.994245. The parent authorized serialization of this **exact unchanged rejected** proposal for a one-pass held diagnostic, not reweighting/clamping/tuning. Both guard outcomes are recorded; no new scientific candidate after held evaluation.
 
-**Inputs.** Willow's elbow and Pilot's knee from this repository (`npm run willow:export`, `npm run pilot:export`), with their own skin weights and clothes.
+Five independent native clips at fixed actual-max bend yield volume log-deviation .283437→.046367 (−83.64%, all five nonregress), projected material section error .331071→.117822 (−64.41%). The source material slab t=0…+20mm distal to actual elbow is truly closed after exact positional seam welding (98V192T), rest volume55.854cm³. Proximal slices were physically open and excluded, so neither true biological volume nor whole elbow is established. All real same-index contact sets are compared in exact tested Torso+Coat domain. New strict pairs (skin self / coat self / cross) on Walk1/35/6; Trot19/159/158; Jog5/518/271; Guard27/376/250; Shot17/552/266. Native source and rejected B actual ordinary stock Blender readbacks through original animation slots are correct (max local raw/native .000549mm, unchanged zone exactly0). No gross local p95 facet-dihedral adverse >5° but contact gate strongly fails; actual clay and ordinary material visual surface show fuller bare shape with overexpanded sleeve/decoration. Overall numeric5/7 including failed prefit and intersection guards, visual FAIL. No inferred artistic target; no broader collision or all-animation claim.
 
-**Arms.** (1) plain skinning; (2) plain skinning with two more edge loops at the joint; (3) `bendCorrection`; (4) loops and correction together. Same mesh, weights, pose and camera otherwise.
+The current reader Notebook displays actual observations and charts without private inputs. True source and candidate GLBs/coordinates/readback arrays stay external. Exact original driver, protocol, guard/interface edits, candidate freeze, actual metadata and aggregate numeric results are included. Optional stock visual replay uses shared original Q9/e5 indexed CPU diagnostic renderer source SHA c1055f23e252fe116e87c22a4a105b12fef0ed5f9b13c91afddbb10b797238e2; no duplicate source file here.
 
-**Measures.** At 0°, 45°, 90°, 120° and 135°: joint depth and cross-section area relative to rest, strict self crossings, largest movement away from the joint, and cloth clearance. Export to GLB as a morph target and measure the reloaded file.
+## Optional actual replay
 
-**Fails if**, on either joint, arm 3 keeps less than 90% of the depth at 90°, adds self crossings over arm 1, or is no better than arm 2. If two extra loops do the same job, the skill should recommend those.
+External exact original role R194 native GLB SHA e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775, historical `base/qa/strict_crossing_gate.py` SHA67459475126b63a0faef380e3437f00b0dd67541a7db2b31f9f82c8d0e06f36a. Python/NumPy/SciPy/Pillow; supported stock Blender 5.2.6 LTS build7ff2de0bb2c1. Input-only verification was executed with exact actual source and historical strict gate, including original prefit code reconstructed from the two explicit narrow changes. Full historical science was run once by the supplied original drivers; no second full replay for transfer.
+
+    python run.py --source /private/R194.glb --strict-gate /private/strict_crossing_gate.py --verify-inputs-only
+
+    python run.py --source /private/R194.glb --strict-gate /private/strict_crossing_gate.py --workdir /private/new-e2-run --blender /path/to/blender-5.2.6/blender
+
+Optional `--native-render --raster-source /path/to/Q9/e5/cpu_raster.cc` rechecks ordinary actual 24 PNGs and actual displayed shape. The wrapper validates exact shared raster source; different compiler output only changes the diagnostic binary-digest assertion in the new external workdir with explicit receipt. Original code/protocol unchanged. Same-version exact stored numeric fields required; fresh images need human visual review.
+
+**Decision:** external volume-preserving approximation is a meaningful geometric teacher, not sufficient as a dressed-character correction. A practical corrective workflow should separately preserve skin volume, native motion, visible sleeve silhouette and contact/attachment constraints; judge the same supported pose and standard exported action together.
