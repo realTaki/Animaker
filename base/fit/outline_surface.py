@@ -37,6 +37,19 @@ def outline_samples(mask, step, origin):
     return out
 
 
+def drawn_line(points, count=40):
+    """Outline pair for `fit` from a line drawn inside a front picture, such as the cheek in front of the ear: [(half width, height)].
+
+    Ear rows are skipped in every outline, so nothing else says how wide the head is there. This line does; it counts also
+    where `skip` is True. Use it as one more picture with yaw 0."""
+    x, y = np.array(points, float)[np.argsort(np.array(points)[:, 1])].T
+    at = np.linspace(y[0], y[-1], count)
+    wide = np.interp(at, y, x)
+    line = {'at': at, 'low': -wide, 'high': wide, 'low_weight': np.ones(count), 'high_weight': np.ones(count), 'whole': True}
+    nothing = {k: np.zeros(1) for k in ('at', 'low', 'high', 'low_weight', 'high_weight')}
+    return [line, nothing]
+
+
 class HeadSurface:
     def __init__(self, height, centre_z, centre_y=.45, up=None):
         """Without `up` the surface is cut flat at `height`. With `up`, angles from the crown (0) down to nearly pi, it closes
@@ -125,7 +138,8 @@ def _bending(s):
 def fit(s, r, views, outlines, smooth_up=.01, smooth_round=.02, skip=None, care=None, move=None, steps=20):
     """Fit distances `r` to `outlines` (from `outline_samples`) seen from `views` [(yaw, pitch)].
 
-    smooth_up, smooth_round: a number or one value per direction. skip(points) -> True where the outline is not head (ears).
+    smooth_up, smooth_round: a number or one value per direction. skip(points) -> True where the outline is not head (ears);
+    an outline marked 'whole' (from `drawn_line`) is used there too.
     care(points) -> True where a sharp feature such as the nose must not be treated as an outlier.
     move: None, 'slide' (each picture may shift a little) or 'turn' (its yaw may change a little too).
     Returns r, yaws, slides and the remaining weighted error in percent of height.
@@ -159,7 +173,7 @@ def fit(s, r, views, outlines, smooth_up=.01, smooth_round=.02, skip=None, care=
                     p0, p1 = s.edges[0][q], s.edges[1][q]
                     X = P[p0] * (1 - t)[:, None] + P[p1] * t[:, None]
                     use = np.isfinite(x) & (o[name + '_weight'] > 0)
-                    if skip is not None:
+                    if skip is not None and not o.get('whole'):
                         use &= ~skip(X)
                     if k and not s.closed:
                         use &= X[:, 1] <= s.height - 1.5  # the cut through the neck is not an outline

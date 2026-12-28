@@ -44,6 +44,11 @@ For one-sided items, confirm handedness using the front, back and visible asymme
 - Close the eye mostly with the upper lid, along a curve over the eyeball. A lid moved in a straight line cuts through the eye halfway. Check the half-closed pose. **[general]**
 - Put two or three closed edge loops around the mouth and each eye. Without them corners tear or crease when they open. **[general]**
 - Place the ear from the side view: usually between brow and nose base, just behind the middle of the head, tilted slightly back. Many drawings differ, so measure first. **[general]**
+- **New character? Follow the [ear guide](../head-face/ears.md)**: one command, the points to mark by eye, how to check them and common mistakes. The bullets below say why.
+- Do not leave the ear as a drawing on the skull: it is gone from the front and from behind. Trace three loops in the side picture (outer edge, inner edge of the rolled rim, bowl), read from the front picture how far the ear stands out, and grow it out of the head with [`ear_shell.py`](../../../../base/fit/ear_shell.py). It cuts the head open under the ear and sews the gap, so head and ear are one surface. On two heads with known ears it was off by about 3% of the height of the ear. **[measured, [Q2/e14](../../../../researches/Q2/e14/experiment.ipynb)]**
+- Get the swing of the ear right first: how far it stands out at each height. A flat plate with the right outline and swing scored almost as well as a full ear from new angles. Rim, hollow and bowl are for the look up close. **[measured, Q2/e14]**
+- An ear hides the edge of the head, so a head computed from outlines comes out too wide beside it (about 7% on three characters). Trace the cheek line in front of the ear in the front picture and add it to the fit with `drawn_line` of [`outline_surface.py`](../../../../base/fit/outline_surface.py). **[measured, Q2/e14]**
+- Remove the painted ear from the head texture on both sides before the real one goes on, or two ears show. The two ears of an AI turntable seldom sit at the same place, so look for the second one ([`ear_paint.py`](../../../../base/fit/ear_paint.py)). The back of the ear is not measured in any level picture; its thickness and root are a choice. **[seen on three characters, Q2/e14]**
 - Starting points here: `base/model/orbital.ts`, `fixed-eye.ts` and `auricle.ts`.
 
 ## Hair
