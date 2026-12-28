@@ -12,7 +12,7 @@ The picture comes from `python tools/qa/draw-modeling-methods.py OUT.png`; `npm 
 
 ## Which drawing to believe
 
-When panels disagree, choose one owner per question and ignore the others for it. **[general]**
+When panels disagree, choose the clearest supported view for each geometric feature and cross-check corresponding evidence in the other views. **[general]**
 
 | Question | Believe |
 |---|---|
@@ -20,15 +20,16 @@ When panels disagree, choose one owner per question and ignore the others for it
 | Depth of forehead, nose, chin and skull | Side |
 | How square the head is, cheek line | 45° view |
 | Back hair, coat back | Back |
-| Pose and expression | Film or key art, never the sheet |
+| Pose and expression | Coherent film or key art, with stable sheet panels as cross-checks |
 
-If one-sided items disagree, the front view decides. Never bend the model differently per view.
+For one-sided items, confirm handedness using the front, back and visible asymmetric details in trustworthy views; choose one coherent placement in the shared rest model. An ambiguous panel is an opportunity to obtain a clearer view or retain an uncertainty band.
 
 ## Head
 
 - Describe it with rows of three numbers (half width, front, back) and let [`rows_from_views`](../../../base/fit/section_rows.py) read them from the front and side outlines. This was about twice as close as an agent's hand tuning on those views, but no better at an unseen angle. **[measured, [Q7/e2](../../../researches/Q7/e2/experiment.ipynb)]**
-- Skip the ears, keep the nose as a narrow ridge, and set the squareness from one 45° outline. On three closed heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two sample characters, where about 0.8% of height remained. **It fails on open face shells**, which is how game faces are often built: two Genshin faces were off by 2 to 3% at untouched angles. Model a closed skull first. **[measured, Q7/e2]**
+- For the initial envelope, isolate the skull outline from ears, keep the nose as a narrow ridge, and estimate squareness from one 45° outline. On three closed heads this beat both an ellipse and a fixed guess, clearly on one and slightly on two sample characters, where about 0.8% of height remained. A closed skull is the appropriate support for this section formula; two open Genshin face shells were off by 2 to 3% at untouched angles, motivating a separate open-surface representation when that design is desired. **[measured, Q7/e2]**
 - These rows give a base form. Cut eye and mouth openings afterwards, following [topology and deformation](topology-and-deformation.md).
+- For genuine generated sheets and turntables, use the row-based fit as a quick **coarse initializer**, registering source poses and separating the smooth whole-head envelope from semantic features. [Q7/e3](../../../researches/Q7/e3/experiment.ipynb) found lower second-half registered outline errors with half a turn than with three frames on Pilot, Manju and Willow. Camera angles and lateral slides were optimized and ear rows excluded, so inspect the real clay, separate physical eye/ear/mouth structures and independent views before refining color. Horizontal banding and other shape details are useful next-stage diagnostics. **[measured, Q7/e3]**
 
 ## Eyes, mouth and ears
 
@@ -42,8 +43,8 @@ If one-sided items disagree, the front view decides. Never bend the model differ
 ## Hair
 
 - Follow the [piece-first hair guide](topology-and-deformation.md#hair-and-layered-strips): broad separate pieces, each with thickness, one tapered tip and a root buried in the scalp or liner. A dozen to twenty is a common start, not a target; the drawing and the checks decide the count. **[general]**
-- Do not make long hair from one large sheet. We did, over 26 guide chains, and a reviewer rejected it. The comparison is planned as [Q3/e8](../../../researches/Q3/e8/README.md). **[seen]**
-- [`layoutLocks`](../../../base/neutral-study/hair-layout.mjs) places the first draft, and [`taperedLockData`](../../../base/neutral-study/tapered-lock.md) makes each solid. **It is for blocking out, not a hairstyle and not a default.** Its 22-lock sample exports as clean closed solids and hides the back of the scalp from six cameras, but 77 of its 231 lock pairs cut through each other. **[measured]** Replace the curves with ones traced from the drawing, vary widths and lengths, separate the crossing pairs with the [crossing gate](../../../base/qa/triangle-crossings.md), and compare at angles you did not model from.
+- For long hair, prefer many independently editable flowing major pieces that form the crown and layered silhouette. A previous single large sheet over 26 guide chains missed the reviewer’s artistic target. The comparison is planned as [Q3/e8](../../../researches/Q3/e8/README.md). **[seen]**
+- [`layoutLocks`](../../../base/neutral-study/hair-layout.mjs) places the first draft, and [`taperedLockData`](../../../base/neutral-study/tapered-lock.md) makes each solid. Use the first layout as a blockout for choosing flow and spacing. Its 22-lock sample exports as clean closed solids and hides the back of the scalp from six cameras, while 77 of its 231 lock pairs still require clearance edits. **[measured]** Replace the curves with ones traced from the drawing, vary widths and lengths, separate the crossing pairs with the [crossing gate](../../../base/qa/triangle-crossings.md), and compare at angles you did not model from.
 - Shift outer locks half a step so they cover the gaps below. Mix wide, middle and thin locks; equal widths look like a comb. **[general]**
 
 ## Body, joints and hands

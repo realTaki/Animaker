@@ -726,12 +726,78 @@
         "zh": "技能与专用算法"
       },
       "summary": {
-        "en": "Hold the AI agent fixed and compare plain prompting, structured skills and specialized tools.",
-        "zh": "固定 AI Agent，对比普通提示、结构化技能及专用工具。"
+        "en": "Actual tool pilots now inform a future matched three-arm agent comparison.",
+        "zh": "实际工具试验为后续三组智能体对照提供依据。"
       },
-      "status": "planned",
+      "status": "active",
       "link": "researches/Q7/README.md",
-      "experiments": []
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Nine Willow revisions",
+            "zh": "Willow 九轮迭代"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Archived overlays: 1.39%→1.05% contour error, then later gains eroded.",
+            "zh": "轮廓旧档复评分：误差1.39%→1.05%，后续迭代又回退。"
+          },
+          "link": "researches/Q7/e1/experiment.ipynb"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Outline-driven head sections",
+            "zh": "轮廓驱动头部截面"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Program fits given views about twice as closely; unseen angle did not improve.",
+            "zh": "程序在输入视角约减半误差；未用视角未改善。"
+          },
+          "link": "researches/Q7/e2/experiment.ipynb"
+        },
+        {
+          "id": "e3",
+          "title": {
+            "en": "AI-sheet and video head blocks",
+            "zh": "AI 多视图与视频头部粗模"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Three frames→half-turn fit, registered contour: Pilot .49→.33%, Manju .94→.63%, Willow .83→.65%.",
+            "zh": "三帧→半圈拟合，注册轮廓误差：Pilot .49→.33%，Manju .94→.63%，Willow .83→.65%。"
+          },
+          "link": "researches/Q7/e3/experiment.ipynb"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Continuous shape smoothing",
+            "zh": "连续表面平滑"
+          },
+          "status": "active",
+          "summary": {
+            "en": "Compare smoothing and elevated viewpoints for horizontal bands.",
+            "zh": "比较平滑与俯仰视角对水平条纹的影响。"
+          },
+          "link": "researches/Q7/e4/README.md"
+        },
+        {
+          "id": "e5",
+          "title": {
+            "en": "Field guide for other agents",
+            "zh": "给其他智能体的建模指南"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Matched test of the practical skill guide.",
+            "zh": "同条件验证实用建模技能。"
+          },
+          "link": "researches/Q7/e5/README.md"
+        }
+      ]
     },
     {
       "id": "Q8",
@@ -800,6 +866,45 @@
             "zh": "固定色区更贴合参考阴影；标准 GLB 在八个新视角重现同一色区。"
           },
           "link": "researches/Q10/e1/experiment.ipynb"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Lighting normals",
+            "zh": "光照法线"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare normals for smooth graphic shading.",
+            "zh": "比较法线对平滑卡通阴影的影响。"
+          },
+          "link": "researches/Q10/e2/README.md"
+        },
+        {
+          "id": "e3",
+          "title": {
+            "en": "Ink outline shell",
+            "zh": "描边壳"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Compare outlines on full head geometry.",
+            "zh": "比较完整头部的描边方法。"
+          },
+          "link": "researches/Q10/e3/README.md"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Multiview pigment transfer",
+            "zh": "多视图色区迁移"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Address doubled eye corners and unseen chin color.",
+            "zh": "处理眼角重影与下巴底部缺色。"
+          },
+          "link": "researches/Q10/e4/README.md"
         }
       ]
     }
@@ -947,6 +1052,18 @@
       "caption": {
         "en": "Both source appearance-check views: normal-light vs stock baked pigment on the same geometry.",
         "zh": "两个参考外观检查视角：同一几何的法线光照与标准烘焙色区对比。"
+      }
+    },
+    {
+      "id": "q7-outline-head-blocks",
+      "qid": "Q7/e3",
+      "title": {
+        "en": "Outline-built head blocks",
+        "zh": "轮廓构建头部粗模"
+      },
+      "caption": {
+        "en": "Full-turn previews: source, painted diagnostic and coarse geometry. Registered contour optimizes yaw/slide and excludes ears; feature geometry remains open.",
+        "zh": "完整转台预览：参考、贴图诊断与粗模。注册轮廓优化角度/平移、排除耳部；真实五官仍待建模。"
       }
     }
   ],
