@@ -1,0 +1,1757 @@
+{
+  "training_capture_sha256": "591a65dc41afe9080e2c67f759758ec47073742923b530684112b060c41e7c97",
+  "config_sha256": "be9e668ed14d080a329f3ff6de9ddf96e62a450adff982d5495599d6dc9cefeb",
+  "source_prereg_sha256": "ea6ced03c473e1543e6d3779cd5e650c6ef4e4394adeca62ecead944d0628001",
+  "records": [
+    {
+      "threshold": [
+        8,
+        16
+      ],
+      "macro_F1": 0.6128609130295762,
+      "aggregate": {
+        "Willow": {
+          "smooth": {
+            "rail_recall": 0.9921671018276762,
+            "rail_precision": 0.44565024017078814,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 11242,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 49,
+            "width_support_rate": 0.98,
+            "width_MAE_px_supported": 0.5664392183400339,
+            "center_MAE_px_supported": 0.339924152315098,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 87,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3800,
+                "recall": 0.9921671018276762,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 3996,
+                "recall": 0.5504890480782477,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 6863,
+                "recall": 0.625159409728548,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 9268,
+                "recall": 0.6225147770016121,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 450,
+                "recall": 1.0,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.9449086161879896,
+            "rail_precision": 0.3300522916025838,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 13004,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 46,
+            "width_support_rate": 0.92,
+            "width_MAE_px_supported": 0.48466092351278983,
+            "center_MAE_px_supported": 0.34190073323306114,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 105,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3619,
+                "recall": 0.9449086161879896,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 5603,
+                "recall": 0.7718694034991046,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 8806,
+                "recall": 0.8021497540535617,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 11455,
+                "recall": 0.7694116066630844,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 449,
+                "recall": 0.9977777777777778,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9650130548302872,
+            "rail_precision": 0.22372680435872885,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 21933,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 49,
+            "width_support_rate": 0.98,
+            "width_MAE_px_supported": 0.47663239748947195,
+            "center_MAE_px_supported": 0.37065552727963175,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 109,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3696,
+                "recall": 0.9650130548302872,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 7089,
+                "recall": 0.9765807962529274,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 10595,
+                "recall": 0.9651120422663508,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 14405,
+                "recall": 0.9675577646426652,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 434,
+                "recall": 0.9644444444444444,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          }
+        },
+        "Manju": {
+          "smooth": {
+            "rail_recall": 0.998719590268886,
+            "rail_precision": 0.5283018867924528,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2120,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.5435740164767039,
+            "center_MAE_px_supported": 0.36400677382957486,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 45,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 780,
+                "recall": 0.998719590268886,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1261,
+                "recall": 0.8726643598615917,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2349,
+                "recall": 0.917936694021102,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2471,
+                "recall": 0.8907714491708724,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.9974391805377721,
+            "rail_precision": 0.4888492417484389,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2242,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.3976395060096922,
+            "center_MAE_px_supported": 0.36453734899661855,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 46,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 779,
+                "recall": 0.9974391805377721,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1373,
+                "recall": 0.9501730103806229,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2525,
+                "recall": 0.9867135599843689,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2651,
+                "recall": 0.9556596971881759,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9756722151088348,
+            "rail_precision": 0.3951851851851852,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2700,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.590904463931352,
+            "center_MAE_px_supported": 0.43194518641062496,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 46,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 762,
+                "recall": 0.9756722151088348,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1407,
+                "recall": 0.9737024221453288,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2483,
+                "recall": 0.9703008987885893,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2677,
+                "recall": 0.9650324441240087,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "threshold": [
+        16,
+        32
+      ],
+      "macro_F1": 0.6511406756494373,
+      "aggregate": {
+        "Willow": {
+          "smooth": {
+            "rail_recall": 0.9822454308093995,
+            "rail_precision": 0.46948669201520915,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 10520,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 48,
+            "width_support_rate": 0.96,
+            "width_MAE_px_supported": 0.5396497074962266,
+            "center_MAE_px_supported": 0.3295697561832598,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 78,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3762,
+                "recall": 0.9822454308093995,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 3581,
+                "recall": 0.4933186389309822,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 6213,
+                "recall": 0.5659500819821461,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 8507,
+                "recall": 0.5713997850617948,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 448,
+                "recall": 0.9955555555555555,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.8971279373368146,
+            "rail_precision": 0.4079581993569132,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 9952,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 44,
+            "width_support_rate": 0.88,
+            "width_MAE_px_supported": 0.47513493041425287,
+            "center_MAE_px_supported": 0.343855212275372,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 91,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3436,
+                "recall": 0.8971279373368146,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 4038,
+                "recall": 0.5562749690039951,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 6512,
+                "recall": 0.593186372745491,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 8628,
+                "recall": 0.5795271359484149,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 440,
+                "recall": 0.9777777777777777,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9650130548302872,
+            "rail_precision": 0.22371181030551757,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 21930,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 49,
+            "width_support_rate": 0.98,
+            "width_MAE_px_supported": 0.47663239748947195,
+            "center_MAE_px_supported": 0.37065552727963175,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 109,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3696,
+                "recall": 0.9650130548302872,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 7089,
+                "recall": 0.9765807962529274,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 10595,
+                "recall": 0.9651120422663508,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 14405,
+                "recall": 0.9675577646426652,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 434,
+                "recall": 0.9644444444444444,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          }
+        },
+        "Manju": {
+          "smooth": {
+            "rail_recall": 0.998719590268886,
+            "rail_precision": 0.570040899795501,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1956,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.5435740164767039,
+            "center_MAE_px_supported": 0.36400677382957486,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 44,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 780,
+                "recall": 0.998719590268886,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1187,
+                "recall": 0.8214532871972319,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2230,
+                "recall": 0.8714341539663931,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2345,
+                "recall": 0.84534967555876,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.9974391805377721,
+            "rail_precision": 0.5188005711565921,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2101,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.3976395060096922,
+            "center_MAE_px_supported": 0.36453734899661855,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 45,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 779,
+                "recall": 0.9974391805377721,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1314,
+                "recall": 0.9093425605536333,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2404,
+                "recall": 0.9394294646346228,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2556,
+                "recall": 0.9214131218457101,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9756722151088348,
+            "rail_precision": 0.3951851851851852,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2700,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.590904463931352,
+            "center_MAE_px_supported": 0.43194518641062496,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 46,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 762,
+                "recall": 0.9756722151088348,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1407,
+                "recall": 0.9737024221453288,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2483,
+                "recall": 0.9703008987885893,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2677,
+                "recall": 0.9650324441240087,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "threshold": [
+        24,
+        48
+      ],
+      "macro_F1": 0.6766219165560978,
+      "aggregate": {
+        "Willow": {
+          "smooth": {
+            "rail_recall": 0.9712793733681462,
+            "rail_precision": 0.4934906427990236,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 9832,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 48,
+            "width_support_rate": 0.96,
+            "width_MAE_px_supported": 0.5541926378871399,
+            "center_MAE_px_supported": 0.3375235800502552,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 72,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3720,
+                "recall": 0.9712793733681462,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 3289,
+                "recall": 0.453092712494834,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 5693,
+                "recall": 0.5185826197850246,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 7930,
+                "recall": 0.5326437399247717,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 448,
+                "recall": 0.9955555555555555,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.8618798955613577,
+            "rail_precision": 0.45834818775995245,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 8415,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 43,
+            "width_support_rate": 0.86,
+            "width_MAE_px_supported": 0.48275052737371876,
+            "center_MAE_px_supported": 0.3323882365923961,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 79,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3301,
+                "recall": 0.8618798955613577,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 3235,
+                "recall": 0.4456536713045874,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 5338,
+                "recall": 0.48624521770814355,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 7318,
+                "recall": 0.4915368081676518,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 438,
+                "recall": 0.9733333333333334,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9650130548302872,
+            "rail_precision": 0.22371721778791334,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 21925,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 49,
+            "width_support_rate": 0.98,
+            "width_MAE_px_supported": 0.47663239748947195,
+            "center_MAE_px_supported": 0.37065552727963175,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 109,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3696,
+                "recall": 0.9650130548302872,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 7089,
+                "recall": 0.9765807962529274,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 10595,
+                "recall": 0.9651120422663508,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 14404,
+                "recall": 0.9674905964535196,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 434,
+                "recall": 0.9644444444444444,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          }
+        },
+        "Manju": {
+          "smooth": {
+            "rail_recall": 0.998719590268886,
+            "rail_precision": 0.576943140323422,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1917,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.5435740164767039,
+            "center_MAE_px_supported": 0.36400677382957486,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 44,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 780,
+                "recall": 0.998719590268886,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1181,
+                "recall": 0.8173010380622837,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2210,
+                "recall": 0.8636186010160218,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2323,
+                "recall": 0.8374188896899784,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.9769526248399488,
+            "rail_precision": 0.5728314238952537,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1833,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.3976395060096922,
+            "center_MAE_px_supported": 0.36453734899661855,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 43,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 763,
+                "recall": 0.9769526248399488,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1190,
+                "recall": 0.8235294117647058,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2188,
+                "recall": 0.8550214927706136,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2324,
+                "recall": 0.8377793799567411,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 1,
+                "recall": 0.5,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9756722151088348,
+            "rail_precision": 0.3951074870274277,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2698,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.590904463931352,
+            "center_MAE_px_supported": 0.43194518641062496,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 46,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 762,
+                "recall": 0.9756722151088348,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1406,
+                "recall": 0.9730103806228374,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2482,
+                "recall": 0.9699101211410708,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2676,
+                "recall": 0.9646719538572458,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "threshold": [
+        32,
+        64
+      ],
+      "macro_F1": 0.7009563122522502,
+      "aggregate": {
+        "Willow": {
+          "smooth": {
+            "rail_recall": 0.9678851174934726,
+            "rail_precision": 0.5051079515534492,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 9495,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 48,
+            "width_support_rate": 0.96,
+            "width_MAE_px_supported": 0.5459287083426562,
+            "center_MAE_px_supported": 0.3456125331803306,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 70,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3707,
+                "recall": 0.9678851174934726,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 3186,
+                "recall": 0.43890343022454886,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 5464,
+                "recall": 0.4977227181635999,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 7682,
+                "recall": 0.5159860290166577,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 447,
+                "recall": 0.9933333333333333,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.8407310704960835,
+            "rail_precision": 0.5005369127516779,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 7450,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 42,
+            "width_support_rate": 0.84,
+            "width_MAE_px_supported": 0.48869125962216614,
+            "center_MAE_px_supported": 0.3236945738579171,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 73,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3220,
+                "recall": 0.8407310704960835,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 2853,
+                "recall": 0.3930293428846949,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 4666,
+                "recall": 0.4250318819457096,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 6569,
+                "recall": 0.44122783449758196,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 431,
+                "recall": 0.9577777777777777,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9650130548302872,
+            "rail_precision": 0.2238097411786187,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 21907,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 49,
+            "width_support_rate": 0.98,
+            "width_MAE_px_supported": 0.47663239748947195,
+            "center_MAE_px_supported": 0.37065552727963175,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 109,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3696,
+                "recall": 0.9650130548302872,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 7088,
+                "recall": 0.9764430362308858,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 10595,
+                "recall": 0.9651120422663508,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 14404,
+                "recall": 0.9674905964535196,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 434,
+                "recall": 0.9644444444444444,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          }
+        },
+        "Manju": {
+          "smooth": {
+            "rail_recall": 0.9974391805377721,
+            "rail_precision": 0.6055096418732783,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1815,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.5435740164767039,
+            "center_MAE_px_supported": 0.36400677382957486,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 44,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 779,
+                "recall": 0.9974391805377721,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1166,
+                "recall": 0.8069204152249135,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2181,
+                "recall": 0.8522860492379836,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2293,
+                "recall": 0.8266041816870945,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.9756722151088348,
+            "rail_precision": 0.6210400478182905,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1673,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.3976395060096922,
+            "center_MAE_px_supported": 0.36453734899661855,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 42,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 762,
+                "recall": 0.9756722151088348,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1137,
+                "recall": 0.7868512110726643,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2128,
+                "recall": 0.8315748339194998,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2247,
+                "recall": 0.8100216294160058,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 1,
+                "recall": 0.5,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9756722151088348,
+            "rail_precision": 0.3951074870274277,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2698,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.590904463931352,
+            "center_MAE_px_supported": 0.43194518641062496,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 46,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 762,
+                "recall": 0.9756722151088348,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1406,
+                "recall": 0.9730103806228374,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2482,
+                "recall": 0.9699101211410708,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2676,
+                "recall": 0.9646719538572458,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "threshold": [
+        48,
+        96
+      ],
+      "macro_F1": 0.7192351510904833,
+      "aggregate": {
+        "Willow": {
+          "smooth": {
+            "rail_recall": 0.9516971279373369,
+            "rail_precision": 0.5316062176165803,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 8685,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 47,
+            "width_support_rate": 0.94,
+            "width_MAE_px_supported": 0.5466431588242517,
+            "center_MAE_px_supported": 0.34561857484479486,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 63,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3645,
+                "recall": 0.9516971279373369,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 2874,
+                "recall": 0.39592230334756856,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 4911,
+                "recall": 0.4473492439424303,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 7083,
+                "recall": 0.4757522837184309,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 445,
+                "recall": 0.9888888888888889,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.7908616187989557,
+            "rail_precision": 0.5622593068035944,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 6232,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 40,
+            "width_support_rate": 0.8,
+            "width_MAE_px_supported": 0.47872285947989524,
+            "center_MAE_px_supported": 0.33272440430534483,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 59,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3029,
+                "recall": 0.7908616187989557,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 2246,
+                "recall": 0.30940900950544153,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 3921,
+                "recall": 0.35716888322098744,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 5558,
+                "recall": 0.3733207952713595,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 422,
+                "recall": 0.9377777777777778,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9644908616187989,
+            "rail_precision": 0.2237413690612282,
+            "visible_rail_pixels": 3830,
+            "detected_roi_pixels": 21869,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 50,
+            "width_supported": 49,
+            "width_support_rate": 0.98,
+            "width_MAE_px_supported": 0.47663239748947195,
+            "center_MAE_px_supported": 0.37065552727963175,
+            "ring_stations_visible": 111,
+            "ring_stations_supported": 109,
+            "classes": {
+              "rail": {
+                "visible_pixels": 3830,
+                "matched_pixels": 3694,
+                "recall": 0.9644908616187989,
+                "total_samples": 11788,
+                "visible_samples": 5319,
+                "visible_fraction": 0.4512215812690872
+              },
+              "circumference": {
+                "visible_pixels": 7259,
+                "matched_pixels": 7086,
+                "recall": 0.9761675161868026,
+                "total_samples": 40210,
+                "visible_samples": 10269,
+                "visible_fraction": 0.25538423277791594
+              },
+              "longitudinal_other": {
+                "visible_pixels": 10978,
+                "matched_pixels": 10580,
+                "recall": 0.9637456731645109,
+                "total_samples": 58595,
+                "visible_samples": 15408,
+                "visible_fraction": 0.2629575902380749
+              },
+              "diagonal": {
+                "visible_pixels": 14888,
+                "matched_pixels": 14387,
+                "recall": 0.966348737238044,
+                "total_samples": 82226,
+                "visible_samples": 20472,
+                "visible_fraction": 0.2489723445139007
+              },
+              "pole": {
+                "visible_pixels": 450,
+                "matched_pixels": 434,
+                "recall": 0.9644444444444444,
+                "total_samples": 4103,
+                "visible_samples": 1228,
+                "visible_fraction": 0.29929320009748966
+              }
+            }
+          }
+        },
+        "Manju": {
+          "smooth": {
+            "rail_recall": 0.941101152368758,
+            "rail_precision": 0.6549707602339181,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1539,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 5,
+            "width_support_rate": 0.8333333333333334,
+            "width_MAE_px_supported": 0.4408901883905303,
+            "center_MAE_px_supported": 0.42386496775393817,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 41,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 735,
+                "recall": 0.941101152368758,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1073,
+                "recall": 0.742560553633218,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2002,
+                "recall": 0.782336850332161,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2091,
+                "recall": 0.7537851478010094,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 1,
+                "recall": 0.5,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "flat": {
+            "rail_recall": 0.8860435339308579,
+            "rail_precision": 0.6732673267326733,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 1414,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 5,
+            "width_support_rate": 0.8333333333333334,
+            "width_MAE_px_supported": 0.4408901883905303,
+            "center_MAE_px_supported": 0.42386496775393817,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 40,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 692,
+                "recall": 0.8860435339308579,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1032,
+                "recall": 0.7141868512110726,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 1972,
+                "recall": 0.7706135209066042,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2030,
+                "recall": 0.7317952415284787,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 1,
+                "recall": 0.5,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          },
+          "wire": {
+            "rail_recall": 0.9743918053777209,
+            "rail_precision": 0.39561664190193163,
+            "visible_rail_pixels": 781,
+            "detected_roi_pixels": 2692,
+            "width_total_stations": 144,
+            "width_both_visible_eligible": 6,
+            "width_supported": 6,
+            "width_support_rate": 1.0,
+            "width_MAE_px_supported": 0.590904463931352,
+            "center_MAE_px_supported": 0.43194518641062496,
+            "ring_stations_visible": 46,
+            "ring_stations_supported": 46,
+            "classes": {
+              "rail": {
+                "visible_pixels": 781,
+                "matched_pixels": 761,
+                "recall": 0.9743918053777209,
+                "total_samples": 8837,
+                "visible_samples": 1120,
+                "visible_fraction": 0.1267398438384067
+              },
+              "circumference": {
+                "visible_pixels": 1445,
+                "matched_pixels": 1405,
+                "recall": 0.972318339100346,
+                "total_samples": 32108,
+                "visible_samples": 2341,
+                "visible_fraction": 0.07291017814874798
+              },
+              "longitudinal_other": {
+                "visible_pixels": 2559,
+                "matched_pixels": 2481,
+                "recall": 0.9695193434935522,
+                "total_samples": 43654,
+                "visible_samples": 4669,
+                "visible_fraction": 0.10695468914646997
+              },
+              "diagonal": {
+                "visible_pixels": 2774,
+                "matched_pixels": 2674,
+                "recall": 0.9639509733237203,
+                "total_samples": 62148,
+                "visible_samples": 5251,
+                "visible_fraction": 0.08449185814507305
+              },
+              "pole": {
+                "visible_pixels": 2,
+                "matched_pixels": 2,
+                "recall": 1.0,
+                "total_samples": 560,
+                "visible_samples": 24,
+                "visible_fraction": 0.04285714285714286
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "selected": [
+    48,
+    96
+  ],
+  "selection": "macro F1 smooth+flat per role only; lower on exact tie"
+}

@@ -45,3 +45,7 @@ Authoring/analysis sources: [partition](prepare.py), [fit](fit.py), [GLB](export
 ## Independent measurement audit
 
 Independent read-only actual binary, raster and contact audit; no refit/rerender. 51/59 strict negative. All 36 actual GLB P/I/UV/N arrays and 288 held camera/arm/phase silhouettes exact; C 12/12 closed oriented; contact categories reproduced. Each B open card has one same-directed shared root-cap edge [0,1,2] vs [1,2,3]. Stored normals finite and independently derived; root shading orientation flawed. Double-sided geometric masks/distances unaffected; C orientation valid. No correction or new run. [Exact scope](independent-qa.json).
+
+## Phase II — actual visual cue observability (negative)
+
+A matched native display test uses the same six locks and full occluding context with smooth/flat/true visible triangle-wire renders. Willow flat rail recall 80.91% vs smooth 94.26%, width 40/44 vs 42/44, row support 33/80 vs 41/80; wire row 79/80 but rail precision 27.50%. Manju only 1/96 width pairs eligible and abstains. Known visible ROI and oracle-projected endpoints score cue observability, not automatic reconstruction. No new model or retune. [Phase II protocol/results](faceted-cues/README.md), [peer QA](faceted-cues/independent-qa.json), and [current executed experiment](experiment.ipynb). Original Phase I 51/59 remains unchanged; its original source handoff manifest and previous reader digest are preserved in Phase II archive lineage.

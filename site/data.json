@@ -2729,26 +2729,26 @@
           },
           "status": "negative",
           "summary": {
-            "en": "Closed paired rails improve shape on six native locks; strict 51/59 rejected.",
-            "zh": "六条原生发束中，封闭双轨改善形状；严格门槛 51/59，未通过。"
+            "en": "Closed paired rails improve shape on six native locks; strict 51/59 rejected. Flat-shading cue advantage also rejected.",
+            "zh": "六条原生发束中，封闭双轨改善形状；严格门槛 51/59，未通过。 分面显示线索优势也未通过。"
           },
           "link": "researches/Q3/e9/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Can a few editable sampled rails preserve a native groom and support a controlled tip edit better than a flat card?",
-              "zh": "少量可编辑轨线能否比平发片更好地保留原生发束并实现受控发梢编辑？"
+              "en": "Can a few editable sampled rails preserve a native groom and support a controlled tip edit better than a flat card? Phase II: Does flat shading expose better visible rails than smooth?",
+              "zh": "少量可编辑轨线能否比平发片更好地保留原生发束并实现受控发梢编辑？ 第二阶段：分面显示能否比平滑显示更好地显露轨线？"
             },
             "comparison": {
-              "en": "Six actual Willow G42 and Manju R85 locks: native target A, flat open card B, closed cubic crescent C from the same eight sampled rings; original native unused rings and eight fixed camera projections are evaluated after fit.",
-              "zh": "Willow G42与Manju R85六条真实发束：原生目标A、开放平发片B、封闭三次曲面C，使用同样8个采样环；未输入的原生环及8个固定相机投影留作评估。"
+              "en": "Six actual Willow G42 and Manju R85 locks: native target A, flat open card B, closed cubic crescent C from the same eight sampled rings; original native unused rings and eight fixed camera projections are evaluated after fit. Phase II: same six native locks/full occluders, smooth vs flat vs true wire; same RGB edge detector, thresholds frozen on training views.",
+              "zh": "Willow G42与Manju R85六条真实发束：原生目标A、开放平发片B、封闭三次曲面C，使用同样8个采样环；未输入的原生环及8个固定相机投影留作评估。 第二阶段：同六束原生发束及遮挡，平滑/分面/真线框，同RGB边缘检测器、训练视角定阈。"
             },
             "criteria": {
-              "en": "C requires role mean held IoU ≥.95, each lock ≥.90, RMS/H ≤.01, no new strict self/head or interlock categories, valid closed topology/native budget. Edited tip error ≤.003H, proximal drift ≤.001H and RMS/H ≤.012.",
-              "zh": "C要求角色留出平均IoU≥.95、单束≥.90，归一化均方根误差≤.01，无新增严格自穿插/头部及发束间接触类别，并满足封闭拓扑与原面数预算；编辑后梢误差≤.003H、根部漂移≤.001H、误差≤.012H。"
+              "en": "C requires role mean held IoU ≥.95, each lock ≥.90, RMS/H ≤.01, no new strict self/head or interlock categories, valid closed topology/native budget. Edited tip error ≤.003H, proximal drift ≤.001H and RMS/H ≤.012. Phase II per role ≥100 visible rail pixels/≥4 width pairs; recall and width coverage each +≥10pp, precision loss ≤3pp, common localization worsening ≤2px.",
+              "zh": "C要求角色留出平均IoU≥.95、单束≥.90，归一化均方根误差≤.01，无新增严格自穿插/头部及发束间接触类别，并满足封闭拓扑与原面数预算；编辑后梢误差≤.003H、根部漂移≤.001H、误差≤.012H。 第二阶段每角色可见轨线≥100像素、宽度对≥4；召回及宽度覆盖各增≥10个百分点、精度损失≤3个百分点、共同定位误差增≤2px。"
             },
             "conclusion": {
-              "en": "Negative 51/59: C improves B on all six locks, but role means .884/.923 miss .95, one RMS and three lock IoUs fail, and Willow introduces 54 pairs (three contact categories). Tip controls work exactly; this evaluates known native reuse, not image reconstruction or donor transfer.",
-              "zh": "未通过51/59：C在六条发束均优于B，但两角色平均IoU .884/.923未达.95，另有一项均方根误差及三条发束IoU未达标，Willow新增54对（3类接触）。发梢控制精确，范围是已知原生几何复用而非图片重建或跨角色迁移。"
+              "en": "Negative 51/59: C improves B on all six locks, but role means .884/.923 miss .95, one RMS and three lock IoUs fail, and Willow introduces 54 pairs (three contact categories). Tip controls work exactly; this evaluates known native reuse, not image reconstruction or donor transfer. Phase II flat rejected: Willow recall 94.26→80.91%, width 42/44→40/44; wire 79/80 rows but 27.5% precision. Manju width 1/96, abstain. Conditional visible evidence only, not 3D inference.",
+              "zh": "未通过51/59：C在六条发束均优于B，但两角色平均IoU .884/.923未达.95，另有一项均方根误差及三条发束IoU未达标，Willow新增54对（3类接触）。发梢控制精确，范围是已知原生几何复用而非图片重建或跨角色迁移。 第二阶段分面未通过：Willow召回94.26→80.91%、宽度42/44→40/44；真线框79/80环线但精度27.5%。Manju宽度仅1/96，弃权。仅条件可见线索，非3D推断。"
             },
             "evidence": "researches/Q3/e9/experiment.ipynb"
           }
@@ -4755,6 +4755,30 @@
         "output": 1,
         "format": "image/jpeg",
         "sha256": "c10f01375f6bc9f84575c4a3ec4d58992455e04c5a523404827ec479dfd043bc"
+      }
+    },
+    {
+      "id": "q3-faceted-cues",
+      "qid": "Q3/e9",
+      "title": {
+        "en": "Faceted and smooth cue test",
+        "zh": "平滑与分面线索对照"
+      },
+      "caption": {
+        "en": "Same actual native hair; flat loses rail recall; wire exposes more row cues but has low selectivity.",
+        "zh": "同一真实原生发束：分面降低轨线召回；真线框增加环线线索，但选择性低。"
+      }
+    },
+    {
+      "id": "q3-faceted-held",
+      "qid": "Q3/e9",
+      "title": {
+        "en": "Actual held visibility and rails",
+        "zh": "实际留出视角与轨线"
+      },
+      "caption": {
+        "en": "Known visible native rails and matched RGB edges; heavily occluded Manju width abstains.",
+        "zh": "已知可见原生轨线与RGB边缘对照；Manju宽度观测受遮挡，弃权。"
       }
     }
   ],

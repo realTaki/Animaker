@@ -1,0 +1,628 @@
+{
+  "source_native_context_counts": {
+    "Willow": {
+      "parts": 44,
+      "triangles": 22216,
+      "native_lock_count": 3
+    },
+    "Manju": {
+      "parts": 74,
+      "triangles": 77496,
+      "native_lock_count": 3
+    }
+  },
+  "exactOriginalRoleGLBAndContextP_I": true,
+  "thresholdFreezeChronologyValid": true,
+  "captureRGBAndTruthHashesExact": true,
+  "actualSharedProjectionDepthAndRGBCheck": [
+    {
+      "stage": "training",
+      "id": "Willow-00",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 2.7755575615628914e-17,
+      "sameForegroundPixelsAllModes": 63832
+    },
+    {
+      "stage": "training",
+      "id": "Willow-01",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 47487
+    },
+    {
+      "stage": "training",
+      "id": "Willow-02",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 36975
+    },
+    {
+      "stage": "training",
+      "id": "Willow-03",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 63832
+    },
+    {
+      "stage": "training",
+      "id": "Willow-04",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 36975
+    },
+    {
+      "stage": "training",
+      "id": "Willow-05",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 2.7755575615628914e-17,
+      "sameForegroundPixelsAllModes": 48634
+    },
+    {
+      "stage": "training",
+      "id": "Manju-00",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 68062
+    },
+    {
+      "stage": "training",
+      "id": "Manju-01",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 59536
+    },
+    {
+      "stage": "training",
+      "id": "Manju-02",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 44510
+    },
+    {
+      "stage": "training",
+      "id": "Manju-03",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 68062
+    },
+    {
+      "stage": "training",
+      "id": "Manju-04",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 44510
+    },
+    {
+      "stage": "training",
+      "id": "Manju-05",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 58636
+    },
+    {
+      "stage": "held",
+      "id": "Willow-00",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 47363
+    },
+    {
+      "stage": "held",
+      "id": "Willow-01",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 53983
+    },
+    {
+      "stage": "held",
+      "id": "Willow-02",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 46131
+    },
+    {
+      "stage": "held",
+      "id": "Willow-03",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 5.551115123125783e-17,
+      "sameForegroundPixelsAllModes": 42134
+    },
+    {
+      "stage": "held",
+      "id": "Manju-00",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.6653345369377348e-16,
+      "sameForegroundPixelsAllModes": 58273
+    },
+    {
+      "stage": "held",
+      "id": "Manju-01",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 64100
+    },
+    {
+      "stage": "held",
+      "id": "Manju-02",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 2.220446049250313e-16,
+      "sameForegroundPixelsAllModes": 54999
+    },
+    {
+      "stage": "held",
+      "id": "Manju-03",
+      "actualRGBPixelsComparedPerMode": 256,
+      "depthMaxErrM": 1.1102230246251565e-16,
+      "sameForegroundPixelsAllModes": 50851
+    }
+  ],
+  "trainingThresholdMacroF1Independent": [
+    {
+      "threshold": [
+        8,
+        16
+      ],
+      "macro_F1": 0.6128609130295762
+    },
+    {
+      "threshold": [
+        16,
+        32
+      ],
+      "macro_F1": 0.6511406756494373
+    },
+    {
+      "threshold": [
+        24,
+        48
+      ],
+      "macro_F1": 0.6766219165560978
+    },
+    {
+      "threshold": [
+        32,
+        64
+      ],
+      "macro_F1": 0.7009563122522502
+    },
+    {
+      "threshold": [
+        48,
+        96
+      ],
+      "macro_F1": 0.7192351510904833
+    }
+  ],
+  "selectedThreshold": [
+    48,
+    96
+  ],
+  "all72HeldRowsExact": true,
+  "allHeldAggregateAndGateExact": true,
+  "heldAggregate": {
+    "Willow": {
+      "smooth": {
+        "rail_recall": 0.9425947187141217,
+        "rail_precision": 0.5883801796580701,
+        "visible_rail_pixels": 3484,
+        "detected_roi_pixels": 6902,
+        "width_total_stations": 96,
+        "width_both_visible_eligible": 44,
+        "width_supported": 42,
+        "width_support_rate": 0.9545454545454546,
+        "width_MAE_px_supported": 0.4931872706725136,
+        "center_MAE_px_supported": 0.3469004471063548,
+        "ring_stations_visible": 80,
+        "ring_stations_supported": 41,
+        "classes": {
+          "rail": {
+            "visible_pixels": 3484,
+            "matched_pixels": 3284,
+            "recall": 0.9425947187141217,
+            "total_samples": 7881,
+            "visible_samples": 4698,
+            "visible_fraction": 0.596117244004568
+          },
+          "circumference": {
+            "visible_pixels": 5783,
+            "matched_pixels": 2554,
+            "recall": 0.44163928756700677,
+            "total_samples": 28047,
+            "visible_samples": 8086,
+            "visible_fraction": 0.288301779156416
+          },
+          "longitudinal_other": {
+            "visible_pixels": 8800,
+            "matched_pixels": 4561,
+            "recall": 0.5182954545454546,
+            "total_samples": 39110,
+            "visible_samples": 12512,
+            "visible_fraction": 0.31991817949373563
+          },
+          "diagonal": {
+            "visible_pixels": 12103,
+            "matched_pixels": 6425,
+            "recall": 0.5308601173262827,
+            "total_samples": 54917,
+            "visible_samples": 17031,
+            "visible_fraction": 0.3101225485733015
+          },
+          "pole": {
+            "visible_pixels": 274,
+            "matched_pixels": 261,
+            "recall": 0.9525547445255474,
+            "total_samples": 2738,
+            "visible_samples": 848,
+            "visible_fraction": 0.30971512052593136
+          }
+        }
+      },
+      "flat": {
+        "rail_recall": 0.8091274397244547,
+        "rail_precision": 0.6523006454299396,
+        "visible_rail_pixels": 3484,
+        "detected_roi_pixels": 4803,
+        "width_total_stations": 96,
+        "width_both_visible_eligible": 44,
+        "width_supported": 40,
+        "width_support_rate": 0.9090909090909091,
+        "width_MAE_px_supported": 0.46447231545219986,
+        "center_MAE_px_supported": 0.33908154706854343,
+        "ring_stations_visible": 80,
+        "ring_stations_supported": 33,
+        "classes": {
+          "rail": {
+            "visible_pixels": 3484,
+            "matched_pixels": 2819,
+            "recall": 0.8091274397244547,
+            "total_samples": 7881,
+            "visible_samples": 4698,
+            "visible_fraction": 0.596117244004568
+          },
+          "circumference": {
+            "visible_pixels": 5783,
+            "matched_pixels": 1993,
+            "recall": 0.3446308144561646,
+            "total_samples": 28047,
+            "visible_samples": 8086,
+            "visible_fraction": 0.288301779156416
+          },
+          "longitudinal_other": {
+            "visible_pixels": 8800,
+            "matched_pixels": 3555,
+            "recall": 0.40397727272727274,
+            "total_samples": 39110,
+            "visible_samples": 12512,
+            "visible_fraction": 0.31991817949373563
+          },
+          "diagonal": {
+            "visible_pixels": 12103,
+            "matched_pixels": 5130,
+            "recall": 0.423861852433281,
+            "total_samples": 54917,
+            "visible_samples": 17031,
+            "visible_fraction": 0.3101225485733015
+          },
+          "pole": {
+            "visible_pixels": 274,
+            "matched_pixels": 254,
+            "recall": 0.927007299270073,
+            "total_samples": 2738,
+            "visible_samples": 848,
+            "visible_fraction": 0.30971512052593136
+          }
+        }
+      },
+      "wire": {
+        "rail_recall": 0.9583811710677382,
+        "rail_precision": 0.2749777834200838,
+        "visible_rail_pixels": 3484,
+        "detected_roi_pixels": 15754,
+        "width_total_stations": 96,
+        "width_both_visible_eligible": 44,
+        "width_supported": 44,
+        "width_support_rate": 1.0,
+        "width_MAE_px_supported": 0.539910606199146,
+        "center_MAE_px_supported": 0.3765455941226372,
+        "ring_stations_visible": 80,
+        "ring_stations_supported": 79,
+        "classes": {
+          "rail": {
+            "visible_pixels": 3484,
+            "matched_pixels": 3339,
+            "recall": 0.9583811710677382,
+            "total_samples": 7881,
+            "visible_samples": 4698,
+            "visible_fraction": 0.596117244004568
+          },
+          "circumference": {
+            "visible_pixels": 5783,
+            "matched_pixels": 5546,
+            "recall": 0.9590178108248314,
+            "total_samples": 28047,
+            "visible_samples": 8086,
+            "visible_fraction": 0.288301779156416
+          },
+          "longitudinal_other": {
+            "visible_pixels": 8800,
+            "matched_pixels": 8424,
+            "recall": 0.9572727272727273,
+            "total_samples": 39110,
+            "visible_samples": 12512,
+            "visible_fraction": 0.31991817949373563
+          },
+          "diagonal": {
+            "visible_pixels": 12103,
+            "matched_pixels": 11554,
+            "recall": 0.9546393456167892,
+            "total_samples": 54917,
+            "visible_samples": 17031,
+            "visible_fraction": 0.3101225485733015
+          },
+          "pole": {
+            "visible_pixels": 274,
+            "matched_pixels": 248,
+            "recall": 0.9051094890510949,
+            "total_samples": 2738,
+            "visible_samples": 848,
+            "visible_fraction": 0.30971512052593136
+          }
+        }
+      }
+    },
+    "Manju": {
+      "smooth": {
+        "rail_recall": 0.9754601226993865,
+        "rail_precision": 0.46421663442940037,
+        "visible_rail_pixels": 489,
+        "detected_roi_pixels": 1551,
+        "width_total_stations": 96,
+        "width_both_visible_eligible": 1,
+        "width_supported": 1,
+        "width_support_rate": 1.0,
+        "width_MAE_px_supported": 0.6323608858340402,
+        "center_MAE_px_supported": 0.6121102127975555,
+        "ring_stations_visible": 30,
+        "ring_stations_supported": 27,
+        "classes": {
+          "rail": {
+            "visible_pixels": 489,
+            "matched_pixels": 477,
+            "recall": 0.9754601226993865,
+            "total_samples": 5898,
+            "visible_samples": 696,
+            "visible_fraction": 0.11800610376398779
+          },
+          "circumference": {
+            "visible_pixels": 1028,
+            "matched_pixels": 821,
+            "recall": 0.7986381322957199,
+            "total_samples": 21352,
+            "visible_samples": 1624,
+            "visible_fraction": 0.07605844885724991
+          },
+          "longitudinal_other": {
+            "visible_pixels": 2117,
+            "matched_pixels": 1720,
+            "recall": 0.812470477090222,
+            "total_samples": 29128,
+            "visible_samples": 3674,
+            "visible_fraction": 0.12613293051359517
+          },
+          "diagonal": {
+            "visible_pixels": 2313,
+            "matched_pixels": 1881,
+            "recall": 0.8132295719844358,
+            "total_samples": 41729,
+            "visible_samples": 4067,
+            "visible_fraction": 0.09746219655395529
+          },
+          "pole": {
+            "visible_pixels": 1,
+            "matched_pixels": 0,
+            "recall": 0.0,
+            "total_samples": 374,
+            "visible_samples": 12,
+            "visible_fraction": 0.03208556149732621
+          }
+        }
+      },
+      "flat": {
+        "rail_recall": 0.934560327198364,
+        "rail_precision": 0.4616600790513834,
+        "visible_rail_pixels": 489,
+        "detected_roi_pixels": 1265,
+        "width_total_stations": 96,
+        "width_both_visible_eligible": 1,
+        "width_supported": 1,
+        "width_support_rate": 1.0,
+        "width_MAE_px_supported": 0.6323608858340402,
+        "center_MAE_px_supported": 0.6121102127975555,
+        "ring_stations_visible": 30,
+        "ring_stations_supported": 27,
+        "classes": {
+          "rail": {
+            "visible_pixels": 489,
+            "matched_pixels": 457,
+            "recall": 0.934560327198364,
+            "total_samples": 5898,
+            "visible_samples": 696,
+            "visible_fraction": 0.11800610376398779
+          },
+          "circumference": {
+            "visible_pixels": 1028,
+            "matched_pixels": 764,
+            "recall": 0.7431906614785992,
+            "total_samples": 21352,
+            "visible_samples": 1624,
+            "visible_fraction": 0.07605844885724991
+          },
+          "longitudinal_other": {
+            "visible_pixels": 2117,
+            "matched_pixels": 1593,
+            "recall": 0.7524799244213509,
+            "total_samples": 29128,
+            "visible_samples": 3674,
+            "visible_fraction": 0.12613293051359517
+          },
+          "diagonal": {
+            "visible_pixels": 2313,
+            "matched_pixels": 1714,
+            "recall": 0.7410289667099006,
+            "total_samples": 41729,
+            "visible_samples": 4067,
+            "visible_fraction": 0.09746219655395529
+          },
+          "pole": {
+            "visible_pixels": 1,
+            "matched_pixels": 0,
+            "recall": 0.0,
+            "total_samples": 374,
+            "visible_samples": 12,
+            "visible_fraction": 0.03208556149732621
+          }
+        }
+      },
+      "wire": {
+        "rail_recall": 0.9713701431492843,
+        "rail_precision": 0.3109671448403517,
+        "visible_rail_pixels": 489,
+        "detected_roi_pixels": 2161,
+        "width_total_stations": 96,
+        "width_both_visible_eligible": 1,
+        "width_supported": 1,
+        "width_support_rate": 1.0,
+        "width_MAE_px_supported": 0.34355300214108375,
+        "center_MAE_px_supported": 0.2751341911729918,
+        "ring_stations_visible": 30,
+        "ring_stations_supported": 29,
+        "classes": {
+          "rail": {
+            "visible_pixels": 489,
+            "matched_pixels": 475,
+            "recall": 0.9713701431492843,
+            "total_samples": 5898,
+            "visible_samples": 696,
+            "visible_fraction": 0.11800610376398779
+          },
+          "circumference": {
+            "visible_pixels": 1028,
+            "matched_pixels": 937,
+            "recall": 0.9114785992217899,
+            "total_samples": 21352,
+            "visible_samples": 1624,
+            "visible_fraction": 0.07605844885724991
+          },
+          "longitudinal_other": {
+            "visible_pixels": 2117,
+            "matched_pixels": 1954,
+            "recall": 0.923004251299008,
+            "total_samples": 29128,
+            "visible_samples": 3674,
+            "visible_fraction": 0.12613293051359517
+          },
+          "diagonal": {
+            "visible_pixels": 2313,
+            "matched_pixels": 2130,
+            "recall": 0.920881971465629,
+            "total_samples": 41729,
+            "visible_samples": 4067,
+            "visible_fraction": 0.09746219655395529
+          },
+          "pole": {
+            "visible_pixels": 1,
+            "matched_pixels": 1,
+            "recall": 1.0,
+            "total_samples": 374,
+            "visible_samples": 12,
+            "visible_fraction": 0.03208556149732621
+          }
+        }
+      }
+    }
+  },
+  "heldGates": {
+    "Willow": {
+      "support": true,
+      "rail_recall_gain": false,
+      "rail_precision_noninferiority": true,
+      "width_coverage_gain": false,
+      "common_supported_error_noninferiority": true,
+      "common_matched_stations": 40,
+      "common_error": {
+        "width_error_px": {
+          "smooth": 0.49283555524859857,
+          "flat": 0.46447231545219986
+        },
+        "center_error_px": {
+          "smooth": 0.3395967889578581,
+          "flat": 0.33908154706854343
+        }
+      }
+    },
+    "Manju": {
+      "support": false,
+      "rail_recall_gain": false,
+      "rail_precision_noninferiority": false,
+      "width_coverage_gain": false,
+      "common_supported_error_noninferiority": false,
+      "common_matched_stations": 1,
+      "common_error": {
+        "width_error_px": {
+          "smooth": 0.6323608858340402,
+          "flat": 0.6323608858340402
+        },
+        "center_error_px": {
+          "smooth": 0.6121102127975555,
+          "flat": 0.6121102127975555
+        }
+      }
+    }
+  },
+  "independentFullContextContinuousRaySamples": [
+    {
+      "role": "Willow",
+      "view": "Willow-02",
+      "lock": "W-long",
+      "querySamples": 19265,
+      "maxPixelXor": 0
+    },
+    {
+      "role": "Willow",
+      "view": "Willow-02",
+      "lock": "W-central",
+      "querySamples": 12613,
+      "maxPixelXor": 0
+    },
+    {
+      "role": "Willow",
+      "view": "Willow-02",
+      "lock": "W-cowlick",
+      "querySamples": 3921,
+      "maxPixelXor": 0
+    },
+    {
+      "role": "Manju",
+      "view": "Manju-02",
+      "lock": "M-long",
+      "querySamples": 11185,
+      "maxPixelXor": 0
+    },
+    {
+      "role": "Manju",
+      "view": "Manju-02",
+      "lock": "M-central",
+      "querySamples": 8604,
+      "maxPixelXor": 0
+    },
+    {
+      "role": "Manju",
+      "view": "Manju-02",
+      "lock": "M-cowlick",
+      "querySamples": 3060,
+      "maxPixelXor": 0
+    }
+  ],
+  "narrow_pass": false,
+  "scope": "Independent read-only exact original context and actual PNG/Canny/score arithmetic; all 72 held rows, shared geometry sampled RGB, full-context ray visibility for 2 held cases \u00d7 3 locks \u00d7 all native edge/ring/endpoint classes. No image rerender, refit, threshold tuning, hidden correspondence or mesh reconstruction. Manju inadequate paired-width support; negative not broad art assessment."
+}

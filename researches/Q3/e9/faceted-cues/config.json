@@ -1,0 +1,120 @@
+{
+  "previous_e9_source_config_sha256": "80fabab2af59a3861dc4a8defb36007010395e19ec49ab96701c45b86e8bd388",
+  "previous_e9_result_sha256": "0283aaffdab91a3a058439ff720d761aaa4f1e53ee9054c5aa4b40170c4c3236",
+  "source_fields": {
+    "prepared.json": "0e752ea5af69c8b476d839a960f601e465708777b37d6bc9739f6126ee159281",
+    "eval-only/Willow-context.npz": "2c12b6fe40a66a14bb7d9e70cea26ccd17cc6a94ce69bb3c8d502f289b96dfb8",
+    "eval-only/Manju-context.npz": "aa2ba44d91ba90076c28f479285867fbb174fbf9cea327991dc0921fe41df381",
+    "eval-only/Willow-receipt.json": "bd75d987bf0df077c344ad8afc095d9880147c3793423f5a90ff24fda64a73df",
+    "eval-only/Manju-receipt.json": "fdcdaada7ad40f5f9bfd9d5d46392510a8fd4549eb17d8e742e285b5d94ef6ea",
+    "eval-only/W-long-native.npz": "aba71686a0875086132cdaae5335769a1180409dad7511da0f52f0e5eba2fd72",
+    "eval-only/W-central-native.npz": "56bc1fc0a95c7c44f5424a116745cd6d89d1dbe32277cebe0c3d0120d0c6e673",
+    "eval-only/W-cowlick-native.npz": "24ef756896865e21f69401d83a13a563ecec3857b8d24b3858019a7a52cd951d",
+    "eval-only/M-long-native.npz": "95eddc48db390899cb8c925b94187c3ad558935df2ea98f995ece42f7be095b9",
+    "eval-only/M-central-native.npz": "c2cc2138fafc9b3b113571a8c3d2e303027b3a68f31fbacec51556c61ebbc12c",
+    "eval-only/M-cowlick-native.npz": "b67ca51fc51becbeb2c9c6645660748d5ee26f2d886715d21dc7626c38ee1978"
+  },
+  "camera": {
+    "S": 480,
+    "padding": 1.1,
+    "training": [
+      [
+        0,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        -90,
+        0
+      ],
+      [
+        -45,
+        0
+      ]
+    ],
+    "held": [
+      [
+        35,
+        15
+      ],
+      [
+        -35,
+        -15
+      ],
+      [
+        125,
+        15
+      ],
+      [
+        -125,
+        -15
+      ]
+    ]
+  },
+  "render": {
+    "hair_and_head_same_linear_albedo": 0.46,
+    "ambient": 0.32,
+    "direct": 0.68,
+    "light_camera_xyz": [
+      -0.35,
+      0.55,
+      1.0
+    ],
+    "wire_halfwidth_px": 0.65,
+    "background_srgb": 245,
+    "smooth": "area-weighted native vertex geometry normals recomputed (not authored custom normals)",
+    "flat": "native facet geometric normal"
+  },
+  "detect": {
+    "low_high": [
+      [
+        8,
+        16
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        24,
+        48
+      ],
+      [
+        32,
+        64
+      ],
+      [
+        48,
+        96
+      ]
+    ],
+    "shared_threshold_training_objective": "macro role-wise and modality-wise harmonic F1 using semantic rail pixel recall/precision, smooth and flat only, tie prefers lower threshold pair",
+    "match_px": 2.0,
+    "gaussian_sigma": 0.55,
+    "edge_step_px": 0.75,
+    "visibility_rel_H": 1e-07,
+    "min_width_px": 4,
+    "station_count": 8,
+    "station_ring_recall": 0.5,
+    "min_support_rail_pixels": 100,
+    "min_support_width_pairs": 4
+  },
+  "gates": {
+    "flat_rail_recall_gain_min": 0.1,
+    "flat_rail_precision_loss_max": 0.03,
+    "flat_paired_width_support_gain_min": 0.1,
+    "flat_width_and_center_MAE_worsening_max_px": 2.0
+  },
+  "source_scope": "Exact actual e9 exported native geometry and whole physical hair/head context, not original design ground truth. All geometry/source data held privately. Rendering framing uses shared known-source full bounds; detector receives only RGB PNG."
+}
