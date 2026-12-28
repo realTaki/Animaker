@@ -484,8 +484,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Known-model correction gains; confidence weighting failed. Actual Fischl local-axis IoU .65713 → .75647, but missed-foreground gate failed (5/6).",
-            "zh": "真实模型校正改善；置信权重未通过。Fischl 实际局部轴 IoU .65713 → .75647，但漏前景门槛未通过 (5/6)。"
+            "en": "Known-model gains; confidence weighting failed. Fischl local axes: IoU .65713 → .75647, 5/6 gates. New Barbara boundary band: hard-local IoU .66399 vs band .65931; missed foreground .12609 → .10767, 6/6 silhouette trade-off gates. 2D projections only.",
+            "zh": "已知模型校正改善；置信权重未通过。Fischl 局部轴 IoU .65713 → .75647，5/6 门槛。新增 Barbara 边界带：硬局部轴 IoU .66399，边界带 .65931；漏前景 .12609 → .10767，6/6 轮廓权衡门槛通过。仅为二维投影。"
           },
           "link": "researches/Q1/e4/experiment.ipynb"
         }
@@ -579,8 +579,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Earlier scoped dense-row held gains; five later actual replay-stage hypotheses failed strict combined gates. No role promotion.",
-            "zh": "早期限定范围内稠密行支持改善；后续五项实际重放的综合门槛均未通过。未提升角色模型。"
+            "en": "Earlier dense-row gains; five later combined tests failed. New source-assisted sparse Ayaka marker acquisition, targeted +2 views: 9/16 → 14/16 recovered (matched generic 12/16); 8/8 gates pass. Not hair surface reconstruction or role quality validation.",
+            "zh": "早期稠密行支持改善，后续五项综合测试未通过。新增真实 Ayaka 源辅助稀疏标记采集，定向增加两视图：恢复 9/16 → 14/16（等规模通用视图 12/16）；8/8 门槛通过。非头发表面重建或角色质量验收。"
           },
           "link": "researches/Q3/e1/experiment.ipynb"
         },
