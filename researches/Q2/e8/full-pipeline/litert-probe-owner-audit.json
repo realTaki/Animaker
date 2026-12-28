@@ -1,0 +1,88 @@
+{
+  "scope": "Exact actual CPU predictor output hashes, original worker receipts and GPU failure logs independently checked; no GPU inference or CPU fallback. Only ephemeral GPU UUID aliases changed in public receipt (original raw hash retained).",
+  "originalRawReceiptSHA256": "8efee84869ddf4e72c7aa095c385425e74de51015158d621a1848d29b8b873e6",
+  "publicReceiptSHA256": "c361de984698af05e9201acdbac88686b5fdda056eb7c131871e45f08a335d18",
+  "ephemeralUUIDAliases": 2,
+  "CPUOutputChecks": [
+    {
+      "model": "glr",
+      "role": "pilot",
+      "rawPrivatePredictionHash": "7fa9c7c1c38d8735fd663965c9676e3e10c538e0e88cc2e139000ebe0619f5d5",
+      "allSixOutputTensorHashesExact": true,
+      "allOutputsFinite": true,
+      "warmMedianSeconds": 0.06535268700000074,
+      "warmBackendMedianSeconds": 0.060996095000007244
+    },
+    {
+      "model": "glr",
+      "role": "manju",
+      "rawPrivatePredictionHash": "c0e81111693d50dbd698ae29574a03a4133e4aa6cb5b2ea2ce59aa054f6aa7fa",
+      "allSixOutputTensorHashesExact": true,
+      "allOutputsFinite": true,
+      "warmMedianSeconds": 0.06938379900000768,
+      "warmBackendMedianSeconds": 0.06462853300001825
+    },
+    {
+      "model": "glr",
+      "role": "willow",
+      "rawPrivatePredictionHash": "a421fc4695e7c8085bae62499b5145e0b176ab718293df2173ed2ec1e3ec4d83",
+      "allSixOutputTensorHashesExact": true,
+      "allOutputsFinite": true,
+      "warmMedianSeconds": 0.07076008800001432,
+      "warmBackendMedianSeconds": 0.06618837400000643
+    },
+    {
+      "model": "gmr",
+      "role": "pilot",
+      "rawPrivatePredictionHash": "1635c07867b62410fdd49b2ea80f30f30b53bdb07fe5eeb4ce0ae1640cabde2a",
+      "allSixOutputTensorHashesExact": true,
+      "allOutputsFinite": true,
+      "warmMedianSeconds": 1.3545889579999937,
+      "warmBackendMedianSeconds": 1.3517798789999915
+    },
+    {
+      "model": "gmr",
+      "role": "manju",
+      "rawPrivatePredictionHash": "6fe787c6ca3ab24ae580cd9b108e6aaef7e3dbc89c5b18220195167ff1387926",
+      "allSixOutputTensorHashesExact": true,
+      "allOutputsFinite": true,
+      "warmMedianSeconds": 1.3493038930000125,
+      "warmBackendMedianSeconds": 1.3462671460000024
+    },
+    {
+      "model": "gmr",
+      "role": "willow",
+      "rawPrivatePredictionHash": "55357e2d71e15bfa76dff68adc01582e3d351d8eccbe46f438c4a0dcd5cc2696",
+      "allSixOutputTensorHashesExact": true,
+      "allOutputsFinite": true,
+      "warmMedianSeconds": 1.4367172610000125,
+      "warmBackendMedianSeconds": 1.4332772229999762
+    }
+  ],
+  "GPUFailureChecks": [
+    {
+      "model": "glr",
+      "actualLogSHA256": "c47de2b64d5b93e9f69cddf5f9fd1c908fca99168a840c467ce2fd9348b443e5",
+      "deviceConfirmation": false,
+      "reason": "GPU WebGPU registered but Vulkan instance initialization failed; no usable adapter found.",
+      "actualLogExcerpts": [
+        "Warning: vkCreateInstance: Found no drivers!",
+        "Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER",
+        "ERROR: [delegate_webgpu.cc:386] Failed to initialize WebGPU environment: INTERNAL: No adapters found"
+      ],
+      "completedPredictorCalls": 0
+    },
+    {
+      "model": "gmr",
+      "actualLogSHA256": "096696308f234e8929c52cef9bce76a261cd1c6bf0eeeff04800d8d411066a99",
+      "deviceConfirmation": false,
+      "reason": "GPU WebGPU registered but Vulkan instance initialization failed; no usable adapter found.",
+      "actualLogExcerpts": [
+        "Warning: vkCreateInstance: Found no drivers!",
+        "Warning: vkCreateInstance failed with VK_ERROR_INCOMPATIBLE_DRIVER",
+        "ERROR: [delegate_webgpu.cc:386] Failed to initialize WebGPU environment: INTERNAL: No adapters found"
+      ],
+      "completedPredictorCalls": 0
+    }
+  ]
+}

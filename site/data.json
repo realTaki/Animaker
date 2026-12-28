@@ -865,10 +865,10 @@
             "en": "GNM head prior",
             "zh": "GNM 脸模先验"
           },
-          "status": "negative",
+          "status": "mixed",
           "summary": {
-            "en": "Pilot full-head crop: 64.98→17.32 px. Faster CUDA fitting; human shape remains mismatched.",
-            "zh": "Pilot 全头裁剪：64.98→17.32 px。CUDA拟合更快，真人形态仍不匹配。"
+            "en": "GNM shape misses anime. HRNet observations: 3.18–6.04 px frontal; 5.33 px over six obliques.",
+            "zh": "GNM真人网格偏离动漫。HRNet关键点：正面3.18–6.04 px；六斜视5.33 px。"
           },
           "link": "researches/Q2/e8/experiment.ipynb"
         }
@@ -1466,12 +1466,12 @@
       "id": "q2-gnm-prior",
       "qid": "Q2/e8",
       "title": {
-        "en": "GNM: correct the internal crop",
-        "zh": "GNM：修正内部裁剪"
+        "en": "Anime-specific observation proposals",
+        "zh": "动漫专用关键点提案"
       },
       "caption": {
-        "en": "Same actual input; full-head ROI improves alignment but the fitted realistic shape still misses the design.",
-        "zh": "同一真实输入：完整头部ROI改善对齐，真人网格仍偏离设计。"
+        "en": "Same actual source: HRNet landmarks improve over GLR. Check semantic visibility before 3D fitting.",
+        "zh": "相同真实参考：HRNet关键点优于GLR；三维拟合前核验语义可见性。"
       }
     },
     {

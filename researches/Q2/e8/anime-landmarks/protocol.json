@@ -1,0 +1,48 @@
+{
+  "scope": "Predeclared one freely available actual near-frontal anime HRNetV2-W18 from official hysts anime-face-detector. Fixed externally supplied prior bbox, no automatic detector, same prior original actual source crops. No training, no posthoc ROI or index changes.",
+  "preDeclaredUTC": "2026-12-28T05:22:26.043492+00:00",
+  "sourceRevision": "98a9fb480fa04bdd96acbe4d98da191a898267f3",
+  "modelRevision": "9b3435248b26aeb82e2a8578fe9d86d5d57158af",
+  "modelLicense": "mit",
+  "officialDiagramSha256": "28fe68e7c8394edd55d972716ff0fbce4ac0dbf14f73f1cd050bcaba4d9570bf",
+  "originalConfigSha256": "fa4452242ce4c8262cb9b58c0bb202db9dec52886794810902bef788c7b109d5",
+  "priorCoordinateAuditSha256": "1aa0fad78c45ed9e3e6d4dc72ad7d67e947f60a8af7f34b7f2bed703c9788e21",
+  "scriptSha256": "61672e712cde21dc8bdd58082593ad078887527fd2b425b81f5a672460fe8d65",
+  "roster": [
+    [
+      "pilot",
+      240
+    ],
+    [
+      "manju",
+      0
+    ],
+    [
+      "willow",
+      0
+    ],
+    [
+      "human",
+      null
+    ]
+  ],
+  "manualSemanticIndexMap": {
+    "Louter": 11,
+    "Linner": 13,
+    "Lupper": 12,
+    "Llower": 15,
+    "Rinner": 17,
+    "Router": 19,
+    "Rupper": 18,
+    "Rlower": 21,
+    "nose": 23,
+    "mouthL": 24,
+    "mouthR": 26,
+    "chin": 2
+  },
+  "semanticMapProvenance": "Pinned official diagram assets/landmarks.jpg visibly shows screen-left ocular contour11-16, right17-22, nose23, mouth corners24/26, chin2. Apex bottom center15/21 on each eye. Manual screen-left/right convention, no nearest output selection. Some original marks may be visible stylized lash tip rather than strict anatomy, disclose.",
+  "bbox": "exact same externally given prior manually registered xyxy from original manual extrema a,b: xmin-.13w,ymin-.45h,xmax+.13w,ymax+.05h. Official HRNet native square aspect +1.25 scale, RGB via official BGR input, 256\u00b2, ImageNet norm, official flip_test=True and DARK heatmap decode. No bbox correction after first output.",
+  "comparison": "All12 same source manual 448-pixel MAE/max/PCK5/PCK10, raw heatmap peaks, in-bounds positive score count. Compare both actual prior GLR full-head and official ROI, note different native crop transforms. Three warm repeats exact output only, 2 CPU threads. Human previous actual sample control separate.",
+  "practicalGate": "All three anime each 12 finite positive/in-bounds, MAE<=15px, max<=30px, \u22659/12 within10px, >=20% improvement vs prior GLR full-head. This is heuristic observation usefulness gate, not art/reconstruction/cross-angle acceptance. Raw heatmap scores reported, no confidence threshold used to discard any primary manual point.",
+  "noExternalRawDataPublished": true
+}
