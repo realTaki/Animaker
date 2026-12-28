@@ -108,6 +108,11 @@ def study(name):
                         now, o, better = s, trial, True
         return o
     front = from_front()
+    # The two capsule sets differ in more than their radii. These keep the first run's axes and change only the radii of the limbs.
+    ours_by_axis = dict(zip(('thigh_l', 'calf_l', 'thigh_r', 'calf_r', 'upperarm_l', 'lowerarm_l', 'upperarm_r', 'lowerarm_r'), (c['r'] for c in ours['avoid'][2:])))
+
+    def thinner(*which):
+        return {'gap': .006, 'avoid': [{**{k: c[k] for k in 'ab'}, 'r': min(c['r'], ours_by_axis.get(c['names'][0], .036)) if c['names'][0].startswith(which) else c['r']} for c in first['avoid']]}
 
     def scan(body):
         """Every bulge up to 30 cm in 13 directions: is there any setting that passes the registered limits, and is it clean?"""
@@ -128,6 +133,9 @@ def study(name):
         'first run: straight, its capsules': make(dense, {**first_grid, **theirs, **flat}),
         'first run, no capsules': make(dense, {**first_grid, **flat}),
         'first run, second-run capsules': make(dense, {**first_grid, **ours, **flat}),
+        'first run, its axes, our limb radii': make(dense, {**first_grid, **thinner('thigh', 'calf', 'upperarm', 'lowerarm'), **flat}),
+        'first run, its axes, our leg radii': make(dense, {**first_grid, **thinner('thigh', 'calf'), **flat}),
+        'first run, its axes, our arm radii': make(dense, {**first_grid, **thinner('upperarm', 'lowerarm'), **flat}),
         'first run, searched bulge': make(dense, {**first_grid, **theirs, **bow}),
         'first run, second-run capsules and bulge': make(dense, {**first_grid, **ours, **bow}),
         'second run: searched bulge, its capsules': make(lines, {**own_grid, **ours, **bow}),
@@ -136,12 +144,20 @@ def study(name):
         'second run, bulge from the front view only': make(lines, {**own_grid, **ours, **front}),
     }
     rows = {}
+    def border_moved(borders, options):
+        """How far `avoid` pushes the two border lines themselves, largest shift in mm."""
+        across, down = options.get('across', 24), options.get('down', 20)
+        with_, without = (make(borders, o)[0][:(across + 1) * (down + 1)].reshape(down + 1, across + 1, 3)[:, [0, -1]] for o in (options, {**options, 'avoid': []}))
+        return round(float(np.linalg.norm(with_ - without, axis=2).max() * 1000), 1)
+    moved = {'first run': border_moved(dense, {**first_grid, **theirs, **flat}), 'second run': border_moved(lines, {**own_grid, **ours, **bow})}
+
     body = [(p[3], p[4]) for p in scene.parts['body']]
     for arm, (v, t) in arms.items():
         e = error(scene, (v, t))
         rows[arm] = {'second_measure_percent': {**{k: round(x, 2) for k, x in e.items()}, 'side_and_back': round((e['side'] + e['back']) / 2, 2), 'mean': round(float(np.mean(list(e.values()))), 2)},
                      'first_measure_px': first_run_pixels(scene, (v, t), seen), 'self_crossings': mesh_report(v, t)['selfCrossings'], 'body_crossings_at_rest': crossed((v, t), body)}
     return {'panel': name, 'scan': scan(body), 'front_only_search': {'bulge': round(front['bulge'], 4), 'outward': np.round(front['outward'], 3).tolist()}, 'second_run_search': found,
+            'borders_moved_by_avoid_mm': moved,
             'capsule_radius_m': {'first': [round(c['r'], 3) for c in theirs['avoid']], 'second': [round(c['r'], 3) for c in ours['avoid']]},
             'limit': {'first_measure_px': round(.005 * seen['figureHeightPx'], 3), 'second_measure_percent': .5}, 'arms': rows}
 

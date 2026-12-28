@@ -443,6 +443,24 @@ def verdict(panels):
     return {'panels': out, 'holds': all(all(o[k].values()) for o in out for k in '23')}
 
 
+def reading():
+    """The sheets with the outline that `drawn` read (red) and the rows that are scored (green), so a wrong reading shows."""
+    tiles = []
+    for name, c in PANELS.items():
+        sheet, masks = np.asarray(Image.open(ROOT / c['sheet']).convert('RGB')), drawn(c)
+        with open(HERE / 'result.json') as f:
+            scored = next(p for p in json.load(f)['panels'] if p['panel'] == name)['rows_compared']
+        for view, _, (x0, y0, x1, y1), side in c['views']:
+            m, cut = masks[view], sheet[y0:y1, x0:x1].copy()
+            rows = np.flatnonzero(m.any(1))
+            for y in rows:
+                x = np.flatnonzero(m[y])[-1 if side == 'right' else 0]
+                height = (rows[-1] + 1 - y - .5) / (rows[-1] + 1 - rows[0])
+                cut[y, max(0, x - 2):x + 3] = (20, 160, 60) if scored[view][0] <= height <= scored[view][1] else (225, 30, 40)
+            tiles.append(Image.fromarray(cut).resize((round(cut.shape[1] * 520 / cut.shape[0]), 520), Image.LANCZOS))
+    return np.hstack([np.asarray(t) for t in tiles])
+
+
 def job(name):
     keep = {}
     return study(name, keep), picture(name, keep)
@@ -458,6 +476,7 @@ if __name__ == '__main__':
     result = {'panels': panels, 'verdict': verdict(panels)}
     args.output.write_text(json.dumps(result, indent=1) + '\n')
     Image.fromarray(np.vstack(strips)).save(HERE / 'comparison.png', optimize=True)
+    Image.fromarray(reading()).save(HERE / 'drawn-outlines.jpg', quality=90)
     for p in panels:
         print({k: v for k, v in p.items() if k != 'arms'})
         for a in p['arms']:

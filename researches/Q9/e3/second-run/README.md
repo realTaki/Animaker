@@ -26,12 +26,13 @@
 | | 3 with folds | 1.1 / 2.5 / 1.3% | **1.61%** | **52, not allowed** | 64 | 2,096 | 49 |
 
 - **Each panel fails for its own reason.** The coat is too narrow from the front and the back. The cape comes close enough to the drawing but runs into the shoulder; the hand-made cape does so too, and worse.
+- **`avoid` also moves the border lines themselves**, by up to 22 mm on the coat here and up to 99 mm with the first run's capsules. A neighbouring panel or trim then no longer meets the sheet. The tool does not report this, so measure it.
 - **It is not only a matter of tuning.** Of 157 settings of bulge and direction, three pass the registered limits on the coat and four on the cape. All seven push the cloth through itself: 318 to 379 crossings on the coat, 8 to 20 on the cape. None gives a clean panel.
 - **What still holds:** fewer numbers to set (59 against 227, 47 against 81; body capsules not counted), closed solids, and no body crossing on the coat, as long as the capsules fit the body.
 - **More borders fix the outline, not the cloth.** Two sheets side by side bring the mean to 1.3% and 1.1%, but cross the body (216 and 204) and each other.
 - **Motion.** When the leg under the panel swings back it goes through the cloth in every arm, hand-made too (394 to 543 on the coat, 764 to 1,302 on the cape).
 
-**Practical rule.** Do not use one two-border sheet for a panel that wraps half the body. Give such a panel at least one more line down its middle, then weld and clear the seams by hand. Narrow, nearly flat panels are still untested in both runs.
+**Practical rule.** For a panel that wraps half the body, support the inside of the surface with extra lines or a curved section, and check seams and contacts as a separate step. One more line improves the outline here, but not the contacts, so it is a direction to try and not a tested recipe. Narrow, nearly flat panels are untested in both runs.
 
 ## Why the two runs disagreed
 
@@ -41,7 +42,7 @@
 |---|---|---|---|
 | **Reading the drawing** | edges picked by eye, refined in the picture | automatic mask | **The main cause.** Our mask lost the white front of Pilot's coat on grey paper and Willow's pale hair on cream paper. The coat was compared with the wrong, inner edge, about 4% of figure height too narrow, and Willow's scale was 9% off. Corrected, our own test fails too |
 | **Bulge** | none, straight between the borders | searched against the drawing | Large on the cape: 26.6 to 18.6 px in the first run's measure, which brings it inside that run's limit of 19.4. Almost none on the coat: 10.0 to 9.8 px, limit 8.4 |
-| **Body capsules** | radius from every nearby point, clothes and hands included (arms 13 to 15 cm, shins 17 cm) | measured on limbs and trunk (arms 3 to 4 cm, shins 6 to 9 cm) | Nearly all of the first run's self crossings: with our capsules the same sheets have 0 and 36 instead of 4,829 and 2,374. Without any capsules they have none, but cut the body |
+| **Body capsules** | radius from every nearby point, clothes and hands included (arms 13 to 15 cm, shins 17 cm) | measured on limbs and trunk (arms 3 to 4 cm, shins 6 to 9 cm) | Nearly all of the first run's self crossings, and it is the **arm** capsules: with the first run's own axes and only the arm radii made smaller, the same sheets have 0 and 86 instead of 4,829 and 2,374. Smaller legs alone change nothing (4,829 and 2,338). Without any capsules there are none, but the cloth cuts the body |
 | **Border lines** | inner face, every row | outer face, thinned to 3 mm | Small: 11.5 against 11.0 px, and 18.7 against 18.1 px |
 | **What is measured** | the panel alone, 7 or 8 rows per view | the whole figure's edge, 200 rows | Same order of the arms once the drawing is read correctly |
 | **Pass mark** | side and back only, no self crossing | mean of three views, self crossings only reported | The first run's mark is the stricter and better one. By side and back alone our coat would have failed even with the wrong reading (2.9 against 2.0%, limit 2.5) |
@@ -50,8 +51,10 @@ Choosing the bulge from the front picture alone gives nearly the same panels (11
 
 ## Corrections
 
-- **Outline reader (this page's earlier verdict).** Found when the first run on main contradicted us. The mask now takes the paper's colour and grain from the edge of each picture, and we checked it by eye against both sheets. The old numbers were 2.00 and 2.10% (coat) and 2.97 and 2.04% (cape). The registered limits, arms and search are unchanged.
+- **Outline reader (this page's earlier verdict).** Found when the first run on main contradicted us. The mask now takes the paper's colour and grain from the edge of each picture, and we checked it by eye against both sheets; a second reviewer (Dot) ran it separately and agreed. The picture below shows what it reads, with the scored rows in green. The old numbers were 2.00 and 2.10% (coat) and 2.97 and 2.04% (cape). The registered limits, arms and search are unchanged.
 - **After our first run:** the reader took Pilot's first two grid rows in the wrong order (a bug, fixed); the arm capsules were added; the step is shown with either leg behind. The arm capsules do not decide the corrected verdict: without them the coat fails the outline just the same, and the cape crosses the body 244 times instead of 52.
+
+![What the reader takes as the outline: red, and green where it is scored](drawn-outlines.jpg)
 
 **Limits.** Two panels, two uncalibrated AI sheets; only the skirt part between hands and hem is scored. The registered search for the bulge can stop early, which is why the 157 settings were tried as well.
 
