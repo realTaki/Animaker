@@ -2,6 +2,8 @@
 
 **Status:** completed on two panels. The claim **holds with one correction made after the first run**: the arms must be in the `avoid` list. As we first set it up, without them, the coat panel cut into the upper arm and failed.
 
+**Also open.** Main registered a further role study of this question on 2026-12-28 (active; actual role study assigned, protocol/source being frozen; no measured result yet). It is separate from the run below.
+
 **Claim to test.** [`edgeSheet`](../../../base/garments/edge-sheet.mjs) builds a usable loose panel from its two border lines. So far one sample panel was checked: closed, 6 mm clear of the body at rest.
 
 **Inputs.** One Pilot coat panel and one Willow skirt or cape panel, with the existing hand-made versions in `tasks/pilot/cloth/` and `tasks/willow/cloth/` as reference builds and the registered body sheets as drawings.

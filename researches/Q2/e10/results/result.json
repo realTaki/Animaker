@@ -1,0 +1,2623 @@
+{
+  "scope": "Real HJT open front face single-valued loft; exact existing generated normals and oracle masks/camera; no hidden mesh or real production topology",
+  "config_sha256": "2d0c7e8938735f37bc7aaca85577d556a2d4ee84d2d7d49650d55d577982fee4",
+  "fit_freeze_sha256": "a5f87ea9a5ec4facbdc912287940de103fd4476fad1e54ce4e276074387bfc2e",
+  "oracle_input_receipts": {
+    "observation_manifest_sha256": "9733c1253333aff658cd32ffa4f72dd757cc47df3e8c351ab7e4e1c61c10c76d",
+    "oracle_freeze_sha256": "4026bb2e4618c8d6ab43425912eaf47ea7bda78be328717bcc1b91ed90c28a2e",
+    "front_freeze_sha256": "05b2b2533a1a188a614f1e21e8f85486b23655e1728382734a26213dbd432108",
+    "multi_freeze_sha256": "e30ba681747b40c4d8d5603cc29df42d3119fae727136a04444160f7ba03d84a"
+  },
+  "observed_common_pixels": 17353,
+  "observed_local_pixels": 4665,
+  "observed_mesh_common_pixels": 16433,
+  "observed": {
+    "A-hull-front": {
+      "n": 17353,
+      "mae_mm": 16.630587163790054,
+      "p95_mm": 56.861409638076985,
+      "local_high_error": {
+        "n": 4665,
+        "mae_mm": 2.1329867533994946,
+        "p95_mm": 5.2988604562497
+      },
+      "semantic_boundary_step": {
+        "edges": 1076,
+        "mae_mm": 7.446835517883301
+      },
+      "forehead_roughness": {
+        "edges": 10204,
+        "rms_mm": 1.1214450597763062
+      },
+      "part_errors": {
+        "1": {
+          "n": 8008,
+          "mae_mm": 13.256888548389648,
+          "p95_mm": 31.994599290192124
+        },
+        "2": {
+          "n": 6214,
+          "mae_mm": 15.835995471454488,
+          "p95_mm": 37.60201558470726
+        },
+        "3": {
+          "n": 126,
+          "mae_mm": 11.016237534700878,
+          "p95_mm": 22.64566160738468
+        },
+        "4": {
+          "n": 176,
+          "mae_mm": 15.792524653740905,
+          "p95_mm": 20.986102521419525
+        },
+        "5": {
+          "n": 480,
+          "mae_mm": 18.091088797276218,
+          "p95_mm": 27.637251466512677
+        },
+        "6": {
+          "n": 2349,
+          "mae_mm": 30.299398385271616,
+          "p95_mm": 63.92301839659922
+        }
+      },
+      "mesh_stats": {
+        "vertices": 1923,
+        "triangles": 3648,
+        "boundary_edges": 196,
+        "nonmanifold_edges": 0,
+        "degenerate": 0,
+        "min_2area_m2": 1.6895314328347483e-05,
+        "adjacent_dihedral_mean_deg": 7.155845935130212,
+        "adjacent_dihedral_p95_deg": 39.76216782992143,
+        "adjacent_dihedral_gt30": 362
+      },
+      "mesh_front_coverage": {
+        "pred_pixels": 16435,
+        "truth_pixels": 17353,
+        "overlap_pixels": 16433,
+        "true_coverage": 0.9469832305653201,
+        "overdraw": 0.00012169151201703681,
+        "iou": 0.9468740996830884,
+        "own_intersection_error": {
+          "n": 16433,
+          "mae_mm": 15.90864587794651,
+          "p95_mm": 45.80134898424147
+        }
+      },
+      "mesh_front_common_error": {
+        "n": 16433,
+        "mae_mm": 15.90864587794651,
+        "p95_mm": 45.80134898424147
+      }
+    },
+    "E-absolute-normal": {
+      "n": 17353,
+      "mae_mm": 12.336558188796312,
+      "p95_mm": 46.75509855151176,
+      "local_high_error": {
+        "n": 4665,
+        "mae_mm": 0.8102816988299806,
+        "p95_mm": 2.2759896045791184
+      },
+      "semantic_boundary_step": {
+        "edges": 1076,
+        "mae_mm": 13.344337463378906
+      },
+      "forehead_roughness": {
+        "edges": 10204,
+        "rms_mm": 4.048008441925049
+      },
+      "part_errors": {
+        "1": {
+          "n": 8008,
+          "mae_mm": 13.336641627406776,
+          "p95_mm": 34.521807543933384
+        },
+        "2": {
+          "n": 6214,
+          "mae_mm": 7.917667085339028,
+          "p95_mm": 16.891326010227203
+        },
+        "3": {
+          "n": 126,
+          "mae_mm": 4.171125236011687,
+          "p95_mm": 12.7677321434021
+        },
+        "4": {
+          "n": 176,
+          "mae_mm": 9.89498422396454,
+          "p95_mm": 11.509662494063377
+        },
+        "5": {
+          "n": 480,
+          "mae_mm": 7.360194219897191,
+          "p95_mm": 10.370712354779243
+        },
+        "6": {
+          "n": 2349,
+          "mae_mm": 22.254624351173412,
+          "p95_mm": 59.93080213665962
+        }
+      },
+      "mesh_stats": {
+        "vertices": 1923,
+        "triangles": 3648,
+        "boundary_edges": 196,
+        "nonmanifold_edges": 0,
+        "degenerate": 0,
+        "min_2area_m2": 1.6896243099179854e-05,
+        "adjacent_dihedral_mean_deg": 12.016749540446684,
+        "adjacent_dihedral_p95_deg": 66.04492126610565,
+        "adjacent_dihedral_gt30": 649
+      },
+      "mesh_front_coverage": {
+        "pred_pixels": 16435,
+        "truth_pixels": 17353,
+        "overlap_pixels": 16433,
+        "true_coverage": 0.9469832305653201,
+        "overdraw": 0.00012169151201703681,
+        "iou": 0.9468740996830884,
+        "own_intersection_error": {
+          "n": 16433,
+          "mae_mm": 11.48645455723062,
+          "p95_mm": 36.50983199477195
+        }
+      },
+      "mesh_front_common_error": {
+        "n": 16433,
+        "mae_mm": 11.48645455723062,
+        "p95_mm": 36.50983199477195
+      }
+    },
+    "B-contour-ellipse": {
+      "n": 17353,
+      "mae_mm": 7.909620632210689,
+      "p95_mm": 41.132204234599854,
+      "local_high_error": {
+        "n": 4665,
+        "mae_mm": 1.5182961971651243,
+        "p95_mm": 4.547178569878758
+      },
+      "semantic_boundary_step": {
+        "edges": 1076,
+        "mae_mm": 7.076308727264404
+      },
+      "forehead_roughness": {
+        "edges": 10204,
+        "rms_mm": 0.2023410201072693
+      },
+      "part_errors": {
+        "1": {
+          "n": 8008,
+          "mae_mm": 7.097572242410469,
+          "p95_mm": 18.56927182525396
+        },
+        "2": {
+          "n": 6214,
+          "mae_mm": 3.1551320931901494,
+          "p95_mm": 9.681414440274237
+        },
+        "3": {
+          "n": 126,
+          "mae_mm": 0.872396110069184,
+          "p95_mm": 1.5351828187704086
+        },
+        "4": {
+          "n": 176,
+          "mae_mm": 5.306419577788223,
+          "p95_mm": 7.2310734540224075
+        },
+        "5": {
+          "n": 480,
+          "mae_mm": 6.562875242282947,
+          "p95_mm": 9.471510723233223
+        },
+        "6": {
+          "n": 2349,
+          "mae_mm": 24.10313563839515,
+          "p95_mm": 54.48817005380988
+        }
+      },
+      "mesh_stats": {
+        "vertices": 1923,
+        "triangles": 3648,
+        "boundary_edges": 196,
+        "nonmanifold_edges": 0,
+        "degenerate": 0,
+        "min_2area_m2": 1.6896644777700624e-05,
+        "adjacent_dihedral_mean_deg": 4.688598910638656,
+        "adjacent_dihedral_p95_deg": 17.528648129705267,
+        "adjacent_dihedral_gt30": 26
+      },
+      "mesh_front_coverage": {
+        "pred_pixels": 16435,
+        "truth_pixels": 17353,
+        "overlap_pixels": 16433,
+        "true_coverage": 0.9469832305653201,
+        "overdraw": 0.00012169151201703681,
+        "iou": 0.9468740996830884,
+        "own_intersection_error": {
+          "n": 16433,
+          "mae_mm": 7.286626218996719,
+          "p95_mm": 33.83499234914773
+        }
+      },
+      "mesh_front_common_error": {
+        "n": 16433,
+        "mae_mm": 7.286626218996719,
+        "p95_mm": 33.83499234914773
+      }
+    },
+    "C-front-high": {
+      "n": 17353,
+      "mae_mm": 7.915062330317551,
+      "p95_mm": 40.99553748965228,
+      "local_high_error": {
+        "n": 4665,
+        "mae_mm": 1.4080910426818205,
+        "p95_mm": 3.8935635607201986
+      },
+      "semantic_boundary_step": {
+        "edges": 1076,
+        "mae_mm": 7.275531768798828
+      },
+      "forehead_roughness": {
+        "edges": 10204,
+        "rms_mm": 0.2023410201072693
+      },
+      "part_errors": {
+        "1": {
+          "n": 8008,
+          "mae_mm": 7.136897218568213,
+          "p95_mm": 18.56892108917236
+        },
+        "2": {
+          "n": 6214,
+          "mae_mm": 3.1196501778662302,
+          "p95_mm": 9.320444241166113
+        },
+        "3": {
+          "n": 126,
+          "mae_mm": 0.872396110069184,
+          "p95_mm": 1.5351828187704086
+        },
+        "4": {
+          "n": 176,
+          "mae_mm": 5.306419577788223,
+          "p95_mm": 7.2310734540224075
+        },
+        "5": {
+          "n": 480,
+          "mae_mm": 6.562875242282947,
+          "p95_mm": 9.471510723233223
+        },
+        "6": {
+          "n": 2349,
+          "mae_mm": 24.10313563839515,
+          "p95_mm": 54.48817005380988
+        }
+      },
+      "mesh_stats": {
+        "vertices": 1923,
+        "triangles": 3648,
+        "boundary_edges": 196,
+        "nonmanifold_edges": 0,
+        "degenerate": 0,
+        "min_2area_m2": 1.6896644777700624e-05,
+        "adjacent_dihedral_mean_deg": 5.667222733686629,
+        "adjacent_dihedral_p95_deg": 19.727219668462947,
+        "adjacent_dihedral_gt30": 44
+      },
+      "mesh_front_coverage": {
+        "pred_pixels": 16435,
+        "truth_pixels": 17353,
+        "overlap_pixels": 16433,
+        "true_coverage": 0.9469832305653201,
+        "overdraw": 0.00012169151201703681,
+        "iou": 0.9468740996830884,
+        "own_intersection_error": {
+          "n": 16433,
+          "mae_mm": 7.290844255503622,
+          "p95_mm": 33.65978077054024
+        }
+      },
+      "mesh_front_common_error": {
+        "n": 16433,
+        "mae_mm": 7.290844255503622,
+        "p95_mm": 33.65978077054024
+      }
+    },
+    "D-multiview-high": {
+      "n": 17353,
+      "mae_mm": 7.932121523221368,
+      "p95_mm": 40.99553748965228,
+      "local_high_error": {
+        "n": 4665,
+        "mae_mm": 1.4312840445356283,
+        "p95_mm": 4.212121255361176
+      },
+      "semantic_boundary_step": {
+        "edges": 1076,
+        "mae_mm": 7.177827835083008
+      },
+      "forehead_roughness": {
+        "edges": 10204,
+        "rms_mm": 0.2023410201072693
+      },
+      "part_errors": {
+        "1": {
+          "n": 8008,
+          "mae_mm": 7.131417819881346,
+          "p95_mm": 18.56892108917236
+        },
+        "2": {
+          "n": 6214,
+          "mae_mm": 3.1743504030262497,
+          "p95_mm": 9.554417803883537
+        },
+        "3": {
+          "n": 126,
+          "mae_mm": 0.872396110069184,
+          "p95_mm": 1.5351828187704086
+        },
+        "4": {
+          "n": 176,
+          "mae_mm": 5.306419577788223,
+          "p95_mm": 7.2310734540224075
+        },
+        "5": {
+          "n": 480,
+          "mae_mm": 6.562875242282947,
+          "p95_mm": 9.471510723233223
+        },
+        "6": {
+          "n": 2349,
+          "mae_mm": 24.10313563839515,
+          "p95_mm": 54.48817005380988
+        }
+      },
+      "mesh_stats": {
+        "vertices": 1923,
+        "triangles": 3648,
+        "boundary_edges": 196,
+        "nonmanifold_edges": 0,
+        "degenerate": 0,
+        "min_2area_m2": 1.689597657239883e-05,
+        "adjacent_dihedral_mean_deg": 5.289162442761651,
+        "adjacent_dihedral_p95_deg": 18.583371260922597,
+        "adjacent_dihedral_gt30": 35
+      },
+      "mesh_front_coverage": {
+        "pred_pixels": 16435,
+        "truth_pixels": 17353,
+        "overlap_pixels": 16433,
+        "true_coverage": 0.9469832305653201,
+        "overdraw": 0.00012169151201703681,
+        "iou": 0.9468740996830884,
+        "own_intersection_error": {
+          "n": 16433,
+          "mae_mm": 7.308147518248984,
+          "p95_mm": 33.65978077054024
+        }
+      },
+      "mesh_front_common_error": {
+        "n": 16433,
+        "mae_mm": 7.308147518248984,
+        "p95_mm": 33.65978077054024
+      }
+    },
+    "H-multiview-low-high": {
+      "n": 17353,
+      "mae_mm": 7.723042119946785,
+      "p95_mm": 41.145016252994346,
+      "local_high_error": {
+        "n": 4665,
+        "mae_mm": 1.3540035178716783,
+        "p95_mm": 4.263184584554968
+      },
+      "semantic_boundary_step": {
+        "edges": 1076,
+        "mae_mm": 7.179290771484375
+      },
+      "forehead_roughness": {
+        "edges": 10204,
+        "rms_mm": 0.2023410201072693
+      },
+      "part_errors": {
+        "1": {
+          "n": 8008,
+          "mae_mm": 6.943833282672461,
+          "p95_mm": 18.53762865066528
+        },
+        "2": {
+          "n": 6214,
+          "mae_mm": 2.8322232850579385,
+          "p95_mm": 8.957418426871287
+        },
+        "3": {
+          "n": 126,
+          "mae_mm": 0.872396110069184,
+          "p95_mm": 1.5351828187704086
+        },
+        "4": {
+          "n": 176,
+          "mae_mm": 5.306419577788223,
+          "p95_mm": 7.2310734540224075
+        },
+        "5": {
+          "n": 480,
+          "mae_mm": 6.562875242282947,
+          "p95_mm": 9.471510723233223
+        },
+        "6": {
+          "n": 2349,
+          "mae_mm": 24.10313563839515,
+          "p95_mm": 54.48817005380988
+        }
+      },
+      "mesh_stats": {
+        "vertices": 1923,
+        "triangles": 3648,
+        "boundary_edges": 196,
+        "nonmanifold_edges": 0,
+        "degenerate": 0,
+        "min_2area_m2": 1.6896644777700624e-05,
+        "adjacent_dihedral_mean_deg": 5.464415469592169,
+        "adjacent_dihedral_p95_deg": 18.716709952742313,
+        "adjacent_dihedral_gt30": 35
+      },
+      "mesh_front_coverage": {
+        "pred_pixels": 16435,
+        "truth_pixels": 17353,
+        "overlap_pixels": 16433,
+        "true_coverage": 0.9469832305653201,
+        "overdraw": 0.00012169151201703681,
+        "iou": 0.9468740996830884,
+        "own_intersection_error": {
+          "n": 16433,
+          "mae_mm": 7.091301611043818,
+          "p95_mm": 33.65978077054024
+        }
+      },
+      "mesh_front_common_error": {
+        "n": 16433,
+        "mae_mm": 7.091301611043818,
+        "p95_mm": 33.65978077054024
+      }
+    }
+  },
+  "held": [
+    {
+      "camera": {
+        "yaw_deg": 22.5,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.9238795325112867,
+            0.3826834323650898,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.3826834323650898,
+            -0.9238795325112867,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 17299,
+      "mesh_common_pixels": 14182,
+      "point_common_pixels": 9813,
+      "arms": {
+        "A-hull-front": {
+          "n": 14182,
+          "mae_mm": 14.803611070208987,
+          "p95_mm": 39.65790960937738,
+          "pred_pixels": 15180,
+          "truth_pixels": 17299,
+          "overlap_pixels": 14361,
+          "true_coverage": 0.8301635932712873,
+          "overdraw": 0.053952569169960475,
+          "iou": 0.7926371564190308,
+          "own_intersection_error": {
+            "n": 14361,
+            "mae_mm": 14.729392728838652,
+            "p95_mm": 39.629824459552765
+          },
+          "point_splat_sensitivity": {
+            "n": 9813,
+            "mae_mm": 16.503297029442543,
+            "p95_mm": 41.072411835193634,
+            "pred_pixels": 13405,
+            "truth_pixels": 17299,
+            "overlap_pixels": 12363,
+            "true_coverage": 0.71466558760622,
+            "overdraw": 0.07773218948153673,
+            "iou": 0.6740635734147539,
+            "own_intersection_error": {
+              "n": 12363,
+              "mae_mm": 15.14257292019814,
+              "p95_mm": 40.85441417992115
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 14182,
+          "mae_mm": 10.242626979913796,
+          "p95_mm": 28.312298655509945,
+          "pred_pixels": 15364,
+          "truth_pixels": 17299,
+          "overlap_pixels": 14707,
+          "true_coverage": 0.8501647494074802,
+          "overdraw": 0.042762301483988546,
+          "iou": 0.8190576965916685,
+          "own_intersection_error": {
+            "n": 14707,
+            "mae_mm": 10.200762500985634,
+            "p95_mm": 28.57226915657519
+          },
+          "point_splat_sensitivity": {
+            "n": 9813,
+            "mae_mm": 11.652224596144121,
+            "p95_mm": 30.50475865602493,
+            "pred_pixels": 14405,
+            "truth_pixels": 17299,
+            "overlap_pixels": 13711,
+            "true_coverage": 0.792589167003873,
+            "overdraw": 0.04817771607080875,
+            "iou": 0.7620185627744123,
+            "own_intersection_error": {
+              "n": 13711,
+              "mae_mm": 10.817558766951242,
+              "p95_mm": 29.97128665447235
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 14182,
+          "mae_mm": 5.459662239050051,
+          "p95_mm": 18.04122887551784,
+          "pred_pixels": 15304,
+          "truth_pixels": 17299,
+          "overlap_pixels": 14954,
+          "true_coverage": 0.8644430313890976,
+          "overdraw": 0.02286983795086252,
+          "iou": 0.8473001303189982,
+          "own_intersection_error": {
+            "n": 14954,
+            "mae_mm": 5.82220218985375,
+            "p95_mm": 19.42397598177193
+          },
+          "point_splat_sensitivity": {
+            "n": 9813,
+            "mae_mm": 5.717031896102201,
+            "p95_mm": 18.011213839054104,
+            "pred_pixels": 14331,
+            "truth_pixels": 17299,
+            "overlap_pixels": 13878,
+            "true_coverage": 0.8022429042141164,
+            "overdraw": 0.031609796943688505,
+            "iou": 0.7817710680486706,
+            "own_intersection_error": {
+              "n": 13878,
+              "mae_mm": 5.793209687774051,
+              "p95_mm": 18.852077051997178
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 14182,
+          "mae_mm": 5.486307832866985,
+          "p95_mm": 18.037612363696095,
+          "pred_pixels": 15305,
+          "truth_pixels": 17299,
+          "overlap_pixels": 14959,
+          "true_coverage": 0.8647320654373085,
+          "overdraw": 0.022606991179353154,
+          "iou": 0.8477755738169453,
+          "own_intersection_error": {
+            "n": 14959,
+            "mae_mm": 5.847474098402552,
+            "p95_mm": 19.43049468100071
+          },
+          "point_splat_sensitivity": {
+            "n": 9813,
+            "mae_mm": 5.770811930482545,
+            "p95_mm": 18.01638007164001,
+            "pred_pixels": 14308,
+            "truth_pixels": 17299,
+            "overlap_pixels": 13855,
+            "true_coverage": 0.8009133475923463,
+            "overdraw": 0.03166060944925916,
+            "iou": 0.7804754393871113,
+            "own_intersection_error": {
+              "n": 13855,
+              "mae_mm": 5.832128983511257,
+              "p95_mm": 18.854326754808415
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 14182,
+          "mae_mm": 5.488697422193942,
+          "p95_mm": 18.03374402225017,
+          "pred_pixels": 15305,
+          "truth_pixels": 17299,
+          "overlap_pixels": 14958,
+          "true_coverage": 0.8646742586276663,
+          "overdraw": 0.02267232930414897,
+          "iou": 0.8476708602516151,
+          "own_intersection_error": {
+            "n": 14958,
+            "mae_mm": 5.850699336438233,
+            "p95_mm": 19.43162903189659
+          },
+          "point_splat_sensitivity": {
+            "n": 9813,
+            "mae_mm": 5.762184472483353,
+            "p95_mm": 18.01638007164001,
+            "pred_pixels": 14320,
+            "truth_pixels": 17299,
+            "overlap_pixels": 13866,
+            "true_coverage": 0.8015492224984103,
+            "overdraw": 0.03170391061452514,
+            "iou": 0.7810510899566271,
+            "own_intersection_error": {
+              "n": 13866,
+              "mae_mm": 5.831108330341278,
+              "p95_mm": 18.86107586324215
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 14182,
+          "mae_mm": 5.250742162873714,
+          "p95_mm": 17.993848770856857,
+          "pred_pixels": 15312,
+          "truth_pixels": 17299,
+          "overlap_pixels": 14963,
+          "true_coverage": 0.8649632926758772,
+          "overdraw": 0.022792580982236153,
+          "iou": 0.8478581142339076,
+          "own_intersection_error": {
+            "n": 14963,
+            "mae_mm": 5.624176212077637,
+            "p95_mm": 19.411575421690934
+          },
+          "point_splat_sensitivity": {
+            "n": 9813,
+            "mae_mm": 5.500947452780183,
+            "p95_mm": 17.997786402702328,
+            "pred_pixels": 14327,
+            "truth_pixels": 17299,
+            "overlap_pixels": 13872,
+            "true_coverage": 0.8018960633562634,
+            "overdraw": 0.031758218747818805,
+            "iou": 0.7813450490030416,
+            "own_intersection_error": {
+              "n": 13872,
+              "mae_mm": 5.58550781575746,
+              "p95_mm": 18.84859390556812
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": -22.5,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.9238795325112867,
+            -0.3826834323650898,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            -0.3826834323650898,
+            -0.9238795325112867,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 17286,
+      "mesh_common_pixels": 14163,
+      "point_common_pixels": 9885,
+      "arms": {
+        "A-hull-front": {
+          "n": 14163,
+          "mae_mm": 14.78027821529528,
+          "p95_mm": 39.71158117055893,
+          "pred_pixels": 15182,
+          "truth_pixels": 17286,
+          "overlap_pixels": 14331,
+          "true_coverage": 0.8290524123568206,
+          "overdraw": 0.05605322091950995,
+          "iou": 0.7901527264707504,
+          "own_intersection_error": {
+            "n": 14331,
+            "mae_mm": 14.731196471438691,
+            "p95_mm": 39.65054452419281
+          },
+          "point_splat_sensitivity": {
+            "n": 9885,
+            "mae_mm": 16.557024277301036,
+            "p95_mm": 41.23841077089305,
+            "pred_pixels": 13409,
+            "truth_pixels": 17286,
+            "overlap_pixels": 12337,
+            "true_coverage": 0.7136989471248409,
+            "overdraw": 0.07994630472070997,
+            "iou": 0.672023096197843,
+            "own_intersection_error": {
+              "n": 12337,
+              "mae_mm": 15.11914704232859,
+              "p95_mm": 40.51598235964774
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 14163,
+          "mae_mm": 10.460045005317218,
+          "p95_mm": 26.471818983554837,
+          "pred_pixels": 15407,
+          "truth_pixels": 17286,
+          "overlap_pixels": 14772,
+          "true_coverage": 0.8545643873654981,
+          "overdraw": 0.04121503212825339,
+          "iou": 0.8242843591317449,
+          "own_intersection_error": {
+            "n": 14772,
+            "mae_mm": 10.43770354690465,
+            "p95_mm": 27.192075550556115
+          },
+          "point_splat_sensitivity": {
+            "n": 9885,
+            "mae_mm": 11.072935444148815,
+            "p95_mm": 28.317746520042405,
+            "pred_pixels": 14664,
+            "truth_pixels": 17286,
+            "overlap_pixels": 13844,
+            "true_coverage": 0.8008793243086891,
+            "overdraw": 0.05591925804691762,
+            "iou": 0.764608417099304,
+            "own_intersection_error": {
+              "n": 13844,
+              "mae_mm": 10.739457050894194,
+              "p95_mm": 28.554518520832037
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 14163,
+          "mae_mm": 5.447160394326765,
+          "p95_mm": 17.92067065834999,
+          "pred_pixels": 15222,
+          "truth_pixels": 17286,
+          "overlap_pixels": 14873,
+          "true_coverage": 0.8604072659956034,
+          "overdraw": 0.022927342004992773,
+          "iou": 0.8433796427558832,
+          "own_intersection_error": {
+            "n": 14873,
+            "mae_mm": 5.778542656208129,
+            "p95_mm": 19.201384484767914
+          },
+          "point_splat_sensitivity": {
+            "n": 9885,
+            "mae_mm": 5.66218589572919,
+            "p95_mm": 17.68869906663893,
+            "pred_pixels": 14327,
+            "truth_pixels": 17286,
+            "overlap_pixels": 13873,
+            "true_coverage": 0.8025569825292144,
+            "overdraw": 0.031688420464856565,
+            "iou": 0.7820180383314543,
+            "own_intersection_error": {
+              "n": 13873,
+              "mae_mm": 5.796036753830479,
+              "p95_mm": 18.79396140575409
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 14163,
+          "mae_mm": 5.4769709421806905,
+          "p95_mm": 17.913094907999035,
+          "pred_pixels": 15220,
+          "truth_pixels": 17286,
+          "overlap_pixels": 14874,
+          "true_coverage": 0.8604651162790697,
+          "overdraw": 0.022733245729303547,
+          "iou": 0.8435798548094374,
+          "own_intersection_error": {
+            "n": 14874,
+            "mae_mm": 5.807839915805923,
+            "p95_mm": 19.192296639084798
+          },
+          "point_splat_sensitivity": {
+            "n": 9885,
+            "mae_mm": 5.719803722780697,
+            "p95_mm": 17.60308593511581,
+            "pred_pixels": 14306,
+            "truth_pixels": 17286,
+            "overlap_pixels": 13852,
+            "true_coverage": 0.8013421265764202,
+            "overdraw": 0.031734936390325735,
+            "iou": 0.7808342728297633,
+            "own_intersection_error": {
+              "n": 13852,
+              "mae_mm": 5.841454495170936,
+              "p95_mm": 18.79406832158565
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 14163,
+          "mae_mm": 5.478606527953449,
+          "p95_mm": 17.915639281272888,
+          "pred_pixels": 15222,
+          "truth_pixels": 17286,
+          "overlap_pixels": 14876,
+          "true_coverage": 0.8605808168460025,
+          "overdraw": 0.022730258835895415,
+          "iou": 0.8436932849364791,
+          "own_intersection_error": {
+            "n": 14876,
+            "mae_mm": 5.809153416875798,
+            "p95_mm": 19.191158935427666
+          },
+          "point_splat_sensitivity": {
+            "n": 9885,
+            "mae_mm": 5.706593486869997,
+            "p95_mm": 17.60308593511581,
+            "pred_pixels": 14314,
+            "truth_pixels": 17286,
+            "overlap_pixels": 13859,
+            "true_coverage": 0.801747078560685,
+            "overdraw": 0.03178706161799637,
+            "iou": 0.7811848261090131,
+            "own_intersection_error": {
+              "n": 13859,
+              "mae_mm": 5.8316850528040085,
+              "p95_mm": 18.79331991076469
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 14163,
+          "mae_mm": 5.240342674522036,
+          "p95_mm": 17.913094907999035,
+          "pred_pixels": 15213,
+          "truth_pixels": 17286,
+          "overlap_pixels": 14872,
+          "true_coverage": 0.860349415712137,
+          "overdraw": 0.022415039768618944,
+          "iou": 0.8437056787882227,
+          "own_intersection_error": {
+            "n": 14872,
+            "mae_mm": 5.580413560284704,
+            "p95_mm": 19.178672507405263
+          },
+          "point_splat_sensitivity": {
+            "n": 9885,
+            "mae_mm": 5.4348158809560365,
+            "p95_mm": 17.600202560424805,
+            "pred_pixels": 14328,
+            "truth_pixels": 17286,
+            "overlap_pixels": 13872,
+            "true_coverage": 0.802499132245748,
+            "overdraw": 0.031825795644891124,
+            "iou": 0.7818735204599256,
+            "own_intersection_error": {
+              "n": 13872,
+              "mae_mm": 5.585518107956169,
+              "p95_mm": 18.778902664780606
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": 67.5,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.38268343236508984,
+            0.9238795325112867,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            0.9238795325112867,
+            -0.38268343236508984,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 14854,
+      "mesh_common_pixels": 6933,
+      "point_common_pixels": 3978,
+      "arms": {
+        "A-hull-front": {
+          "n": 6933,
+          "mae_mm": 8.791116280217258,
+          "p95_mm": 25.409794598817825,
+          "pred_pixels": 10663,
+          "truth_pixels": 14854,
+          "overlap_pixels": 7761,
+          "true_coverage": 0.5224855257843005,
+          "overdraw": 0.2721560536434399,
+          "iou": 0.4370916873169633,
+          "own_intersection_error": {
+            "n": 7761,
+            "mae_mm": 10.142123406413486,
+            "p95_mm": 28.548713773489
+          },
+          "point_splat_sensitivity": {
+            "n": 3978,
+            "mae_mm": 13.688613909150133,
+            "p95_mm": 55.25188576430042,
+            "pred_pixels": 9837,
+            "truth_pixels": 14854,
+            "overlap_pixels": 6753,
+            "true_coverage": 0.4546250168304834,
+            "overdraw": 0.31351021652942973,
+            "iou": 0.3764633738432378,
+            "own_intersection_error": {
+              "n": 6753,
+              "mae_mm": 13.572012067813054,
+              "p95_mm": 50.99413916468597
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 6933,
+          "mae_mm": 12.92059884840409,
+          "p95_mm": 47.73561027250252,
+          "pred_pixels": 8595,
+          "truth_pixels": 14854,
+          "overlap_pixels": 8154,
+          "true_coverage": 0.5489430456442709,
+          "overdraw": 0.05130890052356021,
+          "iou": 0.5331153971886238,
+          "own_intersection_error": {
+            "n": 8154,
+            "mae_mm": 11.936719237614481,
+            "p95_mm": 46.46993394708258
+          },
+          "point_splat_sensitivity": {
+            "n": 3978,
+            "mae_mm": 17.62510788252533,
+            "p95_mm": 64.96527756098654,
+            "pred_pixels": 7056,
+            "truth_pixels": 14854,
+            "overlap_pixels": 6735,
+            "true_coverage": 0.45341322202773665,
+            "overdraw": 0.04549319727891157,
+            "iou": 0.4438220757825371,
+            "own_intersection_error": {
+              "n": 6735,
+              "mae_mm": 13.290490888146387,
+              "p95_mm": 53.09677342447682
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 6933,
+          "mae_mm": 4.896404824788111,
+          "p95_mm": 17.378581315278996,
+          "pred_pixels": 9196,
+          "truth_pixels": 14854,
+          "overlap_pixels": 8895,
+          "true_coverage": 0.5988285983573448,
+          "overdraw": 0.03273162244454111,
+          "iou": 0.5869350049488617,
+          "own_intersection_error": {
+            "n": 8895,
+            "mae_mm": 6.137812092411842,
+            "p95_mm": 21.850601211190217
+          },
+          "point_splat_sensitivity": {
+            "n": 3978,
+            "mae_mm": 6.014157238171296,
+            "p95_mm": 19.967545662075263,
+            "pred_pixels": 7706,
+            "truth_pixels": 14854,
+            "overlap_pixels": 7389,
+            "true_coverage": 0.4974417665275347,
+            "overdraw": 0.041136776537762786,
+            "iou": 0.4870476567134665,
+            "own_intersection_error": {
+              "n": 7389,
+              "mae_mm": 6.829310062707055,
+              "p95_mm": 25.363856554031354
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 6933,
+          "mae_mm": 4.892008211985611,
+          "p95_mm": 17.159173637628534,
+          "pred_pixels": 9222,
+          "truth_pixels": 14854,
+          "overlap_pixels": 8908,
+          "true_coverage": 0.599703783492662,
+          "overdraw": 0.03404901322923444,
+          "iou": 0.5872890295358649,
+          "own_intersection_error": {
+            "n": 8908,
+            "mae_mm": 6.1284865843218705,
+            "p95_mm": 21.899329498410196
+          },
+          "point_splat_sensitivity": {
+            "n": 3978,
+            "mae_mm": 6.173981397984025,
+            "p95_mm": 20.457708276808262,
+            "pred_pixels": 7687,
+            "truth_pixels": 14854,
+            "overlap_pixels": 7359,
+            "true_coverage": 0.49542210852295676,
+            "overdraw": 0.042669441914921294,
+            "iou": 0.48471874588328284,
+            "own_intersection_error": {
+              "n": 7359,
+              "mae_mm": 7.005191105057421,
+              "p95_mm": 26.246915198862546
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 6933,
+          "mae_mm": 4.914512800704784,
+          "p95_mm": 17.196830362081528,
+          "pred_pixels": 9217,
+          "truth_pixels": 14854,
+          "overlap_pixels": 8901,
+          "true_coverage": 0.5992325299582604,
+          "overdraw": 0.03428447434089183,
+          "iou": 0.5867501647989453,
+          "own_intersection_error": {
+            "n": 8901,
+            "mae_mm": 6.145298840709716,
+            "p95_mm": 21.8471959233284
+          },
+          "point_splat_sensitivity": {
+            "n": 3978,
+            "mae_mm": 6.237902423587151,
+            "p95_mm": 20.460940711200234,
+            "pred_pixels": 7710,
+            "truth_pixels": 14854,
+            "overlap_pixels": 7385,
+            "true_coverage": 0.49717247879359094,
+            "overdraw": 0.04215304798962387,
+            "iou": 0.4865274392252454,
+            "own_intersection_error": {
+              "n": 7385,
+              "mae_mm": 7.025067398271445,
+              "p95_mm": 26.158488914370484
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 6933,
+          "mae_mm": 4.692170485923042,
+          "p95_mm": 17.303165048360793,
+          "pred_pixels": 9190,
+          "truth_pixels": 14854,
+          "overlap_pixels": 8916,
+          "true_coverage": 0.6002423589605493,
+          "overdraw": 0.029815016322089227,
+          "iou": 0.5893707033315706,
+          "own_intersection_error": {
+            "n": 8916,
+            "mae_mm": 5.953373648469699,
+            "p95_mm": 21.93423081189394
+          },
+          "point_splat_sensitivity": {
+            "n": 3978,
+            "mae_mm": 5.816623888947685,
+            "p95_mm": 20.12357274070382,
+            "pred_pixels": 7693,
+            "truth_pixels": 14854,
+            "overlap_pixels": 7403,
+            "true_coverage": 0.4983842735963377,
+            "overdraw": 0.03769660730534252,
+            "iou": 0.4888404648705758,
+            "own_intersection_error": {
+              "n": 7403,
+              "mae_mm": 6.671796116443573,
+              "p95_mm": 25.707311369478674
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": -67.5,
+        "elevation_deg": 0,
+        "R": [
+          [
+            0.38268343236508984,
+            -0.9238795325112867,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            -0.9238795325112867,
+            -0.38268343236508984,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 14849,
+      "mesh_common_pixels": 6973,
+      "point_common_pixels": 4295,
+      "arms": {
+        "A-hull-front": {
+          "n": 6973,
+          "mae_mm": 8.529486667691259,
+          "p95_mm": 25.1478374004364,
+          "pred_pixels": 10656,
+          "truth_pixels": 14849,
+          "overlap_pixels": 7712,
+          "true_coverage": 0.5193615731699104,
+          "overdraw": 0.27627627627627627,
+          "iou": 0.4334288765244759,
+          "own_intersection_error": {
+            "n": 7712,
+            "mae_mm": 10.011921199080062,
+            "p95_mm": 28.564952127635475
+          },
+          "point_splat_sensitivity": {
+            "n": 4295,
+            "mae_mm": 14.958860126852,
+            "p95_mm": 73.27418085187674,
+            "pred_pixels": 9842,
+            "truth_pixels": 14849,
+            "overlap_pixels": 6762,
+            "true_coverage": 0.45538420095629334,
+            "overdraw": 0.3129445234708393,
+            "iou": 0.377154330972168,
+            "own_intersection_error": {
+              "n": 6762,
+              "mae_mm": 13.742349603245065,
+              "p95_mm": 50.17148503102359
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 6973,
+          "mae_mm": 14.909403502080362,
+          "p95_mm": 45.977118611335726,
+          "pred_pixels": 8623,
+          "truth_pixels": 14849,
+          "overlap_pixels": 8306,
+          "true_coverage": 0.5593642669540037,
+          "overdraw": 0.0367621477444045,
+          "iou": 0.5476724251615456,
+          "own_intersection_error": {
+            "n": 8306,
+            "mae_mm": 13.55853478183866,
+            "p95_mm": 44.3259603343904
+          },
+          "point_splat_sensitivity": {
+            "n": 4295,
+            "mae_mm": 19.294265881994924,
+            "p95_mm": 54.34979656711221,
+            "pred_pixels": 7577,
+            "truth_pixels": 14849,
+            "overlap_pixels": 7292,
+            "true_coverage": 0.4910768401912587,
+            "overdraw": 0.03761383133166161,
+            "iou": 0.4818289943174309,
+            "own_intersection_error": {
+              "n": 7292,
+              "mae_mm": 14.956332722238523,
+              "p95_mm": 48.34337243810296
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 6973,
+          "mae_mm": 5.386293074556863,
+          "p95_mm": 20.058681815862652,
+          "pred_pixels": 9064,
+          "truth_pixels": 14849,
+          "overlap_pixels": 8735,
+          "true_coverage": 0.5882551013536265,
+          "overdraw": 0.036297440423654015,
+          "iou": 0.5755040189748319,
+          "own_intersection_error": {
+            "n": 8735,
+            "mae_mm": 6.1789218836389885,
+            "p95_mm": 22.13374152779578
+          },
+          "point_splat_sensitivity": {
+            "n": 4295,
+            "mae_mm": 6.931521328804718,
+            "p95_mm": 25.57458057999603,
+            "pred_pixels": 7704,
+            "truth_pixels": 14849,
+            "overlap_pixels": 7379,
+            "true_coverage": 0.4969358205939794,
+            "overdraw": 0.0421858774662513,
+            "iou": 0.4862923421642283,
+            "own_intersection_error": {
+              "n": 7379,
+              "mae_mm": 6.9161201017673015,
+              "p95_mm": 25.772126577794552
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 6973,
+          "mae_mm": 5.3899256563877,
+          "p95_mm": 20.379785448312745,
+          "pred_pixels": 9083,
+          "truth_pixels": 14849,
+          "overlap_pixels": 8746,
+          "true_coverage": 0.5889958919792578,
+          "overdraw": 0.03710227898271496,
+          "iou": 0.5759251942578691,
+          "own_intersection_error": {
+            "n": 8746,
+            "mae_mm": 6.175440568378616,
+            "p95_mm": 22.40692311897874
+          },
+          "point_splat_sensitivity": {
+            "n": 4295,
+            "mae_mm": 6.967341744154475,
+            "p95_mm": 26.38376392424106,
+            "pred_pixels": 7663,
+            "truth_pixels": 14849,
+            "overlap_pixels": 7328,
+            "true_coverage": 0.4935012458751431,
+            "overdraw": 0.04371656009395798,
+            "iou": 0.48261327713382507,
+            "own_intersection_error": {
+              "n": 7328,
+              "mae_mm": 6.97624007143437,
+              "p95_mm": 26.390881650149815
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 6973,
+          "mae_mm": 5.421082499109408,
+          "p95_mm": 20.343587547540654,
+          "pred_pixels": 9072,
+          "truth_pixels": 14849,
+          "overlap_pixels": 8739,
+          "true_coverage": 0.588524479762947,
+          "overdraw": 0.03670634920634921,
+          "iou": 0.5756158608878935,
+          "own_intersection_error": {
+            "n": 8739,
+            "mae_mm": 6.203858419034269,
+            "p95_mm": 22.4164679646492
+          },
+          "point_splat_sensitivity": {
+            "n": 4295,
+            "mae_mm": 7.039227273619579,
+            "p95_mm": 26.382302306592457,
+            "pred_pixels": 7699,
+            "truth_pixels": 14849,
+            "overlap_pixels": 7362,
+            "true_coverage": 0.4957909623543673,
+            "overdraw": 0.04377191843096506,
+            "iou": 0.4847886210983801,
+            "own_intersection_error": {
+              "n": 7362,
+              "mae_mm": 6.96184249176171,
+              "p95_mm": 26.25299021601677
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 6973,
+          "mae_mm": 5.239461781189944,
+          "p95_mm": 20.475377142429352,
+          "pred_pixels": 9020,
+          "truth_pixels": 14849,
+          "overlap_pixels": 8731,
+          "true_coverage": 0.5879857229443061,
+          "overdraw": 0.032039911308203994,
+          "iou": 0.5767604703395429,
+          "own_intersection_error": {
+            "n": 8731,
+            "mae_mm": 6.035302801174712,
+            "p95_mm": 22.409796714782715
+          },
+          "point_splat_sensitivity": {
+            "n": 4295,
+            "mae_mm": 6.516778455018278,
+            "p95_mm": 25.153558515012225,
+            "pred_pixels": 7658,
+            "truth_pixels": 14849,
+            "overlap_pixels": 7370,
+            "true_coverage": 0.4963297191730083,
+            "overdraw": 0.037607730477931575,
+            "iou": 0.48688643720684416,
+            "own_intersection_error": {
+              "n": 7370,
+              "mae_mm": 6.6855390113488165,
+              "p95_mm": 25.64204223453992
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": 90,
+        "elevation_deg": 0,
+        "R": [
+          [
+            6.123233995736766e-17,
+            1.0,
+            0.0
+          ],
+          [
+            -0.0,
+            0.0,
+            1.0
+          ],
+          [
+            1.0,
+            -6.123233995736766e-17,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 12874,
+      "mesh_common_pixels": 3113,
+      "point_common_pixels": 2802,
+      "arms": {
+        "A-hull-front": {
+          "n": 3113,
+          "mae_mm": 6.86823909582175,
+          "p95_mm": 24.100833013653748,
+          "pred_pixels": 8114,
+          "truth_pixels": 12874,
+          "overlap_pixels": 4631,
+          "true_coverage": 0.3597172595929781,
+          "overdraw": 0.4292580724673404,
+          "iou": 0.28312037659717554,
+          "own_intersection_error": {
+            "n": 4631,
+            "mae_mm": 9.65159415188298,
+            "p95_mm": 29.611928621307015
+          },
+          "point_splat_sensitivity": {
+            "n": 2802,
+            "mae_mm": 9.17304282007356,
+            "p95_mm": 27.039100788533684,
+            "pred_pixels": 7856,
+            "truth_pixels": 12874,
+            "overlap_pixels": 4507,
+            "true_coverage": 0.35008544352959453,
+            "overdraw": 0.42629837067209775,
+            "iou": 0.27781544720458606,
+            "own_intersection_error": {
+              "n": 4507,
+              "mae_mm": 11.367358803696462,
+              "p95_mm": 31.273565301671617
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 3113,
+          "mae_mm": 7.756935130183371,
+          "p95_mm": 25.629981234669653,
+          "pred_pixels": 4721,
+          "truth_pixels": 12874,
+          "overlap_pixels": 4494,
+          "true_coverage": 0.34907565636165916,
+          "overdraw": 0.04808303325566617,
+          "iou": 0.3430272498282574,
+          "own_intersection_error": {
+            "n": 4494,
+            "mae_mm": 8.15917750322836,
+            "p95_mm": 25.315956585109227
+          },
+          "point_splat_sensitivity": {
+            "n": 2802,
+            "mae_mm": 21.86462849344185,
+            "p95_mm": 142.60361194610593,
+            "pred_pixels": 4681,
+            "truth_pixels": 12874,
+            "overlap_pixels": 4505,
+            "true_coverage": 0.34993009165760447,
+            "overdraw": 0.03759880367442854,
+            "iou": 0.34521072796934865,
+            "own_intersection_error": {
+              "n": 4505,
+              "mae_mm": 32.55824878011061,
+              "p95_mm": 157.58171528577805
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 3113,
+          "mae_mm": 4.007400247155105,
+          "p95_mm": 12.840409576892846,
+          "pred_pixels": 5696,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5486,
+          "true_coverage": 0.42613018486872767,
+          "overdraw": 0.03686797752808989,
+          "iou": 0.4192907367777438,
+          "own_intersection_error": {
+            "n": 5486,
+            "mae_mm": 5.3255590191511555,
+            "p95_mm": 16.175607219338417
+          },
+          "point_splat_sensitivity": {
+            "n": 2802,
+            "mae_mm": 20.272647033393685,
+            "p95_mm": 151.26608386635777,
+            "pred_pixels": 5704,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5489,
+            "true_coverage": 0.42636321267671273,
+            "overdraw": 0.03769284712482469,
+            "iou": 0.4193597677439071,
+            "own_intersection_error": {
+              "n": 5489,
+              "mae_mm": 29.314342650545267,
+              "p95_mm": 163.3765414357185
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 3113,
+          "mae_mm": 4.001269375821271,
+          "p95_mm": 12.859011068940157,
+          "pred_pixels": 5749,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5522,
+          "true_coverage": 0.4289265185645487,
+          "overdraw": 0.03948512784832145,
+          "iou": 0.42149454240134343,
+          "own_intersection_error": {
+            "n": 5522,
+            "mae_mm": 5.333312485488582,
+            "p95_mm": 16.220588400028642
+          },
+          "point_splat_sensitivity": {
+            "n": 2802,
+            "mae_mm": 22.397676501742204,
+            "p95_mm": 151.27355828881264,
+            "pred_pixels": 5718,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5484,
+            "true_coverage": 0.4259748329967376,
+            "overdraw": 0.040923399790136414,
+            "iou": 0.41837046078730544,
+            "own_intersection_error": {
+              "n": 5484,
+              "mae_mm": 30.29094655611224,
+              "p95_mm": 163.3946221321821
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 3113,
+          "mae_mm": 4.021753230391868,
+          "p95_mm": 12.812721729278552,
+          "pred_pixels": 5741,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5513,
+          "true_coverage": 0.42822743514059347,
+          "overdraw": 0.03971433548162341,
+          "iou": 0.4207754541291406,
+          "own_intersection_error": {
+            "n": 5513,
+            "mae_mm": 5.351910660950838,
+            "p95_mm": 16.221806406974792
+          },
+          "point_splat_sensitivity": {
+            "n": 2802,
+            "mae_mm": 20.11076367937486,
+            "p95_mm": 151.26608386635777,
+            "pred_pixels": 5706,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5471,
+            "true_coverage": 0.42496504582880223,
+            "overdraw": 0.04118471784086926,
+            "iou": 0.4173468609352353,
+            "own_intersection_error": {
+              "n": 5471,
+              "mae_mm": 29.216915943320245,
+              "p95_mm": 163.17661479115486
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 3113,
+          "mae_mm": 3.8049000948622194,
+          "p95_mm": 12.736645806580778,
+          "pred_pixels": 5712,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5520,
+          "true_coverage": 0.42877116669255866,
+          "overdraw": 0.03361344537815126,
+          "iou": 0.4224705342109291,
+          "own_intersection_error": {
+            "n": 5520,
+            "mae_mm": 5.098955712839698,
+            "p95_mm": 16.170794144272804
+          },
+          "point_splat_sensitivity": {
+            "n": 2802,
+            "mae_mm": 20.21957825522652,
+            "p95_mm": 151.6497835516929,
+            "pred_pixels": 5716,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5519,
+            "true_coverage": 0.4286934907565636,
+            "overdraw": 0.034464660601819457,
+            "iou": 0.4222324229209701,
+            "own_intersection_error": {
+              "n": 5519,
+              "mae_mm": 29.22115287372086,
+              "p95_mm": 163.4155668318271
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": -90,
+        "elevation_deg": 0,
+        "R": [
+          [
+            6.123233995736766e-17,
+            -1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ],
+          [
+            -1.0,
+            -6.123233995736766e-17,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 12874,
+      "mesh_common_pixels": 3090,
+      "point_common_pixels": 2801,
+      "arms": {
+        "A-hull-front": {
+          "n": 3090,
+          "mae_mm": 6.800390083288539,
+          "p95_mm": 24.713878799229853,
+          "pred_pixels": 8088,
+          "truth_pixels": 12874,
+          "overlap_pixels": 4607,
+          "true_coverage": 0.3578530371290974,
+          "overdraw": 0.4303907022749753,
+          "iou": 0.2816875573219199,
+          "own_intersection_error": {
+            "n": 4607,
+            "mae_mm": 9.589061363383284,
+            "p95_mm": 29.847336467355483
+          },
+          "point_splat_sensitivity": {
+            "n": 2801,
+            "mae_mm": 9.492049972576272,
+            "p95_mm": 26.82693675160408,
+            "pred_pixels": 7856,
+            "truth_pixels": 12874,
+            "overlap_pixels": 4498,
+            "true_coverage": 0.3493863601056393,
+            "overdraw": 0.4274439918533605,
+            "iou": 0.27710694923607687,
+            "own_intersection_error": {
+              "n": 4498,
+              "mae_mm": 11.515949153237413,
+              "p95_mm": 31.477003823965756
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 3090,
+          "mae_mm": 12.932759621800816,
+          "p95_mm": 46.25395732000464,
+          "pred_pixels": 4960,
+          "truth_pixels": 12874,
+          "overlap_pixels": 4698,
+          "true_coverage": 0.36492154730464504,
+          "overdraw": 0.05282258064516129,
+          "iou": 0.3576431181485993,
+          "own_intersection_error": {
+            "n": 4698,
+            "mae_mm": 16.385818651673517,
+            "p95_mm": 58.081424236297494
+          },
+          "point_splat_sensitivity": {
+            "n": 2801,
+            "mae_mm": 21.91052369646873,
+            "p95_mm": 125.6985142827034,
+            "pred_pixels": 4681,
+            "truth_pixels": 12874,
+            "overlap_pixels": 4505,
+            "true_coverage": 0.34993009165760447,
+            "overdraw": 0.03759880367442854,
+            "iou": 0.34521072796934865,
+            "own_intersection_error": {
+              "n": 4505,
+              "mae_mm": 27.177266729866403,
+              "p95_mm": 158.5009679198265
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 3090,
+          "mae_mm": 3.9807469133456452,
+          "p95_mm": 13.173986412584776,
+          "pred_pixels": 5551,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5316,
+          "true_coverage": 0.4129252757495728,
+          "overdraw": 0.042334714465862004,
+          "iou": 0.40552292318254635,
+          "own_intersection_error": {
+            "n": 5316,
+            "mae_mm": 5.357527738087373,
+            "p95_mm": 16.34993776679039
+          },
+          "point_splat_sensitivity": {
+            "n": 2801,
+            "mae_mm": 19.501995366440422,
+            "p95_mm": 151.6224890947342,
+            "pred_pixels": 5704,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5489,
+            "true_coverage": 0.42636321267671273,
+            "overdraw": 0.03769284712482469,
+            "iou": 0.4193597677439071,
+            "own_intersection_error": {
+              "n": 5489,
+              "mae_mm": 29.349612413063486,
+              "p95_mm": 163.74214887619019
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 3090,
+          "mae_mm": 3.9736367899225273,
+          "p95_mm": 13.143940642476059,
+          "pred_pixels": 5603,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5351,
+          "true_coverage": 0.41564393350939877,
+          "overdraw": 0.04497590576476888,
+          "iou": 0.40766417796739296,
+          "own_intersection_error": {
+            "n": 5351,
+            "mae_mm": 5.364437059371747,
+            "p95_mm": 16.360417008399963
+          },
+          "point_splat_sensitivity": {
+            "n": 2801,
+            "mae_mm": 21.981263678535548,
+            "p95_mm": 150.1171663403511,
+            "pred_pixels": 5718,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5484,
+            "true_coverage": 0.4259748329967376,
+            "overdraw": 0.040923399790136414,
+            "iou": 0.41837046078730544,
+            "own_intersection_error": {
+              "n": 5484,
+              "mae_mm": 30.375372977193003,
+              "p95_mm": 163.74291628599167
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 3090,
+          "mae_mm": 3.9988144923266757,
+          "p95_mm": 13.036795519292324,
+          "pred_pixels": 5595,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5342,
+          "true_coverage": 0.4149448500854435,
+          "overdraw": 0.045218945487042,
+          "iou": 0.4069475127599604,
+          "own_intersection_error": {
+            "n": 5342,
+            "mae_mm": 5.388807133676987,
+            "p95_mm": 16.357889398932457
+          },
+          "point_splat_sensitivity": {
+            "n": 2801,
+            "mae_mm": 19.6774173810578,
+            "p95_mm": 150.2310037612915,
+            "pred_pixels": 5706,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5471,
+            "true_coverage": 0.42496504582880223,
+            "overdraw": 0.04118471784086926,
+            "iou": 0.4173468609352353,
+            "own_intersection_error": {
+              "n": 5471,
+              "mae_mm": 29.26181266993336,
+              "p95_mm": 163.57292234897614
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 3090,
+          "mae_mm": 3.7995801890467846,
+          "p95_mm": 12.877168692648407,
+          "pred_pixels": 5547,
+          "truth_pixels": 12874,
+          "overlap_pixels": 5330,
+          "true_coverage": 0.4140127388535032,
+          "overdraw": 0.03912024517757346,
+          "iou": 0.407149950347567,
+          "own_intersection_error": {
+            "n": 5330,
+            "mae_mm": 5.1527541180579846,
+            "p95_mm": 16.279647918418053
+          },
+          "point_splat_sensitivity": {
+            "n": 2801,
+            "mae_mm": 19.9307103000278,
+            "p95_mm": 150.46942979097366,
+            "pred_pixels": 5716,
+            "truth_pixels": 12874,
+            "overlap_pixels": 5519,
+            "true_coverage": 0.4286934907565636,
+            "overdraw": 0.034464660601819457,
+            "iou": 0.4222324229209701,
+            "own_intersection_error": {
+              "n": 5519,
+              "mae_mm": 29.491429463026208,
+              "p95_mm": 163.70936110615727
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": 15,
+        "elevation_deg": 20,
+        "R": [
+          [
+            0.9659258262890683,
+            0.25881904510252074,
+            0.0
+          ],
+          [
+            -0.08852132690137686,
+            0.33036608954935215,
+            0.9396926207859085
+          ],
+          [
+            0.24321034680169396,
+            -0.9076733711903687,
+            0.3420201433256687
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 15271,
+      "mesh_common_pixels": 13356,
+      "point_common_pixels": 8904,
+      "arms": {
+        "A-hull-front": {
+          "n": 13356,
+          "mae_mm": 15.832149453874163,
+          "p95_mm": 43.88771951198578,
+          "pred_pixels": 14232,
+          "truth_pixels": 15271,
+          "overlap_pixels": 13534,
+          "true_coverage": 0.8862549931242224,
+          "overdraw": 0.04904440697020798,
+          "iou": 0.8475170643121047,
+          "own_intersection_error": {
+            "n": 13534,
+            "mae_mm": 15.760983574889824,
+            "p95_mm": 43.869243375957005
+          },
+          "point_splat_sensitivity": {
+            "n": 8904,
+            "mae_mm": 17.289591238127237,
+            "p95_mm": 47.029435634613044,
+            "pred_pixels": 12580,
+            "truth_pixels": 15271,
+            "overlap_pixels": 11634,
+            "true_coverage": 0.7618361600419095,
+            "overdraw": 0.07519872813990461,
+            "iou": 0.7173953258925818,
+            "own_intersection_error": {
+              "n": 11634,
+              "mae_mm": 16.50915991891857,
+              "p95_mm": 46.72622717916966
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 13356,
+          "mae_mm": 10.358976045715288,
+          "p95_mm": 22.563625127077103,
+          "pred_pixels": 15211,
+          "truth_pixels": 15271,
+          "overlap_pixels": 14046,
+          "true_coverage": 0.9197825944600877,
+          "overdraw": 0.07658931036749721,
+          "iou": 0.8545874908736919,
+          "own_intersection_error": {
+            "n": 14046,
+            "mae_mm": 10.649160593791494,
+            "p95_mm": 24.249128997325897
+          },
+          "point_splat_sensitivity": {
+            "n": 8904,
+            "mae_mm": 10.848675128613815,
+            "p95_mm": 22.48023711144925,
+            "pred_pixels": 13879,
+            "truth_pixels": 15271,
+            "overlap_pixels": 12650,
+            "true_coverage": 0.8283674939427673,
+            "overdraw": 0.08855104834642265,
+            "iou": 0.7666666666666667,
+            "own_intersection_error": {
+              "n": 12650,
+              "mae_mm": 10.93369782141349,
+              "p95_mm": 24.00308400392531
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 13356,
+          "mae_mm": 5.962694839028985,
+          "p95_mm": 16.531217843294144,
+          "pred_pixels": 14196,
+          "truth_pixels": 15271,
+          "overlap_pixels": 13864,
+          "true_coverage": 0.9078645799227294,
+          "overdraw": 0.023386869540715696,
+          "iou": 0.8885470742805871,
+          "own_intersection_error": {
+            "n": 13864,
+            "mae_mm": 6.255437173665746,
+            "p95_mm": 17.00577698647976
+          },
+          "point_splat_sensitivity": {
+            "n": 8904,
+            "mae_mm": 6.0652633180827715,
+            "p95_mm": 16.350281983613975,
+            "pred_pixels": 13364,
+            "truth_pixels": 15271,
+            "overlap_pixels": 12909,
+            "true_coverage": 0.8453277453997774,
+            "overdraw": 0.03404669260700389,
+            "iou": 0.8208698969858832,
+            "own_intersection_error": {
+              "n": 12909,
+              "mae_mm": 6.18347089445463,
+              "p95_mm": 16.80144518613815
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 13356,
+          "mae_mm": 5.984283562863864,
+          "p95_mm": 16.468128189444542,
+          "pred_pixels": 14197,
+          "truth_pixels": 15271,
+          "overlap_pixels": 13866,
+          "true_coverage": 0.9079955471154476,
+          "overdraw": 0.023314784813693035,
+          "iou": 0.8887322138187412,
+          "own_intersection_error": {
+            "n": 13866,
+            "mae_mm": 6.2784404795003415,
+            "p95_mm": 16.937988810241222
+          },
+          "point_splat_sensitivity": {
+            "n": 8904,
+            "mae_mm": 6.127533150446821,
+            "p95_mm": 16.23488739132881,
+            "pred_pixels": 13329,
+            "truth_pixels": 15271,
+            "overlap_pixels": 12876,
+            "true_coverage": 0.8431667867199266,
+            "overdraw": 0.03398604546477605,
+            "iou": 0.8188756041719665,
+            "own_intersection_error": {
+              "n": 12876,
+              "mae_mm": 6.2249417401981315,
+              "p95_mm": 16.73268713057041
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 13356,
+          "mae_mm": 5.989857760815467,
+          "p95_mm": 16.469229012727737,
+          "pred_pixels": 14199,
+          "truth_pixels": 15271,
+          "overlap_pixels": 13867,
+          "true_coverage": 0.9080610307118067,
+          "overdraw": 0.023381928304810198,
+          "iou": 0.8887393449977569,
+          "own_intersection_error": {
+            "n": 13867,
+            "mae_mm": 6.28338062169195,
+            "p95_mm": 16.958894208073605
+          },
+          "point_splat_sensitivity": {
+            "n": 8904,
+            "mae_mm": 6.117845878401585,
+            "p95_mm": 16.222162544727325,
+            "pred_pixels": 13346,
+            "truth_pixels": 15271,
+            "overlap_pixels": 12887,
+            "true_coverage": 0.8438871062798768,
+            "overdraw": 0.034392327289075375,
+            "iou": 0.819262555626192,
+            "own_intersection_error": {
+              "n": 12887,
+              "mae_mm": 6.219381521025704,
+              "p95_mm": 16.72885417938232
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 13356,
+          "mae_mm": 5.721577227068097,
+          "p95_mm": 16.399618238210678,
+          "pred_pixels": 14202,
+          "truth_pixels": 15271,
+          "overlap_pixels": 13870,
+          "true_coverage": 0.908257481500884,
+          "overdraw": 0.023376989156456838,
+          "iou": 0.8889316157149266,
+          "own_intersection_error": {
+            "n": 13870,
+            "mae_mm": 6.024723015950222,
+            "p95_mm": 16.885180398821824
+          },
+          "point_splat_sensitivity": {
+            "n": 8904,
+            "mae_mm": 5.810976500333336,
+            "p95_mm": 16.098651103675365,
+            "pred_pixels": 13338,
+            "truth_pixels": 15271,
+            "overlap_pixels": 12885,
+            "true_coverage": 0.8437561390871586,
+            "overdraw": 0.03396311291048133,
+            "iou": 0.8194479776138387,
+            "own_intersection_error": {
+              "n": 12885,
+              "mae_mm": 5.952063873856887,
+              "p95_mm": 16.6654422879219
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": -15,
+        "elevation_deg": -20,
+        "R": [
+          [
+            0.9659258262890683,
+            -0.25881904510252074,
+            0.0
+          ],
+          [
+            -0.08852132690137686,
+            -0.33036608954935215,
+            0.9396926207859085
+          ],
+          [
+            -0.24321034680169396,
+            -0.9076733711903687,
+            -0.3420201433256687
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 17694,
+      "mesh_common_pixels": 13964,
+      "point_common_pixels": 8615,
+      "arms": {
+        "A-hull-front": {
+          "n": 13964,
+          "mae_mm": 15.267440052789226,
+          "p95_mm": 39.54259864985942,
+          "pred_pixels": 15678,
+          "truth_pixels": 17694,
+          "overlap_pixels": 14883,
+          "true_coverage": 0.8411325873177348,
+          "overdraw": 0.0507079984691925,
+          "iou": 0.8049651143923414,
+          "own_intersection_error": {
+            "n": 14883,
+            "mae_mm": 15.55816512762246,
+            "p95_mm": 39.81955274939537
+          },
+          "point_splat_sensitivity": {
+            "n": 8615,
+            "mae_mm": 17.194954093535674,
+            "p95_mm": 41.62673503160477,
+            "pred_pixels": 13237,
+            "truth_pixels": 17694,
+            "overlap_pixels": 12350,
+            "true_coverage": 0.6979767152707133,
+            "overdraw": 0.06700914104404321,
+            "iou": 0.6646574457779452,
+            "own_intersection_error": {
+              "n": 12350,
+              "mae_mm": 16.059404854447795,
+              "p95_mm": 41.18329286575317
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 13964,
+          "mae_mm": 10.5451943491218,
+          "p95_mm": 27.92520206421611,
+          "pred_pixels": 14876,
+          "truth_pixels": 17694,
+          "overlap_pixels": 14379,
+          "true_coverage": 0.8126483553747033,
+          "overdraw": 0.03340951868781931,
+          "iou": 0.7904458248584465,
+          "own_intersection_error": {
+            "n": 14379,
+            "mae_mm": 10.5776902493332,
+            "p95_mm": 28.525132313370648
+          },
+          "point_splat_sensitivity": {
+            "n": 8615,
+            "mae_mm": 11.780319245835118,
+            "p95_mm": 31.210035085678033,
+            "pred_pixels": 13446,
+            "truth_pixels": 17694,
+            "overlap_pixels": 12813,
+            "true_coverage": 0.7241437775517124,
+            "overdraw": 0.047077197679607316,
+            "iou": 0.6991324275658864,
+            "own_intersection_error": {
+              "n": 12813,
+              "mae_mm": 11.003432871907144,
+              "p95_mm": 30.535043030977235
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 13964,
+          "mae_mm": 6.1736116373737895,
+          "p95_mm": 21.589218080043768,
+          "pred_pixels": 15805,
+          "truth_pixels": 17694,
+          "overlap_pixels": 15335,
+          "true_coverage": 0.8666779699333107,
+          "overdraw": 0.029737424865548878,
+          "iou": 0.8442523673199736,
+          "own_intersection_error": {
+            "n": 15335,
+            "mae_mm": 6.773810234933667,
+            "p95_mm": 23.132285848259926
+          },
+          "point_splat_sensitivity": {
+            "n": 8615,
+            "mae_mm": 6.375214311969102,
+            "p95_mm": 20.683897286653515,
+            "pred_pixels": 14226,
+            "truth_pixels": 17694,
+            "overlap_pixels": 13653,
+            "true_coverage": 0.771617497456765,
+            "overdraw": 0.04027836355967946,
+            "iou": 0.7474133683691904,
+            "own_intersection_error": {
+              "n": 13653,
+              "mae_mm": 6.724266156793038,
+              "p95_mm": 22.48598784208297
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 13964,
+          "mae_mm": 6.186576986838826,
+          "p95_mm": 21.589218080043768,
+          "pred_pixels": 15803,
+          "truth_pixels": 17694,
+          "overlap_pixels": 15336,
+          "true_coverage": 0.866734486266531,
+          "overdraw": 0.02955135100930203,
+          "iou": 0.8444468916909862,
+          "own_intersection_error": {
+            "n": 15336,
+            "mae_mm": 6.785586032826577,
+            "p95_mm": 23.132178001105785
+          },
+          "point_splat_sensitivity": {
+            "n": 8615,
+            "mae_mm": 6.402442985879407,
+            "p95_mm": 20.64292877912521,
+            "pred_pixels": 14189,
+            "truth_pixels": 17694,
+            "overlap_pixels": 13615,
+            "true_coverage": 0.7694698767943936,
+            "overdraw": 0.04045387271830291,
+            "iou": 0.7452923144296036,
+            "own_intersection_error": {
+              "n": 13615,
+              "mae_mm": 6.7519532321732365,
+              "p95_mm": 22.484318539500226
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 13964,
+          "mae_mm": 6.201958077416589,
+          "p95_mm": 21.589218080043768,
+          "pred_pixels": 15802,
+          "truth_pixels": 17694,
+          "overlap_pixels": 15335,
+          "true_coverage": 0.8666779699333107,
+          "overdraw": 0.02955322111125174,
+          "iou": 0.8443918286437971,
+          "own_intersection_error": {
+            "n": 15335,
+            "mae_mm": 6.799074950407678,
+            "p95_mm": 23.132285848259926
+          },
+          "point_splat_sensitivity": {
+            "n": 8615,
+            "mae_mm": 6.415293315522539,
+            "p95_mm": 20.683897286653515,
+            "pred_pixels": 14184,
+            "truth_pixels": 17694,
+            "overlap_pixels": 13610,
+            "true_coverage": 0.7691872951282921,
+            "overdraw": 0.04046813310772702,
+            "iou": 0.745018611780162,
+            "own_intersection_error": {
+              "n": 13610,
+              "mae_mm": 6.769612753289238,
+              "p95_mm": 22.49648105353117
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 13964,
+          "mae_mm": 5.9598757154566036,
+          "p95_mm": 21.589218080043768,
+          "pred_pixels": 15797,
+          "truth_pixels": 17694,
+          "overlap_pixels": 15335,
+          "true_coverage": 0.8666779699333107,
+          "overdraw": 0.02924605937836298,
+          "iou": 0.8446243666005728,
+          "own_intersection_error": {
+            "n": 15335,
+            "mae_mm": 6.578739308774135,
+            "p95_mm": 23.132285848259926
+          },
+          "point_splat_sensitivity": {
+            "n": 8615,
+            "mae_mm": 6.177905522084465,
+            "p95_mm": 20.658045262098288,
+            "pred_pixels": 14228,
+            "truth_pixels": 17694,
+            "overlap_pixels": 13653,
+            "true_coverage": 0.771617497456765,
+            "overdraw": 0.04041326960922125,
+            "iou": 0.7473315452405714,
+            "own_intersection_error": {
+              "n": 13653,
+              "mae_mm": 6.5061180665328475,
+              "p95_mm": 22.45463505387306
+            }
+          }
+        }
+      }
+    },
+    {
+      "camera": {
+        "yaw_deg": 180,
+        "elevation_deg": 0,
+        "R": [
+          [
+            -1.0,
+            1.2246467991473532e-16,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0,
+            1.0
+          ],
+          [
+            1.2246467991473532e-16,
+            1.0,
+            0.0
+          ]
+        ],
+        "scale": 729.8570841544717,
+        "size": 320
+      },
+      "truth_pixels": 6392,
+      "mesh_common_pixels": 0,
+      "point_common_pixels": 6392,
+      "arms": {
+        "A-hull-front": {
+          "n": 0,
+          "mae_mm": null,
+          "p95_mm": null,
+          "pred_pixels": 0,
+          "truth_pixels": 6392,
+          "overlap_pixels": 0,
+          "true_coverage": 0.0,
+          "overdraw": null,
+          "iou": 0.0,
+          "own_intersection_error": {
+            "n": 0,
+            "mae_mm": null,
+            "p95_mm": null
+          },
+          "point_splat_sensitivity": {
+            "n": 6392,
+            "mae_mm": 90.33392097431829,
+            "p95_mm": 171.09154984354973,
+            "pred_pixels": 17353,
+            "truth_pixels": 6392,
+            "overlap_pixels": 6392,
+            "true_coverage": 1.0,
+            "overdraw": 0.6316487062755719,
+            "iou": 0.36835129372442804,
+            "own_intersection_error": {
+              "n": 6392,
+              "mae_mm": 90.33392097431829,
+              "p95_mm": 171.09154984354973
+            }
+          }
+        },
+        "E-absolute-normal": {
+          "n": 0,
+          "mae_mm": null,
+          "p95_mm": null,
+          "pred_pixels": 0,
+          "truth_pixels": 6392,
+          "overlap_pixels": 0,
+          "true_coverage": 0.0,
+          "overdraw": null,
+          "iou": 0.0,
+          "own_intersection_error": {
+            "n": 0,
+            "mae_mm": null,
+            "p95_mm": null
+          },
+          "point_splat_sensitivity": {
+            "n": 6392,
+            "mae_mm": 77.19354044760901,
+            "p95_mm": 143.57539229094982,
+            "pred_pixels": 17353,
+            "truth_pixels": 6392,
+            "overlap_pixels": 6392,
+            "true_coverage": 1.0,
+            "overdraw": 0.6316487062755719,
+            "iou": 0.36835129372442804,
+            "own_intersection_error": {
+              "n": 6392,
+              "mae_mm": 77.19354044760901,
+              "p95_mm": 143.57539229094982
+            }
+          }
+        },
+        "B-contour-ellipse": {
+          "n": 0,
+          "mae_mm": null,
+          "p95_mm": null,
+          "pred_pixels": 0,
+          "truth_pixels": 6392,
+          "overlap_pixels": 0,
+          "true_coverage": 0.0,
+          "overdraw": null,
+          "iou": 0.0,
+          "own_intersection_error": {
+            "n": 0,
+            "mae_mm": null,
+            "p95_mm": null
+          },
+          "point_splat_sensitivity": {
+            "n": 6392,
+            "mae_mm": 81.27822188693786,
+            "p95_mm": 152.9408074915409,
+            "pred_pixels": 17353,
+            "truth_pixels": 6392,
+            "overlap_pixels": 6392,
+            "true_coverage": 1.0,
+            "overdraw": 0.6316487062755719,
+            "iou": 0.36835129372442804,
+            "own_intersection_error": {
+              "n": 6392,
+              "mae_mm": 81.27822188693786,
+              "p95_mm": 152.9408074915409
+            }
+          }
+        },
+        "C-front-high": {
+          "n": 0,
+          "mae_mm": null,
+          "p95_mm": null,
+          "pred_pixels": 0,
+          "truth_pixels": 6392,
+          "overlap_pixels": 0,
+          "true_coverage": 0.0,
+          "overdraw": null,
+          "iou": 0.0,
+          "own_intersection_error": {
+            "n": 0,
+            "mae_mm": null,
+            "p95_mm": null
+          },
+          "point_splat_sensitivity": {
+            "n": 6392,
+            "mae_mm": 81.4125137812335,
+            "p95_mm": 153.10426857322454,
+            "pred_pixels": 17353,
+            "truth_pixels": 6392,
+            "overlap_pixels": 6392,
+            "true_coverage": 1.0,
+            "overdraw": 0.6316487062755719,
+            "iou": 0.36835129372442804,
+            "own_intersection_error": {
+              "n": 6392,
+              "mae_mm": 81.4125137812335,
+              "p95_mm": 153.10426857322454
+            }
+          }
+        },
+        "D-multiview-high": {
+          "n": 0,
+          "mae_mm": null,
+          "p95_mm": null,
+          "pred_pixels": 0,
+          "truth_pixels": 6392,
+          "overlap_pixels": 0,
+          "true_coverage": 0.0,
+          "overdraw": null,
+          "iou": 0.0,
+          "own_intersection_error": {
+            "n": 0,
+            "mae_mm": null,
+            "p95_mm": null
+          },
+          "point_splat_sensitivity": {
+            "n": 6392,
+            "mae_mm": 81.43389611471815,
+            "p95_mm": 153.28122545033693,
+            "pred_pixels": 17353,
+            "truth_pixels": 6392,
+            "overlap_pixels": 6392,
+            "true_coverage": 1.0,
+            "overdraw": 0.6316487062755719,
+            "iou": 0.36835129372442804,
+            "own_intersection_error": {
+              "n": 6392,
+              "mae_mm": 81.43389611471815,
+              "p95_mm": 153.28122545033693
+            }
+          }
+        },
+        "H-multiview-low-high": {
+          "n": 0,
+          "mae_mm": null,
+          "p95_mm": null,
+          "pred_pixels": 0,
+          "truth_pixels": 6392,
+          "overlap_pixels": 0,
+          "true_coverage": 0.0,
+          "overdraw": null,
+          "iou": 0.0,
+          "own_intersection_error": {
+            "n": 0,
+            "mae_mm": null,
+            "p95_mm": null
+          },
+          "point_splat_sensitivity": {
+            "n": 6392,
+            "mae_mm": 80.92960997029518,
+            "p95_mm": 152.5674594566226,
+            "pred_pixels": 17353,
+            "truth_pixels": 6392,
+            "overlap_pixels": 6392,
+            "true_coverage": 1.0,
+            "overdraw": 0.6316487062755719,
+            "iou": 0.36835129372442804,
+            "own_intersection_error": {
+              "n": 6392,
+              "mae_mm": 80.92960997029518,
+              "p95_mm": 152.5674594566226
+            }
+          }
+        }
+      }
+    }
+  ],
+  "held_near_mesh_equal_view_mean": {
+    "A-hull-front": {
+      "mae_mm": 15.170869698041914,
+      "true_coverage": 0.8466508965175163,
+      "overdraw": 0.052439548882217725
+    },
+    "E-absolute-normal": {
+      "mae_mm": 10.401710595017025,
+      "true_coverage": 0.8592900216519423,
+      "overdraw": 0.04849404066688961
+    },
+    "B-contour-ellipse": {
+      "mae_mm": 5.760782277444897,
+      "true_coverage": 0.8748482118101852,
+      "overdraw": 0.024730368590529968
+    },
+    "C-front-high": {
+      "mae_mm": 5.783534831187592,
+      "true_coverage": 0.8749818037745892,
+      "overdraw": 0.024551593182912942
+    },
+    "D-multiview-high": {
+      "mae_mm": 5.789779947094861,
+      "true_coverage": 0.8749985190296965,
+      "overdraw": 0.024584434389026584
+    },
+    "H-multiview-low-high": {
+      "mae_mm": 5.5431344449801125,
+      "true_coverage": 0.8750620399555522,
+      "overdraw": 0.02445766732141873
+    }
+  },
+  "held_near_point_equal_view_mean": {
+    "A-hull-front": {
+      "mae_mm": 16.886216659601622,
+      "true_coverage": 0.722044352510921,
+      "overdraw": 0.07497159084654864
+    },
+    "E-absolute-normal": {
+      "mae_mm": 11.338538603685466,
+      "true_coverage": 0.7864949407017605,
+      "overdraw": 0.05993130503593909
+    },
+    "B-contour-ellipse": {
+      "mae_mm": 5.954923855470816,
+      "true_coverage": 0.8054362823999682,
+      "overdraw": 0.0344058183938071
+    },
+    "C-front-high": {
+      "mae_mm": 6.005147947397368,
+      "true_coverage": 0.8037230344207716,
+      "overdraw": 0.034458866005665965
+    },
+    "D-multiview-high": {
+      "mae_mm": 6.000479288319369,
+      "true_coverage": 0.8040926756168161,
+      "overdraw": 0.034587858157330974
+    },
+    "H-multiview-low-high": {
+      "mae_mm": 5.731161339038505,
+      "true_coverage": 0.8049422080364838,
+      "overdraw": 0.03449009922810313
+    }
+  },
+  "base_diagnostics": {
+    "parameter_order": [
+      "x_center",
+      "toward_center",
+      "x_radius",
+      "toward_radius",
+      "xz_correlation"
+    ],
+    "rows_valid": 180,
+    "rows_domain": 180,
+    "clamped_fraction": 0.011410130813115888,
+    "forehead_ymin": 67,
+    "forehead_ymax": 246
+  },
+  "relief_diagnostics": {
+    "per_view": [
+      {
+        "view": 0,
+        "eligible_pixels": 15523,
+        "positive_weight_pixels": 15523,
+        "weight_sum": 6621.768367650615,
+        "mean_camera_high_abs_mm": 1.1907688121078708
+      },
+      {
+        "view": 1,
+        "eligible_pixels": 11116,
+        "positive_weight_pixels": 11116,
+        "weight_sum": 3964.60327663742,
+        "mean_camera_high_abs_mm": 1.5570897639570378
+      },
+      {
+        "view": 2,
+        "eligible_pixels": 11198,
+        "positive_weight_pixels": 11198,
+        "weight_sum": 3970.6950832045486,
+        "mean_camera_high_abs_mm": 1.7009488351289774
+      }
+    ],
+    "relief_eligible_pixels": 8942,
+    "multi_supported_pixels": 14410,
+    "all_supported_pixels": 16583,
+    "gate_supported_multi": 7968,
+    "delta_mm": {
+      "C-front-high": {
+        "max": 1.9500000000000002,
+        "mean": 0.24610250870551206,
+        "nonzero": 8297
+      },
+      "D-multiview-high": {
+        "max": 1.9500000000000002,
+        "mean": 0.17767614166724252,
+        "nonzero": 8845
+      },
+      "H-multiview-low-high": {
+        "max": 2.6000879292459955,
+        "mean": 0.31713625492203185,
+        "nonzero": 8845
+      }
+    }
+  },
+  "gates": {
+    "local_relief": false,
+    "observed_noninferior": true,
+    "held_noninferior": true,
+    "held_coverage": true,
+    "boundary_noninferior": true
+  },
+  "passed": false,
+  "elapsed_eval_s": 16.95356418400479
+}

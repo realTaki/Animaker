@@ -30,3 +30,14 @@ Keep generated models, masks, renders, and diagnostics under `dist/` rather than
 - **independent original static concept**: No independent artist-authored static design located. Original creator video and directly selected seed plus independent generated front concept present.
 - **head with hair turntable**: Missing isolated head-with-hair turntable; full-body with hair and bald-bust rotations present.
 - **rotation coverage**: Existing generated video directions uncertain/repeated, notably bald; verify opposite-side coverage. New head-with-hair generated views repeat apparent rear side and possibly front oblique; not eight reliable independent observations.
+
+## Registered head normal/depth guidance (2026-12-28)
+
+Actual generated geometry-prior inputs for the same bare-head source views. Exact [shared generation prompts, source frames, conventions and hashes](../../geometry-guidance-provenance.json); source yaw is estimated and output registration can drift. The original generated files are preserved once.
+
+- [Camera-space normal map (frame 0)](views/head-bald/normal-map-f000.png): single source frame 0; source estimated yaw 0.00°.
+- [Camera-space normal map (frame 40)](views/head-bald/normal-map-f040.png): single source frame 40; source estimated yaw -38.01°.
+- [Camera-space normal map (frame 176)](views/head-bald/normal-map-f176.png): single source frame 176; source estimated yaw -90.00°.
+- [Relative depth map (three-view sheet)](views/head-bald/depth-map-three-view.png): three-panel source order: front, oblique, profile; source estimated yaw 0.00°, -38.01°, -90.00°.
+
+See the [registered guidance map contract](../../README.md#registered-guidance-maps) and [paired shape-cue study](../../../researches/Q2/e12/README.md); these are predicted inputs for testing, not measured normal/depth truth.

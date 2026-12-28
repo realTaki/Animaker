@@ -1,0 +1,71 @@
+{
+  "protocol_sha256": "85df1a35f71b2c6f9818bd348c3c844818fddd9d2277a16e155f029fc9b9af15",
+  "infer_source_sha256": "b6ee3ece4e88aefde1414930619fdee7724bce3e92ae94668eed451fc1dd608c",
+  "model_sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+  "model_bytes": 99060839,
+  "model_spec": {
+    "paper": "https://arxiv.org/abs/2406.09414",
+    "upstream": "https://github.com/DepthAnything/Depth-Anything-V2",
+    "official_small_weights_license": "Apache-2.0",
+    "flavor": "relative inverse depth, Small (24.8M parameters), ONNX Community fp32 conversion, higher output numerically nearer; not a metric-depth variant",
+    "export": "https://huggingface.co/onnx-community/depth-anything-v2-small/blob/0d8d94ea44f483e26c9c33dad1a97c453ef9b80c/onnx/model.onnx",
+    "export_revision": "0d8d94ea44f483e26c9c33dad1a97c453ef9b80c",
+    "export_sha256": "afb6a5c28f3b6bf1618c6e43f02073ef9dfdc70e937502d51603e57b0a1df10c",
+    "export_license": "Apache-2.0",
+    "preprocessor": "https://huggingface.co/onnx-community/depth-anything-v2-small/blob/0d8d94ea44f483e26c9c33dad1a97c453ef9b80c/preprocessor_config.json",
+    "runtime": "isolated CPU ONNX Runtime, threads 2, sequential; measured wall seconds and process peak RSS including model"
+  },
+  "runtime_version": "1.20.1",
+  "provider": [
+    "CPUExecutionProvider"
+  ],
+  "session_seconds": 1.5142274329991778,
+  "input_name": "pixel_values",
+  "output_name": "predicted_depth",
+  "input_contract": [
+    "batch_size",
+    3,
+    "height",
+    "width"
+  ],
+  "output_contract": [
+    "floor(1.0*batch_size)",
+    "14*floor(height/14)",
+    "14*floor(width/14)"
+  ],
+  "rows": [
+    {
+      "input_sha256": "d4410baceba087c483a6cd783202681396260b20bccc64143d555955827c35b5",
+      "raw_shape": [
+        518,
+        518
+      ],
+      "raw_min": 0.4882848262786865,
+      "raw_p10": 0.6982768774032593,
+      "raw_p90": 3.4303414821624756,
+      "raw_max": 4.015429496765137,
+      "model_seconds": 2.528828609007178,
+      "total_seconds": 2.739376794997952,
+      "peak_RSS_KiB": 348304,
+      "path": "depth-00.npz",
+      "sha256": "af07bdfec2571ec8afe284bcc7240a077f2c25138d1d6655d77f1c96e3077eb9"
+    },
+    {
+      "input_sha256": "bdafdced55dfc7a44d537f8d092852a7bc218812713bc222fa9ca08b54cecd4a",
+      "raw_shape": [
+        518,
+        518
+      ],
+      "raw_min": 0.3538926839828491,
+      "raw_p10": 0.6884639859199524,
+      "raw_p90": 3.667452573776245,
+      "raw_max": 4.430838108062744,
+      "model_seconds": 1.9486885819933377,
+      "total_seconds": 2.0613468529918464,
+      "peak_RSS_KiB": 407568,
+      "path": "depth-01.npz",
+      "sha256": "998fc070c03b5c9a37a58acf8a2cd7a5c34edcb0ff0cf792be0f2f39e676b87c"
+    }
+  ],
+  "peak_RSS_KiB": 407568
+}

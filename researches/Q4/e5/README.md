@@ -1,6 +1,6 @@
 # Q4/e5 — Geometry-preserving semantic retopology and transfer
 
-**Status:** planned; select a stable dense actual character source with native UV and expression controls first.
+**Status:** active; actual native Pilot source and matched-budget semantic retopology design in preparation.
 
 **Question.** Can curvature-adaptive, motion-guided edge flow reduce geometry cost while retaining the source shape, projected appearance and existing editable mouth/eye motion more faithfully than generic simplification at the same triangle budget?
 

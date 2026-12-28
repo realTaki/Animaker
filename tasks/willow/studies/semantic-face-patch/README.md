@@ -38,7 +38,7 @@ The historical crop adapter checks each of the six exact JPEG hashes. The fresh-
 - Compare the local eye/optical/mouth/ear geometry against the shared physical skin and its real facet/tangent transitions. Retained buffer normals, shared incidence and strict geometry provide complementary evidence.
 - For ordinary visual comparisons, the included `continuous-base-view.ts`, `continuous-eye-view.ts` and `continuous-optics-view.ts` render standard GLTFLoader scenes. Bundle the appropriate viewer with the repository's esbuild, provide the generated camera JSON, mesh JSON and base64 GLB in its `cameras`, `cage` and `base` script elements, and capture the 1680 × 1400 canvas. The corresponding `*-report.py` scripts compare the actual pixels and loader geometry using `ANIMAKE_WILLOW_STUDY_DIR` set to the generated output directory. This is a separate visual step from the six-export replay.
 
-See the [face topology workflow](../../../../skills/design-to-3d/references/topology-and-deformation.md#from-block-to-moving-apertures) for the reusable method. The role study retains original source and compact evidence; produce model and visual artifacts in your chosen output directory.
+See the [face topology workflow](../../../../skills/design-to-3d/references/head-face/apertures.md#from-block-to-moving-apertures) for the reusable method. The role study retains original source and compact evidence; produce model and visual artifacts in your chosen output directory.
 
 ## Fixed skin appearance
 

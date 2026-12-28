@@ -13,7 +13,7 @@ npm run willow:test        # weights, deformations and garment clearance samples
 npm run willow:export      # dist/willow/willow-wardrobe.glb, current complete rig and clips
 ```
 
-Open the built viewer for registered static and motion comparisons. The [current role entry](../README.md) and [shared checkpoint workflow](../../../skills/design-to-3d/references/checkpoints.md) cover actual model capture, contours and independent reload. The build is independent of reference images or video.
+Open the built viewer for registered static and motion comparisons. The [current role entry](../README.md) and [shared checkpoint workflow](../../../skills/design-to-3d/references/qa-export-tools/checkpoints.md) cover actual model capture, contours and independent reload. The build is independent of reference images or video.
 
 ## What to edit
 
@@ -79,7 +79,7 @@ poses; arbitrary live wind requires the runtime solver. This is an
 art-directed bone-based cloth model, not a full finite-element fabric
 simulation. No new dependencies or baked reference images are required.
 
-Play the continuous cloth sequence in `dist/willow/willow-wardrobe.html` and inspect front, back and both obliques at the same sampled pose/time. `npm run willow:test` invokes the actual profile and motion checks. The prototype video-capture script belonged to the older fitting room; the current [checkpoint workflow](../../../skills/design-to-3d/references/checkpoints.md) provides the shared capture convention.
+Play the continuous cloth sequence in `dist/willow/willow-wardrobe.html` and inspect front, back and both obliques at the same sampled pose/time. `npm run willow:test` invokes the actual profile and motion checks. The prototype video-capture script belonged to the older fitting room; the current [checkpoint workflow](../../../skills/design-to-3d/references/qa-export-tools/checkpoints.md) provides the shared capture convention.
 
 The same top-level role layout is used for the reference and working characters: `profile` owns parameters, `pose` the authored skeleton and hand measurements, `model/character.ts` the entry point, `cloth` the garment construction and spring associations, `motion` the demonstration, and `preview` the individual presentation. The Willow body measurements begin with the already accepted silhouette; they are independently owned, so reference proportions and glove maps stay independent of Willow. Reusable shape, weight, skeleton and spring primitives are imported from `base`. Neither the shared base nor the Willow bundle imports Pilot assets.
 

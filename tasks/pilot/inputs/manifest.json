@@ -293,6 +293,130 @@
       },
       "sha256": "81125229a7071adaeb2900ab5734ac561ee63ac11998cf3046feef21afc4f4eb",
       "bytes": 2681291
+    },
+    {
+      "path": "views/head-bald/normal-map-three-view.png",
+      "kind": "ai-generated-normal-reference",
+      "source": "ChatGPT ImageGen, actual one sample from the specified registered neutral RGB source view(s)",
+      "original_filename": "normal-map-three-view.png",
+      "original_sha256": "0793fefc02345b84d11252885028af27ec4eebda5f1cb002f50ea2a555358394",
+      "coverage": "three-panel source order: front, oblique, profile; source estimated yaw 0.00°, -39.61°, -90.00°",
+      "notes": "Actual raw generated reference prior; check registration/valid support/feature drift, requested encoding and gauge before treating as a shape constraint. Exact original bytes; no reroll or postprocessing.",
+      "image": {
+        "width": 2172,
+        "height": 724,
+        "format": "PNG"
+      },
+      "transform": "original ImageGen output copied byte-for-byte",
+      "sha256": "0793fefc02345b84d11252885028af27ec4eebda5f1cb002f50ea2a555358394",
+      "bytes": 786901,
+      "guidance": {
+        "modality": "normal",
+        "layout": "3 panels, source order",
+        "generator_prompt_key": "sheet_normal",
+        "source_provenance": "tasks/geometry-guidance-provenance.json",
+        "source_frames": [
+          {
+            "frame": 240,
+            "yaw_deg": 0,
+            "size": [
+              480,
+              520
+            ],
+            "sha256": "dd6f4bc696e4890f7166c2ddd8c0daefdd25c383398091339b46d225e99b2ad5"
+          },
+          {
+            "frame": 284,
+            "yaw_deg": -39.61,
+            "size": [
+              480,
+              520
+            ],
+            "sha256": "ecf8597801f0413ef47000bac846b76b273ccd414a200dc64c0a8e8735aa0200"
+          },
+          {
+            "frame": 330,
+            "yaw_deg": -90,
+            "size": [
+              480,
+              520
+            ],
+            "sha256": "21d5bcd8dcbf5b5db10a4000fef8ab78935b4cca4e46f142ca55dd1a7b83a923"
+          }
+        ],
+        "source_video": "tasks/pilot/inputs/turntables/gemini-head-hair-bare-body.mp4",
+        "source_video_sha256": "4e2f21f6acc88930aeddd15087c9e84e1d57cdafe811f0010b77eac2f12e9fa6",
+        "encoding": {
+          "space": "camera_space",
+          "decode": "2*RGB/255-1",
+          "positive_x": "screen-right",
+          "positive_y": "screen-up",
+          "positive_z": "toward viewer",
+          "background": "requested black; use registered valid-object mask",
+          "verification": "requested coding, not physically calibrated"
+        }
+      }
+    },
+    {
+      "path": "views/head-bald/depth-map-three-view.png",
+      "kind": "ai-generated-depth-reference",
+      "source": "ChatGPT ImageGen, actual one sample from the specified registered neutral RGB source view(s)",
+      "original_filename": "depth-map-three-view.png",
+      "original_sha256": "e667ada855b6ca39c376a054a4bc2b2a9fc03ba22c41a172c38fee753e59ad0d",
+      "coverage": "three-panel source order: front, oblique, profile; source estimated yaw 0.00°, -39.61°, -90.00°",
+      "notes": "Actual raw generated reference prior; check registration/valid support/feature drift, requested encoding and gauge before treating as a shape constraint. Exact original bytes; no reroll or postprocessing.",
+      "image": {
+        "width": 2172,
+        "height": 724,
+        "format": "PNG"
+      },
+      "transform": "original ImageGen output copied byte-for-byte",
+      "sha256": "e667ada855b6ca39c376a054a4bc2b2a9fc03ba22c41a172c38fee753e59ad0d",
+      "bytes": 779252,
+      "guidance": {
+        "modality": "depth",
+        "layout": "3 panels, source order",
+        "generator_prompt_key": "sheet_depth",
+        "source_provenance": "tasks/geometry-guidance-provenance.json",
+        "source_frames": [
+          {
+            "frame": 240,
+            "yaw_deg": 0,
+            "size": [
+              480,
+              520
+            ],
+            "sha256": "dd6f4bc696e4890f7166c2ddd8c0daefdd25c383398091339b46d225e99b2ad5"
+          },
+          {
+            "frame": 284,
+            "yaw_deg": -39.61,
+            "size": [
+              480,
+              520
+            ],
+            "sha256": "ecf8597801f0413ef47000bac846b76b273ccd414a200dc64c0a8e8735aa0200"
+          },
+          {
+            "frame": 330,
+            "yaw_deg": -90,
+            "size": [
+              480,
+              520
+            ],
+            "sha256": "21d5bcd8dcbf5b5db10a4000fef8ab78935b4cca4e46f142ca55dd1a7b83a923"
+          }
+        ],
+        "source_video": "tasks/pilot/inputs/turntables/gemini-head-hair-bare-body.mp4",
+        "source_video_sha256": "4e2f21f6acc88930aeddd15087c9e84e1d57cdafe811f0010b77eac2f12e9fa6",
+        "encoding": {
+          "space": "camera_view_relative_depth",
+          "decode": "grayscale RGB; requested nearer brighter/farther darker",
+          "background": "requested black; use registered valid-object mask",
+          "gauge": "unknown relative depth; scale/offset require independent calibration",
+          "verification": "requested monotonic coding, not metric truth"
+        }
+      }
     }
   ],
   "missing_or_unresolved": {

@@ -1,6 +1,6 @@
 # Registered multiview diagnostics (v1)
 
-One board and a numerical receipt from actual registered captures. This is the image-analysis stage of the [whole-form artistic gate](../../skills/design-to-3d/references/checkpoints.md#4-whole-form-visual-review). It uses the already pinned QA dependencies (NumPy, SciPy distance transforms/connected components and Pillow). These implement the same four image-analysis operations commonly done with OpenCV; no new OpenCV package is required.
+One board and a numerical receipt from actual registered captures. This is the image-analysis stage of the [whole-form artistic gate](../../skills/design-to-3d/references/qa-export-tools/checkpoints.md#4-whole-form-visual-review). It uses the already pinned QA dependencies (NumPy, SciPy distance transforms/connected components and Pillow). These implement the same four image-analysis operations commonly done with OpenCV; no new OpenCV package is required.
 
 ## Inputs and split
 
