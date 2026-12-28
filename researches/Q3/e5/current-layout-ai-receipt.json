@@ -1,0 +1,1473 @@
+{
+  "protocol": "same-sheet geometry holdout (efb09d6 protocol); full-sheet camera audit",
+  "fit_panels": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    7
+  ],
+  "held_panels": [
+    3,
+    6
+  ],
+  "base_fit_options": {
+    "size": 128,
+    "max_tris_budget": 1680,
+    "max_layer2_parts": 9,
+    "hole_weight": 0.3
+  },
+  "scale": 96.0,
+  "audit_size": 96,
+  "fit_size": 128,
+  "solver_sha256": "ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579",
+  "camera_auditor_sha256": "b9370cc7513880330f225d88a0799e71d56ed90852d8ddc0cb334f803ef7c67f",
+  "runner_sha256": "f809ba4239ececbd337d912dd124817b6f34c6da077f009a0a7d3079606e466e",
+  "sheets": {
+    "manju_head_hair": {
+      "source": "scratch/manju/inputs/views/head-with-hair/generated-eight-view.png",
+      "sha256": "3e3ba413f44da26063a2322e77bd647c67180a3687a811e805b554be8b071a6e",
+      "audit_status": "VALID",
+      "status": "EVALUATED",
+      "clean_fit_panels": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "conflicts": [
+        5,
+        7
+      ],
+      "nominal_yaws": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        -180.0,
+        -135.0,
+        -90.0,
+        -45.0
+      ],
+      "estimated_yaws": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        -180.0,
+        134.0,
+        -90.0,
+        40.0
+      ],
+      "estimated_dx_96": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "estimated_dx_128": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "accepted_continuous_refinement": false,
+      "held_panels": [
+        3,
+        6
+      ],
+      "arms": {
+        "arm3_raw_nominal": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 986,
+          "n_active_masses": 0,
+          "n_active_locks": 0,
+          "n_controls": 18,
+          "eval_calls": 225,
+          "runtime_sec": 13.283,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8738536703227229,
+            "min_iou": 0.864926419060967,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.864926419060967,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8827809215844786,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8715722154234871,
+            "min_iou": 0.8603635092624956,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.8603635092624956,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8827809215844786,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm3_clean_nominal": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 986,
+          "n_active_masses": 0,
+          "n_active_locks": 0,
+          "n_controls": 18,
+          "eval_calls": 230,
+          "runtime_sec": 9.016,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8440691601783548,
+            "min_iou": 0.7935285053929122,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7935285053929122,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8946098149637972,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8433788104842082,
+            "min_iou": 0.792147806004619,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.792147806004619,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8946098149637972,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm3_clean_camera_estimates": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "n_tris": 986,
+          "n_active_masses": 0,
+          "n_active_locks": 0,
+          "n_controls": 18,
+          "eval_calls": 231,
+          "runtime_sec": 8.993,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8510796497738903,
+            "min_iou": 0.790250653544518,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.790250653544518,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9119086460032626,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8514927845400928,
+            "min_iou": 0.7910769230769231,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.7910769230769231,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9119086460032626,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_raw_nominal": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1190,
+          "n_active_masses": 2,
+          "n_active_locks": 1,
+          "n_controls": 43,
+          "eval_calls": 1179,
+          "runtime_sec": 23.471,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8743474765829093,
+            "min_iou": 0.8627862261842335,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.8627862261842335,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8859087269815853,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8725600857517836,
+            "min_iou": 0.8592114445219818,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.8592114445219818,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8859087269815853,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_clean_nominal": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1066,
+          "n_active_masses": 1,
+          "n_active_locks": 0,
+          "n_controls": 27,
+          "eval_calls": 501,
+          "runtime_sec": 11.543,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8355227371690708,
+            "min_iou": 0.7869053082453725,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7869053082453725,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8841401660927689,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8349763664892831,
+            "min_iou": 0.7858125668857973,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.7858125668857973,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8841401660927689,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_clean_camera_estimates": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            -1,
+            -1
+          ],
+          "n_tris": 986,
+          "n_active_masses": 0,
+          "n_active_locks": 0,
+          "n_controls": 18,
+          "eval_calls": 424,
+          "runtime_sec": 10.221,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8491280459450261,
+            "min_iou": 0.7892950794385315,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7892950794385315,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9089610124515207,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8498185735304841,
+            "min_iou": 0.7906761346094474,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.7906761346094474,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9089610124515207,
+                "audit_conflict": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "lumine_ai_head_hair": {
+      "source": "references/hjt/generated/head-with-hair-eight-view-ai.png",
+      "sha256": "c94af686a32ea15d40eb8d6808f033d203427752041f234351e25335f669a40c",
+      "audit_status": "VALID",
+      "status": "EVALUATED",
+      "clean_fit_panels": [
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "conflicts": [
+        7
+      ],
+      "nominal_yaws": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        -180.0,
+        -135.0,
+        -90.0,
+        -45.0
+      ],
+      "estimated_yaws": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        -180.0,
+        -135.0,
+        -90.0,
+        44.0
+      ],
+      "estimated_dx_96": [
+        0.0,
+        0.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "estimated_dx_128": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "accepted_continuous_refinement": false,
+      "held_panels": [
+        3,
+        6
+      ],
+      "arms": {
+        "arm3_raw_nominal": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1162,
+          "n_active_masses": 0,
+          "n_active_locks": 4,
+          "n_controls": 46,
+          "eval_calls": 782,
+          "runtime_sec": 19.04,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8722878536591796,
+            "min_iou": 0.826112526955499,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.826112526955499,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9184631803628602,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.881326224907227,
+            "min_iou": 0.8441892694515938,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.8441892694515938,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9184631803628602,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm3_clean_nominal": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1030,
+          "n_active_masses": 0,
+          "n_active_locks": 1,
+          "n_controls": 25,
+          "eval_calls": 376,
+          "runtime_sec": 13.807,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8089967278458632,
+            "min_iou": 0.6987414369921937,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.6987414369921937,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9192520186995325,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.809402866219387,
+            "min_iou": 0.6995537137392414,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.6995537137392414,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9192520186995325,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm3_clean_camera_estimates": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "n_tris": 1074,
+          "n_active_masses": 0,
+          "n_active_locks": 2,
+          "n_controls": 32,
+          "eval_calls": 523,
+          "runtime_sec": 14.408,
+          "held_nominal_gauge": {
+            "mean_iou": 0.7984332434516072,
+            "min_iou": 0.6898302395684595,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.6898302395684595,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9070362473347549,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.7991040239531824,
+            "min_iou": 0.69117180057161,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.69117180057161,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9070362473347549,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_raw_nominal": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1162,
+          "n_active_masses": 0,
+          "n_active_locks": 4,
+          "n_controls": 46,
+          "eval_calls": 1262,
+          "runtime_sec": 23.271,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8722878536591796,
+            "min_iou": 0.826112526955499,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.826112526955499,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9184631803628602,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.881326224907227,
+            "min_iou": 0.8441892694515938,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.8441892694515938,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9184631803628602,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_clean_nominal": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1110,
+          "n_active_masses": 1,
+          "n_active_locks": 1,
+          "n_controls": 34,
+          "eval_calls": 960,
+          "runtime_sec": 18.247,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8110834276357454,
+            "min_iou": 0.7044225262488069,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7044225262488069,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9177443290226839,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8110834276357454,
+            "min_iou": 0.7044225262488069,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.7044225262488069,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9177443290226839,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_clean_camera_estimates": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            -1,
+            -1,
+            -1
+          ],
+          "n_tris": 1226,
+          "n_active_masses": 3,
+          "n_active_locks": 0,
+          "n_controls": 45,
+          "eval_calls": 1315,
+          "runtime_sec": 20.755,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8277186626921531,
+            "min_iou": 0.7111494433119021,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7111494433119021,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9442878820724041,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8301404813727329,
+            "min_iou": 0.7159930806730618,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 1,
+                "iou": 0.7159930806730618,
+                "audit_conflict": false
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.9442878820724041,
+                "audit_conflict": false
+              }
+            ]
+          }
+        }
+      }
+    },
+    "pilot_head_hair": {
+      "source": "scratch/pilot/inputs/views/head-with-hair/head-eight-view.png",
+      "sha256": "9b957aa0cf79d0351601b8f132550bbced1dfca99f828421c1c86f70cd061119",
+      "audit_status": "VALID",
+      "status": "EVALUATED",
+      "clean_fit_panels": [
+        0,
+        4,
+        5,
+        7
+      ],
+      "conflicts": [
+        1,
+        2,
+        3
+      ],
+      "nominal_yaws": [
+        0.0,
+        45.0,
+        90.0,
+        135.0,
+        -180.0,
+        -135.0,
+        -90.0,
+        -45.0
+      ],
+      "estimated_yaws": [
+        0.0,
+        -16.0,
+        -92.0,
+        -136.0,
+        -180.0,
+        -135.0,
+        -90.0,
+        -45.0
+      ],
+      "estimated_dx_96": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.0,
+        0.0,
+        10.0,
+        6.0
+      ],
+      "estimated_dx_128": [
+        0,
+        0,
+        0,
+        0,
+        4,
+        0,
+        13,
+        8
+      ],
+      "accepted_continuous_refinement": false,
+      "held_panels": [
+        3,
+        6
+      ],
+      "arms": {
+        "arm3_raw_nominal": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 986,
+          "n_active_masses": 0,
+          "n_active_locks": 0,
+          "n_controls": 18,
+          "eval_calls": 221,
+          "runtime_sec": 12.776,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8722081645362589,
+            "min_iou": 0.8563508064516129,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.8563508064516129,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8880655226209049,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8097463706925014,
+            "min_iou": 0.7081863091037403,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": -136.0,
+                "dx": 0,
+                "iou": 0.9113064322812625,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 13,
+                "iou": 0.7081863091037403,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm3_clean_nominal": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1074,
+          "n_active_masses": 0,
+          "n_active_locks": 2,
+          "n_controls": 32,
+          "eval_calls": 540,
+          "runtime_sec": 12.062,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8130819905322211,
+            "min_iou": 0.7708958422631804,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.8552681388012618,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.7708958422631804,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8250725650578272,
+            "min_iou": 0.6760359615583342,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": -136.0,
+                "dx": 0,
+                "iou": 0.9741091685573202,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 13,
+                "iou": 0.6760359615583342,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm3_clean_camera_estimates": {
+          "solver_arm": "arm3_ribbon_only",
+          "training_panels": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            -4,
+            0,
+            -8
+          ],
+          "n_tris": 1030,
+          "n_active_masses": 0,
+          "n_active_locks": 1,
+          "n_controls": 25,
+          "eval_calls": 397,
+          "runtime_sec": 11.206,
+          "held_nominal_gauge": {
+            "mean_iou": 0.765522795590472,
+            "min_iou": 0.7443087748344371,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7867368163465068,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.7443087748344371,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8467777475383067,
+            "min_iou": 0.7236196319018405,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": -136.0,
+                "dx": 0,
+                "iou": 0.9699358631747729,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 13,
+                "iou": 0.7236196319018405,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_raw_nominal": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            1,
+            2,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            45.0,
+            90.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 986,
+          "n_active_masses": 0,
+          "n_active_locks": 0,
+          "n_controls": 18,
+          "eval_calls": 221,
+          "runtime_sec": 12.761,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8722081645362589,
+            "min_iou": 0.8563508064516129,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.8563508064516129,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.8880655226209049,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8097463706925014,
+            "min_iou": 0.7081863091037403,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": -136.0,
+                "dx": 0,
+                "iou": 0.9113064322812625,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 13,
+                "iou": 0.7081863091037403,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_clean_nominal": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "n_tris": 1074,
+          "n_active_masses": 0,
+          "n_active_locks": 2,
+          "n_controls": 32,
+          "eval_calls": 718,
+          "runtime_sec": 13.248,
+          "held_nominal_gauge": {
+            "mean_iou": 0.8130819905322211,
+            "min_iou": 0.7708958422631804,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.8552681388012618,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.7708958422631804,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8250725650578272,
+            "min_iou": 0.6760359615583342,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": -136.0,
+                "dx": 0,
+                "iou": 0.9741091685573202,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 13,
+                "iou": 0.6760359615583342,
+                "audit_conflict": false
+              }
+            ]
+          }
+        },
+        "arm4_clean_camera_estimates": {
+          "solver_arm": "arm4_multi_primitive",
+          "training_panels": [
+            0,
+            4,
+            5,
+            7
+          ],
+          "training_yaws": [
+            0.0,
+            -180.0,
+            -135.0,
+            -45.0
+          ],
+          "training_observation_dx": [
+            0,
+            -4,
+            0,
+            -8
+          ],
+          "n_tris": 1110,
+          "n_active_masses": 1,
+          "n_active_locks": 1,
+          "n_controls": 34,
+          "eval_calls": 1136,
+          "runtime_sec": 15.995,
+          "held_nominal_gauge": {
+            "mean_iou": 0.7616403062698978,
+            "min_iou": 0.7421480794974771,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": 135.0,
+                "dx": 0,
+                "iou": 0.7811325330423184,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 0,
+                "iou": 0.7421480794974771,
+                "audit_conflict": false
+              }
+            ]
+          },
+          "held_estimated_gauge": {
+            "mean_iou": 0.8498963569452597,
+            "min_iou": 0.7298568507157465,
+            "views": [
+              {
+                "panel": 3,
+                "yaw": -136.0,
+                "dx": 0,
+                "iou": 0.9699358631747729,
+                "audit_conflict": true
+              },
+              {
+                "panel": 6,
+                "yaw": -90.0,
+                "dx": 13,
+                "iou": 0.7298568507157465,
+                "audit_conflict": false
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

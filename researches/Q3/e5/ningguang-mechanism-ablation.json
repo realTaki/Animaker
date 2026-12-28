@@ -1,0 +1,174 @@
+{
+  "experiment": "Q3/e5 post-review mechanism ablation on Ningguang (10000027) upper_hair",
+  "solver_sha256": "ee22a09eb81529191a4c90b787c163dfd29c62a8cdc8c890cec041a193870579",
+  "ablation_script_sha256": "f4a6970b83af13914fa90091bea79fc4c2182643ae021badaf364ac4eb52b502",
+  "ningguang_fbx_sha256": "f0fe5bcc8024ce0e3247df672189b1bc9dfad778c1ce898e5e5a11e537c8880d",
+  "note": "Disentangles crown_sep (z_crown_top), 3D residual lock seeds, and 80T volumetric mass candidates without altering frozen compositional_hair.py. Endpoints arm3_ribbon_only and arm4_multi_primitive are asserted identical to actual-summary.json.",
+  "variants": {
+    "arm3_ribbon_only": {
+      "flags": {
+        "crown_sep": false,
+        "use_3d_lock_seeds": false,
+        "allow_mass": false
+      },
+      "matches_frozen_endpoint": "arm3_ribbon_only",
+      "n_tris": 1402,
+      "n_active_masses": 0,
+      "n_active_locks": 6,
+      "n_controls": 60,
+      "crown_separated_top": false,
+      "eval_calls": 1049,
+      "runtime_sec": 18.694,
+      "val2_iou": 0.78909,
+      "val2_hf_pooled": 0.24389,
+      "held11_iou": 0.81078,
+      "held11_hf_pooled": 0.24445,
+      "held11_hf_macro": 0.52215,
+      "held11_depth_over_H": 0.05566,
+      "held8_iou": 0.81598,
+      "held8_hf_pooled": 0.24617,
+      "held8_hf_macro": 0.3071,
+      "sym_rms_over_H": 0.02847,
+      "sym_p95_over_H": 0.06397,
+      "census": {
+        "n_tris": 1402,
+        "inward_area_frac": 0.215,
+        "hit_rays": 1094,
+        "multi_hit_rays": 163,
+        "multi_hit_frac": 0.149
+      }
+    },
+    "ablation_crown_only": {
+      "flags": {
+        "crown_sep": true,
+        "use_3d_lock_seeds": false,
+        "allow_mass": false
+      },
+      "matches_frozen_endpoint": null,
+      "n_tris": 1314,
+      "n_active_masses": 0,
+      "n_active_locks": 4,
+      "n_controls": 46,
+      "crown_separated_top": true,
+      "eval_calls": 772,
+      "runtime_sec": 14.903,
+      "val2_iou": 0.79336,
+      "val2_hf_pooled": 0.09884,
+      "held11_iou": 0.79753,
+      "held11_hf_pooled": 0.15383,
+      "held11_hf_macro": 0.28943,
+      "held11_depth_over_H": 0.04963,
+      "held8_iou": 0.8066,
+      "held8_hf_pooled": 0.23632,
+      "held8_hf_macro": 0.3001,
+      "sym_rms_over_H": 0.03271,
+      "sym_p95_over_H": 0.0714,
+      "census": {
+        "n_tris": 1314,
+        "inward_area_frac": 0.1949,
+        "hit_rays": 1041,
+        "multi_hit_rays": 136,
+        "multi_hit_frac": 0.1306
+      }
+    },
+    "ablation_crown_3dlocks": {
+      "flags": {
+        "crown_sep": true,
+        "use_3d_lock_seeds": true,
+        "allow_mass": false
+      },
+      "matches_frozen_endpoint": null,
+      "n_tris": 1314,
+      "n_active_masses": 0,
+      "n_active_locks": 4,
+      "n_controls": 46,
+      "crown_separated_top": true,
+      "eval_calls": 971,
+      "runtime_sec": 15.984,
+      "val2_iou": 0.79336,
+      "val2_hf_pooled": 0.09884,
+      "held11_iou": 0.79753,
+      "held11_hf_pooled": 0.15383,
+      "held11_hf_macro": 0.28943,
+      "held11_depth_over_H": 0.04963,
+      "held8_iou": 0.8066,
+      "held8_hf_pooled": 0.23632,
+      "held8_hf_macro": 0.3001,
+      "sym_rms_over_H": 0.03271,
+      "sym_p95_over_H": 0.0714,
+      "census": {
+        "n_tris": 1314,
+        "inward_area_frac": 0.1949,
+        "hit_rays": 1041,
+        "multi_hit_rays": 136,
+        "multi_hit_frac": 0.1306
+      }
+    },
+    "ablation_mass_only": {
+      "flags": {
+        "crown_sep": false,
+        "use_3d_lock_seeds": true,
+        "allow_mass": true
+      },
+      "matches_frozen_endpoint": null,
+      "n_tris": 1678,
+      "n_active_masses": 4,
+      "n_active_locks": 5,
+      "n_controls": 89,
+      "crown_separated_top": false,
+      "eval_calls": 2976,
+      "runtime_sec": 29.876,
+      "val2_iou": 0.82381,
+      "val2_hf_pooled": 0.13122,
+      "held11_iou": 0.83986,
+      "held11_hf_pooled": 0.20894,
+      "held11_hf_macro": 0.39634,
+      "held11_depth_over_H": 0.04555,
+      "held8_iou": 0.8399,
+      "held8_hf_pooled": 0.20695,
+      "held8_hf_macro": 0.29802,
+      "sym_rms_over_H": 0.02902,
+      "sym_p95_over_H": 0.06116,
+      "census": {
+        "n_tris": 1678,
+        "inward_area_frac": 0.227,
+        "hit_rays": 1109,
+        "multi_hit_rays": 240,
+        "multi_hit_frac": 0.2164
+      }
+    },
+    "arm4_multi_primitive": {
+      "flags": {
+        "crown_sep": true,
+        "use_3d_lock_seeds": true,
+        "allow_mass": true
+      },
+      "matches_frozen_endpoint": "arm4_multi_primitive",
+      "n_tris": 1634,
+      "n_active_masses": 4,
+      "n_active_locks": 4,
+      "n_controls": 82,
+      "crown_separated_top": true,
+      "eval_calls": 2895,
+      "runtime_sec": 29.706,
+      "val2_iou": 0.82425,
+      "val2_hf_pooled": 0.03847,
+      "held11_iou": 0.83763,
+      "held11_hf_pooled": 0.10328,
+      "held11_hf_macro": 0.37298,
+      "held11_depth_over_H": 0.04462,
+      "held8_iou": 0.83839,
+      "held8_hf_pooled": 0.11254,
+      "held8_hf_macro": 0.24925,
+      "sym_rms_over_H": 0.02627,
+      "sym_p95_over_H": 0.05968,
+      "census": {
+        "n_tris": 1634,
+        "inward_area_frac": 0.2058,
+        "hit_rays": 1038,
+        "multi_hit_rays": 159,
+        "multi_hit_frac": 0.1532
+      }
+    }
+  }
+}
