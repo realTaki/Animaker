@@ -10,4 +10,4 @@
 
 **Measures.** Outline error at fitted and untouched angles, number of visible lock tips and overlaps against the drawing, crossings between locks at rest and in a head turn ([crossing gate](../../../base/qa/triangle-crossings.md)), triangles, simulation time, and a blind preference between renders in the same material.
 
-**Relation to [e7](../e7/README.md).** e7 asks how well compact card representations reproduce existing game hair from known geometry. This experiment starts from a drawing and compares two ways of building. If e7 settles on a representation, arm 2 should use it.
+**Relation to [e7](../e7/experiment.ipynb).** e7 asks how well compact card representations reproduce existing game hair from known geometry. This experiment starts from a drawing and compares two ways of building. If e7 settles on a representation, arm 2 should use it.
