@@ -4,6 +4,7 @@ Editable Pilot character study with portable GLB export, optical parts, and hair
 
 - [Reference inputs](inputs/README.md) · [manifest](inputs/manifest.json)
 - [Migration history](MIGRATION.md) · [modeling skill](../../skills/design-to-3d/SKILL.md)
+- [Actual carrier and registration study](studies/carrier-structure/README.md): three rejected structural edits and the shared camera-depth correction.
 
 **Benchmark objective.** Reconstruct the recognizable head, eyes and layered hair from the registered Pilot design, retaining an editable rest cage and standard portable expression/motion output. Evaluate using the [common task contract](../README.md) and the exact registered inputs.
 

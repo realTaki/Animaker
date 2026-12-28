@@ -867,8 +867,8 @@
           },
           "status": "negative",
           "summary": {
-            "en": "6.6 ms mesh; fitted held landmarks improve but all three roles miss the 7 px gate.",
-            "zh": "网格计算 6.6 ms；拟合改善留出特征，但三个角色均未达 7 px 门槛。"
+            "en": "6.6 ms mesh; wider bounds still fail. Full CPU fit worsens source alignment.",
+            "zh": "网格 6.6 ms；放宽参数仍未通过。完整 CPU 拟合使参考对齐变差。"
           },
           "link": "researches/Q2/e8/experiment.ipynb"
         }
@@ -1456,8 +1456,8 @@
         "zh": "快速真人先验遇上动漫"
       },
       "caption": {
-        "en": "Actual held faces, mean and fitted GNM meshes, GLR correspondence. All three absolute fit gates fail.",
-        "zh": "真实留出参考、原始与拟合 GNM 网格及 GLR 对应。三个角色均未达绝对门槛。"
+        "en": "Actual mean, bounded and wider fitted GNM meshes. More shape freedom increases folds without meeting the held target.",
+        "zh": "真实平均、有限及放宽 GNM 拟合网格。更大参数范围引入折叠，仍未达到留出目标。"
       }
     }
   ],

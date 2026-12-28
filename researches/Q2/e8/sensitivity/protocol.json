@@ -1,0 +1,50 @@
+{
+  "scope": "Actual Q2/e8 sensitivity follow-up motivated by saturated \u00b13 and nonconvergence at 12. Existing historically evaluated source holdout, not new blind test; no retuning after this sensitivity readout.",
+  "preregisteredEpoch": 1798432829.85948,
+  "sourceOriginalConfigSha256": "fa4452242ce4c8262cb9b58c0bb202db9dec52886794810902bef788c7b109d5",
+  "sourceOriginalCodeSha256": "f8b68e2d12c82e3ff1d4502ee6e554506dd76d27e9a3a0c48a4816f91a3d2ec3",
+  "sourceOriginalResultSha256": "c2b8e159a127e7ee3b81eeb1b096a7aab09c878ef288ad163d5a3c4041b945ec",
+  "sourceModelSha256": "89bfb586614cf9baf7afbbe552877d6e96ea9d1877117fb8d01ebca0b0a2fc44",
+  "existingOriginalCandidates": {
+    "pilot": "66717d92f0654e3997f78685d336507f4d89d27266231110ff027623add8a2df",
+    "manju": "4afc3b6afc1f5669f9ba56d4c3abcebd4aa795562531ad1eee7c9de1472f62af",
+    "willow": "b8cbddb6514e477fbfa4c836c5a679833176049f760782adc46b769239c955cf"
+  },
+  "newScriptSha256": "8e58b59650996cc5cb56be5674d0af7b507c09d58b48995eaca7644f5932b024",
+  "arms": [
+    {
+      "id": "B12",
+      "absBound": 3,
+      "maximumAlternatingIterations": 12,
+      "purpose": "exact prior replay control"
+    },
+    {
+      "id": "C96",
+      "absBound": 3,
+      "maximumAlternatingIterations": 96,
+      "purpose": "convergence only"
+    },
+    {
+      "id": "D96",
+      "absBound": 6,
+      "maximumAlternatingIterations": 96,
+      "purpose": "wider identity prior on same convergence budget"
+    }
+  ],
+  "sameObjective": {
+    "identityDim": 170,
+    "zeroExpressionAndPose": true,
+    "ridgePixelsPerCoefficient": 3,
+    "earlyStopCoefficientDeltaNorm": 0.01,
+    "cameraAndLandmarkMapping": "exact original run.py functions and sparse code; same model, roster, fixed feature mapping, per-view weak perspective bound, held camera registration anchors only",
+    "threads": 2
+  },
+  "analysis": {
+    "training": "actual per-iteration numerical objective including ridge, convergence, saturation, timings, original candidate exact",
+    "originalHeldAbsoluteGate": "relative gain against mean >= 15%, <=7px on all three real prior-held roles",
+    "sensitivity": "C96-B12 isolates iteration budget; D96-C96 isolates bound at same cap/early stop; report all roles, no selecting favorable row",
+    "geometry": "canonical strict pairs full raw indexed actual official neutral mesh, baseline mean and B12, new/removed pair IDs; renderer visible triangle-group subset (not view visibility); degeneracy, area ratios, normal-dot change vs shape mean, displacement and true width/height ratio; zero new visible-group crossings desired before any practical recommendation",
+    "visual": "one actual ordinary original software clay and manual/predicted held overlay board, same original camera procedure; inspect all3; no model promotion, no expression/texture, no post-hoc lower ridge or held shape fit"
+  },
+  "separation": "Fit only source roster split fit; all B12 C96 D96 freeze exact coefficients/positions before evaluate stage; held registration anchors only after freeze. No source/private model arrays published."
+}

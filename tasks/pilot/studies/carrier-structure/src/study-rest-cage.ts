@@ -1,0 +1,13 @@
+import {writeFileSync} from 'node:fs';
+import cage from './tasks/pilot/profile/pilot-neutral-quads.json';
+import {authoredTemple} from './tasks/pilot/model/temporal-rest';
+import {artOrbitPoint} from './tasks/pilot/model/optical-rest';
+import {authoredMalar} from './tasks/pilot/model/malar-rest';
+import {fittedOralCage,oralRestPoint} from './tasks/pilot/model/oral-rest';
+import {nasalRestPoint} from './tasks/pilot/model/nasal-rest';
+import {evaluateCage} from './tasks/pilot/adapters/model/editable-cage';
+const fitted=cage.vertices.map(p=>artOrbitPoint(...authoredTemple.point(p[0],p[1],p[2])));
+const cheek=fitted.map(authoredMalar);
+const rest=fittedOralCage(cheek,cage.loops['Oral.seam']).map(nasalRestPoint);
+const e=evaluateCage({...cage,vertices:rest},1);
+writeFileSync('study/rest-cage.json',JSON.stringify({low:rest,high:e.vertices,faces:e.quads,index:Array.from(e.geometry.index!.array),normal:Array.from(e.geometry.getAttribute('normal').array),loops:e.realMeshEdgeLoops}));
