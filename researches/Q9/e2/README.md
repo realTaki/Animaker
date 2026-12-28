@@ -1,6 +1,6 @@
 # Q9/e2 — Corrective bend shapes on real character joints
 
-**Status:** protocol fixed, not yet run.
+**Status:** completed on one elbow and one knee. The claim **holds** on both, with one gap: it does not fill the hollow behind the knee.
 
 **Claim to test.** [`bendCorrection`](../../../base/rig/bend-correction.mjs) keeps a bent elbow or knee from thinning. So far this is measured only on a test tube (71% to 100% of joint depth at 90°).
 
@@ -11,6 +11,46 @@
 **Measures.** At 0°, 45°, 90°, 120° and 135°: joint depth and cross-section area relative to rest, strict self crossings, largest movement away from the joint, and cloth clearance. Export to GLB as a morph target and measure the reloaded file.
 
 **Fails if**, on either joint, arm 3 keeps less than 90% of the depth at 90°, adds self crossings over arm 1, or is no better than arm 2. If two extra loops do the same job, the skill should recommend those.
+
+## Result
+
+![Elbow and knee bent by every arm](comparison.png)
+
+Depth and area are percent of rest, measured on the reloaded GLB.
+
+| Joint | Arm | Depth 45° | **Depth 90°** | Depth 120° | Depth 135° | Area 90° | Thinnest of nine cuts, 90° | Self crossings 90° / 135° |
+|---|---|---|---|---|---|---|---|---|
+| Willow's elbow (sleeve) | 1 plain | 93 | **72** | 52 | 40 | 72 | 72 | 573 / 760 |
+| | 2 two more loops | 93 | **72** | 52 | 40 | 72 | 72 | 691 / 940 |
+| | 3 `bendCorrection` | 100 | **98** | 96 | 95 | 98 | 98 | 503 / 682 |
+| | 4 both | 100 | **98** | 96 | 95 | 98 | 98 | 599 / 806 |
+| Pilot's knee | 1 plain | 93 | **71** | 51 | 40 | 71 | 53 | 0 / 158 |
+| | 2 two more loops | 93 | **71** | 51 | 40 | 71 | 53 | 0 / 160 |
+| | 3 `bendCorrection` | 100 | **99** | 98 | 98 | 99 | 65 | 0 / 126 |
+| | 4 both | 100 | **99** | 98 | 98 | 99 | 65 | 1 / 126 |
+| | 5 the model's own helper bones | 114 | **142** | 139 | 138 | 150 | 101 | 54 / 290 |
+
+- **It keeps the depth.** 98% at the elbow and 99% at the knee at a right angle, against 72% and 71% without it, close to the test tube.
+- **Two more loops do nothing.** They change no depth, because new points take the average of their neighbours' weights and so land on the same bent surface. Both limbs already had rows every 1 to 2 cm.
+- **No new self crossings.** At every angle arm 3 had as many as arm 1 or fewer. But a tight bend still folds the inside of the sleeve and the back of the knee through itself; the correction does not cure that.
+- **The hollow of the knee stays.** Two centimetres or more away from the joint line the trousers still pinch: the thinnest cut keeps 65%, up from 53%. The knee's weights run aslant (high in front, low behind), and turning each point by its own share cannot fill what that slant leaves out. The picture shows the notch.
+- **The helper bones Pilot already has** fill that hollow, but swell the joint to 142% and add 54 crossings at 90°. Neither is right alone.
+- **It stays local.** More than two limb radii away nothing moves at the elbow, and at most 1.7 mm at the knee. The largest shift at the joint itself is 16 mm (elbow) and 22 mm (knee) at 90°.
+- **Blending two targets works.** Halfway between 45° and 90°, half of each target gave 102 and 103% of the depth.
+- **Clothes.** The knee pads already crossed the trousers 1,071 times at rest, as they are sunk into them; bending changed that by less than 3% in arms 1 and 3 alike. The sleeve already crosses the cuff, tucks and mantle at rest (510), and doubles that when bent, slightly less with the correction. So pads and trims must get the same correction as the cloth under them, as they did here for the knee.
+
+**Practical rule.** Use `bendCorrection` at elbows and knees and drive one target per 45°. Do not add loops for this purpose where rows are already 1 to 2 cm apart. Where the hollow behind the knee shows, add a small extra push there, by hand or with a helper bone much weaker than Pilot's.
+
+**Limits.** One elbow and one knee from the same workflow, both under clothes: Willow has no arm inside her sleeve. Angles are about one fixed hinge; twisting and collision are not tested. Pilot's arms 1 to 4 replace its two helper bones by an even share of thigh and shin. "Depth" is the widest measure of a cut, so read it together with the thinnest cut.
+
+## Run
+
+```bash
+npm run willow:export && npm run pilot:export     # Pilot needs Node 24 to match its accepted file
+python researches/Q9/e2/run.py                    # about two minutes on a CPU
+```
+
+All numbers: [result.json](result.json). A second full run gave the same file.
 
 ## Details fixed before the first run
 

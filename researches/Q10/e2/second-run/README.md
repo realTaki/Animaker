@@ -1,6 +1,6 @@
 # Q10/e2 — Smooth lighting normals on real faces
 
-**Status:** protocol fixed, not yet run.
+**Status:** completed on two heads. The claim **fails as registered**: the stains go, but the nose shadow goes with them.
 
 **Claim to test.** Lighting a face as if it were a smooth egg ([`softNormals`](../../../../base/drawing/soft-normals.mjs)) removes stains from two-tone shading without losing the shape. So far measured on one bumpy test face (worst case from four light and shadow patches to two).
 
@@ -11,6 +11,46 @@
 **Measures.** Over a sweep of light directions and eight cameras: number of separate shadow patches on the face, length of the light and shadow border, largest jump of the border for a 5° light step, and whether the nose and jaw shadow is still there. Blind preference between renders. Normals are read from the reloaded GLB.
 
 **Fails if** arm 2 does not reduce stray patches on both heads, removes the nose shadow at every light direction, or is no better than arm 4. [e1](../../e1/README.md) covers painted, fixed shade and is not repeated here.
+
+## Result
+
+![Five kinds of normals on both heads](comparison.png)
+
+1,728 two-tone pictures per arm and head (8 cameras, 216 light directions), drawn from the reloaded GLB. "Stray" counts light or dark patches beyond one of each.
+
+| Head | Arm | Stray patches per picture | Border length, % of head height | Mean border jump per 5° | Directions with a nose shadow (of 108) |
+|---|---|---|---|---|---|
+| Willow | 1 geometric | 1.09 | 144 | 3.7% | 20 |
+| | **2 `softNormals`** | **0.76** | 131 | 2.8% | **0** |
+| | 3 half strength | 0.89 | 135 | 3.3% | 8 |
+| | 4 Laplacian, 300 steps | 0.74 | 132 | 3.1% | 0 |
+| | 5 nose kept | 0.91 | 135 | 2.8% | 4 |
+| Manju | 1 geometric | 3.82 | 196 | 3.8% | 64 |
+| | **2 `softNormals`** | **1.18** | 123 | 3.0% | **0** |
+| | 3 half strength | 2.34 | 150 | 3.5% | 44 |
+| | 4 Laplacian, 300 steps | 1.34 | 126 | 3.4% | 0 |
+| | 5 nose kept | 1.42 | 129 | 3.0% | 10 |
+
+- **Fewer stains: yes, on both heads.** Zero cannot be reached: the eye openings and the neck cut the face, so even a perfect egg shows 0.62 and 0.75 stray patches. Of what could be removed, `softNormals` removed about 70% on Willow and 85% on Manju.
+- **Nose shadow: gone at every light direction.** This is what breaks the claim. An egg has no nose, so at full strength it cannot be otherwise.
+- **Against Laplacian smoothing: ahead, but not by much.** No number of steps matched it on stray patches and jump together. At 300 steps smoothing came close, with slightly fewer patches on Willow, and it needs no egg and no mask. It also lost the nose shadow, already at 30 steps (10 on Manju).
+- **Jaw shadow stays** in every arm (dark share within 0.02), because the neck keeps its real normals.
+- **Keeping the nose (arm 5)** brings the shadow back in only 4 of 20 and 10 of 64 directions, and leaves a lit island on the nose when the light comes from the side (second and fourth row).
+- **Preference** over eight scenes, best to worst mean place: arm 2 (1.4), arm 4 and arm 5 (2.6 each), half strength (3.6), geometric (4.8). Arm 5 came first in three front views and last in two side views. One AI judge, blind to the labels but the author of this test ([judge.json](judge.json)); not a human preference.
+
+**Practical rule.** Use `softNormals` at full strength for the face, and do not expect a nose shadow from it. Draw that shadow as a separate shape or in a face shadow map. On Manju, whose face relief is rougher, the gain is large; on an already smooth face like Willow's it is small.
+
+**Limits.** Two heads by the same workflow, without hair. No cast shadows and no bias or ramp: a pixel is lit or not. The optional sample head with authored normals was not added. One reference line was added after the first run, to learn the lowest possible count ("floor" in [result.json](result.json)); no threshold was changed.
+
+## Run
+
+```bash
+npm run willow:export && npm run manju:export
+python researches/Q10/e2/second-run/run.py                 # about four minutes on four CPU cores
+python researches/Q10/e2/second-run/run.py --blind DIR     # new shuffled pictures for a judge
+```
+
+[scene.py](../../e3/scene.py) reads, poses, edits and draws GLB files on the CPU with NumPy. Q10/e3, Q9/e2 and Q9/e3 use it too.
 
 ## Details fixed before the first run
 

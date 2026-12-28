@@ -159,16 +159,22 @@ class Camera:
         """Pixel x, pixel y (down) and nearness: larger is closer, linear in the picture."""
         q = (v - self.target) @ self.axes.T
         k = 1 if self.distance is None else self.distance / (self.distance - q[:, 2])
-        near = q[:, 2] if self.distance is None else -self.distance * k
+        near = q[:, 2] if self.distance is None else self.distance * k
         s = self.scale * k
         return np.c_[self.size[1] / 2 + q[:, 0] * s, self.size[0] / 2 - q[:, 1] * s, near]
 
     def depth(self, near):
         """Metres towards the camera from the target plane."""
-        return near if self.distance is None else self.distance + self.distance ** 2 / near
+        return near if self.distance is None else self.distance - self.distance ** 2 / near
 
 
-def raster(xyz, tri, size, cull=None, chunk=4_000_000):
+def spread(first, count):
+    """0-based item numbers for groups of `count`, plus the group of each."""
+    group = np.repeat(np.arange(len(count)), count)
+    return group, np.arange(len(group)) - np.repeat(np.cumsum(count) - count, count) + first[group]
+
+
+def raster(xyz, tri, size, cull=None, chunk=1_000_000):
     """Nearest triangle and its corner weights at every pixel centre; triangle -1 is empty.
     cull='back' drops triangles that face away, cull='front' those that face the camera."""
     h, w = size
@@ -180,29 +186,39 @@ def raster(xyz, tri, size, cull=None, chunk=4_000_000):
     ok = (np.abs(area) > 1e-12) & (hi >= lo).all(1) & (True if cull is None else area < 0 if cull == 'back' else area > 0)
     ids = np.flatnonzero(ok)
     near, best, bary = np.full(h * w, -np.inf), np.full(h * w, -1), np.zeros((h * w, 3))
-    count = np.prod(hi[ids] - lo[ids] + 1, axis=1)
-    start = 0
-    total = np.cumsum(count)
-    while start < len(ids):
+    # Rows of each triangle, then the stretch of pixel centres inside it on that row.
+    which, y = spread(lo[ids, 1], hi[ids, 1] - lo[ids, 1] + 1)
+    t = ids[which]
+    left, right = np.full(len(t), np.inf), np.full(len(t), -np.inf)
+    for k in range(3):
+        a, b = p[t, k], p[t, (k + 1) % 3]
+        d = b[:, 1] - a[:, 1]
+        with np.errstate(divide='ignore', invalid='ignore'):
+            f = (y + .5 - a[:, 1]) / d
+        on = (d != 0) & (f >= -1e-9) & (f <= 1 + 1e-9)
+        x = a[on, 0] + f[on] * (b[on, 0] - a[on, 0])
+        left[on], right[on] = np.minimum(left[on], x), np.maximum(right[on], x)
+    ok = right >= left
+    t, y = t[ok], y[ok]
+    x0 = np.maximum(np.ceil(left[ok] - .5 - 1e-7), 0).astype(int)
+    x1 = np.minimum(np.floor(right[ok] - .5 + 1e-7), w - 1).astype(int)
+    ok = x1 >= x0
+    t, y, x0, count = t[ok], y[ok], x0[ok], (x1 - x0 + 1)[ok]
+    total, start = np.cumsum(count), 0
+    while start < len(t):
         stop = max(start + 1, int(np.searchsorted(total, (total[start - 1] if start else 0) + chunk)))
-        t, c = ids[start:stop], count[start:stop]
-        which = np.repeat(np.arange(len(t)), c)
-        k = np.arange(len(which)) - np.repeat(np.cumsum(c) - c, c)
-        wide = (hi[t, 0] - lo[t, 0] + 1)[which]
-        x, y = lo[t, 0][which] + k % wide, lo[t, 1][which] + k // wide
-        a, b, d = p[t[which], 0], p[t[which], 1], p[t[which], 2]
-        px, py, s = x + .5, y + .5, area[t[which]]
+        g, x = spread(x0[start:stop], count[start:stop])
+        tt, yy = t[start:stop][g], y[start:stop][g]
+        a, b, d = p[tt, 0], p[tt, 1], p[tt, 2]
+        px, py, s = x + .5, yy + .5, area[tt]
         u = ((d[:, 0] - b[:, 0]) * (py - b[:, 1]) - (d[:, 1] - b[:, 1]) * (px - b[:, 0])) / s
         v = ((a[:, 0] - d[:, 0]) * (py - d[:, 1]) - (a[:, 1] - d[:, 1]) * (px - d[:, 0])) / s
-        q = 1 - u - v
-        inside = (u >= -1e-9) & (v >= -1e-9) & (q >= -1e-9)
-        at, z = (y * w + x)[inside], (u * a[:, 2] + v * b[:, 2] + q * d[:, 2])[inside]
-        order = np.lexsort((z, at))
-        at, last = at[order], np.r_[np.flatnonzero(np.diff(at[order])), len(order) - 1] if len(order) else np.array([], int)
-        at, pick = at[last] if len(last) else at, order[last] if len(last) else order
-        z, w3, tt = z[pick], np.c_[u, v, q][inside][pick], t[which[inside]][pick]
-        win = z > near[at]
-        near[at[win]], best[at[win]], bary[at[win]] = z[win], tt[win], w3[win]
+        z, at = u * a[:, 2] + v * b[:, 2] + (1 - u - v) * d[:, 2], yy * w + x
+        ahead = np.flatnonzero(z > near[at])
+        order = ahead[np.lexsort((z[ahead], at[ahead]))]
+        if len(order):
+            pick = order[np.r_[np.flatnonzero(np.diff(at[order])), len(order) - 1]]
+            near[at[pick]], best[at[pick]], bary[at[pick]] = z[pick], tt[pick], np.c_[u[pick], v[pick], 1 - u[pick] - v[pick]]
         start = stop
     return best.reshape(h, w), bary.reshape(h, w, 3), near.reshape(h, w)
 
