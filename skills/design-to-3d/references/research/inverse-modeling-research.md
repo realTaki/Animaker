@@ -1,5 +1,9 @@
 # Research protocol: mapping imperfect multiview art to editable geometry
 
+## Before an experiment
+
+Check the [current research index](../../../../researches/README.md) and [open PRs](https://github.com/realTaki/animake/pulls), including their current heads, changed Q/e paths and actual source evidence. Coordinate one primary owner per active study. Use an existing method and measured artifacts when applicable; add a distinct matched comparison to the same current notebook rather than repeat an already completed run. Select whichever method performs best under the verified conditions, regardless of its authoring tool or agent.
+
 ## Scope and workflow setting
 
 Animake studies AI-assisted reconstruction of editable, stylized anime heads and hair from one or two concept images expanded into multiview reference sheets (e.g., 4 or 8 views) or an optional 360° turnaround video. We evaluate aesthetic fidelity, 3D surface and normal accuracy, topology quality, editability, deformation, and practical modeling time along the quality–complexity Pareto frontier. Body, clothing, and full-character integration are later phases.
