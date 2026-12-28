@@ -453,15 +453,15 @@
         {
           "id": "e1",
           "title": {
-            "en": "Pilot camera calibration",
-            "zh": "Pilot 相机标定"
+            "en": "Pilot and Lumine camera calibration",
+            "zh": "Pilot 与 Lumine 相机标定"
           },
           "status": "negative",
           "summary": {
-            "en": "Landmark-only correction worsened held silhouette error 3.358 → 4.370 px; retain earlier registration.",
-            "zh": "仅使用关键点校正使留出轮廓误差升高 3.358 → 4.370 px；保留原标定。"
+            "en": "Pilot: held marker error falls, but silhouette error 3.358 → 4.370 px. Lumine: known true yaw joint error .300° on 5/6, one missing region; generated profiles disagree. Both automatic corrections rejected.",
+            "zh": "Pilot：留出关键点误差下降，轮廓误差却 3.358 → 4.370 px。Lumine：已知真实相机 5/6 联合角度误差 .300°，一视图缺失区域；生成侧面不一致。两项自动校正均拒绝。"
           },
-          "link": "researches/Q1/e1/README.md"
+          "link": "researches/Q1/e1/experiment.ipynb"
         },
         {
           "id": "e2",
@@ -711,6 +711,18 @@
     }
   ],
   "figures": [
+    {
+      "id": "q1-camera",
+      "qid": "Q1/e1",
+      "title": {
+        "en": "Known-camera face shell versus generated references",
+        "zh": "已知相机的脸壳与生成参考对比"
+      },
+      "caption": {
+        "en": "Ordinary actual known-source renders, generated nominal views, and nearest known camera templates reveal profile mismatches. All automatic corrections abstain.",
+        "zh": "实际已知模型的普通渲染、生成名义视图和最接近的已知相机模板，显示侧脸不一致；自动校正全部拒判。"
+      }
+    },
     {
       "id": "q1-axis",
       "qid": "Q1/e4",

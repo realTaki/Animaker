@@ -4,7 +4,7 @@ Animaker researches an AI-assisted 3D modeling pipeline that turns one or two co
 
 The pipeline targets a realistic workflow: a designer brings concept art to a general AI agent running primarily on **CPU + AI image generation**, with **360° turnaround video** and **GPU inference priors (e.g., Kaggle)** treated as optional enhancements rather than hard requirements. Classical geometry, numerical optimization, learned priors, differentiable rendering, and hybrid methods are all welcome and compared on the quality–complexity frontier.
 
-See [researches/](researches/README.md) for active research questions and experiments, and [skills/design-to-3d/](skills/design-to-3d/SKILL.md) for the reusable modeling skill.
+Visit the [interactive research progress page](https://realtaki.github.io/Animaker/) for character renders, actual visual comparisons, and current experiment status. See [researches/](researches/README.md) for active research questions and experiments, and [skills/design-to-3d/](skills/design-to-3d/SKILL.md) for the reusable modeling skill.
 
 ## Workflow (template route)
 
