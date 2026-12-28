@@ -766,12 +766,12 @@
             "en": "Willow hair operators",
             "zh": "Willow 发束算子"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Actual sweep vs NURBS and loft; protocol locked.",
-            "zh": "实际扫掠、NURBS 与 Loft 对照，方案已锁定。"
+            "en": "NURBS smoother, 80 self-crossings. Loft changes contact and UV; both missed gates.",
+            "zh": "NURBS更平滑却新增80对自交；Loft改变接触及UV，两者未达标。"
           },
-          "link": "researches/Q9/e1/README.md"
+          "link": "researches/Q9/e1/experiment.ipynb"
         }
       ]
     }
@@ -895,6 +895,18 @@
       "caption": {
         "en": "Real Barbara and Lumine hair; gold shows the only replaced locks. Root-axis orientation helps, but all four B locks miss absolute geometry gates.",
         "zh": "Barbara 与 Lumine 实际发型；金色为仅替换的发束。根部方向有益，但 B 四束均未过绝对几何门槛。"
+      }
+    },
+    {
+      "id": "q9-hair-operators",
+      "qid": "Q9/e1",
+      "title": {
+        "en": "Hair geometry operators",
+        "zh": "发束几何算子"
+      },
+      "caption": {
+        "en": "Same Willow controls, sweep vs NURBS vs Loft. Smoother or equal silhouette can still change physical geometry.",
+        "zh": "相同 Willow 控制点：扫掠、NURBS、Loft 对照。轮廓相同或更平滑仍可能改变实际几何。"
       }
     }
   ],

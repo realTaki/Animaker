@@ -6,4 +6,4 @@
 
 **Metrics.** Actual matched-view visual quality, physical topology and attachment, local edit response and collateral changes, control count, render/export compatibility, runtime, integration effort, and human edits. Record the tool's capabilities and cost separately from the agent-skill comparison in [Q7](../Q7/README.md).
 
-- [e1 — Actual Willow hair operator comparison](e1/README.md): in progress; protocol locked before comparing current sweep, existing official NURBS and newer official loft.
+- [e1 — Actual Willow hair operator comparison](e1/experiment.ipynb): completed; both alternatives miss the preregistered criteria (NURBS 8/9, Loft 7/9). NURBS improves sampled smoothness but requires intersection and edit checks; Loft preserves section positions but changes contact and native UV correspondence.

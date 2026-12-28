@@ -1,0 +1,38 @@
+# Optional Blender tooling: compatibility and workflow lessons
+
+Reviewed the [EL4CTEO Blender Skills 2.1.3 source](https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e) (MIT, [license](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/LICENSE), Copyright 2026 EL4CTEO). Its headless tools target Blender 5.2/5.3. We inspected actual implementation and tested selected scripts directly using the installed Blender 4.3.2 and two attributed source models from [Q2/e6](../researches/Q2/e6/experiment.ipynb). This is a tool compatibility check; the project continues to support lightweight Three.js authoring and optional Blender.
+
+## Observed behavior
+
+| Real tool | Measured result |
+|---|---|
+| Environment | Blender 4.3.2, background Python 3.13.5, CPU; new 5.x geometry node, action, Eevee and exporter APIs require version-specific selection. |
+| Asset QA | Godette head 204T, ears 56T, eyes 202T; zero nonmanifold edges or degenerate triangles. Two eye overlays were flagged as detached islands: inspect the intended Shrinkwrap contacts and classify them by component purpose. |
+| Per-island UV density | Godette head: 4 islands, mean 253.5 px/source unit, min/max 238.8–276.7, spread 1.16. Source axes use an arbitrary unit scale, so use this as an intra-asset density measurement. |
+| Shape-key report | Actual female VRoid import: 124 targets including all 52 required named ARKit channels; three neutral/zero-offset keys. The report measures real delta support; the geometry and behavior of blink/jaw remain separate checks. |
+| Static export | Requesting three named meshes (462T) resolves through the actual hierarchy to ten meshes and an armature (937T). The original requested-only comparison catches the scope mismatch; the resolved source set and imported set match at actual frame 2: 937T and maximum bidirectional point error 9.91 × 10⁻⁷ source coordinate units. Export contains zero images and animations. |
+| Animation resource query | Actual Godette two-action scene exposes a 4.3 compatibility error (`Action.layers` unavailable). Use a compatible action reader and compare actual animation trajectory and clip resources separately from the successful static export. |
+
+The [actual compatibility receipt](blender-skills-actual-compatibility.json) contains exact source script SHA-256s, source model identities, runtime, measurements and unchanged original-source checks. It records an implementation smoke using the authorized external models. The reference geometry, textures and generated exports remain with the external inputs.
+
+## Reusable decisions
+
+- **Scope the deliverable first.** [The actual exporter](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-export-pipelines/scripts/export_asset.py) expands children through the selected hierarchy. List the resolved meshes, armatures and material/animation resources before export; select explicit parts or a deliberately scoped collection when a smaller deliverable is intended. Compare the exact same set on import. [The checker](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-export-pipelines/scripts/check_export.py) also samples motion trajectories. Stable semantic component and vertex/anchor identities make this more useful than a nearest-point cloud match alone; independently verify UV corners, skin/morph bindings, repeated contacts and actual clip endpoints.
+- **Budget detail by island.** Use physical surface area and texture resolution to estimate per-island density, then pack the shared atlas with padding appropriate to the intended mips. [The upstream density tool](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-retopology-uv/scripts/texel_density.py) measures min/max and a shared pack. Inspect permitted stacks separately from unwanted overlap across the final atlas, validate face-corner mapping and compare held close-ups with identical geometry.
+- **Choose the right proxy and attachment.** The [retopology operator](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-retopology-uv/scripts/auto_retopo.py) offers voxelization, QuadriFlow and projection. Use those for a distinct coarse proxy, keeping physical eye/lip loops, authored shape-key domains and thin layers on the editable original. For an existing body-garment pair, [Surface Deform garment morphs](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-clothing/scripts/garment.py) bind at rest, evaluate the actual named body keys and bake corresponding garment deltas. Compare clearance, silhouette and preserved UVs in matching held poses; a coarse simulation proxy or numeric cage transfer is another option.
+- **Classify contacts and rendered signals.** The [asset QA implementation](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-asset-qa/scripts/qa_check.py) supplements crossing checks with island proximity and UV estimates. Distinguish intentional optical overlays, paired surfaces, clearance gaps and geometric intersections before assigning a gate. Use semantic welds, tangent handedness and well-defined color attributes if exploring the upstream [smooth-outline tangent encoding](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-stylized-npr/scripts/toon_setup.py).
+
+## Reproduce the compatibility check
+
+Use Blender 4.3.2 and the exact upstream checkout with the external Godette and Hinzka models identified by [Q2/e6](../researches/Q2/e6/experiment.ipynb) and the receipt. Run source reads on the saved snapshot with auto-execution disabled; run exports in a new disposable output directory. Example from that checkout:
+
+```sh
+blender -b --factory-startup --disable-autoexec GODOTTE.blend --python-exit-code 1 -P skills/blender-asset-qa/scripts/qa_check.py -- --objects head ear eyes --profile game
+blender -b --factory-startup --disable-autoexec GODOTTE.blend --python-exit-code 1 -P skills/blender-retopology-uv/scripts/texel_density.py -- --objects head --res 1024
+blender -b --factory-startup --disable-autoexec GODOTTE.blend --python-exit-code 1 -P skills/blender-export-pipelines/scripts/export_asset.py -- --preset gltf --objects head ear eyes --out /path/to/new/study-head.glb --no-anim
+blender -b --factory-startup --disable-autoexec GODOTTE.blend --python-exit-code 1 -P skills/blender-export-pipelines/scripts/check_export.py -- --file /path/to/new/study-head.glb --source-objects head ear earpiece eyelashes eyes hair Sphere.001 Sphere.002 mouth "those things" --frames 2 --position-tol .0001 --require uv materials --center-tol .0001
+```
+
+For shape-key enumeration, import the exact female donor into a fresh scene and call the original [shape-key helper](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-facial-shapekeys/scripts/shapekeys.py) on Face with `report=True`. Account for [version-specific APIs](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/skills/blender-core/references/api-changes-5x.md) when extending beyond these measured checks.
+
+The useful next practical comparisons under [Q9](../researches/Q9/README.md) are whole-motion trajectory fidelity, per-island/shared-atlas quality, and garment morph follow on real editable assets. The compatibility observations above motivate future matched protocols rather than rank the authoring backends.
