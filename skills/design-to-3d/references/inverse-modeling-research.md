@@ -57,6 +57,8 @@ Earlier negative results on thin and open features show why independent depth, c
 
 ## Related literature & systems
 
+The [actual 3D dataset catalog](../../../references/README.md) lists complementary model sources, release contents and provenance. A good comparison keeps the game-style source sample and the independent AI-reference task distinct.
+
 - **View selection & silhouette reconstruction**: [Lee et al., FG 2004](https://www.merl.com/publications/docs/TR2004-024.pdf) (on a 60-parameter PCA face, error decreases over K=1–5 and begins to flatten at K=4–5; the view count anime art needs is best measured empirically), [Shan et al., model-based bundle adjustment](https://www.microsoft.com/en-us/research/publication/model-based-bundle-adjustment-application-face-modeling/), [Haro (2012)](https://doi.org/10.1016/j.patcog.2012.02.029) on inconsistent silhouettes, [FisherRF](https://arxiv.org/html/2311.17874), and [COVER](https://arxiv.org/abs/2604.05259).
 - **Normal/procedural optimization**: [SOAP](https://arxiv.org/abs/2505.05022) (multiview normals, landmarks, symmetry, Laplacian), [DI-PCG](https://arxiv.org/abs/2412.15200), [NNProc](https://doi.org/10.1111/cgf.70024), and [Differentiable Procedural Models (CGVC 2023)](https://diglib.eg.org/server/api/core/bitstreams/d8ce5734-2e13-44b2-899a-f328109476ec/content#page=1).
 - **Adjacent generative & mesh systems**: [SV3D](https://sv3d.github.io/), [NOVA-3D](https://arxiv.org/abs/2405.12505), [SeparateGen](https://ieeexplore.ieee.org/abstract/document/11342401/), [MeshAnything](https://github.com/buaacyw/MeshAnything), [World Reconstruction From Inconsistent Views](https://lukashoel.github.io/video_to_world/), and the feed-forward / JEPA systems cataloged in [Q8](../../../researches/Q8/README.md).
