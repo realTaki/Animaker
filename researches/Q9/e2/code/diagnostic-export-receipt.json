@@ -1,0 +1,27 @@
+{
+  "scope": "Original training exact proposal failed hard max 50mm guard (Coat54.9785mm, 9 rows) and geometric normal guard (Coat min -.994245, 1 row). Parent authorized serialization of exact unmodified rejected proposal only for visual and exact one held diagnostic. Scientific criterion permanently FAIL. No delta scale, clamp, fit, support or driver changed. Existing normalized normal-rotation formula evaluated in finite non-antiparallel limit; >\u2212.99 guard still false. No held geometry accessed before this lock.",
+  "originalCodeSHA256": "e4cd395fe11132345f5683afcb0a10a475137a23ad00ff348feb5771b2efea0c",
+  "diagnosticCodeSHA256": "0a4055ca68f2af5da72ade18d3311bc57a64aa42fd7d4d9f2807aee1c3463c38",
+  "exactCodeEdits": [
+    [
+      "assert np.all(dot[moved]>-.99)",
+      "normal_guard=bool(np.all(dot[moved]>-.99));normal_min=float(dot[moved].min());assert np.all(dot[moved]>-1+1e-10)"
+    ],
+    [
+      "return out.astype(np.float32)",
+      "return out.astype(np.float32),normal_guard,normal_min"
+    ],
+    [
+      "assert np.isfinite(D).all() and np.linalg.norm(D,axis=1).max()<.05\n  DN=normal_delta(P,F,N,D)",
+      "assert np.isfinite(D).all();bound_guard=bool(np.linalg.norm(D,axis=1).max()<.05);above50=int((np.linalg.norm(D,axis=1)>=.05).sum())\n  DN,normal_guard,normal_min=normal_delta(P,F,N,D)"
+    ],
+    [
+      "maximumDeltaMm=float(np.linalg.norm(D,axis=1).max()*1000),",
+      "maximumDeltaMm=float(np.linalg.norm(D,axis=1).max()*1000),boundGuardUnder50mm=bound_guard,rowsAtLeast50mm=above50,normalGuardAboveMinusPoint99=normal_guard,minRelativeGeometricNormalDot=normal_min,"
+    ],
+    [
+      "sourceTopologyAndWeightsExact=True,rows=rows,",
+      "sourceTopologyAndWeightsExact=True,rejectedDiagnostic=True,prefitSafetyGatePassed=all(x['boundGuardUnder50mm'] and x['normalGuardAboveMinusPoint99'] for x in rows.values()),rows=rows,"
+    ]
+  ]
+}

@@ -14,4 +14,4 @@
 - [e7](e7/experiment.ipynb): actual compact editable hair-card representation. Root-axis + rotation-minimizing transport improves relative orientation on both models; absolute B gate 0/4, direct CHARM extractor 0/7. Full CPU replay exact; neural inference not measured.
 - [e8](e8/README.md): one large hair sheet vs. separate locks, built from a drawing (planned).
 
-- [e9 — Editable groom control and reuse](e9/README.md): planned, source-method group G2.
+- [e9 — Editable groom control and reuse](e9/README.md): running first actual native lock comparison, source-method group G2.
