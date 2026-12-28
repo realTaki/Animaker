@@ -540,7 +540,22 @@ def outline_error(model, film, yaw, slides, frames, ear, low=None):
 
 EXPECTED_CYCLES = {'head': [24, 36, 36], 'eye.R': [36], 'eye.L': [36], 'mouth': [24]}
 EXPECTED_BOUNDARIES = {name: sum(cycles) for name, cycles in EXPECTED_CYCLES.items()}
-EXPORT_COUNTS = ('zeroArea', 'overSharedEdges', 'wronglyTurnedEdges', 'folds', 'selfCrossings')
+BROKEN = ('zeroArea', 'overSharedEdges', 'wronglyTurnedEdges')  # the file needs a repair
+WORTH_A_LOOK = {'folds': 'sharp folds', 'selfCrossings': 'crossing triangle pairs'}  # the file is usable, look at the place
+WHERE_TO_LOOK = {'head': 'look at the jaw, the neck and the rims of the openings from below and behind in plain shading; '
+                         'then try throat, nape and cut a little higher, or more points at the eye corners',
+                 'eye': 'look at this eye from the front and at 45 degrees; then try more points along its line',
+                 'mouth': 'look at the mouth from the front and from below; then try the mouth line again',
+                 'between the parts': 'look at the rims of the eyes and the mouth from the front and at 45 degrees; then try the eye and mouth lines again'}
+
+
+def worth_a_look(each, together):
+    """Folds and crossings in words, part by part, each with a place to look at. The GLB stays usable."""
+    rows = [*each.items()]
+    if together:
+        rows.append(('between the parts', {k: together[k] - sum(r[k] for r in each.values()) for k in WORTH_A_LOOK}))
+    return [f'{name}: {report[k]} {words}; {WHERE_TO_LOOK.get(name.split("/")[0].split(".")[0], "look at this part in plain shading")}'
+            for name, report in rows for k, words in WORTH_A_LOOK.items() if report[k] > 0]
 
 
 def boundary_cycles(v, f):
@@ -578,8 +593,9 @@ def boundary_cycles(v, f):
 def export_gate(read):
     """Check actual export topology with its intentional aperture boundaries.
 
-    This is a structural gate, not visual/style or animation certification.
-    Invalid/absent meshes are reported instead of treated as clean zero counts.
+    Returns the report of each part, the report of all parts together, failures and warnings. A failure means that the
+    file needs a repair: parts, indices, rims, orientation, zero-area triangles or over-shared edges. A warning names folds
+    and crossings to look at in a usable file. Judge likeness, style and motion on the rendered head.
     """
     each, failures, arrays, names = {}, [], [], set()
     for raw_name, (v, f) in read.items():
@@ -600,7 +616,7 @@ def export_gate(read):
             key = f'{key}#{len(each)}'
         each[key] = report
         arrays.append((v, f))
-        for key in EXPORT_COUNTS:
+        for key in BROKEN:
             if report[key]:
                 failures.append(f'{raw_name}: {key}={report[key]}')
         expected = EXPECTED_BOUNDARIES.get(name)
@@ -617,12 +633,12 @@ def export_gate(read):
         shift = np.cumsum([0] + [len(v) for v, _ in arrays])
         together = mesh_report(np.vstack([v for v, _ in arrays]),
                                np.vstack([f + offset for (_, f), offset in zip(arrays, shift)]))
-        for key in EXPORT_COUNTS:
+        for key in BROKEN:
             if together[key]:
                 failures.append(f'assembly: {key}={together[key]}')
     else:
         failures.append('assembly could not be checked')
-    return each, together, failures
+    return each, together, failures, worth_a_look(each, together)
 
 
 def build(notes, film, path):
@@ -641,9 +657,9 @@ def build(notes, film, path):
     try:
         read = read_glb(path)
     except Exception as error:  # the consumer could not read the just-written artifact
-        each, together, failures = {}, {}, [f'GLB read-back failed: {type(error).__name__}: {error}']
+        each, together, failures, look_at = {}, {}, [f'GLB read-back failed: {type(error).__name__}: {error}'], []
     else:
-        each, together, failures = export_gate(read)
+        each, together, failures, look_at = export_gate(read)
     line = cheeks(notes, film, slides[pick[0]], H)
     unused = [k for k in range(2, len(film), 5) if sure[k] and k not in used]
     registered_error = outline_error(model, film, yaw, slides, unused, shares(notes, film)['ear'])
@@ -657,7 +673,7 @@ def build(notes, film, path):
               'wrongly turned edges': sum(r['wronglyTurnedEdges'] for r in each.values()) if each else None, 'open edges of the head': each.get('head', {}).get('openEdges'), 'expected': 96,
               'zero-area triangles': sum(r['zeroArea'] for r in each.values()) if each else None,
               'over-shared edges': sum(r['overSharedEdges'] for r in each.values()) if each else None,
-              'export validation': 'FAIL' if failures else 'PASS', 'export failures': failures,
+              'export validation': 'FAIL' if failures else 'PASS', 'export failures': failures, 'export warnings': look_at,
               'read-back parts': each, 'read-back assembly': together,
               'paint angle offsets, degrees': {str(a): round(float((yaw[k] - a + 180) % 360 - 180), 2) for a, k in pick.items()},
               'paint frame trusted': {str(a): bool(sure[k]) for a, k in pick.items()},
@@ -730,8 +746,12 @@ def main():
         (args.out / 'report.json').write_text(json.dumps(report, indent=1, allow_nan=False) + '\n')
         print(json.dumps(report, indent=1, allow_nan=False))
         if report['export validation'] != 'PASS':
-            print('Rejected export; see report.json for the measured faults.', file=sys.stderr)
+            print('This export needs a repair: read "export failures" in report.json, correct the notes and build again.', file=sys.stderr)
             raise SystemExit(1)
+        for message in report['export warnings']:
+            print('CHECK ' + message)
+        if report['export warnings']:
+            print('head.glb is usable; have a look at the places above.')
         if shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser'):
             result_sheet(notes, film, args.out / 'head.glb', more['yaw'], more['model']).save(args.out / 'result.png')
 

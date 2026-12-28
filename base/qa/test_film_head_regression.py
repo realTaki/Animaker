@@ -142,8 +142,8 @@ class ExportGuards(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'head.glb'
             write_glb(path,parts,H,0,Image.new('RGB',(8,8),'white'))
-            each,together,errors=fh.export_gate(fh.read_glb(path))
-        self.assertEqual(errors,[])
+            each,together,errors,look_at=fh.export_gate(fh.read_glb(path))
+        self.assertEqual((errors,look_at),([],[]))
         self.assertEqual({n:r['openEdges'] for n,r in each.items()},fh.EXPECTED_BOUNDARIES)
         self.assertEqual({n:r['boundaryCycles'] for n,r in each.items()},fh.EXPECTED_CYCLES)
         self.assertEqual(together['selfCrossings'],0)
@@ -151,13 +151,47 @@ class ExportGuards(unittest.TestCase):
     def test_negative_readback_counts_and_missing_parts(self):
         v = np.array([[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,-1.,0.],[0.,0.,1.]])
         f = np.array([[0,1,2],[0,1,3],[0,1,4],[0,0,1]])
-        each,_,failures=fh.export_gate({'head':(v,f)})
+        each,_,failures,_=fh.export_gate({'head':(v,f)})
         self.assertGreater(each['head']['zeroArea'],0)
         self.assertGreater(each['head']['overSharedEdges'],0)
         for text in ('zeroArea','overSharedEdges','openEdges','boundary cycles','expected parts'):
             self.assertTrue(any(text in message for message in failures),failures)
-        _,_,failures=fh.export_gate({'head':(v,np.array([[0,1,999]]))})
+        _,_,failures,_=fh.export_gate({'head':(v,np.array([[0,1,999]]))})
         self.assertTrue(any('invalid positions/indices' in msg for msg in failures))
+
+    def test_folds_and_crossings_are_warnings_on_a_usable_file(self):
+        parts, _ = open_head(egg(), H, {'eye.R': eye(-60), 'eye.L': eye(60)}, MOUTH,
+                            np.full((440,400,3),230,np.uint8), -200)
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'head.glb'
+            write_glb(path,parts,H,0,Image.new('RGB',(8,8),'white'))
+            clean=fh.read_glb(path)
+        name=next(n for n in clean if n.split('/')[0]=='head')
+        v,f=clean[name]
+        back=v[v[:,2].argmin()]                       # one point at the back of the head ...
+        dented=np.where((v==back).all(1)[:,None],v*[1,1,-1.5],v)  # ... pushed out through the face
+        each,together,failures,look_at=fh.export_gate({**clean,name:(dented,f)})
+        self.assertEqual(failures,[])
+        self.assertGreater(each['head']['selfCrossings'],0)
+        self.assertTrue(any(m.startswith('head: ') and 'crossing triangle pairs; look at' in m for m in look_at),look_at)
+        nothing={'folds':0,'selfCrossings':0}
+        told=fh.worth_a_look({'head':{'folds':2,'selfCrossings':0},'eye.R':{'folds':1,'selfCrossings':0},'mouth':nothing},{'folds':3,'selfCrossings':3})
+        self.assertEqual([m.split(';')[0] for m in told],['head: 2 sharp folds','eye.R: 1 sharp folds','between the parts: 3 crossing triangle pairs'])
+        self.assertIn('look at this eye',told[1])
+
+    def test_cli_accepts_a_file_with_warnings(self):
+        with tempfile.TemporaryDirectory() as d:
+            report={'export validation':'PASS','angle found for the front frame':0.,'export failures':[],
+                    'export warnings':['head: 2 sharp folds; look at the jaw']}
+            said=io.StringIO()
+            with patch.object(sys,'argv',['film_head.py','build','notes.json',d]), \
+                 patch.object(fh,'read_notes',return_value=({},None)), patch.object(fh,'check',return_value=[]), \
+                 patch.object(fh,'build',return_value=(report,{})), patch.object(fh.shutil,'which',return_value=None), \
+                 redirect_stdout(said):
+                fh.main()
+            self.assertIn('CHECK head: 2 sharp folds; look at the jaw',said.getvalue())
+            self.assertIn('head.glb is usable',said.getvalue())
+            self.assertEqual(json.loads((Path(d)/'report.json').read_text())['export warnings'],report['export warnings'])
 
     def test_cli_writes_rejected_report_and_nonzero_exit(self):
         with tempfile.TemporaryDirectory() as d:

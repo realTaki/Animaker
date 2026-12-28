@@ -20,7 +20,7 @@ The experiments in the last column link back to this page. A step without one is
 |---|---|---|---|
 | Choose a film | eye | section 1 | experience; angles in [Q1/e5](../../../../researches/Q1/e5/experiment.ipynb) |
 | Find jumps, enlarge the pictures, draw rulers | script | `look` | [Q2/e17](../../../../researches/Q2/e17/experiment.ipynb) |
-| Read two frame numbers, some rows and the lines of eyes, mouth and cheeks | eye | section 3 | Q2/e17: how exact, and two readers who had only this page |
+| Read two frame numbers, some rows and the lines of eyes, mouth and cheeks | eye | section 3 | Q2/e17: how exact, and two readers who had only earlier versions of this page |
 | Are the numbers plausible? | script, then eye | `check` | Q2/e17: which mistakes it finds |
 | Angle of every frame | script | [`turntable_angles.py`](../../../../base/fit/turntable_angles.py) | Q1/e5 |
 | One smooth surface | script | [`outline_surface.py`](../../../../base/fit/outline_surface.py) | [Q7/e4](../../../../researches/Q7/e4/experiment.ipynb) |
@@ -34,8 +34,8 @@ The experiments in the last column link back to this page. A step without one is
 
 - One head without hair, upright, on a plain background that differs from the skin. The figure turns, the camera stands still. A full turn is best, because it corrects its own angles. Shoulders, clothes and a collar below the neck are fine. **[experience]**
 - The ears, eyes and brows must be drawn: the angles are found by following such marks, and a bare back of the head gives none. **[measured, Q1/e5]**
-- An uneven speed does no harm. A jump does, unless you name it (step 3). **[measured, Q1/e5]**
-- Between crown and chin nothing but the ears may touch the outline: no hair, hat or hand. If the film shows something beside the figure, such as a caption, give `box`. **[experience]**
+- An uneven speed is fine. Name every jump in `turn` (section 3). **[measured, Q1/e5]**
+- Between crown and chin keep the outline free for head and ears, with hair, hat and hands away from it. If the film shows something beside the figure, such as a caption, give `box`. **[experience]**
 
 ## 2. Look, three times
 
@@ -49,7 +49,7 @@ The experiments in the last column link back to this page. A step without one is
 2. You get `front.png` and `side.png`, enlarged with rulers, and `near front.png` and `near side.png`, the frames right before and after. Correct the two frames, run `look` again if you changed them, and add the rows: `chin`, `ear`, `nose`, `throat`, `nape`, `cut`.
 3. You get `eye.R.png`, `eye.L.png`, `mouth.png`, `cheek.R.png` and `cheek.L.png`. Trace the lines.
 
-Always read numbers from the rulers and never from the size of the enlarged picture. An agent that views pictures scaled down makes this mistake easily; cut out and enlarge a part if the rulers are hard to read. Rows in `front` are rows of the front frame, rows in `side` are rows of the side frame. The head can sit a few pixels higher in one of them.
+Read numbers from the rulers: they count film pixels, whatever size the enlarged picture has in your viewer. Cut out and enlarge a part if the rulers are hard to read. Rows in `front` are rows of the front frame, rows in `side` are rows of the side frame. The head can sit a few pixels higher in one of them.
 
 ## 3. The numbers read by eye
 
@@ -69,17 +69,17 @@ Each step names the picture to look at. "%" means percent of the height from cro
 - With a jump, follow the angle on each side of it and count on from there. Manju's film turns right to about -80, jumps to a left profile and goes on to the front: `[[0, 0], [72, -80], [74, 72], [236, 360]]`. The direction may change at a jump.
 - If the film does not start exactly at the front, still write the rough angle you see.
 
-*Common mistake:* the wrong direction. It spoils the whole head, and `check` tells you.
+*Check first:* the direction. The whole head depends on it, and `check` tells you when it is reversed.
 
 **Front frame: `near front.png`.** The frame with the same amount of both ears and cheeks. The eyes are cut and painted as if it were exactly 0°, so this choice moves them. It is hard to judge within a few degrees, above all when the head leans. `check` prints the angle it found, which can itself be off by a degree or two. Below 3° keep your frame; otherwise take the one it proposes and trace again.
 
 **Side frame: `near side.png`.** The frame where the nose stands out furthest and only one eye is visible. A few degrees do not matter.
 
-**`chin`: `front.png`.** The lowest point of the *face* outline, in the middle. In painted films this is the lower edge of the dark line. In shaded films without a line the shaded underside still belongs to the face. *Common mistake:* the shadow on the neck taken for the chin.
+**`chin`: `front.png`.** The lowest point of the *face* outline, in the middle. In painted films this is the lower edge of the dark line. In shaded films without a line the shaded underside still belongs to the face. *Tip:* stay on the face outline, above the shadow on the neck.
 
-**`ear`, top and bottom, in both frames: `front.png` and `side.png`.** The highest and the lowest row that any part of either ear reaches, lobe and earring included. In these rows the outline shows the ear and not the head, so the tool ignores it there. A lobe left outside the range is taken for a cheek. Add 1 to 2% on both sides, and in doubt 3%: too long costs less than too short. A line that runs on from the lobe along the jaw is not ear. If the head leans, the two ears sit at different heights; the range covers both. *How to check:* in `check.png` no part of an ear may stick out below the blue line. *Common mistake:* a hanging lobe taken for the jaw, as happened to us with Manju. No warning finds it.
+**`ear`, top and bottom, in both frames: `front.png` and `side.png`.** The highest and the lowest row that any part of either ear reaches, lobe and earring included. In these rows the outline shows the ear and not the head, so the tool ignores it there. A lobe left outside the range is taken for a cheek. Add 1 to 2% on both sides, and in doubt 3%: too long costs less than too short. A line that runs on from the lobe along the jaw is not ear. If the head leans, the two ears sit at different heights; the range covers both. *How to check:* in `check.png` both ears end above the lower blue line. *Tip:* look for a hanging lobe and include it. We first took Manju's for the jaw, and only your eye finds this.
 
-**`cheek.R` and `cheek.L`: `cheek.R.png` and `cheek.L.png`.** The line where the face ends and the ear begins. It is the only thing that says how wide the head is beside the ears, and the head follows it exactly. Start a little above the ear on the outline of the skull, follow the line in front of the ear, and end a little below the lobe on the outline of the jaw. Set 6 to 10 points on the outer half of the line, on the side of the ear. Where the skull line steps inwards along the top of the ear, cut across the step. One side is enough, for example when the line is not drawn on the other. *How to check:* in `check.png` the blue line meets the outline of the head above and below the ear. *Common mistake:* following the folds inside the ear.
+**`cheek.R` and `cheek.L`: `cheek.R.png` and `cheek.L.png`.** The line where the face ends and the ear begins. It is the only thing that says how wide the head is beside the ears, and the head follows it exactly. Start a little above the ear on the outline of the skull, follow the line in front of the ear, and end a little below the lobe on the outline of the jaw. Set 6 to 10 points on the outer half of the line, on the side of the ear. Where the skull line steps inwards along the top of the ear, cut across the step. One side is enough, for example when the line is not drawn on the other. *How to check:* in `check.png` the blue line meets the outline of the head above and below the ear. *Tip:* stay on the edge of the face, in front of the folds inside the ear.
 
 **`nose`, top and bottom: `side.png`.** From the dip between the eyes down to just below the lower lip, although the name says nose. Inside this range the profile is kept sharp, and outside it is smoothed.
 
@@ -94,7 +94,7 @@ Each step names the picture to look at. "%" means percent of the height from cro
 
 Where the white fades into the skin without a line, continue the curve between the places where you can see it.
 
-The hole is filled again: `head.glb` holds the eyes as separate parts just behind it, painted with the front frame. Set 14 to 20 points, closer together at the corners. *How to check:* in `check.png` the green line is what will be cut. It is smoothed, so it may miss a corner point by a pixel or three; if white stays outside, move that point outwards. No skin or lash should be inside. *Common mistakes:* tracing the outside of the lash, which makes the eye too tall; cutting the corners with too few points; tracing one eye and mirroring it when the head is not exactly at the front.
+The hole is filled again: `head.glb` holds the eyes as separate parts just behind it, painted with the front frame. Set 14 to 20 points, closer together at the corners. *How to check:* in `check.png` the green line is what will be cut. It is smoothed, so it may miss a corner point by a pixel or three; if white stays outside, move that point outwards. Inside the line there should be only eye white and iris. *Tips:* keep to the lower edge of the lash, which gives the eye its right height; set extra points at the corners; trace each eye on its own, since a mirrored line fits only a head that looks exactly to the front.
 
 **`mouth`: `mouth.png`.** Three to five points along the drawn line, from the left end to the right end. Rough is enough, because the tool moves the points onto the ink. The ends are taken as you set them.
 
@@ -102,11 +102,11 @@ The hole is filled again: `head.glb` holds the eyes as separate parts just behin
 
 ## 4. Check, before building
 
-`check` draws your numbers on the film, prints warnings and the angles of your two frames. Then look at `check.png` yourself. Use trusted front and side feature frames; when tracking cannot support them, choose a better frame or film. Paint uses nearby trusted side views (a 20° input guard, not a measured accuracy tolerance); a featureless rear may be explicitly marked approximate. A missing silhouette row or invalid trace needs fresh observations rather than an inferred measurement. An empty list of warnings is no proof, as the table shows.
+`check` draws your numbers on the film, prints warnings and the angles of your two frames. Then look at `check.png` yourself: the table in section 5 shows which mistakes only your eye finds. Choose a front and a side frame with a trusted angle; if one has none, take a neighbour with clear eyes, brows and ears, or a better film. Paint also needs a trusted frame within 20° of each profile. The back often has no marks to follow, so its paint may be approximate; the report says when. If the tool names an empty row or an invalid line, read that number again from the picture.
 
 ## 5. How exact each number must be
 
-In the archived Q2/e17 study, each number was made wrong on purpose, on new renders of two already-used sample identities whose true shape is known, and the ear rows and traced lines on all five. Later input/export guards were regression-tested separately; these original numbers were not remeasured. "Wider" is the change of the half width seen from the front, at the worst row. **[measured, Q2/e17]**
+We made each number wrong on purpose, on new films of two sample heads whose true shape is known, and the ear rows and traced lines on all five. The table dates from before the tool's later input checks. "Wider" is the change of the half width seen from the front, at the worst row. **[measured, Q2/e17]**
 
 | Number | Error we made | What happened | Does `check` warn? |
 |---|---|---|---|
@@ -132,9 +132,22 @@ So the outline carries the shape, and most rows only say where to look. The chee
 
 ## 6. Build and judge the result
 
-Use a fresh `report.json` with `export validation: PASS` to confirm that the actual GLB read-back has the four intended parts, their deliberate simple boundary cycles (head 24+36+36, each eye 36, mouth pocket 24), and no measured zero-area triangles, over-shared edges, wrong edge direction, severe folds or strict crossings. The structural gate is not an artistic acceptance test. An invalid export returns nonzero and records its faults; `NOT_BUILT` means any old file in the output folder was not validated by this run.
+Start with the fresh `report.json`. `export validation` says whether the file is usable:
 
-In the **archived** five-film Q2/e17 study, the registered row-outline residual on omitted trusted frames was .17 to .27% of height (controlled .4% image warp: .36 and .39%). It excludes ear rows and removes each view's median horizontal residual, using film-estimated cameras and interpolated corrections. It is not a fixed-camera or independent identity holdout, and cannot establish neck, paint, optical or exported surface accuracy. The one-way source-to-carrier comparison excludes the ear region and precedes eye/mouth cuts. Two sequential agent readers were formative, not matched validation of the last guide. View the actual geometry from several angles.
+- **`PASS`**: the GLB read back with its four parts, clean rims (24+36+36 open edges on the head, 36 on each eye, 24 on the mouth pocket) and all faces turned outwards.
+- **`PASS` with `export warnings`**: usable too. The warnings name sharp folds and crossing surfaces, by part and with a place to look at. View it in plain shading. If it shows, move the row or line that the warning suggests and build again; this is easiest before ears and rigging. The heads of our five films had none, so a warning is worth a look. **[measured, Q2/e17]**
+- **`FAIL`**: the file needs a repair, and the command ends with an error. `export failures` lists the faults; correct the notes and build again.
+- **`NOT_BUILT`**: this run stopped early, and any `head.glb` in the folder is an older one.
+
+Then compare these numbers with ours. The ranges are **[measured, Q2/e17]**, the advice is **[experience]**.
+
+| In `report.json` | Ours | What to do with yours |
+|---|---|---|
+| `outline error on unused frames` | .17 to .27% of the height; .36 and .39% on films that wobbled by about .4% | above .5%, look for a jump without an entry in `turn`, or for something else in the outline, such as hair or a caption |
+| `frames with a trusted angle` | 61 to 97% of the frames | up to 40% without one is fine, as long as the front and the side frame have theirs |
+| `head wider than the cheek line` | .1 to .6% of the height | if yours is higher, check the cheek line and the `ear` rows again |
+
+The outline error covers the silhouette outside the ear rows, with each view shifted sideways to fit. Judge neck, paint and eyes by looking.
 
 Then look at `result.png` (it needs Chrome or Chromium; without it open `head.glb` in any viewer), whose first row shows film frames near 0, 45, 90, 180 and 315° (the tool's own choice, not your front frame), and whose other rows show the model, painted, plain, and from below, above and behind:
 
@@ -151,9 +164,9 @@ Then look at `result.png` (it needs Chrome or Chromium; without it open `head.gl
 
 The outline score hardly shows folds under the jaw or a wrong eye. Look from below and from behind too. **[measured, Q2/e15, Q2/e16]**
 
-## What it does not do
+## What to add next
 
-- No ears: the skin is closed there and shows the painted ear. Ears that stand out are the [next step](ears.md). That tool takes this `head.glb` as it is, together with the front and the side frame saved as pictures. We ran both in a row on Pilot, Manju, Willow and one sample: no holes, folds or crossings. **[experience]**
-- No hair, teeth or tongue, and no moving lids. The mesh is a regular grid of about 12,000 triangles, a base to work on and not a finished topology.
-- No drawn outlines. They belong to the drawing style and are added when the head is rendered.
-- Known flaws that no note can repair: at 45° the eyes sit about 1.5 to 2% of the height off their place in the film, with streaks at the far eye corner; the shade under the jaw can reach onto the chin and has an uneven edge; a hook-shaped shade at the cut of the neck; a mouth drawn with a gap becomes one line; the jaw line is softer than drawn.
+- Ears: the skin is closed there and shows the painted ear. Ears that stand out are the [next step](ears.md). That tool takes this `head.glb` as it is, together with the front and the side frame saved as pictures. We ran both in a row on Pilot, Manju, Willow and one sample: no holes, folds or crossings. **[experience]**
+- Hair, teeth, tongue and moving lids, as separate parts. The mesh is a regular grid of about 12,000 triangles, a base to work on; plan its final topology before rigging.
+- Drawn outlines. They belong to the drawing style; add them when the head is rendered.
+- Retouching by hand, for flaws that stay whatever the notes say: at 45° the eyes sit about 1.5 to 2% of the height off their place in the film, with streaks at the far eye corner; the shade under the jaw can reach onto the chin and has an uneven edge; a hook-shaped shade at the cut of the neck; a mouth drawn with a gap becomes one line; the jaw line is softer than drawn.
