@@ -102,11 +102,11 @@ The hole is filled again: `head.glb` holds the eyes as separate parts just behin
 
 ## 4. Check, before building
 
-`check` draws your numbers on the film, prints warnings and the angles of your two frames. Then look at `check.png` yourself. An empty list of warnings is no proof, as the table shows.
+`check` draws your numbers on the film, prints warnings and the angles of your two frames. Then look at `check.png` yourself. Use trusted front and side feature frames; when tracking cannot support them, choose a better frame or film. Paint uses nearby trusted side views (a 20° input guard, not a measured accuracy tolerance); a featureless rear may be explicitly marked approximate. A missing silhouette row or invalid trace needs fresh observations rather than an inferred measurement. An empty list of warnings is no proof, as the table shows.
 
 ## 5. How exact each number must be
 
-We made each number wrong on purpose, on two sample heads whose true shape is known, and the ear rows and traced lines on all five. "Wider" is the change of the half width seen from the front, at the worst row. **[measured, Q2/e17]**
+In the archived Q2/e17 study, each number was made wrong on purpose, on new renders of two already-used sample identities whose true shape is known, and the ear rows and traced lines on all five. Later input/export guards were regression-tested separately; these original numbers were not remeasured. "Wider" is the change of the half width seen from the front, at the worst row. **[measured, Q2/e17]**
 
 | Number | Error we made | What happened | Does `check` warn? |
 |---|---|---|---|
@@ -132,7 +132,9 @@ So the outline carries the shape, and most rows only say where to look. The chee
 
 ## 6. Build and judge the result
 
-`report.json` should show no crossings, folds or wrongly turned edges, and exactly 96 open edges, which are the rims of the two eye openings and the mouth. On the five films the outline error on frames that were not used was .17 to .27% of the height. **[measured, Q2/e17]** A film whose frames wobbled by about .4% still gave .36 and .39%. A value above .5% points to a jump without an entry or something else in the outline. In every film some frames get no trusted angle, up to 40% of them in ours; that does no harm as long as the front and the side frame are not among them. The number says nothing about neck, paint or eyes. `head wider than the cheek line` was .1 to .5% in ours.
+Use a fresh `report.json` with `export validation: PASS` to confirm that the actual GLB read-back has the four intended parts, their deliberate simple boundary cycles (head 24+36+36, each eye 36, mouth pocket 24), and no measured zero-area triangles, over-shared edges, wrong edge direction, severe folds or strict crossings. The structural gate is not an artistic acceptance test. An invalid export returns nonzero and records its faults; `NOT_BUILT` means any old file in the output folder was not validated by this run.
+
+In the **archived** five-film Q2/e17 study, the registered row-outline residual on omitted trusted frames was .17 to .27% of height (controlled .4% image warp: .36 and .39%). It excludes ear rows and removes each view's median horizontal residual, using film-estimated cameras and interpolated corrections. It is not a fixed-camera or independent identity holdout, and cannot establish neck, paint, optical or exported surface accuracy. The one-way source-to-carrier comparison excludes the ear region and precedes eye/mouth cuts. Two sequential agent readers were formative, not matched validation of the last guide. View the actual geometry from several angles.
 
 Then look at `result.png` (it needs Chrome or Chromium; without it open `head.glb` in any viewer), whose first row shows film frames near 0, 45, 90, 180 and 315° (the tool's own choice, not your front frame), and whose other rows show the model, painted, plain, and from below, above and behind:
 

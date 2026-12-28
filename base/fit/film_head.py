@@ -80,7 +80,12 @@ class Film:
             whole = np.zeros(im.shape[:2], bool)
             whole[b:d, a:c] = m
             self.masks.append(whole)
-        self.crowns = [int(np.flatnonzero(m.sum(1) > 3)[0]) for m in self.masks]
+        self.crowns = []
+        for k, m in enumerate(self.masks):
+            rows = np.flatnonzero(m.sum(1) > 3)
+            if not len(rows):
+                raise ValueError(f'frame {k + self.first}: no visible head mask')
+            self.crowns.append(int(rows[0]))
 
     def __len__(self):
         return len(self.pictures)
@@ -211,7 +216,7 @@ def look(notes, film, out):
     if 'chin' in f:
         k = film.at(f['frame'])
         top, tall = film.crowns[k], f['chin'] - film.crowns[k]
-        x = np.flatnonzero(film.masks[k][top + int(.5 * tall)])
+        x = front_row(notes, film, .5)
         middle, half = (x[0] + x[-1]) / 2, np.ptp(x) / 2
         parts = {'eye.R': (middle - half, .5, middle, .86), 'eye.L': (middle, .5, middle + half, .86), 'mouth': (middle - .2 * tall, .78, middle + .2 * tall, .98)}
         if 'ear' in f:
@@ -257,7 +262,24 @@ def face_in(notes, film):
 
 
 def height_of(notes, film):
-    return int(notes['front']['chin'] - film.crowns[film.at(notes['front']['frame'])])
+    k = film.at(notes['front']['frame'])
+    chin = float(notes['front']['chin'])
+    if not np.isfinite(chin) or not film.crowns[k] < chin < len(film.masks[k]):
+        raise ValueError(f'front frame {notes["front"]["frame"]}: chin must be in the picture below its crown')
+    tall = int(chin - film.crowns[k])
+    if tall < 1:
+        raise ValueError('front crown-to-chin height is too small')
+    return tall
+
+
+def front_row(notes, film, fraction):
+    """Nonempty selected front-frame row in its own crown-relative coordinates."""
+    k = film.at(notes['front']['frame'])
+    row = film.crowns[k] + int(fraction * height_of(notes, film))
+    x = np.flatnonzero(film.masks[k][row]) if 0 <= row < len(film.masks[k]) else np.empty(0, int)
+    if not len(x):
+        raise ValueError(f'front frame {notes["front"]["frame"]}: no head mask at row {row}')
+    return x
 
 
 def shares(notes, film):
@@ -383,7 +405,7 @@ def angles(notes, film):
         m = ndi.binary_erosion(m, iterations=14)
         m[top + int(.93 * tall):] = False
         inside.append(m)
-    x = np.flatnonzero(film.masks[film.at(notes['front']['frame'])][film.crowns[0] + int(.3 * tall)])
+    x = front_row(notes, film, .3)
     whole = abs(abs(rough[-1] - rough[0]) - 360) < 15 or bool(cuts)
     table = Turntable(follow(film.pictures, inside, cuts, closed=whole), guess, (x[0] + x[-1]) / 2, cuts, tall)
     return table.yaw, table.trusted(), -(table.axis + table.middle * np.cos(np.radians(table.yaw)))
@@ -439,14 +461,49 @@ def cheeks(notes, film, slide, height):
 
 
 def nearest_frame(yaw, angle, sure):
-    off = np.abs((yaw - angle + 180) % 360 - 180) + 20 * ~sure
-    return int(off.argmin())
+    """Closest trusted finite estimated yaw; no silent untrusted fallback."""
+    yaw, sure = np.asarray(yaw, float), np.asarray(sure, bool)
+    if yaw.ndim != 1 or sure.shape != yaw.shape or not np.isfinite(angle):
+        raise ValueError('invalid frame angles or trust mask')
+    use = np.flatnonzero(sure & np.isfinite(yaw))
+    if not len(use):
+        raise ValueError(f'no trusted finite frame for {angle:g} degrees')
+    off = np.abs((yaw[use] - angle + 180) % 360 - 180)
+    return int(use[off.argmin()])
+
+
+def trusted_notes(notes, film, yaw, sure):
+    """The user-provided feature frames must themselves be supported by tracking."""
+    misses = []
+    for name in ('front', 'side'):
+        k = film.at(notes[name]['frame'])
+        if not sure[k] or not np.isfinite(yaw[k]):
+            misses.append(f'{name}: frame {notes[name]["frame"]} has no trusted finite angle')
+    return misses
+
+
+def paint_frames(notes, film, yaw, sure, max_offset=20.):
+    """Require nearby trusted side views; a featureless rear may be explicitly approximate.
+
+    The angular cap is an engineering input guard, not a measured accuracy claim.
+    """
+    pick = {0: film.at(notes['front']['frame'])}
+    for a in (90, 180, 270):
+        k = nearest_frame(yaw, a, sure)
+        off = abs((yaw[k] - a + 180) % 360 - 180)
+        if off > max_offset and a == 180:
+            k = nearest_frame(yaw, a, np.isfinite(yaw))
+            off = abs((yaw[k] - a + 180) % 360 - 180)
+        if off > max_offset:
+            raise ValueError(f'no adequately aligned paint frame at {a} degrees (closest {off:.1f} degrees away)')
+        pick[a] = k
+    return pick
 
 
 def colour(notes, film, model, yaw, slides, sure):
     """The painted picture, from the front frame and the ones nearest to 90, 180 and 270 degrees."""
     part, H = shares(notes, film), model.height
-    pick = {0: film.at(notes['front']['frame']), **{a: nearest_frame(yaw, a, sure if a != 180 else sure | True) for a in (90, 180, 270)}}
+    pick = paint_frames(notes, film, yaw, sure)
     _, rgb, mask = face_in(notes, film)
     pictures = {a: (*film.head(k)[::-1], slides[k]) for a, k in pick.items()}
     pictures[0] = (rgb, mask, slides[pick[0]])
@@ -475,33 +532,136 @@ def outline_error(model, film, yaw, slides, frames, ear, low=None):
     for k in frames:
         e = np.array(row_edges(film.head(k)[0], slides[k]))[:, y.astype(int)]
         d = (np.array(outline(grid, y, yaw[k])) - e)[:, keep]
-        out.append(np.nanmean(np.abs(d - np.nanmedian(d))) * 100 / H)
-    return float(np.mean(out))
+        d = d[np.isfinite(d)]
+        if len(d):
+            out.append(np.mean(np.abs(d - np.median(d))) * 100 / H)
+    return float(np.mean(out)) if out else None
+
+
+EXPECTED_CYCLES = {'head': [24, 36, 36], 'eye.R': [36], 'eye.L': [36], 'mouth': [24]}
+EXPECTED_BOUNDARIES = {name: sum(cycles) for name, cycles in EXPECTED_CYCLES.items()}
+EXPORT_COUNTS = ('zeroArea', 'overSharedEdges', 'wronglyTurnedEdges', 'folds', 'selfCrossings')
+
+
+def boundary_cycles(v, f):
+    """Exact-position-welded simple open-edge cycles, or None for a broken rim."""
+    _, weld = np.unique(v, axis=0, return_inverse=True)
+    t = weld.reshape(-1)[f]
+    edges = {}
+    for tri in t:
+        for a, b in zip(tri, np.roll(tri, -1)):
+            key = (min(a, b), max(a, b))
+            edges[key] = edges.get(key, 0) + 1
+    near = {}
+    for (a, b), count in edges.items():
+        if count != 1:
+            continue
+        if a == b:
+            return None
+        near.setdefault(a, set()).add(b)
+        near.setdefault(b, set()).add(a)
+    if any(len(n) != 2 for n in near.values()):
+        return None
+    lengths, unseen = [], set(near)
+    while unseen:
+        todo, component = [min(unseen)], set()
+        while todo:
+            a = todo.pop()
+            if a not in component:
+                component.add(a)
+                todo.extend(near[a] - component)
+        unseen -= component
+        lengths.append(len(component))
+    return sorted(lengths)
+
+
+def export_gate(read):
+    """Check actual export topology with its intentional aperture boundaries.
+
+    This is a structural gate, not visual/style or animation certification.
+    Invalid/absent meshes are reported instead of treated as clean zero counts.
+    """
+    each, failures, arrays, names = {}, [], [], set()
+    for raw_name, (v, f) in read.items():
+        name = raw_name.split('/')[0]
+        if name in names:
+            failures.append(f'duplicate read-back part: {name}')
+        names.add(name)
+        v, f = np.asarray(v), np.asarray(f)
+        if (v.ndim != 2 or v.shape[1] != 3 or not len(v) or not np.isfinite(v).all()
+                or f.ndim != 2 or f.shape[1] != 3 or not len(f)
+                or f.dtype.kind not in 'iu' or f.min() < 0 or f.max() >= len(v)):
+            failures.append(f'{raw_name}: empty or invalid positions/indices')
+            continue
+        report = mesh_report(v, f)
+        report['boundaryCycles'] = boundary_cycles(v, f)
+        key = name if name not in each else raw_name
+        if key in each:
+            key = f'{key}#{len(each)}'
+        each[key] = report
+        arrays.append((v, f))
+        for key in EXPORT_COUNTS:
+            if report[key]:
+                failures.append(f'{raw_name}: {key}={report[key]}')
+        expected = EXPECTED_BOUNDARIES.get(name)
+        if expected is not None and report['openEdges'] != expected:
+            failures.append(f'{raw_name}: openEdges={report["openEdges"]}, expected {expected}')
+        if name in EXPECTED_CYCLES and report['boundaryCycles'] != EXPECTED_CYCLES[name]:
+            failures.append(f'{raw_name}: boundary cycles {report["boundaryCycles"]}, expected {EXPECTED_CYCLES[name]}')
+        if name == 'head' and not report['volume'] > 0:
+            failures.append(f'{raw_name}: head is not outward')
+    if names != set(EXPECTED_BOUNDARIES):
+        failures.append(f'expected parts {sorted(EXPECTED_BOUNDARIES)}, read {sorted(names)}')
+    together = {}
+    if arrays and len(arrays) == len(read):
+        shift = np.cumsum([0] + [len(v) for v, _ in arrays])
+        together = mesh_report(np.vstack([v for v, _ in arrays]),
+                               np.vstack([f + offset for (_, f), offset in zip(arrays, shift)]))
+        for key in EXPORT_COUNTS:
+            if together[key]:
+                failures.append(f'assembly: {key}={together[key]}')
+    else:
+        failures.append('assembly could not be checked')
+    return each, together, failures
 
 
 def build(notes, film, path):
     """Write the GLB. Returns the report and everything a study may want to look at."""
     path = Path(path)
     yaw, sure, slides = angles(notes, film)
+    misses = trusted_notes(notes, film, yaw, sure)
+    if misses:
+        raise ValueError('; '.join(misses))
     model, yaw, slides, used = shape(notes, film, yaw, sure, slides)
     H = model.height
     picture, pick = colour(notes, film, model, yaw, slides, sure)
     eyes, mouth, front = openings(notes, film, slides[pick[0]], H)
     parts, _ = open_head(model.mesh(*GRID)[0], H, eyes, mouth, front, slides[pick[0]], lambda row, turn: model.texture_place(row, turn, GRID[0], PAINTED))
     write_glb(path, parts, H, model.s.centre[2], picture)
-    read = read_glb(path)
-    each = {n.split('/')[0]: mesh_report(*q) for n, q in read.items()}
-    shift = np.cumsum([0] + [len(v) for v, _ in read.values()])
-    together = mesh_report(np.vstack([v for v, _ in read.values()]), np.vstack([f + s for (_, f), s in zip(read.values(), shift)]))
+    try:
+        read = read_glb(path)
+    except Exception as error:  # the consumer could not read the just-written artifact
+        each, together, failures = {}, {}, [f'GLB read-back failed: {type(error).__name__}: {error}']
+    else:
+        each, together, failures = export_gate(read)
     line = cheeks(notes, film, slides[pick[0]], H)
     unused = [k for k in range(2, len(film), 5) if sure[k] and k not in used]
+    registered_error = outline_error(model, film, yaw, slides, unused, shares(notes, film)['ear'])
     report = {'height in film pixels': H, 'frames with a trusted angle': f'{int(sure.sum())} of {len(film)}', 'frames used for the shape': len(used),
               'angle found for the front frame': round(float((yaw[pick[0]] + 180) % 360 - 180), 1),
               'frames used for paint': {str(a): k + film.first for a, k in pick.items()},
-              'outline error on unused frames, % of height': round(outline_error(model, film, yaw, slides, unused, shares(notes, film)['ear']), 2),
+              'outline error on unused frames, % of height': None if registered_error is None or not np.isfinite(registered_error) else round(registered_error, 2),
+              'outline error scope': 'ear rows excluded; per-frame median horizontal translation removed; estimated angles/slides',
               **({} if line is None else {'head wider than the cheek line, mean % of height': round(float((np.ptp(np.array(outline(model.mesh(120, 180)[0], line[:, 1], 0)), axis=0) / 2 - line[:, 0]).mean() * 100 / H), 2)}),
-              'triangles': sum(r['triangles'] for r in each.values()), 'crossings': together['selfCrossings'], 'folds': sum(r['folds'] for r in each.values()),
-              'wrongly turned edges': sum(r['wronglyTurnedEdges'] for r in each.values()), 'open edges of the head': each['head']['openEdges'], 'expected': 96}
+              'triangles': sum(r['triangles'] for r in each.values()) if each else None, 'crossings': together.get('selfCrossings'), 'folds': sum(r['folds'] for r in each.values()) if each else None,
+              'wrongly turned edges': sum(r['wronglyTurnedEdges'] for r in each.values()) if each else None, 'open edges of the head': each.get('head', {}).get('openEdges'), 'expected': 96,
+              'zero-area triangles': sum(r['zeroArea'] for r in each.values()) if each else None,
+              'over-shared edges': sum(r['overSharedEdges'] for r in each.values()) if each else None,
+              'export validation': 'FAIL' if failures else 'PASS', 'export failures': failures,
+              'read-back parts': each, 'read-back assembly': together,
+              'paint angle offsets, degrees': {str(a): round(float((yaw[k] - a + 180) % 360 - 180), 2) for a, k in pick.items()},
+              'paint frame trusted': {str(a): bool(sure[k]) for a, k in pick.items()},
+              'approximate rear paint': not bool(sure[pick[180]])}
     return report, {'model': model, 'yaw': yaw, 'slides': slides, 'sure': sure, 'picture': picture, 'unused': unused, 'eyes': eyes, 'mouth': mouth}
 
 
@@ -533,6 +693,12 @@ def main():
     parser.add_argument('out', type=Path)
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
+    if args.what == 'build':
+        # A failed early build must not leave an old PASS report looking fresh.
+        (args.out / 'report.json').write_text(json.dumps({
+            'export validation': 'NOT_BUILT',
+            'export failures': ['build did not complete; any existing GLB is not validated by this run']
+        }, indent=1) + '\n')
     notes, film = read_notes(args.notes)
     if args.what == 'look':
         print('wrote', ', '.join(look(notes, film, args.out)), 'to', args.out)
@@ -542,17 +708,30 @@ def main():
     print('\n'.join('CHECK ' + w for w in found) or 'no warnings from the notes; compare check.png with the drawing yourself')
     if args.what == 'check':
         yaw, sure, _ = angles(notes, film)
-        best, now = nearest_frame(yaw, 0, sure), (yaw[film.at(notes['front']['frame'])] + 180) % 360 - 180
-        print(f'front frame: found at {now:+.1f} degrees (+: the face looks to the left of the picture); ' + ('good enough' if abs(now) < 3 else f'closest to 0 is frame {best + film.first} at {(yaw[best] + 180) % 360 - 180:+.1f}'))
+        misses = trusted_notes(notes, film, yaw, sure)
+        for message in misses:
+            print('CHECK ' + message)
+        now = (yaw[film.at(notes['front']['frame'])] + 180) % 360 - 180
+        if np.any(sure & np.isfinite(yaw)):
+            best = nearest_frame(yaw, 0, sure)
+            suggestion = 'good enough' if not misses and abs(now) < 3 else f'closest trusted frame to 0 is {best + film.first} at {(yaw[best] + 180) % 360 - 180:+.1f}'
+        else:
+            suggestion = 'no trusted finite frame; take a better film'
+        print(f'front frame: found at {now:+.1f} degrees (+: the face looks to the left of the picture); ' + suggestion)
         print(f'side frame: found at {yaw[film.at(notes["side"]["frame"])]:+.0f} degrees; frames with a trusted angle: {int(sure.sum())} of {len(film)}')
     if args.what == 'build':
         report, more = build(notes, film, args.out / 'head.glb')
         off = report['angle found for the front frame']
         if abs(off) > 3:
             found.append(f'front: this frame shows the head {abs(off):.0f} degrees off the front; take a neighbouring one, or the eyes sit wrong')
+        if report.get('approximate rear paint'):
+            found.append('rear paint: no nearby trusted angle; this texture view is approximate')
         report['warnings'] = found
-        (args.out / 'report.json').write_text(json.dumps(report, indent=1) + '\n')
-        print(json.dumps(report, indent=1))
+        (args.out / 'report.json').write_text(json.dumps(report, indent=1, allow_nan=False) + '\n')
+        print(json.dumps(report, indent=1, allow_nan=False))
+        if report['export validation'] != 'PASS':
+            print('Rejected export; see report.json for the measured faults.', file=sys.stderr)
+            raise SystemExit(1)
         if shutil.which('google-chrome') or shutil.which('chromium') or shutil.which('chromium-browser'):
             result_sheet(notes, film, args.out / 'head.glb', more['yaw'], more['model']).save(args.out / 'result.png')
 

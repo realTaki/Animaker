@@ -17,23 +17,44 @@ from scipy.interpolate import LinearNDInterpolator, RectBivariateSpline, splev, 
 from scipy.ndimage import binary_erosion, distance_transform_edt
 
 
+def _trace(points, minimum, label, closed=False):
+    """Validate a user trace before normalizing its arc length."""
+    p = np.asarray(points, float)
+    if p.ndim != 2 or p.shape[1] != 2 or len(p) < minimum or not np.isfinite(p).all():
+        raise ValueError(f'{label}: expected at least {minimum} finite 2D points')
+    if closed and np.array_equal(p[0], p[-1]):
+        p = p[:-1]
+    if len(p) < minimum or len(np.unique(p, axis=0)) < minimum:
+        raise ValueError(f'{label}: degenerate trace')
+    if np.any(np.linalg.norm(np.diff(p, axis=0), axis=1) <= 1e-12):
+        raise ValueError(f'{label}: repeated consecutive points')
+    return p
+
+
 def closed_curve(points, n, loose=0.):
     """n points at even distance on a smooth closed curve; `loose` is the mean squared distance it may keep from the points."""
+    points = _trace(points, 3, 'closed outline', closed=True)
     q = np.vstack([points, points[:1]])
     knots, _ = splprep(q.T, s=loose * len(q), per=1)
     fine = np.array(splev(np.linspace(0, 1, 2001), knots)).T
     way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(fine, axis=0), axis=1))]
+    if not np.isfinite(way).all() or way[-1] <= 1e-12:
+        raise ValueError('closed outline: degenerate fitted curve')
     return np.stack([np.interp(np.arange(n) / n * way[-1], way, fine[:, k]) for k in range(fine.shape[1])], 1)
 
 
 def lens(line, half, n):
     """Narrow closed outline around a drawn mouth line, pointed at both corners."""
+    line = _trace(line, 2, 'mouth line')
     way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
     knots, _ = splprep(np.asarray(line, float).T, u=way / way[-1], s=0, k=min(3, len(line) - 1))
     t = (1 - np.cos(np.linspace(0, np.pi, n // 2 + 1))) / 2
     mid = np.array(splev(t, knots)).T
     along = np.array(splev(t, knots, der=1)).T
-    out = np.stack([along[:, 1], -along[:, 0]], 1) / np.linalg.norm(along, axis=1)[:, None]
+    speed = np.linalg.norm(along, axis=1)
+    if not np.isfinite(speed).all() or np.any(speed <= 1e-12):
+        raise ValueError('mouth line: degenerate fitted tangent')
+    out = np.stack([along[:, 1], -along[:, 0]], 1) / speed[:, None]
     wide = (half * np.sqrt(np.clip(4 * t * (1 - t), 0, 1)))[:, None]
     return np.vstack([mid + out * wide, (mid - out * wide)[-2:0:-1]])
 
@@ -42,24 +63,40 @@ def on_ink(rgb, line, reach, n=9):
     """Move a roughly traced mouth line onto the drawn one: the middle of the dark ink within `reach` above and below. Where the
     line is drawn with a gap, its neighbours decide. Where ink is found next to less than 60% of the line, the traced shape is kept
     and moved as a whole; where nothing dark is near, it stays."""
+    line = _trace(line, 2, 'mouth line')
+    rgb = np.asarray(rgb)
+    if rgb.ndim != 3 or rgb.shape[2] != 3 or not rgb.shape[0] or not rgb.shape[1]:
+        raise ValueError('mouth ink search: empty or invalid RGB picture')
+    if not np.isfinite(reach) or reach < 0 or n < 2:
+        raise ValueError('mouth ink search: invalid reach or sample count')
     grey = rgb.astype(float).mean(2)
-    way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))] / np.linalg.norm(np.diff(line, axis=0), axis=1).sum()
+    if (np.any(line < 0) or np.any(line[:, 0] > grey.shape[1] - 1)
+            or np.any(line[:, 1] > grey.shape[0] - 1)):
+        raise ValueError('mouth line: trace outside the picture')
+    way = np.r_[0, np.cumsum(np.linalg.norm(np.diff(line, axis=0), axis=1))]
+    way /= way[-1]
     t = np.linspace(0, 1, 6 * n)
     q = np.stack([np.interp(t, way, line[:, k]) for k in (0, 1)], 1)
     rows, few = np.arange(-int(reach), int(reach) + 1), np.linspace(0, 6 * n - 1, n).astype(int)
     for _ in range(3):
-        strip = grey[(q[:, 1:].astype(int) + rows), q[:, :1].astype(int)]
-        skin = np.median(strip)
-        dark = np.clip(skin - max(25 if skin - strip.min() > 50 else .5 * (skin - strip.min()), 4) - strip, 0, None)  # faint lines count too
+        yy = q[:, 1:].astype(int) + rows
+        valid = (yy >= 0) & (yy < grey.shape[0])
+        # Clip only for array access; out-of-picture samples contribute no ink
+        # and cannot wrap into the opposite edge or bias the skin statistics.
+        strip = grey[np.clip(yy, 0, grey.shape[0] - 1), q[:, :1].astype(int)]
+        skin, minimum = np.median(strip[valid]), strip[valid].min()
+        dark = np.where(valid, np.clip(skin - max(25 if skin - minimum > 50 else .5 * (skin - minimum), 4) - strip, 0, None), 0)
         weight = dark.sum(1)
         if weight.max() == 0:
             return q[few]
         shift = (dark * rows).sum(1) / np.maximum(weight, 1e-9)
         ok = weight > .3 * weight.max()
         if np.ptp(t[ok]) > .6 and ok.sum() > 12:
-            bend = np.polynomial.Polynomial.fit(t[ok], q[ok, 1] + shift[ok], 3)
-            return np.stack([q[:, 0], bend(t)], 1)[few]
-        q[:, 1] += (weight * shift).sum() / weight.sum()
+            bend = np.polynomial.Polynomial.fit(t[ok], q[ok, 1] + shift[ok], 3)(t)
+            if np.isfinite(bend).all() and bend.min() >= 0 and bend.max() <= grey.shape[0] - 1:
+                return np.stack([q[:, 0], bend], 1)[few]
+        move = (weight * shift).sum() / weight.sum()
+        q[:, 1] += np.clip(move, -q[:, 1].min(), grey.shape[0] - 1 - q[:, 1].max())
     return q[few]
 
 

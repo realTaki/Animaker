@@ -3,9 +3,10 @@ numbers be that are read by eye?
 
     python researches/Q2/e17/run.py [--output FILE]
 
-Five films, five pages of notes (notes/), one command each: base/fit/film_head.py. Pilot, Manju and Willow are the heads the tools
-were made on. The other two films show VRM samples whose true shape and true angles are known; their notes were read off the
-pictures of `film_head.py look` before anything was built. Then every number in the notes of the two is made wrong on purpose,
+Five films, five pages of notes (notes/), one command each: base/fit/film_head.py. Pilot, Manju and Willow are familiar designs.
+The other two films are newly rendered views of the same known VRM samples already studied in Q7/e2, Q7/e4 and Q2/e15.
+Their true shape and angles are known; the notes for these new films were read before building them. The recorded JSON and
+executed notebook are the original measurements, not an independent identity holdout or a rerun with later regression guards. Then every number in the notes of the two is made wrong on purpose,
 and the ear rows and traced lines of all five. readers/ holds notes by agents that were given only the guide and the film.
 About 20 minutes on four cores; needs the two samples of Q7/e2, downloaded once.
 """
@@ -81,7 +82,7 @@ def truth(name):
 
 
 def off_truth(model, name):
-    """Mean distance from the true surface in % of the true height: whole head, and from the lower jaw down."""
+    """One-way nearest distance from sampled true points (ear region omitted) to the dense pre-opening carrier."""
     p, chin = truth(name)
     d = cKDTree(neck.colour.dense(model.mesh(300, 480)[0], 2)).query(p)[0] * 100 / chin
     return round(float(d.mean()), 2), round(float(d[p[:, 1] > .86 * chin].mean()), 2)
