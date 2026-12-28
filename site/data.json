@@ -2898,6 +2898,38 @@
             },
             "evidence": "researches/Q3/e9/experiment.ipynb"
           }
+        },
+        {
+          "id": "e10",
+          "title": {
+            "en": "Native vs AI hair reference reconstruction",
+            "zh": "实模渲染与 AI 发型图复建对照"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Near-matched input silhouettes do not solve the missing individual locks: both reconstructions fail visually.",
+            "zh": "输入轮廓近似一致仍不能恢复独立发片；两组复建的美术效果均不通过。"
+          },
+          "link": "researches/Q3/e10/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does stylizing known-source native hair renders with an image generator materially degrade true 3D reconstruction?",
+              "zh": "从已知真实发型渲染生成动漫图，是否明显降低真实三维复建效果？"
+            },
+            "comparison": {
+              "en": "Exact CC0 GirlA hair; six calibrated native views versus one actual matched ImageGen sheet, same frozen Arm 4 silhouette solver and 1,680T cap; 11+8 original held views.",
+              "zh": "同一真实CC0 GirlA发型：六个标定原生视角对比一次真实ImageGen图；相同冻结Arm 4轮廓算法及1680三角面上限，11+8个原生留出视角。"
+            },
+            "criteria": {
+              "en": "Predeclared AI degradation: held mean IoU loss ≥0.03 and true sampled surface RMS/H increase ≥0.005. Separately inspect tips, openings and locks.",
+              "zh": "预先设定AI退步条件：留出平均IoU下降≥0.03及真实采样表面RMS/H增加≥0.005；独立检查发梢、开口和发片。"
+            },
+            "conclusion": {
+              "en": "Raw input IoU 0.9783; held11 IoU .91878→.91387 and sample RMS/H .04096→.03878, neither degradation gate met. Both candidates visually fail individual bangs, tuft and layers; native vs AI input is not the main observed bottleneck for this specimen/solver.",
+              "zh": "输入IoU .9783；留出11视角IoU .91878→.91387，采样表面RMS/H .04096→.03878，均未达退步阈值。两组都缺少独立刘海、呆毛及发层；在本样本及算法下主要观察到的瓶颈并非AI输入。"
+            },
+            "evidence": "researches/Q3/e10/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5037,6 +5069,18 @@
       "caption": {
         "en": "16 actual full roles, mutually exclusive triangle budgets, pure or mixed hair and exact-position connectivity. Residual retained; no art-quality ranking or hidden-mesh inference.",
         "zh": "16个真实完整角色，互斥面数分配、纯发或混合发型、精确位置连通统计。保留未知余量；非美术排名或隐藏网格推断。"
+      }
+    },
+    {
+      "id": "q3-native-vs-ai-hair",
+      "qid": "Q3/e10",
+      "title": {
+        "en": "Same known hair, two reconstruction inputs",
+        "zh": "同一真实发型，两种输入复建"
+      },
+      "caption": {
+        "en": "Actual source, native-render fit, and generated-sheet fit at fixed observed and held angles. Both approximations lose authored locks; high silhouette IoU alone is insufficient.",
+        "zh": "真实原模、原渲染图复建与AI图复建，固定训练及留出角度。两种近似均丢失发片，高轮廓IoU不足以验收。"
       }
     }
   ],

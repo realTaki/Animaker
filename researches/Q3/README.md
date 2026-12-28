@@ -17,4 +17,6 @@
 
 - [e9 — Editable groom control and reuse](e9/experiment.ipynb): actual six native locks, closed paired-rail cubic crescent versus flat card, relative shape gains on both roles; absolute 51/59 reject and three new Willow contact categories. B root-cap orientation caveat; no donor transfer. Phase II same native smooth/flat/wire visual cues: flat rejects (Willow recall 94.26→80.91%, Manju width abstains), wire exposes rows but not semantic rail identity. Group G2.
 
+- [e10 — Native vs AI hair reference reconstruction](e10/experiment.ipynb): same CC0 GirlA known geometry, one actual ImageGen transformation. Held11 .91878→.91387, sampled 3D RMS/H .04096→.03878; neither preregistered generated-input degradation criterion met. Both shapes visibly lose authored locks/openings/tips; a separate visibility-only component-supervision follow-up is pending.
+
 Related source-budget evidence: [Q9/e12 native complexity census](../Q9/e12/experiment.ipynb) measures four game-converted sources (4.6–14.8k pure-hair triangles; 8–14 exact-position vertex masses) and eight correlated VRoid-template sources (8.9–28.7k; 60–132 masses). These are actual source topology proxies, not authored locks, quality or a universal groom count.
