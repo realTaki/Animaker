@@ -2,7 +2,7 @@
 
 ## 2. Stage snapshots (recommended milestones)
 
-Start each static shape iteration with the fixed-camera CPU silhouettes. At meaningful milestones, save the visible-edge wireframe, neutral shading, and current material pass from the same cameras. At the first coarse-cage pass and after each meaningful shape change, project visible indexed wireframe, semantic domain loops and named landmark vertices directly over the registered original reference images at front, oblique and profile cameras. Use a separate hidden-edge convention and compare the same evaluated surface in clay. Fast silhouette masks complement this indexed geometric evidence.
+Start each static shape iteration with the fixed-camera CPU silhouettes. At meaningful milestones, save the visible-edge wireframe, neutral shading, and current material pass from the same cameras. At the first coarse-cage pass and after each meaningful shape change, project visible indexed wireframe, semantic domain loops and named landmark vertices directly over the registered original reference images at front, oblique and profile cameras. Use a separate hidden-edge convention and compare the same evaluated surface in clay. Fast silhouette masks complement this indexed geometric evidence. `python base/qa/render_views.py MODEL.glb OUT --yaw 0,45,90,180 --passes mask,clay,wire` makes all three without a browser; [`panel_check.py`](measured-steps.md#every-round-of-shaping) lays the wire on the drawn panels.
 
 | Stage | Character focus | Prop / assembly focus | Useful artifacts to inspect |
 |---|---|---|---|
@@ -42,6 +42,8 @@ Bake modifiers/pose on a disposable copy first (disable subdivision for the cage
 - For hair, review several independently editable broad pieces first: root/mid/tip sections, thin crescent or leaf profile, smooth cubic/centripetal guide, transport and real overlap. Choose a concealed liner only for genuine coverage gaps. A fixed-light clay turntable, contour overlays and separate textured/toon turntable make both flow and shading easy to assess. To diagnose wrinkles, compare curve parameterization, section frame continuity, and actual foldovers against shader/ink strokes.
 
 ## 5. Measuring visible differences
+
+For a sheet of drawn panels start with [`panel_check.py`](measured-steps.md#every-round-of-shaping): it needs no manifest or masks and prints the width error and centre shift of step 1 for every tenth of the height.
 
 Use [base/qa/multiview_diagnostics.py](../../../../base/qa/multiview_diagnostics.py) (or an equivalent overlay script) for registered multi-view error boards:
 

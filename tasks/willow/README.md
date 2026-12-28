@@ -18,3 +18,7 @@ npm run willow:test
 ```
 
 Build outputs write to untracked `dist/willow/`. Historical snapshot commit: `86bcd6867034ca76678cfe8dcd93c88dc806ff89` (tree `5519bff5e658556362b623d080708a61af032ce3`).
+
+### Scoped rear hair follow-up
+
+The [G30→G42 rear-return study](studies/segmented-groom/rear-return-curls/README.md) preserves 18,216 triangles, 18 self and 88 interclump strict pairs, and zero measured current-head pairs while dividing two source-observed rear curl boundaries into 29 closed editable clumps. Local outer rear IoU .641→.793 improves, but side-source support falls. The [G30 layered groom](studies/segmented-groom/README.md) remains the existing whole-groom preview; production stays unchanged.

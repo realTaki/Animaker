@@ -11,6 +11,8 @@ The common module graph builds independently of role data, character texture ali
 - neutral-study: transitional object-space surface and swept hair-lock methods.
 - qa: correspondence/attribute gate and asset-free regression fixtures.
 
+- **measuring instead of estimating**: `qa/render_views.py` (outline, clay, visible edges, parts and depth of a GLB from exact cameras, CPU only), `qa/panel_check.py` (signed width error and centre shift against drawn panels), `qa/morph_sweep.py` (new crossings through a morph or clip), `fit/guidance_maps.py` (is a normal or depth map usable), `fit/normal_integration.py` (depth from normals, from Q2/e9) and `qa/posed_glb.py` (GLB reader for any pose). `python tools/qa/verify_shared_tools.py` compares them with the archived experiment code. See [which step uses which](../skills/design-to-3d/references/qa-export-tools/measured-steps.md).
+
 - **hand**: parameterized implicit hand surface, wrist edge, mirrored winding and joint weight blending. Each role supplies palm/finger dimensions, bind and rest pose, finish and sheet coordinates.
 
 - **body**: measured torso/arm/leg cross sections, neutral volume, garment rim/settle and blended upper-body skinning; role profiles own anatomical anchors, chest relief and proportions.

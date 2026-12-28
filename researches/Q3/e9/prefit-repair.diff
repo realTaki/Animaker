@@ -1,0 +1,11 @@
+--- prepare.py (initial)
++++ prepare.py (corrected)
+@@ -65,7 +65,7 @@
+    rr=json.loads(fp['head_array'].read_text());head=[{'name':q['name'],'P':np.asarray(q['P'],np.float32).astype(float),'F':np.asarray(q['F'],int)}for q in rr];head_skin=head[0]
+    assert len(head)==15
+   else:
+-   hair=decode(fp['hair'],lambda n,name:n.get('extras',{}).get('region')=='hair');assert len(hair)==73
++   hair=decode(fp['hair'],lambda n,name:n.get('extras',{}).get('region')=='hair' and not (n.get('extras',{}).get('decoration') or n.get('extras',{}).get('outline')));assert len(hair)==73
+    head=decode(fp['hair'],lambda n,name:name=='semantic_063_head');assert len(head)==1;head_skin=head[0]
+   H=float(np.ptp(head_skin['P'][:,1]));assert H>0
+   full={};ct=[]

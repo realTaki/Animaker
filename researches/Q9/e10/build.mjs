@@ -1,0 +1,4 @@
+import {build} from 'esbuild';import {resolve} from 'node:path';import {readFileSync} from 'node:fs';import {sha}from './glb.mjs';
+const root=resolve(process.argv[2]),out=resolve(process.argv[3]),cfg=JSON.parse(readFileSync(new URL('./config.json',import.meta.url)));
+for(const [p,h] of Object.entries(cfg.source_files))if(sha(readFileSync(resolve(root,p)))!==h)throw Error('source differs '+p);
+await build({entryPoints:[new URL('./simulate.ts',import.meta.url).pathname],bundle:true,format:'esm',platform:'node',target:'node22',outfile:out,alias:{'willow-model':resolve(root,'tasks/willow/model/character.ts'),'willow-demo':resolve(root,'tasks/willow/motion/demo.ts')},loader:{'.png':'dataurl'},logLevel:'warning',metafile:true}).then(x=>{if(!x.metafile)throw Error('no graph');console.log('actual source bundle inputs',Object.keys(x.metafile.inputs).length)});

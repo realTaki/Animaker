@@ -1,0 +1,8 @@
+{
+  "scope": "Technical only: original post-freeze evaluator variable b shadowed source binary with bind contact dict, failed before first held pose. Actual only bind row existed. Rename three local variables, no metric/fit/protocol/mesh changed; first full held run follows.",
+  "originalSHA256": "3adf25e03fefbae3f44c2f2774d774de6deaa00296cfb0d1bf4948d32882f4ca",
+  "fixedSHA256": "d66cc268aaf42ddf55abb3e62c17476a7ca5756780ca51cb1f30710fe56f7783",
+  "originalBindOnlySHA256": "f547dc197b3cd8e7012ac3d5a47121e7a0b1b4a1efa74f1c05971b1570705ee0",
+  "changedOld": "s,a,b=[rr['arms'][k]['contact'] for k in ('source','A','B')]\n  extra={z:sorted(set(b[z])-set(s[z])-set(a[z])) for z in ('selfCategories','contextCategories')}\n  rr['newCategory'] =extra\n  rr['contactPass']=all(b[k]<=a[k]+max(2,.1*a[k]) for k in ('selfPairs','contextPairs')) and all(not v for v in extra.values()) and (clip!='bind' or b['selfPairs']==0)",
+  "changedNew": "s0,a0,b0=[rr['arms'][k]['contact'] for k in ('source','A','B')]\n  extra={z:sorted(set(b0[z])-set(s0[z])-set(a0[z])) for z in ('selfCategories','contextCategories')}\n  rr['newCategory'] =extra\n  rr['contactPass']=all(b0[k]<=a0[k]+max(2,.1*a0[k]) for k in ('selfPairs','contextPairs')) and all(not v for v in extra.values()) and (clip!='bind' or b0['selfPairs']==0)"
+}
