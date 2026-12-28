@@ -32,4 +32,8 @@ An evaluator-only `code/posthoc_order.py` diagnostic and actual `results/explora
 
 Original source handoff manifest SHA256: `fb4868351ed0152b230894fc39ccee99793ce2b46faad4f15257695a7ef1d967`. The current executed reader notebook is maintained here; the current manifest verifies all archived files, including original source and measured results.
 
-[Actual role-map preflight](role-map-preflight/README.md) checks the nine known role source crops and canonical generated normal/depth input pairs. All nine coarsely register; optical gradient disagreements and weak profile evidence remain. Purpose-built relative depth estimator comparison follows in this experiment.
+[Actual role-map preflight](role-map-preflight/README.md) checks the nine known role source crops and canonical generated normal/depth input pairs. All nine coarsely register; optical gradient disagreements and weak profile evidence remain. The following estimator extension uses the same known source and retrospective held views.
+
+## Purpose-built local depth estimator extension
+
+[Depth Anything V2 Small ONNX](predictor-extension/README.md) on the exact same two RGB views improves observed/near-held depth MAE from ImageGen 40.20/30.76 mm to 11.15/8.38 mm on the new common seven-arm support (6/6 gates). Joint predictor plus normals gives 11.08/8.31 mm versus normal-only 11.79/8.90 mm; it fails the separate required 10% benefit (3/5). Original five-arm support and prior result remain unchanged. Source has known camera, mask and semantic oracle inputs; all nine held views retrospective. Actual original CPU 2-thread model calls 2.529/1.949 s, 99,060,839-byte model, peak RSS ~398 MiB. Owner clean portable replay reproduced both inference and all four candidate arrays byte-for-byte, plus every measured row and frozen gate. One local known identity; no complete editable surface claim.
