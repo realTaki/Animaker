@@ -18,6 +18,8 @@
 - [e9 — Connected palm and digit starting cages](e9/experiment.ipynb): actual equal-budget Pilot hand, 4/8 and visual reject; joint-band edge p95 42.35→29.93°, but source deviation and new palm/thumb contacts fail. Other connected body/foot methods remain open (G1).
 - [e10 — Layered hair and garment dynamics](e10/experiment.ipynb): actual Willow motion, rest-relative local contact projection reduces excess by 75.04%, but a repeated new head pair makes 11/12 reject. Actual soft attachment transition and secondary motion need joint evaluation (G4).
 
+- [e11 — Continuous anatomical body junctions: observation qualification](e11/experiment.ipynb): two actual frozen input checks fail, 222/328→323/328 valid supports; both arms recover 56/56, but shoulder-near torso 3/8 misses ≥6/8. No candidate fit, export, held pose or topology evaluation. Anatomical connected-body hypothesis remains unmeasured.
+
 ## Candidate Three.js agent tools
 
 - [Google Three-Live](https://github.com/google/three-live/tree/9c1ab42abb134be10b156c7d41d0e7432531b63a) ([Apache-2.0](https://github.com/google/three-live/blob/9c1ab42abb134be10b156c7d41d0e7432531b63a/LICENSE)) documents an agent-oriented sandbox, portable CPU CLI/stdio MCP, multi-angle renders, spatial checks, reference comparisons and GLB/USDZ export. This is a promising replacement for some custom browser-capture plumbing. Its documented runtime uses Three.js r171; Animake currently pins r179. Evaluate actual character attributes, material/skin/morph support, export fidelity and diagnostic cost on the same approved source before choosing the integration. Its domain kits and optional image-to-scene route are distinct from semantic anime likeness modeling.

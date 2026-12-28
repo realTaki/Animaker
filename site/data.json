@@ -3801,6 +3801,38 @@
             },
             "evidence": "researches/Q9/e10/experiment.ipynb"
           }
+        },
+        {
+          "id": "e11",
+          "title": {
+            "en": "Body observation qualification",
+            "zh": "连体人体：观测资格"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Observation qualification failed twice: 222/328→323/328; shoulder station 3/8. Topology not evaluated.",
+            "zh": "观测资格两次未通过：222/328→323/328，肩部采样环仅3/8。未评价拓扑。"
+          },
+          "link": "researches/Q9/e11/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can silhouette observations qualify the required body sections before a fair connected-junction versus separated-loft model comparison?",
+              "zh": "轮廓观测能否充分约束人体各截面，以便公平比较连接式关节与分离放样拓扑？"
+            },
+            "comparison": {
+              "en": "Actual privately acquired VRoid skin 5,970T, six fixed training views vs the same six + four tilted views with axis-aware observation and a bounded neck endpoint search. Planned same-budget A/B not built.",
+              "zh": "真实私有VRoid皮肤5,970面：6个固定训练视角，对比原6个加4个倾斜视角、按肢体轴线选择观测及有界颈部端点搜索；等预算A/B未生成。"
+            },
+            "criteria": {
+              "en": "Before fitting, each branch must have ≤10% missing rays and every station ≥6/8 radial supports. Same gate for both attempts; held shape and motion remain untouched.",
+              "zh": "拟合前每分支缺失射线≤10%、每截面有效径向采样≥6/8。两轮保持同门槛；留出形状与动作未动。"
+            },
+            "conclusion": {
+              "en": "Both fail input qualification: supports 222/328→323/328, both arms recover 9/56→56/56 but shoulder-near trunk 3/8. Open limb axes and merged torso/arm silhouettes obscure boundaries. No A/B, no held eval; topology hypothesis remains unmeasured.",
+              "zh": "两次观测资格均未通过：222/328→323/328，双臂9/56→56/56，但近肩躯干仅3/8。开放肢体轴与躯干/手臂合并轮廓隐藏边界。未生成A/B也未做留出评价，拓扑假设未测。"
+            },
+            "evidence": "researches/Q9/e11/experiment.ipynb"
+          }
         }
       ]
     },
@@ -4779,6 +4811,18 @@
       "caption": {
         "en": "Known visible native rails and matched RGB edges; heavily occluded Manju width abstains.",
         "zh": "已知可见原生轨线与RGB边缘对照；Manju宽度观测受遮挡，弃权。"
+      }
+    },
+    {
+      "id": "q9-body-observation-qualification",
+      "qid": "Q9/e11",
+      "title": {
+        "en": "Actual observation support (no fit)",
+        "zh": "真实观测支持（未拟合）"
+      },
+      "caption": {
+        "en": "Two locked input checks, 222/328→323/328. Arms recover; one torso station remains below threshold. No topology or motion comparison was run.",
+        "zh": "两轮锁定输入检查222/328→323/328。双臂恢复，躯干仍有一个截面低于阈值；未比较拓扑或动作。"
       }
     }
   ],

@@ -1,0 +1,352 @@
+{
+  "scope": "Independent read-only proof of failed observation feasibility. No fit, export, original candidate or held call; no raw arrays in this receipt.",
+  "manifestCounts": {
+    "handoff": 35,
+    "original": 12,
+    "stage1": 11,
+    "amendment": 5
+  },
+  "inputHashes": {
+    "source": "36d6d242999d580bd0d3bcd8656bb2d4d5d4839f187d8198226bda905e1d9114",
+    "motion": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+    "retarget": "22b033057524b49aa774a0df9a3a333d628a43676c5c571fe8094e8392262b3f",
+    "protocol": "af9c31e680efaf10638b2cb731d394012ad79a58a033f8faed4ec67428352383",
+    "amendment": "40b9a462ad59f29da4915c2c913bb52255adc5a713604e1ed5de127d52df8283"
+  },
+  "train": {
+    "originalManifest": "c9f24d6f1503f57d73c0c736580a30996432c0cb77494cf9c1d131d19741b3d2",
+    "extraManifest": "390371cba7a58dfd939efa32ee78202e0819df81ed02247aacdd6f70fa2e515b",
+    "maskSHAcount": 10,
+    "maskForegroundCounts": [
+      29082,
+      26854,
+      15792,
+      29378,
+      15792,
+      26854,
+      23852,
+      24010,
+      24030,
+      24270
+    ],
+    "trainViews": [
+      [
+        0,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        90,
+        0
+      ],
+      [
+        180,
+        0
+      ],
+      [
+        270,
+        0
+      ],
+      [
+        315,
+        0
+      ],
+      [
+        0,
+        40
+      ],
+      [
+        0,
+        -40
+      ],
+      [
+        180,
+        40
+      ],
+      [
+        180,
+        -40
+      ]
+    ],
+    "heldViews": [
+      [
+        30,
+        10
+      ],
+      [
+        110,
+        -5
+      ],
+      [
+        210,
+        10
+      ]
+    ]
+  },
+  "sourceNative": {
+    "sourceRawV": 3295,
+    "sourceWeldedV": 3030,
+    "T": 5970,
+    "Euler": -3,
+    "boundaryLoops": [
+      13,
+      13,
+      14,
+      14,
+      42
+    ],
+    "boundaryEdges": 96,
+    "activeSkinJoints": 24,
+    "maxWeightSumError": 8.940696716308594e-08,
+    "anchorErrorMm": 1.1368683772161603e-13
+  },
+  "retarget": {
+    "sixActualNativeKeys": [
+      [
+        "Run_Loop",
+        14,
+        0.15473684668540955
+      ],
+      [
+        "Run_Loop",
+        28,
+        0.3094736933708191
+      ],
+      [
+        "Run_Loop",
+        43,
+        0.47526314854621887
+      ],
+      [
+        "Guard",
+        26,
+        0.4333333373069763
+      ],
+      [
+        "Guard",
+        53,
+        0.8833333253860474
+      ],
+      [
+        "Guard",
+        79,
+        1.3166667222976685
+      ]
+    ],
+    "basisMaxError": 3.469446951953614e-15,
+    "localRotationMaxError": 2.7755575615628914e-15,
+    "metricMatrixMaxError": 2.0463630789890885e-12,
+    "scope": "Verified stored transforms only; no held source/candidate pose evaluation."
+  },
+  "original": {
+    "exactSupport": {
+      "torso": {
+        "valid": 60,
+        "total": 72,
+        "minimum_station_support": 0
+      },
+      "arm.L": {
+        "valid": 9,
+        "total": 56,
+        "minimum_station_support": 0
+      },
+      "leg.L": {
+        "valid": 72,
+        "total": 72,
+        "minimum_station_support": 8
+      },
+      "arm.R": {
+        "valid": 9,
+        "total": 56,
+        "minimum_station_support": 0
+      },
+      "leg.R": {
+        "valid": 72,
+        "total": 72,
+        "minimum_station_support": 8
+      }
+    },
+    "total": 222,
+    "rays": 328,
+    "failedBranches": [
+      "torso",
+      "arm.L",
+      "arm.R"
+    ]
+  },
+  "v2": {
+    "exactSupport": {
+      "torso": {
+        "valid": 67,
+        "total": 72,
+        "minimum_station_support": 3
+      },
+      "arm.L": {
+        "valid": 56,
+        "total": 56,
+        "minimum_station_support": 8
+      },
+      "leg.L": {
+        "valid": 72,
+        "total": 72,
+        "minimum_station_support": 8
+      },
+      "arm.R": {
+        "valid": 56,
+        "total": 56,
+        "minimum_station_support": 8
+      },
+      "leg.R": {
+        "valid": 72,
+        "total": 72,
+        "minimum_station_support": 8
+      }
+    },
+    "total": 323,
+    "rays": 328,
+    "failedBranches": [
+      "torso"
+    ]
+  },
+  "neckSearch": {
+    "attempts": 45,
+    "selectedOffsetMm": 44,
+    "lastThree": [
+      {
+        "offset_mm": 42,
+        "support": 8,
+        "all_original_six_origin_foreground": true,
+        "qualification": true
+      },
+      {
+        "offset_mm": 43,
+        "support": 8,
+        "all_original_six_origin_foreground": true,
+        "qualification": true
+      },
+      {
+        "offset_mm": 44,
+        "support": 8,
+        "all_original_six_origin_foreground": true,
+        "qualification": true
+      }
+    ],
+    "queries": {
+      "neck_trials": 45,
+      "station_support_queries": 86,
+      "radial_ray_queries": 688,
+      "projection_point_queries": 1036128
+    }
+  },
+  "v2TorsoStation6": {
+    "qualifiedRays": 3,
+    "exitsMm": [
+      1,
+      1,
+      null,
+      83,
+      59,
+      83,
+      null,
+      1
+    ],
+    "perViewExitsMm": [
+      [
+        null,
+        152,
+        1,
+        null,
+        1,
+        152
+      ],
+      [
+        214,
+        null,
+        1,
+        214,
+        1,
+        179
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        186,
+        154,
+        83,
+        186,
+        83,
+        null
+      ],
+      [
+        null,
+        150,
+        59,
+        null,
+        59,
+        150
+      ],
+      [
+        186,
+        null,
+        83,
+        186,
+        83,
+        154
+      ],
+      [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      [
+        214,
+        179,
+        1,
+        214,
+        1,
+        null
+      ]
+    ],
+    "originInAllSix": true
+  },
+  "sourceRayWitness": {
+    "all28MissingOriginsExact": true,
+    "sourceTrianglePixelCentreSpotChecks": 320,
+    "frontBackCountsAggregate": {
+      "noHit": 26,
+      "onlyBack": 2
+    }
+  },
+  "sourceNeckDiagnostic": {
+    "boundary_vertices": 42,
+    "min": 1359.9238395690918,
+    "mean": 1383.1976794061206,
+    "max": 1408.9829921722412,
+    "original_last_station_worldY": 1404.4840437000003
+  },
+  "evidence": {
+    "boardSHA": "caf564af6bb63cc1dd9c006a48e15cf7d45ac70f6801dc94dac45c32facefc09",
+    "boardDimensions": [
+      1440,
+      700
+    ],
+    "boardPersonallyViewed": true,
+    "notebookInlineExact": true,
+    "candidateArtifacts": 0,
+    "heldEvaluations": 0,
+    "hypothesis": "unmeasured",
+    "conclusion": "Both acquisition/support qualifications fail unchanged per-branch and per-station gate; no topology-vs-topology or animation result."
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "scope": "Exact V2 remaining support failure, original frozen six horizontal torso masks only, no new source acquisition/fit/pose. Null denotes foreground remains all the way through predeclared 250mm support range. Diagnostic uses known rig landmarks only, no donor source P/I.",
+  "v2_support_sha256": "f76d1805f5a14718686d544e3faeb17169482b0421bd77837fa4ed0cafeff2b4",
+  "station": "torso 6",
+  "source_relative_to_known_shoulder_joint_height_mm": -16.013714696601028,
+  "torso_control_fraction": 0.78,
+  "station_ray_first_exits": [
+    {
+      "radial_direction_index": 0,
+      "intersection_first_exit_mm": 1,
+      "each_original_train_view_first_exit_mm": [
+        null,
+        152,
+        1,
+        null,
+        1,
+        152
+      ],
+      "qualified": false
+    },
+    {
+      "radial_direction_index": 1,
+      "intersection_first_exit_mm": 1,
+      "each_original_train_view_first_exit_mm": [
+        214,
+        null,
+        1,
+        214,
+        1,
+        179
+      ],
+      "qualified": false
+    },
+    {
+      "radial_direction_index": 2,
+      "intersection_first_exit_mm": null,
+      "each_original_train_view_first_exit_mm": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "qualified": false
+    },
+    {
+      "radial_direction_index": 3,
+      "intersection_first_exit_mm": 83,
+      "each_original_train_view_first_exit_mm": [
+        186,
+        154,
+        83,
+        186,
+        83,
+        null
+      ],
+      "qualified": true
+    },
+    {
+      "radial_direction_index": 4,
+      "intersection_first_exit_mm": 59,
+      "each_original_train_view_first_exit_mm": [
+        null,
+        150,
+        59,
+        null,
+        59,
+        150
+      ],
+      "qualified": true
+    },
+    {
+      "radial_direction_index": 5,
+      "intersection_first_exit_mm": 83,
+      "each_original_train_view_first_exit_mm": [
+        186,
+        null,
+        83,
+        186,
+        83,
+        154
+      ],
+      "qualified": true
+    },
+    {
+      "radial_direction_index": 6,
+      "intersection_first_exit_mm": null,
+      "each_original_train_view_first_exit_mm": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "qualified": false
+    },
+    {
+      "radial_direction_index": 7,
+      "intersection_first_exit_mm": 1,
+      "each_original_train_view_first_exit_mm": [
+        214,
+        179,
+        1,
+        214,
+        1,
+        null
+      ],
+      "qualified": false
+    }
+  ],
+  "interpretation": "Three rays rejected because existing side views exit at 1mm, two because the union silhouette never exits through 250mm in ANY original view; three valid rays. Near-shoulder branch overlap and axial openings still obstruct common-body section inference. No new repair or topology verdict."
+}

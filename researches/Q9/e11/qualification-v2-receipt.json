@@ -1,0 +1,78 @@
+{
+  "stage": "approved observation-only V2 qualification",
+  "verdict": "FAIL support feasibility: torso station6 has 3/8 (<6), no A/B candidate/held topology or pose evaluated",
+  "original_protocol_sha256": "af9c31e680efaf10638b2cb731d394012ad79a58a033f8faed4ec67428352383",
+  "original_code_manifest_sha256": "6ea8b9af0ab3d80e07e019f7c015ca83d1f9f31eea592280687e0e21648fd190",
+  "original_qualification_stage_manifest_sha256": "6ddb5880d901ffab0cdbf21045c7f55e68ab5f195e97245da3c06c5eb6d338ca",
+  "amendment_sha256": "40b9a462ad59f29da4915c2c913bb52255adc5a713604e1ed5de127d52df8283",
+  "amendment_code_manifest_sha256": "4242db1acd6dc6bd9f6ad82fa7bf953f3f55afcea750b289e6bbb8b654b1270b",
+  "same_original_retarget_private_sha256": "22b033057524b49aa774a0df9a3a333d628a43676c5c571fe8094e8392262b3f",
+  "v2_train_manifest_sha256": "390371cba7a58dfd939efa32ee78202e0819df81ed02247aacdd6f70fa2e515b",
+  "support_sha256": "f76d1805f5a14718686d544e3faeb17169482b0421bd77837fa4ed0cafeff2b4",
+  "feasibility_fail_sha256": "a3e446645bf8c36a46ffecf7bce0dd633f7509f0d09897fb8be471d38d579934",
+  "diagnostic_stage2_sha256": "4deab2243ab873fa60c7c5256f2d514b9e2624e241f95ce79768b107d0f558be",
+  "candidate_safe_aggregate_board_sha256": "caf564af6bb63cc1dd9c006a48e15cf7d45ac70f6801dc94dac45c32facefc09",
+  "actual_new_train_cameras": [
+    [
+      0,
+      40
+    ],
+    [
+      0,
+      -40
+    ],
+    [
+      180,
+      40
+    ],
+    [
+      180,
+      -40
+    ]
+  ],
+  "new_train_count": 4,
+  "reused_train_count": 6,
+  "support_by_branch": {
+    "torso": {
+      "valid": 67,
+      "total": 72,
+      "minimum_station_support": 3
+    },
+    "arm.L": {
+      "valid": 56,
+      "total": 56,
+      "minimum_station_support": 8
+    },
+    "arm.R": {
+      "valid": 56,
+      "total": 56,
+      "minimum_station_support": 8
+    },
+    "leg.L": {
+      "valid": 72,
+      "total": 72,
+      "minimum_station_support": 8
+    },
+    "leg.R": {
+      "valid": 72,
+      "total": 72,
+      "minimum_station_support": 8
+    }
+  },
+  "total_valid": 323,
+  "total_rays": 328,
+  "selected_neck_offset_mm": 44,
+  "neck_trial_count": 45,
+  "query_counts": {
+    "neck_trials": 45,
+    "station_support_queries": 86,
+    "radial_ray_queries": 688,
+    "projection_point_queries": 1036128
+  },
+  "actual_support_evaluation_seconds": 0.5225846610264853,
+  "actual_new_mask_render_seconds": 0.014382631983608007,
+  "A_B_fit_count": 0,
+  "held_evaluations": 0,
+  "hypothesis_outcome": "unmeasured",
+  "candidate_outputs": []
+}
