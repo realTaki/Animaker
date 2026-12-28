@@ -37,6 +37,7 @@ For one-sided items, confirm handedness using the front, back and visible asymme
 
 ## Eyes, mouth and ears
 
+- Cut eyes and mouth along the lines traced on the front picture, not by deleting triangles, and put two edge loops around each opening ([`face_openings.py`](../../../../base/fit/face_openings.py)). Keep the eyes as separate pieces just behind the lid. Score iris and mouth apart from the silhouette on frames you did not use. **[measured, [Q2/e16](../../../../researches/Q2/e16/experiment.ipynb)]**
 - Set the eye back into a shallow socket. The upper lid should overhang the iris and cast a soft shade on it. **[general]**
 - Keep eye white, iris, pupil, highlight and lashes as separate layers, so each can be moved or hidden. **[general]**
 - Close the eye mostly with the upper lid, along a curve over the eyeball. A lid moved in a straight line cuts through the eye halfway. Check the half-closed pose. **[general]**
