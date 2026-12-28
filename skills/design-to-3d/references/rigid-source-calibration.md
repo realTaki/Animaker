@@ -20,6 +20,8 @@ For an approximately orthographic single-axis turntable with shared scale `s` an
 
 where `Pi` projects to 2D image coordinates, `X_j` is the shared 3D rest position, `R_y(theta_i)` is the yaw rotation, and `Q` is a constant axis tilt. Fix front phase, scale, and origin as gauges. (If perspective distortion or object articulation is visibly strong, use a perspective or articulated model instead.)
 
+Separate rigid extrinsic pose (rotation/translation with fixed lens) from intrinsics and framing (lens or orthographic scale and principal-point shift with fixed pose). Start with dispersed stable landmarks in the actual posed asset, inspect conditioning and bound hits, and keep plausible camera-uncertainty bands. Retain the selected source/crop, camera matrices, pose/frame, object membership and landmark identities together. Rebaseline both candidates whenever that alignment contract changes. This makes a change in residual interpretable as shape editing rather than camera compensation. The [Blender Agent Studio camera fitter](https://github.com/ifBars/blender-agent-studio/blob/3f4fc0a26825806beee455b7831ca56b3b70f045/plugins/blender-agent-studio/skills/blender-asset-validation/scripts/fit_reference_camera.py) illustrates separately bounded pose/framing modes and independent landmarks; it requires supplied correspondences and provides alignment, not automatic visibility or true calibration recovery.
+
 Useful nested candidates to compare:
 1. Nominal / existing yaw with fixed upright axis.
 2. Small, smooth periodic yaw correction with bounded sparse phase controls.

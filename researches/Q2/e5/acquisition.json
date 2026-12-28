@@ -1,0 +1,126 @@
+{
+  "schema": "q2e5-real-acquisition-v1",
+  "source_sha256": {
+    "Avatar_Girl_Catalyst_Barbara.fbx": "27d225483af9bf96186000e7f12e8dee76efae73c4b833faeb1c322adf2e0e98",
+    "private-geometry-arrays.json": "b3638c9297505754acc14c1e8dbc281938b9fc1dc99445552a30b02b11e17613",
+    "private-component-receipt.json": "ca11bf5e9ec81644b43a3e1c8cdab77fb30f7b3315ee22bbaca20cbbf525527a"
+  },
+  "preregSHA": "c0180c4e830eb1fe1772bcb9768af57da6eb1da07b6d2bcd8d7d237f4b879756",
+  "templateSHA": "064b6b7054eb78ecc541b807b03b70b60041f4a9b2d16886a95fae1db88fb9a7",
+  "train": [
+    [
+      0,
+      0
+    ],
+    [
+      -25,
+      0
+    ],
+    [
+      25,
+      0
+    ],
+    [
+      -50,
+      0
+    ],
+    [
+      50,
+      0
+    ],
+    [
+      -80,
+      0
+    ],
+    [
+      80,
+      0
+    ],
+    [
+      -25,
+      20
+    ],
+    [
+      25,
+      -20
+    ]
+  ],
+  "held": [
+    [
+      -38,
+      12
+    ],
+    [
+      38,
+      -12
+    ],
+    [
+      -68,
+      8
+    ],
+    [
+      68,
+      -8
+    ],
+    [
+      0,
+      30
+    ],
+    [
+      0,
+      -30
+    ]
+  ],
+  "camera": {
+    "size": 720,
+    "scale": 1350,
+    "target": [
+      0,
+      1.4,
+      0
+    ],
+    "world": "[X,+Z,-Y], no shape or pose change",
+    "raster": "actual nearest-depth front-face original winding, geometric pixel centers, no aliasing/crops"
+  },
+  "lighting": {
+    "direction": [
+      -0.36,
+      0.75,
+      0.78
+    ],
+    "brightness": ".5+.5*max(dot(N,L),0)",
+    "background": [
+      35,
+      40,
+      49
+    ],
+    "normals": "source authored corner, same world light and fixed object colour, no game textures, no point ID colours"
+  },
+  "colors": {
+    "skin": [
+      221,
+      198,
+      184
+    ],
+    "brow": [
+      68,
+      57,
+      49
+    ],
+    "iris": [
+      60,
+      95,
+      147
+    ],
+    "glint": [
+      238,
+      235,
+      220
+    ]
+  },
+  "region": {
+    "mask": "foreground of actual source Face/Face_Eye/Brow/EyeStar/Body part11–16 only; no hair or body other parts",
+    "truth_carrier": "Face+Face_Eye visible isolated source only, held renderer after freeze",
+    "registration": "main connected component fill enclosed holes for common registration only; original alpha for mask observations"
+  }
+}

@@ -1,0 +1,35 @@
+{
+ "version":1,"candidate_min_groups":2,"candidate_min_features":3,"baseline1_min_features":3,
+ "max_distance":2.0,"min_margin":0.30,"opposite_veto":1.0,
+ "features":{
+  "head_ratio":{"num":"head","den":"height","tol":0.10,"group":"body","sector":false},
+  "width_ratio":{"num":"overall_width","den":"height","tol":0.20,"group":null,"sector":true},
+  "neck_level":{"num":"crown_to_neck","den":"height","tol":0.12,"group":null,"sector":false},
+  "waist_level":{"num":"crown_to_waist","den":"height","tol":0.12,"group":null,"sector":false},
+  "wrist_level":{"num":"crown_to_wrist","den":"height","tol":0.15,"group":null,"sector":false},
+  "knee_level":{"num":"crown_to_knee","den":"height","tol":0.12,"group":null,"sector":false},
+  "torso_ratio":{"num":"torso","den":"height","tol":0.15,"group":"body","sector":false},
+  "leg_ratio":{"num":"waist_to_sole","den":"height","tol":0.12,"group":"body","sector":false},
+  "eye_aperture":{"num":"eye_height","den":"head","tol":0.22,"group":"face","sector":false},
+  "eye_aspect":{"num":"eye_height","den":"eye_width","tol":0.25,"group":"face","sector":true},
+  "eye_chin":{"num":"eye_to_chin","den":"head","tol":0.16,"group":"face","sector":false},
+  "hair_extent":{"num":"hair_height","den":"height","tol":0.15,"group":"hair","sector":false},
+  "hair_cap":{"num":"hair_cap_width","den":"height","tol":0.18,"group":"hair","sector":true},
+  "hair_bulk":{"num":"hair_lower_width","den":"height","tol":0.20,"group":"hair","sector":true},
+  "lower_garment":{"num":"lower_garment_length","den":"height","tol":0.18,"group":"clothes","sector":false},
+  "upper_garment":{"num":"upper_garment_length","den":"height","tol":0.18,"group":"clothes","sector":false},
+  "outer_garment":{"num":"outer_garment_length","den":"height","tol":0.16,"group":"clothes","sector":false},
+  "sleeve_width":{"num":"near_sleeve_width","den":"height","tol":0.25,"group":"clothes","sector":true}
+ },
+ "arms":{
+   "B0":["head_ratio"],
+   "B1":["head_ratio","width_ratio","neck_level","waist_level","wrist_level","knee_level"],
+   "C":["head_ratio","torso_ratio","leg_ratio","eye_aperture","eye_aspect","eye_chin","hair_extent","hair_cap","hair_bulk","lower_garment","upper_garment","outer_garment","sleeve_width"]
+ },
+ "measurement_axis":{"height":"y","head":"y","overall_width":"x","crown_to_neck":"y","crown_to_waist":"y","crown_to_wrist":"y","crown_to_knee":"y","torso":"y","waist_to_sole":"y","eye_height":"euclidean","eye_width":"euclidean","eye_to_chin":"y","hair_height":"y","hair_cap_width":"x","hair_lower_width":"x","lower_garment_length":"y","upper_garment_length":"y","outer_garment_length":"y","near_sleeve_width":"euclidean"},
+ "pose_sectors":["front","oblique","profile","rear","uncertain"],"query_missing_policy":"abstain",
+ "known_control_ids":["10000031","10000007"],"yaw_roster":[0,45,90,180,-90,-45],
+ "held_candidate_gate":{"min_labelled_per_family":2,"min_correct_advantage":1,"min_labelled_coverage":0.5,"min_same_control_coverage":0.5,"min_pooled_gain":0.10},
+ "opaque_seed":98461,
+ "source_sha256":{"willow-A.jpg":"f48551bdbfea91e282535c25a77d11c0d560922c9d5e31e44a5d6d910da2072b","willow-B.jpg":"5a5eca5ac4466902f75e4c75f3448d49ca041b5657188490bcea14d254527708","manju-source.png":"a5b76b6eb69464d0fc412fd3e6bc94ebf160878a7b2b31dd036ec87011006c81"}
+}

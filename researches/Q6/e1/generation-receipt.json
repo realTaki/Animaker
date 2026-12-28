@@ -1,0 +1,17 @@
+{
+ "scope":"Actual first-party ImageGen reference experiment; exactly two calls, no reroll/selection, no synthetic warps.",
+ "generator":"OpenAI ImageGen built-in tool",
+ "model_version":"not exposed by tool",
+ "stochastic_seed":"not exposed by tool",
+ "start_after_prelock_utc":"2026-12-28T01:57:39Z",
+ "generation_complete_before_crop_utc":"2026-12-28T02:02:31Z",
+ "prompt_file":"prompts.json",
+ "prompt_sha256":"3b746cfc2464e8021af5f0a83e392f3cef926abdee0cb4688178dcfa6ee795cb",
+ "sole_condition_image":{"canonical_path":"scratch/manju/inputs/design/generated-front-concept.png","source_commit":"2c1be85c493d53538776f13a8b8f00bbbb8b48ec","sha256":"a5b76b6eb69464d0fc412fd3e6bc94ebf160878a7b2b31dd036ec87011006c81","provenance":"existing generated Manju front concept, not a creator's original mesh or physical camera image","width":941,"height":1672},
+ "exact_outputs":[
+  {"path":"inputs/manju-A.png","condition":"preserve source shape/style request","sha256":"4306547d1f200f023c64b4b29eff4c7d50467450e1c2def741a1100c3787767d","bytes":1268920,"width":1024,"height":1536,"actual_visible_panels":6},
+  {"path":"inputs/manju-B.png","condition":"coherent moderate morphological style change request","sha256":"e2c8905d805b6d53685401164ccbb2eff5d661c6d614e1495bd78bfbdce3b7f4","bytes":1237388,"width":1024,"height":1536,"actual_visible_panels":6}
+ ],
+ "blinding":"opaque X/Y based on actual anchor images; held panel labels independently decided from visual morphology, not prompt or original panel locations.",
+ "validation":"Both original returned PNG byte streams verified decodable, 6 figures each. Actual 2x3 layout but variable whitespace widths; recorded every crop and no exclusions. Not a calibrated turntable nor exact game geometry."
+}

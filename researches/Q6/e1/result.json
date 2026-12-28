@@ -1,0 +1,295 @@
+{
+  "config_sha256": "26b5a8fb60b15b2428360e35146a60431681299ea3a45d51c47a38f237e19c09",
+  "prediction_sha256": "ddda9fc7c420d7c58f0eab45394e8adae199a7a1d8784ef1714eb28f43a61e79",
+  "labels_sha256": "1ffd2689b4ae2f004d6015a16531761d6c26069c7ab23e7a4a7e845f49d4fc9b",
+  "result": {
+    "datasets": {
+      "Manju": {
+        "kind": "held_ai",
+        "n": 8,
+        "labelled": 8,
+        "unknown": 0,
+        "labels": {
+          "Y": 4,
+          "X": 4
+        },
+        "arms": {
+          "B0": {
+            "correct": 6,
+            "wrong": 0,
+            "abstain_labelled": 2,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "B1": {
+            "correct": 5,
+            "wrong": 0,
+            "abstain_labelled": 3,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "C": {
+            "correct": 1,
+            "wrong": 0,
+            "abstain_labelled": 7,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          }
+        },
+        "residual": [
+          {
+            "query": "DGHY7M",
+            "pooled": 0.2954243268216071,
+            "deployed_C": 0.2954243268216071,
+            "oracle": 0.15316265163754494
+          },
+          {
+            "query": "TXXWRC",
+            "pooled": 0.19481537934819262,
+            "deployed_C": 0.19481537934819262,
+            "oracle": 0.21263944952147973
+          },
+          {
+            "query": "PM9HCM",
+            "pooled": 0.6462757481064718,
+            "deployed_C": 0.5006467604257319,
+            "oracle": 0.5006467604257319
+          },
+          {
+            "query": "MSHJTE",
+            "pooled": 0.34685547978187087,
+            "deployed_C": 0.34685547978187087,
+            "oracle": 0.24035615531029653
+          },
+          {
+            "query": "MRUX5V",
+            "pooled": 0.37136190210564335,
+            "deployed_C": 0.37136190210564335,
+            "oracle": 0.27515221017626756
+          },
+          {
+            "query": "YPH6Z7",
+            "pooled": 0.610458564625448,
+            "deployed_C": 0.610458564625448,
+            "oracle": 0.5550285921105605
+          },
+          {
+            "query": "L46BRJ",
+            "pooled": 0.3278884349208643,
+            "deployed_C": 0.3278884349208643,
+            "oracle": 0.3579841394136746
+          },
+          {
+            "query": "LFR2RV",
+            "pooled": 0.20605711750367853,
+            "deployed_C": 0.20605711750367853,
+            "oracle": 0.10434619536701943
+          }
+        ]
+      },
+      "Willow": {
+        "kind": "discovery",
+        "n": 4,
+        "labelled": 4,
+        "unknown": 0,
+        "labels": {
+          "Y": 2,
+          "X": 2
+        },
+        "arms": {
+          "B0": {
+            "correct": 2,
+            "wrong": 0,
+            "abstain_labelled": 2,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "B1": {
+            "correct": 2,
+            "wrong": 0,
+            "abstain_labelled": 2,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "C": {
+            "correct": 2,
+            "wrong": 0,
+            "abstain_labelled": 2,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          }
+        },
+        "residual": [
+          {
+            "query": "CHTCY4",
+            "pooled": 0.8351440253007552,
+            "deployed_C": 0.8351440253007552,
+            "oracle": 1.0863305276199178
+          },
+          {
+            "query": "9YYFFT",
+            "pooled": 0.6690952656723212,
+            "deployed_C": 0.5000747275812611,
+            "oracle": 0.5000747275812611
+          },
+          {
+            "query": "5LQY5V",
+            "pooled": 0.8502363124362975,
+            "deployed_C": 0.8502363124362975,
+            "oracle": 1.167946286688294
+          },
+          {
+            "query": "5HZF23",
+            "pooled": 0.7247706704697136,
+            "deployed_C": 0.34981482918324774,
+            "oracle": 0.34981482918324774
+          }
+        ]
+      },
+      "Fischl": {
+        "kind": "known_same",
+        "n": 4,
+        "labelled": 4,
+        "unknown": 0,
+        "labels": {
+          "same": 4
+        },
+        "arms": {
+          "B0": {
+            "correct": 3,
+            "wrong": 0,
+            "abstain_labelled": 1,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "B1": {
+            "correct": 4,
+            "wrong": 0,
+            "abstain_labelled": 0,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "C": {
+            "correct": 2,
+            "wrong": 0,
+            "abstain_labelled": 2,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          }
+        },
+        "residual": []
+      },
+      "Lumine": {
+        "kind": "known_same",
+        "n": 4,
+        "labelled": 4,
+        "unknown": 0,
+        "labels": {
+          "same": 4
+        },
+        "arms": {
+          "B0": {
+            "correct": 3,
+            "wrong": 0,
+            "abstain_labelled": 1,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "B1": {
+            "correct": 4,
+            "wrong": 0,
+            "abstain_labelled": 0,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          },
+          "C": {
+            "correct": 4,
+            "wrong": 0,
+            "abstain_labelled": 0,
+            "unknown_accepted": 0,
+            "unknown_abstained": 0
+          }
+        },
+        "residual": []
+      }
+    },
+    "held_ai": {
+      "n": 8,
+      "labelled": 8,
+      "unknown": 0,
+      "arms": {
+        "B0": {
+          "correct": 6,
+          "wrong": 0,
+          "abstain_labelled": 2,
+          "unknown_accepted": 0,
+          "unknown_abstained": 0
+        },
+        "B1": {
+          "correct": 5,
+          "wrong": 0,
+          "abstain_labelled": 3,
+          "unknown_accepted": 0,
+          "unknown_abstained": 0
+        },
+        "C": {
+          "correct": 1,
+          "wrong": 0,
+          "abstain_labelled": 7,
+          "unknown_accepted": 0,
+          "unknown_abstained": 0
+        }
+      }
+    },
+    "known_same": {
+      "n": 8,
+      "labelled": 8,
+      "unknown": 0,
+      "arms": {
+        "B0": {
+          "correct": 6,
+          "wrong": 0,
+          "abstain_labelled": 2,
+          "unknown_accepted": 0,
+          "unknown_abstained": 0
+        },
+        "B1": {
+          "correct": 8,
+          "wrong": 0,
+          "abstain_labelled": 0,
+          "unknown_accepted": 0,
+          "unknown_abstained": 0
+        },
+        "C": {
+          "correct": 6,
+          "wrong": 0,
+          "abstain_labelled": 2,
+          "unknown_accepted": 0,
+          "unknown_abstained": 0
+        }
+      }
+    },
+    "held_labels": {
+      "Y": 4,
+      "X": 4
+    },
+    "held_residual": {
+      "n": 8,
+      "pooled": 0.37489211915172205,
+      "deployed_C": 0.3566884956916296,
+      "oracle": 0.2999145192453219,
+      "relative_gain": 0.04855696487107349
+    },
+    "gates": {
+      "independent_styles_labelable": true,
+      "correct_advantage": false,
+      "wrong_nonincrease": true,
+      "labelled_coverage": false,
+      "known_false_alarm_nonincrease": true,
+      "known_same_coverage": true,
+      "pooled_reduction": false
+    },
+    "disposition": "negative"
+  },
+  "seconds": 0.0025078080070670694
+}
