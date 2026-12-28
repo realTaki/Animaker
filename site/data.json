@@ -1,0 +1,844 @@
+{
+  "edition": "2026-12-28",
+  "ui": {
+    "title": {
+      "en": "Animaker — From concept to editable 3D",
+      "zh": "Animaker — 从概念设计到可编辑三维模型"
+    },
+    "brandTag": {
+      "en": "INVERSE MODELING LAB",
+      "zh": "逆向建模实验室"
+    },
+    "navStudio": {
+      "en": "Character studio",
+      "zh": "角色工作室"
+    },
+    "navResearch": {
+      "en": "Research",
+      "zh": "研究地图"
+    },
+    "navMethod": {
+      "en": "Workflow",
+      "zh": "工作流"
+    },
+    "navSource": {
+      "en": "Repository",
+      "zh": "代码仓库"
+    },
+    "heroEyebrow": {
+      "en": "A LIVING RESEARCH PROJECT",
+      "zh": "持续进行中的研究项目"
+    },
+    "heroTitle": {
+      "en": "Make the drawing\neditable.",
+      "zh": "让画稿成为\n可编辑的三维角色。"
+    },
+    "heroIntro": {
+      "en": "Animaker explores how an AI agent can turn one or two concept images into faithful, semantically editable anime heads and hair. We start with real visual evidence, build geometry, and measure what holds up from unseen angles.",
+      "zh": "Animaker 探索如何让 AI Agent 将一至两张概念设计图转化为忠于原意、可语义化编辑的动漫头部与头发。以真实视觉证据为起点，构建几何，并通过未见角度验证它是否可靠。"
+    },
+    "heroCta": {
+      "en": "Explore the evidence",
+      "zh": "查看实验证据"
+    },
+    "heroSecondary": {
+      "en": "Meet the characters",
+      "zh": "查看角色研究"
+    },
+    "heroBadge": {
+      "en": "Current study renders · not final characters",
+      "zh": "当前研究模型渲染 · 非最终角色"
+    },
+    "heroCaption": {
+      "en": "Existing editable GLB exports, photographed at a fixed camera angle.",
+      "zh": "现有可编辑 GLB 导出的固定相机渲染截图。"
+    },
+    "signal1": {
+      "en": "3 independent characters",
+      "zh": "3 个独立角色"
+    },
+    "signal2": {
+      "en": "8 research questions",
+      "zh": "8 项研究问题"
+    },
+    "signal3": {
+      "en": "CPU-first geometry",
+      "zh": "CPU 优先几何建模"
+    },
+    "studioEyebrow": {
+      "en": "01  /  THE CHARACTER STUDIO",
+      "zh": "01  /  角色工作室"
+    },
+    "studioTitle": {
+      "en": "Three characters. One research pipeline.",
+      "zh": "三个角色，一套研究流程。"
+    },
+    "studioIntro": {
+      "en": "Switch between ordinary renders from the existing exports and their generated design references. The views reveal both progress and remaining shape gaps; these are independent studies, not finished production assets.",
+      "zh": "切换现有导出模型的普通渲染与 AI 生成设计参考，可看到已取得的进展与尚未解决的形态差异。三个角色是独立研究对象，而非已完成的生产资产。"
+    },
+    "view35": {
+      "en": "35° render",
+      "zh": "35° 渲染"
+    },
+    "view0": {
+      "en": "Front render",
+      "zh": "正面渲染"
+    },
+    "viewRef": {
+      "en": "Design reference",
+      "zh": "设计参考"
+    },
+    "renderLabel": {
+      "en": "Actual fixed-geometry export",
+      "zh": "真实固定几何导出渲染"
+    },
+    "refLabel": {
+      "en": "AI-generated reference · nominal front",
+      "zh": "AI 生成参考 · 名义正面"
+    },
+    "roleOpen": {
+      "en": "Study notes",
+      "zh": "角色研究记录"
+    },
+    "roleStatus": {
+      "en": "In progress",
+      "zh": "进行中"
+    },
+    "roleComparison": {
+      "en": "View comparison",
+      "zh": "视图对比"
+    },
+    "resultsEyebrow": {
+      "en": "02  /  MEASURED RESULTS",
+      "zh": "02  /  实测结果"
+    },
+    "resultsTitle": {
+      "en": "Evidence, not promises.",
+      "zh": "让实验证据说话。"
+    },
+    "resultsIntro": {
+      "en": "Selected outcomes from the real, recorded model benchmarks. Positive results are scoped to their tested conditions; negative results remain visible.",
+      "zh": "以下来自真实模型基准的已记录结果。正向结果仅适用于实际测试条件；负向结论同样保留。"
+    },
+    "baseline": {
+      "en": "Baseline",
+      "zh": "基线"
+    },
+    "candidate": {
+      "en": "Candidate",
+      "zh": "候选方法"
+    },
+    "lowerBetter": {
+      "en": "Lower is better",
+      "zh": "越低越好"
+    },
+    "higherBetter": {
+      "en": "Higher is better",
+      "zh": "越高越好"
+    },
+    "recorded": {
+      "en": "Recorded result",
+      "zh": "已记录结果"
+    },
+    "readExperiment": {
+      "en": "Read experiment",
+      "zh": "阅读实验"
+    },
+    "atlasEyebrow": {
+      "en": "03  /  RESEARCH MAP",
+      "zh": "03  /  研究地图"
+    },
+    "atlasTitle": {
+      "en": "Eight questions, one evidence trail.",
+      "zh": "八个问题，一条证据链。"
+    },
+    "atlasIntro": {
+      "en": "Every Q is a question. Every e is a controlled experiment. Work moves from the camera and component geometry toward an end-to-end test, without treating synthetic sanity checks as benchmark results.",
+      "zh": "每个 Q 代表一个研究问题，每个 e 代表一项受控实验。由相机与局部几何逐步推进至端到端评测，不将合成的机制检查冒充真实基准。"
+    },
+    "filter": {
+      "en": "Filter experiments",
+      "zh": "筛选实验"
+    },
+    "all": {
+      "en": "All",
+      "zh": "全部"
+    },
+    "positive": {
+      "en": "Positive",
+      "zh": "正向"
+    },
+    "mixed": {
+      "en": "Mixed",
+      "zh": "混合"
+    },
+    "negative": {
+      "en": "Negative",
+      "zh": "负向"
+    },
+    "planned": {
+      "en": "Planned",
+      "zh": "计划中"
+    },
+    "archived": {
+      "en": "Archived note",
+      "zh": "归档笔记"
+    },
+    "active": {
+      "en": "Measured studies",
+      "zh": "已有实测研究"
+    },
+    "question": {
+      "en": "Question",
+      "zh": "研究问题"
+    },
+    "notebook": {
+      "en": "Notebook",
+      "zh": "实验笔记本"
+    },
+    "researchDetails": {
+      "en": "Open research details",
+      "zh": "查看研究详情"
+    },
+    "noMatch": {
+      "en": "No experiments in this view.",
+      "zh": "此筛选条件下暂无实验。"
+    },
+    "figuresEyebrow": {
+      "en": "04  /  THE EVIDENCE GALLERY",
+      "zh": "04  /  实验图册"
+    },
+    "figuresTitle": {
+      "en": "Look closely.",
+      "zh": "仔细看，才知道哪里对。"
+    },
+    "figuresIntro": {
+      "en": "Actual diagnostic boards from the experiments, rendered for analysis. Enlarge a figure to inspect the captured comparisons; no source meshes or data archives are distributed by this page.",
+      "zh": "实验中的真实诊断图，用于可视化分析。可放大查看其中记录的对比；此页面不分发原始网格或数据档案。"
+    },
+    "enlarge": {
+      "en": "Enlarge figure",
+      "zh": "放大图表"
+    },
+    "close": {
+      "en": "Close figure",
+      "zh": "关闭图表"
+    },
+    "methodEyebrow": {
+      "en": "05  /  THE WORKFLOW",
+      "zh": "05  /  研究方法"
+    },
+    "methodTitle": {
+      "en": "A practical, editable path.",
+      "zh": "面向实际编辑的建模路径。"
+    },
+    "methodIntro": {
+      "en": "General AI agents, CPU-first geometry, optional video and learned priors. We compare the quality–complexity frontier rather than assuming one black-box solution.",
+      "zh": "通用 AI Agent、CPU 优先的几何方法，以及可选视频与学习先验。比较质量与复杂度的权衡，而不是预设一个黑盒能解决所有问题。"
+    },
+    "footerTitle": {
+      "en": "Still a research project.",
+      "zh": "研究仍在继续。"
+    },
+    "footerText": {
+      "en": "The current emphasis is head and hair. Full-character quality, cross-concept generalization, deformation and end-to-end efficiency remain open. This page publishes curated research progress and rendered analysis only.",
+      "zh": "当前重点是头部与头发。完整角色质量、跨角色泛化、形变与端到端效率仍待研究。此页面仅公开精选的研究进展与渲染分析。"
+    },
+    "footerRepo": {
+      "en": "Repository & methods",
+      "zh": "仓库与研究方法"
+    },
+    "footerLicense": {
+      "en": "License & provenance",
+      "zh": "许可与来源"
+    },
+    "footerDate": {
+      "en": "Research snapshot · 28 December 2026 UTC",
+      "zh": "研究快照 · 2026 年 12 月 28 日 UTC"
+    },
+    "langLabel": {
+      "en": "Choose language",
+      "zh": "选择语言"
+    },
+    "referencesNote": {
+      "en": "Reference art is not ground-truth geometry.",
+      "zh": "参考图并非真实三维几何。"
+    },
+    "skip": {
+      "en": "Skip to content",
+      "zh": "跳至正文"
+    },
+    "homeLabel": {
+      "en": "Animaker home",
+      "zh": "Animaker 首页"
+    },
+    "navLabel": {
+      "en": "Main navigation",
+      "zh": "主导航"
+    },
+    "heroVisualLabel": {
+      "en": "Actual character model renders",
+      "zh": "真实角色模型渲染"
+    },
+    "loadingError": {
+      "en": "Could not load the research journal. Visit the repository for the current evidence.",
+      "zh": "暂时无法加载研究页面，请前往仓库查看最新证据。"
+    },
+    "experimentLabel": {
+      "en": "Experiment",
+      "zh": "实验"
+    },
+    "figureNote": {
+      "en": "Actual diagnostic figures · enlarged view available",
+      "zh": "真实诊断图 · 支持放大查看"
+    },
+    "imageAltFront": {
+      "en": "front view of actual exported geometry",
+      "zh": "真实导出几何正面"
+    },
+    "imageAlt35": {
+      "en": "35-degree view of actual exported geometry",
+      "zh": "真实导出几何 35° 视角"
+    },
+    "imageAltRef": {
+      "en": "cropped AI-generated design reference",
+      "zh": "裁切后的 AI 生成设计参考"
+    }
+  },
+  "roles": [
+    {
+      "id": "pilot",
+      "name": "Pilot",
+      "theme": "blue",
+      "tag": {
+        "en": "Portable fixed geometry",
+        "zh": "可移植固定几何"
+      },
+      "description": {
+        "en": "Blue-haired reference character. The study probes clear oblique eyes, layered hair and a portable optical/material setup.",
+        "zh": "蓝发参考角色。研究重点为斜视角眼部可读性、分层发型以及可移植光学与材质结构。"
+      },
+      "notes": {
+        "en": "Independent export, fixed appearance; final facial fidelity remains an open visual target.",
+        "zh": "独立导出、固定外观；最终面部还原度仍需验证。"
+      },
+      "links": "scratch/pilot/README.md"
+    },
+    {
+      "id": "manju",
+      "name": "Manju",
+      "theme": "rose",
+      "tag": {
+        "en": "Neutral head & hair layers",
+        "zh": "中性头部与发层"
+      },
+      "description": {
+        "en": "Dark hair, red eyes and sailor uniform. Separate hair layers, neutral head, and expressions support physical clearance testing.",
+        "zh": "深色头发、红瞳和水手服。分离的发层、中性头部和表情使物理间隙测试成为可能。"
+      },
+      "notes": {
+        "en": "Actual fixed-head render; continuous strand clearance remains under investigation.",
+        "zh": "真实固定头部渲染；连续发束间隙仍在研究。"
+      },
+      "links": "scratch/manju/README.md"
+    },
+    {
+      "id": "willow",
+      "name": "Willow",
+      "theme": "gold",
+      "tag": {
+        "en": "Articulated role study",
+        "zh": "可动角色研究"
+      },
+      "description": {
+        "en": "Blonde swordswoman concept. Head and hair run alongside an articulated body and wardrobe study. Reference style inconsistencies are explicitly tracked.",
+        "zh": "金发剑士概念。头部和发型研究并行于可动身体及服装；持续记录参考图中的风格不一致。"
+      },
+      "notes": {
+        "en": "Existing wardrobe export; reference shape, eyes and hair still require comparison.",
+        "zh": "现有服装导出；仍需对比参考形态、眼睛及头发。"
+      },
+      "links": "scratch/willow/README.md"
+    }
+  ],
+  "metrics": [
+    {
+      "qid": "Q1 / e4",
+      "title": {
+        "en": "Camera orbit correction",
+        "zh": "相机环绕校正"
+      },
+      "number": "15.52° → 3.05°",
+      "value": {
+        "en": "Mean yaw error",
+        "zh": "平均偏航角误差"
+      },
+      "baseline": 15.52,
+      "candidate": 3.05,
+      "max": 16,
+      "unit": "°",
+      "decimals": 2,
+      "direction": "lowerBetter",
+      "summary": {
+        "en": "Recorded known-model aggregate: 18 cases / 144 views. The historical known-geometry driver is not recovered; separate actual AI-sheet tests are mixed.",
+        "zh": "已记录的真实模型汇总：18 个案例、144 个视图。历史已知几何求解脚本尚未找回；独立 AI 图组实验结果有得有失。"
+      },
+      "link": "researches/Q1/e4/experiment.ipynb",
+      "theme": "blue"
+    },
+    {
+      "qid": "Q2 / e2",
+      "title": {
+        "en": "Curved eyelid reconstruction",
+        "zh": "曲面眼睑重建"
+      },
+      "number": "0.5884 → 0.7755",
+      "value": {
+        "en": "Held-view IoU",
+        "zh": "留出视图 IoU"
+      },
+      "baseline": 0.5884,
+      "candidate": 0.7755,
+      "max": 1,
+      "unit": "",
+      "decimals": 4,
+      "direction": "higherBetter",
+      "summary": {
+        "en": "Actual isolated optical layer study; depth MAE 0.5016 → 0.2375 mm and strict host crossings 4/5 → 0/0. Not a full head reconstruction.",
+        "zh": "真实独立光学层实验；深度平均绝对误差 0.5016 → 0.2375 mm，严格穿插 4/5 → 0/0。并非完整头部重建。"
+      },
+      "link": "researches/Q2/e2/experiment.ipynb",
+      "theme": "violet"
+    },
+    {
+      "qid": "Q3 / e4",
+      "title": {
+        "en": "Layered hair openings",
+        "zh": "分层头发开口"
+      },
+      "number": "99.99% → 4.69%",
+      "value": {
+        "en": "Held hole false-fill",
+        "zh": "留出孔洞误填充率"
+      },
+      "baseline": 99.99,
+      "candidate": 4.69,
+      "max": 100,
+      "unit": "%",
+      "decimals": 2,
+      "direction": "lowerBetter",
+      "summary": {
+        "en": "Recorded Lumine component result; 3D RMS/H 0.05788 → 0.03001. The corrected AI-sheet comparison does not improve over nominal baseline.",
+        "zh": "Lumine 局部组件的已记录结果；三维 RMS/H 0.05788 → 0.03001。校正后的 AI 图组对比未超过名义基线。"
+      },
+      "link": "researches/Q3/e4/experiment.ipynb",
+      "theme": "green"
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q1",
+      "title": {
+        "en": "Camera & viewing geometry",
+        "zh": "相机与视图几何"
+      },
+      "summary": {
+        "en": "Audit imperfect references, infer orientations, and separate camera drift from true shape.",
+        "zh": "审计不完美参考图、推断方向并分离相机漂移与真实形变。"
+      },
+      "status": "active",
+      "link": "researches/Q1/README.md",
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Pilot camera calibration",
+            "zh": "Pilot 相机标定"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Landmark-only correction worsened held silhouette error 3.358 → 4.370 px; retain earlier registration.",
+            "zh": "仅使用关键点校正使留出轮廓误差升高 3.358 → 4.370 px；保留原标定。"
+          },
+          "link": "researches/Q1/e1/README.md"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Sector-sensitive abstention",
+            "zh": "分区拒判机制"
+          },
+          "status": "archived",
+          "summary": {
+            "en": "Synthetic mechanism note; real-data test pending.",
+            "zh": "合成机制记录；真实数据测试待进行。"
+          },
+          "link": "researches/Q1/e2/README.md"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Orbit, confidence & local axes",
+            "zh": "环绕、置信权重及局部轴"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Known-model correction gains; confidence weighting failed. Actual Fischl local-axis IoU .65713 → .75647, but missed-foreground gate failed (5/6).",
+            "zh": "真实模型校正改善；置信权重未通过。Fischl 实际局部轴 IoU .65713 → .75647，但漏前景门槛未通过 (5/6)。"
+          },
+          "link": "researches/Q1/e4/experiment.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "title": {
+        "en": "Editable facial geometry",
+        "zh": "可编辑面部几何"
+      },
+      "summary": {
+        "en": "Recover semantically distinct surfaces and identify degrees of freedom not constrained by silhouettes.",
+        "zh": "恢复语义独立曲面，找出轮廓无法约束的自由度。"
+      },
+      "status": "active",
+      "link": "researches/Q2/README.md",
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Hull and semantic charts",
+            "zh": "外壳与语义曲面"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Held hull IoU .9068 → .9130; clean editable topology still insufficient. Oracle chart reached 1.290 mm at 66.71% coverage.",
+            "zh": "留出外壳 IoU .9068 → .9130，但可编辑拓扑仍不足。Oracle 曲面在 66.71% 覆盖下达 1.290 mm。"
+          },
+          "link": "researches/Q2/e1/experiment.ipynb"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Optical layers & eyelid crease",
+            "zh": "光学层与眼睑褶皱"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Curved crease improves IoU and depth, with zero strict crossings on the tested component.",
+            "zh": "曲面褶皱改善 IoU 与深度，测试组件严格穿插为零。"
+          },
+          "link": "researches/Q2/e2/experiment.ipynb"
+        },
+        {
+          "id": "e3",
+          "title": {
+            "en": "Iris observability",
+            "zh": "虹膜可观测性"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Interior markers improve depth; unseen rear surface remains below the locked coverage target.",
+            "zh": "内部标记改善深度；不可见后表面覆盖未达预设门槛。"
+          },
+          "link": "researches/Q2/e3/experiment.ipynb"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Identifiability mechanism",
+            "zh": "可辨识性机制"
+          },
+          "status": "archived",
+          "summary": {
+            "en": "Archived controlled synthetic check, distinct from actual benchmarks.",
+            "zh": "归档的合成受控机制检查，区别于真实基准。"
+          },
+          "link": "researches/Q2/e4/README.md"
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "title": {
+        "en": "Hair & physical layering",
+        "zh": "头发与物理分层"
+      },
+      "summary": {
+        "en": "Recover editable strand geometry, face-window openings and collision-free layered solids.",
+        "zh": "恢复可编辑发束、面部开口与无穿插分层实体。"
+      },
+      "status": "active",
+      "link": "researches/Q3/README.md",
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Strand/cluster correspondence",
+            "zh": "发束与簇对应关系"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Earlier scoped dense-row held gains; five later actual replay-stage hypotheses failed strict combined gates. No role promotion.",
+            "zh": "早期限定范围内稠密行支持改善；后续五项实际重放的综合门槛均未通过。未提升角色模型。"
+          },
+          "link": "researches/Q3/e1/experiment.ipynb"
+        },
+        {
+          "id": "e2",
+          "title": {
+            "en": "Radial cap negative result",
+            "zh": "径向顶盖负向结果"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Single radial graph fills 99.99% of held face-window holes; overlapping layers need another representation.",
+            "zh": "单值径向图误填 99.99% 的留出面部开口；重叠发层需要其他表示。"
+          },
+          "link": "researches/Q3/e2/README.md"
+        },
+        {
+          "id": "e3",
+          "title": {
+            "en": "Continuous clearance",
+            "zh": "连续几何间隙"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Manju R85 smoothing caused new strict collision pairs. Retain prior shape; no candidate promotion.",
+            "zh": "Manju R85 平滑引入新的严格穿插对。保留原状，不提升候选。"
+          },
+          "link": "researches/Q3/e3/experiment.ipynb"
+        },
+        {
+          "id": "e4",
+          "title": {
+            "en": "Compositional hair",
+            "zh": "组合式头发结构"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Recorded known-component gains from shell + lining + locks; corrected AI-sheet comparison was negative.",
+            "zh": "壳体、内衬与发束组合在已记录真实组件上改善；校正 AI 图组比较呈负向。"
+          },
+          "link": "researches/Q3/e4/experiment.ipynb"
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "title": {
+        "en": "End-to-end character reconstruction",
+        "zh": "端到端角色重建"
+      },
+      "summary": {
+        "en": "Whole-form visual quality, topology, editability, deformation and CPU-first efficiency across independent characters.",
+        "zh": "比较独立角色的整体视觉质量、拓扑、可编辑性、形变与 CPU 优先效率。"
+      },
+      "status": "planned",
+      "link": "researches/Q4/README.md",
+      "experiments": []
+    },
+    {
+      "id": "Q5",
+      "title": {
+        "en": "Local semantic consistency",
+        "zh": "局部语义一致性"
+      },
+      "summary": {
+        "en": "Spot mirrored, duplicated, missing or occluded details without overriding actual observed evidence.",
+        "zh": "识别镜像、重复、缺失或遮挡细节，不覆盖真实观测证据。"
+      },
+      "status": "planned",
+      "link": "researches/Q5/README.md",
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Chirality mechanism note",
+            "zh": "手性机制记录"
+          },
+          "status": "archived",
+          "summary": {
+            "en": "Synthetic localization check; real-data evaluation is open.",
+            "zh": "合成定位检查；真实数据评测待进行。"
+          },
+          "link": "researches/Q5/e1/README.md"
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "title": {
+        "en": "Coherent style drift",
+        "zh": "具有一致性的风格漂移"
+      },
+      "summary": {
+        "en": "Identify internally consistent reference clusters instead of averaging incompatible visual styles.",
+        "zh": "识别内部一致的参考图簇，而非混合不兼容视觉风格。"
+      },
+      "status": "planned",
+      "link": "researches/Q6/README.md",
+      "experiments": []
+    },
+    {
+      "id": "Q7",
+      "title": {
+        "en": "Skills versus dedicated algorithms",
+        "zh": "技能与专用算法对比"
+      },
+      "summary": {
+        "en": "Hold the AI agent fixed and compare plain prompting, structured skills and specialized tools.",
+        "zh": "固定 AI Agent，对比普通提示、结构化技能及专用工具。"
+      },
+      "status": "planned",
+      "link": "researches/Q7/README.md",
+      "experiments": []
+    },
+    {
+      "id": "Q8",
+      "title": {
+        "en": "Resource-efficient learned 3D",
+        "zh": "资源高效的学习式三维生成"
+      },
+      "summary": {
+        "en": "Study compact learned priors with editable procedural decoding; programmatic inverse modeling remains primary.",
+        "zh": "研究紧凑学习先验与可编辑程序化解码；程序化逆向建模仍是主要路线。"
+      },
+      "status": "planned",
+      "link": "researches/Q8/README.md",
+      "experiments": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "q1-axis",
+      "qid": "Q1/e4",
+      "title": {
+        "en": "A local axis is not a guarantee",
+        "zh": "局部轴并非必然有效"
+      },
+      "caption": {
+        "en": "Actual generated-sheet fitting and held source silhouette comparison. Local support improves average IoU but fails the locked missed-foreground gate.",
+        "zh": "实际生成图组拟合与留出真实轮廓对比。局部支持提高平均 IoU，但未通过预设漏前景门槛。"
+      }
+    },
+    {
+      "id": "q2-semantics",
+      "qid": "Q2/e1",
+      "title": {
+        "en": "Semantic head surface constraints",
+        "zh": "头部语义曲面约束"
+      },
+      "caption": {
+        "en": "Actual source and fitted charts at matched views: cyan candidate and orange missed source. Sparse RGB correspondences are insufficient alone.",
+        "zh": "真实模型与拟合曲面在匹配视角的对比：青色为候选、橙色为漏掉的源区域。稀疏 RGB 对应单独使用仍不足。"
+      }
+    },
+    {
+      "id": "q2-optics",
+      "qid": "Q2/e2",
+      "title": {
+        "en": "Two optical layers, different surfaces",
+        "zh": "两层光学结构，两种曲面"
+      },
+      "caption": {
+        "en": "Actual isolated eye ornament and curved eyelid crease comparison, with view-wise and depth evaluation.",
+        "zh": "独立眼部装饰与曲面眼睑褶皱的真实对比，包含逐视图与深度评估。"
+      }
+    },
+    {
+      "id": "q2-iris",
+      "qid": "Q2/e3",
+      "title": {
+        "en": "The unseen rear iris stays unresolved",
+        "zh": "不可见虹膜后缘仍未解决"
+      },
+      "caption": {
+        "en": "Actual markers improve depth but not complete rear-surface observability; failed gate retained.",
+        "zh": "实际标记改善深度，但未完全解决后表面可观测性；保留未通过的门槛。"
+      }
+    },
+    {
+      "id": "q3-strands",
+      "qid": "Q3/e1",
+      "title": {
+        "en": "Strand correspondence diagnosis",
+        "zh": "发束对应关系诊断"
+      },
+      "caption": {
+        "en": "Matched real source/candidate views, contour overlays, visible correspondence and acquisition studies.",
+        "zh": "匹配的真实模型与候选视图、轮廓叠加、可见对应关系及采集实验。"
+      }
+    },
+    {
+      "id": "q3-curvature",
+      "qid": "Q3/e3",
+      "title": {
+        "en": "Smoother does not mean collision-free",
+        "zh": "更平滑不等于无穿插"
+      },
+      "caption": {
+        "en": "Manju R85 ordinary fixed-geometry export (middle row) and rejected smoothing candidate below original reference. Ring-turn curves preserve actual geometric measurements.",
+        "zh": "Manju R85 普通固定几何导出（中行）与被拒绝的平滑候选，顶部为参考。环转角曲线保留真实几何测量。"
+      }
+    }
+  ],
+  "workflow": [
+    {
+      "n": "01",
+      "title": {
+        "en": "Concept → multiview",
+        "zh": "概念图 → 多视图"
+      },
+      "text": {
+        "en": "Generate matched references around the character, separate bald and styled passes.",
+        "zh": "生成环绕角色的匹配参考图，区分光头与发型。"
+      }
+    },
+    {
+      "n": "02",
+      "title": {
+        "en": "Audit the cameras",
+        "zh": "审计相机"
+      },
+      "text": {
+        "en": "Check yaw drift, mirrors and duplicate views; register scale and pose.",
+        "zh": "检查偏航漂移、镜像及重复视图，建立统一尺度与姿态。"
+      }
+    },
+    {
+      "n": "03",
+      "title": {
+        "en": "Build semantic geometry",
+        "zh": "构建语义几何"
+      },
+      "text": {
+        "en": "Editable cranial shells, facial layers, tapered locks and constrained components.",
+        "zh": "可编辑颅壳、面部层、渐细发束与受约束组件。"
+      }
+    },
+    {
+      "n": "04",
+      "title": {
+        "en": "Validate held views",
+        "zh": "验证留出视图"
+      },
+      "text": {
+        "en": "Contour, depth, physical crossings, material behavior and GLB reload checks.",
+        "zh": "轮廓、深度、物理穿插、材质表现及 GLB 重载检查。"
+      }
+    },
+    {
+      "n": "05",
+      "title": {
+        "en": "Reuse verified operators",
+        "zh": "复用经验证算子"
+      },
+      "text": {
+        "en": "Move role-independent tools to a common base while preserving independent character profiles.",
+        "zh": "将角色无关工具纳入公共基础层，保留独立角色配置。"
+      }
+    }
+  ]
+}
