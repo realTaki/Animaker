@@ -19,10 +19,11 @@ from scipy.ndimage import label
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-sys.path[:0] = [str(HERE.parent / 'e15'), str(ROOT / 'base/fit'), str(ROOT / 'base/qa'), str(ROOT / 'base/preview')]
+sys.path[:0] = [str(ROOT / 'base/fit'), str(ROOT / 'base/qa'), str(ROOT / 'base/preview')]
 spec = importlib.util.spec_from_file_location('chin_and_neck', HERE.parent / 'e15/run.py')
 neck = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(neck)
+sys.path.insert(0, str(HERE))  # worker processes import this file again as `run`, and other studies have a run.py too
 from face_openings import Sheet, closed_curve, cut, lens, on_ink, open_head, within, write_glb  # noqa: E402
 from glb_tiles import render  # noqa: E402
 from mesh_report import mesh_report, read_glb  # noqa: E402
