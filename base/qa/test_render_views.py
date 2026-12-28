@@ -117,6 +117,13 @@ class Views(unittest.TestCase):
         self.assertEqual(draw([Part('Card', square, front)], two)['mask'].sum(), 0)
         self.assertGreater(draw([Part('Card', square, front, True)], two)['mask'].sum(), 3000)
         self.assertGreater(draw([Part('Card', square, front)], two, cull='none')['mask'].sum(), 3000)
+        away = draw([Part('Card', square, front)], two)  # not drawn at all, so no edges either
+        self.assertEqual(away['wire'].sum(), 0)
+        ball, g = ellipsoid((1, 1, 1), 8, 12)
+        back = np.array([0, 0, 1.]) @ np.cross(ball[g[:, 1]] - ball[g[:, 0]], ball[g[:, 2]] - ball[g[:, 0]]).T < 0
+        camera = Camera([0, 0, 0], 3, 0, 0, (90, 90))
+        closed, half = (draw([Part('Ball', ball, t, True)], camera)['wire'] for t in (g, g[~back]))
+        self.assertLess((closed & ~half).sum(), .02 * half.sum())  # hidden edges stay hidden up to the outline
         behind = Part('Small', square * .5 - [0, 0, 1], front)
         ahead = Part('Small', square * .5 + [0, 0, 1], front)
         camera = Camera([0, 0, 0], 3, 0, 0, (90, 90))

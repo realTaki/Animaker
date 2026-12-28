@@ -6,7 +6,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'fit'))
 from guidance_maps import decode, depth_map, normal_map  # noqa: E402
-from normal_integration import integrate, outline_limits, seat  # noqa: E402
+from normal_integration import Settings, integrate, outline_limits, seat  # noqa: E402
 
 N = 161
 
@@ -57,6 +57,24 @@ class NormalIntegration(unittest.TestCase):
         self.assertLess(abs(np.median((depth - z)[middle])), 6)
         self.assertLess(np.nanmax(np.abs(seat(depth, region, z) - z)[middle]), 1.)
         self.assertLess(info['slope_rms'], .1)
+
+    def test_no_depth_without_a_direction_or_limits(self):
+        m, n, _ = ball()
+        low, high = np.where(m, -9., np.nan), np.where(m, 9., np.nan)
+        blind = n.copy()
+        blind[:80] = np.nan
+        blind[80:90] = 0
+        depth, region, info = integrate(m, blind, m.astype(int), low, high)
+        self.assertFalse(np.isfinite(depth[:90]).any() or (region[:90] >= 0).any())
+        self.assertEqual(info['left_out'], int(m[:90].sum()))
+        for bad in (dict(normal=n * np.nan), dict(low=high, high=low), dict(low=low * np.nan), dict(labels=np.zeros((3, 3)))):
+            with self.assertRaises(ValueError):
+                integrate(**{**dict(mask=m, normal=n, labels=m.astype(int), low=low, high=high), **bad})
+
+    def test_outlines_are_widened_by_exactly_what_is_asked(self):
+        m, _, _ = ball()
+        reach = [np.nanmax(outline_limits(self.views(m), 0, Settings(widen_px=k))[1]) for k in (0, 1, 3)]
+        self.assertTrue(56 <= reach[0] < reach[1] < reach[2] < 68, reach)
 
     def test_a_part_in_front_needs_its_own_label(self):
         """A card 40 pixels in front of a wall, both facing us: nothing in the normals says there is a step."""

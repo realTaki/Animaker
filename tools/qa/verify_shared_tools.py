@@ -28,7 +28,7 @@ sys.path[:0] = [str(ROOT / 'base' / 'qa'), str(ROOT / 'base' / 'fit'), str(RESEA
 import guidance_maps  # noqa: E402
 import normal_integration  # noqa: E402
 from morph_sweep import sweep  # noqa: E402
-from posed_glb import PosedGLB  # noqa: E402
+from posed_glb import PosedGLB, join  # noqa: E402
 from render_views import Camera, draw, raster  # noqa: E402
 
 failed = []
@@ -123,6 +123,21 @@ def revisions():
     say(score_revisions.run() == json.loads((RESEARCH / 'Q7/e1/result.json').read_text()), 'panel_check, Q7/e1: all numbers of nine revisions of Willow')
 
 
+def exact_normals(P, F, owner, yaws, W):
+    """Camera, mask, part labels and true normals as Q2/e9 stores them, and the true depth in pixels, per level view."""
+    middle, span = (P.min(0) + P.max(0)) / 2, np.linalg.norm(np.ptp(P, axis=0)) * 1.02
+    flat = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
+    flat /= np.maximum(np.linalg.norm(flat, axis=1, keepdims=True), 1e-30)
+    out = []
+    for yaw in yaws:
+        cam = Camera(middle, span, yaw, 0, (W, W))
+        hit, _, near = raster(cam(P), F, (W, W), True)
+        n = np.where((hit >= 0)[..., None], flat[hit] @ cam.axes.T, 0).astype(np.float32)
+        label = np.where(hit >= 0, 1 if owner is None else owner[hit] + 1, 0).astype(np.uint8)
+        out.append(({'R': cam.axes.tolist(), 'size': W, 'scale': W / span}, {'mask': hit >= 0, 'labels': label, 'geom_normal': n}, np.where(hit >= 0, near * W / span, np.nan)))
+    return out
+
+
 def normals():
     """Q2/e9 fit.py and normal_integration on three views of the real Willow cage."""
     cfg = json.loads((RESEARCH / 'Q2/e9/config.json').read_text())
@@ -131,16 +146,8 @@ def normals():
     from scipy.sparse.linalg import spsolve
     import time
     old_limits, old = archived('Q2/e9/fit.py', ['intervals', 'integrate'], CFG=cfg, sparse=sparse, csgraph=csgraph, spsolve=spsolve, time=time)
-    P, F = willow_cage()
-    middle, span, W = (P.min(0) + P.max(0)) / 2, np.linalg.norm(np.ptp(P, axis=0)) * 1.02, 240
-    flat = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]])
-    flat /= np.maximum(np.linalg.norm(flat, axis=1, keepdims=True), 1e-30)
-    seen = []
-    for yaw in (0, 45, -45):
-        cam = Camera(middle, span, yaw, 0, (W, W))
-        hit = raster(cam(P), F, (W, W), True)[0]
-        n = np.where((hit >= 0)[..., None], flat[hit] @ cam.axes.T, 0).astype(np.float32)
-        seen.append(({'R': cam.axes.tolist(), 'size': W}, {'mask': hit >= 0, 'labels': (hit >= 0).astype(np.uint8), 'geom_normal': n}))
+    W = 240
+    seen = [(c, o) for c, o, _ in exact_normals(*willow_cage(), None, (0, 45, -45), W)]
     for k, yaw in enumerate((0, 45, -45)):
         o = seen[k][1]
         Y, X, lo, hi, _ = old_limits(seen, k)
@@ -176,6 +183,28 @@ def browser(folder):
         f"render_views against Three.js, Q9/e4: overlap at least {low:.4f}, outlines within {far:g} px (Three-Live had {min(r['fixedIoU'] for r in record['rows']):.4f} and 1 px)")
 
 
+def hidden_parts(folder):
+    """Why normal_integration wants its own label for a part that hides another: whole Willow head, 320 px, exact normals.
+
+    Scored is the mean depth error over every pixel of the figure that gets a depth. The better labels are cut where the TRUE
+    depth of neighbours jumps by more than 6 px, so the second number is the best case and not what hand-drawn labels reach.
+    """
+    config = json.loads((RESEARCH / 'Q9/e4/config.json').read_text())
+    views = exact_normals(*join(PosedGLB(fetch(folder, 'willow-head.glb', config['input']['headSha256'])).parts()), (0, 45, -45), 320)
+    for k, yaw, want in ((0, 0, (18.3, 43.7, 4.8)), (1, 45, (15.8, 3.9, 2.2))):
+        cam, o, true = views[k]
+        low, high = normal_integration.outline_limits([(c['R'], v['mask']) for c, v, _ in views], k)
+        jump = np.zeros_like(o['mask'])
+        jump[:-1] |= np.abs(np.diff(true, axis=0)) > 6
+        jump[:, :-1] |= np.abs(np.diff(true, axis=1)) > 6
+        cut = o['labels'].astype(int) * 1000 + ndi.label(o['mask'] & ~jump)[0]
+        got = [normal_integration.integrate(o['mask'], o['geom_normal'], label, low, high) for label in (o['labels'], cut)]
+        on = got[0][1] >= 0
+        have = [round(float(np.nanmean(np.abs(d - true)[on])) * 1000 / cam['scale'], 1) for d in (high, got[0][0], got[1][0])]
+        say(max(abs(a - b) for a, b in zip(have, want)) <= .2, f'normal integration, whole Willow head, yaw {yaw}: mean depth error {have[0]} mm from outlines, '
+            f'{have[1]} with one label per part, {have[2]} with labels also cut where one surface hides another')
+
+
 def brows(folder):
     """Q4/e4: new crossings of the moving brows with the face on the way up, for nine expressions."""
     want = json.loads((RESEARCH / 'Q4/e4/results/aggregate.json').read_text())
@@ -200,7 +229,7 @@ def main():
     a = ap.parse_args()
     for step in (picture_makers, role_maps, revisions, normals):
         step()
-    for step, need in ((browser, 'willow-head.glb'), (brows, 'generic.glb')):
+    for step, need in ((browser, 'willow-head.glb'), (hidden_parts, 'willow-head.glb'), (brows, 'generic.glb')):
         if a.data and (a.data / need).is_file():
             step(a.data)
         else:

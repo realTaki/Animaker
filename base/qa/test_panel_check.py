@@ -29,32 +29,41 @@ class PanelCheck(unittest.TestCase):
     boxes = [(0, [0, 0, .5, 1]), (90, [.5, 0, 1, 1])]
 
     def test_the_same_figure_has_no_error(self):
-        got, tiles = check(sheet(figure(), (0, 90)), self.boxes, figure())
+        got, laid, tiles = check(sheet(figure(), (0, 90)), self.boxes, figure())
         for v in got:
             self.assertGreater(v['iou'], .98)
             self.assertLess(max(abs(b['width_error_pct']) for b in v['bands']), .8)
         self.assertEqual(len(tiles), 2)
+        self.assertAlmostEqual(laid['model_metres_for_100_pct'], 1.25, delta=.01)
+
+    def test_what_the_registration_hides_is_written_down(self):
+        short = sheet(figure(), (0, 90))
+        cut = np.array(short)
+        cut[750:, 900:] = 255  # the side panel lost its feet; its own sole then sits higher
+        got, laid, _ = check(Image.fromarray(cut), self.boxes, figure())
+        self.assertLess(laid['views'][1]['drawn_height_pct'], laid['views'][1]['model_height_pct'] - 3)
+        self.assertIn('check pose, crop or lines', report(got, laid))
 
     def test_a_wide_body_is_reported_with_sign_and_size_where_it_is(self):
-        got, _ = check(sheet(figure(), (0, 90)), self.boxes, figure(1.2))
+        got, laid, _ = check(sheet(figure(), (0, 90)), self.boxes, figure(1.2))
         front, side = got
         by = {b['from_pct']: b['width_error_pct'] for b in front['bands']}
         self.assertAlmostEqual(by[60], .1 / 1.25 * 100, delta=.8)  # 2 x .25 m x 20% on 1.25 m
         self.assertLess(abs(by[0]), .8)
         self.assertLess(max(abs(b['width_error_pct']) for b in side['bands']), .8)
-        self.assertIn('too wide', report(got))
+        self.assertIn('too wide', report(got, laid))
 
     def test_a_panel_that_looks_the_other_way_is_named(self):
-        got, _ = check(sheet(figure(), (0, -90)), self.boxes, figure())
-        self.assertIn('fits yaw -90 better', report(got))
-        got, _ = check(sheet(figure(), (0, 90)), self.boxes, figure())
-        self.assertNotIn('better', report(got))
+        got, laid, _ = check(sheet(figure(), (0, -90)), self.boxes, figure())
+        self.assertIn('fits yaw -90 better', report(got, laid))
+        got, laid, _ = check(sheet(figure(), (0, 90)), self.boxes, figure())
+        self.assertNotIn('better', report(got, laid))
 
     def test_named_lines_give_the_scale_when_the_panel_is_a_bust(self):
         whole = sheet(figure(), (0, 90))
         bust = whole.crop((0, 0, whole.width, 540))  # ends in the body, 1.6 m = 900 px
         row = lambda y: (450 - (y - .625) * 900 / 1.6) / 540
-        got, _ = check(bust, self.boxes, figure(), (row(1.25), row(.6)), (1.25, .6))
+        got, laid, _ = check(bust, self.boxes, figure(), (row(1.25), row(.6)), (1.25, .6))
         for v in got:
             self.assertGreater(v['iou'], .97)
             self.assertLess(max(abs(b['width_error_pct']) for b in v['bands']), 1.2)

@@ -16,10 +16,16 @@ means the camera or the crop is off; a band that differs from its neighbours is 
 two pixels of the drawing; the size of one is printed. The board shows drawing,
 model lines on the drawing, model, and what is left over (red: only drawn, blue: only modelled).
 
-A different pose counts as an error too: arms or feet held wider than drawn show up as width in their bands.
+Laying the two figures on each other hides something, so panels.json names it under `registration`: the one scale of each
+side and where it came from, how far every view slid, and how tall each view is against the first (without named lines each view
+stands on its own sole). Where the figure sits in its box is not an error and is dropped.
+Not separated from shape, and never corrected: a wrong camera angle, another pose, a wrong pair of lines. The
+dressed Willow against itself: 20 degrees of yaw read as up to 4.5% of width, 12 degrees of looking down as 1.2%, and on
+other parts it can be more. Settle the angle first.
 It compares outlines. Eyes, mouth and inner lines still need `sheet_overlay.py` or your own look at the board.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -132,7 +138,7 @@ def _pair(text):
 
 
 def check(sheet, panels, parts, sheet_lines=None, model_lines=None, wire=None, threshold=22):
-    """Numbers and board tiles per panel. `panels` is [(yaw, box)], `parts` come from PosedGLB.parts()."""
+    """Numbers per panel, what laying them together removed, and board tiles. `panels` is [(yaw, box)], `parts` from PosedGLB.parts()."""
     w, h = sheet.size
     crops = [sheet.crop((round(b[0] * w), round(b[1] * h), round(b[2] * w), round(b[3] * h))) for _, b in panels]
     drawn = [foreground(c, threshold) for c in crops]
@@ -148,7 +154,7 @@ def check(sheet, panels, parts, sheet_lines=None, model_lines=None, wire=None, t
     if model_lines:
         k_model = HEIGHT / ((model_lines[0] - model_lines[1]) * size[0] / span)
         foot = round((size[0] / 2 - (model_lines[1] - middle[1]) * size[0] / span) * k_model)
-    out, tiles = [], []
+    out, tiles, laid = [], [], []
     for i, (yaw, _) in enumerate(panels):
         got = draw(parts, Camera(middle, span, yaw, 0, size), ('clay', 'wire') if wire else ('clay',), wire=wire)
         if i == 0 and not model_lines:
@@ -157,6 +163,8 @@ def check(sheet, panels, parts, sheet_lines=None, model_lines=None, wire=None, t
         model = canvas(resize(got['mask'], k_model), foot)
         shift = side_shift(refs[i], model)
         moved = align(refs[i], model)
+        tall = [round(int(np.ptp(np.flatnonzero(m.any(1))) + 1) / HEIGHT * 100, 2) for m in (refs[i], moved)]
+        laid.append({'yaw': yaw, 'pitch': 0, 'box': panels[i][1], 'slid_pct': round(shift / HEIGHT * 100, 2), 'drawn_height_pct': tall[0], 'model_height_pct': tall[1]})
         turned = None
         if yaw % 180:  # sheets rarely say which way "side" looks, so the other side is tried as well
             other = canvas(resize(draw(parts, Camera(middle, span, -yaw, 0, size), ())['mask'], k_model), foot)
@@ -177,12 +185,19 @@ def check(sheet, panels, parts, sheet_lines=None, model_lines=None, wire=None, t
         left = np.full(over.shape, 255, np.uint8)
         left[refs[i] & moved], left[refs[i] & ~moved], left[moved & ~refs[i]] = (205, 205, 205), (214, 60, 60), (40, 130, 200)
         tiles.append(np.concatenate([a, over, b, left], 1))
-    return out, tiles
+    return out, {'projection': 'orthographic', 'scale_from': 'named lines' if sheet_lines else f'crown to sole at yaw {panels[0][0]:g}, cowlick left out',
+                 'sheet_lines': sheet_lines, 'model_lines_m': model_lines, 'drawn_pixels_for_100_pct': round(HEIGHT / k_ref, 2),
+                 'model_metres_for_100_pct': round(HEIGHT / k_model * span / size[0], 5), 'foot': 'the lower line' if sheet_lines else 'the sole of each view',
+                 'views': laid}, tiles
 
 
-def report(numbers):
-    """Plain lines for a person: the worst bands of each view."""
-    lines = []
+def report(numbers, registration):
+    """Plain lines for a person: what was laid on what, then the worst bands of each view."""
+    r = registration
+    lines = [f"100% is {r['drawn_pixels_for_100_pct']:g} pixels of the drawing and {r['model_metres_for_100_pct']:g} m of the model ({r['scale_from']}); feet on {r['foot']}"]
+    for v in r['views']:
+        if abs(v['drawn_height_pct'] - v['model_height_pct']) > 1.5:
+            lines.append(f"  yaw {v['yaw']:g}: drawn {v['drawn_height_pct']}% tall, model {v['model_height_pct']}%: check pose, crop or lines before reading the bands")
     for v in numbers:
         lines.append(f"yaw {v['yaw']:g}: outlines {v['contour_median_pct_height']}% of the height apart in the middle, {v['contour_p95_pct_height']}% at the 95th percentile (one pixel of the drawing is {v['drawing_pixel_pct']}%)")
         if (v['iou_from_the_other_side'] or 0) > v['iou'] + .02:
@@ -211,15 +226,16 @@ def main():
     model, morphs = PosedGLB(a.glb), morph_weights(a.morph)
     parts = model.parts(a.only, a.hide, morphs)
     wire = {p.name for p in model.parts(a.wire, a.hide, morphs)} if a.wire else None
-    numbers, tiles = check(Image.open(a.sheet).convert('RGB'), a.panel, parts, a.sheet_lines, a.model_lines, wire, a.threshold)
+    numbers, registration, tiles = check(Image.open(a.sheet).convert('RGB'), a.panel, parts, a.sheet_lines, a.model_lines, wire, a.threshold)
     a.out.mkdir(parents=True, exist_ok=True)
     board = Image.fromarray(np.concatenate(tiles))
     pen = ImageDraw.Draw(board)
     for i, v in enumerate(numbers):
         pen.text((8, 8 + i * CANVAS[0]), f"yaw {v['yaw']:g}: drawing | model lines on it | model | left over", fill=(0, 0, 0))
     board.save(a.out / 'panels.png')
-    (a.out / 'panels.json').write_text(json.dumps(numbers, indent=1) + '\n')
-    print(report(numbers))
+    (a.out / 'panels.json').write_text(json.dumps({'sheet': a.sheet.name, 'model': a.glb.name, 'model_sha256': hashlib.sha256(a.glb.read_bytes()).hexdigest(), 'morphs': morphs,
+                                                   'parts': [p.name for p in parts], 'registration': registration, 'panels': numbers}, indent=1) + '\n')
+    print(report(numbers, registration))
 
 
 if __name__ == '__main__':

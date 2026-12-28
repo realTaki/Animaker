@@ -129,8 +129,15 @@ def clay(points, tri, hit, camera, light=(-.45, .55, .7)):
     return out
 
 
+def faces_us(xyz, tri):
+    """Which triangles show their front to the camera."""
+    p = xyz[tri]  # y points down, so a front runs clockwise and its area is negative
+    return (p[:, 1, 0] - p[:, 0, 0]) * (p[:, 2, 1] - p[:, 0, 1]) - (p[:, 1, 1] - p[:, 0, 1]) * (p[:, 2, 0] - p[:, 0, 0]) < 0
+
+
 def visible_edges(xyz, tri, near, slack):
-    """Triangle edges in front of or on the surface, one pixel wide. `slack` is in the unit of `near`."""
+    """Triangle edges in front of or on the surface, one pixel wide. `slack` is in the unit of `near`.
+    Leave out triangles that are not drawn (`faces_us`), or their edges show up where nothing hides them."""
     h, w = near.shape
     e = np.unique(np.sort(np.vstack([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1), axis=0)
     a, b = xyz[e[:, 0]], xyz[e[:, 1]]
@@ -140,11 +147,12 @@ def visible_edges(xyz, tri, near, slack):
     x, y = np.floor(q[:, 0]).astype(int), np.floor(q[:, 1]).astype(int)
     ok = (x >= 0) & (x < w) & (y >= 0) & (y < h)
     x, y, z = x[ok], y[ok], q[ok, 2]
-    # An edge on the outline lies half a pixel outside the filled area, so the deepest surface next to it decides.
-    pad = np.pad(near, 1, constant_values=-np.inf)
+    # An edge on the outline lies half a pixel outside the filled area, so the deepest surface next to it decides. Empty
+    # pixels say nothing: with them, a hidden back edge would show all along the outline.
+    pad = np.pad(np.where(np.isfinite(near), near, np.inf), 1, constant_values=np.inf)
     behind = np.min([pad[y + 1 + i, x + 1 + j] for i in (-1, 0, 1) for j in (-1, 0, 1)], axis=0)
     out = np.zeros((h, w), bool)
-    seen = z >= behind - slack
+    seen = (z >= behind - slack) | np.isinf(behind)
     out[y[seen], x[seen]] = True
     return out
 
@@ -172,6 +180,7 @@ def draw(parts, camera, passes=PASSES, cull='file', wire=None):
         out['depth'] = np.where(hit >= 0, away, np.nan).astype(np.float32)
     if 'wire' in passes:
         chosen = np.ones(len(tri), bool) if wire is None else np.isin(owner, [k for k, p in enumerate(parts) if p.name in wire])
+        chosen &= faces_us(xyz, tri) | ~np.broadcast_to(one_sided, len(tri))
         slack = camera.span * .002  # metres; about two pixels of a 900 pixel picture
         out['wire'] = visible_edges(xyz, tri[chosen], near, slack if camera.distance is None else slack / camera.distance)
     return out

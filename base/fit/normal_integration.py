@@ -11,7 +11,8 @@ outlines allow it. There it took the depth error of a known game face from 16.2 
   normal   camera-space vectors (right, up, towards the viewer), for example `decode()` of guidance_maps.py
   labels   whole number per pixel: skin, eye white, iris, hair ... Regions never cross a label. Give parts that hide one
            another (the jaw in front of the neck) different labels too: across such an edge the slopes add up to a wrong
-           depth. On a whole Willow head seen from the front that alone changed the error from 44 to 5 mm.
+           depth. On a whole Willow head seen from the front, cutting the labels where the true depth jumps changed the
+           error from 44 to 5 mm; that is the best case, and the outlines alone gave 18 mm.
   low, high   depth limits per pixel of the mask, in pixels towards the viewer. `outline_limits` reads them from the
            outlines of other views.
 
@@ -52,7 +53,10 @@ def outline_limits(views, which, settings=Settings()):
     x, y = X + .5 - W / 2, W / 2 - Y - .5
     depths = np.arange(-W // 2, W // 2 + 1, dtype=float)
     lo, hi = np.full(len(X), np.inf), np.full(len(X), -np.inf)
-    others = [(np.asarray(r) @ R.T, ndi.binary_dilation(o, iterations=settings.widen_px)) for i, (r, o) in enumerate(views) if i != which]
+    if settings.widen_px < 0:
+        raise ValueError('widen_px cannot be negative')
+    widen = lambda o: ndi.binary_dilation(o, iterations=settings.widen_px) if settings.widen_px else np.asarray(o, bool)  # SciPy reads 0 as "until nothing changes"
+    others = [(np.asarray(r) @ R.T, widen(o)) for i, (r, o) in enumerate(views) if i != which]
     for start in range(0, len(X), 256):
         part = slice(start, start + 256)
         xx, yy, zz = x[part, None], y[part, None], depths[None]
@@ -80,11 +84,21 @@ def seat(depth, region, reference):
 
 
 def integrate(mask, normal, labels, low, high, settings=Settings()):
-    """(depth picture with NaN outside, region number per pixel or -1, counts and the fit error)."""
-    mask = np.asarray(mask, bool) & np.isfinite(low) & np.isfinite(high)
-    shape, (Y, X) = mask.shape, np.nonzero(mask)
-    if normal.shape != (*shape, 3) or labels.shape != shape:
-        raise ValueError('mask, normal and labels must be the same picture')
+    """(depth picture with NaN outside, region number per pixel or -1, counts and the fit error).
+
+    A pixel without a direction or without limits gets no depth. A region of one pixel has nothing to add up: its depth is
+    only the middle of its limits, and `single_pixels` counts them.
+    """
+    mask, normal, labels, low, high = np.asarray(mask, bool), np.asarray(normal), np.asarray(labels), np.asarray(low, float), np.asarray(high, float)
+    shape = mask.shape
+    if normal.shape != (*shape, 3) or any(a.shape != shape for a in (labels, low, high)):
+        raise ValueError('mask, normal, labels and limits must be the same picture')
+    if (low > high)[mask].any():
+        raise ValueError('low is above high; larger is nearer to the viewer')
+    given, mask = int(mask.sum()), mask & np.isfinite(low) & np.isfinite(high) & np.isfinite(normal).all(2) & (np.abs(normal).max(2) > 0)
+    Y, X = np.nonzero(mask)
+    if not len(Y):
+        raise ValueError('no pixel has both a direction and limits')
     count, lo, hi = len(Y), low[mask], high[mask]
     index = np.full(shape, -1, np.int32)
     index[mask] = np.arange(count)
@@ -128,6 +142,6 @@ def integrate(mask, normal, labels, low, high, settings=Settings()):
         z[at] += c if a <= c else .5 * (a + c)
     depth, region = np.full(shape, np.nan), np.full(shape, -1, np.int32)
     depth[mask], region[mask] = z, piece
-    return depth, region, {'pixels': count, 'regions': int(pieces), 'largest_region': int(size.max()), 'single_pixels': int((size == 1).sum()),
+    return depth, region, {'pixels': count, 'left_out': given - count, 'regions': int(pieces), 'largest_region': int(size.max()), 'single_pixels': int((size == 1).sum()),
                            'joins': len(i), 'cut': cut, 'regions_outside_limits': int(outside),
                            'slope_rms': float(np.sqrt(np.sum(w * left ** 2) / np.sum(w))) if len(i) else None}
