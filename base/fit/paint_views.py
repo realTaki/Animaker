@@ -12,8 +12,20 @@ JAW = 62       # degrees around the head where the side picture starts to show t
 
 
 def project(rgb, mask, slide, x, y, z, yaw):
-    """Picture colour at every surface point, also where the picture does not see it. Outline ink is not taken."""
-    near = ndi.distance_transform_edt(~ndi.binary_erosion(mask, iterations=8), return_distances=False, return_indices=True)
+    """Picture colour extended from usable interior pixels.
+
+    A picture whose eight-pixel erosion leaves no support cannot provide this
+    estimate. Choose a usable view instead of sampling its background.
+    """
+    rgb, mask = np.asarray(rgb), np.asarray(mask)
+    if mask.ndim != 2 or rgb.shape != (*mask.shape, 3) or not mask.size:
+        raise ValueError("project requires a nonempty RGB picture and matching 2-D mask")
+    if mask.dtype.kind not in 'buif' or not np.isfinite(mask).all():
+        raise ValueError("project mask must be finite")
+    interior = ndi.binary_erosion(mask, iterations=8)
+    if not interior.any():
+        raise ValueError("project has no usable interior pixels after mask erosion")
+    near = ndi.distance_transform_edt(~interior, return_distances=False, return_indices=True)
     im, t = rgb[near[0], near[1]].astype(float), np.radians(yaw)
     at = [np.clip(y, 9, len(mask) - 4), np.clip(x * np.cos(t) - z * np.sin(t) - slide, 0, mask.shape[1] - 1)]
     return np.stack([ndi.map_coordinates(im[..., k], at, order=1) for k in range(3)], -1)

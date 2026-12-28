@@ -19,6 +19,8 @@ def follow(pictures, inside, cuts=(), closed=True, every=6, window=21):
     from the outline, whose points are not fixed on the head). cuts: frames where the film jumps. closed: the last frame shows
     the same side as the first. Returns one {frame: (column, row)} per mark."""
     n = len(pictures)
+    if n == 0 or len(inside) != n:
+        raise ValueError("follow requires a nonempty picture roster and one inside mask per picture")
     gray = [cv2.cvtColor(p, cv2.COLOR_RGB2GRAY) for p in pictures]
     options = {'winSize': (window, window), 'maxLevel': 2, 'criteria': (3, 30, .01)}
     height, width = gray[0].shape
@@ -57,6 +59,27 @@ class Turntable:
     smooth angle curve with a knot about every nine frames."""
 
     def __init__(self, marks, guess, axis, cuts=(), size=500, gap=9, rounds=4):
+        guess = np.asarray(guess, float)
+        if guess.ndim != 1 or len(guess) < 2 or not np.isfinite(guess).all():
+            raise ValueError("guess must contain at least two finite frame angles")
+        if not np.isfinite([axis, size, gap]).all() or size <= 0 or gap <= 0:
+            raise ValueError("axis, size and knot gap must be finite, with positive size and gap")
+        cuts = tuple(cuts)
+        if (any(isinstance(c, (bool, np.bool_)) or not isinstance(c, (int, np.integer))
+                for c in cuts) or any(b - a < 2 for a, b in zip((0, *cuts), (*cuts, len(guess))))):
+            raise ValueError("cuts must be ordered frame indices giving at least two frames per piece")
+        marks = list(marks)
+        if not marks:
+            raise ValueError("no mark tracks: absolute turn angle cannot be estimated")
+        for i, mark in enumerate(marks):
+            if not mark:
+                raise ValueError(f"mark track {i} is empty")
+            if any(isinstance(f, (bool, np.bool_)) or not isinstance(f, (int, np.integer))
+                   or not 0 <= f < len(guess) for f in mark):
+                raise ValueError(f"mark track {i} has an invalid frame index")
+            xy = np.asarray(list(mark.values()), float)
+            if xy.shape != (len(mark), 2) or not np.isfinite(xy).all():
+                raise ValueError(f"mark track {i} requires finite (column, row) observations")
         self.n, self.size, self.count = len(guess), size, len(marks)
         self.mark = np.repeat(np.arange(len(marks)), [len(m) for m in marks])
         self.frame = np.concatenate([list(m) for m in marks]).astype(int)
@@ -114,15 +137,30 @@ class Turntable:
         good = (high - low > np.radians(25)) & (np.bincount(self.mark) > 20) & (np.bincount(self.mark, self.weight * np.abs(self.off), self.count) < 1.5 * w)
         Y = np.bincount(self.mark, self.weight * self.row, self.count) / w
         P, q = np.c_[self.X, Y, self.Z][good], self.size / 500
+        # The fitted relative trajectory remains a proposal when the long-span
+        # observations cannot establish a frontal symmetry reference. In this
+        # case the offset is provisional zero, not a measured mirror plane.
+        self.front_supported, self.middle = False, 0.
+        if len(P) < 2 or not np.isfinite(P).all() or len(np.unique(P, axis=0)) < 2:
+            return
 
         def unlike(p, limit):
             c, s = np.cos(np.radians(p[0])), np.sin(np.radians(p[0]))
             x, z = P[:, 0] * c + P[:, 2] * s, P[:, 2] * c - P[:, 0] * s
             return np.minimum(cKDTree(np.c_[x, P[:, 1], z]).query(np.c_[2 * p[1] - x, P[:, 1], z])[0], limit * q).mean()
         first = min(((unlike((a, m * q), 15), a, m * q) for a in np.arange(-30, 31, 1.) for m in np.arange(-12, 13, 2.)))[1:]
-        turn, self.middle = minimize(unlike, first, (8,), method='Nelder-Mead', options={'initial_simplex': np.array(first) + [[0, 0], [2, 0], [0, 2 * q]]}).x
+        turn, middle = minimize(unlike, first, (8,), method='Nelder-Mead', options={'initial_simplex': np.array(first) + [[0, 0], [2, 0], [0, 2 * q]]}).x
+        if not np.isfinite([turn, middle]).all():
+            return
+        self.front_supported, self.middle = True, middle
         self.yaw = self.yaw + turn
 
     def trusted(self, least=8):
-        """Frames in which at least this many separate marks are seen."""
+        """Mark-count support conditional on a long-span frontal reference.
+
+        If that reference is absent, all angles are provisional, not trusted.
+        Mark support is not independently measured camera accuracy.
+        """
+        if not self.front_supported:
+            return np.zeros(self.n, dtype=bool)
         return np.bincount(self.frame, self.weight, self.n) >= least

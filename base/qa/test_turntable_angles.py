@@ -38,6 +38,40 @@ class TurntableAngles(unittest.TestCase):
         self.assertLess(np.abs(found.yaw - uneven()).max(), 1.5)
         self.assertLess(abs(found.axis - AXIS), 1)
         self.assertLess(abs(found.middle), 1.5)
+        self.assertTrue(found.front_supported)
+
+    def test_invalid_and_empty_tracks_fail_before_solver(self):
+        guess = np.linspace(0, 55, 15)
+        for marks, message in (
+            ([], 'no mark tracks'), ([{}], 'track 0 is empty'),
+            ([{0: (np.nan, 20)}], 'finite'),
+            ([{0: (20, np.inf)}], 'finite'),
+            ([{0: (20,)}], 'finite'),
+            ([{15: (20, 20)}], 'frame index'),
+            ([{1.5: (20, 20)}], 'frame index'),
+        ):
+            with self.subTest(marks=marks):
+                with self.assertRaisesRegex(ValueError, message):
+                    Turntable(marks, guess, AXIS)
+        with self.assertRaisesRegex(ValueError, 'finite frame angles'):
+            Turntable([{0: (20, 20)}], [0, np.nan], AXIS)
+        with self.assertRaisesRegex(ValueError, 'two frames per piece'):
+            Turntable([{0: (20, 20)}], guess, AXIS, cuts=(1,))
+        with self.assertRaisesRegex(ValueError, 'nonempty picture roster'):
+            follow([], [])
+
+    def test_short_tracks_without_frontal_support_are_untrusted(self):
+        # Reproduces a misleading success: 15/15 were previously marked
+        # trusted even though no track met the 20-frame symmetry criterion.
+        guess = np.linspace(0, 55, 15)
+        marks = [{i: (50 + 30 * np.cos(np.radians(a + k * 8)), 10 + k * 30)
+                  for i, a in enumerate(guess)} for k in range(12)]
+        found = Turntable(marks, guess, 50, rounds=1)
+        self.assertFalse(found.front_supported)
+        self.assertFalse(found.trusted().any())
+        self.assertFalse(found.trusted(least=1).any())
+        self.assertTrue(np.isfinite(found.yaw).all())
+        self.assertEqual(found.middle, 0)
 
     def test_a_bare_back_is_not_trusted(self):
         found = Turntable(film(front_only=True), np.linspace(0, 360, FRAMES), AXIS)
