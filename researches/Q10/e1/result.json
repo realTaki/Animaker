@@ -1,0 +1,554 @@
+{
+  "experiment": "Q10/e1",
+  "scope": "Actual original source-guided Willow fixed 3D skin pigment; fixed physical model, camera and optical pieces. Source six-view appearance comparison exploratory; prospective eight-view portability gates frozen before any new rendered pixels. No full head beauty/pose/dynamic lighting or source geometry claim.",
+  "actualSource": {
+    "authorizedVideoSha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+    "historicalRoleSourceCommit": "b0f4847ec4a43a4c732518f0cf00f12e3026fa4d",
+    "historicalCarrierReplay": "canonical tasks/willow/studies/semantic-face-patch/run.py; exact six external source crops; six ordinary GLB hashes independently reproduced, exact current final carrier fb7fd502\u2026",
+    "appearanceTrainFrames": [
+      0,
+      50,
+      80,
+      140
+    ],
+    "appearanceCheckOnlyFrames": [
+      190,
+      210
+    ],
+    "sourceCamerasApproximate": true
+  },
+  "origSourceCommit": "cbf5093ac33081633543a0274cb30be666c2655d",
+  "prospectiveFreezeSha256": "171499f6d482574d14dc4e7d5cbbc2ccab6fb5fd05ce207160b6ffcf29166514",
+  "originalArtifactSha256": {
+    "continuous-fixed-shade-receipt.json": "4845a657e18576d9444cea7c5028cda89dd924fe098cacccbee837cfe6085ad6",
+    "continuous-portable-shade-receipt.json": "c324f631a4319db37bbbc0e781b8eb30a9c57e42da183fdf69e0c75ffd74320b",
+    "continuous-portable-shade-readback.json": "dd1d41f98146c952bda9ebe751923e2363e908d18121673ffeab7de5cf9f59e7",
+    "continuous-portable-fidelity-result.json": "c7deac4d980a11af4dbee3f601e08828621ad7bc861cd3ba17d4066f3624fdd3"
+  },
+  "exploratoryAppearance": {
+    "scope": "Actual source RGB appearance inference on fixed true local physical model, no source depth/geometry, no camera-conditioned shader. Check frames excluded only from shade fit; prior camera/geometry history observed. No hair/face geometry or production change.",
+    "fixedGlbSha256": "fb7fd5027a441ac33f16b3f62423fec23d9b146b6a2c8a2afa71d1f5547fc274",
+    "train": [
+      0,
+      50,
+      80,
+      140
+    ],
+    "checkAppearanceOnly": [
+      190,
+      210
+    ],
+    "coefficientsPx": [
+      230.91959665848978,
+      49.21999367001531,
+      7.040440408351573,
+      -2.94315595918545,
+      295.93876921631534,
+      24.269788686312115,
+      -5.042359394289503
+    ],
+    "colorsRGB": {
+      "lit": [
+        246,
+        231,
+        215
+      ],
+      "shade": [
+        224,
+        189,
+        169
+      ]
+    },
+    "solverSuccess": true,
+    "fitEvaluations": 24,
+    "metrics": {
+      "0": {
+        "samples": 8531,
+        "shadowLabels": 378,
+        "physicalNormalDisplay": {
+          "balancedAccuracy": 0.5584153786349297,
+          "shadeIoU": 0.073,
+          "accuracy": 0.8913374750908452
+        },
+        "fixedSourceMaterialField": {
+          "balancedAccuracy": 0.9355964662600257,
+          "shadeIoU": 0.7614678899082569,
+          "accuracy": 0.9878091665689837
+        },
+        "probMeanAbsError": 0.016413351708095998
+      },
+      "50": {
+        "samples": 9331,
+        "shadowLabels": 681,
+        "physicalNormalDisplay": {
+          "balancedAccuracy": 0.737467427193943,
+          "shadeIoU": 0.22812846068660023,
+          "accuracy": 0.8506055085199872
+        },
+        "fixedSourceMaterialField": {
+          "balancedAccuracy": 0.984894960657992,
+          "shadeIoU": 0.8115942028985508,
+          "accuracy": 0.9832815346693816
+        },
+        "probMeanAbsError": 0.022711625963247894
+      },
+      "80": {
+        "samples": 10047,
+        "shadowLabels": 1449,
+        "physicalNormalDisplay": {
+          "balancedAccuracy": 0.8212016179794328,
+          "shadeIoU": 0.3750375939849624,
+          "accuracy": 0.793172091171494
+        },
+        "fixedSourceMaterialField": {
+          "balancedAccuracy": 0.97423783372993,
+          "shadeIoU": 0.7953410981697171,
+          "accuracy": 0.9632726186921469
+        },
+        "probMeanAbsError": 0.04332171629967956
+      },
+      "140": {
+        "samples": 9362,
+        "shadowLabels": 2277,
+        "physicalNormalDisplay": {
+          "balancedAccuracy": 0.8574680870253268,
+          "shadeIoU": 0.5336333491236381,
+          "accuracy": 0.7896816919461653
+        },
+        "fixedSourceMaterialField": {
+          "balancedAccuracy": 0.9652067916128546,
+          "shadeIoU": 0.8486692015209125,
+          "accuracy": 0.9574877162999359
+        },
+        "probMeanAbsError": 0.047887529010280545
+      },
+      "190": {
+        "samples": 10030,
+        "shadowLabels": 1289,
+        "physicalNormalDisplay": {
+          "balancedAccuracy": 0.8400589181877332,
+          "shadeIoU": 0.37376400791034936,
+          "accuracy": 0.810568295114656
+        },
+        "fixedSourceMaterialField": {
+          "balancedAccuracy": 0.9761004314401096,
+          "shadeIoU": 0.7803538743136058,
+          "accuracy": 0.9641076769690927
+        },
+        "probMeanAbsError": 0.04061095550170935
+      },
+      "210": {
+        "samples": 9309,
+        "shadowLabels": 635,
+        "physicalNormalDisplay": {
+          "balancedAccuracy": 0.7621360060566559,
+          "shadeIoU": 0.24289099526066352,
+          "accuracy": 0.8627135030615534
+        },
+        "fixedSourceMaterialField": {
+          "balancedAccuracy": 0.9868019912890182,
+          "shadeIoU": 0.8043478260869565,
+          "accuracy": 0.9835642926200451
+        },
+        "probMeanAbsError": 0.02218162073521722
+      }
+    },
+    "fixedField": "shadow probability = sigmoid((y-upper(theta))/2.4)*sigmoid((lower(theta)-y)/2.4), theta=atan2(world x,world z), y=175-(world y-1.615)/S; upper uses cos up to order3, lower order2. Both colors fixed."
+  },
+  "exactBakedStructure": {
+    "scope": "Opaque fixed skin pigment baked into ordinary glTF unlit material and original texture. NO geometry/normal/optics modification, no shader dependency, no camera-conditioned shape or dynamic light.",
+    "oldGlbSha256": "fb7fd5027a441ac33f16b3f62423fec23d9b146b6a2c8a2afa71d1f5547fc274",
+    "newGlbSha256": "d70a872aca8feec154d2acc0b98da362e64d3ec0a6c61dec533479d274d78368",
+    "fieldReceiptSha256": "4845a657e18576d9444cea7c5028cda89dd924fe098cacccbee837cfe6085ad6",
+    "oldBinaryPrefixExact": true,
+    "oldAllAccessorMetadataAndBytesExact": 47,
+    "oldUnaffectedPrimitiveAndMaterialsExact": true,
+    "oldIrisImageBytesExact": true,
+    "skinAddedUVRows": 1074,
+    "skinUVSha256": "913c112d2f190ec2b1d7a062bf2f5effa9f8cdb1976fbac8fb957225d6b92003",
+    "skinTextureSize": [
+      768,
+      768
+    ],
+    "skinTexturePngSha256": "05103e2b057172d7d12bf20051dddbb6e45aa0d8d2bfb6f1668fc3b85c513b05",
+    "skinTexturePngBytes": 11346,
+    "maxFoldedUSpan": 1.0,
+    "trianglesLargeUSpan": 22,
+    "largeSpanOutsideLitCrown": 0
+  },
+  "exploratoryStockSource6": {
+    "scope": "Stock ordinary GLTFLoader actual six views; row1 only diagnostic source analytical field; row2 stock standard portable material with no override. Source labels RGB clear sample only, approximate camera, held for appearance only. All geometry same.",
+    "actualGlbSha256": "d70a872aca8feec154d2acc0b98da362e64d3ec0a6c61dec533479d274d78368",
+    "actualPngSha256": "a74bd58513810105c07132f7bd76089f949f175f4a270240661d42f511b80d7c",
+    "boardSha256": "19b292e42927d7aceef457cf8a84fcfc0348197c7d05f30547b987d314782e27",
+    "metrics": {
+      "0": {
+        "allOriginalSelectedPixels": {
+          "samples": 8531,
+          "sourceShadowLabels": 378,
+          "analyticActual": {
+            "accuracy": 0.9859336537334428,
+            "balancedAccuracy": 0.9371380807661931,
+            "shadeIoU": 0.73568281938326
+          },
+          "portableActual": {
+            "accuracy": 0.9859336537334428,
+            "balancedAccuracy": 0.9371380807661931,
+            "shadeIoU": 0.73568281938326
+          },
+          "actualRGBmeanAbsoluteDifference": 0.003633806118860626,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 3,
+          "actualShadeClassAgree": 1.0
+        },
+        "onePixelActualSkinInterior": {
+          "samples": 8427,
+          "sourceShadowLabels": 367,
+          "analyticActual": {
+            "accuracy": 0.9893200427198291,
+            "balancedAccuracy": 0.9489041656243027,
+            "shadeIoU": 0.7867298578199052
+          },
+          "portableActual": {
+            "accuracy": 0.9893200427198291,
+            "balancedAccuracy": 0.9489041656243027,
+            "shadeIoU": 0.7867298578199052
+          },
+          "actualRGBmeanAbsoluteDifference": 0.0034413195680550613,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 2,
+          "actualShadeClassAgree": 1.0
+        }
+      },
+      "50": {
+        "allOriginalSelectedPixels": {
+          "samples": 9331,
+          "sourceShadowLabels": 681,
+          "analyticActual": {
+            "accuracy": 0.9815668202764977,
+            "balancedAccuracy": 0.9839701051666625,
+            "shadeIoU": 0.7962085308056872
+          },
+          "portableActual": {
+            "accuracy": 0.9813524809773873,
+            "balancedAccuracy": 0.9838544982302462,
+            "shadeIoU": 0.7943262411347518
+          },
+          "actualRGBmeanAbsoluteDifference": 0.01403922409173722,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 12,
+          "actualShadeClassAgree": 0.9997856607008895
+        },
+        "onePixelActualSkinInterior": {
+          "samples": 9206,
+          "sourceShadowLabels": 672,
+          "analyticActual": {
+            "accuracy": 0.984140777753639,
+            "balancedAccuracy": 0.9866477716584642,
+            "shadeIoU": 0.8199753390875463
+          },
+          "portableActual": {
+            "accuracy": 0.9839235281338258,
+            "balancedAccuracy": 0.9865305933130224,
+            "shadeIoU": 0.8179581795817958
+          },
+          "actualRGBmeanAbsoluteDifference": 0.014229850097762328,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 12,
+          "actualShadeClassAgree": 0.9997827503801868
+        }
+      },
+      "80": {
+        "allOriginalSelectedPixels": {
+          "samples": 10047,
+          "sourceShadowLabels": 1449,
+          "analyticActual": {
+            "accuracy": 0.9625758933014831,
+            "balancedAccuracy": 0.9738307623179737,
+            "shadeIoU": 0.7922651933701658
+          },
+          "portableActual": {
+            "accuracy": 0.9623768289041504,
+            "balancedAccuracy": 0.9740013687038779,
+            "shadeIoU": 0.7915057915057915
+          },
+          "actualRGBmeanAbsoluteDifference": 0.018380279353704256,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 11,
+          "actualShadeClassAgree": 0.999601871205335
+        },
+        "onePixelActualSkinInterior": {
+          "samples": 9960,
+          "sourceShadowLabels": 1447,
+          "analyticActual": {
+            "accuracy": 0.9634538152610441,
+            "balancedAccuracy": 0.9743188006862304,
+            "shadeIoU": 0.7973273942093542
+          },
+          "portableActual": {
+            "accuracy": 0.9632530120481928,
+            "balancedAccuracy": 0.9744881420837646,
+            "shadeIoU": 0.7965536409116175
+          },
+          "actualRGBmeanAbsoluteDifference": 0.018473895582329317,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 11,
+          "actualShadeClassAgree": 0.9995983935742971
+        }
+      },
+      "140": {
+        "allOriginalSelectedPixels": {
+          "samples": 9362,
+          "sourceShadowLabels": 2277,
+          "analyticActual": {
+            "accuracy": 0.9583422345652638,
+            "balancedAccuracy": 0.9662184112922046,
+            "shadeIoU": 0.8514285714285714
+          },
+          "portableActual": {
+            "accuracy": 0.9584490493484298,
+            "balancedAccuracy": 0.9664379984683136,
+            "shadeIoU": 0.8518095238095238
+          },
+          "actualRGBmeanAbsoluteDifference": 0.006230862351349427,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 5,
+          "actualShadeClassAgree": 0.999893185216834
+        },
+        "onePixelActualSkinInterior": {
+          "samples": 9329,
+          "sourceShadowLabels": 2255,
+          "analyticActual": {
+            "accuracy": 0.9589452245685497,
+            "balancedAccuracy": 0.9674913035274234,
+            "shadeIoU": 0.8528055342044581
+          },
+          "portableActual": {
+            "accuracy": 0.9589452245685497,
+            "balancedAccuracy": 0.9674913035274234,
+            "shadeIoU": 0.8528055342044581
+          },
+          "actualRGBmeanAbsoluteDifference": 0.005609747382713403,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 3,
+          "actualShadeClassAgree": 1.0
+        }
+      },
+      "190": {
+        "allOriginalSelectedPixels": {
+          "samples": 10030,
+          "sourceShadowLabels": 1289,
+          "analyticActual": {
+            "accuracy": 0.9635094715852442,
+            "balancedAccuracy": 0.9764186130848185,
+            "shadeIoU": 0.7777777777777778
+          },
+          "portableActual": {
+            "accuracy": 0.96321036889332,
+            "balancedAccuracy": 0.9762470080053082,
+            "shadeIoU": 0.7763636363636364
+          },
+          "actualRGBmeanAbsoluteDifference": 0.01668328348288468,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 12,
+          "actualShadeClassAgree": 0.9997008973080758
+        },
+        "onePixelActualSkinInterior": {
+          "samples": 9935,
+          "sourceShadowLabels": 1280,
+          "analyticActual": {
+            "accuracy": 0.9643683945646704,
+            "balancedAccuracy": 0.9768865540150202,
+            "shadeIoU": 0.7822878228782287
+          },
+          "portableActual": {
+            "accuracy": 0.9640664318067438,
+            "balancedAccuracy": 0.9767132437897169,
+            "shadeIoU": 0.7808471454880295
+          },
+          "actualRGBmeanAbsoluteDifference": 0.01627243751048482,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 12,
+          "actualShadeClassAgree": 0.9996980372420735
+        }
+      },
+      "210": {
+        "allOriginalSelectedPixels": {
+          "samples": 9309,
+          "sourceShadowLabels": 635,
+          "analyticActual": {
+            "accuracy": 0.9820603716833172,
+            "balancedAccuracy": 0.985994981835479,
+            "shadeIoU": 0.7902010050251256
+          },
+          "portableActual": {
+            "accuracy": 0.9819529487592652,
+            "balancedAccuracy": 0.9859373383030834,
+            "shadeIoU": 0.7892095357590966
+          },
+          "actualRGBmeanAbsoluteDifference": 0.011494252873563218,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 10,
+          "actualShadeClassAgree": 0.999892577075948
+        },
+        "onePixelActualSkinInterior": {
+          "samples": 9177,
+          "sourceShadowLabels": 628,
+          "analyticActual": {
+            "accuracy": 0.9846355017979732,
+            "balancedAccuracy": 0.9880649615964321,
+            "shadeIoU": 0.8154450261780105
+          },
+          "portableActual": {
+            "accuracy": 0.9845265337256184,
+            "balancedAccuracy": 0.988006475223757,
+            "shadeIoU": 0.8143790849673203
+          },
+          "actualRGBmeanAbsoluteDifference": 0.011477970288038939,
+          "actualRGBp95AbsoluteDifference": 0.0,
+          "actualRGBmaxAbsoluteDifference": 10,
+          "actualShadeClassAgree": 0.9998910319276452
+        }
+      }
+    }
+  },
+  "prospectiveFidelity8": {
+    "scope": "Fixed current original Willow geometry, no shape fit or RGB fitting. The prior six source/appearance views were exploratory and already rendered. Compare exact analytical skin-field display vs exact stock glTF baked material at eight previously unused yaw/pitch pairs. These are held for EXPORT fidelity only, not held source images or new source geometry views.",
+    "protocolSha256": "b51ed506d44d8ee478e8dba647d5012f7d08bf5676d8f964b620bb38aab58c3d",
+    "baselineGlbSha256": "fb7fd5027a441ac33f16b3f62423fec23d9b146b6a2c8a2afa71d1f5547fc274",
+    "portableGlbSha256": "d70a872aca8feec154d2acc0b98da362e64d3ec0a6c61dec533479d274d78368",
+    "fieldReceiptSha256": "4845a657e18576d9444cea7c5028cda89dd924fe098cacccbee837cfe6085ad6",
+    "actualPngSha256": "45c6a262e568c14c5486538c67829937296b9e690def55dd05e9d2745fc7b008",
+    "boardSha256": "fa1fe4375082389d8bc274c5fa731e06945541ad088cfe4fc8ee186924ed9fd9",
+    "rows": [
+      {
+        "camera": {
+          "yaw": -172,
+          "pitch": 15
+        },
+        "interiorSkinPixels": 39970,
+        "rgbMAE": 0.00464515052956384,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 4,
+        "shadeClassAgreement": 0.9998999249437078,
+        "outsideSkinInteriorPixels": 55943,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": -128,
+          "pitch": -18
+        },
+        "interiorSkinPixels": 41307,
+        "rgbMAE": 0.01818900751285093,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 12,
+        "shadeClassAgreement": 0.9995642385067907,
+        "outsideSkinInteriorPixels": 54184,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": -72,
+          "pitch": 20
+        },
+        "interiorSkinPixels": 41478,
+        "rgbMAE": 0.011508108716267259,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 12,
+        "shadeClassAgreement": 0.9998312358358648,
+        "outsideSkinInteriorPixels": 53362,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": -22,
+          "pitch": -12
+        },
+        "interiorSkinPixels": 36334,
+        "rgbMAE": 0.012513531861800702,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 12,
+        "shadeClassAgreement": 0.9998348654153135,
+        "outsideSkinInteriorPixels": 58145,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": 22,
+          "pitch": 12
+        },
+        "interiorSkinPixels": 38248,
+        "rgbMAE": 0.004976295056822143,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 14,
+        "shadeClassAgreement": 0.9998169838945827,
+        "outsideSkinInteriorPixels": 56401,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": 72,
+          "pitch": -20
+        },
+        "interiorSkinPixels": 38853,
+        "rgbMAE": 0.020830652287682633,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 12,
+        "shadeClassAgreement": 0.9995109772733122,
+        "outsideSkinInteriorPixels": 55947,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": 128,
+          "pitch": 18
+        },
+        "interiorSkinPixels": 42351,
+        "rgbMAE": 0.010617616270375356,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 12,
+        "shadeClassAgreement": 0.999740265873297,
+        "outsideSkinInteriorPixels": 53149,
+        "outsideSkinInteriorAllBytesExact": true
+      },
+      {
+        "camera": {
+          "yaw": 172,
+          "pitch": -15
+        },
+        "interiorSkinPixels": 39024,
+        "rgbMAE": 0.00878092114254476,
+        "rgbAbsP95": 0.0,
+        "rgbAbsMax": 12,
+        "shadeClassAgreement": 0.9997693726937269,
+        "outsideSkinInteriorPixels": 56838,
+        "outsideSkinInteriorAllBytesExact": true
+      }
+    ],
+    "aggregateRgbMAE": 0.011528348527073198,
+    "numericGates": {
+      "allOldAccessorsAndBinaryPrefixExact": true,
+      "skinOnlyAddedUVAndOpaqueUnlitMaterial": true,
+      "allOpticalMaterialsAndOtherMeshesExact": true,
+      "uvFiniteInRangeAndNoLargeAngularSpanOutsideLitCrown": true,
+      "minInteriorSkinPixelsEachView": true,
+      "maxRgbMAEEachView": true,
+      "maxRgbAbsP95EachView": true,
+      "minShadeClassAgreementEachView": true,
+      "maxAggregateRgbMAE": true,
+      "outsideSkinInteriorAllPixelBytesExact": true
+    },
+    "allNumericGatesPass": true,
+    "visualGate": "pending independent actual paired review; no overall pass until checked"
+  },
+  "independentQA": {
+    "preheld": "All nine exact frozen hashes; actual 47 unchanged old accessor and binary prefix, exact optical materials/node transforms and original iris; independent 768x768 PNG regenerated exact; 22 large UV span tris in lit crown (max y42.34px, source field min upper ~191.53px); distinct 8 new pitch/yaw pairs, no fresh render at preheld.",
+    "final": "Independent actual result and PNG hashes exact; all 9 freeze paths unchanged. Cross-stencil erosion/dilation and independent RGB nearest-class classification reproduced all eight rows exactly. All 10 numeric gates and visual PASS; all 8 actual pairs no new wrap seams, shade jumps, or visible bake regression. Pre-existing pale chin fleck and PBR ear mismatch identical, overall art excluded. No re-fit or new render.",
+    "actualSkinInteriorPixels": 317565,
+    "actualOutsideSkinInteriorPixels": 443969,
+    "overallScopedPortabilityPass": true
+  },
+  "relocatedReplay": "Exact historical role output adapter re-regenerated actual field receipt and ordinary portable GLB byte identical; read already-frozen actual source6/fresh8 PNGs via isolated output root, actual six readback and fresh eight result+board exactly byte identical. No fresh capture in this replay.",
+  "analysisImageSha256": "d8c973078c6847934f12dde4118aec32fa6a5f5ff1bd3077a99c86ef49270277"
+}

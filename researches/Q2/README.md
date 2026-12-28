@@ -14,3 +14,5 @@
 - [e6](e6/experiment.ipynb): actual face-family topology and native morph contracts (two VRoid variants share all nine index buffers; Godette provides an independent low-poly contrast).
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
+
+The [actual Willow continuous-carrier role study](../../tasks/willow/studies/semantic-face-patch/README.md) adds an exploratory engineering result: local cuts preserve most parent facets and unchanged position/normal values through a shared physical assembly. A useful next controlled comparison is same-carrier extraction versus a separately fitted patch and transition collar, on a visually coherent shared face with matched feature controls. Compare retained geometry, the physical seam and neighboring normal bands, held contours, and local edit response.

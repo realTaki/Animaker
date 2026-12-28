@@ -774,6 +774,34 @@
           "link": "researches/Q9/e1/experiment.ipynb"
         }
       ]
+    },
+    {
+      "id": "Q10",
+      "title": {
+        "en": "Semantic appearance",
+        "zh": "语义外观"
+      },
+      "summary": {
+        "en": "Fixed surface color regions and stylized lighting as separately editable layers.",
+        "zh": "将固定表面色区与风格化光照分别作为可编辑层。"
+      },
+      "status": "active",
+      "link": "researches/Q10/README.md",
+      "experiments": [
+        {
+          "id": "e1",
+          "title": {
+            "en": "Willow skin pigment",
+            "zh": "Willow 肌肤色区"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Fixed pigment follows source shade regions; standard GLB matches the field at eight new angles.",
+            "zh": "固定色区更贴合参考阴影；标准 GLB 在八个新视角重现同一色区。"
+          },
+          "link": "researches/Q10/e1/experiment.ipynb"
+        }
+      ]
     }
   ],
   "figures": [
@@ -907,6 +935,18 @@
       "caption": {
         "en": "Same Willow controls, sweep vs NURBS vs Loft. Smoother or equal silhouette can still change physical geometry.",
         "zh": "相同 Willow 控制点：扫掠、NURBS、Loft 对照。轮廓相同或更平滑仍可能改变实际几何。"
+      }
+    },
+    {
+      "id": "q10-skin-pigment",
+      "qid": "Q10/e1",
+      "title": {
+        "en": "Skin appearance on one mesh",
+        "zh": "同一网格的肌肤外观"
+      },
+      "caption": {
+        "en": "Both source appearance-check views: normal-light vs stock baked pigment on the same geometry.",
+        "zh": "两个参考外观检查视角：同一几何的法线光照与标准烘焙色区对比。"
       }
     }
   ],

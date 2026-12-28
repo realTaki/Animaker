@@ -4,7 +4,7 @@ Animake studies what AI agents need to make beautiful, editable 3D characters fr
 
 Primary performance evidence comes from actual game-model benchmarks (known 3D ground truth) paired with real AI-generated multi-view references, plus blind evaluation on three independent character concepts (`Pilot`, `Manju`, `Willow`). Lightweight synthetic checks are used only for unit tests and math sanity checks.
 
-A **Q** is a research question; an **e** is a controlled experiment or ablation with defined inputs, comparisons, and measured outcomes. IDs stay stable across positive and negative results.
+A **Q** is a research question; an **e** is a controlled experiment or ablation with defined inputs, comparisons, and measured outcomes. IDs stay stable across positive and negative results. Link consequential skill recommendations to their relevant actual Q/e or reproducible role study and describe the tested conditions; use a new e when a meaningful, unresolved choice benefits from a controlled comparison. Carry measured findings into the skill; let recurring workflow failures and important untested recommendations guide the next real experiment. This keeps established evidence and useful artistic starting heuristics easy to distinguish.
 
 | Question | Focus | Current evidence |
 |---|---|---|
@@ -17,6 +17,7 @@ A **Q** is a research question; an **e** is a controlled experiment or ablation 
 | [Q7](Q7/README.md) | Skill/prompting alone vs. dedicated algorithms/tools on the same AI agent | Planned |
 | [Q8](Q8/README.md) | Resource-efficient learned 3D generation and editable latent prediction | Planned / literature comparison |
 | [Q9](Q9/README.md) | Practical modeling tools, reusable starting assets, and optional authoring backends | [e1 actual Willow hair operator comparison](Q9/e1/experiment.ipynb) (NURBS 8/9, Loft 7/9; local geometry/UV comparison; whole-groom artistic redesign comes before design-quality comparison) |
+| [Q10](Q10/README.md) | Editable semantic appearance on fixed 3D geometry | [e1 Willow fixed skin pigment](Q10/e1/experiment.ipynb) (exploratory source-region gain; prospective 8-view export fidelity passes, original geometry exact) |
 
 ## Status legend
 
