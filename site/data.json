@@ -492,24 +492,24 @@
             "en": "Latest groom",
             "zh": "最新发型"
           },
-          "revision": "G21 · 25 clumps",
-          "dateUTC": "2026-12-28T04:09:28Z",
+          "revision": "G30 · 27 clumps",
+          "dateUTC": "2026-12-28T04:29:39Z",
           "statusLabel": {
             "en": "Groom WIP",
             "zh": "发型进行中"
           },
           "note": {
-            "en": "25 sculpted hair pieces on the current head; body pending.",
-            "zh": "25 片发束配当前头模；身体待组合。"
+            "en": "27 shaped hair pieces on the current head; body pending.",
+            "zh": "27 片发束配当前头模；身体待组合。"
           },
           "detail": {
-            "en": "Actual stock-loader render of G21 on the exact current 00f8 head. Model cameras 0°/+45°; AI frames f239/f299 correspond approximately. Side coverage improves to 90%/96%, with zero measured hair/head crossings. The current hair and head still need artistic refinement.",
-            "zh": "G21 发型配当前 00f8 头模的实际标准加载截图。模型相机 0°/+45°；AI 参考 f239/f299 为近似视角。两侧覆盖率提升至 90%/96%，头发与头模实测交叉为零；美术仍在迭代。"
+            "en": "Actual stock-loader G30 on the exact 00f8 head, 0°/+45°; AI source views correspond approximately. Refined rear layers and curved tips improve the oblique contour. Zero measured hair/head crossings; artistic work continues.",
+            "zh": "G30 发型配确切 00f8 头模的实际标准加载截图，0°/+45°；AI 参考为近似视角。后层及发梢曲线改善斜视轮廓，头发与头模实测交叉为零；美术继续迭代。"
           },
           "provenance": {
-            "glbSHA256": "d29b23daf5804f1010d248786275e520f5724fd641f850eba70a33ec4d57497e",
+            "glbSHA256": "13e4c690539f2aff175d6977f928186a122f4f83034470347707093a96cb143c",
             "headGLBSHA256": "00f8b9b026306a58c9213d785501ead85c908a7e5132d33970f71772aac71ed1",
-            "actualCaptureSHA256": "8e4da7f9901b983642ac41210611a428f52659e2832657c3611427e5160d3562",
+            "actualCaptureSHA256": "9965429cd27ac25d448a70c96e4d6c8b561036318d67bb02bdcdb95a875c8bb4",
             "sourceCropSHA256": {
               "239": "b9d789eced106e7b1391a39226f10fab9ba064d0f18f020a6ddb51d17f759ad4",
               "299": "4f6340dfc4f28ec0007c158f394e44832c42ec88f88f36ea6dbb20a9a4390ad4"
@@ -534,15 +534,15 @@
                 "en": "0°",
                 "zh": "0°"
               },
-              "reference": "assets/willow-g21-front-source.webp",
-              "render": "assets/willow-g21-front-shape.webp",
+              "reference": "assets/willow-g30-front-source.webp",
+              "render": "assets/willow-g30-front-shape.webp",
               "referenceLabel": {
                 "en": "AI source ≈0°",
                 "zh": "AI 参考 ≈0°"
               },
               "renderLabel": {
-                "en": "G21 actual · 0°",
-                "zh": "G21 实模 · 0°"
+                "en": "G30 actual · 0°",
+                "zh": "G30 实模 · 0°"
               }
             },
             {
@@ -551,15 +551,15 @@
                 "en": "45°",
                 "zh": "45°"
               },
-              "reference": "assets/willow-g21-oblique-source.webp",
-              "render": "assets/willow-g21-oblique-shape.webp",
+              "reference": "assets/willow-g30-oblique-source.webp",
+              "render": "assets/willow-g30-oblique-shape.webp",
               "referenceLabel": {
                 "en": "AI source ≈45°",
                 "zh": "AI 参考 ≈45°"
               },
               "renderLabel": {
-                "en": "G21 actual · 45°",
-                "zh": "G21 实模 · 45°"
+                "en": "G30 actual · 45°",
+                "zh": "G30 实模 · 45°"
               }
             }
           ]
@@ -577,8 +577,8 @@
             "zh": "头模进行中"
           },
           "note": {
-            "en": "Coupled jaw and ear refinement; same head used by G21.",
-            "zh": "下颌和耳部更新；与 G21 发型组合使用同一头模。"
+            "en": "Coupled jaw and ear refinement; same head used by G30.",
+            "zh": "下颌和耳部更新；与 G30 发型组合使用同一头模。"
           },
           "detail": {
             "en": "Actual ordinary GLTFLoader capture of the current head, front and estimated +51.67° source camera. Independent physical checks pass; profile shape and artistic finish remain in progress. The groom tab shows this exact head with the new hair.",
@@ -858,6 +858,19 @@
             "zh": "VRoid男女变体：9/9索引数组相同，仍有实际形态差异。"
           },
           "link": "researches/Q2/e6/experiment.ipynb"
+        },
+        {
+          "id": "e8",
+          "title": {
+            "en": "GNM head prior",
+            "zh": "GNM 脸模先验"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "6.6 ms mesh; wider bounds still fail. Full CPU fit worsens source alignment.",
+            "zh": "网格 6.6 ms；放宽参数仍未通过。完整 CPU 拟合使参考对齐变差。"
+          },
+          "link": "researches/Q2/e8/experiment.ipynb"
         }
       ]
     },
@@ -1433,6 +1446,18 @@
       "caption": {
         "en": "Actual fixed geometry: stock vs native color and silhouette difference. Eight-view masks pass; appearance requires its own check.",
         "zh": "相同实际几何：标准加载与 CPU 色彩/轮廓对照。八视角遮罩通过，材质独立验收。"
+      }
+    },
+    {
+      "id": "q2-gnm-prior",
+      "qid": "Q2/e8",
+      "title": {
+        "en": "A fast human prior, tested on anime",
+        "zh": "快速真人先验遇上动漫"
+      },
+      "caption": {
+        "en": "Actual mean, bounded and wider fitted GNM meshes. More shape freedom increases folds without meeting the held target.",
+        "zh": "真实平均、有限及放宽 GNM 拟合网格。更大参数范围引入折叠，仍未达到留出目标。"
       }
     }
   ],

@@ -1,4 +1,4 @@
-"""Replay the current Willow G21 role-local groom in a fresh external folder."""
+"""Replay the current Willow G30 role-local groom in a fresh external folder."""
 from pathlib import Path
 import argparse
 import hashlib
@@ -50,12 +50,16 @@ def main():
     if crops != receipt['expected_source_crop_png_sha256']:
         raise RuntimeError('Historical crop decoding differs; inspect new source registration separately.')
     py('build_groom.py')
-    call('node', 'src/export.mjs', 'G21')
-    py('audit_groom.py', 'G21')
-    py('portable_hair_pigment.py', 'G21')
-    names = {'expected_current_groom_G21_sha256': 'groom-G21.json',
-             'expected_current_G21_geometry_glb_sha256': 'willow-segmented-G21.glb',
-             'expected_current_G21_fixed_pigment_glb_sha256': 'willow-segmented-G21-fixed-pigment.glb'}
+    py('resolve_central_layer_depth.py')
+    py('curve_source_terminal_tips.py')
+    call('node', 'src/export.mjs', 'G30')
+    py('audit_groom.py', 'G30')
+    py('portable_hair_pigment.py', 'G30')
+    names = {'expected_current_groom_G28_pre_sha256': 'groom-G28-pre.json',
+             'expected_current_groom_G28_sha256': 'groom-G28.json',
+             'expected_current_groom_G30_sha256': 'groom-G30.json',
+             'expected_current_G30_geometry_glb_sha256': 'willow-segmented-G30.glb',
+             'expected_current_G30_fixed_pigment_glb_sha256': 'willow-segmented-G30-fixed-pigment.glb'}
     actual = {key: sha(out / 'dist' / name) for key, name in names.items()}
     exact = {key: value == receipt[key] for key, value in actual.items()}
     summary = {'source_crops_exact': len(crops), 'actual_output_sha256': actual, 'matches_historical': exact}

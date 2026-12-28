@@ -1,0 +1,894 @@
+{
+  "scope": "Exploratory actual three-role prior transfer with prospective frozen source views, manual sparse marks and model evaluation. Single-reader marks, approximate source yaw and style; not calibrated 3D truth. No GMR.",
+  "machine": {
+    "architecture": "x86_64",
+    "logicalCPU": 9,
+    "threads": 2,
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "loadAverage": [
+      1.48974609375,
+      1.6806640625,
+      1.68408203125
+    ],
+    "peakRSSMiB": 424.0
+  },
+  "actualModel": {
+    "vertices": 17821,
+    "triangles": 35324,
+    "identityDim": 253,
+    "expressionDim": 383,
+    "joints": 4,
+    "heightModelUnits": 0.341548353433609,
+    "zeroRepeatExact": true,
+    "linearFullCheckHeadH": 1.3240928653313507e-07,
+    "identityFirst170NamesRange": [
+      "head_000",
+      "head_169"
+    ]
+  },
+  "timing": {
+    "importsSeconds": 0.9896659069927409,
+    "shapeColdLoadSeconds": 0.5976282060000813,
+    "firstMeshSeconds": 0.021323252003639936,
+    "warmMesh": {
+      "medianMs": 6.598996493266895,
+      "minMs": 6.296614999882877,
+      "maxMs": 13.461242007906549,
+      "n": 30
+    },
+    "glrColdLoadAllocateSeconds": 0.14020388400240336,
+    "firstGLRSeconds": 0.12839049300237093,
+    "medianWarmGLRMs": 112.79137650126358,
+    "renderBoardSeconds": 17.60953742300626,
+    "totalSeconds": 30.829489516996546
+  },
+  "perturbations": [
+    {
+      "label": "head-PC0",
+      "kind": "identity",
+      "index": 0,
+      "parameterName": "head_000",
+      "seconds": 0.006950093011255376,
+      "maxHeadH": 0.05069219693541527,
+      "rmsHeadH": 0.024271482601761818,
+      "affectedAt1e3HeadH": 17821,
+      "topologyExact": true
+    },
+    {
+      "label": "left-eye-PC0",
+      "kind": "expression",
+      "index": 0,
+      "parameterName": "left_eye_region_000",
+      "seconds": 0.006838403991423547,
+      "maxHeadH": 0.017968183383345604,
+      "rmsHeadH": 0.0021966772619634867,
+      "affectedAt1e3HeadH": 1442,
+      "topologyExact": true
+    },
+    {
+      "label": "lower-face-PC0",
+      "kind": "expression",
+      "index": 200,
+      "parameterName": "lower_face_region_000",
+      "seconds": 0.006812884996179491,
+      "maxHeadH": 0.046444859355688095,
+      "rmsHeadH": 0.012736385688185692,
+      "affectedAt1e3HeadH": 5520,
+      "topologyExact": true
+    }
+  ],
+  "glrSparseMapping": [
+    {
+      "name": "Louter",
+      "relativeHeadHeight": 0.0030519182328134775,
+      "eligible": true
+    },
+    {
+      "name": "Linner",
+      "relativeHeadHeight": 0.003071221522986889,
+      "eligible": true
+    },
+    {
+      "name": "Lupper",
+      "relativeHeadHeight": 0.006176958791911602,
+      "eligible": true
+    },
+    {
+      "name": "Llower",
+      "relativeHeadHeight": 0.001901154755614698,
+      "eligible": true
+    },
+    {
+      "name": "Rinner",
+      "relativeHeadHeight": 0.00301405880600214,
+      "eligible": true
+    },
+    {
+      "name": "Router",
+      "relativeHeadHeight": 0.0030333336908370256,
+      "eligible": true
+    },
+    {
+      "name": "Rupper",
+      "relativeHeadHeight": 0.006113514769822359,
+      "eligible": true
+    },
+    {
+      "name": "Rlower",
+      "relativeHeadHeight": 0.0020071121398359537,
+      "eligible": true
+    },
+    {
+      "name": "nose",
+      "relativeHeadHeight": 2.943985782621894e-05,
+      "eligible": true
+    },
+    {
+      "name": "mouthL",
+      "relativeHeadHeight": 0.0028862992767244577,
+      "eligible": true
+    },
+    {
+      "name": "mouthR",
+      "relativeHeadHeight": 0.0027590899262577295,
+      "eligible": true
+    },
+    {
+      "name": "chin",
+      "relativeHeadHeight": 0.004875324200838804,
+      "eligible": true
+    }
+  ],
+  "glrRows": [
+    {
+      "role": "pilot",
+      "frame": 240,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 17.1146088090395,
+      "within5Px": 0,
+      "meanSigmaPx": 19.994298934936523,
+      "warm": {
+        "medianMs": 112.54847300006077,
+        "minMs": 102.1401759935543,
+        "maxMs": 118.2313910103403,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.12839049300237093
+    },
+    {
+      "role": "pilot",
+      "frame": 240,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 83.36219025139764,
+      "within5Px": 0,
+      "meanSigmaPx": 38.51163864135742,
+      "warm": {
+        "medianMs": 115.04344300192315,
+        "minMs": 114.31987899413798,
+        "maxMs": 117.86246200790629,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.1216393299982883
+    },
+    {
+      "role": "pilot",
+      "frame": 280,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 46.93843831378721,
+      "within5Px": 0,
+      "meanSigmaPx": 37.45467758178711,
+      "warm": {
+        "medianMs": 116.16983500425704,
+        "minMs": 114.06857999099884,
+        "maxMs": 117.61242400098126,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11978910400648601
+    },
+    {
+      "role": "pilot",
+      "frame": 280,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 46.95492612352607,
+      "within5Px": 0,
+      "meanSigmaPx": 20.324769973754883,
+      "warm": {
+        "medianMs": 112.63118800707161,
+        "minMs": 112.56037000566721,
+        "maxMs": 115.65201199846342,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11434013000689447
+    },
+    {
+      "role": "pilot",
+      "frame": 440,
+      "crop": "head",
+      "manualMappedCount": 8,
+      "manualPointMaePx": 83.19665107298214,
+      "within5Px": 0,
+      "meanSigmaPx": 67.79418182373047,
+      "warm": {
+        "medianMs": 113.32764899998438,
+        "minMs": 111.16663900611456,
+        "maxMs": 114.63767899840605,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11136509399511851
+    },
+    {
+      "role": "pilot",
+      "frame": 440,
+      "crop": "faceRegistered",
+      "manualMappedCount": 8,
+      "manualPointMaePx": 79.87905942858379,
+      "within5Px": 0,
+      "meanSigmaPx": 68.65133666992188,
+      "warm": {
+        "medianMs": 115.7162790041184,
+        "minMs": 112.94999899109825,
+        "maxMs": 120.4908939980669,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.1162740820000181
+    },
+    {
+      "role": "manju",
+      "frame": 0,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 52.441769801138946,
+      "within5Px": 0,
+      "meanSigmaPx": 65.06952667236328,
+      "warm": {
+        "medianMs": 126.48450100095943,
+        "minMs": 124.66748600127175,
+        "maxMs": 129.51165600679815,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.10935556300682947
+    },
+    {
+      "role": "manju",
+      "frame": 0,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 85.44584839044315,
+      "within5Px": 0,
+      "meanSigmaPx": 61.691009521484375,
+      "warm": {
+        "medianMs": 135.77375801105518,
+        "minMs": 128.7538000033237,
+        "maxMs": 156.1249910009792,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.12054448599519674
+    },
+    {
+      "role": "manju",
+      "frame": 40,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 48.73098584844764,
+      "within5Px": 0,
+      "meanSigmaPx": 43.12898254394531,
+      "warm": {
+        "medianMs": 117.28431899973657,
+        "minMs": 113.38933699880727,
+        "maxMs": 121.23765899741556,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11547975399298593
+    },
+    {
+      "role": "manju",
+      "frame": 40,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 58.31730010048471,
+      "within5Px": 0,
+      "meanSigmaPx": 23.596010208129883,
+      "warm": {
+        "medianMs": 111.75563400320243,
+        "minMs": 110.52979598753154,
+        "maxMs": 112.50923099578358,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11526375300309155
+    },
+    {
+      "role": "manju",
+      "frame": 80,
+      "crop": "head",
+      "manualMappedCount": 8,
+      "manualPointMaePx": 46.67652248954304,
+      "within5Px": 0,
+      "meanSigmaPx": 71.47807312011719,
+      "warm": {
+        "medianMs": 112.7426530001685,
+        "minMs": 110.5122000008123,
+        "maxMs": 113.44068399921525,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.13513622600294184
+    },
+    {
+      "role": "manju",
+      "frame": 80,
+      "crop": "faceRegistered",
+      "manualMappedCount": 8,
+      "manualPointMaePx": 82.09469376524454,
+      "within5Px": 0,
+      "meanSigmaPx": 57.79601287841797,
+      "warm": {
+        "medianMs": 112.84010000235867,
+        "minMs": 111.19676199450623,
+        "maxMs": 114.26753099658526,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11612953800067771
+    },
+    {
+      "role": "willow",
+      "frame": 0,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 20.874219308607355,
+      "within5Px": 1,
+      "meanSigmaPx": 23.61738395690918,
+      "warm": {
+        "medianMs": 113.12741199799348,
+        "minMs": 110.0241240055766,
+        "maxMs": 114.47046698594932,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11377668599016033
+    },
+    {
+      "role": "willow",
+      "frame": 0,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 31.20305785183119,
+      "within5Px": 1,
+      "meanSigmaPx": 58.860164642333984,
+      "warm": {
+        "medianMs": 111.23240599408746,
+        "minMs": 109.70257000008132,
+        "maxMs": 111.27107399806846,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11041681699862238
+    },
+    {
+      "role": "willow",
+      "frame": 40,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 36.17005896342614,
+      "within5Px": 0,
+      "meanSigmaPx": 56.5712776184082,
+      "warm": {
+        "medianMs": 111.10366000502836,
+        "minMs": 109.86052900261711,
+        "maxMs": 112.15133899531793,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11180020500614773
+    },
+    {
+      "role": "willow",
+      "frame": 40,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 68.4606428390141,
+      "within5Px": 0,
+      "meanSigmaPx": 59.88434982299805,
+      "warm": {
+        "medianMs": 111.4093890064396,
+        "minMs": 108.95137699844781,
+        "maxMs": 113.47108500194736,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.10983720500371419
+    },
+    {
+      "role": "willow",
+      "frame": 220,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 25.992843659521796,
+      "within5Px": 0,
+      "meanSigmaPx": 42.3898811340332,
+      "warm": {
+        "medianMs": 110.69353899802081,
+        "minMs": 110.54225999396294,
+        "maxMs": 112.27061100362334,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.1114389750000555
+    },
+    {
+      "role": "willow",
+      "frame": 220,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 51.076365503018785,
+      "within5Px": 0,
+      "meanSigmaPx": 26.606111526489258,
+      "warm": {
+        "medianMs": 110.97254000196699,
+        "minMs": 109.25313200277742,
+        "maxMs": 111.65602201072033,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11217524700623471
+    },
+    {
+      "role": "human",
+      "frame": null,
+      "crop": "head",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 9.505794571198258,
+      "within5Px": 3,
+      "meanSigmaPx": 1.0714565515518188,
+      "warm": {
+        "medianMs": 112.88011098804418,
+        "minMs": 105.08119799487758,
+        "maxMs": 117.69618700782303,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.25281976199767087
+    },
+    {
+      "role": "human",
+      "frame": null,
+      "crop": "faceRegistered",
+      "manualMappedCount": 12,
+      "manualPointMaePx": 9.832150839337894,
+      "within5Px": 4,
+      "meanSigmaPx": 1.2947102785110474,
+      "warm": {
+        "medianMs": 110.2643199992599,
+        "minMs": 109.36911799944937,
+        "maxMs": 112.1457730041584,
+        "n": 3
+      },
+      "firstInCropSeconds": 0.11165308899944648
+    }
+  ],
+  "roles": [
+    {
+      "role": "pilot",
+      "A": [
+        {
+          "frame": 240,
+          "count": 12,
+          "maePx": 15.565184925180354,
+          "maxPx": 23.550492654533283,
+          "cameraYawDeg": -0.46131000149118767,
+          "cameraPitchDeg": -11.999999999999998,
+          "cameraScalePx": 519.8126954593918,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 280,
+          "count": 12,
+          "maePx": 13.85700130795807,
+          "maxPx": 23.74549335863706,
+          "cameraYawDeg": 18.58734238981467,
+          "cameraPitchDeg": -1.8629754822566202,
+          "cameraScalePx": 478.33667109880724,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 440,
+          "count": 4,
+          "maePx": 16.216929346922182,
+          "maxPx": 24.373617073197753,
+          "cameraYawDeg": -38.14741863203542,
+          "cameraPitchDeg": 11.999999991860587,
+          "cameraScalePx": 496.6138209569271,
+          "keys": [
+            "Rupper",
+            "Rlower",
+            "mouthL",
+            "mouthR"
+          ]
+        }
+      ],
+      "B": [
+        {
+          "frame": 240,
+          "count": 12,
+          "maePx": 5.248836055708892,
+          "maxPx": 10.012690719889067,
+          "cameraYawDeg": 0.7779205316589789,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 606.6416186927187,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 280,
+          "count": 12,
+          "maePx": 6.994904167872606,
+          "maxPx": 11.698583270074236,
+          "cameraYawDeg": 32.21767360366656,
+          "cameraPitchDeg": 4.070955583434795,
+          "cameraScalePx": 602.3401173237587,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 440,
+          "count": 4,
+          "maePx": 11.065936823068672,
+          "maxPx": 16.515573061970105,
+          "cameraYawDeg": -40.95448821111828,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 646.9077915995821,
+          "keys": [
+            "Rupper",
+            "Rlower",
+            "mouthL",
+            "mouthR"
+          ]
+        }
+      ],
+      "relativeHeldGain": 0.3176305707239897,
+      "passesHeldGate": false,
+      "baselineSeconds": 0.057963106999523006,
+      "fitSeconds": 0.5011425699922256,
+      "finalOfficialEvaluationSeconds": 0.010560648996033706,
+      "iterations": 12,
+      "lastCoefficientDelta": 0.31107036916628583,
+      "identityRms": 0.7427615102320083,
+      "identityAtBoundCount": 3,
+      "sparseOfficialMaxDeviationHeadH": 7.384136012020259e-08
+    },
+    {
+      "role": "manju",
+      "A": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 26.480201961156073,
+          "maxPx": 43.76295103192423,
+          "cameraYawDeg": -2.839906596559839,
+          "cameraPitchDeg": -11.999999999862842,
+          "cameraScalePx": 516.1373372904117,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 20.119767380859365,
+          "maxPx": 40.13827437625624,
+          "cameraYawDeg": 10.000000000000007,
+          "cameraPitchDeg": 11.999999998828015,
+          "cameraScalePx": 451.244160452263,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 80,
+          "count": 4,
+          "maePx": 19.77857760997727,
+          "maxPx": 33.93472610281123,
+          "cameraYawDeg": -55.00000000000405,
+          "cameraPitchDeg": 11.999999997580115,
+          "cameraScalePx": 454.44517972891674,
+          "keys": [
+            "Rupper",
+            "Rlower",
+            "mouthL",
+            "mouthR"
+          ]
+        }
+      ],
+      "B": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 10.579307145366847,
+          "maxPx": 18.372087163078575,
+          "cameraYawDeg": -2.476391778362505,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 693.2505427000007,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 9.499722665175774,
+          "maxPx": 18.521885317452984,
+          "cameraYawDeg": 27.38746555796897,
+          "cameraPitchDeg": 11.944002080813998,
+          "cameraScalePx": 651.1596235856717,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 80,
+          "count": 4,
+          "maePx": 12.787322202274531,
+          "maxPx": 22.93284985343141,
+          "cameraYawDeg": -55.00000000000001,
+          "cameraPitchDeg": 6.256147752984582,
+          "cameraScalePx": 682.8177599456712,
+          "keys": [
+            "Rupper",
+            "Rlower",
+            "mouthL",
+            "mouthR"
+          ]
+        }
+      ],
+      "relativeHeldGain": 0.35347614704992797,
+      "passesHeldGate": false,
+      "baselineSeconds": 0.03323029099556152,
+      "fitSeconds": 0.5347515899920836,
+      "finalOfficialEvaluationSeconds": 0.025243215000955388,
+      "iterations": 12,
+      "lastCoefficientDelta": 0.45363521638584,
+      "identityRms": 1.1604652675429228,
+      "identityAtBoundCount": 10,
+      "sparseOfficialMaxDeviationHeadH": 1.440604266433887e-07
+    },
+    {
+      "role": "willow",
+      "A": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 23.07791770325629,
+          "maxPx": 37.47718523266171,
+          "cameraYawDeg": 0.4758683752816381,
+          "cameraPitchDeg": -11.999999677286535,
+          "cameraScalePx": 592.5816722449024,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 19.364264266725936,
+          "maxPx": 33.78013371840958,
+          "cameraYawDeg": -15.37594714019597,
+          "cameraPitchDeg": -2.3360447370558597,
+          "cameraScalePx": 528.982002570884,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 220,
+          "count": 8,
+          "maePx": 30.245745772614143,
+          "maxPx": 53.573783252599455,
+          "cameraYawDeg": 21.087732985712908,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 572.7145582473572,
+          "keys": [
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "mouthL",
+            "mouthR"
+          ]
+        }
+      ],
+      "B": [
+        {
+          "frame": 0,
+          "count": 12,
+          "maePx": 9.138957304308894,
+          "maxPx": 16.952743178579606,
+          "cameraYawDeg": 0.10333027559663664,
+          "cameraPitchDeg": 6.9983661541803475,
+          "cameraScalePx": 734.3739098959973,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 40,
+          "count": 12,
+          "maePx": 9.654472305962567,
+          "maxPx": 17.58640924916935,
+          "cameraYawDeg": -34.68772024380843,
+          "cameraPitchDeg": 5.32811687945385,
+          "cameraScalePx": 722.7897778047642,
+          "keys": [
+            "Louter",
+            "Linner",
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "nose",
+            "mouthL",
+            "mouthR",
+            "chin"
+          ]
+        },
+        {
+          "frame": 220,
+          "count": 8,
+          "maePx": 18.52399489174115,
+          "maxPx": 36.9790088595793,
+          "cameraYawDeg": 11.800687962649874,
+          "cameraPitchDeg": 11.999999999999998,
+          "cameraScalePx": 784.0319787742964,
+          "keys": [
+            "Lupper",
+            "Llower",
+            "Rinner",
+            "Router",
+            "Rupper",
+            "Rlower",
+            "mouthL",
+            "mouthR"
+          ]
+        }
+      ],
+      "relativeHeldGain": 0.3875504002776613,
+      "passesHeldGate": false,
+      "baselineSeconds": 0.034429724008077756,
+      "fitSeconds": 0.2906407650007168,
+      "finalOfficialEvaluationSeconds": 0.007587632993818261,
+      "iterations": 12,
+      "lastCoefficientDelta": 0.4080262900511613,
+      "identityRms": 1.0662968237512866,
+      "identityAtBoundCount": 9,
+      "sparseOfficialMaxDeviationHeadH": 1.4357127817166138e-07
+    }
+  ],
+  "allThreeHeldPass": false,
+  "actualBoardSha256": "1860bebbc5e1f7da58e8df9f508a6131d228b18ee521224fdbd7dcb46b662f07"
+}
