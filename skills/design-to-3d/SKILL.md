@@ -5,11 +5,11 @@ description: Model, revise, and verify editable 3D assets from designs, multivie
 
 # Design to usable 3D
 
-Create a convincing, editable model with portable geometry and motion. Use lightweight Three.js/CPU as the baseline; choose Blender or another appropriate backend while retaining shared camera, semantic-part, rest-space, export and QA contracts.
+Create a convincing, editable model with portable geometry and motion. Choose lightweight Three.js + Three-Live or Blender 5.1+ + [official MCP](https://www.blender.org/lab/mcp-server/) (performance study [Q9/e8](../../researches/Q9/e8/README.md) queued). Both are local routes; keep shared camera, rest-space, semantic IDs, export and QA contracts.
 
 ## Choose the current stage
 
-Read only the relevant guide and its linked references. For a revision, keep accepted geometry and return to the earliest failing stage.
+Read only the relevant guide and its linked references. For revisions, return to the earliest failing stage.
 
 | Stage | What to produce | Open when needed |
 |---|---|---|
