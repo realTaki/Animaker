@@ -24,7 +24,13 @@ Reusable briefs for delegating specific stages to an AI agent or image generator
 
 > Fit hair layers, optical parts, or removable accessories with clean roots and clearances; rig and test key motions (rest, half/full blink, jaw, smile, head turn). Export GLB, reload it in a standard viewer with custom shaders off, and check held-out views, backface culling, UVs, weights, and collisions. Compare standard material vs. optional stylized shading separately.
 
+Before expensive painting or dynamics on a full character, preview the assembled static mesh plus material groups and a short articulation sequence. Use a shared head/neck/body rest assembly and separate the intended semantic parts for editing.
+
 ## Targeted briefs
+
+### Component appearance revision
+
+> With [accepted mesh and design], identify the target faces, material and UV space. Show the original unlit color, clay/edge guide and design crop at the same camera. Propose a bounded, aligned local color or surface edit; transfer approved visible pixels using registered depth and facing, protect original pixels outside the selected mask, and inspect UV density, coverage, seam endpoints and saved texture binding. Compare neutral clay, unlit base color and simple toon in the same views. For animation, test the correction on the posed surface, not just a camera orbit.
 
 ### Study a process clip
 
@@ -40,7 +46,7 @@ Reusable briefs for delegating specific stages to an AI agent or image generator
 
 ### Body, garments, and props
 
-> Block trunk, limbs, hands, and feet with clean joint support loops; test key bends (elbow, knee, shoulder, finger curl/fist) before garment layering. Build garments over the accepted body with hem/cuff thickness and check clearances in raised-arm and crouch poses. For mechanical props, verify wall thickness, pivot alignment, and swept clearance across the full motion range.
+> Block trunk, limbs, hands, and feet with clean joint support loops and continuous shared neck/body interfaces; test key bends (elbow, knee, shoulder, finger curl/fist) before detailed garment layering. Build garments over the accepted body with hem/cuff thickness and check clearances in raised-arm and crouch poses. For mechanical props, verify wall thickness, pivot alignment, and swept clearance across the full motion range.
 
 ### Object with a moving cover
 
