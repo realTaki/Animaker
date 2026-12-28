@@ -1,5 +1,7 @@
 # Q3/e5 — Multi-primitive compositional editable hair (crown-core separation + competing volumetric masses and tapered locks)
 
+**Current study: [experiment notebook](experiment.ipynb).** Open the notebook directly to inspect the executed 3D model-vs-generated hair renders, error diagnostics, and live `efb09d6` AI-sheet replay.
+
 **Status:** completed — across three known-geometry reference hair subsets (Lumine `hair_cap`, Lumine `full_hair`, and Ningguang `upper_hair`) under a matched `≤ 1,680 T` ceiling and shared Layer-1 shell grid, adding mask-only crown-top separation and a 3D-triangulated sculpted volumetric mass/bun primitive (`Arm 4`) resolves [Q3/e4](../e4/README.md)'s Ningguang Layer-2 regression and achieves the best `Val2 IoU`, `Held11 IoU`, `Held8 IoU`, and `3D Sym RMS/H` across all three hairstyles. Elevated frontal-view (`+25°`) hole filling remains an open single-layer limitation, and corrected same-sheet generated-AI holdout tests confirm that un-segmented full-head silhouettes still require hair-vs-face isolation before isolated hair gains translate end-to-end.
 
 ## 1. Scientific question & hypothesis
@@ -66,6 +68,21 @@ Frozen solver (`compositional_hair.py`, SHA256 `ee22a09eb81529191a4c90b787c163df
   2. **Elevated frontal `(0°, +25°)` view remains unfilled-hole limited** (`100.0%` on Lumine `hair_cap`, `72.7%` on Lumine `full_hair`, `96.2%` on Ningguang `upper_hair`), because from `+25°` above the brow, the single-layer back/crown shell projects directly behind the small upper opening.
   3. The arms share a `≤ 1,680 T` ceiling but differ in active controls (`14` to `85`) and runtime (`~17 s` to `~61 s` CPU). Named OBJ groups and inward/multi-hit proxies measure compositional representation, not physical head/cloth clearance or artist edit ergonomics.
 
+## 3.5. Visual 3D comparison & failure-mode diagnosis (Model Hair vs. Generated Hair)
+
+Quantitative IoU and 3D RMS/H tables alone hide concrete visual defects. Side-by-side 3D clay renders (ground-truth mesh in warm neutral clay, zero game textures; reconstructed arms color-coded by editable semantic primitive) and pixel-level error maps make both the gains and the remaining geometry flaws explicit:
+
+![Figure 1: Lumine 3D Hair Comparison — Ground Truth vs. Nested Arms](figures/lumine_hair_3d_comparison.png)
+
+![Figure 2: Ningguang High-Bun 3D Comparison — Ground Truth vs. Nested Arms](figures/ningguang_hair_3d_comparison.png)
+
+![Figure 3: Diagnostic Silhouette, Hole-Fill, Signed Depth Error, and Elevated Frontal Failure Mode](figures/error_and_hole_diagnostics.png)
+
+**Visual diagnosis exposed directly by 3D renders:**
+- **Floating / detached volumetric masses (`Arm 4`):** Because the `80 T` volumetric mass primitive currently lacks a surface-attachment constraint to the cranial shell or parent locks, greedy silhouette optimization occasionally places small detached terracotta ellipsoids near lower cheek/lock tips (visible on Lumine `hair_cap`, Lumine `full_hair`, and Ningguang's lower side curtains) rather than smoothly rooted hair volume.
+- **High-bun shape fidelity on Ningguang:** `Arm 4` accurately isolates the cranial dome (`z_crown_top = 1.7453 m` vs. GT `1.742 m`, dashed blue line) and recovers the upper bun mass where `Arm 3` failed with drooping locks, but a single ellipsoid knob still under-represents the wide bow-shaped chignon silhouette.
+- **Elevated frontal `(0°, +25°)` failure mode:** In the rightmost red-bordered column of Figure 3, looking downward at `+25°` projects the single-layer back/nape shell directly behind the small upper brow opening (`72.7%–100.0%` hole false-fill).
+
 ## 4. Corrected prospective generated-sheet comparison (`efb09d6` protocol)
 
 To avoid the camera-handoff and in-sample evaluation bugs audited in commit `efb09d6`, `run_ai_hair_demo.py` adopts the exact prospective same-sheet holdout protocol (`FIT_PANELS = [0, 1, 2, 4, 5, 7]`, `HELD_PANELS = [3, 6]` withheld from all geometry fits, reading actual `Q1/e4` `audit_status == "VALID"`, `estimated_yaw`, and `estimated_dx`, and scoring both common held gauges). Complete receipt: [`corrected-sheet-receipt.json`](corrected-sheet-receipt.json).
@@ -85,7 +102,9 @@ To avoid the camera-handoff and in-sample evaluation bugs audited in commit `efb
 - Under matched clean-view + `Q1/e4` camera estimates, `Arm 4` substantially outperforms `Arm 3` on `lumine_ai_head_hair` (`+0.02928` nominal, `+0.03103` estimated, turning the offset handoff from negative to positive: `0.81174 → 0.83049`) and edges `Arm 3` on `pilot_head_hair` estimated gauge (`0.84990` vs `0.84678`, `+0.03993` over raw nominal), while trailing `Arm 3` slightly on `manju_head_hair` (`0.84988` vs `0.85309`).
 - Consistent with `efb09d6`, dropping flagged panels on un-segmented full-head silhouettes reduces training view count (`6 → 4–5`) and leaves `clean` arms below 6-view `raw_nominal` on `manju` and `lumine_ai`. Because these sheets contain full head silhouettes (solid faces filling the interior window) without 3D ground truth, **2D hair-vs-face semantic segmentation** (tracked in [Issue #2](https://github.com/realTaki/Animaker/issues/2) Job 1) remains a prerequisite for testing open-front compositional hair directly on generated character sheets.
 
-![Figure 1: Q3/e5 Multi-Primitive Compositional Editable Hair Summary](q3_e5_summary.png)
+![Figure 4: Public AI Character Sheets vs. Arm 4 Reconstructed 3D Meshes](figures/public_ai_sheets_vs_3d.png)
+
+![Figure 5: Q3/e5 Quantitative Metrics Summary](q3_e5_summary.png)
 
 ## 5. Provenance, receipts & reproduction
 
@@ -95,5 +114,6 @@ To avoid the camera-handoff and in-sample evaluation bugs audited in commit `efb
 - Public CLI & unit tests (pure CPU, zero private assets):
   ```bash
   python3 -m unittest discover -s researches/Q3/e5 -p 'test_*.py' -v
+  jupyter execute --timeout=300 --output=experiment-replay researches/Q3/e5/experiment.ipynb
   python3 researches/Q3/e5/run_ai_hair_demo.py --output-dir /tmp/q3-e5-replay
   ```
