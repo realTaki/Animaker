@@ -7420,8 +7420,9 @@
         "evidence": "researches/Q9/e3/experiment.ipynb"
       },
       "Q9/e5": {
-        "status": "evidence_ready",
-        "scope": "Actual legacy and supported Blender roundtrip; owner archive pending"
+        "status": "completed_negative",
+        "scope": "Actual legacy and modern rig/export roundtrip both reject; anatomical Head scale lost; 30/34 no rest map; complete channel/resource fidelity negative; native editing separate.",
+        "evidence": "researches/Q9/e5/experiment.ipynb"
       }
     },
     "note": "Original source audit, statuses and provenance retained above. Current execution states are authoritative in the experiment index; this overlay records registration-time state.",
@@ -7450,6 +7451,21 @@
         "status": "measured_mixed",
         "scope": "actual triangle budget and native shape/motion; other workflow metrics need separate tests",
         "evidence": "Q4/e5"
+      },
+      "Q06": {
+        "status": "measured_negative",
+        "scope": "tested actual glTF export/reimport route, both versions; presence versus native fidelity",
+        "evidence": "Q9/e5"
+      },
+      "D01": {
+        "status": "measured_limited",
+        "scope": "native rig actual export trajectory negative, not a general rig construction comparison",
+        "evidence": "Q9/e5"
+      },
+      "D11": {
+        "status": "measured_limited",
+        "scope": "actual native trajectory lost correspondence and binding fidelity across exporter; separate animation quality remains open",
+        "evidence": "Q9/e5"
       }
     }
   }

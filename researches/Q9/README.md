@@ -11,7 +11,7 @@
 - [e3](e3/experiment.ipynb): actual two-border broad cloth panels (negative in both Pilot and Willow; held contour misses, large strict self crossings; source/geometry replay exact).
 - [e4 — Native CPU camera verification with Three-Live](e4/experiment.ipynb): actual eight-view fixed silhouettes pass (IoU at least .99765; P95 boundary 1 px); one persistent local MCP process takes 0.646 s for the eight exact masks versus 12.424 s using cold calls. Original color/clay parity and native rig validation miss their gates. Use the optional headless route for repeated static projection evidence, alongside ordinary material/motion and strict physical geometry checks.
 
-- [e5](e5/README.md): rig/weight stress and animation export/reimport (evidence ready).
+- [e5](e5/experiment.ipynb): actual rig roundtrip rejected both Blender 4.3.2 (compatibility export) and 5.2.6 LTS (pristine export). Actual Head scale 1.12→1.00, 30/34 zero rest mappings, mapped Walk max 19.386 mm; resource/presence checks alone insufficient.
 - [e6](e6/README.md): actual body-to-garment morph follow (planned).
 - [e7](e7/README.md): shared atlas, high-to-low normal and color transfer (planned).
 - [e8](e8/experiment.ipynb): six actual native edits across 12 reopened scenes exactly match; original SIGINT lifecycle misses the latency gate (17.62 s), separately locked terminate/wait repeat 2.745 s vs repeated CLI 10.379 s, batch 2.014 s. Warm edit 12.52 ms.

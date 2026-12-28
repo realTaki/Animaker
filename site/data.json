@@ -1641,12 +1641,12 @@
             "en": "Native rig roundtrip",
             "zh": "原生骨骼动画往返"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Actual evidence ready; notebook acceptance pending.",
-            "zh": "实际证据已就绪，待复核并归档。"
+            "en": "Blender 4.3.2 and 5.2.6 exports both lose Head scale and mapped rig fidelity.",
+            "zh": "Blender 4.3.2 与 5.2.6 导出均丢失头部缩放，骨骼保真未通过。"
           },
-          "link": "researches/Q9/e5/README.md"
+          "link": "researches/Q9/e5/experiment.ipynb"
         },
         {
           "id": "e6",
@@ -2119,6 +2119,18 @@
       "caption": {
         "en": "Actual source, QEM, semantic and protected hybrid meshes at matched triangle budget.",
         "zh": "实际源模型、QEM、语义与混合网格，同样三角面数。"
+      }
+    },
+    {
+      "id": "q9-rig-roundtrip",
+      "qid": "Q9/e5",
+      "title": {
+        "en": "Native rig roundtrip: both versions",
+        "zh": "原生骨骼导出重载：两版对照"
+      },
+      "caption": {
+        "en": "Actual CPU indexed geometry and embedded albedo: Pilot native, legacy and modern exports, same pose and camera.",
+        "zh": "真实 CPU 索引几何与内嵌颜色：Pilot 原生、旧版与新版导出，同姿态同机位。"
       }
     }
   ],
