@@ -1,0 +1,38 @@
+actual held audit 0 / 74 {'T': 300, 'A': 300, 'B': 300, 'C': 300} s 6.2
+actual held audit 5 / 74 {'T': 289, 'A': 300, 'B': 300, 'C': 281} s 32.1
+actual held audit 10 / 74 {'T': 1092, 'A': 300, 'B': 300, 'C': 1092} s 57.9
+actual held audit 15 / 74 {'T': 299, 'A': 300, 'B': 300, 'C': 290} s 82.6
+actual held audit 20 / 74 {'T': 300, 'A': 300, 'B': 300, 'C': 300} s 113.7
+actual held audit 25 / 74 {'T': 298, 'A': 300, 'B': 300, 'C': 300} s 138.2
+actual held audit 30 / 74 {'T': 316, 'A': 300, 'B': 300, 'C': 300} s 165.3
+actual held audit 35 / 74 {'T': 300, 'A': 300, 'B': 300, 'C': 300} s 191.9
+actual held audit 40 / 74 {'T': 299, 'A': 300, 'B': 300, 'C': 278} s 219.8
+actual held audit 45 / 74 {'T': 1074, 'A': 300, 'B': 300, 'C': 300} s 246.3
+actual held audit 50 / 74 {'T': 310, 'A': 300, 'B': 300, 'C': 322} s 275.3
+actual held audit 55 / 74 {'T': 300, 'A': 300, 'B': 300, 'C': 300} s 298.2
+actual held audit 60 / 74 {'T': 314, 'A': 300, 'B': 300, 'C': 300} s 320.4
+actual held audit 65 / 74 {'T': 300, 'A': 300, 'B': 300, 'C': 300} s 344.9
+actual held audit 70 / 74 {'T': 300, 'A': 300, 'B': 300, 'C': 300} s 365.2
+Traceback (most recent call last):
+  File "<experiment>/evaluate.py", line 110, in <module>
+    if __name__=='__main__':main()
+                            ^^^^^^
+  File "<experiment>/evaluate.py", line 109, in main
+    (a.out/'result.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n');print(json.dumps({k:result[k]for k in ['metrics','gates','verdict','seconds']},indent=2),flush=True)
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-stdlib>/json/__init__.py", line 238, in dumps
+    **kw).encode(obj)
+          ^^^^^^^^^^^
+  File "<python-stdlib>/json/encoder.py", line 202, in encode
+    chunks = list(chunks)
+             ^^^^^^^^^^^^
+  File "<python-stdlib>/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "<python-stdlib>/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "<python-stdlib>/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "<python-stdlib>/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable
