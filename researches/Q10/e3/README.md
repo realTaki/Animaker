@@ -1,5 +1,7 @@
 # Q10/e3 — Ink outlines from an enlarged shell on a whole character head
 
+[Read the executed experiment notebook](experiment.ipynb).
+
 **Status:** completed on two heads. The claim **fails as registered**: `outlineShell` closes every torn corner, but the line on a whole head still breaks, for another reason.
 
 **Claim to test.** [`outlineShell`](../../../base/drawing/outline-shell.mjs) gives a closed ink line even at hard edges and colour seams. So far the zero gap is measured on small sample shapes with split corners.
@@ -39,7 +41,7 @@ Sixteen directions, line asked to be 2 pixels wide, all shells read back from th
 - **Image space (arm 4)** has no gaps by construction, since the true outline is read from the same depth picture. It pays with false ink: 5 to 11% of all its ink on large heads, including 49 pixels per picture around Manju's eyes.
 - **Cost:** 129,300 extra triangles on Willow and 87,092 on Manju, about the same again as the parts they surround. Drawing took 1.6 to 1.7 times as long in our CPU rasterizer; no graphics card was measured.
 
-**Practical rule.** Use `outlineShell` instead of pushing along normals: it is never worse and removes real tears. Do not expect it to separate parts that touch. Where cheek meets ear or a lock meets the scalp, draw the line by hand (as both characters already do) or add image-space ink there only.
+**Practical rule.** Prefer a shared-corner shell where split normals cause a visible tear. Measure screen width, neighboring-part occlusion, false ink and added triangles; the two actual heads show small remaining contact gaps and occasional false-ink increases. At cheek/ear or hair/scalp contact, supplement the shell with an authored semantic line or a selective image-space pass, then inspect the optical details.
 
 **Limits.** Two characters by the same workflow, both with few split corners; a hard-edged or heavily seamed model would show more of the benefit. Manju's file has no skeleton, so only Willow's head was turned. After the first run we added the measure "covered by a neighbour" and corrected the width measure, which had counted notches in the contour as zero width. No rule or threshold changed, and the counts of breaks and false ink stayed the same.
 
