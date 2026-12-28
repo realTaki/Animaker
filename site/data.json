@@ -38,16 +38,16 @@
       "zh": "查看建模任务"
     },
     "heroCaption": {
-      "en": "Latest complete exports · 35°",
-      "zh": "最近完整导出 · 35°"
+      "en": "Current best studies · 35°",
+      "zh": "当前最佳研究版本 · 35°"
     },
     "studioTitle": {
       "en": "Modeling tasks",
       "zh": "建模任务"
     },
     "studioIntro": {
-      "en": "Latest work first; switch to the complete export anytime.",
-      "zh": "先看最新进展，随时切换完整导出。"
+      "en": "Three interactive models. Rotate, zoom and inspect the full character.",
+      "zh": "三个可交互的完整角色模型，可自由旋转、缩放查看。"
     },
     "view35": {
       "en": "35°",
@@ -70,8 +70,8 @@
       "zh": "参考 · 正面"
     },
     "roleOpen": {
-      "en": "Task",
-      "zh": "任务"
+      "en": "Task & studies",
+      "zh": "任务与研究"
     },
     "roleStatus": {
       "en": "Art review open",
@@ -308,6 +308,54 @@
     "experimentFigures": {
       "en": "Experiment figures",
       "zh": "实验图像"
+    },
+    "selectedRecord": {
+      "en": "Record",
+      "zh": "记录"
+    },
+    "openModel": {
+      "en": "View in 3D",
+      "zh": "查看 3D"
+    },
+    "loadingModel": {
+      "en": "Loading model…",
+      "zh": "正在加载模型…"
+    },
+    "viewerHint": {
+      "en": "Drag to rotate · pinch or scroll to zoom",
+      "zh": "拖动旋转 · 双指或滚轮缩放"
+    },
+    "viewerError": {
+      "en": "Live viewer unavailable. Try again.",
+      "zh": "实时预览不可用，点击重试。"
+    },
+    "retryModel": {
+      "en": "Retry",
+      "zh": "重试"
+    },
+    "zoomIn": {
+      "en": "Zoom in",
+      "zh": "放大"
+    },
+    "zoomOut": {
+      "en": "Zoom out",
+      "zh": "缩小"
+    },
+    "resetView": {
+      "en": "Reset view",
+      "zh": "重置视角"
+    },
+    "referenceLabel": {
+      "en": "Reference",
+      "zh": "参考图"
+    },
+    "modelViewLabel": {
+      "en": "Interactive full model",
+      "zh": "可交互完整模型"
+    },
+    "viewerKeyboard": {
+      "en": "Arrow keys rotate; plus/minus zoom; Home resets",
+      "zh": "方向键旋转、加减键缩放、Home 重置"
     }
   },
   "roles": [
@@ -608,7 +656,29 @@
             }
           ]
         }
-      ]
+      ],
+      "featured": {
+        "from": "complete",
+        "revision": "R212 / R216",
+        "statusLabel": {
+          "en": "WIP",
+          "zh": "未验收"
+        },
+        "reference": "assets/pilot-fresh-rebuild-0-source.webp",
+        "preview": "assets/pilot-featured-full.webp",
+        "hero": "assets/pilot-render-35.webp",
+        "modelSource": "tasks/pilot/exports/presentation-r212-r216.glb",
+        "publicModel": "models/pilot.glb",
+        "sourceModelSHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+        "bytes": 23118640,
+        "native": {
+          "triangles": 311272,
+          "parts": 34,
+          "skinJoints": 158,
+          "clips": 29
+        },
+        "recordPath": "tasks/pilot/migration-receipt.json"
+      }
     },
     {
       "id": "manju",
@@ -1251,7 +1321,29 @@
             }
           ]
         }
-      ]
+      ],
+      "featured": {
+        "from": "fresh-rebuild",
+        "revision": "43,002T",
+        "statusLabel": {
+          "en": "WIP",
+          "zh": "未验收"
+        },
+        "reference": "assets/manju-fresh-rebuild-0-source.webp",
+        "preview": "assets/manju-fresh-rebuild-0-model.webp",
+        "hero": "assets/manju-featured-35.webp",
+        "modelSource": "tasks/manju/studies/skills-rebuild-20261228/manju-rebuild.glb",
+        "publicModel": "models/manju.glb",
+        "sourceModelSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+        "bytes": 2202444,
+        "native": {
+          "triangles": 43002,
+          "parts": 85,
+          "skinJoints": 18,
+          "clips": 3
+        },
+        "recordPath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb"
+      }
     },
     {
       "id": "willow",
@@ -1672,7 +1764,29 @@
             }
           ]
         }
-      ]
+      ],
+      "featured": {
+        "from": "fresh-rebuild",
+        "revision": "43,754T",
+        "statusLabel": {
+          "en": "WIP",
+          "zh": "未验收"
+        },
+        "reference": "assets/willow-fresh-rebuild-0-source.webp",
+        "preview": "assets/willow-fresh-rebuild-0-model.webp",
+        "hero": "assets/willow-featured-35.webp",
+        "modelSource": "tasks/willow/studies/skills-rebuild-20261228/output/willow-rebuilt.glb",
+        "publicModel": "models/willow.glb",
+        "sourceModelSHA256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
+        "bytes": 2295508,
+        "native": {
+          "triangles": 43754,
+          "parts": 99,
+          "skinJoints": 19,
+          "clips": 1
+        },
+        "recordPath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb"
+      }
     }
   ],
   "metrics": [

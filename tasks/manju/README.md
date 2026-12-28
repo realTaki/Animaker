@@ -35,3 +35,5 @@ The [same-source face and neck follow-ups](studies/marker-head-joined/experiment
 
 
 - [Independent full-character practice rebuild · Dec 28 WIP](studies/skills-rebuild-20261228/experiment.ipynb): actual source-grounded new editable GLB, recorded build/review time and physical/matched-view evidence. Rejected for production/art; current role default is unchanged.
+
+- [Whole-turn head registration and coarse study](../../researches/Q7/e3/experiment.ipynb): the former head preview remains an archived research record; the home presentation selects the most representative available assembled role.

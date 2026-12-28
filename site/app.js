@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id);
 const elt=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e};
 const repo='https://github.com/realTaki/animake/blob/main/';
-let data,lang='en',filter='all';const roleViews=new Map(),roleModes=new Map(),openExperimentDetails=new Set();let currentFigure=null;
+let data,lang='en',filter='all';const roleCards=new Map(),openExperimentDetails=new Set();let currentFigure=null;
 try{if(localStorage.getItem('animaker-language')==='zh')lang='zh'}catch{}
 const translate=value=>typeof value==='string'?value:value?.[lang]??value?.en??'';
 const t=key=>translate(data.ui[key]);
@@ -14,67 +14,57 @@ function renderHero(){
  const c=$('hero-portraits');c.replaceChildren();
  for(const r of data.roles){
   const a=elt('a','portrait');a.href='#role-'+r.id;a.setAttribute('aria-label',r.name+' · '+t('heroVisualLabel'));
-  a.append(img('assets/'+r.id+'-render-35.webp',r.name+' — '+t('imageAlt35'),false));
-  const cap=elt('span','portrait-caption glass',r.name);a.append(cap);c.append(a)
+  a.append(img(r.featured.hero,r.name+' — '+t('imageAlt35'),false));
+  a.append(elt('span','portrait-caption glass',r.name));c.append(a)
  }
 }
-function roleStates(r){
- const complete={
-  id:'complete',label:data.ui.completeExport,revision:r.shortRevision,dateUTC:r.snapshot.captureUTC,
-  statusLabel:data.ui.completeStatus,note:data.ui.completeNote,detail:r.notes,
-  evidencePath:r.snapshot.sourceReceipt,evidenceLabel:data.ui.sourceReceipt,
-  provenance:{glbSHA256:r.snapshot.glbSHA256,bytes:r.snapshot.bytes},
-  views:[0,35].map(a=>({id:String(a),label:data.ui[a===0?'view0':'view35'],reference:'assets/'+r.id+'-reference.webp',render:'assets/'+r.id+'-render-'+a+'.webp',
-   referenceLabel:data.ui.fixedReferenceLabel,renderLabel:{en:'Model · '+a+'°',zh:'模型 · '+a+'°'}}))
- };
- return [...(r.researchStates??[]),complete]
+function updateRoleText(entry){
+ const {r,status,launch,refButton,referenceLabel,hint,zoomIn,zoomOut,reset,viewer,host,record,task}=entry;
+ status.textContent=translate(r.featured.statusLabel);
+ launch.textContent=t(entry.state==='loading'?'loadingModel':entry.state==='error'?'retryModel':'openModel');
+ launch.disabled=entry.state==='loading';launch.setAttribute('aria-busy',String(entry.state==='loading'));
+ referenceLabel.textContent=t('referenceLabel');refButton.setAttribute('aria-label',r.name+' · '+t('referenceLabel'));
+ hint.textContent=entry.state==='error'?t('viewerError'):t('viewerHint');
+ zoomIn.setAttribute('aria-label',t('zoomIn'));zoomIn.title=t('zoomIn');
+ zoomOut.setAttribute('aria-label',t('zoomOut'));zoomOut.title=t('zoomOut');
+ reset.textContent=t('resetView');reset.setAttribute('aria-label',t('resetView'));
+ host.setAttribute('aria-label',r.name+' · '+t('modelViewLabel'));
+ if(viewer)viewer.canvas.setAttribute('aria-label',r.name+' · '+t('modelViewLabel')+' · '+t('viewerKeyboard'));
+ record.firstChild.textContent=t('selectedRecord');task.firstChild.textContent=t('roleOpen');
 }
-function shortDate(iso){
- const d=new Date(iso);if(!Number.isFinite(d.valueOf()))return '';
- return new Intl.DateTimeFormat(lang==='zh'?'zh-CN':'en-GB',{month:'short',day:'numeric',timeZone:'UTC'}).format(d)
+function makeRoleCard(r){
+ const f=r.featured,card=elt('article','role-card');card.id='role-'+r.id;card.dataset.featured=f.from;
+ const top=elt('div','role-head'),h=elt('h3','',r.name),status=elt('span','badge active');
+ h.prepend(elt('span','dot-role '+r.theme));top.append(h,status);card.append(top);
+ const viewport=elt('div','role-live'),host=elt('div','viewer-stage');host.dataset.state='preview';
+ const preview=img(f.preview,r.name+' — '+t('modelViewLabel'));preview.className='viewer-preview';
+ const launch=elt('button','viewer-launch glass');launch.type='button';host.append(preview,launch);viewport.append(host);
+ const toolbar=elt('div','viewer-toolbar'),refButton=elt('button','viewer-reference');refButton.type='button';
+ refButton.append(img(f.reference,r.name+' — '+t('imageAltRef')));const referenceLabel=elt('span','');refButton.append(referenceLabel);
+ refButton.addEventListener('click',()=>showFigure({id:f.reference.replace(/^assets\//,'').replace(/\.webp$/,''),qid:r.name,title:data.ui.referenceLabel,caption:data.ui.fixedReferenceLabel}));
+ const panel=elt('div','viewer-panel'),hint=elt('p','viewer-hint'),buttons=elt('div','viewer-buttons');buttons.hidden=true;
+ const zoomOut=elt('button','viewer-control','−'),zoomIn=elt('button','viewer-control','+'),reset=elt('button','viewer-control');
+ for(const b of [zoomOut,zoomIn,reset]){b.type='button';buttons.append(b)}
+ panel.append(hint,buttons);toolbar.append(refButton,panel);viewport.append(toolbar);card.append(viewport);
+ const body=elt('div','role-copy'),footer=elt('div','role-footer'),links=elt('div','featured-links'),record=link(f.recordPath,t('selectedRecord')),task=link(r.links,t('roleOpen'));
+ links.append(record,task);footer.append(elt('span','featured-revision',f.revision),links);body.append(footer);card.append(body);
+ const entry={r,card,status,launch,refButton,referenceLabel,hint,zoomIn,zoomOut,reset,host,record,task,viewer:null,state:'preview'};
+ launch.addEventListener('click',async()=>{
+  if(entry.state==='loading'||entry.viewer)return;entry.state='loading';host.dataset.state='loading';updateRoleText(entry);
+  try{
+   const {createRoleViewer}=await import('./viewer.js');entry.viewer=await createRoleViewer(host,f);
+   entry.state='ready';host.dataset.state='ready';preview.hidden=true;launch.hidden=true;buttons.hidden=false;updateRoleText(entry);entry.viewer.canvas.focus({preventScroll:true});
+  }catch(error){entry.state='error';host.dataset.state='error';host.dataset.failure=String(error.message??error);updateRoleText(entry);}
+ });
+ zoomIn.addEventListener('click',()=>entry.viewer?.zoomIn());zoomOut.addEventListener('click',()=>entry.viewer?.zoomOut());reset.addEventListener('click',()=>entry.viewer?.reset());
+ return entry;
 }
 function renderRoles(){
- const c=$('roles');c.replaceChildren();
+ const c=$('roles');
  for(const r of data.roles){
-  const states=roleStates(r),state=states.find(s=>s.id===roleModes.get(r.id))??states[0];
-  const key=r.id+':'+state.id,current=state.views.find(v=>v.id===roleViews.get(key))??state.views[0];
-  const card=elt('article','role-card');card.id='role-'+r.id;card.dataset.stage=state.id;
-  const top=elt('div','role-head'),h=elt('h3','',r.name);
-  h.prepend(elt('span','dot-role '+r.theme));top.append(h,elt('span','badge '+(state.status==='negative'?'negative':state.id==='complete'?'mixed':'active'),translate(state.statusLabel)));card.append(top);
-  const modes=elt('div','role-mode'),buttons=elt('div','mode-toggle');buttons.setAttribute('role','group');buttons.setAttribute('aria-label',r.name+' · '+t('roleVersion'));
-  for(const mode of states){
-   const b=elt('button','',translate(mode.label));b.type='button';b.dataset.mode=mode.id;b.setAttribute('aria-pressed',String(mode.id===state.id));
-   b.addEventListener('click',()=>{roleModes.set(r.id,mode.id);renderRoles();document.querySelector('#role-'+r.id+' [data-mode="'+mode.id+'"]')?.focus({preventScroll:true})});buttons.append(b)
-  }
-  modes.append(buttons);card.append(modes);
-  const images=elt('div','role-images'+(state.id==='complete'?'':' study-images'));
-  const ref=elt('div'),refPic=elt('div','role-picture'),reference=img(current.reference,r.name+' — '+translate(current.referenceLabel));
-  const refLabel=elt('p','picture-label',translate(current.referenceLabel));refPic.append(reference);ref.append(refPic,refLabel);
-  const model=elt('div'),modelPic=elt('div','role-picture'),actual=img(current.render,r.name+' — '+translate(current.renderLabel));
-  const modelLabel=elt('p','picture-label',translate(current.renderLabel));modelPic.append(actual);model.append(modelPic,modelLabel);
-  images.append(ref,model);card.append(images);
-  const controls=elt('div','role-controls'),toggle=elt('div','toggle');
-  toggle.setAttribute('role','group');toggle.setAttribute('aria-label',r.name+' · '+t(state.id==='complete'?'roleComparison':'pairedComparison'));
-  for(const view of state.views){
-   const b=elt('button','',translate(view.label));b.type='button';b.dataset.view=view.id;b.setAttribute('aria-pressed',String(view.id===current.id));
-   b.addEventListener('click',()=>{
-    roleViews.set(key,view.id);
-    reference.src=view.reference;reference.alt=r.name+' — '+translate(view.referenceLabel);refLabel.textContent=translate(view.referenceLabel);
-    actual.src=view.render;actual.alt=r.name+' — '+translate(view.renderLabel);modelLabel.textContent=translate(view.renderLabel);
-    [...toggle.children].forEach(v=>v.setAttribute('aria-pressed',String(v.dataset.view===view.id)))
-   });toggle.append(b)
-  }
-  controls.append(toggle);card.append(controls);
-  const body=elt('div','role-copy'),footer=elt('div','role-footer');
-  body.append(elt('p','role-stage-note',translate(state.note)));
-  const snapshot=elt('details','snapshot'),closed=elt('summary','snapshot-label',state.revision+' · '+shortDate(state.dateUTC));
-  closed.setAttribute('aria-label',t('snapshotOpen')+' · '+r.name);snapshot.append(closed);
-  const provenance=elt('div','snapshot-body');provenance.append(elt('p','',translate(state.detail)));
-  const hash=state.provenance?.glbSHA256??state.provenance?.notebookSHA256;
-  if(hash){const p=elt('p','snapshot-hash',hash.slice(0,12)+'…');p.title=hash;provenance.append(p)}
-  if(state.provenance?.headGLBSHA256){const p=elt('p','snapshot-hash',t('attachedHead')+' · '+state.provenance.headGLBSHA256.slice(0,12)+'…');p.title=state.provenance.headGLBSHA256;provenance.append(p)}
-  if(state.evidencePath)provenance.append(link(state.evidencePath,translate(state.evidenceLabel)));
-  snapshot.append(provenance);footer.append(snapshot,link(r.links,t('roleOpen')));body.append(footer);card.append(body);c.append(card)
+  let entry=roleCards.get(r.id);
+  if(!entry){entry=makeRoleCard(r);roleCards.set(r.id,entry);c.append(entry.card)}
+  updateRoleText(entry);
  }
 }
 function renderMetrics(){
