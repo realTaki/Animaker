@@ -1,0 +1,668 @@
+{
+  "experiment": "Q9/e5 \u2014 actual native Pilot animation export / re-import",
+  "verdict": "REJECT",
+  "runtime": {
+    "blender": "4.3.2",
+    "upstream": "EL4CTEO/blender-skills d26a1324ab74b5e1b952b1f7d5e776231d3aae8e (MIT)",
+    "three_revision": "179",
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "pillow": "13.0.0"
+  },
+  "source_sha256": "e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775",
+  "A_sha256": "30beed07708a2f271dc02bf69ab32097ef05043a8b246bb843a8887b5f033e48",
+  "B_sha256": "abe45bf1baf7bf7a3c04ce530827ab256dfa815988d132c33d72449512b52e29",
+  "source_protocol_sha256": "2cc01a42b1a9e2fb6c9d363bf5b7663bba501ac1e4ee6e0084f6cb7e6f295d9b",
+  "original_import_failure": "Blender 4.3.2 custom SCALAR/VEC4 attribute list vs unordered set traversal; hash iteration dependent. Actual successful import process did not record set order, but real original first failure and successful retry. Later independent checker verified compatible set order. PYTHONHASHSEED alone is not guaranteed in isolated embedded Python.",
+  "pristine_export_error": "'Action' object has no attribute 'slots'",
+  "compat_option": "export_anim_single_armature=false",
+  "compat_export_seconds": 189.57471006701235,
+  "A_bytes": 23108320,
+  "B_bytes": 19626516,
+  "A_counts": {
+    "nodes": 197,
+    "mesh_nodes": 34,
+    "meshes": 34,
+    "skins": 7,
+    "materials": 20,
+    "images": 4,
+    "textures": 4,
+    "animations": 30,
+    "triangles": 311272
+  },
+  "B_counts": {
+    "nodes": 198,
+    "mesh_nodes": 34,
+    "meshes": 34,
+    "skins": 1,
+    "materials": 17,
+    "images": 4,
+    "textures": 4,
+    "animations": 30,
+    "triangles": 311272
+  },
+  "A_vertices": 179170,
+  "B_vertices": 181482,
+  "A_mapped_within_0p1mm": 118880,
+  "B_mapped_within_0p1mm": 121099,
+  "zero_neutral_correspondence_mesh_names": [
+    "Neutral_nose_ink",
+    "Neutral_brow_1",
+    "Neutral_brow_2",
+    "Upper_eyelid_skin",
+    "Lower_eyelid_skin",
+    "Sclera_and_fixed_iris",
+    "Globe_rear",
+    "Scleral_rim_wall",
+    "Scleral_rim_wall_1",
+    "Lower_waterline",
+    "Tapered_lower_lash",
+    "Tapered_lower_lash_1",
+    "Tapered_lower_lash_2",
+    "Physical_tapered_upper_lash",
+    "Fine_raised_lid_crease",
+    "Upper_eyelid_skin_1",
+    "Lower_eyelid_skin_1",
+    "Sclera_and_fixed_iris_1",
+    "Globe_rear_1",
+    "Scleral_rim_wall_2",
+    "Scleral_rim_wall_3",
+    "Lower_waterline_1",
+    "Tapered_lower_lash_3",
+    "Tapered_lower_lash_4",
+    "Tapered_lower_lash_5",
+    "Physical_tapered_upper_lash_1",
+    "Fine_raised_lid_crease_1",
+    "Hair",
+    "Temporal_roots",
+    "Face"
+  ],
+  "clip_name_count_same": true,
+  "exact_channel_binding_sets_count": 0,
+  "maximum_duration_delta_seconds": 0.041666388511657715,
+  "clip_binding_diagnostics": {
+    "Idle_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": 0.0
+    },
+    "Stroll_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.03166663646697998
+    },
+    "Walk_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.013333320617675781
+    },
+    "Trot_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.031666696071624756
+    },
+    "Jog_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.013333320617675781
+    },
+    "Run_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.004999995231628418
+    },
+    "Sprint_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.0016666650772094727
+    },
+    "Lean_None": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": 0.0
+    },
+    "Lean_Ahead": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": 0.0
+    },
+    "Lean_Back": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": 0.0
+    },
+    "Bank_None": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": 0.0
+    },
+    "Bank_Left": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": 0.0
+    },
+    "Bank_Right": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": 0.0
+    },
+    "Drift": {
+      "A_channels": 5,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 469,
+      "duration_delta_seconds": -0.03333282470703125
+    },
+    "Jump_Start": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.041666388511657715
+    },
+    "Jump_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": 0.0
+    },
+    "Jump_Land": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.01666700839996338
+    },
+    "Dash": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.033333420753479004
+    },
+    "Shot": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.02499997615814209
+    },
+    "Shot_Next": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.02499997615814209
+    },
+    "Run_Next": {
+      "A_channels": 43,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 431,
+      "duration_delta_seconds": -0.02499997615814209
+    },
+    "Run_Shot": {
+      "A_channels": 43,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 431,
+      "duration_delta_seconds": -0.02499997615814209
+    },
+    "Guard": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.016666650772094727
+    },
+    "Run_Guard": {
+      "A_channels": 43,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 431,
+      "duration_delta_seconds": -0.033333420753479004
+    },
+    "Helm_Loop": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": 0.0
+    },
+    "Helm_Left": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": 0.0
+    },
+    "Helm_Right": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": 0.0
+    },
+    "Idle_Glove": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.016666650772094727
+    },
+    "Idle_Look": {
+      "A_channels": 53,
+      "B_channels": 474,
+      "missing_source_bindings": [],
+      "added_count": 421,
+      "duration_delta_seconds": -0.008333206176757812
+    },
+    "Q9e5_BlinkJaw": {
+      "A_channels": 15,
+      "B_channels": 15,
+      "missing_source_bindings": [
+        "Face:weights"
+      ],
+      "added_count": 1,
+      "duration_delta_seconds": 0.0
+    }
+  },
+  "clip_pose_diagnostics": {
+    "Idle_Look": {
+      "source_seconds": 3.799999952316284,
+      "export_seconds": 3.7916667461395264,
+      "max_tracked_mm": 1.638253193647177,
+      "max_part_rms_mm": 0.1780621415101969,
+      "postfreeze_nearest_max_mm": 48.6584126732529
+    },
+    "Walk_Loop": {
+      "source_seconds": 0.9300000071525574,
+      "export_seconds": 0.9166666865348816,
+      "max_tracked_mm": 19.38608626255649,
+      "max_part_rms_mm": 13.290917885657867,
+      "postfreeze_nearest_max_mm": 49.09290062891077
+    },
+    "Jump_Land": {
+      "source_seconds": 1.2666670083999634,
+      "export_seconds": 1.25,
+      "max_tracked_mm": 1.8906175234203575,
+      "max_part_rms_mm": 0.5187815135759333,
+      "postfreeze_nearest_max_mm": 48.84555790163361
+    },
+    "Q9e5_BlinkJaw": {
+      "source_seconds": 1.0,
+      "export_seconds": 1.0,
+      "max_tracked_mm": 0.099843139954396,
+      "max_part_rms_mm": 0.0050871101914813435,
+      "postfreeze_nearest_max_mm": 48.61088496588923
+    }
+  },
+  "neutral_rest_surface_diagnostic": {
+    "seconds": 0,
+    "parts": {
+      "Neutral_nose_ink": {
+        "point_count": 270,
+        "max_mm": 14.202185010081237,
+        "rms_mm": 12.584493955152295
+      },
+      "Neutral_brow_1": {
+        "point_count": 270,
+        "max_mm": 15.721688560842793,
+        "rms_mm": 14.582262536227747
+      },
+      "Neutral_brow_2": {
+        "point_count": 270,
+        "max_mm": 15.628409293151739,
+        "rms_mm": 14.571280506095267
+      },
+      "Upper_eyelid_skin": {
+        "point_count": 1274,
+        "max_mm": 14.394305477695243,
+        "rms_mm": 12.720473221807616
+      },
+      "Lower_eyelid_skin": {
+        "point_count": 1274,
+        "max_mm": 13.926486892636628,
+        "rms_mm": 11.635397764305777
+      },
+      "Sclera_and_fixed_iris": {
+        "point_count": 2690,
+        "max_mm": 14.314728525683197,
+        "rms_mm": 9.904592963964546
+      },
+      "Globe_rear": {
+        "point_count": 2690,
+        "max_mm": 14.278386832830039,
+        "rms_mm": 8.680914162409085
+      },
+      "Scleral_rim_wall": {
+        "point_count": 321,
+        "max_mm": 13.90073789932728,
+        "rms_mm": 10.998617398487196
+      },
+      "Scleral_rim_wall_1": {
+        "point_count": 313,
+        "max_mm": 14.314728525683197,
+        "rms_mm": 12.825356967417024
+      },
+      "Lower_waterline": {
+        "point_count": 448,
+        "max_mm": 13.97131574460155,
+        "rms_mm": 11.600306723617619
+      },
+      "Tapered_lower_lash": {
+        "point_count": 48,
+        "max_mm": 12.497138765584928,
+        "rms_mm": 11.896721065002898
+      },
+      "Tapered_lower_lash_1": {
+        "point_count": 48,
+        "max_mm": 12.666241267525175,
+        "rms_mm": 12.012189305712768
+      },
+      "Tapered_lower_lash_2": {
+        "point_count": 48,
+        "max_mm": 12.98153333957618,
+        "rms_mm": 12.508474466030457
+      },
+      "Physical_tapered_upper_lash": {
+        "point_count": 916,
+        "max_mm": 14.599426049056436,
+        "rms_mm": 11.426779279238712
+      },
+      "Fine_raised_lid_crease": {
+        "point_count": 294,
+        "max_mm": 15.077306533784075,
+        "rms_mm": 14.268319906788548
+      },
+      "Upper_eyelid_skin_1": {
+        "point_count": 1274,
+        "max_mm": 14.394305205112794,
+        "rms_mm": 12.720470609083902
+      },
+      "Lower_eyelid_skin_1": {
+        "point_count": 1274,
+        "max_mm": 13.926486511560809,
+        "rms_mm": 11.635397367741248
+      },
+      "Sclera_and_fixed_iris_1": {
+        "point_count": 2690,
+        "max_mm": 14.314728254448688,
+        "rms_mm": 9.904590650443236
+      },
+      "Globe_rear_1": {
+        "point_count": 2690,
+        "max_mm": 14.278386553338832,
+        "rms_mm": 8.680913139301419
+      },
+      "Scleral_rim_wall_2": {
+        "point_count": 321,
+        "max_mm": 13.900737519518923,
+        "rms_mm": 10.998617011208916
+      },
+      "Scleral_rim_wall_3": {
+        "point_count": 313,
+        "max_mm": 14.314728254448688,
+        "rms_mm": 12.82535539495713
+      },
+      "Lower_waterline_1": {
+        "point_count": 448,
+        "max_mm": 13.971315358993063,
+        "rms_mm": 11.60030599201054
+      },
+      "Tapered_lower_lash_3": {
+        "point_count": 48,
+        "max_mm": 12.497138405815367,
+        "rms_mm": 11.896720901659762
+      },
+      "Tapered_lower_lash_4": {
+        "point_count": 48,
+        "max_mm": 12.666240885054224,
+        "rms_mm": 12.012189742318096
+      },
+      "Tapered_lower_lash_5": {
+        "point_count": 48,
+        "max_mm": 12.981532948113957,
+        "rms_mm": 12.508474838094239
+      },
+      "Physical_tapered_upper_lash_1": {
+        "point_count": 916,
+        "max_mm": 14.599425702285917,
+        "rms_mm": 11.426777757626894
+      },
+      "Fine_raised_lid_crease_1": {
+        "point_count": 294,
+        "max_mm": 15.077306286194935,
+        "rms_mm": 14.26831809971829
+      },
+      "Torso": {
+        "point_count": 53374,
+        "max_mm": 39.689770487238945,
+        "rms_mm": 5.337779129645069
+      },
+      "Legs": {
+        "point_count": 123310,
+        "max_mm": 0.0002712463614058559,
+        "rms_mm": 0.0001492627012983713
+      },
+      "Coat": {
+        "point_count": 73513,
+        "max_mm": 0.0003974960640309995,
+        "rms_mm": 0.00014955518562958768
+      },
+      "Hair": {
+        "point_count": 62176,
+        "max_mm": 48.61088496588923,
+        "rms_mm": 15.31180730613896
+      },
+      "Temporal_roots": {
+        "point_count": 6020,
+        "max_mm": 16.297391200042938,
+        "rms_mm": 6.059728068734946
+      },
+      "Pistol": {
+        "point_count": 2813,
+        "max_mm": 0.00018217582846956088,
+        "rms_mm": 0.0001293889292969564
+      },
+      "Face": {
+        "point_count": 17908,
+        "max_mm": 25.09583387261789,
+        "rms_mm": 9.85794563906188
+      }
+    },
+    "max_mm": 48.61088496588923,
+    "max_part_rms_mm": 15.31180730613896
+  },
+  "head_scale_rest": {
+    "A": {
+      "local_static_scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "world_column_scales": [
+        1.1200000000000003,
+        1.12,
+        1.1200000000000003
+      ],
+      "world_position": [
+        0.0,
+        1.446,
+        -0.005999999999999641
+      ]
+    },
+    "B": {
+      "local_static_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_column_scales": [
+        0.9999999999999998,
+        0.9999999408890106,
+        1.0000000591109826
+      ],
+      "world_position": [
+        -5.598342930569071e-15,
+        1.445999940199704,
+        -0.006000082201533377
+      ]
+    }
+  },
+  "head_scale_at_idle_midtime": {
+    "A": {
+      "local_static_scale": [
+        1.12,
+        1.12,
+        1.12
+      ],
+      "world_column_scales": [
+        1.1200000000000006,
+        1.1200000000000003,
+        1.1200000000000008
+      ],
+      "world_position": [
+        -0.004998985546232345,
+        1.4346983145440217,
+        -0.020188614156587237
+      ]
+    },
+    "B": {
+      "local_static_scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "world_column_scales": [
+        0.9999997043693314,
+        0.9999998790868804,
+        0.9999997608927503
+      ],
+      "world_position": [
+        -0.004998107415974267,
+        1.4346987312991943,
+        -0.020187932833634015
+      ]
+    }
+  },
+  "image_encoded_and_decoded_payloads_equal": true,
+  "missing_attribute_names": {
+    "Torso": [
+      "__DRAWING",
+      "__SKINTONEUNCOVERED"
+    ],
+    "Legs": [
+      "__DRAWING"
+    ],
+    "Coat": [
+      "__DRAWING"
+    ],
+    "Hair": [
+      "__DRAWING"
+    ],
+    "Temporal_roots": [
+      "__DRAWING"
+    ],
+    "Pistol": [
+      "__DRAWING"
+    ],
+    "Face": [
+      "__DRAWING",
+      "__SKINTONEUNCOVERED"
+    ]
+  },
+  "strict_gates": {
+    "exact_mesh_names": false,
+    "same_triangles_each_semantic_part": true,
+    "complete_neutral_mapping_each_semantic_part": false,
+    "neutral_max_0p1mm": false,
+    "same_clip_names": true,
+    "same_morph_bindings": true,
+    "tracked_pose_max_rms": false,
+    "all_correspondence_unambiguous": false
+  },
+  "resource_and_channel_fidelity_gate": false,
+  "blender_presence_checker": {
+    "A-native.glb": {
+      "pristine_error": "'Action' object has no attribute 'layers'",
+      "presence_pass": true,
+      "mesh_count": 34,
+      "triangles": 311272,
+      "morphs": 43,
+      "actions": 44,
+      "armature_bones": 158,
+      "dimensions_m": [
+        0.6508465,
+        0.3916077,
+        1.6671856
+      ],
+      "compat_seconds": 2.240946243997314
+    },
+    "B-compat.glb": {
+      "pristine_error": "'Action' object has no attribute 'layers'",
+      "presence_pass": true,
+      "mesh_count": 34,
+      "triangles": 311272,
+      "morphs": 43,
+      "actions": 44,
+      "armature_bones": 158,
+      "dimensions_m": [
+        0.8178751,
+        0.3562798,
+        1.6483646
+      ],
+      "compat_seconds": 5.45839852100471
+    }
+  },
+  "mixer_independent_sample_count": 7548,
+  "mixer_direct_max_mm": 0.000416142485383278,
+  "mixer_direct_rms_mm": 6.416571147487715e-05,
+  "actual_cpu_render_scope": "original CPU indexed triangles, interpolated authored normals, fixed diffuse lighting and embedded albedo (no PBR); hair hidden head-only",
+  "actual_render_count": 32,
+  "actual_cpu_render_seconds_sum": 10.88358968103421,
+  "actual_browser_renderer_blocker": "Installed launcher /usr/bin/chromium references absent /usr/lib/chromium/chromium; no browser installed for this experiment. Actual CPU indexed triangle diagnostic renders both assets; independent Node GLTFLoader geometry+AnimationMixer does not decode textures.",
+  "board_hashes": {
+    "actual-roundtrip-color.jpg": "df006c86c840635b88b17cf21bca65e24ead58c6e6ff83878929b87678f85a40",
+    "actual-roundtrip-clay.jpg": "16208dc501ee2ba07ebd1404f21909909dd4fae7168250511aae6c0e244d89fa"
+  },
+  "raw_receipt_hashes": {
+    "native-control-receipt.json": "b9f10cd121cb6745a4f9d3bb3aee5381b97202c82cd55bf31b6ce67d091bf172",
+    "export-receipt.json": "5991d153a731e4407638fc542e34ae9e62c922c1abaa8852181830b1d6f0bb7c",
+    "blender-reimport-receipt.json": "e6d9ea6d2275c4544edf590f451869a7c03c15895091ddbfa830fe8ba1bf72e6",
+    "native-fidelity.json": "65e9e6fb143798ef4fdd506f83187691a2d9db9780fe4770d3a7457d13f54c5f",
+    "resource-fidelity.json": "53961f71109d60e8fa9ef4d00c3b1d046f80a29c5e52587bf18f1131e407f79f",
+    "mixer-independent-comparison.json": "07db5a3b0dbb150de07134e7a7bf20715ad4da25d5c1e1710de48d8617a11bff",
+    "actual-cpu-render-receipt.json": "b9518bea79b2bc83c14807210fb3eaa93630ad22ae5fc529510366525f8ec665",
+    "initial-import-failure.log": "27f07132776f8bb27733492615602c5359895e8db310f11d679603b39187cd96",
+    "import-environment-receipt.md": "3d61434addd6f792263d3c89ba7f48c79d350f2e49aab156eb2f1fd4e1f2fb84"
+  }
+}

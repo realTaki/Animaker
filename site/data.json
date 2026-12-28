@@ -1123,8 +1123,8 @@
           },
           "status": "active",
           "summary": {
-            "en": "Actual bare-head comparison sealed; independent QA pending.",
-            "zh": "真实光头建模对照已冻结，待独立验收。"
+            "en": "Native source and oral-winding follow-up audited; archive pending.",
+            "zh": "真实源码与口部绕序修复已独立验收，待归档。"
           },
           "link": "researches/Q2/e13/README.md"
         }
@@ -1240,10 +1240,10 @@
             "en": "Editable groom reuse",
             "zh": "可编辑发型复用"
           },
-          "status": "planned",
+          "status": "active",
           "summary": {
-            "en": "Compare guided locks, cards and permitted reusable hair.",
-            "zh": "对照引导发束、发片与可许可复用发型。"
+            "en": "Actual native Willow and Manju strand-control comparison locked.",
+            "zh": "Willow 与 Manju 真实发束控制对照已冻结。"
           },
           "link": "researches/Q3/e9/README.md"
         }
@@ -1602,12 +1602,12 @@
             "en": "Corrective bend shapes",
             "zh": "关节弯曲纠正形态"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Actual elbow trial frozen; source and notebook acceptance pending.",
-            "zh": "真实肘关节实验已冻结，待源码与 Notebook 复核。"
+            "en": "Native sleeve: 42–835 new contacts; fixed-hinge depth 98–99%, but new pairs remain.",
+            "zh": "原生袖肘新增42–835处穿插；固定铰链深度98–99%，新接触仍存在。"
           },
-          "link": "researches/Q9/e2/README.md"
+          "link": "researches/Q9/e2/experiment.ipynb"
         },
         {
           "id": "e3",
@@ -1617,8 +1617,8 @@
           },
           "status": "negative",
           "summary": {
-            "en": "Both wide-panel alternatives fail held form and strict contact on Pilot and Willow.",
-            "zh": "Pilot 与 Willow 的宽幅衣片两方案均未通过留出轮廓和物理检查。"
+            "en": "Both studies reject wide two-border wraps. Arm capsule width and seam movement matter.",
+            "zh": "两次实验均否定宽幅两边界衣片；手臂胶囊体宽度与接缝位移很关键。"
           },
           "link": "researches/Q9/e3/experiment.ipynb"
         },
@@ -1641,12 +1641,12 @@
             "en": "Native rig roundtrip",
             "zh": "原生骨骼动画往返"
           },
-          "status": "active",
+          "status": "negative",
           "summary": {
-            "en": "Actual evidence ready; notebook acceptance pending.",
-            "zh": "实际证据已就绪，待复核并归档。"
+            "en": "Blender 4.3.2 and 5.2.6 exports both lose Head scale and mapped rig fidelity.",
+            "zh": "Blender 4.3.2 与 5.2.6 导出均丢失头部缩放，骨骼保真未通过。"
           },
-          "link": "researches/Q9/e5/README.md"
+          "link": "researches/Q9/e5/experiment.ipynb"
         },
         {
           "id": "e6",
@@ -1749,8 +1749,8 @@
           },
           "status": "negative",
           "summary": {
-            "en": "Default 7/8 gates; blind readability prefers Laplacian on both roles.",
-            "zh": "默认法线7/8；两角色盲评均偏好拉普拉斯的阴影可读性。"
+            "en": "Both studies reject full soft normals: readability and defining nose relief trade off.",
+            "zh": "两次实验均拒绝全强度软法线：阴影可读性和鼻部立体感需权衡。"
           },
           "link": "researches/Q10/e2/experiment.ipynb"
         },
@@ -1760,12 +1760,12 @@
             "en": "Ink outline shell",
             "zh": "描边壳"
           },
-          "status": "planned",
+          "status": "negative",
           "summary": {
-            "en": "Compare outlines on full head geometry.",
-            "zh": "比较完整头部的描边方法。"
+            "en": "Split-corner tears 420/110→0; neighboring contacts still interrupt ink.",
+            "zh": "分裂角点裂缝420/110→0；邻近部件仍会遮断描边。"
           },
-          "link": "researches/Q10/e3/README.md"
+          "link": "researches/Q10/e3/experiment.ipynb"
         },
         {
           "id": "e4",
@@ -2119,6 +2119,54 @@
       "caption": {
         "en": "Actual source, QEM, semantic and protected hybrid meshes at matched triangle budget.",
         "zh": "实际源模型、QEM、语义与混合网格，同样三角面数。"
+      }
+    },
+    {
+      "id": "q9-rig-roundtrip",
+      "qid": "Q9/e5",
+      "title": {
+        "en": "Native rig roundtrip: both versions",
+        "zh": "原生骨骼导出重载：两版对照"
+      },
+      "caption": {
+        "en": "Actual CPU indexed geometry and embedded albedo: Pilot native, legacy and modern exports, same pose and camera.",
+        "zh": "真实 CPU 索引几何与内嵌颜色：Pilot 原生、旧版与新版导出，同姿态同机位。"
+      }
+    },
+    {
+      "id": "q9-elbow-native",
+      "qid": "Q9/e2",
+      "title": {
+        "en": "Native elbow corrective and sleeve contact",
+        "zh": "原生肘部修正与衣袖接触"
+      },
+      "caption": {
+        "en": "Actual native Pilot poses, skin and sleeve. Local volume gain; physical and visual gates rejected.",
+        "zh": "真实 Pilot 动作、皮肤与衣袖。局部体积改善，物理与视觉未通过。"
+      }
+    },
+    {
+      "id": "q9-cloth-source-reading",
+      "qid": "Q9/e3",
+      "title": {
+        "en": "Corrected garment reference reading",
+        "zh": "修正后的衣物参考轮廓"
+      },
+      "caption": {
+        "en": "Red: source outline; green: scored area. Both wide-panel comparisons reject.",
+        "zh": "红线为源轮廓，绿线为评分区域；两次宽衣片实验均未达标。"
+      }
+    },
+    {
+      "id": "q10-ink-shell",
+      "qid": "Q10/e3",
+      "title": {
+        "en": "Shared-corner ink shells",
+        "zh": "共角点描边壳"
+      },
+      "caption": {
+        "en": "Actual Willow and Manju: seam tears close, while contact gaps and false ink remain.",
+        "zh": "真实 Willow 与 Manju：角点缝隙修复，接触断线和误描边仍存在。"
       }
     }
   ],
