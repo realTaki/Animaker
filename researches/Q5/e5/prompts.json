@@ -1,0 +1,102 @@
+{
+  "source_commit": "684405c22ac4399eef185678de2575b1e0c2b20f",
+  "provider": "built-in first-party image_gen.imagegen; model revision/seed not exposed by tool",
+  "acquisition_order": [
+    "willow/A",
+    "willow/B1",
+    "willow/B2",
+    "willow/B3",
+    "manju/A",
+    "manju/B1",
+    "manju/B2",
+    "manju/B3"
+  ],
+  "anchors": [
+    {
+      "role": "willow",
+      "repo_path": "tasks/willow/inputs/views/head-bald/gemini-bald-front-seed.jpg",
+      "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+      "source_manifest": {
+        "path": "views/head-bald/gemini-bald-front-seed.jpg",
+        "kind": "user-provided-generated-reference",
+        "source": "Gemini-generated alternative design image, supplied directly by Taki on 2026-12-27; exact generator model version and prompt not recorded",
+        "original_filename": "Gemini_Generated_Image_e4a9dc90.jpeg",
+        "original_filename_scope": "Exact user-supplied original source basename; archive path renamed for readability only.",
+        "original_sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+        "coverage": "One nominal frontal bare-head-and-shoulders image; no independent sides/rear or calibrated camera.",
+        "notes": "New alternate front design seed for future reference generation, not a recovered head or multi-view observation. The actual original target film and existing inferred sheets remain separate.",
+        "image": {
+          "width": 2048,
+          "height": 2048,
+          "format": "JPEG"
+        },
+        "transform": "User-supplied original JPEG copied byte-for-byte; archive extension changed from .jpeg to .jpg without recompression, mirroring, cropping or edits",
+        "sha256": "f24aace49b189ccb6f87c3e55534969bf940fb20f1ddf58819a6f58b4348ec29",
+        "bytes": 256073
+      }
+    },
+    {
+      "role": "manju",
+      "repo_path": "tasks/manju/inputs/views/head-bald/front-from-turntable.png",
+      "sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510",
+      "source_manifest": {
+        "path": "views/head-bald/front-from-turntable.png",
+        "kind": "source-derived-frame-reference",
+        "source": "turntables/gemini-bald-bust.mp4",
+        "original_filename": "bare-front.png",
+        "original_sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510",
+        "coverage": "Frontal view selected from input video",
+        "notes": "Source-derived still.",
+        "image": {
+          "width": 720,
+          "height": 1280,
+          "format": "PNG"
+        },
+        "transform": "existing image copied byte-for-byte",
+        "sha256": "ce42e7328a756cfc2a1a2e72042362e7e5f6ed6d1a776cbd25ae3802b01bb510",
+        "bytes": 414592
+      }
+    }
+  ],
+  "prompts": {
+    "A": "Use case: scientific-educational, a strict image-preparation sheet for editable anime character eye and face modeling. Reference Image 1 is the original character design anchor. Preserve this character's exact visible head silhouette and jaw/cheek, ear shape, eye placement and aperture incl source asymmetry/tilt/expression, eyelid curvature and lashes, iris hue and shape, pupil shape, number and positions of visible highlights, eyebrow shape, nose, tiny mouth and skin hue. Do not beautify, change apparent age, symmetrize, mirror, re-pose, add hair, or redesign. Remove only soft skin shading so flat pigment is clear. This is a technical asset sheet, not an illustration.\nArrange exactly TWELVE equally sized rectangular tiles in a 4-column by 3-row grid, row-major, with one short EXACT black label at the top of each tile in its own 12% title margin. All content on a clean solid saturated chroma-green (#00FF00) background; no gradients, shadows, checkerboards, borders, separators or extra text. No element crossing tile boundaries. Same tile width/height and internal padding. Each payload is centered and occupies the maximum usable area without crop. Use landscape sheet.\nTop row, left to right: \"FLAT FACE\" whole front bald head from crown to below chin, simple flat-colored redraw preserving actual image 1 pose; \"FRONT GUIDE\" the same front head/crop/scale with only its exterior contour, centerline, cheek/eye/brow/nose/mouth structural contours on green, no faces duplicated; \"SIDE GUIDE\" one estimated profile structural outline showing how cheek/canthus/nose/jaw transition to side (it is a hypothesis from the frontal design, do not invent another identity); \"VISIBLE EYE\" the single eye on the IMAGE-LEFT side of the ORIGINAL anchor (not the wearer's left), preserving source visible white/iris/pupil/highlights/lid/lash and matching brow.\nMiddle row: \"COMPLETE EYE\" same one eye with plausible hidden sclera and iris completed under the visible eyelids, retaining exact visible color and shape; remove lid/lash/brow from this one underlying eyeball layer; hidden continuation is hypothetical; \"SCLERA\" only its full completed solid white eyeball base on green, including invisible continuation underneath iris; \"IRIS\" only the full completed iris disk retaining the same visible color bands (no pupil, no glints), on green; \"PUPIL\" only the single pupil exact position, dimension, outline and color, on green.\nBottom row: \"HIGHLIGHTS\" only the original eye's highlight spots in their exact original positions, shape, hue/number, on green; \"LID\" only the upper and lower lid/crease strokes separate from the lash tufts, on green; \"LASH\" only the source's upper/lower lash shapes and tips, on green; \"BROW\" only the source eye's corresponding brow in its registered position, on green.\nCRUCIAL: all nine eye tiles (VISIBLE EYE through BROW) use EXACTLY the same eye-crop coordinate system, same orientation, same image-left eye, same scale and placement. Overlaying the equal-sized cropped tile interiors must align the iris/pupil/highlights/lid/lash/brow. Place the visible eye center near normalized x=0.50,y=0.56 in the content below title, with visible eye width around 0.62 of tile width; keep brow above; no individual component re-centering, enlarging, shrinking or rotation. The completed eye and its isolated layers retain their parent's coordinates. Only genuinely visible details in Image 1 are observations; hidden completion and side guide are informed estimates, not measured facts. Output only the grid.",
+    "B1": "Use case: identity-preserve, a technical flat-color preparation drawing for the anime character in Image 1. Draw EXACTLY the same frontal bald head from crown to below chin, including both ears; preserve original head silhouette/jaw/cheek, visible tilt/asymmetry, eye apertures and positions, brow/lash line and iris/pupil/highlight count/colors/shapes, nose and mouth expression. Flat colors, preserving all visible structural lines and colored features. Remove soft skin shading and torso, do not stylize or change detail, hair, apparent age or pose. One centered head, no extra drawings or titles, clean saturated chroma-green (#00FF00) background, no gradient. This is the flat preparation stage, not a new character.",
+    "B2": "Use case: scientific-educational. Image 1 is the original identity anchor and Image 2 is its prior flat-color preparation; original visible features override any error in Image 2. Make a technical four-tile 2-column by 2-row sheet on uniform solid chroma green (#00FF00) background, exact short black titles only. Top row: FRONT GUIDE (same face pose/crop/scale as flat preparation, contour/centerline, eye/brow/nose/mouth structures, no shading); SIDE GUIDE (one plausible estimated profile outlining cheek/canthus/nose/jaw transitions; no claim of known 3D or new identity). Bottom row: VISIBLE EYE (single eye on IMAGE-LEFT side of the original reference, not the wearer's left, with visible white/iris/pupil/highlights/lid/lashes and same brow); COMPLETE EYE (same coordinates, plausible hidden full sclera and iris geometry completed underneath eyelids, retain exact visible iris/pupil/glints; omit the eyelid/lash/brow to show underlying eye). Equal tile widths/heights, titles in first 12% of tile, no grid borders, no crop, no extra text. VISIBLE EYE and COMPLETE EYE preserve the same original eye size/asymmetry, orientation and coordinate frame: center near normalized x=.50,y=.56 in payload below title, visible eye width around .62 tile width; do not recenter components. Hidden completion and side guide are hypotheses only. Preserve visible identity and all source details. Do not beautify, draw hair, mirror, or change pose.",
+    "B3": "Use case: scientific-educational, a strict image-preparation sheet for editable anime character eye and face modeling. Reference Image 1 is the original character design anchor. Image 2 is the actual flat-color preparation and Image 3 is the actual prior front/side structure and hidden-eye-completion sheet. Reuse the staged preparation as spatial/semantic scaffolding; whenever an intermediate conflicts with a visible feature, preserve Image 1. Do not change the visible identity to match a speculative intermediate. Preserve this character's exact visible head silhouette and jaw/cheek, ear shape, eye placement and aperture incl source asymmetry/tilt/expression, eyelid curvature and lashes, iris hue and shape, pupil shape, number and positions of visible highlights, eyebrow shape, nose, tiny mouth and skin hue. Do not beautify, change apparent age, symmetrize, mirror, re-pose, add hair, or redesign. Remove only soft skin shading so flat pigment is clear. This is a technical asset sheet, not an illustration.\nArrange exactly TWELVE equally sized rectangular tiles in a 4-column by 3-row grid, row-major, with one short EXACT black label at the top of each tile in its own 12% title margin. All content on a clean solid saturated chroma-green (#00FF00) background; no gradients, shadows, checkerboards, borders, separators or extra text. No element crossing tile boundaries. Same tile width/height and internal padding. Each payload is centered and occupies the maximum usable area without crop. Use landscape sheet.\nTop row, left to right: \"FLAT FACE\" whole front bald head from crown to below chin, simple flat-colored redraw preserving actual image 1 pose; \"FRONT GUIDE\" the same front head/crop/scale with only its exterior contour, centerline, cheek/eye/brow/nose/mouth structural contours on green, no faces duplicated; \"SIDE GUIDE\" one estimated profile structural outline showing how cheek/canthus/nose/jaw transition to side (it is a hypothesis from the frontal design, do not invent another identity); \"VISIBLE EYE\" the single eye on the IMAGE-LEFT side of the ORIGINAL anchor (not the wearer's left), preserving source visible white/iris/pupil/highlights/lid/lash and matching brow.\nMiddle row: \"COMPLETE EYE\" same one eye with plausible hidden sclera and iris completed under the visible eyelids, retaining exact visible color and shape; remove lid/lash/brow from this one underlying eyeball layer; hidden continuation is hypothetical; \"SCLERA\" only its full completed solid white eyeball base on green, including invisible continuation underneath iris; \"IRIS\" only the full completed iris disk retaining the same visible color bands (no pupil, no glints), on green; \"PUPIL\" only the single pupil exact position, dimension, outline and color, on green.\nBottom row: \"HIGHLIGHTS\" only the original eye's highlight spots in their exact original positions, shape, hue/number, on green; \"LID\" only the upper and lower lid/crease strokes separate from the lash tufts, on green; \"LASH\" only the source's upper/lower lash shapes and tips, on green; \"BROW\" only the source eye's corresponding brow in its registered position, on green.\nCRUCIAL: all nine eye tiles (VISIBLE EYE through BROW) use EXACTLY the same eye-crop coordinate system, same orientation, same image-left eye, same scale and placement. Overlaying the equal-sized cropped tile interiors must align the iris/pupil/highlights/lid/lash/brow. Place the visible eye center near normalized x=0.50,y=0.56 in the content below title, with visible eye width around 0.62 of tile width; keep brow above; no individual component re-centering, enlarging, shrinking or rotation. The completed eye and its isolated layers retain their parent's coordinates. Only genuinely visible details in Image 1 are observations; hidden completion and side guide are informed estimates, not measured facts. Output only the grid."
+  },
+  "reference_order": {
+    "A": [
+      "anchor"
+    ],
+    "B1": [
+      "anchor"
+    ],
+    "B2": [
+      "anchor",
+      "B1"
+    ],
+    "B3": [
+      "anchor",
+      "B1",
+      "B2"
+    ]
+  },
+  "transparent_background": false,
+  "max_calls": 8,
+  "no_rerolls": true,
+  "no_fallback_api": true,
+  "final_schema": [
+    "FLAT FACE",
+    "FRONT GUIDE",
+    "SIDE GUIDE",
+    "VISIBLE EYE",
+    "COMPLETE EYE",
+    "SCLERA",
+    "IRIS",
+    "PUPIL",
+    "HIGHLIGHTS",
+    "LID",
+    "LASH",
+    "BROW"
+  ]
+}

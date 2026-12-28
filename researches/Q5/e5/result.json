@@ -1,0 +1,1150 @@
+{
+  "verdict": "reject",
+  "matched_visible_landmark_subset": {
+    "willow": {
+      "common_features": [
+        "image_left_brow_medial_end",
+        "image_left_inner_canthus",
+        "image_left_outer_canthus",
+        "image_left_pupil_center",
+        "image_right_inner_canthus",
+        "image_right_outer_canthus",
+        "image_right_pupil_center",
+        "mouth_center"
+      ],
+      "count": 8,
+      "A_mean_error_H": 0.005730009837705465,
+      "B3_mean_error_H": 0.012033641986085534,
+      "scope": "same marked feature subset across both arms; descriptive, no new gate"
+    },
+    "manju": {
+      "common_features": [
+        "image_left_brow_medial_end",
+        "image_left_inner_canthus",
+        "image_left_outer_canthus",
+        "image_left_pupil_center",
+        "image_right_inner_canthus",
+        "image_right_outer_canthus",
+        "image_right_pupil_center",
+        "mouth_center"
+      ],
+      "count": 8,
+      "A_mean_error_H": 0.021381037638112485,
+      "B3_mean_error_H": 0.054328943126672316,
+      "scope": "same marked feature subset across both arms; descriptive, no new gate"
+    }
+  },
+  "gates": {
+    "aggregate_at_least_two_fewer_contradictions": false,
+    "no_role_more_contradictions": false,
+    "no_role_more_unknown": true,
+    "all_final_sheets_evaluable": true
+  },
+  "contradiction_reduction_A_minus_B": -1,
+  "overall": {
+    "A": {
+      "consistent": 19,
+      "contradiction": 5,
+      "unknown": 0
+    },
+    "B3": {
+      "consistent": 18,
+      "contradiction": 6,
+      "unknown": 0
+    }
+  },
+  "matched_rows": [
+    {
+      "role": "willow",
+      "arm": "B3",
+      "opaque_id": "2A4EF3",
+      "sha256": "48831b603a388de9ab4596d3cea783895a263e85f43684d9c51c5bfb08611708",
+      "consistent": 10,
+      "contradiction": 2,
+      "unknown": 0,
+      "independent_counts": {
+        "consistent": 10,
+        "contradiction": 2,
+        "unknown": 0
+      },
+      "layout_ok": true,
+      "items": [
+        {
+          "id": 1,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 2,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 3,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 4,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 5,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 6,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 7,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 8,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 9,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 10,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 11,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 12,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        }
+      ],
+      "optional_landmark_error": {
+        "common_all": 11,
+        "mean_all_nme_H": 0.009550019355511323,
+        "common_feature_only": 9,
+        "mean_feature_only_nme_H": 0.011672245878958286,
+        "unobserved": [],
+        "point_rows": [
+          {
+            "point": "crown",
+            "error_over_head_height": 0.0,
+            "source_norm_xy": [
+              0.0,
+              -0.5
+            ],
+            "candidate_norm_xy": [
+              0.0,
+              -0.5
+            ]
+          },
+          {
+            "point": "chin",
+            "error_over_head_height": 0.0,
+            "source_norm_xy": [
+              0.0,
+              0.5
+            ],
+            "candidate_norm_xy": [
+              0.0,
+              0.5
+            ]
+          },
+          {
+            "point": "image_left_outer_canthus",
+            "error_over_head_height": 0.012652251560482435,
+            "source_norm_xy": [
+              -0.2893835616438356,
+              0.0702054794520548
+            ],
+            "candidate_norm_xy": [
+              -0.2871287128712871,
+              0.057755775577557754
+            ]
+          },
+          {
+            "point": "image_left_inner_canthus",
+            "error_over_head_height": 0.010176585727277929,
+            "source_norm_xy": [
+              -0.11386986301369863,
+              0.04023972602739726
+            ],
+            "candidate_norm_xy": [
+              -0.10891089108910891,
+              0.03135313531353135
+            ]
+          },
+          {
+            "point": "image_right_inner_canthus",
+            "error_over_head_height": 0.012730405379739147,
+            "source_norm_xy": [
+              0.11472602739726027,
+              0.04023972602739726
+            ],
+            "candidate_norm_xy": [
+              0.10561056105610561,
+              0.03135313531353135
+            ]
+          },
+          {
+            "point": "image_right_outer_canthus",
+            "error_over_head_height": 0.012493524627927417,
+            "source_norm_xy": [
+              0.2893835616438356,
+              0.0702054794520548
+            ],
+            "candidate_norm_xy": [
+              0.29042904290429045,
+              0.057755775577557754
+            ]
+          },
+          {
+            "point": "image_left_pupil_center",
+            "error_over_head_height": 0.009883878425996993,
+            "source_norm_xy": [
+              -0.17636986301369864,
+              0.07962328767123288
+            ],
+            "candidate_norm_xy": [
+              -0.1716171617161716,
+              0.07095709570957096
+            ]
+          },
+          {
+            "point": "image_right_pupil_center",
+            "error_over_head_height": 0.009078279855665335,
+            "source_norm_xy": [
+              0.175513698630137,
+              0.07962328767123288
+            ],
+            "candidate_norm_xy": [
+              0.1782178217821782,
+              0.07095709570957096
+            ]
+          },
+          {
+            "point": "nose_apex",
+            "error_over_head_height": 0.008781077021940288,
+            "source_norm_xy": [
+              0.0017123287671232876,
+              0.1917808219178082
+            ],
+            "candidate_norm_xy": [
+              0.0,
+              0.18316831683168316
+            ]
+          },
+          {
+            "point": "mouth_center",
+            "error_over_head_height": 0.01888882208501143,
+            "source_norm_xy": [
+              0.0,
+              0.3304794520547945
+            ],
+            "candidate_norm_xy": [
+              0.0033003300330033004,
+              0.3118811881188119
+            ]
+          },
+          {
+            "point": "image_left_brow_medial_end",
+            "error_over_head_height": 0.010365388226583583,
+            "source_norm_xy": [
+              -0.10702054794520548,
+              -0.136986301369863
+            ],
+            "candidate_norm_xy": [
+              -0.09900990099009901,
+              -0.14356435643564355
+            ]
+          }
+        ],
+        "scope": "Same fixed crown/chin midpoint and vertical head height; no roll correction or per-feature registration. Approximate reader markings, descriptive only."
+      },
+      "optional_reader_axis": {
+        "crown_to_chin_height_px": 303,
+        "pupil_spacing_px": 106.0,
+        "pupil_spacing_over_head_height": 0.34983498349834985,
+        "pupil_axis_angle_deg": 0.0,
+        "mean_pupil_y_over_head_height": 0.570957095709571,
+        "chin_x_offset_over_head_height": 0.0
+      },
+      "source_axis": {
+        "crown_to_chin_height_px": 1168,
+        "pupil_spacing_px": 411.0,
+        "pupil_spacing_over_head_height": 0.3518835616438356,
+        "pupil_axis_angle_deg": 0.0,
+        "mean_pupil_y_over_head_height": 0.5796232876712328,
+        "chin_x_offset_over_head_height": 0.0
+      },
+      "numeric_nominal_layer_proxy": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 0.7621483375959079,
+          "center_offset_norm": 0.18093516026565676,
+          "intersection_pixels_256": 596
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.09840244725456987,
+          "intersection_pixels_256": 1538
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.9809577677224736,
+          "center_offset_norm": 0.00959689589034826,
+          "intersection_pixels_256": 10406
+        }
+      },
+      "all12_chroma_payload": true,
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": false,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      }
+    },
+    {
+      "role": "willow",
+      "arm": "A",
+      "opaque_id": "ECB254",
+      "sha256": "2e917ff7b48fdd72366ed98b62d940d557aab5e2c1b9b7e4581d913764b894c0",
+      "consistent": 11,
+      "contradiction": 1,
+      "unknown": 0,
+      "independent_counts": {
+        "consistent": 11,
+        "contradiction": 1,
+        "unknown": 0
+      },
+      "layout_ok": true,
+      "items": [
+        {
+          "id": 1,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 2,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 3,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 4,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 5,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 6,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 7,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 8,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 9,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 10,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 11,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 12,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        }
+      ],
+      "optional_landmark_error": {
+        "common_all": 10,
+        "mean_all_nme_H": 0.0049824142446663645,
+        "common_feature_only": 8,
+        "mean_feature_only_nme_H": 0.005730009837705465,
+        "unobserved": [
+          "nose_apex"
+        ],
+        "point_rows": [
+          {
+            "point": "crown",
+            "error_over_head_height": 0.00199203187250996,
+            "source_norm_xy": [
+              0.0,
+              -0.5
+            ],
+            "candidate_norm_xy": [
+              -0.00199203187250996,
+              -0.5
+            ]
+          },
+          {
+            "point": "chin",
+            "error_over_head_height": 0.00199203187250996,
+            "source_norm_xy": [
+              0.0,
+              0.5
+            ],
+            "candidate_norm_xy": [
+              0.00199203187250996,
+              0.5
+            ]
+          },
+          {
+            "point": "image_left_outer_canthus",
+            "error_over_head_height": 0.0045488649632460625,
+            "source_norm_xy": [
+              -0.2893835616438356,
+              0.0702054794520548
+            ],
+            "candidate_norm_xy": [
+              -0.2848605577689243,
+              0.0697211155378486
+            ]
+          },
+          {
+            "point": "image_left_inner_canthus",
+            "error_over_head_height": 0.008630040721109698,
+            "source_norm_xy": [
+              -0.11386986301369863,
+              0.04023972602739726
+            ],
+            "candidate_norm_xy": [
+              -0.10557768924302789,
+              0.037848605577689244
+            ]
+          },
+          {
+            "point": "image_right_inner_canthus",
+            "error_over_head_height": 0.009455662218438,
+            "source_norm_xy": [
+              0.11472602739726027,
+              0.04023972602739726
+            ],
+            "candidate_norm_xy": [
+              0.10557768924302789,
+              0.037848605577689244
+            ]
+          },
+          {
+            "point": "image_right_outer_canthus",
+            "error_over_head_height": 0.008520845491585206,
+            "source_norm_xy": [
+              0.2893835616438356,
+              0.0702054794520548
+            ],
+            "candidate_norm_xy": [
+              0.28087649402390436,
+              0.0697211155378486
+            ]
+          },
+          {
+            "point": "image_left_pupil_center",
+            "error_over_head_height": 0.003622575006239714,
+            "source_norm_xy": [
+              -0.17636986301369864,
+              0.07962328767123288
+            ],
+            "candidate_norm_xy": [
+              -0.17330677290836655,
+              0.07768924302788845
+            ]
+          },
+          {
+            "point": "image_right_pupil_center",
+            "error_over_head_height": 0.0029344590342789403,
+            "source_norm_xy": [
+              0.175513698630137,
+              0.07962328767123288
+            ],
+            "candidate_norm_xy": [
+              0.17330677290836655,
+              0.07768924302788845
+            ]
+          },
+          {
+            "point": "mouth_center",
+            "error_over_head_height": 0.0026809177211611092,
+            "source_norm_xy": [
+              0.0,
+              0.3304794520547945
+            ],
+            "candidate_norm_xy": [
+              0.00199203187250996,
+              0.3286852589641434
+            ]
+          },
+          {
+            "point": "image_left_brow_medial_end",
+            "error_over_head_height": 0.005446713545584993,
+            "source_norm_xy": [
+              -0.10702054794520548,
+              -0.136986301369863
+            ],
+            "candidate_norm_xy": [
+              -0.10159362549800798,
+              -0.13745019920318724
+            ]
+          }
+        ],
+        "scope": "Same fixed crown/chin midpoint and vertical head height; no roll correction or per-feature registration. Approximate reader markings, descriptive only."
+      },
+      "optional_reader_axis": {
+        "crown_to_chin_height_px": 251,
+        "pupil_spacing_px": 87.0,
+        "pupil_spacing_over_head_height": 0.3466135458167331,
+        "pupil_axis_angle_deg": 0.0,
+        "mean_pupil_y_over_head_height": 0.5776892430278885,
+        "chin_x_offset_over_head_height": 0.00398406374501992
+      },
+      "source_axis": {
+        "crown_to_chin_height_px": 1168,
+        "pupil_spacing_px": 411.0,
+        "pupil_spacing_over_head_height": 0.3518835616438356,
+        "pupil_axis_angle_deg": 0.0,
+        "mean_pupil_y_over_head_height": 0.5796232876712328,
+        "chin_x_offset_over_head_height": 0.0
+      },
+      "numeric_nominal_layer_proxy": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 0.842911877394636,
+          "center_offset_norm": 0.14644188667908878,
+          "intersection_pixels_256": 440
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.11141483166951675,
+          "intersection_pixels_256": 2031
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.997686684556306,
+          "center_offset_norm": 0.016449944511111942,
+          "intersection_pixels_256": 10782
+        }
+      },
+      "all12_chroma_payload": true,
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": false,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      }
+    },
+    {
+      "role": "manju",
+      "arm": "B3",
+      "opaque_id": "0F9879",
+      "sha256": "506d3dcbb1efe8d435e1ac29cbce36cf55d273c59b61601d41e206eb28f2f38a",
+      "consistent": 8,
+      "contradiction": 4,
+      "unknown": 0,
+      "independent_counts": {
+        "consistent": 8,
+        "contradiction": 4,
+        "unknown": 0
+      },
+      "layout_ok": true,
+      "items": [
+        {
+          "id": 1,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 2,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 3,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 4,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 5,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 6,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 7,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 8,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 9,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 10,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 11,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 12,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        }
+      ],
+      "optional_landmark_error": {
+        "common_all": 11,
+        "mean_all_nme_H": 0.04525350964232049,
+        "common_feature_only": 9,
+        "mean_feature_only_nme_H": 0.05405323136177795,
+        "unobserved": [],
+        "point_rows": [
+          {
+            "point": "crown",
+            "error_over_head_height": 0.005654761904761904,
+            "source_norm_xy": [
+              -0.010416666666666666,
+              -0.5
+            ],
+            "candidate_norm_xy": [
+              -0.004761904761904762,
+              -0.5
+            ]
+          },
+          {
+            "point": "chin",
+            "error_over_head_height": 0.005654761904761904,
+            "source_norm_xy": [
+              0.010416666666666666,
+              0.5
+            ],
+            "candidate_norm_xy": [
+              0.004761904761904762,
+              0.5
+            ]
+          },
+          {
+            "point": "image_left_outer_canthus",
+            "error_over_head_height": 0.06263710199239189,
+            "source_norm_xy": [
+              -0.3191287878787879,
+              0.14583333333333334
+            ],
+            "candidate_norm_xy": [
+              -0.2968253968253968,
+              0.0873015873015873
+            ]
+          },
+          {
+            "point": "image_left_inner_canthus",
+            "error_over_head_height": 0.06571175324885214,
+            "source_norm_xy": [
+              -0.11647727272727272,
+              0.1571969696969697
+            ],
+            "candidate_norm_xy": [
+              -0.08412698412698413,
+              0.1
+            ]
+          },
+          {
+            "point": "image_right_inner_canthus",
+            "error_over_head_height": 0.04859295391191846,
+            "source_norm_xy": [
+              0.061553030303030304,
+              0.14772727272727273
+            ],
+            "candidate_norm_xy": [
+              0.08095238095238096,
+              0.10317460317460317
+            ]
+          },
+          {
+            "point": "image_right_outer_canthus",
+            "error_over_head_height": 0.042327434347437645,
+            "source_norm_xy": [
+              0.2831439393939394,
+              0.0946969696969697
+            ],
+            "candidate_norm_xy": [
+              0.2841269841269841,
+              0.05238095238095238
+            ]
+          },
+          {
+            "point": "image_left_pupil_center",
+            "error_over_head_height": 0.06555284542994766,
+            "source_norm_xy": [
+              -0.16193181818181818,
+              0.16856060606060605
+            ],
+            "candidate_norm_xy": [
+              -0.14126984126984127,
+              0.10634920634920635
+            ]
+          },
+          {
+            "point": "image_right_pupil_center",
+            "error_over_head_height": 0.04546682738081488,
+            "source_norm_xy": [
+              0.1581439393939394,
+              0.12878787878787878
+            ],
+            "candidate_norm_xy": [
+              0.16666666666666666,
+              0.08412698412698413
+            ]
+          },
+          {
+            "point": "nose_apex",
+            "error_over_head_height": 0.05184753724262302,
+            "source_norm_xy": [
+              -0.03125,
+              0.2556818181818182
+            ],
+            "candidate_norm_xy": [
+              -0.004761904761904762,
+              0.2111111111111111
+            ]
+          },
+          {
+            "point": "mouth_center",
+            "error_over_head_height": 0.03392564775751447,
+            "source_norm_xy": [
+              -0.002840909090909091,
+              0.3806818181818182
+            ],
+            "candidate_norm_xy": [
+              0.004761904761904762,
+              0.3476190476190476
+            ]
+          },
+          {
+            "point": "image_left_brow_medial_end",
+            "error_over_head_height": 0.07041698094450138,
+            "source_norm_xy": [
+              -0.16193181818181818,
+              -0.043560606060606064
+            ],
+            "candidate_norm_xy": [
+              -0.11587301587301588,
+              -0.09682539682539683
+            ]
+          }
+        ],
+        "scope": "Same fixed crown/chin midpoint and vertical head height; no roll correction or per-feature registration. Approximate reader markings, descriptive only."
+      },
+      "optional_reader_axis": {
+        "crown_to_chin_height_px": 315,
+        "pupil_spacing_px": 97.25224933131366,
+        "pupil_spacing_over_head_height": 0.3087372994644878,
+        "pupil_axis_angle_deg": -4.127591702511724,
+        "mean_pupil_y_over_head_height": 0.5952380952380952,
+        "chin_x_offset_over_head_height": 0.009523809523809525
+      },
+      "source_axis": {
+        "crown_to_chin_height_px": 528,
+        "pupil_spacing_px": 170.29973576021777,
+        "pupil_spacing_over_head_height": 0.3225373783337458,
+        "pupil_axis_angle_deg": -7.083285999752563,
+        "mean_pupil_y_over_head_height": 0.6486742424242424,
+        "chin_x_offset_over_head_height": 0.020833333333333332
+      },
+      "numeric_nominal_layer_proxy": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 0.6531086577571179,
+          "center_offset_norm": 0.24279355738695396,
+          "intersection_pixels_256": 1124
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.14936559913956224,
+          "intersection_pixels_256": 888
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.9656940063091483,
+          "center_offset_norm": 0.015210924705199459,
+          "intersection_pixels_256": 9796
+        }
+      },
+      "all12_chroma_payload": true,
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": false,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      }
+    },
+    {
+      "role": "manju",
+      "arm": "A",
+      "opaque_id": "805026",
+      "sha256": "988e34fae980d54887b1de474964a106d703053df503d58c825270663357fc5a",
+      "consistent": 8,
+      "contradiction": 4,
+      "unknown": 0,
+      "independent_counts": {
+        "consistent": 8,
+        "contradiction": 4,
+        "unknown": 0
+      },
+      "layout_ok": true,
+      "items": [
+        {
+          "id": 1,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 2,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 3,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 4,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 5,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 6,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 7,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 8,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 9,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 10,
+          "independent": "consistent",
+          "author_post_reveal": "consistent",
+          "final": "consistent"
+        },
+        {
+          "id": 11,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        },
+        {
+          "id": 12,
+          "independent": "contradiction",
+          "author_post_reveal": "contradiction",
+          "final": "contradiction"
+        }
+      ],
+      "optional_landmark_error": {
+        "common_all": 10,
+        "mean_all_nme_H": 0.017504661760321637,
+        "common_feature_only": 8,
+        "mean_feature_only_nme_H": 0.021381037638112485,
+        "unobserved": [
+          "nose_apex"
+        ],
+        "point_rows": [
+          {
+            "point": "crown",
+            "error_over_head_height": 0.0019991582491582487,
+            "source_norm_xy": [
+              -0.010416666666666666,
+              -0.5
+            ],
+            "candidate_norm_xy": [
+              -0.008417508417508417,
+              -0.5
+            ]
+          },
+          {
+            "point": "chin",
+            "error_over_head_height": 0.0019991582491582487,
+            "source_norm_xy": [
+              0.010416666666666666,
+              0.5
+            ],
+            "candidate_norm_xy": [
+              0.008417508417508417,
+              0.5
+            ]
+          },
+          {
+            "point": "image_left_outer_canthus",
+            "error_over_head_height": 0.01495922038300987,
+            "source_norm_xy": [
+              -0.3191287878787879,
+              0.14583333333333334
+            ],
+            "candidate_norm_xy": [
+              -0.3114478114478115,
+              0.132996632996633
+            ]
+          },
+          {
+            "point": "image_left_inner_canthus",
+            "error_over_head_height": 0.02698468780390731,
+            "source_norm_xy": [
+              -0.11647727272727272,
+              0.1571969696969697
+            ],
+            "candidate_norm_xy": [
+              -0.09932659932659933,
+              0.13636363636363635
+            ]
+          },
+          {
+            "point": "image_right_inner_canthus",
+            "error_over_head_height": 0.027093599832080675,
+            "source_norm_xy": [
+              0.061553030303030304,
+              0.14772727272727273
+            ],
+            "candidate_norm_xy": [
+              0.0723905723905724,
+              0.12289562289562289
+            ]
+          },
+          {
+            "point": "image_right_outer_canthus",
+            "error_over_head_height": 0.012707109989831128,
+            "source_norm_xy": [
+              0.2831439393939394,
+              0.0946969696969697
+            ],
+            "candidate_norm_xy": [
+              0.2946127946127946,
+              0.08922558922558922
+            ]
+          },
+          {
+            "point": "image_left_pupil_center",
+            "error_over_head_height": 0.025541321746503278,
+            "source_norm_xy": [
+              -0.16193181818181818,
+              0.16856060606060605
+            ],
+            "candidate_norm_xy": [
+              -0.15993265993265993,
+              0.14309764309764308
+            ]
+          },
+          {
+            "point": "image_right_pupil_center",
+            "error_over_head_height": 0.017343246598970623,
+            "source_norm_xy": [
+              0.1581439393939394,
+              0.12878787878787878
+            ],
+            "candidate_norm_xy": [
+              0.17003367003367004,
+              0.11616161616161616
+            ]
+          },
+          {
+            "point": "mouth_center",
+            "error_over_head_height": 0.014747540208831851,
+            "source_norm_xy": [
+              -0.002840909090909091,
+              0.3806818181818182
+            ],
+            "candidate_norm_xy": [
+              0.011784511784511785,
+              0.3787878787878788
+            ]
+          },
+          {
+            "point": "image_left_brow_medial_end",
+            "error_over_head_height": 0.031671574541765134,
+            "source_norm_xy": [
+              -0.16193181818181818,
+              -0.043560606060606064
+            ],
+            "candidate_norm_xy": [
+              -0.14309764309764308,
+              -0.06902356902356903
+            ]
+          }
+        ],
+        "scope": "Same fixed crown/chin midpoint and vertical head height; no roll correction or per-feature registration. Approximate reader markings, descriptive only."
+      },
+      "optional_reader_axis": {
+        "crown_to_chin_height_px": 297,
+        "pupil_spacing_px": 98.32598842625484,
+        "pupil_spacing_over_head_height": 0.3310639340951341,
+        "pupil_axis_angle_deg": -4.666858371438996,
+        "mean_pupil_y_over_head_height": 0.6296296296296297,
+        "chin_x_offset_over_head_height": 0.016835016835016835
+      },
+      "source_axis": {
+        "crown_to_chin_height_px": 528,
+        "pupil_spacing_px": 170.29973576021777,
+        "pupil_spacing_over_head_height": 0.3225373783337458,
+        "pupil_axis_angle_deg": -7.083285999752563,
+        "mean_pupil_y_over_head_height": 0.6486742424242424,
+        "chin_x_offset_over_head_height": 0.020833333333333332
+      },
+      "numeric_nominal_layer_proxy": {
+        "PUPIL_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.03429513907031743,
+          "intersection_pixels_256": 445
+        },
+        "HIGHLIGHTS_inside_IRIS": {
+          "fraction_inside": 1.0,
+          "center_offset_norm": 0.12988930456422426,
+          "intersection_pixels_256": 592
+        },
+        "IRIS_inside_SCLERA": {
+          "fraction_inside": 0.998804347826087,
+          "center_offset_norm": 0.007291690368845519,
+          "intersection_pixels_256": 9189
+        }
+      },
+      "all12_chroma_payload": true,
+      "numeric_proxy_gates": {
+        "PUPIL_inside_IRIS": true,
+        "HIGHLIGHTS_inside_IRIS": true,
+        "IRIS_inside_SCLERA": true
+      }
+    }
+  ],
+  "actual_budget": {
+    "willow": {
+      "A_calls": 1,
+      "B_calls": 3,
+      "A_generation_seconds": 45.222,
+      "B_generation_seconds": 89.294
+    },
+    "manju": {
+      "A_calls": 1,
+      "B_calls": 3,
+      "A_generation_seconds": 43.962,
+      "B_generation_seconds": 101.356
+    }
+  },
+  "independent_reader_count": 1,
+  "post_reveal_author_count": 1,
+  "unresolved_reader_disagreement_count": 0,
+  "known_hidden_geometry": false,
+  "actual_inputs": {
+    "acquisition_seal_sha256": "9e0e501839b8ab7367a8b4da07c82ffd0dc1de259bd11bdc2da59c73eb73c6dc",
+    "independent_review_sha256": "efca0f5ff639c3614e650464dc945190de4a0235ab46375df4e318af44bc50fa",
+    "author_sha256": "5bbd7ce61e9ae3ecf8302e5dd43c0c7f63cac572737a6a3cd73272da353eb442",
+    "blind_key_sha256": "a0a54dc2569f1f49b640f9348ed0775d4dcf814048cba4a477ffc7d3e51d2722",
+    "mask_diagnostics_sha256": "a59e3b56ed83cb5942a01aacf00fc5bc1ced7a0ad0b97a5eefa69bd9055eb74d",
+    "prereg_sha256": "f98635a4e52fc28f18386e302b35879d968daf6f89e783f6f8405b60de4a8c4b"
+  },
+  "nominal_proxy_scope": {
+    "posthoc_title_leakage_diagnostic_sha256": "25d53b9d2bca71e48ae9a4fa07637f6818fd87147d519cfb931317ee32d21d93",
+    "direct_use_not_physical": true,
+    "description": "Visible title glyph remnants contaminate fixed payload masks in Willow A/B3 and Manju B3. The raw same-grid containment proxy is preserved exactly as direct-use readiness, not isolated pupil displacement or hidden surface truth. No alternate crop, component removal, threshold tuning or replacement success metric."
+  },
+  "scope": "Only two actual generated role anchors and one matched stochastic acquisition per arm. Independent blind judgments fixed; author nonblind confirmation separate. 1 versus3 calls per role, no equal-compute or population claim. Semantic layer quality and nominal mask containment are separate. Hidden surface/profile truth absent."
+}

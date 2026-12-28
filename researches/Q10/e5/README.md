@@ -1,11 +1,24 @@
-# Q10/e5 — Semantic lighting and stable face readability
+# Q10/e5 — Dynamic semantic face lighting
 
-**Status:** planned. Choose an actual suitable fixture and lock the matched protocol before execution.
+Open the sole executed **experiment.ipynb** reader. Real same-geometry skin-only light comparison on the user's earlier scoped Willow c617 WIP (not accepted final art). Same actual original authored normals, fixed common two-band role palette and 14 other original mesh materials. A normal-based toon; B head-local semantic dynamic light threshold. The previous static baked source pigment is disabled equally in both runtime arms to avoid double shadows.
 
-**Comparison.** On one actual fixed role geometry/color field, compare ordinary normal-based toon with an original semantic head-local shadow mask; optionally add hair-cast shadow or selective rim/band as a locked arm.
+**Strict negative: 5/6 numeric.** Actual held hard shade-edge encounters near visible eye/ink/mouth reduce 66.5%, historical unknown-light design-check balanced accuracy improves .718→.777, and moving-light response/continuity is maintained. The predeclared fixed-world rigid pose shade-response guard fails 4.16pp vs 5pp. Visual broader anime bands can be cleaner but nose relief is flatter and fixed ear pigment has a pale seam. No further tuning or production promotion. Native expression, cast/fringe shadows, hair and new rim/specular arms were not tested. Plain GLB default remains exact; the live directional shader is not portable as standard glTF.
 
-**Measures.** Same held cameras and moving key light, measure feature readability, source likeness, cast/pigment artifact separation, rest/motion, ordinary loader fidelity and blind preference.
+## Reproduction
 
-**Relationship to existing evidence.** Q10/e1/e2 measure fixed pigment and geometric normals; e3 ink and e4 painting remain distinct.
+External exact original user-role GLB, historical user reference JPEGs/masks, canonical original Q10/e1 result, and existing pinned dependencies are required. The PNG/JSON of raw GPU captures, source crops, original asset, generated page/JS and raw model arrays remain external. Only source, scalar results and one real ordinary analysis board reproduced in the reader.
 
-Method IDs: M03, M04, M05, M09, M13. See the [pinned source-method inventory](../../../references/modeling-method-inventory.md) for their provenance and prior evidence.
+```bash
+python run.py --source /private/continuous-cranial-side.glb --source-crops /private/registered-crops --prior-result /path/to/animake/researches/Q10/e1/result.json --node-modules /path/to/animake/node_modules --verify-inputs-only
+# Full same-runtime replay: replace --verify-inputs-only with --workdir /private/new-q10e5
+```
+
+Historical exact run used the existing PHX snap stock headless Chromium, Node v22.22.1, Three 0.179.1 and esbuild 0.28.2 (same pinned Q2/e7 isolated capture helper), Python 3.14 with NumPy 2.3.5, SciPy 1.17.0, Pillow 13.0.0. The no-fit protocol and actual page source were locked before any arm pixels. After actual capture, a reporting-only one-pixel pose-part ID edge mismatch was handled without changing geometry, lighting, shader, masks or held/source/sweep metrics; exact original evaluator and bounded adapter preserved. Input-only replay was verified; a second full experiment was not launched.
+
+## Independent actual measurement acceptance
+
+[Independent read-only QA](independent-qa.json) recomputed all 32 × 2 actual condition metrics (24 paired held, five historical source-design and three rigid pose rows), the full 73-row measured sweep, 45 original P/N/index attribute hashes and all three original/restored native default render checks. Strict result remains **5/6 rejected**. Mean held shade-edge encounters 2.140819% → 0.717289%; B worsens 6/24 held conditions, mean tiny shade components 1.833 → 3.083, worst dark-contrast difference passes its non-regression guard. Balanced accuracy on the five historical source images with unknown real lighting .717631 → .776777, dynamic span .774764 → .970092, sweep gate passes. Fixed-world rigid-head pose response A .06797245 / B .04159930, below the required .05 for B. Co-rotated 38,985-pixel pose comparison and all native default restoration/fresh checks exact. The actual c617 Willow geometry was an earlier art-rejected scoped WIP; flatter nose relief, pale fixed ear seam and local regressions remain visible. A source design-match proxy is not ground-truth lighting, human preference, native expression or a final-art acceptance.
+
+**Provenance:** protocol locked 13:21:25Z; earlier implementation-only shader manifest at 13:22:40Z contains distinct earlier viewer source/compiled hashes. The final implementation and actual page were locked 13:24:00Z before capture 13:24:37Z, with unchanged protocol, source, cameras, parameters and gates. Preserve both stage hashes as historical records; the early viewer hashes are not asserted equal to the later ones. The recorded one-edge-pixel pose-ID adjustment (y97, x231 outside the local face) is a reporting-only adapter: the 38,985/38,984 support comparison independently reproduces identical shade classes and MAE; no held/source/sweep change.
+
+Choose a stable fixed skin pigment or normal-based lighting as the ordinary portable default. A head-local semantic threshold can improve particular held views when an explicitly controlled runtime is appropriate; qualify moving light, actual head-relative and fixed-world response, feature contrast, local component continuity and separate material seams. The standard GLB default remains unchanged; this live directional shader is not automatically portable glTF behavior.

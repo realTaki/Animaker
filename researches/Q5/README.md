@@ -11,4 +11,4 @@
 - [e3](e3/experiment.ipynb): actual Fischl one-vs-two anchor comparison. 3/4 gates; zero contradictions in either arm prevents a positive primary result.
 - [e4](e4/experiment.ipynb): actual Willow video temporal residual. Motion compensation misses the distinction between a known abrupt change and ordinary changing visibility; primary gate fails.
 
-- [e5](e5/README.md): staged flat-color/outline, structural guide, hidden-region completion and semantic part extraction versus one-shot generation (planned).
+- [e5](e5/experiment.ipynb): actual staged flat-color/structure/eye part extraction vs one-shot on identical Willow/Manju anchors, eight exact obtained images; 5→6 visible contradictions, strict 2/4 reject. One independent opaque reader plus later nonblind author; staged fixes one Manju eye-side cue but worsens visible landmarks and other defects; title glyph contamination limits nominal extraction proxies.
