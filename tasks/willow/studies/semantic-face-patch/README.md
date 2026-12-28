@@ -66,3 +66,19 @@ python tasks/willow/studies/semantic-face-patch/replay-orbital.py \
 ```
 
 The runner checks 19 historical input hashes, and both independent source replays matched all four original GLB byte hashes. The linked comparison uses the original actual source and clay/stock-loader screenshots.
+
+## Coupled jaw and ear refinement
+
+Refine the continuous carrier with a broad directional shape guide, then check local jaw-to-neck and ear transitions against the same actual source views. The [current comparison](actual-current-head-comparison.jpg) shows the retained original, a rejected local jaw edit and the coupled jaw/clearance-ear result. The coarse half-turn guide from [Q7/e3](../../../../researches/Q7/e3/) informs the lower-face shape; its source camera remains approximate.
+
+The six-view lower-contour mean error improves from 2.199 to 1.937 px on the coupled carrier, while the near-profile chin-to-throat transition still needs work. The selected ear refinement keeps the shared physical attachment and all other face parts intact. The merged current head (00f8b9b) retains 1,648 welded vertices, 3,264 physical triangles and zero measured strict crossings. It is a provisional artistic candidate and is the exact head used in the latest G21 groom comparison.
+
+See the [actual receipt](jaw-role-receipt.json), [source lineage](jaw-role-lineage.json) and [replay receipt](jaw-role-replay.json). Replay from the prior exact orbital and appearance outputs, with the current Q7/e3 source available:
+
+```sh
+python tasks/willow/studies/semantic-face-patch/replay-head-refinement.py \
+  --previous-output /path/to/exact-prior-role-output \
+  --q7-root . --out /path/to/new-head-refinement
+```
+
+The independent geometry replay reproduces all four original GLBs byte for byte, the frozen Q7 guide and the actual region check; the retained visual board uses the original capture.

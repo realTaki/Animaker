@@ -1,0 +1,146 @@
+{
+  "actual_source_frame_png_sha256": "c4e9033547c0438e27acf86d7415cbaeaba27474dad4116f89067e107da5fbb3",
+  "actual_head_geometry_sha256": "39b4b15ec3fd6bcb65dffcd29dcb85269a8057e61e468c2caa150f82032b5f5d",
+  "rear_mask_recipe": "F599 actual source crop; image-raster warm chroma threshold, close2, retain largest component, fill enclosed holes only <=16px. Same nominal physical front crown\u2192chin scale .002m/px for all, rear crop anchor(230,53), 1.789m. Not true camera or exact requested geometry. Lower band y>=194px on stock full frame. Red missing, blue extra.",
+  "eye_recipe": "Actual same physical head P/I independently rastered with all opaque triangles at exact stock close camera 295\u00d7374, height .46m, center(0,1.612,0); near-eye iris/sclera ID pixel counts head only and with actual hair, no back-face filter (geometric conservative). Not photorealistic gaze or camera truth.",
+  "rows": [
+    {
+      "candidate": "G18",
+      "actual_screenshot_sha256": "7734abd1a4af52c1b46bbf62861bca861b9c343ba8523713510ba66b38b7b3de",
+      "rear_nominal_source_silhouette": {
+        "iou": 0.825883292022014,
+        "missing_fraction": 0.11607464028776979,
+        "extra_fraction": 0.07027877697841727,
+        "lower_iou": 0.8205049471170249,
+        "lower_missing_fraction": 0.12913271772587362
+      },
+      "actual_eye_visibility": [
+        {
+          "yaw": 45,
+          "near_eye": "R",
+          "visible_without_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "visible_with_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        },
+        {
+          "yaw": 90,
+          "near_eye": "R",
+          "visible_without_hair_pixels": {
+            "iris": 246,
+            "sclera": 184
+          },
+          "visible_with_hair_pixels": {
+            "iris": 246,
+            "sclera": 184
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        },
+        {
+          "yaw": -90,
+          "near_eye": "L",
+          "visible_without_hair_pixels": {
+            "iris": 247,
+            "sclera": 183
+          },
+          "visible_with_hair_pixels": {
+            "iris": 247,
+            "sclera": 173
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 0.9453551912568307
+        },
+        {
+          "yaw": -45,
+          "near_eye": "L",
+          "visible_without_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "visible_with_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        }
+      ]
+    },
+    {
+      "candidate": "G21",
+      "actual_screenshot_sha256": "5a3c6fdd5136ac249b2359e11639823452144a5e91cbc0872be3334e2aaea21e",
+      "rear_nominal_source_silhouette": {
+        "iou": 0.8339250078773238,
+        "missing_fraction": 0.10748651079136691,
+        "extra_fraction": 0.07025629496402877,
+        "lower_iou": 0.8338109860116001,
+        "lower_missing_fraction": 0.11500995835596596
+      },
+      "actual_eye_visibility": [
+        {
+          "yaw": 45,
+          "near_eye": "R",
+          "visible_without_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "visible_with_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        },
+        {
+          "yaw": 90,
+          "near_eye": "R",
+          "visible_without_hair_pixels": {
+            "iris": 246,
+            "sclera": 184
+          },
+          "visible_with_hair_pixels": {
+            "iris": 246,
+            "sclera": 184
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        },
+        {
+          "yaw": -90,
+          "near_eye": "L",
+          "visible_without_hair_pixels": {
+            "iris": 247,
+            "sclera": 183
+          },
+          "visible_with_hair_pixels": {
+            "iris": 247,
+            "sclera": 173
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 0.9453551912568307
+        },
+        {
+          "yaw": -45,
+          "near_eye": "L",
+          "visible_without_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "visible_with_hair_pixels": {
+            "iris": 570,
+            "sclera": 365
+          },
+          "remaining_iris_fraction": 1.0,
+          "remaining_sclera_fraction": 1.0
+        }
+      ]
+    }
+  ]
+}
