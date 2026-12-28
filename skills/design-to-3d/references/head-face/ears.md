@@ -61,7 +61,7 @@ The tool prints `ok` or `LOOK` for each point below and ends with an error code 
 
 After building, orange dots show the new outline in front. Turn the result with [`glb_tiles.py`](../../../../base/preview/glb_tiles.py) in clay and in colour at 0, 45, 90, 135, 180 and 270°.
 
-**The head is too wide beside the ear.** Outlines cannot see the head behind an ear; it came out about 7% too wide on three characters **[measured]**. Give the fit the cheek line as one more front picture, about three times, so that it counts among many pictures:
+**The head is too wide beside the ear.** Outlines cannot see the head behind an ear; it came out 6 to 8% too wide on three characters **[measured]**. Give the fit the cheek line as one more front picture, about three times, so that it counts among many pictures:
 
 ```python
 line = drawn_line([(half_width, height_below_crown), ...])   # same units as the outlines of the fit
