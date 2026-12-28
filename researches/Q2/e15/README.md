@@ -1,4 +1,4 @@
-# Q2/e12 — Chin, jaw underside and neck of a computed head
+# Q2/e15 — Chin, jaw underside and neck of a computed head
 
 **Status:** active; faults listed, first fix in preparation.
 
@@ -18,6 +18,6 @@ The heads of [Q7/e4](../../Q7/e4/experiment.ipynb), painted by [Q10/e4](../../Q1
 
 **Measures.** On two sample heads with a known neck: distance to the true surface in the jaw, chin and neck area, and on the rest of the head, which must not get worse. On Pilot, Manju and Willow: outline error on frames that were not used, at chin and neck rows. For every file: folds, crossings, open edges and sharp steps in the area after reloading.
 
-**Also handled here, if the cause turns out to be in the head surface:** step across the face at brow height and pinched temples (4, 5), lips missing in profile (6), dark spot on the crown (10), spike in the nape shadow (9). The broken mouth line (7) and tilted front picture of Manju (11) are paint and source problems and are checked in [Q2/e13](../e13/README.md). Real ears (8) are Q2/e14, [issue 9](https://github.com/realTaki/animake/issues/9).
+**Also handled here, if the cause turns out to be in the head surface:** step across the face at brow height and pinched temples (4, 5), lips missing in profile (6), dark spot on the crown (10), spike in the nape shadow (9). The broken mouth line (7) and tilted front picture of Manju (11) are paint and source problems and are checked in [Q2/e16](../e16/README.md). Real ears (8) are Q2/e14, [issue 9](https://github.com/realTaki/animake/issues/9).
 
 No result yet.
