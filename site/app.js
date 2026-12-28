@@ -110,6 +110,26 @@ function renderExperimentDetails(q,e){
  disclosure.addEventListener('toggle',()=>{if(disclosure.isConnected)rememberExperimentDetails(disclosure)});
  return disclosure;
 }
+function figuresFor(qid,eid){return data.figures.filter(f=>f.qid===qid+'/'+eid)}
+function renderExperimentFigures(q,e){
+ const figures=figuresFor(q.id,e.id);if(!figures.length)return null;
+ const strip=elt('div','experiment-media');strip.setAttribute('role','group');
+ strip.setAttribute('aria-label',t('experimentFigures')+' · '+q.id+'/'+e.id);
+ for(const f of figures){
+  const figure=elt('figure','experiment-figure');figure.id=f.id;figure.dataset.qid=f.qid;
+  const button=elt('button','experiment-thumb');button.type='button';button.setAttribute('aria-label',t('enlarge')+': '+translate(f.title));
+  button.append(img('assets/'+f.id+'.webp',f.qid+' — '+translate(f.title)));
+  const expand=elt('span','thumb-expand glass','↗');expand.setAttribute('aria-hidden','true');button.append(expand);
+  button.addEventListener('click',()=>showFigure(f));
+  const caption=elt('figcaption','experiment-figure-title',translate(f.title));caption.title=translate(f.title);
+  figure.append(button,caption);strip.append(figure);
+ }
+ return strip;
+}
+function questionCount(experiments,questionId){
+ const n=experiments.length,m=experiments.reduce((sum,e)=>sum+figuresFor(questionId,e.id).length,0);
+ return fmt(n)+' '+t(n===1?'countExperiment':'countExperiments')+(m?' · '+fmt(m)+' '+t(m===1?'countFigure':'countFigures'):'');
+}
 function renderAtlas(){
  const c=$('atlas'),expanded=new Set([...c.querySelectorAll('.question-card[open]')].map(e=>e.dataset.qid));
  c.querySelectorAll('.experiment-details').forEach(rememberExperimentDetails);c.replaceChildren();
@@ -117,14 +137,17 @@ function renderAtlas(){
   const experiments=filter==='all'?q.experiments:q.experiments.filter(e=>e.status===filter);
   if(filter!=='all'&&!experiments.length&&q.status!==filter)continue;
   const card=elt('details','question-card');card.dataset.qid=q.id;card.open=filter!=='all'||expanded.has(q.id);
-  const sum=elt('summary');sum.append(elt('div','question-id',q.id),elt('h3','question-title',translate(q.title)));
+  const sum=elt('summary'),heading=elt('div','question-heading');heading.append(elt('h3','question-title',translate(q.title)));
+  if(experiments.length)heading.append(elt('p','question-count',questionCount(experiments,q.id)));
+  sum.append(elt('div','question-id',q.id),heading);
   const meta=elt('div','question-meta');meta.append(badge(q.status),elt('span','chevron'));sum.append(meta);card.append(sum);
   const list=elt('div','experiments');
   if(!experiments.length)list.append(elt('p','question-desc',translate(q.summary)));
   for(const e of experiments){
-   const row=elt('div','experiment'),desc=elt('div'),a=link(e.link,translate(e.title),'e-title experiment-link');
+   const row=elt('div','experiment'),desc=elt('div','experiment-copy'),a=link(e.link,translate(e.title),'e-title experiment-link');
    a.setAttribute('aria-label',translate(e.title)+' · '+(e.link.endsWith('.ipynb')?t('notebook'):t('readExperiment')));
    desc.append(a,elt('p','e-copy',translate(e.summary)));row.append(elt('span','e-id',e.id),desc,badge(e.status));
+   const media=renderExperimentFigures(q,e);if(media){row.classList.add('has-figures');if(media.childElementCount>1)row.classList.add('multi-figures');row.append(media)}
    const disclosure=renderExperimentDetails(q,e);if(disclosure)row.append(disclosure);list.append(row)
   }
   card.append(list);const control=elt('div','question-control');control.append(link(q.link,t('researchDetails')));card.append(control);c.append(card)
@@ -132,21 +155,22 @@ function renderAtlas(){
  if(!c.childElementCount)c.append(elt('p','no-match',t('noMatch')))
 }
 function showFigure(f){const box=$('lightbox');currentFigure=f;const image=$('lightbox-image');image.src=`assets/${f.id}.webp`;image.alt=f.qid+' · '+translate(f.title)+' — '+translate(f.caption);$('lightbox-caption').textContent=f.qid+' · '+translate(f.title)+' — '+translate(f.caption);if(!box.open){box.showModal();$('close-lightbox').focus()}}
-function renderGallery(){
- const c=$('gallery');c.replaceChildren();
- for(const f of data.figures){
-  const card=elt('figure','gallery-card');card.style.margin='0';
-  const b=elt('button','figure-button');b.type='button';b.setAttribute('aria-label',t('enlarge')+': '+translate(f.title));
-  b.append(img('assets/'+f.id+'.webp',f.qid+' — '+translate(f.title)));
-  const expand=elt('span','expand glass','↗');expand.setAttribute('aria-hidden','true');b.append(expand);b.addEventListener('click',()=>showFigure(f));
-  const cap=elt('figcaption','figure-copy');cap.append(elt('span','metric-q',f.qid),elt('h3','',translate(f.title)));card.append(b,cap);c.append(card)
- }
-}
 function renderWorkflow(){
  const c=$('workflow');c.replaceChildren();
  for(const s of data.workflow){
   const card=elt('article','step');card.title=translate(s.text);card.setAttribute('aria-label',translate(s.title)+' · '+translate(s.text));card.append(elt('span','step-num',s.n),elt('h3','',translate(s.title)));c.append(card)
  }
 }
-function render(){staticText();renderHero();renderRoles();renderMetrics();renderFilter();renderAtlas();renderGallery();renderWorkflow();if(currentFigure&&$('lightbox').open)showFigure(currentFigure);}
-(async()=>{try{const res=await fetch('data.json');if(!res.ok)throw Error('data');data=await res.json();document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('animaker-language',lang)}catch{};render()}));$('close-lightbox').addEventListener('click',()=>$('lightbox').close());$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))$('lightbox').close()});$('lightbox').addEventListener('close',()=>{currentFigure=null});render();window.animakerReady=true;const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){document.querySelectorAll('.nav nav a,.mobile-nav a').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+entry.target.id)))}} ,{rootMargin:'-18% 0px -70% 0px'});['studio','research','method'].forEach(id=>observer.observe($(id)));}catch(e){console.error('Animake content unavailable',e);$('studio').append(elt('p','no-match',data?t('loadingError'):'Research journal unavailable. · 研究页面暂不可用。'));}})();
+function render(){staticText();renderHero();renderRoles();renderMetrics();renderFilter();renderAtlas();renderWorkflow();if(currentFigure&&$('lightbox').open)showFigure(currentFigure);}
+function revealFigureHash(){
+ let id;try{id=decodeURIComponent(location.hash.slice(1))}catch{return}
+ if(id==='figures'||id==='gallery'||id==='research'){
+  requestAnimationFrame(()=> $('research').scrollIntoView({block:'start',behavior:'instant'}));return;
+ }
+ const figure=data?.figures.find(f=>f.id===id);if(!figure)return;
+ if(filter!=='all'){filter='all';renderFilter();renderAtlas()}
+ const target=$(figure.id);if(!target)return;
+ const question=target.closest('.question-card');if(question)question.open=true;
+ requestAnimationFrame(()=>{target.scrollIntoView({block:'center',behavior:'instant'});target.querySelector('button')?.focus({preventScroll:true})});
+}
+(async()=>{try{const res=await fetch('data.json');if(!res.ok)throw Error('data');data=await res.json();document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('animaker-language',lang)}catch{};render()}));$('close-lightbox').addEventListener('click',()=>$('lightbox').close());$('lightbox').addEventListener('click',e=>{if(e.target===$('lightbox'))$('lightbox').close()});$('lightbox').addEventListener('close',()=>{currentFigure=null});render();window.animakerReady=true;window.addEventListener('hashchange',revealFigureHash);revealFigureHash();const observer=new IntersectionObserver(entries=>{for(const entry of entries)if(entry.isIntersecting){document.querySelectorAll('.nav nav a,.mobile-nav a').forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+entry.target.id)))}} ,{rootMargin:'-18% 0px -70% 0px'});['studio','research','method'].forEach(id=>observer.observe($(id)));}catch(e){console.error('Animake content unavailable',e);$('studio').append(elt('p','no-match',data?t('loadingError'):'Research journal unavailable. · 研究页面暂不可用。'));}})();

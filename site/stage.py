@@ -41,15 +41,40 @@ def validate_experiment_details(manifest, repository):
     return len(seen)
 
 
+def validate_figure_context(manifest, site_directory, public_paths):
+    """Each curated figure belongs to exactly one existing experiment card."""
+    cards = {q["id"] + "/" + e["id"] for q in manifest["questions"] for e in q["experiments"]}
+    seen = set()
+    for figure in manifest["figures"]:
+        fid = figure["id"]
+        if not re.fullmatch(r"[a-z0-9-]+", fid) or fid in seen:
+            raise ValueError(f"Invalid or duplicate research figure ID: {fid}")
+        seen.add(fid)
+        if figure["qid"] not in cards:
+            raise ValueError(f"Orphan research figure: {fid}")
+        for key in ("title", "caption"):
+            text = figure.get(key)
+            if (not isinstance(text, dict) or set(text) != {"en", "zh"}
+                    or any(not isinstance(v, str) or not v.strip() for v in text.values())):
+                raise ValueError(f"Missing bilingual figure {key}: {fid}")
+        rel = f"assets/{fid}.webp"
+        if rel not in public_paths or not (site_directory / rel).is_file():
+            raise ValueError(f"Unavailable curated research figure: {fid}")
+    return len(seen)
+
+
 def main():
     if len(sys.argv) != 2:
         raise SystemExit("Usage: python3 site/stage.py OUTPUT")
     output = Path(sys.argv[1]).resolve()
     if output == SOURCE or SOURCE in output.parents or output in SOURCE.parents:
         raise SystemExit("Stage must be separate from the source directory")
-    count = validate_experiment_details(json.loads((SOURCE / "data.json").read_text(encoding="utf-8")), SOURCE.parent)
+    manifest = json.loads((SOURCE / "data.json").read_text(encoding="utf-8"))
+    count = validate_experiment_details(manifest, SOURCE.parent)
     print(f"Bilingual experiment details verified: {count}")
     paths = (SOURCE / "public-files.txt").read_text(encoding="utf-8").splitlines()
+    figures = validate_figure_context(manifest, SOURCE, set(paths))
+    print(f"Curated figures mapped to experiment cards: {figures}")
     if len(paths) != len(set(paths)) or set(paths) & FIXED != FIXED:
         raise SystemExit("Missing or duplicate required public files")
     if any(p not in FIXED and not re.fullmatch(r"assets/[a-z0-9-]+\.webp", p) for p in paths):
