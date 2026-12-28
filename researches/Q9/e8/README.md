@@ -1,6 +1,6 @@
 # Q9/e8 — Official persistent Blender MCP versus CLI local editing
 
-**Status:** planned/queued after Q9/e5. Use the official Lab MCP supported Blender 5.1+ route (prefer current compatible 5.2 LTS); confirm exact release, source commit and add-on installation/runtime on the actual selected Cloud/PHX machine before freezing the trial. No result yet.
+**Status:** evidence ready. Actual native persistent edit comparison and terminate repeat; owner archive pending.
 
 **Question.** Does the [official Blender Lab MCP server](https://www.blender.org/lab/mcp-server/) reduce latency, setup burden and repeated scene loading while preserving actual editable role output? The [official implementation](https://projects.blender.org/lab/blender_mcp/src/branch/main/readme.md) connects to an existing Blender process via an add-on. Verify the supported headless/background synchronous request route and tool surface before using it in a matched test.
 

@@ -1,5 +1,7 @@
 # Optional Blender tooling: compatibility and workflow lessons
 
+[Complete source-method and Q/e inventory](modeling-method-inventory.md) connects all 43 reviewed skill entries and 128 distinct techniques to Animake evidence and planned comparisons. Consult the specific method and its tested scope when selecting a workflow.
+
 Reviewed the [EL4CTEO Blender Skills 2.1.3 source](https://github.com/EL4CTEO/blender-skills/tree/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e) (MIT, [license](https://github.com/EL4CTEO/blender-skills/blob/d26a1324ab74b5e1b952b1f7d5e776231d3aae8e/LICENSE), Copyright 2026 EL4CTEO). Its headless tools target Blender 5.2/5.3. We inspected actual implementation and tested selected scripts directly using the installed Blender 4.3.2 and two attributed source models from [Q2/e6](../researches/Q2/e6/experiment.ipynb). This is a tool compatibility check; the project continues to support lightweight Three.js authoring and optional Blender.
 
 ## Observed behavior

@@ -5,7 +5,7 @@ description: Model, revise, and verify editable 3D assets from designs, multivie
 
 # Design to usable 3D
 
-Create a convincing, editable model with portable geometry and motion. Choose lightweight Three.js + Three-Live or Blender 5.1+ + [official MCP](https://www.blender.org/lab/mcp-server/) (performance study [Q9/e8](../../researches/Q9/e8/README.md) queued). Both are local routes; keep shared camera, rest-space, semantic IDs, export and QA contracts.
+Create a convincing, editable model with portable geometry and motion. Choose lightweight Three.js + Three-Live or Blender 5.1+ + [official MCP](https://www.blender.org/lab/mcp-server/) (performance study [Q9/e8](../../researches/Q9/e8/README.md) evidence ready). Share camera, rest-space, semantic IDs, export and QA contracts.
 
 ## Choose the current stage
 
@@ -25,9 +25,9 @@ Read only the relevant guide and its linked references. For revisions, return to
 
 - **Form and semantic modules first.** Establish coherent skull/face and body volumes; author ear, eye socket/lid and optics, lip opening/cavity, teeth/tongue, and hair locks as simple editable modules. Join skin across deforming boundaries when useful; seat independent optical/oral/hair parts with real clearance. Add density where shape or articulation requires it.
 - **Observe rather than assume.** Separate camera/scale/pose drift from shape error. Keep observed features, occlusion and uncertainty distinct. Preserve raw designer/generator inputs alongside separately derived diagnostics. Reserve genuinely unseen angles where possible.
-- **Iterate economically.** Use fast fixed-camera silhouette checks through the [persistent Three-Live route](../../researches/Q9/e4/experiment.ipynb) or an equivalent tool. At meaningful milestones inspect actual wireframe, gray clay, unlit base and final stylized view. Compare the specific changed feature and its neighboring surfaces, not a single global score.
+- **Iterate economically.** Use fast fixed-camera silhouette checks through the [persistent Three-Live route](../../researches/Q9/e4/experiment.ipynb) or an equivalent tool. From the first cage and after meaningful changes, overlay visible indexed wire/semantic loops and named landmark vertices directly on registered front, oblique and profile references; distinguish hidden edges. Inspect clay, base and final color. Compare the specific changed feature and its neighboring surfaces, not a single global score.
 - **Preserve editability and motion.** Use shared semantic part IDs, traceable cage-to-surface mapping, native local controls, real aperture/cavity topology and component bindings. With topology changes, explicitly map UV corners, skin weights, morphs and attachment identities. Evaluate actual intermediate poses and an independent standard export reload before finishing.
-- **Use evidence to choose methods.** Read the [actual Q/e index](../../researches/README.md) at important decisions. Transfer verified findings into skills. Start with an existing Q; add an e for a substantive matched comparison. Append successive measured evidence to its one current notebook, then revise the relevant skill guide.
+- **Use evidence to choose methods.** Read the [actual Q/e index](../../researches/README.md) and [source-method map](../../references/modeling-method-inventory.md) to choose techniques. Transfer findings into skills. Start with an existing Q; add an e for a substantive matched comparison. Append successive measured evidence to its one current notebook, then revise the relevant skill guide.
 
 ## Further reference, only when useful
 
