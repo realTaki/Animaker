@@ -8,6 +8,8 @@
 
 [Character source catalog — links and exact input identities](character-source-catalog.md) gives 19 observed original files with explicit creator links, permissions, exact byte counts and SHA-256 identities. Start with lawful CC0 authoring bases or qualified per-model reuse, and choose actual topology/rig evidence over a preview. Original assets remain external. See [Q2/e18](../researches/Q2/e18/experiment.ipynb) for the measured source-qualification comparison.
 
+[Existing shared body/hand reuse readback](body-module-reuse/README.md) documents four exact native historical Willow module replays (49,412 triangles, 1.57 s) and existing Pilot/Willow role profile/garment adapters. This is a practical operator discovery and existence check, not an accepted new fitted role or a target density.
+
 ## Complementary actual 3D datasets
 
 Catalog and release contents checked on 2026-12-27/28. Paper dataset sizes, published ID lists and directly downloadable files describe different things. These sources complement game-style geometry with larger avatar and editable-part coverage; choose samples that match the intended morphology and preserve each original model's terms and provenance.
