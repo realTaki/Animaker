@@ -1,0 +1,22 @@
+{
+ "schema":"Q5/e1-known-model-real-chirality-v1",
+ "source_id":"10000031",
+ "source_url":"https://hjtstudio.com/gi/10000031",
+ "raster":320,
+ "target_semantics":{"iris":6,"ornament":7,"patch":8},
+ "fit_yaw_elevation":[[0,0],[30,0],[-30,0],[60,0],[-60,0],[45,25],[-45,-25]],
+ "held_yaw_elevation":[[18,12],[-18,-12],[73,18],[-73,-18],[108,5],[-108,-5],[154,20],[-154,-20],[38,-22],[-38,22]],
+ "context_voxel_m":0.003,
+ "min_visible_pixels":8,
+ "front_absence_cos_min":0.5,
+ "depth_margin_m":0.002,
+ "possible_dilation_px":4,
+ "missing_certain_pixels":24,
+ "conflict_centroid_min_px":6,
+ "reprojection_centroid_gate_px":10,
+ "absolute_false_conflict_max":0.10,
+ "relative_false_conflict_reduction":0.5,
+ "coverage_min":0.70,
+ "optimization":{"seed":20261228,"popsize":7,"maxiter":35,"polish":false,"tol":0.001},
+ "geometry_model":"axis_aligned_ellipsoid"
+}

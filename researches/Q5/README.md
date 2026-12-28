@@ -6,6 +6,6 @@
 
 **Metrics.** Conflict precision/recall and localization, handedness/part-count accuracy, false-positive rate on coherent views, downstream 3D quality, and runtime.
 
-- [e1](e1/README.md): coarse-model accessory chirality and occlusion (active; real-data repeat assigned).
+- [e1](e1/experiment.ipynb): actual coarse-model chirality/occlusion (coherent-negative stage 4/4; 6 to 0 false flags on 30 known coherent observations; no positive sensitivity measured).
 - [e3](e3/experiment.ipynb): actual Fischl one-vs-two anchor comparison. 3/4 gates; zero contradictions in either arm prevents a positive primary result.
 - [e4](e4/experiment.ipynb): actual Willow video temporal residual. Motion compensation misses the distinction between a known abrupt change and ordinary changing visibility; primary gate fails.

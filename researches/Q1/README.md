@@ -7,7 +7,7 @@
 **Metrics.** True camera/pose error where known, held-view reprojection/mask IoU, flip detection accuracy, abstention rate, downstream 3D error, and runtime.
 
 - [e1](e1/experiment.ipynb): actual-source Pilot camera/contour and known-source Lumine versus generated face-shell checks (both reject automatic correction).
-- [e2](e2/README.md): sector-sensitive camera abstention (active; independent real-data repeat queued).
+- [e2](e2/experiment.ipynb): real-source sector-sensitive abstention (4/6 negative: all arms accept five beneficial and zero harmful; six extra AI warnings have unknown yaw truth).
 - [e4](e4/experiment.ipynb): object-agnostic 64-state cyclic-orbit MAP auditing and exact slice-raycast LOVO calibration on actual game models (Lumine `10000007`, Ningguang `10000027`) and real AI 8-view sheets; later confidence-weighted and local-axis held tests fail, while the Barbara boundary-band comparison passes all six scoped silhouette gates.
 
 (Historical label `Q1/e3` maps to [Q5/e1](../Q5/e1/README.md).)
