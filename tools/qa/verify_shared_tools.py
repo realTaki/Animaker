@@ -104,7 +104,7 @@ def role_maps():
         panel = lambda name, i: (lambda im: np.array(im.crop((i * im.width // 3, 0, (i + 1) * im.width // 3, im.height))))(Image.open(folder / name).convert('RGB'))
         for i, view in enumerate(record['views']):
             n = np.array(Image.open(folder / f"normal-map-f{view['frame']:03d}.png").convert('RGB')) if role == 'manju' else panel('normal-map-three-view.png', i)
-            a, b, x, y = guidance_maps.normal_map(n), guidance_maps.depth_map(panel('depth-map-three-view.png', i)), view['normal_raw'], view['depth_raw']
+            a, b, x, y = guidance_maps.normal_map(n, True), guidance_maps.depth_map(panel('depth-map-three-view.png', i)), view['normal_raw'], view['depth_raw']
             pairs = [(a['pixels'], x['native_pixels']), (a['length_within_25pct'], x['unit_075_125_fraction']), (a['length_within_10pct'], x['unit_090_110_fraction']),
                      (a['length_median'], x['norm_median']), (a['faces_viewer'], x['positive_z_fraction']), (b['pixels'], y['native_pixels']),
                      (b['grey'], y['gray_channel_maxspread_2_fraction']), (b['near_white'], y['near_white_fraction']), (b['near_black'], y['far_black_fraction'])]
@@ -112,7 +112,7 @@ def role_maps():
             count += len(pairs)
             green_down = n.copy()
             green_down[..., 1] = np.where(n.max(2) > 24, 255 - n[..., 1], 0)
-            flips += not a['problems'] and not b['problems'] and any('green' in p for p in guidance_maps.normal_map(green_down)['problems'])
+            flips += not a['problems'] and not b['problems'] and any('green' in p for p in guidance_maps.normal_map(green_down, True)['problems'])
     say(worst < 1e-12, f'guidance maps, Q2/e12: {count} recorded numbers, largest difference {worst:.1e}')
     say(flips == 9, f'guidance maps: {flips} of 9 real maps pass as they are and are caught with green turned over')
 

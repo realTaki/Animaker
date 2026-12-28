@@ -29,8 +29,10 @@ class GuidanceMaps(unittest.TestCase):
         m, n, _ = ball()
         self.assertEqual(normal_map(paint(n, m))['problems'], [])
         for change, word in (([1, -1, 1], 'green'), ([-1, 1, 1], 'red'), ([1, 1, -1], 'faces away')):
-            self.assertIn(word, ' '.join(normal_map(paint(n * change, m))['problems']))
+            self.assertIn(word, ' '.join(normal_map(paint(n * change, m), whole=True)['problems']))
         self.assertTrue(any('not directions' in p for p in normal_map(paint(n * .3, m))['problems']))
+        bowl = normal_map(paint(n * [-1, -1, 1], m))  # correct for a hollow cut off at its rim, so only a warning
+        self.assertEqual((bowl['problems'], len(bowl['warnings'])), ([], 2))
         unit, length = decode(paint(n, m))
         self.assertLess(np.abs(length[m] - 1).max(), .02)
         self.assertLess(np.abs(unit - n)[m].max(), .02)
@@ -39,6 +41,7 @@ class GuidanceMaps(unittest.TestCase):
         m, _, z = ball()
         grey = np.where(m, 60 + 2 * np.nan_to_num(z), 0).astype(np.uint8)[..., None].repeat(3, 2)
         self.assertEqual(depth_map(grey)['problems'], [])
+        self.assertIn('one grey', depth_map(np.where(m[..., None], [128] * 3, 0).astype(np.uint8))['problems'][0])
         self.assertTrue(depth_map(np.where(m[..., None], [200, 120, 90], 0).astype(np.uint8))['problems'])
 
 
