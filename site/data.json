@@ -1110,8 +1110,8 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "Generated depth degrades HJT held error; 9 role maps align coarsely, optical cues conflict.",
-            "zh": "生成深度使HJT留出误差增大；9组角色图粗对齐后眼区线索仍冲突。"
+            "en": "Depth Anything V2 Small cuts ImageGen error 30.76→8.38 mm; joint vs normals 3/5.",
+            "zh": "Depth Anything V2 Small使留出误差30.76→8.38mm；联合相较法线3/5。"
           },
           "link": "researches/Q2/e12/experiment.ipynb"
         },
@@ -1595,6 +1595,19 @@
             "zh": "实测图集密度、烘焙与留出近景质量。"
           },
           "link": "researches/Q9/e7/README.md"
+        },
+        {
+          "id": "e8",
+          "title": {
+            "en": "Persistent Blender MCP",
+            "zh": "Blender 常驻 MCP"
+          },
+          "status": "planned",
+          "summary": {
+            "en": "Matched local edits vs repeated CLI; timing, footprint and fidelity.",
+            "zh": "同样局部编辑与重复CLI对照，测耗时、占用及保真。"
+          },
+          "link": "researches/Q9/e8/README.md"
         }
       ]
     },
@@ -1923,12 +1936,12 @@
       "id": "q2-depth-vs-normal",
       "qid": "Q2/e12",
       "title": {
-        "en": "Relative depth vs. normals",
-        "zh": "相对深度与法线"
+        "en": "Purpose-built depth vs. ImageGen",
+        "zh": "专用深度模型与生成深度图"
       },
       "caption": {
-        "en": "Actual known-source normal-only vs depth/combined geometry.",
-        "zh": "真实已知源，法线、深度与融合的几何对照。"
+        "en": "Actual known-source comparisons, normal-only, generated depth and local CPU depth. Visible point estimates, not a complete mesh.",
+        "zh": "真实已知源，法线、生成深度图与本地CPU深度对照。可见点估计，非完整网格。"
       }
     },
     {
