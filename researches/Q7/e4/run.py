@@ -220,9 +220,11 @@ def write_textured_glb(path, s, r, picture=None, levels=LEVELS, around=72):
     P, n = s.mesh(r, levels, around)
     P[0], n[0] = P[0].mean(0), (0, -1, 0)
     P, n = np.concatenate([P, P[:, :1]], 1), np.concatenate([n, n[:, :1]], 1)
-    foot = np.repeat([[[0, s.height, s.centre[2]]]], around + 1, 1)
+    foot = np.repeat([[[0, s.height, s.centre[2]] if P[-1, :, 1].max() <= s.height else P[-1].mean(0)]], around + 1, 1)
     P, n = np.concatenate([P, foot]), np.concatenate([n, np.repeat([[[0., 1, 0]]], around + 1, 1)])
     uv = np.stack(np.meshgrid(np.arange(around + 1) / around, np.r_[np.arange(levels) / (levels - 1), 1]), -1)
+    if hasattr(s, 'texture_place'):
+        uv = s.texture_place(np.minimum(np.arange(levels + 1), levels - 1)[:, None], np.arange(around + 1) / around, levels)
     k = np.arange(P.shape[0] * P.shape[1]).reshape(P.shape[:2])
     a, b, c, d = k[:-1, :-1], k[1:, :-1], k[1:, 1:], k[:-1, 1:]
     faces = np.concatenate([np.stack([a, b, c], -1)[:-1].reshape(-1, 3), np.stack([a, c, d], -1)[1:].reshape(-1, 3)])
@@ -243,7 +245,8 @@ def write_textured_glb(path, s, r, picture=None, levels=LEVELS, around=72):
            'accessors': [{'bufferView': i, 'componentType': t, 'count': x.size if kind == 'SCALAR' else len(x), 'type': kind} for i, (x, t, kind) in enumerate(zip(parts, (5126, 5126, 5126, 5125), ('VEC3', 'VEC3', 'VEC2', 'SCALAR')))]}
     doc['accessors'][0].update(min=parts[0].min(0).tolist(), max=parts[0].max(0).tolist())
     if picture is not None:
-        doc.update(images=[{'bufferView': 4, 'mimeType': 'image/jpeg'}], textures=[{'source': 0}])
+        doc.update(images=[{'bufferView': 4, 'mimeType': 'image/jpeg'}], textures=[{'source': 0, 'sampler': 0}],
+                   samplers=[{'magFilter': 9729, 'minFilter': 9987, 'wrapS': 10497, 'wrapT': 33071}])  # around the head it repeats; crown and neck must not mix
         material['pbrMetallicRoughness']['baseColorTexture'] = {'index': 0}
     text = json.dumps(doc).encode()
     text += b' ' * (-len(text) % 4)

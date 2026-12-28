@@ -18,6 +18,8 @@
 - [e10](e10/experiment.ipynb): smooth contour-defined base plus bounded local normal relief (actual HJT 4/5 and native Manju 3/5 primary gates; both rejected).
 - [e11](e11/experiment.ipynb): actual HJT comparative ear gates fail; Manju oblique placement improves projected support/root but leaf geometry remains; generated normal relief fails 6/7.
 - [e12](e12/experiment.ipynb): actual generated depth anchors fail 4/8; near-held normal-only 9.08 mm vs depth 30.48 mm and combined 29.68 mm. Nine actual role map pairs align coarsely but optical gradients conflict. Depth Anything V2 Small beats ImageGen depth 6/6 (30.76→8.38 mm on seven-arm near-held support); joint vs normal-only fails 3/5.
+- [e15](e15/experiment.ipynb): chin, jaw underside and neck of a computed head. Two joined forms remove all folds on five heads; the gain in accuracy is uneven.
+- [e16](e16/experiment.ipynb): eye and mouth openings in a computed head. Clean cut along the drawn lines on three characters; separate eyes sit closer to unused film frames than painted ones on two of them, the mouth does not gain.
 
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 
