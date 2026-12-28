@@ -1,0 +1,43 @@
+{
+  "generator": "OpenAI ImageGen, first-party; no explicit model version or seed exposed",
+  "call_count": 2,
+  "original_tool_image_urls_only": true,
+  "retrieval_from_retained_store_not_reroll": true,
+  "verified_recovery_utc": "2026-12-28T00:26:01.914011+00:00",
+  "prompt": "Use the supplied matte 3D diagnostic character reference image(s) as a strictly fixed identity and geometry, not as inspiration for redesign. Generate ONE single high-quality image contact sheet with exactly FOUR columns and TWO rows, eight evenly sized square-like panels, identical crop, head scale, dark gray background, matte tan hair shading and ivory gray clay skin, no new textures. Reproduce the SAME fixed head/bust with its same sculpted anime face and fixed fringe, hair bundles, one small dark eye-cover partly concealed by bangs, one purple bat-like top ornament on that SAME anatomical side, and one exposed turquoise iris on the OPPOSITE anatomical side. Never mirror or move these local features to the other anatomical side, never duplicate the purple emblem or iris/patch merely to make a symmetric face; genuine occlusion should hide details when they would be hidden in solid 3D. Match actual reference style including simple mesh shading, no beautification or costume redesign. The head, torso, eyes, face expression, hair geometry, camera distance, relative scale, background and light must stay fixed; rotate the camera around the model, not facial features. Top row left to right: yaw 0\u00b0 FRONT, yaw +45\u00b0 (view the eye-cover/ornament side closer), yaw +90\u00b0 full profile on that same side, yaw 180\u00b0 BACK. Bottom row left to right: yaw \u221290\u00b0 opposite profile, yaw \u221245\u00b0 (exposed iris side closer), yaw +45\u00b0, elevation +25\u00b0 looking down from above, yaw \u221245\u00b0, elevation +25\u00b0 looking down from above. All other elevations 0\u00b0. Small clear English label at the same place in each panel with requested yaw and elevation. Keep panels separated with modest safe margins, do not blend, crop away the top ornament, or add annotations or reference pictures into the output. This is a controlled diagnostic turntable of one static stylized 3D anime bust rendered looking at that model from these eight different camera angles, not a character design sheet or eight independent character interpretations.",
+  "arm_map": {
+    "L8X": "A",
+    "V2N": "B"
+  },
+  "A_anchor": {
+    "path": "identity_detail/actual-p000-p000.png",
+    "sha256": "7150300d226dd5c6ac029923054a17d1e678d7e8885841158ec158762c6616ee"
+  },
+  "B_additional_anchor": {
+    "path": "identity_detail/actual-p045-m025.png",
+    "sha256": "51fb95aeccaae0dceb598aac26e862297c0756ab402ffe6e544da00f28277e10"
+  },
+  "images": {
+    "L8X": {
+      "bytes": 1415143,
+      "sha256": "291fc74448ad62c49e8bb9e659af653158b2c3feb44960ba64eaa323522f4b8f",
+      "size_px": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "path": "references/hjt/generated/fischl-identity-single-anchor-ai.png"
+    },
+    "V2N": {
+      "bytes": 1456264,
+      "sha256": "5a986fb8152163e021c6b0dc2d5b42351d5b982e198b601f30ccdb5c513ce337",
+      "size_px": [
+        1774,
+        887
+      ],
+      "mode": "RGB",
+      "path": "references/hjt/generated/fischl-identity-two-anchor-ai.png"
+    }
+  },
+  "originalReceiptSHA256": "9557a90979338de3dfd3427759b8951c44fc292cbd88c9488e09a3fd280b79f9"
+}

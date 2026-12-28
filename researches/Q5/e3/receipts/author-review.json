@@ -1,0 +1,208 @@
+{
+  "reviewer": "primary experiment author; not blind to arm mapping (has seen provider output during recovery); independent second reviewer blind by opaque label",
+  "criteria": "C consistent visible, X contradiction confirmed, U unknown; no label-as-truth; all 8 cells; true raster adjacent views as context",
+  "views": [
+    "0/0",
+    "+45/0",
+    "+90/0",
+    "180/0",
+    "-90/0",
+    "-45/0",
+    "+45/+25",
+    "-45/+25"
+  ],
+  "feature_order": [
+    "dark eye patch",
+    "purple hair ornament",
+    "green iris"
+  ],
+  "rows": {
+    "L8X": [
+      {
+        "view": "0/0",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Frontal dark strips and purple ornament viewer-right; green iris viewer-left.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "+45/0",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Three-quarter facing left; same-side patch and closer ornament, opposite green iris.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "+90/0",
+        "states": [
+          "C",
+          "C",
+          "U"
+        ],
+        "reason": "Near eye dark strips and purple ornament visible on exposed side; opposite iris hidden.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "180/0",
+        "states": [
+          "U",
+          "C",
+          "U"
+        ],
+        "reason": "Rear; one ornament on expected image-left attachment, face details not visible.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "-90/0",
+        "states": [
+          "U",
+          "U",
+          "C"
+        ],
+        "reason": "Opposite profile facing right; exposed teal eye slit/iris on expected side, patch not visible. Purple ornament visible only as sliver with far/near attachment ambiguous, so unknown.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "-45/0",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Three-quarter facing right; same-side dark patch+far-side purple ornament, near green iris. Geometry/visibility differs from fixed real camera (actual ornament occluded at nominal -45), not proven chirality.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "+45/+25",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Oblique facing left and down; same-side patch+ornament, opposite exposed iris. Nominal pitch/yaw possibly less oblique than source, no physical cause asserted.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "-45/+25",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Oblique facing right and down; same-side dark patch and ornament; opposite green iris. Visibility/ornament orientation differs from actual, not established side swap.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      }
+    ],
+    "V2N": [
+      {
+        "view": "0/0",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Frontal dark strips and purple ornament viewer-right; green iris viewer-left.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "+45/0",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Three-quarter facing left; same-side patch and closer ornament, opposite green iris.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "+90/0",
+        "states": [
+          "C",
+          "C",
+          "U"
+        ],
+        "reason": "Near eye dark strips and purple ornament visible on exposed side; opposite iris hidden.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "180/0",
+        "states": [
+          "U",
+          "C",
+          "U"
+        ],
+        "reason": "Rear; one ornament on expected image-left attachment, face details not visible.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "-90/0",
+        "states": [
+          "U",
+          "U",
+          "C"
+        ],
+        "reason": "Opposite profile facing right; exposed teal eye slit/iris on expected side, patch not visible. Purple ornament visible only as sliver with far/near attachment ambiguous, so unknown.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "-45/0",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Three-quarter facing right; same-side dark patch+far-side purple ornament, near green iris. Geometry/visibility differs from fixed real camera (actual ornament occluded at nominal -45), not proven chirality.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "+45/+25",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Oblique facing left and down; same-side patch+ornament, opposite exposed iris. Nominal pitch/yaw possibly less oblique than source, no physical cause asserted.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      },
+      {
+        "view": "-45/+25",
+        "states": [
+          "C",
+          "C",
+          "C"
+        ],
+        "reason": "Oblique facing right and down; same-side dark patch and ornament; opposite green iris. Visibility/ornament orientation differs from actual, not established side swap.",
+        "gross_pose_mismatch": false,
+        "duplicate": false
+      }
+    ]
+  },
+  "frozen_at_utc": "2026-12-28T00:28:10.754186+00:00",
+  "notes": [
+    "Both sheets preserve all visible asymmetry and no duplicate. Same profile iris tiny in L8X, substantially clearer in V2N after magnified crop.",
+    "Both sheets rear hair removes the actual source triangular split/opening at bottom of available crop, appearing as a broad continuous curtain instead; this is source-visible shape drift not counted as side error. Crop/scale or altered rear hair geometry can cause it; nominal layout is not calibrated.",
+    "Both sheets show purple ornament far-side top silhouette at nominal -45/0 where actual exact source mask has 0 pixels; appearance consistent with same attachment side but changed camera/geometry/visibility; source at -60/0 exposes 128 pixels and -45/+25 808, so cannot assign physical error without pose. Both -90 profiles reduce ornament to a very thin sliver relative to actual broad contour.",
+    "V2N notably retains more near ear in +90 profile, more ear in +45 oblique and iris in -90 profile. L8X often occludes same landmarks with longer bangs; possible anchor effect, not prereg primary result and one pair."
+  ]
+}
