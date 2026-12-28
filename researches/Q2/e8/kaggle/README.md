@@ -10,6 +10,6 @@ Replace the two template markers with `repr('cpu')` or `repr('gpu')` (replacing 
 
 A separate bounded GPU-only prediction feasibility test evaluates the LiteRT device rather than repeating the full matched fit.
 
-The single Pilot bbox intervention uses `trial-pilot-full-head.py`: expansion 1.2 of a centered pre-expansion square of length 373.3333 yields the exact original 448-square GLR ROI (float32 scale 1/origin 0). Expand the input marker to the one Pilot row; the common GMR bbox also changes. All other fitting settings are preserved. The private output keeps actual dense targets and fitted geometry before rendering. Source/launch hashes and UTC are retained.
+The single Pilot bbox intervention uses `trial-pilot-full-head.py`: expansion 1.2 of a centered pre-expansion square of length 373.3333 yields the exact original 448-square GLR ROI (float32 scale 1/origin 0). Expand the input marker to the one Pilot row; the common GMR bbox also changes. All other fitting settings are preserved. The completed actual run keeps all 729 dense targets and fitted geometry before rendering, and its verified result is linked in the [full-pipeline study](../full-pipeline/README.md). Source/launch hashes and UTC are retained.
 
 [GPU predictor-only protocol](gpu-predictor-probe-protocol.md) and [runner](gpu-predictor-probe.py) compare CPU vs requested full GPU LiteRT delegation on actual pinned inputs, with device and output parity checks. This isolated feasibility test has no JAX fitting or renderer timing. Its actual result is pending.

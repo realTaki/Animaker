@@ -867,8 +867,8 @@
           },
           "status": "negative",
           "summary": {
-            "en": "6.6 ms mesh; CUDA fit 2.38–2.54× faster, but the official fit misses the source.",
-            "zh": "网格 6.6 ms；CUDA 拟合快 2.38–2.54 倍，完整拟合仍偏离参考。"
+            "en": "Pilot full-head crop: 64.98→17.32 px. Faster CUDA fitting; human shape remains mismatched.",
+            "zh": "Pilot 全头裁剪：64.98→17.32 px。CUDA拟合更快，真人形态仍不匹配。"
           },
           "link": "researches/Q2/e8/experiment.ipynb"
         }
@@ -1259,8 +1259,8 @@
           },
           "status": "negative",
           "summary": {
-            "en": "Default normals 7/8; partial blending reduces stray shade on both actual faces.",
-            "zh": "默认法线 7/8；半强度混合减少两张真实脸的杂散阴影。"
+            "en": "Default 7/8 gates; blind readability prefers Laplacian on both roles.",
+            "zh": "默认法线7/8；两角色盲评均偏好拉普拉斯的阴影可读性。"
           },
           "link": "researches/Q10/e2/experiment.ipynb"
         },
@@ -1466,12 +1466,12 @@
       "id": "q2-gnm-prior",
       "qid": "Q2/e8",
       "title": {
-        "en": "A fast human prior, tested on anime",
-        "zh": "快速真人先验遇上动漫"
+        "en": "GNM: correct the internal crop",
+        "zh": "GNM：修正内部裁剪"
       },
       "caption": {
-        "en": "Actual mean, bounded and wider fitted GNM meshes. More shape freedom increases folds without meeting the held target.",
-        "zh": "真实平均、有限及放宽 GNM 拟合网格。更大参数范围引入折叠，仍未达到留出目标。"
+        "en": "Same actual input; full-head ROI improves alignment but the fitted realistic shape still misses the design.",
+        "zh": "同一真实输入：完整头部ROI改善对齐，真人网格仍偏离设计。"
       }
     },
     {
@@ -1494,8 +1494,8 @@
         "zh": "固定几何的光照法线"
       },
       "caption": {
-        "en": "Actual Willow and Manju: partial blend reduces stray patches; retain nose relief.",
-        "zh": "真实 Willow 与 Manju：部分混合减少杂散阴影，仍需保留鼻部起伏。"
+        "en": "Actual Willow and Manju: partial blend reduces stray patches; blind readability favors Laplacian.",
+        "zh": "真实 Willow 与 Manju：半强度减少碎片，盲评更偏好拉普拉斯。"
       }
     }
   ],

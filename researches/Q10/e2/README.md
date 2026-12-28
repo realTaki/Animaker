@@ -22,4 +22,15 @@ From this study directory, explicit external paths. Python: NumPy, SciPy, Pillow
     python -B make_board.py --willow_board "$WILLOW_BOARD" --manju_board "$MANJU_BOARD" --run run-replay --out board-replay.jpg
 The result file contains all 4×576 observations per role and per-camera aggregate, no original geometry. Reproducible numerical records except wall timing. The board is a fixed illustrative subset, not a cherry-picked best angle.
 ## Modeling decision
-Keep authored skin geometry, physical lighting/occlusion, and graphic shade appearance separate. Try partial proxy normals to reduce excessive fragmented shadows, but retain physical nose/jaw relief with region-aware controls and verify real multi-light/multi-angle conditions. A physically-cast shadow, movable-light response, and final art acceptance require separate direct evidence. Prefer a region-aware partial normal field before replacing the whole lighting-normal field. The independent blind preference review is pending; the measured rejection and actual comparison board are available now.
+Keep authored skin geometry, physical lighting/occlusion, and graphic shade appearance separate. Try partial proxy normals to reduce excessive fragmented shadows, but retain physical nose/jaw relief with region-aware controls and verify real multi-light/multi-angle conditions. A physically-cast shadow, movable-light response, and final art acceptance require separate direct evidence. Prefer a region-aware partial normal field before replacing the whole lighting-normal field. The independent anonymous preference review found Laplacian smoothing most readable for both heads in this direct-light diagnostic. See the scoped review below.
+
+## Independent anonymous visual review
+
+The blind reviewer compared all eight same-geometry boards (four fixed yaws per actual head, four fixed world lights on each), without seeing treatment labels, numeric results or source-design art. Decode the frozen [review](run/blind-review.json) using the [presealed key](run/blind-key.json) after the seal. All eight actual board SHA values match the [roster](run/blind-roster.json). Treat each board as the observation unit; split tied votes, and retain near-uniform-light abstentions for descriptive rows.
+
+| Actual role | A geometric | B default | C half | D Laplacian |
+|---|---:|---:|---:|---:|
+| Willow | 0 | 0 | 1.5 | 2.5 |
+| Manju | 0 | 0 | 0.5 | 3.5 |
+
+The reviewer preferred D's continuous cheek/jaw and useful relief; C was competitive on some nose relief and remains a useful selectable control. B received zero board votes and often appeared flat. Informative row votes favor D in both cases and six near-uniform rows abstained. This supports the measured default rejection and region-aware comparison; this review concerns direct two-tone shadow readability, not source likeness, cast shadows, overall materials or whole-character art.
