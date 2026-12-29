@@ -1,0 +1,196 @@
+{
+  "scope": "Actual source-only pure clip feature/rank qualification, no candidate or held.",
+  "source_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "prelock_sha256": "525c730fcfc9d9e8376bead7b7d8e1f785cb2fadd986db95e9126cc832865756",
+  "actual_source_owner_count": 215,
+  "actual_original_raw_V": 183038,
+  "actual_original_T": 326632,
+  "actual_changed_raw_P_rows": 9524,
+  "actual_changed_source_faces": 16849,
+  "actual_cropped_face_counts": {
+    "0": 92928,
+    "45": 91569,
+    "-35": 91733,
+    "65": 90531
+  },
+  "actual_input_head_pixel_area": {
+    "0": 42800,
+    "45": 41041
+  },
+  "actual_canonical_parity": [
+    {
+      "state": "neutral",
+      "yaw": 0,
+      "owner_class_different_pixels": 0,
+      "owner_class_diff_fraction": 0.0,
+      "common_depth_MAE_m": 0.0,
+      "feature_max_abs_difference": 0.0,
+      "pass_gate": true
+    },
+    {
+      "state": "neutral",
+      "yaw": 45,
+      "owner_class_different_pixels": 0,
+      "owner_class_diff_fraction": 0.0,
+      "common_depth_MAE_m": 0.0,
+      "feature_max_abs_difference": 0.0,
+      "pass_gate": true
+    },
+    {
+      "state": "actual_Joy_approach_.8",
+      "yaw": 0,
+      "owner_class_different_pixels": 0,
+      "owner_class_diff_fraction": 0.0,
+      "common_depth_MAE_m": 0.0,
+      "feature_max_abs_difference": 0.0,
+      "pass_gate": true
+    },
+    {
+      "state": "actual_Joy_approach_.8",
+      "yaw": 45,
+      "owner_class_different_pixels": 0,
+      "owner_class_diff_fraction": 0.0,
+      "common_depth_MAE_m": 0.0,
+      "feature_max_abs_difference": 0.0,
+      "pass_gate": true
+    }
+  ],
+  "native_cache_full_p_max_error_m": 4.440892098500626e-16,
+  "native_cache_feature_max_abs_error": 0,
+  "native_cache_owner_disagree_max_fraction": 0,
+  "actual_visible_max_pixels_per_group": {
+    "mouth_rim": 294,
+    "mouth_cavity": 1918,
+    "upper_teeth": 296,
+    "mandibular_ink": 222,
+    "eye_plus_white": 703,
+    "eye_plus_iris": 1456,
+    "eye_plus_lid": 566,
+    "eye_plus_brow": 37,
+    "eye_minus_white": 703,
+    "eye_minus_iris": 1433,
+    "eye_minus_lid": 563,
+    "eye_minus_brow": 96
+  },
+  "train_unique_rows": 21,
+  "pure_development_unique_rows": 20,
+  "secant_samples": [
+    {
+      "clip": "Joyful smile",
+      "low_time_s": 0.7800000190734864,
+      "high_time_s": 1.3200000047683718,
+      "low_weight": 0.20000000000000004,
+      "high_weight": 0.8000000000000002
+    },
+    {
+      "clip": "Natural blink",
+      "low_time_s": 0.27999999523162844,
+      "high_time_s": 0.39999999701976774,
+      "low_weight": 0.20000000000000012,
+      "high_weight": 0.7999999999999999
+    },
+    {
+      "clip": "Closed-lip smile",
+      "low_time_s": 0.7800000190734864,
+      "high_time_s": 1.3200000047683718,
+      "low_weight": 0.20000000000000004,
+      "high_weight": 0.8000000000000002
+    },
+    {
+      "clip": "Calm gaze",
+      "low_time_s": 0.7800000190734864,
+      "high_time_s": 1.3200000047683718,
+      "low_weight": 0.20000000000000004,
+      "high_weight": 0.8000000000000002
+    }
+  ],
+  "standardized_secant_singular_values": [
+    4.775391466501983,
+    3.1140051006765477,
+    0.7161422561085407,
+    0.25277957424670855
+  ],
+  "rank": 4,
+  "condition": 18.891524288435118,
+  "descriptive_per_feature_single_pixel_bound_max_standardized": 0.004873175604882922,
+  "gates": {
+    "all_actual_original_group_visible": true,
+    "native_linear_full_point_cache_exact_enough": true,
+    "cache_visible_measurement_noninferior": true,
+    "canonical_native_raster_parity": true,
+    "four_function_rank": false,
+    "all_pure_effective_training_and_dev": true
+  },
+  "qualified": false,
+  "no_fit_or_held": true,
+  "actual_observations_sha256": "1fc8e7006c97032d381d92483b8b77598dc07b916b00d5f3284f9e609e895bfe",
+  "original_first_emission_sha256": "8039080fb897f832fd8dd3b97479c5c7dd89d3899a7bf1081ce8adfc7b192603",
+  "first_failure_log_sha256": "82006dc7e808e339f0ab1a819bec63f14e94fd8ebede50c804e4765564b13e24",
+  "first_failure_manifest_sha256": "18259a973498c8020829153e71fd4856ea6e62b1510be98925af416a9a2ac02b",
+  "first_resource_receipt": {
+    "command": [
+      "timeout",
+      "120",
+      "nice",
+      "-n",
+      "5",
+      "python3",
+      "qualify_features.py"
+    ],
+    "returncode": 1,
+    "wall_seconds": 18.92554543800361,
+    "cpu_user_s": 17.857173,
+    "cpu_system_s": 1.015459,
+    "max_RSS_KiB": 474312,
+    "host_machine": "x86_64",
+    "cpu_threads_cap": "1"
+  },
+  "reporting_only_recovery_utc": "2026-12-29T21:11:35.927078+00:00",
+  "exact_original_persisted_fields_verified": true,
+  "original_internal_initializer_and_wall_times_not_emitted": true,
+  "actual_diagnosis": {
+    "standardized_control_secant_column_norms": {
+      "Joy": 3.113904413558071,
+      "Blink": 4.141419591471407,
+      "ClosedSmile": 0.2540168959330683,
+      "CalmGaze": 2.4831164202874163
+    },
+    "weak_right_singular_vector": {
+      "Joy": 0.008068157857018499,
+      "Blink": 0.0,
+      "ClosedSmile": 0.9999674518847073,
+      "CalmGaze": -0.0
+    },
+    "ClosedSmile_source_actual_.2_and_.8_visible_mouth_pixel_counts": {
+      "0": {
+        "low": {
+          "mouth_rim": 8,
+          "mouth_cavity": 48,
+          "upper_teeth": 0,
+          "mandibular_ink": 188
+        },
+        "high": {
+          "mouth_rim": 4,
+          "mouth_cavity": 38,
+          "upper_teeth": 0,
+          "mandibular_ink": 210
+        }
+      },
+      "45": {
+        "low": {
+          "mouth_rim": 7,
+          "mouth_cavity": 32,
+          "upper_teeth": 1,
+          "mandibular_ink": 195
+        },
+        "high": {
+          "mouth_rim": 8,
+          "mouth_cavity": 20,
+          "upper_teeth": 1,
+          "mandibular_ink": 212
+        }
+      }
+    }
+  },
+  "status": "SOURCE QUALIFICATION STOP, rank floor failed. No A/B or held. Numeric source evidence only."
+}

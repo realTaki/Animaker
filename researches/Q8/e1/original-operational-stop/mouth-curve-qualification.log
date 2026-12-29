@@ -1,0 +1,117 @@
+{
+  "scope": "Actual additional single source-only visible mouth-curve measurement; no A/B or held.",
+  "source_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "original_stop_sha256": "0df208ca78c8c5595b06932dfdf0d0b170e179e8eb988f82b28c0f686b27496f",
+  "original_72_measurement_sha256": "1fc8e7006c97032d381d92483b8b77598dc07b916b00d5f3284f9e609e895bfe",
+  "amendment_lock_sha256": "5c06b7a677fa7494ed78755fbbba56598dec4de3bf028f614048d5d29d3b8937",
+  "actual_neutral_bbox_full512": [
+    190,
+    331,
+    322,
+    392
+  ],
+  "actual_crop_camera": {
+    "yaw_deg": 0.0,
+    "pitch_deg": 0.0,
+    "projection": "orthographic",
+    "distance_m": null,
+    "target_m": [
+      0.0,
+      1.5032552407695463,
+      0.00013990925526646825
+    ],
+    "picture_height_m": 0.23752641867730748,
+    "pixels": [
+      512,
+      512
+    ],
+    "pixels_per_metre_at_target": 2155.549697802583,
+    "axes_right_up_back": [
+      [
+        1.0,
+        0.0,
+        -0.0
+      ],
+      [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "actual_crop_face_count": 40591,
+  "actual_neutral_ink_xmin_xmax": [
+    84.5,
+    427.5
+  ],
+  "actual_ink_extent_width_px": 343.0,
+  "actual_fixed_windows_centres_px": [
+    170.25,
+    256.0,
+    341.75
+  ],
+  "actual_fixed_window_halfwidth_px": 10.29,
+  "actual_neutral_window_counts": [
+    45,
+    80,
+    45
+  ],
+  "actual_neutral_median_ink_y": [
+    294.5,
+    313.0,
+    294.5
+  ],
+  "actual_neutral_curve_observation": -0.05393586005830904,
+  "actual_neutral_crop_canonical_parity": {
+    "different_pixels": 0,
+    "difference_fraction": 0.0,
+    "common_depth_MAE_m": 0.0,
+    "pass": true
+  },
+  "actual_pure_rows": 41,
+  "actual_supported_rows": 41,
+  "actual_missing_window_rows": 0,
+  "actual_crop_coverage_fail_rows": 0,
+  "extra_actual_source_crop_renders": 41,
+  "extra_neutral_baseline_full_view_derivation_renders": 1,
+  "extra_mouth_observation_sha256": "1a2eec49d38b1a6ca5774d1410ac1525e7c0261c8e69708da8d40605b77de4d1",
+  "original72_rank": 4,
+  "original72_singular_values": [
+    4.775391466501983,
+    3.1140051006765477,
+    0.7161422561085407,
+    0.25277957424670855
+  ],
+  "original72_condition": 18.891524288435118,
+  "original72_unchanged": true,
+  "new_feature_scale": 0.005,
+  "new_standardized_secant_row": [
+    0.0,
+    0.0,
+    0.4859086491739555,
+    0.0
+  ],
+  "new_rank": 4,
+  "new_singular_values": [
+    4.775391466501983,
+    3.1140076304693576,
+    0.7161422561085407,
+    0.5477124911087737
+  ],
+  "new_condition": 8.718792329959127,
+  "gates": {
+    "actual_neutral_visible_ink_width_and_windows": true,
+    "actual_neutral_crop_canonical_parity": true,
+    "all_41_actual_source_rows_supported": true,
+    "same_frozen_rank_floor": true
+  },
+  "qualified": true,
+  "no_fit_or_held": true,
+  "wall_s": 9.267913560004672
+}
+{"command": ["timeout", "120", "nice", "-n", "5", "python3", "mouth_curve_qualification.py"], "returncode": 0, "wall_seconds": 9.541247642002418, "cpu_user_s": 8.73552, "cpu_system_s": 0.797728, "max_RSS_KiB": 537224, "host_machine": "x86_64", "cpu_threads_cap": "1"}

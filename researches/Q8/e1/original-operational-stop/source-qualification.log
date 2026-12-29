@@ -1,0 +1,30 @@
+parity {'state': 'neutral', 'yaw': 0, 'owner_class_different_pixels': 0, 'owner_class_diff_fraction': 0.0, 'common_depth_MAE_m': 0.0, 'feature_max_abs_difference': 0.0, 'pass_gate': True}
+parity {'state': 'neutral', 'yaw': 45, 'owner_class_different_pixels': 0, 'owner_class_diff_fraction': 0.0, 'common_depth_MAE_m': 0.0, 'feature_max_abs_difference': 0.0, 'pass_gate': True}
+parity {'state': 'actual_Joy_approach_.8', 'yaw': 0, 'owner_class_different_pixels': 0, 'owner_class_diff_fraction': 0.0, 'common_depth_MAE_m': 0.0, 'feature_max_abs_difference': 0.0, 'pass_gate': True}
+parity {'state': 'actual_Joy_approach_.8', 'yaw': 45, 'owner_class_different_pixels': 0, 'owner_class_diff_fraction': 0.0, 'common_depth_MAE_m': 0.0, 'feature_max_abs_difference': 0.0, 'pass_gate': True}
+Joyful smile 5 5
+Natural blink 5 5
+Closed-lip smile 5 5
+Calm gaze 5 5
+Traceback (most recent call last):
+  File "ANIMAKE_LOCAL_PATHS/q8e1/original-operational-stop/p008", line 68, in <module>
+    write(D/'source-feature-qualification.json',out)
+  File "ANIMAKE_LOCAL_PATHS/q8e1/original-operational-stop/p007", line 22, in write
+    with Path(p).open('x')as f:json.dump(o,f,indent=2,allow_nan=False);f.write('\n')
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+                 ^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 432, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 406, in _iterencode_dict
+    yield from chunks
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 439, in _iterencode
+    o = _default(o)
+        ^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/json/encoder.py", line 180, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type bool is not JSON serializable
+{"command": ["timeout", "120", "nice", "-n", "5", "python3", "qualify_features.py"], "returncode": 1, "wall_seconds": 18.92554543800361, "cpu_user_s": 17.857173, "cpu_system_s": 1.015459, "max_RSS_KiB": 474312, "host_machine": "x86_64", "cpu_threads_cap": "1"}

@@ -1,0 +1,18 @@
+--- stock-support/stock_browser-before-runtime-guard.py	2026-12-29 15:17:52.374553508 -0600
++++ tools/qa/stock_browser.py	2026-12-29 15:28:02.029448222 -0600
+@@ -76,6 +76,7 @@
+         parent.mkdir(parents=True, exist_ok=True)
+         self.directory = Path(tempfile.mkdtemp(prefix='run-', dir=parent)).resolve()
+         self.profile = self.directory/'profile'
++        if hasattr(self, '_run_owned_intent'): self._run_owned_intent(self.profile)
+         self.log = (self.directory/'chromium.log').open('wb')
+         try:
+             if not Path('/proc/self/stat').is_file():
+@@ -94,6 +95,7 @@
+             # renderer reparents. They are set by Popen before the executable.
+             self._session = self.proc.pid
+             self._group_at_launch = self.proc.pid
++            if hasattr(self, '_run_owned_anchor'): self._run_owned_anchor()
+             self._remember_owned()
+             deadline = time.monotonic()+self.startup_timeout
+             while time.monotonic() < deadline:

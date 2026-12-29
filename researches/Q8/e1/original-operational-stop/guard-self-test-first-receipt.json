@@ -1,0 +1,186 @@
+{
+  "scope": "Real local kernel process-lifecycle fixture only; no source model, candidate or held acquisition.",
+  "cases": {
+    "anchor": {
+      "fixture_raw_ids": {
+        "browser": 9,
+        "escaped": 10,
+        "stage": 8
+      },
+      "guard_receipt": {
+        "scope": "Exact run-owned bounded browser fail-safe, no process-name/group/port kill; original browser lifecycle remains primary.",
+        "intent": {
+          "stage": {
+            "pid": 8,
+            "state": "R",
+            "ppid": 6,
+            "pgid": 1,
+            "sid": 1,
+            "start": 10903636
+          },
+          "profile": "ANIMAKE_LOCAL_PATHS/q8e1/original-operational-stop/p005",
+          "scope": "Fresh run-owned profile committed before any separate-session child is launched."
+        },
+        "anchor": {
+          "pid": 9,
+          "state": "R",
+          "ppid": 8,
+          "pgid": 9,
+          "sid": 9,
+          "start": 10903671
+        },
+        "known_exact_identities": [
+          {
+            "pid": 9,
+            "state": "S",
+            "ppid": 8,
+            "pgid": 9,
+            "sid": 9,
+            "start": 10903671
+          },
+          {
+            "pid": 10,
+            "state": "S",
+            "ppid": 9,
+            "pgid": 10,
+            "sid": 10,
+            "start": 10903677
+          }
+        ],
+        "signals_sent": [
+          {
+            "pid": 9,
+            "start": 10903671,
+            "sid": 9,
+            "pgid": 9,
+            "signal": "SIGTERM"
+          },
+          {
+            "pid": 10,
+            "start": 10903677,
+            "sid": 10,
+            "pgid": 10,
+            "signal": "SIGTERM"
+          },
+          {
+            "pid": 9,
+            "start": 10903671,
+            "sid": 9,
+            "pgid": 9,
+            "signal": "SIGKILL"
+          },
+          {
+            "pid": 10,
+            "start": 10903677,
+            "sid": 10,
+            "pgid": 10,
+            "signal": "SIGKILL"
+          },
+          {
+            "pid": 8,
+            "start": 10903636,
+            "sid": 1,
+            "pgid": 1,
+            "signal": "SIGKILL"
+          }
+        ],
+        "remaining_verified_browser_pids": [],
+        "stage_exit": -9,
+        "uncertainty": [],
+        "browser_cleanup_verified": true
+      },
+      "unrelated_sentinel_preserved": true
+    },
+    "before_anchor_exit": {
+      "fixture_raw_ids": {
+        "browser": 12,
+        "escaped": 13,
+        "stage": 11
+      },
+      "guard_receipt": {
+        "scope": "Exact run-owned bounded browser fail-safe, no process-name/group/port kill; original browser lifecycle remains primary.",
+        "intent": {
+          "stage": {
+            "pid": 11,
+            "state": "R",
+            "ppid": 6,
+            "pgid": 1,
+            "sid": 1,
+            "start": 10903950
+          },
+          "profile": "ANIMAKE_LOCAL_PATHS/q8e1/original-operational-stop/p006",
+          "scope": "Fresh run-owned profile committed before any separate-session child is launched."
+        },
+        "anchor": null,
+        "known_exact_identities": [
+          {
+            "pid": 12,
+            "state": "R",
+            "ppid": 1,
+            "pgid": 12,
+            "sid": 12,
+            "start": 10903984
+          },
+          {
+            "pid": 13,
+            "state": "R",
+            "ppid": 12,
+            "pgid": 13,
+            "sid": 13,
+            "start": 10903987
+          }
+        ],
+        "signals_sent": [
+          {
+            "pid": 12,
+            "start": 10903984,
+            "sid": 12,
+            "pgid": 12,
+            "signal": "SIGTERM"
+          },
+          {
+            "pid": 13,
+            "start": 10903987,
+            "sid": 13,
+            "pgid": 13,
+            "signal": "SIGTERM"
+          },
+          {
+            "pid": 12,
+            "start": 10903984,
+            "sid": 12,
+            "pgid": 12,
+            "signal": "SIGKILL"
+          },
+          {
+            "pid": 13,
+            "start": 10903987,
+            "sid": 13,
+            "pgid": 13,
+            "signal": "SIGKILL"
+          },
+          {
+            "pid": 12,
+            "start": 10903984,
+            "sid": 12,
+            "pgid": 12,
+            "signal": "SIGKILL"
+          },
+          {
+            "pid": 13,
+            "start": 10903987,
+            "sid": 13,
+            "pgid": 13,
+            "signal": "SIGKILL"
+          }
+        ],
+        "remaining_verified_browser_pids": [],
+        "stage_exit": 0,
+        "uncertainty": [],
+        "browser_cleanup_verified": true
+      },
+      "unrelated_sentinel_preserved": true
+    }
+  },
+  "all_passed": true
+}

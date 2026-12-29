@@ -1,0 +1,502 @@
+{
+  "scope": "Reporting-only exact saved source pure development rows and prior source-cache exact feature parity, no source render or new optimization. True author vector loss mathematically zero when existing identical source feature row is compared with itself; does not establish uniqueness.",
+  "actual_pure_calibration_sha256": "00cab5325ef04f1d2f85afb5ccce6b60d8e96146b5e3a941eddc49b85cab4be7",
+  "actual_run_sha256": "886d050bf87b4db43b7b99909accd44980ada8e8453f565a567874ee6ef45da3",
+  "actual_progress_sha256": "a0cfa16df761c3f8bb228b0d63a7bf103b88aae96b4c91c8734e6c0268a44443",
+  "prior_actual_source_cache_pure_rows_sha256": "320537239c6ee981ff45f9f0d2bb70d975fba2ad6dd7073b27e3c95323d3aadf",
+  "actual_original_pure_data_sha256": "62895685fe30fc35944a6b520389e333af38409aec794a223ec9ae562f9e647e",
+  "actual_pure_development_rows": 20,
+  "actual_total_forward_trials": 854,
+  "actual_max_trials_per_row": 58,
+  "actual_median_inverse_wall_s": 1.7939090764994035,
+  "actual_total_inverse_wall_s": 37.09323841496371,
+  "actual_source_per_clip": {
+    "Closed-lip smile": {
+      "coeff_mae": 0.0049573317970530014,
+      "moved_RMS_mm": 0.23086344818854979
+    },
+    "Joyful smile": {
+      "coeff_mae": 0.022527057696081248,
+      "moved_RMS_mm": 1.1251247824865058
+    },
+    "Calm gaze": {
+      "coeff_mae": 0.0029249549379162603,
+      "moved_RMS_mm": 0.03274465991532548
+    },
+    "Natural blink": {
+      "coeff_mae": 0.028981293474431864,
+      "moved_RMS_mm": 0.2401747909491752
+    }
+  },
+  "original_guard": {
+    "all_clip_coeff_mae_at_most_.08": true,
+    "all_clip_moved_rms_mm_at_most_1": false,
+    "gate": false
+  },
+  "actual_worst_development_row": {
+    "source_original_row_index": 10,
+    "clip": "Joyful smile",
+    "source_true_coeff": [
+      0.9000000000000001,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "actual_optimized_candidate_coeff": [
+      0.8829225516532133,
+      0.0,
+      0.2977189813179093,
+      6.457520315258534e-37
+    ],
+    "actual_candidate_loss": 7.651961745011921e-05,
+    "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+    "actual_coeff_mae": 0.07869910741617403,
+    "actual_moved_RMS_mm": 3.875049498233173,
+    "actual_forward_trials": 58,
+    "actual_inverse_s": 2.646097593009472
+  },
+  "actual_row_diagnoses": [
+    {
+      "source_original_row_index": 6,
+      "clip": "Joyful smile",
+      "source_true_coeff": [
+        0.10000000000000002,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.10605567631134598,
+        0.0,
+        0.05211373838632727,
+        1.833911117076071e-35
+      ],
+      "actual_candidate_loss": 6.715196776405846e-06,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.014542353674418307,
+      "actual_moved_RMS_mm": 0.7224288074190944,
+      "actual_forward_trials": 54,
+      "actual_inverse_s": 1.967561202996876
+    },
+    {
+      "source_original_row_index": 7,
+      "clip": "Joyful smile",
+      "source_true_coeff": [
+        0.29999999999999993,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.2955173019007108,
+        1.5258789062499236e-06,
+        5.847417993175256e-113,
+        1.5258789062503323e-06
+      ],
+      "actual_candidate_loss": 2.722555885221129e-06,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.00112143746427541,
+      "actual_moved_RMS_mm": 0.06834687299455594,
+      "actual_forward_trials": 39,
+      "actual_inverse_s": 1.4469623850018252
+    },
+    {
+      "source_original_row_index": 8,
+      "clip": "Joyful smile",
+      "source_true_coeff": [
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.5086319039481153,
+        0.0,
+        0.0,
+        8.921613218797354e-36
+      ],
+      "actual_candidate_loss": 2.0484589291033846e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.002157975987028826,
+      "actual_moved_RMS_mm": 0.13013731995336758,
+      "actual_forward_trials": 51,
+      "actual_inverse_s": 1.995520320997457
+    },
+    {
+      "source_original_row_index": 9,
+      "clip": "Joyful smile",
+      "source_true_coeff": [
+        0.6999999999999998,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.701954603996226,
+        1.5258789062498872e-06,
+        0.0625,
+        1.525878906250493e-06
+      ],
+      "actual_candidate_loss": 1.7782839849481335e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.016114413938509667,
+      "actual_moved_RMS_mm": 0.829661413832338,
+      "actual_forward_trials": 42,
+      "actual_inverse_s": 1.5331984459917294
+    },
+    {
+      "source_original_row_index": 10,
+      "clip": "Joyful smile",
+      "source_true_coeff": [
+        0.9000000000000001,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.8829225516532133,
+        0.0,
+        0.2977189813179093,
+        6.457520315258534e-37
+      ],
+      "actual_candidate_loss": 7.651961745011921e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.07869910741617403,
+      "actual_moved_RMS_mm": 3.875049498233173,
+      "actual_forward_trials": 58,
+      "actual_inverse_s": 2.646097593009472
+    },
+    {
+      "source_original_row_index": 16,
+      "clip": "Natural blink",
+      "source_true_coeff": [
+        0.0,
+        0.10000000000000006,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.0517578124997744e-06,
+        0.043965445443493754,
+        3.0517578125010734e-06,
+        0.09271079072653195
+      ],
+      "actual_candidate_loss": 0.0002012980572883636,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.037187862199665814,
+      "actual_moved_RMS_mm": 0.2872109150354735,
+      "actual_forward_trials": 36,
+      "actual_inverse_s": 1.9991993459989317
+    },
+    {
+      "source_original_row_index": 17,
+      "clip": "Natural blink",
+      "source_true_coeff": [
+        0.0,
+        0.2999999999999999,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.051757812499688e-06,
+        0.2309795482500856,
+        3.051757812501443e-06,
+        0.09270002337170374
+      ],
+      "actual_candidate_loss": 0.00021830132369556274,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.040431644659310755,
+      "actual_moved_RMS_mm": 0.3386922605400232,
+      "actual_forward_trials": 47,
+      "actual_inverse_s": 2.0282774350052932
+    },
+    {
+      "source_original_row_index": 18,
+      "clip": "Natural blink",
+      "source_true_coeff": [
+        0.0,
+        0.5,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.0517578124997355e-06,
+        0.45791363647270755,
+        3.05175781250127e-06,
+        0.057797055007229814
+      ],
+      "actual_candidate_loss": 0.00010442114837232581,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.024972380512536814,
+      "actual_moved_RMS_mm": 0.20061609709143793,
+      "actual_forward_trials": 55,
+      "actual_inverse_s": 2.1141608609905234
+    },
+    {
+      "source_original_row_index": 19,
+      "clip": "Natural blink",
+      "source_true_coeff": [
+        0.0,
+        0.7000000000000001,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.051757812499869e-06,
+        0.6540911129552973,
+        3.0517578125007206e-06,
+        0.09938902042955833
+      ],
+      "actual_candidate_loss": 3.4164323616780577e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.03632600274747152,
+      "actual_moved_RMS_mm": 0.3283488613452034,
+      "actual_forward_trials": 54,
+      "actual_inverse_s": 2.7173883549985476
+    },
+    {
+      "source_original_row_index": 20,
+      "clip": "Natural blink",
+      "source_true_coeff": [
+        0.0,
+        0.9000000000000002,
+        0.0,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.051757812499952e-06,
+        0.891532487862519,
+        3.0517578125002323e-06,
+        0.015480693359591447
+      ],
+      "actual_candidate_loss": 6.485423283827564e-06,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.005988577253174413,
+      "actual_moved_RMS_mm": 0.04600582073373797,
+      "actual_forward_trials": 35,
+      "actual_inverse_s": 1.7121400869946228
+    },
+    {
+      "source_original_row_index": 26,
+      "clip": "Closed-lip smile",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.10000000000000002,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.00027729789487106004,
+        0.0,
+        0.11622936318453114,
+        1.0180385260371692e-34
+      ],
+      "actual_candidate_loss": 4.16432358652405e-07,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.004126665269850545,
+      "actual_moved_RMS_mm": 0.19724451471571827,
+      "actual_forward_trials": 36,
+      "actual_inverse_s": 1.346850642003119
+    },
+    {
+      "source_original_row_index": 27,
+      "clip": "Closed-lip smile",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.29999999999999993,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        4.078315292499078e-55,
+        1.5258789062500666e-06,
+        0.2878878048784929,
+        1.525878906249689e-06
+      ],
+      "actual_candidate_loss": 0.0,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.00302881171982988,
+      "actual_moved_RMS_mm": 0.1415959330553043,
+      "actual_forward_trials": 49,
+      "actual_inverse_s": 2.4467572399880737
+    },
+    {
+      "source_original_row_index": 28,
+      "clip": "Closed-lip smile",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.5,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.0,
+        0.0,
+        0.5106927516820129,
+        9.809480841323188e-35
+      ],
+      "actual_candidate_loss": 0.0,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.0026731879205032227,
+      "actual_moved_RMS_mm": 0.12435326848973781,
+      "actual_forward_trials": 40,
+      "actual_inverse_s": 1.9552807529980782
+    },
+    {
+      "source_original_row_index": 29,
+      "clip": "Closed-lip smile",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.6999999999999998,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.0,
+        0.0,
+        0.7067069763003254,
+        2.1808576417505842e-33
+      ],
+      "actual_candidate_loss": 1.5218724054013515e-06,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.0016767440750813933,
+      "actual_moved_RMS_mm": 0.07764898381960172,
+      "actual_forward_trials": 41,
+      "actual_inverse_s": 1.676661541001522
+    },
+    {
+      "source_original_row_index": 30,
+      "clip": "Closed-lip smile",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.9000000000000001,
+        0.0
+      ],
+      "actual_optimized_candidate_coeff": [
+        0.0,
+        0.0,
+        0.953125,
+        1.656801499766734e-33
+      ],
+      "actual_candidate_loss": 7.810122170529501e-07,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.013281249999999967,
+      "actual_moved_RMS_mm": 0.6134745408623867,
+      "actual_forward_trials": 40,
+      "actual_inverse_s": 1.5583092309971107
+    },
+    {
+      "source_original_row_index": 36,
+      "clip": "Calm gaze",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.0,
+        0.10000000000000002
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.0517578125001103e-06,
+        9.681479787123296e-122,
+        3.051757812502079e-06,
+        0.09585736244886708
+      ],
+      "actual_candidate_loss": 1.3970023711057701e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.0010371852666894844,
+      "actual_moved_RMS_mm": 0.021886992666060263,
+      "actual_forward_trials": 35,
+      "actual_inverse_s": 1.520152365003014
+    },
+    {
+      "source_original_row_index": 37,
+      "clip": "Calm gaze",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.0,
+        0.29999999999999993
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.0445500002316605e-06,
+        6.676367112804908e-89,
+        3.051692213832839e-06,
+        0.29711619251834803
+      ],
+      "actual_candidate_loss": 6.73039129846196e-06,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.0007224759309664914,
+      "actual_moved_RMS_mm": 0.014120062517366472,
+      "actual_forward_trials": 35,
+      "actual_inverse_s": 1.384848626999883
+    },
+    {
+      "source_original_row_index": 38,
+      "clip": "Calm gaze",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.0,
+        0.5
+      ],
+      "actual_optimized_candidate_coeff": [
+        2.969139495989576e-06,
+        9.363726494940786e-113,
+        3.050989306116083e-06,
+        0.49449658346828707
+      ],
+      "actual_candidate_loss": 1.1193484186156957e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.0013773591651287601,
+      "actual_moved_RMS_mm": 0.02639656589364385,
+      "actual_forward_trials": 35,
+      "actual_inverse_s": 1.470960690989159
+    },
+    {
+      "source_original_row_index": 39,
+      "clip": "Calm gaze",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.0,
+        0.6999999999999998
+      ],
+      "actual_optimized_candidate_coeff": [
+        5.995653762551803e-06,
+        0.015625,
+        6.1025116956913485e-06,
+        0.6782021621725932
+      ],
+      "actual_candidate_loss": 3.15616736662185e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.009358733998216219,
+      "actual_moved_RMS_mm": 0.06138284845141897,
+      "actual_forward_trials": 38,
+      "actual_inverse_s": 1.875678066004184
+    },
+    {
+      "source_original_row_index": 40,
+      "clip": "Calm gaze",
+      "source_true_coeff": [
+        0.0,
+        0.0,
+        0.0,
+        0.9000000000000001
+      ],
+      "actual_optimized_candidate_coeff": [
+        3.051758920528348e-06,
+        4.743397673821441e-99,
+        3.0517589205293602e-06,
+        0.8914900222035198
+      ],
+      "actual_candidate_loss": 3.167770293882987e-05,
+      "known_source_true_vector_loss_by_prior_exact_feature_readback": 0.0,
+      "actual_coeff_mae": 0.0021290203285803462,
+      "actual_moved_RMS_mm": 0.03993683004813786,
+      "actual_forward_trials": 34,
+      "actual_inverse_s": 1.6972332269942854
+    }
+  ],
+  "interpretation": "True-vector loss zero on all20 by prior measured exact features. Actual worst Joy .9 candidate has positive loss and substantial ClosedSmile cross-talk. This supports a finite search/strong control coupling limitation; it does not prove observation nonidentifiability or that B would pass. No A/B or held comparison occurred.",
+  "no_B_or_held_or_stock": true
+}

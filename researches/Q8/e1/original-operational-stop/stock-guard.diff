@@ -1,0 +1,21 @@
+--- stock_actual-before-runtime-guard.py	2026-12-29 15:22:58.795675313 -0600
++++ stock_actual.py	2026-12-29 15:28:02.029947425 -0600
+@@ -17,13 +17,17 @@
+ sys.modules['websocket']=types.SimpleNamespace(create_connection=lambda url,timeout=20,suppress_origin=True:Adapter(url,timeout))
+ sys.path.insert(0,str(D/'tools/qa'))
+ from stock_browser import StockBrowser
++from owned_stock_guard import write_launch_intent, write_launch_anchor
++class GuardedStockBrowser(StockBrowser):
++ def _run_owned_intent(self, profile): write_launch_intent(profile)
++ def _run_owned_anchor(self): write_launch_anchor(self)
+ def H(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ cfg=json.loads((D/'evaluation-private/stock-expected.json').read_text())
+ assert H(D/'source.glb')==cfg['source_sha256']
+ cfg['asset']=base64.b64encode((D/'source.glb').read_bytes()).decode()
+ page=D/'evaluation-private'/'stock-page.html'
+ page.write_text('<!doctype html><meta charset="utf-8"><script>window.CFG='+json.dumps(cfg,separators=(',',':'))+'</script><script type="module">'+(D/'stock-support/q8_stock.bundle.js').read_text()+'</script>')
+-browser=StockBrowser(evidence_dir=D/'evaluation-private',startup_timeout=25,cleanup_timeout=12)
++browser=GuardedStockBrowser(evidence_dir=D/'evaluation-private',startup_timeout=25,cleanup_timeout=12)
+ try:
+  with browser:
+   local=browser.stage_html(page)

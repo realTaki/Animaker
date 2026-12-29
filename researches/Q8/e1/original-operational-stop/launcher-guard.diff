@@ -1,0 +1,44 @@
+--- run_final-before-runtime-guard.py	2026-12-29 15:24:18.894696078 -0600
++++ run_final.py	2026-12-29 15:28:57.017572263 -0600
+@@ -1,6 +1,7 @@
+ """Single fixed auditable Q8/e1 execution. Never run without root release of FINAL-PREFIT.sha256."""
+ from pathlib import Path
+ import json,hashlib,os,subprocess,time,sys,signal
++from owned_stock_guard import OwnedStockGuard
+ D=Path(__file__).resolve().parent
+ def H(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ def J(p):return json.loads(Path(p).read_text())
+@@ -31,15 +32,30 @@
+  cap=min(float(cap),remaining);t=time.monotonic();peak=0;reason=None
+  with (D/(name+'.log')).open('x')as log:
+   p=subprocess.Popen(['nice','-n','5',sys.executable,script],cwd=D,env=env,stdout=log,stderr=log)
++  guard=OwnedStockGuard(p.pid) if name=='final-held-stock' else None
++  emergency=None
+   while p.poll()is None:
++   if guard:guard.snap()
+    peak=max(peak,own_tree_rss(p.pid))
+    if peak>rss_limit or time.monotonic()-t>cap:
+     reason='own process-tree RSS cap'if peak>rss_limit else 'stage/overall wall cap';p.terminate()
+-    try:p.wait(timeout=12)
+-    except subprocess.TimeoutExpired:p.kill();p.wait()
++    if guard:
++     emergency=guard.reap(min(start+total_cap,time.monotonic()+10),p)
++    else:
++     try:p.wait(timeout=12)
++     except subprocess.TimeoutExpired:p.kill();p.wait()
+     break
+    time.sleep(.12)
+-  re=p.wait()
++  if guard and emergency is None:
++   remaining_browser=guard.snap()
++   if remaining_browser or guard.uncertain:
++    reason=reason or 'stock stage exited with remaining or uncertain exact run-owned browser identity'
++    emergency=guard.reap(min(start+total_cap,time.monotonic()+10),p)
++   elif p.returncode==0 and (not guard.intent or not guard.anchor):reason='stock success missing durable run-owned intent/anchor'
++  if guard and emergency is not None:
++   write(D/'stock-parent-guard-receipt.json',emergency)
++   if not emergency['browser_cleanup_verified']:reason=reason or 'run-owned browser cleanup unverified'
++  re=p.poll() if guard else p.wait()
+  stages.append(dict(stage=name,script=script,wall_s=time.monotonic()-t,conservative_peak_sum_RSS_KiB=peak,returncode=re,stop_reason=reason,log_sha256=H(D/(name+'.log'))))
+  print(stages[-1],flush=True)
+  return re==0 and reason is None

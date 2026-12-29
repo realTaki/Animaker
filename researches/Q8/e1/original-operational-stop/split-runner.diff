@@ -1,0 +1,33 @@
+--- run_final.py	2026-12-29 15:28:57.017572263 -0600
++++ run_final_split.py	2026-12-29 15:35:29.874677917 -0600
+@@ -1,4 +1,4 @@
+-"""Single fixed auditable Q8/e1 execution. Never run without root release of FINAL-PREFIT.sha256."""
++"""Single fixed auditable Q8/e1 execution. Never run without root release of FINAL-PREFIT-SPLIT.sha256."""
+ from pathlib import Path
+ import json,hashlib,os,subprocess,time,sys,signal
+ from owned_stock_guard import OwnedStockGuard
+@@ -21,9 +21,9 @@
+     except (FileNotFoundError,PermissionError,ProcessLookupError):pass
+   except (FileNotFoundError,PermissionError,ProcessLookupError):pass
+  return rss
+-for l in (D/'FINAL-PREFIT.sha256').read_text().splitlines():
++for l in (D/'FINAL-PREFIT-SPLIT.sha256').read_text().splitlines():
+  h,p=l.split(maxsplit=1);assert H(D/p)==h
+-assert not (D/'run-final-receipt.json').exists() and len(sys.argv)==2 and sys.argv[1]==H(D/'FINAL-PREFIT.sha256')
++assert not (D/'run-final-receipt.json').exists() and len(sys.argv)==2 and sys.argv[1]==H(D/'FINAL-PREFIT-SPLIT.sha256')
+ start=time.monotonic();stages=[];status='incomplete';total_cap=720;rss_limit=2621440
+ env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
+ def stage(name,script,cap):
+@@ -69,7 +69,9 @@
+  if not stage('final-held-inversion','predict_held.py',200):status='held candidate inversion incomplete';raise SystemExit(0)
+  write(D/'candidate-output-freeze.json',{'scope':'Actual two blind held candidate rows frozen before independent source evaluation.','candidate_sha256':H(D/'held-candidates.json'),'held_measurement_sha256':H(D/'held-measurements.json'),'calibration_freeze_sha256':H(D/'calibration-freeze.json')})
+  if not stage('final-held-native','evaluate_native.py',360):status='actual held native evaluation incomplete';raise SystemExit(0)
+- if not stage('final-held-stock','stock_actual.py',135):status='actual frozen CPU held result; native stock runtime unqualified/incomplete';raise SystemExit(0)
+- status='complete actual matched native CPU and stock'
++ # Dot blank readiness proved actual Chromium executable absent. Do not retry
++ # the browser or silently pass the stock gate. Existing PHX stock is a separate
++ # authorized run on these exact frozen candidate rows and source only.
++ status='complete frozen Dot CPU held result; pending separate authorized PHX native stock'
+ finally:
+- write(D/'run-final-receipt.json',{'scope':'Single released matched run only; no after-held tuning. Conservative sum RSS includes own process descendants, not unrelated processes.','prefit_sha256':H(D/'FINAL-PREFIT.sha256'),'stages':stages,'result_status':status,'overall_wall_s':time.monotonic()-start,'max_own_tree_sum_RSS_KiB':max([r['conservative_peak_sum_RSS_KiB']for r in stages],default=0),'cap_wall_s':total_cap,'cap_RSS_KiB':rss_limit})
++ write(D/'run-final-receipt.json',{'scope':'Single released matched run only; no after-held tuning. Conservative sum RSS includes own process descendants, not unrelated processes.','prefit_sha256':H(D/'FINAL-PREFIT-SPLIT.sha256'),'stages':stages,'result_status':status,'overall_wall_s':time.monotonic()-start,'max_own_tree_sum_RSS_KiB':max([r['conservative_peak_sum_RSS_KiB']for r in stages],default=0),'cap_wall_s':total_cap,'cap_RSS_KiB':rss_limit})

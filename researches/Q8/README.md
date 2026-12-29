@@ -1,6 +1,6 @@
 # Q8 — Resource-efficient learned 3D generation and editable latent prediction
 
-**Status:** planned / lower-priority backlog (programmatic inverse modeling remains the primary active route).
+**Status:** active source/operational qualification; optimized A pure-development prerequisite STOP and no completed learned-versus-procedural A/B result (programmatic inverse modeling remains the primary active route).
 
 **Question.** Can a compact learned multiview representation and editable procedural decoder (e.g., JEPA-style latent prediction) recover editable anime heads/hair more efficiently than large feed-forward image-to-3D models while preserving clean topology and semantic controls?
 
@@ -21,3 +21,7 @@
 | Stable Fast 3D — [paper](https://arxiv.org/abs/2408.00653), [code](https://github.com/Stability-AI/stable-fast-3d), [HF](https://huggingface.co/stabilityai/stable-fast-3d/tree/main) | 4.02 GB single safetensors file | ~6 GB | Feed-forward single-image mesh + UV/material (~0.5 s on H100) |
 
 General feed-forward generators produce triangle soups rather than layered editable anime topology, making them useful optional coarse-initialization baselines (e.g., on Kaggle GPU) to compare against our CPU-first procedural pipeline on 3D fidelity, editability, and total cost.
+
+## Actual experiment checkpoints
+
+- [e1 — Actual native expression inverse source and pure-A checkpoints](e1/experiment.ipynb): Original Willow R49 72-source STOP5/6 then 73-source4/4; actual pure A development200.077s operational STOP, B/held/candidate/stock not reached. Separate 41-source static-cache5/6 STOP (all raw+73 feature bits exact, median forward .232→.0386s, no tie); separate7 actual native anchor diagnostic6/6 source-only PASS,24 transitions/five final-visible mobile/mobile, one static/mobile intermediate. No A/B scientific result. Separate optimized exact-forward A20/20 pure-dev,854 trials/max58≤81,39.268s under200s cap; all coefficient gates pass, Joy native moved mean1.125125mm>1, pure-development prerequisite STOP. No B/held/final candidate/native/stock comparison; no matched full speed ratio or learned superiority.

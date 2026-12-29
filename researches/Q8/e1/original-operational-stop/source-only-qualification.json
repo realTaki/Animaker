@@ -1,0 +1,339 @@
+{
+  "scope": "Source-only native schema/support census, exact already user-owned Willow R49; no new data acquisition/fit/training/test pose, no native source output.",
+  "source_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "source_bytes": 17491472,
+  "actual_weight_only_clips": 8,
+  "actual_mesh_name_linked_controls": {
+    "Joy": 5,
+    "Blink": 8,
+    "ClosedSmile": 5,
+    "CalmGaze": 19,
+    "GazeUp": 10
+  },
+  "groups": {
+    "mouth_rim": [
+      {
+        "native_node": 323,
+        "name": "Mouth inner lip rim"
+      }
+    ],
+    "mouth_cavity": [
+      {
+        "native_node": 324,
+        "name": "Mouth pink cavity"
+      }
+    ],
+    "upper_teeth": [
+      {
+        "native_node": 325,
+        "name": "Mouth upper tooth band"
+      }
+    ],
+    "mandibular_ink": [
+      {
+        "native_node": 326,
+        "name": "Fixed mandibular ink"
+      }
+    ],
+    "eye_plus_white": [
+      {
+        "native_node": 333,
+        "name": "White of eye 1"
+      }
+    ],
+    "eye_plus_iris": [
+      {
+        "native_node": 334,
+        "name": "Iris dark limbus 1"
+      },
+      {
+        "native_node": 335,
+        "name": "Iris blue 1"
+      },
+      {
+        "native_node": 336,
+        "name": "Pupil 1"
+      },
+      {
+        "native_node": 337,
+        "name": "Lower iris blush 1"
+      },
+      {
+        "native_node": 338,
+        "name": "Upper specular light 1"
+      }
+    ],
+    "eye_plus_lid": [
+      {
+        "native_node": 339,
+        "name": "Physical eyelid ink 1"
+      },
+      {
+        "native_node": 340,
+        "name": "Upper lid fold 1"
+      }
+    ],
+    "eye_plus_brow": [
+      {
+        "native_node": 341,
+        "name": "Warm eyebrow 1"
+      }
+    ],
+    "eye_minus_white": [
+      {
+        "native_node": 342,
+        "name": "White of eye -1"
+      }
+    ],
+    "eye_minus_iris": [
+      {
+        "native_node": 343,
+        "name": "Iris dark limbus -1"
+      },
+      {
+        "native_node": 344,
+        "name": "Iris blue -1"
+      },
+      {
+        "native_node": 345,
+        "name": "Pupil -1"
+      },
+      {
+        "native_node": 346,
+        "name": "Lower iris blush -1"
+      },
+      {
+        "native_node": 347,
+        "name": "Upper specular light -1"
+      }
+    ],
+    "eye_minus_lid": [
+      {
+        "native_node": 348,
+        "name": "Physical eyelid ink -1"
+      },
+      {
+        "native_node": 349,
+        "name": "Upper lid fold -1"
+      }
+    ],
+    "eye_minus_brow": [
+      {
+        "native_node": 350,
+        "name": "Warm eyebrow -1"
+      }
+    ]
+  },
+  "source_head_owner": {
+    "native_node": 322,
+    "name": "Explicit low polygon head"
+  },
+  "clips": {
+    "Joyful smile": {
+      "clip": "Joyful smile",
+      "designation": "pure development",
+      "active_semantic_names": [
+        "Joy"
+      ],
+      "linked_owner_counts": {
+        "Joy": 5
+      },
+      "native_channels": 5,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ],
+      "pure_development_only_numeric_key_levels": [
+        0.0,
+        1.0
+      ],
+      "pure_development_only_native_key_times": [
+        0.0,
+        0.6000000238418579,
+        1.5,
+        2.4000000953674316,
+        3.0
+      ]
+    },
+    "Natural blink": {
+      "clip": "Natural blink",
+      "designation": "pure development",
+      "active_semantic_names": [
+        "Blink"
+      ],
+      "linked_owner_counts": {
+        "Blink": 8
+      },
+      "native_channels": 8,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        1.0
+      ],
+      "native_key_count": [
+        6
+      ],
+      "pure_development_only_numeric_key_levels": [
+        0.0,
+        1.0
+      ],
+      "pure_development_only_native_key_times": [
+        0.0,
+        0.23999999463558197,
+        0.4399999976158142,
+        0.5699999928474426,
+        0.7699999809265137,
+        1.0
+      ]
+    },
+    "Eyes closed smile": {
+      "clip": "Eyes closed smile",
+      "designation": "future authored mixture holdout",
+      "active_semantic_names": [
+        "Blink",
+        "Joy"
+      ],
+      "linked_owner_counts": {
+        "Joy": 5,
+        "Blink": 8
+      },
+      "native_channels": 11,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ]
+    },
+    "Closed-lip smile": {
+      "clip": "Closed-lip smile",
+      "designation": "pure development",
+      "active_semantic_names": [
+        "ClosedSmile"
+      ],
+      "linked_owner_counts": {
+        "ClosedSmile": 5
+      },
+      "native_channels": 5,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ],
+      "pure_development_only_numeric_key_levels": [
+        0.0,
+        1.0
+      ],
+      "pure_development_only_native_key_times": [
+        0.0,
+        0.6000000238418579,
+        1.5,
+        2.4000000953674316,
+        3.0
+      ]
+    },
+    "Closed-lip eye smile": {
+      "clip": "Closed-lip eye smile",
+      "designation": "future authored mixture holdout",
+      "active_semantic_names": [
+        "Blink",
+        "ClosedSmile"
+      ],
+      "linked_owner_counts": {
+        "Blink": 8,
+        "ClosedSmile": 5
+      },
+      "native_channels": 11,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ]
+    },
+    "Calm gaze": {
+      "clip": "Calm gaze",
+      "designation": "pure development",
+      "active_semantic_names": [
+        "CalmGaze"
+      ],
+      "linked_owner_counts": {
+        "CalmGaze": 19
+      },
+      "native_channels": 19,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ],
+      "pure_development_only_numeric_key_levels": [
+        0.0,
+        1.0
+      ],
+      "pure_development_only_native_key_times": [
+        0.0,
+        0.6000000238418579,
+        1.5,
+        2.4000000953674316,
+        3.0
+      ]
+    },
+    "Calm closed-lip smile": {
+      "clip": "Calm closed-lip smile",
+      "designation": "future authored mixture holdout",
+      "active_semantic_names": [
+        "CalmGaze",
+        "ClosedSmile"
+      ],
+      "linked_owner_counts": {
+        "ClosedSmile": 5,
+        "CalmGaze": 19
+      },
+      "native_channels": 23,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ]
+    },
+    "Upward gaze": {
+      "clip": "Upward gaze",
+      "designation": "out of domain, separately excluded",
+      "active_semantic_names": [
+        "GazeUp"
+      ],
+      "linked_owner_counts": {
+        "GazeUp": 10
+      },
+      "native_channels": 10,
+      "all_active_same_name_native_tracks_exact": true,
+      "native_interpolation": "LINEAR",
+      "duration_s": [
+        3.0
+      ],
+      "native_key_count": [
+        5
+      ]
+    }
+  },
+  "qualification": "Same-name owner tracks identical; all held mixture active names supported by four pure development clips. Upward gaze has unique GazeUp and is out of domain. Prospective visibility/measurement rank, independent held acquisition and actual proof still pending.",
+  "no_held_numeric_controls_or_renders_emitted": true,
+  "original_source_unchanged": true
+}

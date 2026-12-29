@@ -1,0 +1,42 @@
+{
+  "scope": "Source-only same-input actual forward parity and timing, no A/B fitting or held.",
+  "prefreeze_sha256": "a4be2b3ddd04c86b247f1da71789f5c7691e11224f60ae78f026c97153b4fa92",
+  "status": "source-only exact cache qualification gate STOP",
+  "wall_s": 16.96812284900807,
+  "max_sampled_RSS_KiB": 165500,
+  "cap_wall_s": 180.0,
+  "cap_RSS_KiB": 2621440,
+  "one_CPU_thread": true,
+  "stages": [
+    {
+      "stage": "compile",
+      "command": [
+        "g++",
+        "-O3",
+        "-std=c++17",
+        "-fPIC",
+        "-shared",
+        "indexed_owner_raster.cpp",
+        "-o",
+        "indexed_owner_raster.so"
+      ],
+      "wall_s": 0.4835432010004297,
+      "max_sampled_own_tree_RSS_KiB": 1244,
+      "returncode": 0,
+      "stop_reason": null,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "source-pure-forward",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "qualify_static_forward.py"
+      ],
+      "wall_s": 16.483640881997417,
+      "max_sampled_own_tree_RSS_KiB": 165500,
+      "returncode": 0,
+      "stop_reason": null,
+      "log_sha256": "05aa30f2a65b4f9abf948cddf125056c55543765a187a38aef97bb5a274f6429"
+    }
+  ]
+}

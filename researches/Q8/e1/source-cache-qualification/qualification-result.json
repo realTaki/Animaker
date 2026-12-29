@@ -1,0 +1,63 @@
+{
+  "scope": "Source-only exact same-input forward reuse, neither estimator trained/evaluated. Existing pure rows only, no held or new fit. Original per-view face index in frozen ascending source face list, no global topology change.",
+  "source_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "original_cache_receipt_sha256": "1b28f50a653abdd60d94fa7673ed1f74ba22b3eb301f13301971b196ad469616",
+  "original_reference_binary_sha256": "d2b43e8aabd968c10d66799541ec9da4d9806ba63aab22170bc831d62043d8cb",
+  "new_indexed_binary_sha256": "c7bb4e102dd371211e65279141b42d12201e2a6a78751809414e0f5cc44c7779",
+  "pure_rows_sha256": "320537239c6ee981ff45f9f0d2bb70d975fba2ad6dd7073b27e3c95323d3aadf",
+  "actual_source_counts": [
+    {
+      "view": 0,
+      "static_faces": 76079,
+      "dynamic_faces": 16849,
+      "static_equal_depth_events": 0,
+      "static_earlier_id_replacements": 0
+    },
+    {
+      "view": 1,
+      "static_faces": 74720,
+      "dynamic_faces": 16849,
+      "static_equal_depth_events": 0,
+      "static_earlier_id_replacements": 0
+    },
+    {
+      "view": 2,
+      "static_faces": 25354,
+      "dynamic_faces": 15237,
+      "static_equal_depth_events": 0,
+      "static_earlier_id_replacements": 0
+    }
+  ],
+  "rows": 41,
+  "shared_input_load_and_library_setup_s": 0.06793436899897642,
+  "static_cache_build_s": 0.3651142619928578,
+  "reference_first_cold_query_s": 0.39476979900791775,
+  "cached_first_query_plus_static_build_s": 0.49495605599076953,
+  "reference_median_s": 0.23219723399961367,
+  "cached_median_s": 0.038639829988824204,
+  "reference_p95_s": 0.337823843001388,
+  "cached_p95_s": 0.061980136000784114,
+  "actual_median_paired_ratio": 0.16681592640235052,
+  "reference_total_41_s": 10.06285150196345,
+  "cached_total_41_plus_static_build_s": 2.114169217995368,
+  "actual_total_ratio_including_cold_cache": 0.21009643415515514,
+  "reverse_mobile_equal_depth_events": 0,
+  "reverse_mobile_earlier_id_replacements": 0,
+  "reference_raster_total_s": 9.145439854939468,
+  "cached_raster_total_s": 0.9284355769050308,
+  "reference_feature_and_other_total_s": 0.9174116470239824,
+  "cached_feature_and_other_total_s": 0.8206193790974794,
+  "descriptive_1620_forward_trial_p95_projection_s_not_runtime_guarantee": 100.77293458326312,
+  "actual_source_unchanged": true,
+  "gates": {
+    "exact_41_same_input_features_and_all_123_raw_depth_id_owner": true,
+    "exact_41_reverse_mobile_face_order_same_123_views": true,
+    "original_41_pure_source_feature_table_within_1e-12": true,
+    "actual_equal_depth_mobile_tie_and_earlier_original_id_witness": false,
+    "median_paired_wall_ratio_at_most_.80": true,
+    "total_41_queries_plus_static_cold_build_ratio_at_most_.85": true
+  },
+  "qualified": false,
+  "actual_wall_s": 15.568940334007493,
+  "no_B_no_candidate_no_held": true
+}

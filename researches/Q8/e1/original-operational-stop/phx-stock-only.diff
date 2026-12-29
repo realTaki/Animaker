@@ -1,0 +1,74 @@
+--- stock_actual-before-runtime-guard.py	2026-12-29 15:22:58.795675313 -0600
++++ stock_phx.py	2026-12-29 15:35:29.875162939 -0600
+@@ -1,29 +1,42 @@
+-"""Actual ordinary local GLTFLoader r179 readback, fixed source one GLB.
+-Reuse existing stock lifecycle exactly; adapt installed websockets sync interface
+-for its three websocket-client operations. No download or user's browser."""
+-import json,base64,hashlib,sys,time,types,signal
++"""PHX stock-only runtime adapter, same sealed JS stock measurement and rendering.
++No source fitter/acquirer, only frozen candidate controls and original native source."""
++import json,base64,hashlib,sys,time
+ from pathlib import Path
+ from PIL import Image,ImageDraw
+-from websockets.sync.client import connect
+ D=Path(__file__).resolve().parent
+-def interrupted(signum,frame): raise KeyboardInterrupt("run-owned stock stage cap")
+-signal.signal(signal.SIGTERM,interrupted)
+-class Adapter:
+- def __init__(self,url,timeout):
+-  self.w=connect(url,origin=None,open_timeout=timeout,close_timeout=3,max_size=64*1024**2,compression=None,proxy=None);self.timeout=timeout
+- def send(self,x):return self.w.send(x)
+- def recv(self):return self.w.recv(timeout=self.timeout)
+- def close(self):return self.w.close()
+-sys.modules['websocket']=types.SimpleNamespace(create_connection=lambda url,timeout=20,suppress_origin=True:Adapter(url,timeout))
+-sys.path.insert(0,str(D/'tools/qa'))
++H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
++J=lambda p:json.loads(Path(p).read_text())
++assert len(sys.argv)==4
++source,repo=Path(sys.argv[1]).resolve(),Path(sys.argv[2]).resolve()
++assert H(D/'STOCK-INPUT.sha256')==sys.argv[3] # explicit independent host release + exact transfer
++for l in (D/'STOCK-INPUT.sha256').read_text().splitlines():
++    h,p=l.split(maxsplit=1);assert not Path(p).is_absolute() and '..'not in Path(p).parts and H(D/p)==h
++readiness=J(D/'PHX-STOCK-READINESS.json')
++assert H(repo/'tools/qa/stock_browser.py')==readiness['existing_stock_browser_py_sha256']
++sys.path.insert(0,str(repo/'tools/qa'))
+ from stock_browser import StockBrowser
+-def H(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ cfg=json.loads((D/'evaluation-private/stock-expected.json').read_text())
+-assert H(D/'source.glb')==cfg['source_sha256']
+-cfg['asset']=base64.b64encode((D/'source.glb').read_bytes()).decode()
++assert H(source)==cfg['source_sha256']==readiness['actual_source_sha256']
++freeze=J(D/'candidate-output-freeze.json');prediction=J(D/'held-candidates.json');native=J(D/'actual-native-result.json');truth=J(D/'evaluation-private/held-truth.json')
++assert H(D/'held-candidates.json')==freeze['candidate_sha256']==native['actual_candidate_freeze_sha256']
++assert H(D/'evaluation-private/held-truth.json')==native['actual_private_truth_sha256']
++assert H(D/'stock-support/q8_stock.bundle.js')==readiness['stock_bundle_sha256']
++expected={r['id']:r for r in prediction['rows']};source_truth={r['id']:r for r in truth['cases']}
++assert len(expected)==len(source_truth)==18 and set(expected)==set(source_truth)
++seen=set()
++for row in cfg['states']:
++    id,arm=row['id'],row['arm'];assert (id,arm) not in seen;seen.add((id,arm))
++    if id=='neutral':
++        assert arm=='T' and not row['clip'] and all(x==0 for x in row['morphs'].values())
++    elif arm in ('A','B'):
++        assert not row['clip'] and [row['morphs'][name]for name in ('Joy','Blink','ClosedSmile','CalmGaze')]==expected[id][arm]['coeff']
++    else:
++        assert arm=='T' and row['clip']==source_truth[id]['clip'] and row['time']==source_truth[id]['time_s']
++assert len(seen)==55 and seen=={('neutral','T')}|{(id,arm)for id in expected for arm in ('T','A','B')}
++cfg['asset']=base64.b64encode(source.read_bytes()).decode()
+ page=D/'evaluation-private'/'stock-page.html'
+ page.write_text('<!doctype html><meta charset="utf-8"><script>window.CFG='+json.dumps(cfg,separators=(',',':'))+'</script><script type="module">'+(D/'stock-support/q8_stock.bundle.js').read_text()+'</script>')
+-browser=StockBrowser(evidence_dir=D/'evaluation-private',startup_timeout=25,cleanup_timeout=12)
++browser=StockBrowser(executable='/snap/bin/chromium',evidence_dir=D/'evaluation-private',startup_timeout=25,cleanup_timeout=12)
+ try:
+  with browser:
+   local=browser.stage_html(page)
+@@ -39,6 +52,9 @@
+  p=D/'evaluation-private'/f'stock-panel-{j:02d}.png';p.write_bytes(base64.b64decode(b.pop('png')));store.append({**b,'file':p.name,'sha256':H(p)})
+ result['actual_display_images']=store
+ result['actual_expected_config_sha256']=H(D/'evaluation-private/stock-expected.json')
++result['host_route']='PHX existing verified stock only, no CPU fitter/evaluation replay'
++result['frozen_candidate_sha256']=H(D/'held-candidates.json')
++result['stock_input_manifest_sha256']=H(D/'STOCK-INPUT.sha256')
+ result['all_native_cpu_reference_within_.05mm']=all(r['actualCpuReferenceMaxMm']<=.05 for r in result['states'])
+ result['native_expected_state_count']=len(cfg['states']);assert len(result['states'])==len(cfg['states'])
+ (D/'actual-stock-receipt.json').write_text(json.dumps(result,indent=2,allow_nan=False)+'\n')

@@ -251,3 +251,24 @@ initializers for qualified known charts. Distinguish omitted-but-visible
 coordinates from genuinely occluded points:
 [Q9/e94](../../../../researches/Q9/e94/experiment.ipynb) stopped because all
 742 actual interior vertices were visible under the locked source views.
+
+### Profile an actual inverse before choosing a source cache
+
+When a bounded inverse repeatedly evaluates the same native source decoder
+and viewpoints, measure the actual forward cost and frozen source eligibility
+separately from a learned-versus-procedural fit. In
+[Q8/e1](../../../../researches/Q8/e1/experiment.ipynb), one actual source
+observation improved the four-control source rank, but the released pure-A
+development calibration reached its 200 s operational cap before B or held
+evaluation. A separate static-first-hit source cache preserved exact depth,
+face/owner and features across 41 real source states and both traversal
+orders; median source forward .232→.0386 s, total41 including cache build
+10.06→2.11 s, formally 5/6 STOP because no real equal-depth replacement
+opportunity occurred. Seven subsequently locked actual source anchors
+exercised the tie branch with all fourteen raw-buffer comparisons exact
+(6/6 source-only). Preserve both outcomes: qualify immutable projected
+coordinates, original face ordering/tie and complete buffer parity, measure
+cold and warm effort, then independently check the intended candidate and
+held evaluation before adopting an inverse method. A separately released optimized pure-A continuation then actually completed all20 development rows in39.268 s (854 forward trials, max58≤81), resolving the prior operational cap. The original native geometry guard still failed for Joy (mean moved RMS1.125125 mm>1); the source Joy .9 estimate introduced ClosedSmile .297719 even though the known source feature self-loss was zero. Use this as a reason to inspect coupled finite-search behavior rather than declare a learned-method benefit or a generally unidentifiable observation. This is source-specific
+cache evidence, not an A/B accuracy or runtime guarantee, and no default
+scientific route changed. No B fit, held evaluation or final role candidate was obtained.

@@ -1,0 +1,30 @@
+--- original/inverse_solver.py
++++ optimized/inverse_solver.py
+@@ -4,6 +4,7 @@
+ from pathlib import Path
+ import numpy as np
+ from scipy.optimize import lsq_linear
++from indexed_forward import StaticRaster
+ D=Path(__file__).resolve().parent;C=D/'inverse-input';SIZE=512
+ H=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ J=lambda p:json.loads(Path(p).read_text())
+@@ -15,6 +16,7 @@
+   assert H(C/'pure-data.json')==r['pure_data_sha256'] and H(C/'native-decoder-73.npz')==r['decoder_cache_sha256']
+   z=np.load(C/'native-decoder-73.npz');self.d={k:np.ascontiguousarray(z[k]) if z[k].ndim else z[k]for k in z.files}
+   self.f=ct.CDLL(str(D/'owner_raster.so')).owner_raster;self.f.argtypes=[ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_void_p,ct.c_void_p,ct.c_void_p];self.f.restype=None
++  self.static_forward=StaticRaster(self.d)
+   self.scale=np.asarray(self.p['feature_scale']);self.train=[r for r in self.p['rows']if r['split']=='train'];self.dev=[r for r in self.p['rows']if r['split']=='development']
+   self.neutral=np.asarray(next(r['feature']for r in self.train if r['pure_clip']=='neutral'))
+   assert np.array_equal(self.measure(np.zeros(4)),self.neutral)
+@@ -23,10 +25,7 @@
+   for row in self.train:
+    assert np.allclose(self.measure(np.asarray(row['author_coeff'])),row['feature'],atol=1e-12,rtol=0)
+  def raster(self,c,i):
+-  d=self.d;q=np.ascontiguousarray(d[f'{i}Q']+np.einsum('v,vnd->nd',c,d[f'{i}B'],optimize=False),float)
+-  F=d[f'{i}F'];G=d[f'{i}G'];dep=np.full((SIZE,SIZE),-np.inf);hit=np.full((SIZE,SIZE),-1,np.int32);z=hit.copy()
+-  self.f(SIZE,q.ctypes.data,F.ctypes.data,len(F),G.ctypes.data,dep.ctypes.data,hit.ctypes.data,z.ctypes.data)
+-  return z
++  return self.static_forward.raster(c,i)
+  def measure(self,c):
+   d=self.d;f=[]
+   for j in range(2):

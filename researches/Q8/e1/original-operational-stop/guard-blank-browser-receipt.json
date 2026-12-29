@@ -1,0 +1,53 @@
+{
+  "scope": "Real local blank browser lifecycle compatibility test, no source geometry or held/candidate/training.",
+  "returncode": 1,
+  "wall_s": 0.3635215120011708,
+  "launch_intent": {
+    "stage": {
+      "pid": 7,
+      "state": "R",
+      "ppid": 6,
+      "pgid": 1,
+      "sid": 1,
+      "start": 10914930
+    },
+    "profile": "ANIMAKE_LOCAL_PATHS/q8e1/original-operational-stop/p001",
+    "scope": "Fresh run-owned profile committed before any separate-session child is launched."
+  },
+  "launch_anchor": {
+    "pid": 8,
+    "state": "R",
+    "ppid": 7,
+    "pgid": 8,
+    "sid": 8,
+    "start": 10914943
+  },
+  "remaining_verified_browser_pids": [],
+  "parent_reap": null,
+  "uncertainty": [],
+  "stock_cleanup": {
+    "launcher": "/usr/bin/chromium",
+    "session_id": 8,
+    "process_group_id": 8,
+    "profile_anchors": 1,
+    "profile_anchor_pid_start_ticks": {
+      "8": 10914943
+    },
+    "owned_pid_start_ticks": {
+      "8": 10914943,
+      "9": 10914943
+    },
+    "dedicated_snap_scope_count": 0,
+    "owned_process_count": 2,
+    "remaining_owned_pids": [],
+    "ownership_complete": true,
+    "process_scan_issues": [],
+    "endpoint_closed": true,
+    "launcher_exit": 127,
+    "scratch_removed": true,
+    "cleanup_errors": [],
+    "startup_error": "RuntimeError: Run-owned Chromium launcher exited before DevTools startup",
+    "startup_failure_directory": "ANIMAKE_LOCAL_PATHS/q8e1/original-operational-stop/p002"
+  },
+  "qualified": false
+}

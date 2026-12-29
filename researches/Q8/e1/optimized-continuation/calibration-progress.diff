@@ -1,0 +1,12 @@
+--- original/calibrate.py
++++ optimized/calibrate_progress.py
+@@ -6,6 +6,9 @@
+  d=np.linalg.norm(np.einsum('v,vnd->nd',c-true,m.d['Bactive'],optimize=False),axis=1)*1000
+  active=np.linalg.norm(D0,axis=1)>.00005
+  rows.append(dict(clip=r['pure_clip'],source_coeff=true.tolist(),candidate=c.tolist(),coeff_mae=float(abs(c-true).mean()),actual_moved_RMS_mm=float(np.sqrt(np.mean(d[active]**2)))if active.any()else None,**a))
++ with (D/'pure-A-calibration-progress.jsonl').open('a')as log:
++  log.write(json.dumps(rows[-1],allow_nan=False)+'\n');log.flush()
++ print('actual pure development row',len(rows),r['pure_clip'],rows[-1]['native_paired_view_calls'],flush=True)
+ metrics={}
+ for cl in {r['clip']for r in rows}:
+  rr=[r for r in rows if r['clip']==cl]

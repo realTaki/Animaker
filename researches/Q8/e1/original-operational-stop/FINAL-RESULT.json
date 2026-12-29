@@ -1,0 +1,46 @@
+{
+  "scope": "Actual Q8/e1 scoped native expression-control inverse; not broad learned head/hair/JEPA or full role reconstruction.",
+  "original_source_qualification_STOP": "0df208ca78c8c5595b06932dfdf0d0b170e179e8eb988f82b28c0f686b27496f",
+  "appended_source_only_qualified": "bf579261cfda271b1f2992c6cb6064e59887092b8ec051ac071b6572f9b538f5",
+  "locked_prefit": "5e37a74c077b4973eed73a1d5c31ed9aa8ed37d394b883ab2de160a54b7383ea",
+  "actual_run": {
+    "scope": "Single released matched run only; no after-held tuning. Conservative sum RSS includes own process descendants, not unrelated processes.",
+    "prefit_sha256": "5e37a74c077b4973eed73a1d5c31ed9aa8ed37d394b883ab2de160a54b7383ea",
+    "stages": [
+      {
+        "stage": "final-cache",
+        "script": "prepare_final_cache.py",
+        "wall_s": 3.0236463050096063,
+        "conservative_peak_sum_RSS_KiB": 231288,
+        "returncode": 0,
+        "stop_reason": null,
+        "log_sha256": "a3160563e5595645373a114f962e55c71d65924275e76c0eefa1e556d672c0e0"
+      },
+      {
+        "stage": "final-source-physical",
+        "script": "physical_native.py",
+        "wall_s": 6.219656574001419,
+        "conservative_peak_sum_RSS_KiB": 263448,
+        "returncode": 0,
+        "stop_reason": null,
+        "log_sha256": "a078e3ea8f38e4e43cb7cfcd4f8c277c51a71bcc4f8e1930bc4ebca2ac7f6abc"
+      },
+      {
+        "stage": "final-pure-calibration",
+        "script": "calibrate.py",
+        "wall_s": 200.07656520798628,
+        "conservative_peak_sum_RSS_KiB": 87196,
+        "returncode": -15,
+        "stop_reason": "stage/overall wall cap",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "result_status": "pure calibration implementation/resource failure",
+    "overall_wall_s": 209.32124736599508,
+    "max_own_tree_sum_RSS_KiB": 263448,
+    "cap_wall_s": 720,
+    "cap_RSS_KiB": 2621440
+  },
+  "actual_phx_stock_stage_receipt": null,
+  "status": "pure calibration implementation/resource failure"
+}
