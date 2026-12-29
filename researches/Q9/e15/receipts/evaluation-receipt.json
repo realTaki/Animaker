@@ -1,0 +1,593 @@
+{
+  "elapsedEvalSec": 20.45041457505431,
+  "sourceNative": {
+    "fullEarSelf": 0,
+    "patchHostStrict": 0,
+    "actualSeam": {
+      "medianDeg": 10.46015735900643,
+      "p95Deg": 60.495876784372065,
+      "maxDeg": 154.1359979549017
+    },
+    "earBoundaryEdges": 30
+  },
+  "aggregate": {
+    "A": {
+      "trueP95Mm": 0.3184126313061406,
+      "trueMeanMm": 0.1280204032607502,
+      "trainingGraphDepthMeanMm": 0.16563747741113538,
+      "trainingGraphDepthP95Mm": 0.418602352805037,
+      "heldContourMeanPx": 0.023926024938676835,
+      "heldIoUMean": 0.9987801833406448,
+      "heldDepthMeanMm": 0.2057501156134987,
+      "heldNormalMeanDeg": 11.471798542226491,
+      "seamP95Deg": 70.93891964090633,
+      "fullStrictSelf": 0,
+      "patchHostCross": 0
+    },
+    "B": {
+      "trueP95Mm": 0.3241301318523233,
+      "trueMeanMm": 0.12558889390936404,
+      "trainingGraphDepthMeanMm": 0.1635250019244548,
+      "trainingGraphDepthP95Mm": 0.4222754105179403,
+      "heldContourMeanPx": 0.021025601597448346,
+      "heldIoUMean": 0.9989423760197635,
+      "heldDepthMeanMm": 0.20356436679282253,
+      "heldNormalMeanDeg": 13.080953066270485,
+      "seamP95Deg": 74.42918439226429,
+      "fullStrictSelf": 0,
+      "patchHostCross": 0
+    },
+    "High": {
+      "trueP95Mm": 0.050097988647924724,
+      "trueMeanMm": 0.014674555038062621,
+      "trainingGraphDepthMeanMm": 0.019094926014978607,
+      "trainingGraphDepthP95Mm": 0.0668621174887931,
+      "heldContourMeanPx": 0.007450213995563959,
+      "heldIoUMean": 0.9995794210376794,
+      "heldDepthMeanMm": 0.023771559615164965,
+      "heldNormalMeanDeg": 4.5225247920372516,
+      "seamP95Deg": 63.31572400854531,
+      "fullStrictSelf": 0,
+      "patchHostCross": 0
+    }
+  },
+  "states": {
+    "A": {
+      "trueSourceToCandidate": {
+        "meanMm": 0.12886107773569544,
+        "medianMm": 0.10957301565248281,
+        "p95Mm": 0.3204520061324712,
+        "maxMm": 0.6422255957333628
+      },
+      "candidateToTrueSource": {
+        "meanMm": 0.12717972878580494,
+        "medianMm": 0.10851023595828402,
+        "p95Mm": 0.31637325647980996,
+        "maxMm": 0.5794825410288746
+      },
+      "meanDirectionalP95Mm": 0.3184126313061406,
+      "meanDirectionalMeanMm": 0.1280204032607502,
+      "fullEarGeometry": {
+        "V": 417,
+        "T": 802,
+        "Euler": 1,
+        "boundary": 30,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "signedVolumeM3": -4.6960573383002724e-05,
+        "selfStrict": 0
+      },
+      "patchGeometry": {
+        "V": 148,
+        "T": 198,
+        "Euler": 1,
+        "boundary": 96,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "signedVolumeM3": -2.031151887292294e-05,
+        "selfStrict": 0
+      },
+      "actualSeam": {
+        "medianDeg": 22.84590243657056,
+        "p95Deg": 70.93891964090633,
+        "maxDeg": 149.34746724563306
+      },
+      "patchVsNativeHostStrict": 0
+    },
+    "B": {
+      "trueSourceToCandidate": {
+        "meanMm": 0.12382655269293093,
+        "medianMm": 0.10145387680389151,
+        "p95Mm": 0.3190104104081842,
+        "maxMm": 0.6750660661482034
+      },
+      "candidateToTrueSource": {
+        "meanMm": 0.12735123512579716,
+        "medianMm": 0.10521441171841725,
+        "p95Mm": 0.3292498532964625,
+        "maxMm": 0.6199143880113198
+      },
+      "meanDirectionalP95Mm": 0.3241301318523233,
+      "meanDirectionalMeanMm": 0.12558889390936404,
+      "fullEarGeometry": {
+        "V": 417,
+        "T": 802,
+        "Euler": 1,
+        "boundary": 30,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "signedVolumeM3": -4.695401579877414e-05,
+        "selfStrict": 0
+      },
+      "patchGeometry": {
+        "V": 148,
+        "T": 198,
+        "Euler": 1,
+        "boundary": 96,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "signedVolumeM3": -2.030496128869448e-05,
+        "selfStrict": 0
+      },
+      "actualSeam": {
+        "medianDeg": 22.724987837234142,
+        "p95Deg": 74.42918439226429,
+        "maxDeg": 153.27746861384773
+      },
+      "patchVsNativeHostStrict": 0
+    },
+    "High": {
+      "trueSourceToCandidate": {
+        "meanMm": 0.014927910082262859,
+        "medianMm": 0.008884279467150116,
+        "p95Mm": 0.05057555115235108,
+        "maxMm": 0.16267178532467672
+      },
+      "candidateToTrueSource": {
+        "meanMm": 0.014421199993862384,
+        "medianMm": 0.008752264985736637,
+        "p95Mm": 0.04962042614349837,
+        "maxMm": 0.1351565600276291
+      },
+      "meanDirectionalP95Mm": 0.050097988647924724,
+      "meanDirectionalMeanMm": 0.014674555038062621,
+      "fullEarGeometry": {
+        "V": 1444,
+        "T": 2856,
+        "Euler": 1,
+        "boundary": 30,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "signedVolumeM3": -4.692466777969664e-05,
+        "selfStrict": 0
+      },
+      "patchGeometry": {
+        "V": 1175,
+        "T": 2252,
+        "Euler": 1,
+        "boundary": 96,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "signedVolumeM3": -2.0275613269617003e-05,
+        "selfStrict": 0
+      },
+      "actualSeam": {
+        "medianDeg": 10.72224928477474,
+        "p95Deg": 63.31572400854531,
+        "maxDeg": 154.09711614995652
+      },
+      "patchVsNativeHostStrict": 0
+    }
+  },
+  "views": [
+    {
+      "view": "y055_e+00",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "bd631d05e197f88b8893a985b44bb87af370b14a70f240d82b528e1232112a62",
+        "mask": "9773a5db14751164326b7587bddd58d4f55a4eeae24a12b61a8ca0e04cb75366",
+        "normal": "c033fb876ce834a1cf8619f171f5928bcd7950416bcb5e67064d73df230075d8"
+      },
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25254,
+        "depthMeanMm": 0.15283807608201805,
+        "depthP95Mm": 0.3802640993148923,
+        "normalMeanDeg": 11.274516081808388,
+        "normalP95Deg": 29.354286883624145
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25254,
+        "depthMeanMm": 0.15087808812605097,
+        "depthP95Mm": 0.3885057773250192,
+        "normalMeanDeg": 12.675331617580783,
+        "normalP95Deg": 32.65014938019572
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25254,
+        "depthMeanMm": 0.017635825376682953,
+        "depthP95Mm": 0.06295185260946173,
+        "normalMeanDeg": 4.544270590486405,
+        "normalP95Deg": 15.950626256411745
+      }
+    },
+    {
+      "view": "y075_e+00",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "9b08d60c251f67c784d841bb48f91a80e9012d26cf13e5a01f94a428c68e002c",
+        "mask": "6c8b0636a98218df4d7de419790ce6c2b376245c6d82956c73ba83dbe48d21fc",
+        "normal": "97af3d18402dd071e65d7d8e44bdb099855309d01997fa34d10e37bddcb6bad8"
+      },
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25303,
+        "depthMeanMm": 0.15255527714774092,
+        "depthP95Mm": 0.3800508694594955,
+        "normalMeanDeg": 11.32003256996834,
+        "normalP95Deg": 29.400345560743833
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25303,
+        "depthMeanMm": 0.15062222398995026,
+        "depthP95Mm": 0.385465144871661,
+        "normalMeanDeg": 12.745164945439937,
+        "normalP95Deg": 33.18147481335362
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25303,
+        "depthMeanMm": 0.01759180711526981,
+        "depthP95Mm": 0.06150100555874952,
+        "normalMeanDeg": 4.525581369956346,
+        "normalP95Deg": 15.683193466801795
+      }
+    },
+    {
+      "view": "y105_e+00",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "3343baea4682f713d9b08ed25eb475d283f73c4ca329ff3c093c312f1e17553c",
+        "mask": "20bf86ec1538db20cb68ea5b6c7dfd08cbbdd98d55f791a3a25897aa513d3c18",
+        "normal": "07279e4cb28cc915c67c5b75b403ff3248aab3dc461181c016e7b4bae7452f21"
+      },
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 19715,
+        "depthMeanMm": 0.19575385441421495,
+        "depthP95Mm": 0.5295792285871974,
+        "normalMeanDeg": 11.432385716100821,
+        "normalP95Deg": 29.5051593816286
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 19715,
+        "depthMeanMm": 0.19329853630447918,
+        "depthP95Mm": 0.5188346239534061,
+        "normalMeanDeg": 13.058184088104438,
+        "normalP95Deg": 34.39910162620059
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 19715,
+        "depthMeanMm": 0.022600333492784952,
+        "depthP95Mm": 0.07907529115338027,
+        "normalMeanDeg": 4.540141927425355,
+        "normalP95Deg": 15.6355875576069
+      }
+    },
+    {
+      "view": "y125_e+00",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "c9de69fcc44249c13e2c96c83cc4d31b12fa74e123813deda9f57048177a4290",
+        "mask": "1475ebffc7f58d8a2429a2872d61736a0651d7b1e04fdfd78038e0ce9d673d10",
+        "normal": "b86c30fdffb073840a48f9b4fb5c6e5f434e5e02947de9ad95bd15538cc3323a"
+      },
+      "A": {
+        "iou": 0.993308955107757,
+        "boundaryPx": 0.1301306046905569,
+        "commonPx": 12767,
+        "depthMeanMm": 0.291842966787336,
+        "depthP95Mm": 0.8993898461062373,
+        "normalMeanDeg": 11.757344380091903,
+        "normalP95Deg": 31.778625608976743
+      },
+      "B": {
+        "iou": 0.9944759978215203,
+        "boundaryPx": 0.10853495551262105,
+        "commonPx": 12782,
+        "depthMeanMm": 0.2895166665341017,
+        "depthP95Mm": 0.8939360408789591,
+        "normalMeanDeg": 13.689320803387949,
+        "normalP95Deg": 38.4250868402429
+      },
+      "High": {
+        "iou": 0.9976657329598506,
+        "boundaryPx": 0.041890252492947866,
+        "commonPx": 12822,
+        "depthMeanMm": 0.034821128317783834,
+        "depthP95Mm": 0.09911985227018484,
+        "normalMeanDeg": 4.478414612909222,
+        "normalP95Deg": 15.08220913488605
+      }
+    },
+    {
+      "view": "y090_e-20",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "1a073fc4a30683eabec3e91a0351a5b804255fca7c6b94aedca93ef61eacde6b",
+        "mask": "c3fe0311847c2889017aae77350e05c5156a11bd4c5d053f846dc9a29f24f8e2",
+        "normal": "3701e1ee419242a596fe7de688ac4ef92ea8ddd793cbd6e0e92ffe481e777365"
+      },
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 23481,
+        "depthMeanMm": 0.16440754213698683,
+        "depthP95Mm": 0.42839406229174937,
+        "normalMeanDeg": 11.294589804898592,
+        "normalP95Deg": 29.5051593816286
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 23481,
+        "depthMeanMm": 0.1623054604837036,
+        "depthP95Mm": 0.41512708418545585,
+        "normalMeanDeg": 12.834335433581945,
+        "normalP95Deg": 33.5044549405837
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 23481,
+        "depthMeanMm": 0.018970071007275983,
+        "depthP95Mm": 0.06448690308253992,
+        "normalMeanDeg": 4.517598032507979,
+        "normalP95Deg": 15.727104943107534
+      }
+    },
+    {
+      "view": "y090_e+20",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "7ad5cc7b4f218c3c39eaca712195db69cb4a269841b8922051d3021263554325",
+        "mask": "c4924b315273c3c509ccdae94cba8b71e5effc077ee7fb27e9ec4c4dd5bfe5cb",
+        "normal": "1dc43710f81b7820a28dbe522f857dabc6b720b5434f4a95602dba8c6be1e6b1"
+      },
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 20328,
+        "depthMeanMm": 0.18989947309535407,
+        "depthP95Mm": 0.4928804605156611,
+        "normalMeanDeg": 11.493640434109208,
+        "normalP95Deg": 29.505159381628612
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 20328,
+        "depthMeanMm": 0.18749969849987635,
+        "depthP95Mm": 0.5010304149682352,
+        "normalMeanDeg": 12.973703299442501,
+        "normalP95Deg": 33.1814748133536
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 20328,
+        "depthMeanMm": 0.021877873092617635,
+        "depthP95Mm": 0.07798144878312409,
+        "normalMeanDeg": 4.569725641158375,
+        "normalP95Deg": 15.870692368386276
+      }
+    },
+    {
+      "view": "y115_e-20",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "7a34bbcb02dd77bf4cd0c04cdb1cc49fedb513df8a6acab0b3b7dd2799a116eb",
+        "mask": "de81833a45576bd225d598c991c3a5c3c828a0145d8f5b9542a7565fb827e3a5",
+        "normal": "2a88a259e9474bbba8f54413d6ef3459448842cfe60cb27a950befe346fe7842"
+      },
+      "A": {
+        "iou": 0.9980136706198516,
+        "boundaryPx": 0.042688569074306626,
+        "commonPx": 17083,
+        "depthMeanMm": 0.22191918400839164,
+        "depthP95Mm": 0.6310221847250912,
+        "normalMeanDeg": 11.464857484089636,
+        "normalP95Deg": 30.546728909775787
+      },
+      "B": {
+        "iou": 0.9980720920722089,
+        "boundaryPx": 0.04163422330224984,
+        "commonPx": 17084,
+        "depthMeanMm": 0.2193030815083899,
+        "depthP95Mm": 0.6142716039797257,
+        "normalMeanDeg": 13.197083619640596,
+        "normalP95Deg": 36.05296878663305
+      },
+      "High": {
+        "iou": 0.9994741762093947,
+        "boundaryPx": 0.00902786708813635,
+        "commonPx": 17107,
+        "depthMeanMm": 0.025015894709216075,
+        "depthP95Mm": 0.08052754033901743,
+        "normalMeanDeg": 4.458895194118764,
+        "normalP95Deg": 15.33851615989829
+      }
+    },
+    {
+      "view": "y115_e+20",
+      "held": true,
+      "sourceFilesSha": {
+        "clay": "493612a9e0a47bab04f82c846e612e95f5566d76a07d1af46b54123ff7f3aebd",
+        "mask": "d0d893cec32a9b2a45123517000886fcaa2bb3a066f5a59fcc93e517495128fe",
+        "normal": "75ee320f57cc1760562fd0ab465cc02fe22a4ce113149b36a88a0f9395475943"
+      },
+      "A": {
+        "iou": 0.9989188409975494,
+        "boundaryPx": 0.018589025744551135,
+        "commonPx": 13859,
+        "depthMeanMm": 0.2767845512359472,
+        "depthP95Mm": 0.8065444263785319,
+        "normalMeanDeg": 11.73702186674504,
+        "normalP95Deg": 31.358080574504736
+      },
+      "B": {
+        "iou": 0.9989909182643795,
+        "boundaryPx": 0.01803563396471588,
+        "commonPx": 13860,
+        "depthMeanMm": 0.2750911788960283,
+        "depthP95Mm": 0.8155579045273822,
+        "normalMeanDeg": 13.474500722985736,
+        "normalP95Deg": 36.12933115975309
+      },
+      "High": {
+        "iou": 0.9994954591321897,
+        "boundaryPx": 0.008683592383427457,
+        "commonPx": 13867,
+        "depthMeanMm": 0.03165954380968849,
+        "depthP95Mm": 0.10726843126957941,
+        "normalMeanDeg": 4.545570967735568,
+        "normalP95Deg": 15.253117107401915
+      }
+    },
+    {
+      "view": "y060_e+00",
+      "held": false,
+      "sourceFilesSha": null,
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25566,
+        "depthMeanMm": 0.1509865889609547,
+        "depthP95Mm": 0.378034149194392,
+        "normalMeanDeg": 11.298383959111067,
+        "normalP95Deg": 29.354286883624145
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25566,
+        "depthMeanMm": 0.14904948061835904,
+        "depthP95Mm": 0.38340706651565637,
+        "normalMeanDeg": 12.69936152235121,
+        "normalP95Deg": 32.97353634722007
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 25566,
+        "depthMeanMm": 0.017403665843387515,
+        "depthP95Mm": 0.061379592130346924,
+        "normalMeanDeg": 4.541539409371988,
+        "normalP95Deg": 15.908206611206618
+      }
+    },
+    {
+      "view": "y090_e+00",
+      "held": false,
+      "sourceFilesSha": null,
+      "A": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 23306,
+        "depthMeanMm": 0.16563747741113538,
+        "depthP95Mm": 0.418602352805037,
+        "normalMeanDeg": 11.37774180632445,
+        "normalP95Deg": 29.505159381628626
+      },
+      "B": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 23306,
+        "depthMeanMm": 0.1635250019244548,
+        "depthP95Mm": 0.4222754105179403,
+        "normalMeanDeg": 12.898184577702544,
+        "normalP95Deg": 33.3213035981462
+      },
+      "High": {
+        "iou": 1.0,
+        "boundaryPx": 0.0,
+        "commonPx": 23306,
+        "depthMeanMm": 0.019094926014978607,
+        "depthP95Mm": 0.0668621174887931,
+        "normalMeanDeg": 4.5555415540805635,
+        "normalP95Deg": 15.942991123133387
+      }
+    },
+    {
+      "view": "y120_e+00",
+      "held": false,
+      "sourceFilesSha": null,
+      "A": {
+        "iou": 0.9971451876019576,
+        "boundaryPx": 0.05984350494772978,
+        "commonPx": 14670,
+        "depthMeanMm": 0.258209170498167,
+        "depthP95Mm": 0.7449902155269537,
+        "normalMeanDeg": 11.658380232800276,
+        "normalP95Deg": 31.330794637791364
+      },
+      "B": {
+        "iou": 0.9972811310494835,
+        "boundaryPx": 0.05813122137235999,
+        "commonPx": 14672,
+        "depthMeanMm": 0.2565111284098782,
+        "depthP95Mm": 0.7510360094982395,
+        "normalMeanDeg": 13.475977057118225,
+        "normalP95Deg": 36.42091697856191
+      },
+      "High": {
+        "iou": 0.9994562262098967,
+        "boundaryPx": 0.014594262586939494,
+        "commonPx": 14704,
+        "depthMeanMm": 0.02942052830837936,
+        "depthP95Mm": 0.09544437848072845,
+        "normalMeanDeg": 4.48921111457586,
+        "normalP95Deg": 15.4433598105663
+      }
+    }
+  ],
+  "actualSourceBoundary96Exact": true,
+  "entireOutsideEarTrianglesExact": true,
+  "finalLowTopologyExact": true,
+  "actualGLBSha": {
+    "A": "a47d25a56a129f4649bfdaa3e9a55758538eda2be44a43fedd91a3ecba34b0aa",
+    "B": "aa79b9a6045c98e7e88b0f00d634f75cdaf8b2999df2144608a203d16d6379fd",
+    "High": "b0e58f313fac4609287c6b8886221eae0d14c10930f0e15926e6fb14e0e0747e"
+  },
+  "boardSha": {
+    "actual-organic-sculpt-comparison.jpg": "30ef3baa7ca3d38c93febd5ee20e90651d1c0ebd26751c10b312c843f79ba240",
+    "actual-patch-clay-wire.jpg": "3ec924ef216e2c1c4cb0593708152f7b8033327fbfd8c180d48bfbe40c0ed4dd"
+  },
+  "gates": {
+    "trueP9510pct": false,
+    "heldContourNonworse": true,
+    "graphDepth10pct": false,
+    "heldIoU": true,
+    "physical": true
+  }
+}

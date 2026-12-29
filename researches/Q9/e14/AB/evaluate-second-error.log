@@ -1,0 +1,23 @@
+rest truth 0 None
+rest A 0 {'source_to_candidate_RMS_mm': 0.6112725090345804, 'candidate_to_source_RMS_mm': 0.5786867954129846, 'bidirectional_RMS_mm': 0.5952026913106075, 'source_to_candidate_p95_mm': 1.275213623885092, 'mean_normal_deg': 9.164121766855974, 'p95_normal_deg': 20.220685970866537, 'samples_per_direction': 750}
+rest B 0 {'source_to_candidate_RMS_mm': 0.612858621769349, 'candidate_to_source_RMS_mm': 0.6069557166801985, 'bidirectional_RMS_mm': 0.6099143104927935, 'source_to_candidate_p95_mm': 1.299113978117198, 'mean_normal_deg': 9.303033718644494, 'p95_normal_deg': 20.861434098140567, 'samples_per_direction': 750}
+Elbow60@.5 truth 0 None
+Elbow60@.5 A 0 {'source_to_candidate_RMS_mm': 0.7892336673324355, 'candidate_to_source_RMS_mm': 0.7361310045908482, 'bidirectional_RMS_mm': 0.7631443630044505, 'source_to_candidate_p95_mm': 1.5657988601402335, 'mean_normal_deg': 10.434747834250798, 'p95_normal_deg': 22.538179905524814, 'samples_per_direction': 750}
+Elbow60@.5 B 0 {'source_to_candidate_RMS_mm': 0.7953289830653818, 'candidate_to_source_RMS_mm': 0.7154182994722573, 'bidirectional_RMS_mm': 0.7564296181812261, 'source_to_candidate_p95_mm': 1.5430160348156825, 'mean_normal_deg': 10.060957960470947, 'p95_normal_deg': 22.49411712303458, 'samples_per_direction': 750}
+Elbow60@1 truth 10 None
+Elbow60@1 A 0 {'source_to_candidate_RMS_mm': 0.9316355250682933, 'candidate_to_source_RMS_mm': 0.9148729389843082, 'bidirectional_RMS_mm': 0.9232922738913881, 'source_to_candidate_p95_mm': 1.7666596319381476, 'mean_normal_deg': 11.464246055163274, 'p95_normal_deg': 26.180036210035954, 'samples_per_direction': 750}
+Elbow60@1 B 0 {'source_to_candidate_RMS_mm': 0.9342022958712367, 'candidate_to_source_RMS_mm': 0.9647620327664496, 'bidirectional_RMS_mm': 0.9496051046300094, 'source_to_candidate_p95_mm': 1.7696585862191279, 'mean_normal_deg': 11.494350571400277, 'p95_normal_deg': 26.37340573987727, 'samples_per_direction': 750}
+Elbow90@.5 truth 0 None
+Elbow90@.5 A 0 {'source_to_candidate_RMS_mm': 0.7889536513599547, 'candidate_to_source_RMS_mm': 0.8164617498404593, 'bidirectional_RMS_mm': 0.8028255267948167, 'source_to_candidate_p95_mm': 1.4558519408493162, 'mean_normal_deg': 9.714899610624563, 'p95_normal_deg': 22.78349344553741, 'samples_per_direction': 750}
+Elbow90@.5 B 0 {'source_to_candidate_RMS_mm': 0.7913863752743281, 'candidate_to_source_RMS_mm': 0.8448482728559226, 'bidirectional_RMS_mm': 0.8185539075459463, 'source_to_candidate_p95_mm': 1.4496566403470068, 'mean_normal_deg': 10.168221787622175, 'p95_normal_deg': 22.929145046637498, 'samples_per_direction': 750}
+Elbow90@1 truth 25 None
+Elbow90@1 A 0 {'source_to_candidate_RMS_mm': 1.075476495701973, 'candidate_to_source_RMS_mm': 0.9641362965151843, 'bidirectional_RMS_mm': 1.0213247502791194, 'source_to_candidate_p95_mm': 2.235955962323417, 'mean_normal_deg': 14.000131296532365, 'p95_normal_deg': 29.197803773740812, 'samples_per_direction': 750}
+Elbow90@1 B 0 {'source_to_candidate_RMS_mm': 1.0692321684047374, 'candidate_to_source_RMS_mm': 1.0170053209745913, 'bidirectional_RMS_mm': 1.0434455550823263, 'source_to_candidate_p95_mm': 2.17023566969603, 'mean_normal_deg': 14.054667687048628, 'p95_normal_deg': 29.99256547262695, 'samples_per_direction': 750}
+Traceback (most recent call last):
+  File "<AB_WORK>/evaluate.py", line 77, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "<AB_WORK>/evaluate.py", line 74, in main
+    res['gates'][n]={'criteria':rr,'pass_count':sum(rr.values()),'total':len(rr),'numeric_pass':all(rr.values()),'rest_mean_IoU':float(np.mean(io)),'rest_min_IoU':float(min(io)),'all_state_mean_RMS_mm':float(np.mean([r['surface']['source_to_candidate_RMS_mm']for r in rows])),'mean_held_contour_px':float(np.mean([v['contour_px']for r in rows for v in r['views'].values()]))}
+                                                                                                                                                                                                                                                                                                                          ~^^^^^^^^^^^^^^
+KeyError: 'contour_px'

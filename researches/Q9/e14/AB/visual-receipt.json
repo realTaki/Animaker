@@ -1,0 +1,180 @@
+{
+  "author_scope": "Actual author inspected actual workflow, compact and native pose board; no full role or production claim.",
+  "A_qualitative_pass": true,
+  "B_qualitative_pass": true,
+  "B_incremental_visual_preference": false,
+  "visual": "Both actual low arms rest and held native flex closely resemble source; slight source crease/surface curvature differences, both smoother inside bent elbow and no visible major mismatch. Dense wire confirms genuinely high sampling, B retopo same low ring budget A; actual dense stock clip is diagnostic only and dense flex not included in numeric production gates. Open ends are intentional actual source cuff cuts.",
+  "numeric": {
+    "A": {
+      "criteria": {
+        "same_final_budget": true,
+        "rest_IoU_mean": true,
+        "all_rest_IoU": true,
+        "rest_RMS": true,
+        "all_flex_RMS": true,
+        "rest_normal_mean": true,
+        "physical_safe": true,
+        "cuff_exact": true
+      },
+      "pass_count": 8,
+      "total": 8,
+      "numeric_pass": true,
+      "rest_mean_IoU": 0.9796931258662296,
+      "rest_min_IoU": 0.9695168598834815,
+      "all_state_mean_RMS_mm": 0.8393143696994473,
+      "mean_held_contour_px": 1.153523093576799
+    },
+    "B": {
+      "criteria": {
+        "same_final_budget": true,
+        "rest_IoU_mean": true,
+        "all_rest_IoU": true,
+        "rest_RMS": true,
+        "all_flex_RMS": true,
+        "rest_normal_mean": true,
+        "physical_safe": true,
+        "cuff_exact": true
+      },
+      "pass_count": 8,
+      "total": 8,
+      "numeric_pass": true,
+      "rest_mean_IoU": 0.9798472051097014,
+      "rest_min_IoU": 0.9687751299401784,
+      "all_state_mean_RMS_mm": 0.8406016888770067,
+      "mean_held_contour_px": 1.1547384489980312
+    }
+  },
+  "B_superiority": {
+    "at_least_10pct_RMS_gain": false,
+    "no_contour_regression": false,
+    "no_physical_regression": true,
+    "dense_at_least_8x": true,
+    "dense_trained_before_retopology": true,
+    "pass": false
+  },
+  "actual_standard_loader": {
+    "truth": {
+      "triangles": 336,
+      "renderV": 192,
+      "bones": 60,
+      "attributes": [
+        "position",
+        "normal",
+        "uv",
+        "skinIndex",
+        "skinWeight"
+      ],
+      "clips": [
+        {
+          "name": "Elbow60",
+          "tracks": 1,
+          "duration": 2
+        },
+        {
+          "name": "Elbow90",
+          "tracks": 1,
+          "duration": 2
+        }
+      ],
+      "actual_pose": {
+        "sampled": 96,
+        "moved": 78,
+        "maxDisplacement_m": 0.11956198692174673
+      }
+    },
+    "A": {
+      "triangles": 464,
+      "renderV": 256,
+      "bones": 60,
+      "attributes": [
+        "position",
+        "normal",
+        "uv",
+        "skinIndex",
+        "skinWeight"
+      ],
+      "clips": [
+        {
+          "name": "Elbow60",
+          "tracks": 1,
+          "duration": 2
+        },
+        {
+          "name": "Elbow90",
+          "tracks": 1,
+          "duration": 2
+        }
+      ],
+      "actual_pose": {
+        "sampled": 86,
+        "moved": 68,
+        "maxDisplacement_m": 0.11908385284545833
+      }
+    },
+    "B-dense": {
+      "triangles": 6832,
+      "renderV": 3440,
+      "bones": 60,
+      "attributes": [
+        "position",
+        "normal",
+        "uv",
+        "skinIndex",
+        "skinWeight"
+      ],
+      "clips": [
+        {
+          "name": "Elbow60",
+          "tracks": 1,
+          "duration": 2
+        },
+        {
+          "name": "Elbow90",
+          "tracks": 1,
+          "duration": 2
+        }
+      ],
+      "actual_pose": {
+        "sampled": 80,
+        "moved": 65,
+        "maxDisplacement_m": 0.11473033121844964
+      }
+    },
+    "B": {
+      "triangles": 464,
+      "renderV": 256,
+      "bones": 60,
+      "attributes": [
+        "position",
+        "normal",
+        "uv",
+        "skinIndex",
+        "skinWeight"
+      ],
+      "clips": [
+        {
+          "name": "Elbow60",
+          "tracks": 1,
+          "duration": 2
+        },
+        {
+          "name": "Elbow90",
+          "tracks": 1,
+          "duration": 2
+        }
+      ],
+      "actual_pose": {
+        "sampled": 86,
+        "moved": 68,
+        "maxDisplacement_m": 0.11908385284545833
+      }
+    }
+  },
+  "stock_sha": "db11f9b36e73464d87085928d42ace12d7c39321942d2d227fdfcdd49eb460e1",
+  "first_255_actual_files_exact": true,
+  "boards": {
+    "actual-user-board.jpg": "42b25f7112696956fab0be242fc1c8e2c0753decbcb0800cd6ece757499f933d",
+    "actual-workflow-board.jpg": "78074789851a926ac86711d42f70612bba980045acb7c3be5af5fd53e1ee3015",
+    "actual-pose-board.jpg": "b0225d666609be1e7c7b96b457b1e8bb354ff1287b49e5a9f8fa77caa5c3064d"
+  }
+}

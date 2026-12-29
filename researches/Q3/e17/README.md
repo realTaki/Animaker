@@ -1,0 +1,3 @@
+# Q3/e17 — Actual estimated ordinal depth geometry constraint
+
+Read [experiment.ipynb](experiment.ipynb): actual separate same-lock C and cross-context D ordinal interventions with identical source-visible A proxy/base frames and 320T, 11 fresh held cameras, actual source geometry only evaluator. A target macro IoU28.96%, C30.33%, D27.57%; both 5/6 fail (required +5 pp). Local rank hinge reduced 92.24% and82.68%, not enough for useful reconstruction. No combined rank source or new model calls. Raw assets, depth weights/arrays not packaged. Replay stored actual C/D observations from independent earlier source result replays using `replay.py --help`; exact pinned functions and actual input hashes required.

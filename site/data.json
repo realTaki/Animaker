@@ -3122,6 +3122,38 @@
             },
             "evidence": "researches/Q3/e16/experiment.ipynb"
           }
+        },
+        {
+          "id": "e17",
+          "title": {
+            "en": "Estimated ordinal placement",
+            "zh": "估计深度顺序定位"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Rank loss improves strongly; held macro .2896→.3033/.2757, both 5/6 reject.",
+            "zh": "顺序损失大幅改善，留出宏IoU .2896→.3033/.2757，两组5/6未通过。"
+          },
+          "link": "researches/Q3/e17/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can actual estimated depth order locate thin locks without accurate metric depth?",
+              "zh": "无准确度量深度时，实际深度顺序估计能否定位薄发束？"
+            },
+            "comparison": {
+              "en": "Same five CC0 Akane accents, source-assisted visible IDs, equal320T and section operator; A no rank, C same-lock generated rank, D CPU target/context rank, 11 new held angles.",
+              "zh": "同五个CC0 Akane装饰发束、源辅助可见ID、320面及相同截面算子；A无顺序、C生成图同束顺序、D CPU目标/上下文顺序，11新留出角度。"
+            },
+            "criteria": {
+              "en": "Held macro gain ≥.05, RMS/H nonincrease ≤.005, ≥4/5 recall losses ≤.05, contacts ≤110% A, no self-crossing, rank hinge falls ≥10%.",
+              "zh": "留出宏IoU提升≥.05、RMS/H增量≤.005、至少4/5召回下降≤.05、接触≤A的110%、无自交、顺序铰链损失降≥10%。"
+            },
+            "conclusion": {
+              "en": "Both 5/6 reject: rank hinge −92.24%/−82.68%, held macro A/C/D .2896/.3033/.2757. Native gray context only in evaluator; not full hair or RGB-only.",
+              "zh": "两组5/6整体失败：顺序损失降92.24%/82.68%，留出宏IoU A/C/D .2896/.3033/.2757。原生灰色遮挡层仅评估用，非完整发型或纯RGB。"
+            },
+            "evidence": "researches/Q3/e17/experiment.ipynb"
+          }
         }
       ]
     },
@@ -3794,33 +3826,33 @@
         {
           "id": "e6",
           "title": {
-            "en": "Agent diagnostic evidence",
-            "zh": "Agent 结构化诊断证据"
+            "en": "Structured local diagnostics",
+            "zh": "结构化局部诊断"
           },
-          "status": "planned",
+          "status": "mixed",
           "summary": {
-            "en": "Measure structured diagnostics in the same agent benchmark.",
-            "zh": "在同一 Agent 评测中检验结构化诊断。"
+            "en": "Actual rejected Akane ear: localized held contour improves14.38%; p95 improves8%, below gate. Agent trial pending.",
+            "zh": "实际未通过的Akane耳：局部留出轮廓改善14.38%，P95改善8%未达门槛。智能体对照待做。"
           },
-          "link": "researches/Q7/e6/README.md",
+          "link": "researches/Q7/e6/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Does structured wireframe, semantic-vertex and attachment evidence help an agent perform an accurate localized edit compared with ordinary rendered contours?",
-              "zh": "结构化线框、语义顶点和连接证据能否比普通渲染轮廓更好地帮助智能体完成精确局部编辑？"
+              "en": "Can signed regional observation residuals guide a local repair better than whole-head contour?",
+              "zh": "带方向的区域观测残差能否比整头轮廓更有效指导局部修复？"
             },
             "comparison": {
-              "en": "Planned: same editable Willow head and target ear views; ordinary contour evidence vs semantic/wire/attachment diagnostics, matched model, tools and observation budget with withheld target geometry/views.",
-              "zh": "计划：相同可编辑 Willow 头及目标耳视图，普通轮廓对比语义线框和连接诊断；固定模型、工具、观测预算，目标几何及留出视图仅供评估。"
+              "en": "Actual earlier erroneous Akane C ear, 65 common edits; A global head contour, B source-assisted visible ear support intervals/extent/edge, O true-shape oracle bank selection. Fit180px, residual in 360px gauge, nine fresh held views.",
+              "zh": "实际先前失误的Akane C耳，同65候选编辑；A整头轮廓、B源辅助可见耳区间/范围/边缘、O真形状仅事后选择。180像素拟合、残差按360像素量纲，九新留出。"
             },
             "criteria": {
-              "en": "Planned: verify exact protected geometry/indices/attachments, compare free-region RMS, signed edge turns and held clay/contours, plus errors and resource use. Native isolation and matched time/token/observation budget must first be verified.",
-              "zh": "计划：核对受保护几何/索引/连接是否精确不变，比较可编辑区 RMS、带符号边角及留出素模/轮廓，记录失误和资源；先验证原生隔离和时间、token、观测预算匹配。"
+              "en": "True p95 and held local contour each improve ≥10%; held visible IoU individual loss ≤.03; no new self/invalid geometry or worse host contacts, separate visual judgement.",
+              "zh": "真实P95、留出局部轮廓均改善≥10%；单视角可见IoU降≤.03；无新增自交/无效几何或更差宿主接触，另做视觉判断。"
             },
             "conclusion": {
-              "en": "Planned; only the real fixture and model-free sandbox/operator preflight passed. Dummy revisions did not edit geometry; no native agent trial or quality advantage measured. Native tool, isolation and token-budget feasibility remains open; if only wall time can be matched, report a formative pilot rather than a confirmatory agent test.",
-              "zh": "计划中；仅真实夹具与无模型沙箱/操作预检通过。模拟操作没有修改几何，尚无原生智能体对照或质量优势测量。原生工具、隔离、token 预算仍需验证；若仅能匹配耗时，只能作为探索性配对试验，而非确认性智能体实验。"
+              "en": "3/4 reject: p95 3.874→3.564mm (8%), contour2.075→1.776px (14.38%), contacts71→65. Local source-assisted mechanism only; no art, motion or matched autonomous-agent result.",
+              "zh": "3/4未通过：P95 3.874→3.564毫米（8%），轮廓2.075→1.776像素（14.38%），接触71→65。仅源辅助局部机制；美术、运动及自主智能体对照均未验证。"
             },
-            "evidence": "researches/Q7/e6/README.md"
+            "evidence": "researches/Q7/e6/experiment.ipynb"
           }
         }
       ]
@@ -4266,6 +4298,102 @@
               "zh": "等12,126面重新分配736面，RMS 2.363→.605毫米（降74.4%）、IoU .98281→.99658；7/7数值及作者视觉，独立原生身份核查通过，手脚RMS .053/.153毫米。原13k静态RMS .462毫米，整段锁定12.1k明显棱角。Akane6,754→6,746面意义小，Sick无补片。Mobile独立；已知姿势非独立留出或连续碰撞证明。"
             },
             "evidence": "researches/Q9/e13/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e14",
+          "title": {
+            "en": "Actual elbow modeling routes",
+            "zh": "真实肘部建模路径"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Direct low and dense-to-low qualify; dense not superior. Center/anisotropy improves scalar field69.2% but adds15 contacts.",
+            "zh": "直接低模与高转低都合格，但高转低不占优；中心/各向异性改善标量场69.2%，却新增15穿插。"
+          },
+          "link": "researches/Q9/e14/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Which actual modeling route fits an editable arm at the same final budget?",
+              "zh": "相同成品面数下，哪条建模路径更适合可编辑手臂？"
+            },
+            "comparison": {
+              "en": "CC0 Siroino native elbow, four observed masks, supplied true cuffs and rig, matched13 proposals/464T: A direct low, B independent dense then low, C scalar Pilot field, D C plus estimated center/ellipse.",
+              "zh": "CC0 Siroino原生肘，四观测掩膜、真实袖口边界与骨架，同13候选/464面：A直接低模、B独立高模后转低、C Pilot标量场、D加估计中心/椭圆。"
+            },
+            "criteria": {
+              "en": "Common budget/cuff/native motion, held contour, true RMS and normals, proper contacts; dense superiority needs ≥10% shape gain and no contour regression; D must remain contact-safe in actual bends.",
+              "zh": "同预算/袖口/原生运动、留出轮廓、真实RMS与法线、严格穿插；高转低需形状改善≥10%且轮廓不退，D实际弯曲需保持接触安全。"
+            },
+            "conclusion": {
+              "en": "A/B8/8, B superiority3/5, five-state RMS .839/.841mm. C3/8 RMS3.826; D1.178mm but 15 full90° pairs vs A/B/C0, rejects. D retrospective same-source holdouts; no overall art or full animation claim.",
+              "zh": "A/B 8/8，B优越性3/5，五姿势RMS .839/.841毫米。C3/8、3.826毫米；D1.178毫米但90度15穿插（A/B/C零），拒绝。D重用同源留出，非全角色美术或动画验证。"
+            },
+            "evidence": "researches/Q9/e14/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e15",
+          "title": {
+            "en": "Organic ear sculpture and retopology",
+            "zh": "有机耳部高低模与重拓扑"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Dense oracle-normal carrier p95 .0501mm; same198T low transfers .3241/.3633mm, fail to preserve relief.",
+            "zh": "高密度真法线载体P95 .0501毫米；同198面低模转移.3241/.3633毫米，未保住起伏。"
+          },
+          "link": "researches/Q9/e15/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does dense-first or feature-aware retopology preserve genuine ear anatomy at equal final low budget?",
+              "zh": "相同成品低面预算下，高模优先或特征感知重拓扑能否保留真实耳廓？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick concha, 96 exact boundary points, three train masks and true visible geometric normals; A direct198T, High2252T, B/C same198T naive/feature-aware transfer.",
+              "zh": "真实CC0 Sick耳甲，96精确边界点、三训练掩膜和真实可见几何法线；A直接198面、High2252面、B/C同198面普通/特征转移。"
+            },
+            "criteria": {
+              "en": "Fixed boundary/topology validity, true surface tail and graph-depth gains ≥10%, held depth/normal/contour and seam tolerances; inspect real relief and fold shape.",
+              "zh": "固定边界与拓扑有效、真实表面尾误差/曲面深度改善≥10%、留出深度/法线/轮廓和接缝容差；查看实际起伏和褶曲。"
+            },
+            "conclusion": {
+              "en": "A/High/B/C true p95 .3184/.0501/.3241/.3633mm. B3/5 and C3/7 reject; C held depth improves but source tail, normal and seam miss. Source-assisted rest patch only, no native animation or art pass.",
+              "zh": "A/High/B/C真实P95 .3184/.0501/.3241/.3633毫米。B3/5、C3/7未通过；C留出深度改善但尾误差/法线/接缝失败。仅源辅助静态局部，不含动画或美术验收。"
+            },
+            "evidence": "researches/Q9/e15/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e16",
+          "title": {
+            "en": "Native knee-ring protection",
+            "zh": "原生膝部环线保护"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Equal660→464T; all202 ring-band faces retained, flex RMS only5.3% better; both add new source-face contacts.",
+            "zh": "同660→464面；保留全部202环区面，弯曲RMS仅改善5.3%，两组均新增原面身份穿插。"
+          },
+          "link": "researches/Q9/e16/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does explicit preservation of a native flexion band improve same-budget local reduction?",
+              "zh": "明确保护原生屈曲区域能否改善同面数局部减面？"
+            },
+            "comparison": {
+              "en": "CC0 Siroino PC16,704T source, matched endpoint-QEM with common feature guards; A normal reduction, B locks ±12mm native knee band. Same source rig, five sampled bends and held cameras.",
+              "zh": "CC0 Siroino PC16,704面，相同端点QEM及保特征约束；A普通减面、B额外锁定膝±12毫米。相同原生骨架、五屈曲样本和留出相机。"
+            },
+            "criteria": {
+              "en": "Same target and preserved attributes, held shape/contour and motion; zero novel source-face-lineage pairs, comparative flex RMS improves ≥10% and rest/contour remain within limits.",
+              "zh": "同目标与属性、留出形状/轮廓及运动；无新原面身份穿插，对照弯曲RMS改善≥10%，静态/轮廓在容差内。"
+            },
+            "conclusion": {
+              "en": "Both8/9 reject, B1/4 comparison. Mean flex RMS .3232→.3061mm, rest .1127→.2034; novel pair occurrences42/44 despite lower raw totals. Existing source contacts are not clean-motion permission.",
+              "zh": "两组8/9失败，B对照1/4。平均弯曲RMS .3232→.3061毫米，静态 .1127→.2034；新面身份对42/44，尽管原始总数更少。原源穿插不代表干净运动。"
+            },
+            "evidence": "researches/Q9/e16/experiment.ipynb"
           }
         }
       ]
@@ -5413,6 +5541,102 @@
       "caption": {
         "en": "Same real source, pinned CPU relative depth after silhouette-only gauge, native depth and absolute error. Strong cross-context order, weaker same-lock order; no geometry fit.",
         "zh": "同一真实源、固定CPU相对深度经轮廓尺度转换、原生深度及绝对误差。跨遮挡顺序较强、同发束较弱，未做几何拟合。"
+      }
+    },
+    {
+      "id": "q3-estimated-ordinal-fit",
+      "qid": "Q3/e17",
+      "title": {
+        "en": "Ordinal cues versus held actual accents",
+        "zh": "顺序线索与实际留出发束"
+      },
+      "caption": {
+        "en": "Native source and exact A/C/D fixed-camera predictions; neither order arm reaches the held-shape gate.",
+        "zh": "原生源与A/C/D固定相机预测；两种顺序条件均未达留出形状门槛。"
+      }
+    },
+    {
+      "id": "q7-natural-ear-correction",
+      "qid": "Q7/e6",
+      "title": {
+        "en": "Actual local ear correction",
+        "zh": "真实局部耳廓修复"
+      },
+      "caption": {
+        "en": "Native ear and naturally erroneous existing C, actual A/B and oracle O; local outline gain is not full anatomy.",
+        "zh": "原生耳、实际失误的C、A/B和真值选择O；局部轮廓改善不等于完整解剖。"
+      }
+    },
+    {
+      "id": "q7-natural-ear-signed",
+      "qid": "Q7/e6",
+      "title": {
+        "en": "Signed visible-region diagnostics",
+        "zh": "带方向的可见区域诊断"
+      },
+      "caption": {
+        "en": "Actual visible region support and selected signed residuals, not source vertex correspondences.",
+        "zh": "实际可见区域支持与所选带符号残差，非源模型顶点对应。"
+      }
+    },
+    {
+      "id": "q9-organic-elbow-routes",
+      "qid": "Q9/e14",
+      "title": {
+        "en": "Four actual elbow routes",
+        "zh": "四种真实肘部路径"
+      },
+      "caption": {
+        "en": "Actual native source, direct low A, dense-to-low B, scalar C and estimated ellipse D at matched final464T.",
+        "zh": "原生实际源、直接低模A、高转低B、标量C、估计椭圆D，同464面最终预算。"
+      }
+    },
+    {
+      "id": "q9-elbow-motion-witness",
+      "qid": "Q9/e14",
+      "title": {
+        "en": "Actual full-flex contact witness",
+        "zh": "真实全弯曲接触证据"
+      },
+      "caption": {
+        "en": "D improves source shape over C but introduces actual proper full90-degree pairs.",
+        "zh": "D比C更接近原生形状，但新增真实90度穿插。"
+      }
+    },
+    {
+      "id": "q9-organic-ear-dense-low",
+      "qid": "Q9/e15",
+      "title": {
+        "en": "Actual dense versus low ear relief",
+        "zh": "实际高低模耳廓起伏"
+      },
+      "caption": {
+        "en": "Same native ear and supplied boundary, direct low, dense high and projected low; high detail does not all survive transfer.",
+        "zh": "同原生耳和已知边界，直接低模、高模与投影低模；高模细节未完全转移。"
+      }
+    },
+    {
+      "id": "q9-ear-feature-retopo",
+      "qid": "Q9/e15",
+      "title": {
+        "en": "Actual feature-aware ear retopology",
+        "zh": "实际耳廓特征重拓扑"
+      },
+      "caption": {
+        "en": "One final198T C feature chart compared with A/High/B; mean depth improves while source tail/normal/seam gates fail.",
+        "zh": "最终198面C特征网与A/High/B对照；平均深度改善，尾误差/法线/接缝未达门槛。"
+      }
+    },
+    {
+      "id": "q9-knee-protected-loop",
+      "qid": "Q9/e16",
+      "title": {
+        "en": "Actual knee-loop reduction",
+        "zh": "真实膝部环线减面"
+      },
+      "caption": {
+        "en": "Native rest wire and full native flex, same local464T. Preserved band shifts the surrounding deformation burden.",
+        "zh": "原生静态线框与实际原生弯曲，同局部464面；保护环区转移了周边形变负担。"
       }
     }
   ],

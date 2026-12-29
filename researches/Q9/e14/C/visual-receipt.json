@@ -1,0 +1,72 @@
+{
+  "scope": "Actual matched stock/native geometric render; author visually reviewed compact and full actual boards. No art promotion.",
+  "author_visual_pass": false,
+  "visual": "C shows actual pinched cuff transition, center-axis shift and asymmetric lower contour mismatch in rest and flex; A/B rest and native bends clearly closer to genuine source. C still safe sampled physics and exact cuffs. C reused circular centerline field cannot model measured visible cross-section center offset and noncircular shape with scalar radius alone. This is one specific actual existing shared base arm+parameter method, not universal rejection of base models.",
+  "numeric": {
+    "criteria": {
+      "same_final_budget": true,
+      "rest_IoU_mean": false,
+      "all_rest_IoU": false,
+      "rest_RMS": false,
+      "all_flex_RMS": false,
+      "rest_normal_mean": false,
+      "physical_safe": true,
+      "cuff_exact": true
+    },
+    "pass_count": 3,
+    "total": 8,
+    "numeric_pass": false,
+    "rest_mean_IoU": 0.8702553694489465,
+    "rest_min_IoU": 0.8307262081621952,
+    "all_state_mean_RMS_mm": 3.8260735755696293,
+    "mean_held_contour_px": 5.50669980583772
+  },
+  "prior_native_rows_exact": {
+    "truth": {
+      "exact_stock_RGB": true,
+      "exact_native_receipt": true
+    },
+    "A": {
+      "exact_stock_RGB": true,
+      "exact_native_receipt": true
+    },
+    "B": {
+      "exact_stock_RGB": true,
+      "exact_native_receipt": true
+    }
+  },
+  "actual_native_C": {
+    "triangles": 464,
+    "renderV": 256,
+    "bones": 60,
+    "attributes": [
+      "position",
+      "normal",
+      "uv",
+      "skinIndex",
+      "skinWeight"
+    ],
+    "clips": [
+      {
+        "name": "Elbow60",
+        "tracks": 1,
+        "duration": 2
+      },
+      {
+        "name": "Elbow90",
+        "tracks": 1,
+        "duration": 2
+      }
+    ],
+    "actual_pose": {
+      "sampled": 86,
+      "moved": 66,
+      "maxDisplacement_m": 0.11908385284545833
+    }
+  },
+  "stock_sha": "c1be26586baa849eea2940aea24d9398212cb13de02602c6637119f8cc42f643",
+  "boards": {
+    "actual-user-board.jpg": "d878f9dee3c4deca2ad363934293d85a3073d191e457585fa464630b4fa604af",
+    "actual-full-board.jpg": "b379e107e08872b1a81739e775b1d7f61c93297c4555cb62f2d5fff3883add02"
+  }
+}

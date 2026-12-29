@@ -1,0 +1,44 @@
+--- evaluate-parser-fixed.py	2026-12-29 00:21:58.980963677 +0000
++++ evaluate-recover.py	2026-12-29 00:21:59.030350152 +0000
+@@ -46,32 +46,32 @@
+  rng=np.random.default_rng(seed);p,pn=norm_samples(a,af,rng);q,qn=norm_samples(b,bf,rng);u,un=near_n(p,pn,b,bf);v,vn=near_n(q,qn,a,af);both=np.r_[u,v];ang=np.r_[un,vn]
+  return {'source_to_candidate_RMS_mm':float(np.sqrt((u*u).mean())),'candidate_to_source_RMS_mm':float(np.sqrt((v*v).mean())),'bidirectional_RMS_mm':float(np.sqrt((both*both).mean())),'source_to_candidate_p95_mm':float(np.quantile(u,.95)),'mean_normal_deg':float(ang.mean()),'p95_normal_deg':float(np.quantile(ang,.95)),'samples_per_direction':750}
+ def main():
+- t=time.monotonic();E=D/'evaluation';E.mkdir(exist_ok=False);r0=json.load(open(D/'eval-private/truth-export.json'));rr={z['name']:z for z in [r0,*json.load(open(D/'export-receipt.json'))]};rig=dict(np.load(D/'observation/rig-only.npz'));names=rig['joints'].tolist();m={n:read(n,rr[n],rig)for n in ('truth','A','B','B-dense')};src=m['truth'];res={'scope':'Actual CC0 native source elbow clipped; evaluator only after sealed geometry. Same fixed four visible silhouettes and known cuff+rig assist; no hidden source shape fit. Exact native binary readback plus actual source/candidate surface and physical raster.','freeze_sha':sha(D/'candidate-freeze.sha256'),'native':{},'states':{},'dense':{},'gates':{}}
++ t=time.monotonic();E=D/'evaluation';assert E.exists();r0=json.load(open(D/'eval-private/truth-export.json'));rr={z['name']:z for z in [r0,*json.load(open(D/'export-receipt.json'))]};rig=dict(np.load(D/'observation/rig-only.npz'));names=rig['joints'].tolist();m={n:read(n,rr[n],rig)for n in ('truth','A','B','B-dense')};src=m['truth'];res={'scope':'Actual CC0 native source elbow clipped; evaluator only after sealed geometry. Same fixed four visible silhouettes and known cuff+rig assist; no hidden source shape fit. Exact native binary readback plus actual source/candidate surface and physical raster.','freeze_sha':sha(D/'candidate-freeze.sha256'),'native':{},'states':{},'dense':{},'gates':{}}
+  for n,z in m.items():
+   ci=z['cuff'];cs=src['cuff'];res['native'][n]={**z['native'],'cuff_raw_P_max_m':float(np.max(np.abs(z['Praw'][ci]-src['Praw'][cs]))),'cuff_W_max':float(np.max(np.abs(z['W'][ci]-src['W'][cs]))),'actual_cuff_posed_max_m':{s:float(np.max(np.linalg.norm(z['P'][s][ci]-src['P'][s][cs],axis=1)))for s in states}}
+  for si,s in enumerate(states):
+   row={};mask={}
+   for n in ('truth','A','B'):
+-   z=m[n];P=z['P'][s];F=z['F'];pa=exact(P,F,np.ones(len(F),bool));cat=category(z['W'],F,names,pa);v={'topology':top(P,F),'strict_pairs':len(pa),'categories':cat}
+-   np.savez_compressed(E/f'{n}-{s.replace("@","_")}-physical.npz',P=P,F=F,pairs=np.asarray(pa,int).reshape(-1,2))
++   z=m[n];P=z['P'][s];F=z['F'];stored=np.load(E/f'{n}-{s.replace(chr(64),chr(95))}-physical.npz');assert np.array_equal(P,stored['P']) and np.array_equal(F,stored['F']);pa=stored['pairs'];cat=category(z['W'],F,names,pa);v={'topology':top(P,F),'strict_pairs':len(pa),'categories':cat}
++   assert len(pa)==len(stored['pairs'])
+    if n!='truth':
+     v['surface']=surface(src['P'][s],src['F'],P,F,20261229+si);v['new_family']=sorted(set(cat)-set(row['truth']['categories']))
+    v['views']={};mask[n]={}
+    for i,(theta,tilt)in enumerate(ren.held):
+-    a,cl,wi=ren.render(P,F,theta,tilt);mask[n][i]=a
++    a=np.asarray(Image.open(E/f'{n}-{s.replace(chr(64),chr(95))}-{i}-mask.png'))>0;mask[n][i]=a
+     if n!='truth':v['views'][str(i)]={**score(mask['truth'][i],a),'source_clipped_image_border':bool(mask['truth'][i][[0,-1],:].any()or mask['truth'][i][:,[0,-1]].any()),'candidate_clipped_image_border':bool(a[[0,-1],:].any()or a[:,[0,-1]].any())}
+-    for mode,im in [('mask',a.astype('u1')*255),('clay',cl),('wire',wi)]:Image.fromarray(im).save(E/f'{n}-{s.replace("@","_")}-{i}-{mode}.png')
++    assert a.any()
+    row[n]=v;print(s,n,len(pa),v.get('surface'),flush=True)
+   res['states'][s]=row
+  # Dense shape was already constructed and train score sealed BEFORE final proposal selection.
+  z=m['B-dense'];P=z['P']['rest'];F=z['F'];pa=exact(P,F,np.ones(len(F),bool))
+  res['dense']={'rest_topology':top(P,F),'rest_source_surface':surface(src['P']['rest'],src['F'],P,F,20261229),'strict_pairs_rest':len(pa),'dense_to_final_B':surface(P,F,m['B']['P']['rest'],m['B']['F'],20261229+20),'held_views':{}}
+  for i,(theta,tilt)in enumerate(ren.held):
+-  a,cl,wi=ren.render(P,F,theta,tilt);s=np.asarray(Image.open(E/f'truth-rest-{i}-mask.png'))>0;res['dense']['held_views'][str(i)]=score(s,a)
+-  for mode,im in [('mask',a.astype('u1')*255),('clay',cl),('wire',wi)]:Image.fromarray(im).save(E/f'B-dense-rest-{i}-{mode}.png')
++  a=np.asarray(Image.open(E/f'B-dense-rest-{i}-mask.png'))>0;s=np.asarray(Image.open(E/f'truth-rest-{i}-mask.png'))>0;res['dense']['held_views'][str(i)]=score(s,a)
++  assert a.any()
+  for n in 'AB':
+   rows=[x[n]for x in res['states'].values()];rest=rows[0];io=[x['IoU']for x in rest['views'].values()];nr=res['native'][n];rr={'same_final_budget':res['native']['A']['T']==res['native']['B']['T']==464,'rest_IoU_mean':float(np.mean(io))>=.92,'all_rest_IoU':min(io)>=.88,'rest_RMS':rest['surface']['source_to_candidate_RMS_mm']<=2,'all_flex_RMS':all(r['surface']['source_to_candidate_RMS_mm']<=3 for r in rows[1:]),'rest_normal_mean':rest['surface']['mean_normal_deg']<=15,'physical_safe':all((x[n]['strict_pairs']==0 if x['truth']['strict_pairs']==0 else not x[n]['new_family'])and x[n]['topology']['boundary']==48 and not any(x[n]['topology'][k]for k in ('nonmanifold','bad_winding','degenerate'))for x in res['states'].values()),'cuff_exact':nr['cuff_raw_P_max_m']==0 and nr['cuff_W_max']<2e-7 and max(nr['actual_cuff_posed_max_m'].values())<1e-7}
+-  res['gates'][n]={'criteria':rr,'pass_count':sum(rr.values()),'total':len(rr),'numeric_pass':all(rr.values()),'rest_mean_IoU':float(np.mean(io)),'rest_min_IoU':float(min(io)),'all_state_mean_RMS_mm':float(np.mean([r['surface']['source_to_candidate_RMS_mm']for r in rows])),'mean_held_contour_px':float(np.mean([v['contour_px']for r in rows for v in r['views'].values()]))}
++  res['gates'][n]={'criteria':rr,'pass_count':sum(rr.values()),'total':len(rr),'numeric_pass':all(rr.values()),'rest_mean_IoU':float(np.mean(io)),'rest_min_IoU':float(min(io)),'all_state_mean_RMS_mm':float(np.mean([r['surface']['source_to_candidate_RMS_mm']for r in rows])),'mean_held_contour_px':float(np.mean([v['symmetric_contour_px']for r in rows for v in r['views'].values()]))}
+  A=res['gates']['A'];B=res['gates']['B'];res['B_superiority']={'at_least_10pct_RMS_gain':B['all_state_mean_RMS_mm']<=.9*A['all_state_mean_RMS_mm'],'no_contour_regression':B['mean_held_contour_px']<=A['mean_held_contour_px'],'no_physical_regression':B['criteria']['physical_safe'],'dense_at_least_8x':res['native']['B-dense']['T']>=8*res['native']['B']['T'],'dense_trained_before_retopology':True}
+- res['B_superiority']['pass']=all(res['B_superiority'].values());res['seconds']=time.monotonic()-t;save(E/'result.json',res);print(res['gates'],res['B_superiority'],flush=True)
++ res['B_superiority']['pass']=all(res['B_superiority'].values());res['recovery_scope']='Aggregate key correction only; actual first held PNGs and physical source/A/B pairs preserved, reread exact native P/F. Dense rest strict predicate recomputed; no new capture or fit.';res['seconds']=time.monotonic()-t;save(E/'result.json',res);print(res['gates'],res['B_superiority'],flush=True)
+ if __name__=='__main__':main()

@@ -1,0 +1,318 @@
+{
+  "actual_optimizer_budget_maxiter": 100,
+  "actual_rank_hinge_margin_zero": true,
+  "arms": {
+    "A": {
+      "adjusted_points_sha256": "99aba3724565e69b10238b7d141d2e53d9ee21fa66dcec4859edb4a3b820306e",
+      "ids_sha256": "d96e45ed9fda6fe5e5c41e877188dbbcbf1c8bb2a18da470d07943ceeee8d5c4",
+      "loss_components": {
+        "both_rank_loss": {
+          "C": {
+            "pairs": 1770,
+            "violating": 994,
+            "weighted_loss": 1267.905104654201,
+            "weighted_mean_positive_violation_px": 1.6329651951321722
+          },
+          "D": {
+            "pairs": 268,
+            "violating": 46,
+            "weighted_loss": 864.5650604670647,
+            "weighted_mean_positive_violation_px": 0.6474215133608109
+          }
+        },
+        "observation_pixel_RMS": 0.02035382114449624,
+        "prior_displacement_loss": 0.5251598536192945,
+        "weighted_2d_ray_residual_loss": 0.11809649093910216
+      },
+      "max_actual_point_shift_mm": 1.708923487587241,
+      "max_axis_displacement_mm": 1.6987376353146215,
+      "mean_actual_point_shift_mm": 0.2500818704991936,
+      "mesh_sha256": "734ce4dafcc60e53c46a36bde9b442c3e1fa96d830a8aa761e498960f23bd112",
+      "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "objective": 0.6432563445583966,
+      "objective_evaluations": 10,
+      "optimizer_iterations": 8,
+      "status": 0,
+      "success_convergence": true,
+      "total_fit_seconds": 0.04011181101668626,
+      "triangles": 320
+    },
+    "C": {
+      "adjusted_points_sha256": "543240ebc0f1edce8b45aeee09ad1a6ba79ae13f0939937df8d860086ccbf3a6",
+      "ids_sha256": "d96e45ed9fda6fe5e5c41e877188dbbcbf1c8bb2a18da470d07943ceeee8d5c4",
+      "loss_components": {
+        "both_rank_loss": {
+          "C": {
+            "pairs": 1770,
+            "violating": 709,
+            "weighted_loss": 98.41828781050542,
+            "weighted_mean_positive_violation_px": 0.2942904334309369
+          },
+          "D": {
+            "pairs": 268,
+            "violating": 49,
+            "weighted_loss": 1697.7414996335972,
+            "weighted_mean_positive_violation_px": 0.9635752989008243
+          }
+        },
+        "observation_pixel_RMS": 0.4118487530335973,
+        "prior_displacement_loss": 111.609925155709,
+        "weighted_2d_ray_residual_loss": 43.27718877580705
+      },
+      "max_actual_point_shift_mm": 21.213203435596427,
+      "max_axis_displacement_mm": 15.0,
+      "mean_actual_point_shift_mm": 5.2596395127017965,
+      "mesh_sha256": "2aa4e571b9a663844ddd500821ad8caad9dadf5aced0403abd6c8b49eeff482b",
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "objective": 351.72368955252693,
+      "objective_evaluations": 46,
+      "optimizer_iterations": 45,
+      "relative_rank_loss_reduction_vs_A": 0.9223772445988004,
+      "same_rank_on_A": {
+        "pairs": 1770,
+        "violating": 994,
+        "weighted_loss": 1267.905104654201,
+        "weighted_mean_positive_violation_px": 1.6329651951321722
+      },
+      "same_rank_on_rank_arm": {
+        "pairs": 1770,
+        "violating": 709,
+        "weighted_loss": 98.41828781050542,
+        "weighted_mean_positive_violation_px": 0.2942904334309369
+      },
+      "status": 0,
+      "success_convergence": true,
+      "total_fit_seconds": 0.07350620499346405,
+      "triangles": 320
+    },
+    "D": {
+      "adjusted_points_sha256": "14cb549cb1a73db9fb5a62c4bed5592235620192b81293c6038c928ba4781edc",
+      "ids_sha256": "d96e45ed9fda6fe5e5c41e877188dbbcbf1c8bb2a18da470d07943ceeee8d5c4",
+      "loss_components": {
+        "both_rank_loss": {
+          "C": {
+            "pairs": 1770,
+            "violating": 981,
+            "weighted_loss": 1692.1755581436878,
+            "weighted_mean_positive_violation_px": 1.8712124219175497
+          },
+          "D": {
+            "pairs": 268,
+            "violating": 46,
+            "weighted_loss": 149.77735088132016,
+            "weighted_mean_positive_violation_px": 0.12017660045883513
+          }
+        },
+        "observation_pixel_RMS": 0.22822626074488372,
+        "prior_displacement_loss": 30.571382652131394,
+        "weighted_2d_ray_residual_loss": 14.533977457456633
+      },
+      "max_actual_point_shift_mm": 15.501474537933793,
+      "max_axis_displacement_mm": 15.0,
+      "mean_actual_point_shift_mm": 1.3549234403174553,
+      "mesh_sha256": "7a225c9b86e2e575397aa2c55297bdf65b19b318b730f333ac8fe867dbf8799a",
+      "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+      "objective": 344.66006187222837,
+      "objective_evaluations": 32,
+      "optimizer_iterations": 26,
+      "relative_rank_loss_reduction_vs_A": 0.8267598845592883,
+      "same_rank_on_A": {
+        "pairs": 268,
+        "violating": 46,
+        "weighted_loss": 864.5650604670647,
+        "weighted_mean_positive_violation_px": 0.6474215133608109
+      },
+      "same_rank_on_rank_arm": {
+        "pairs": 268,
+        "violating": 46,
+        "weighted_loss": 149.77735088132016,
+        "weighted_mean_positive_violation_px": 0.12017660045883513
+      },
+      "status": 0,
+      "success_convergence": true,
+      "total_fit_seconds": 0.04905002994928509,
+      "triangles": 320
+    }
+  },
+  "groups": [
+    {
+      "frame_axes": [
+        [
+          0.26797895795232074,
+          0.0,
+          -0.9634247651450466
+        ],
+        [
+          0.006878728993826852,
+          0.9999745107928484,
+          0.001913335316354062
+        ],
+        [
+          0.9634002082116329,
+          -0.007139871469663994,
+          0.2679721273811492
+        ]
+      ],
+      "frame_origin": [
+        0.08052319657931443,
+        1.3216393674324778,
+        -0.07198995786806142
+      ],
+      "id": 1,
+      "native_mass": 8,
+      "original_sample_id_sha256": "8bb89632933b79c335cb37b4854e877eb36b50b13f861a40c6b2fa329474e7b1",
+      "original_support_count": 85,
+      "row_count": 17,
+      "sample_cap": 85,
+      "triangle_cap": 64
+    },
+    {
+      "frame_axes": [
+        [
+          -0.3576817778851846,
+          0.0,
+          -0.9338435338796823
+        ],
+        [
+          0.2550838591034971,
+          0.9619700859393844,
+          -0.09770250039093607
+        ],
+        [
+          0.8983295445401764,
+          -0.2731548164645347,
+          -0.34407917061116283
+        ]
+      ],
+      "frame_origin": [
+        0.1259467844222543,
+        1.2951666055476363,
+        -0.04014673081281069
+      ],
+      "id": 2,
+      "native_mass": 9,
+      "original_sample_id_sha256": "d7a163786b7b70876d9782c2483a8fdeee3a69a10732c18c0e113833d37be130",
+      "original_support_count": 146,
+      "row_count": 17,
+      "sample_cap": 120,
+      "triangle_cap": 64
+    },
+    {
+      "frame_axes": [
+        [
+          0.0,
+          -0.9652951211073288,
+          -0.26116150016108286
+        ],
+        [
+          0.9828770119268144,
+          -0.04812234924493617,
+          0.17786798174198093
+        ],
+        [
+          -0.18426279989682473,
+          -0.2566896349086494,
+          0.9487663842615038
+        ]
+      ],
+      "frame_origin": [
+        -0.15747071015683473,
+        1.1803539799524954,
+        0.0008644259115277334
+      ],
+      "id": 3,
+      "native_mass": 11,
+      "original_sample_id_sha256": "27f060086dfcbd844e990ec1c2ee8c48a7033e17bf618d8557a907fe8861c14e",
+      "original_support_count": 30,
+      "row_count": 17,
+      "sample_cap": 30,
+      "triangle_cap": 64
+    },
+    {
+      "frame_axes": [
+        [
+          0.9143715017235136,
+          -0.0,
+          0.4048762240931007
+        ],
+        [
+          -0.02726319004607462,
+          0.9977302817950531,
+          0.061571123570028356
+        ],
+        [
+          -0.4039572691565264,
+          -0.06733709816411815,
+          0.9122961360799671
+        ]
+      ],
+      "frame_origin": [
+        -0.13704981362050592,
+        1.281965463489643,
+        -0.02213213962462049
+      ],
+      "id": 4,
+      "native_mass": 12,
+      "original_sample_id_sha256": "c76426772d0a69ebb3c1ec3629849360ed4e24264e9c80852ac2a3bfe92c486c",
+      "original_support_count": 111,
+      "row_count": 17,
+      "sample_cap": 111,
+      "triangle_cap": 64
+    },
+    {
+      "frame_axes": [
+        [
+          0.9333394692151377,
+          -0.0,
+          0.3589950350704103
+        ],
+        [
+          -0.012985433875003418,
+          0.999345592638907,
+          0.03376040551103131
+        ],
+        [
+          -0.35876010607686437,
+          -0.036171625249515116,
+          0.9327286849960846
+        ]
+      ],
+      "frame_origin": [
+        -0.12328584842116207,
+        1.3189922652391057,
+        -0.03883803295723686
+      ],
+      "id": 5,
+      "native_mass": 13,
+      "original_sample_id_sha256": "53abf5baca529c1153854a9b42ac8ebd25eb02da9fc09c73dc233ba8f84b9fa1",
+      "original_support_count": 86,
+      "row_count": 17,
+      "sample_cap": 86,
+      "triangle_cap": 64
+    }
+  ],
+  "initial_components": {
+    "both_rank_loss": {
+      "C": {
+        "pairs": 1770,
+        "violating": 924,
+        "weighted_loss": 1272.744501183991,
+        "weighted_mean_positive_violation_px": 1.6306623280516785
+      },
+      "D": {
+        "pairs": 268,
+        "violating": 41,
+        "weighted_loss": 872.4999999999994,
+        "weighted_mean_positive_violation_px": 0.649362534519119
+      }
+    },
+    "observation_pixel_RMS": 0.12486255889632747,
+    "prior_displacement_loss": 0.0,
+    "weighted_2d_ray_residual_loss": 6.665627487317595
+  },
+  "no_native_depth_or_held_read": true,
+  "packet_sha256": "7f6fe7979ed8893e840ecb2f62d24de6b50b355486fae5545a37652a0060b8d5",
+  "same_origin_and_group_sample_indices_shared": true,
+  "same_triangles_all_three": 320,
+  "schema": "Q3-e17-rank-only-source-free-fit-v1"
+}

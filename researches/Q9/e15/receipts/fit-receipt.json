@@ -1,0 +1,159 @@
+{
+  "totalSeconds": 0.5087217800319195,
+  "directLowNormalSolve": {
+    "seconds": 0.015267116017639637,
+    "validNormalPixels": 23306,
+    "trianglesWithNormalSupport": 198,
+    "normalRows": 396,
+    "unknowns": 52,
+    "lsqrStop": 2,
+    "iterations": 29,
+    "residualRms": 1.507604338006759
+  },
+  "independentHighNormalSolve": {
+    "seconds": 0.08947892801370472,
+    "validNormalPixels": 23306,
+    "trianglesWithNormalSupport": 2252,
+    "normalRows": 4504,
+    "unknowns": 1079,
+    "lsqrStop": 2,
+    "iterations": 175,
+    "residualRms": 0.21984969957436445
+  },
+  "highToLowPositionRetopo": {
+    "seconds": 0.031197433010675013,
+    "positionalDenseSamples": 23306,
+    "unknowns": 52,
+    "iterations": 23,
+    "lsqrStop": 2,
+    "actualDenseProjectionRmsMm": 0.15885988367797552
+  },
+  "AAmplitudeSelection": {
+    "seconds": 0.18485294899437577,
+    "selected": 2,
+    "proposals": [
+      {
+        "amplitude": 0.85,
+        "score": 0.0014120188792070742,
+        "trainIoUBoundary": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.9970092441544317,
+            0.062265039602646434
+          ]
+        ]
+      },
+      {
+        "amplitude": 1.0,
+        "score": 0.001381289855769706,
+        "trainIoUBoundary": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.9970772158781946,
+            0.061054272275188115
+          ]
+        ]
+      },
+      {
+        "amplitude": 1.15,
+        "score": 0.0013505608323323374,
+        "trainIoUBoundary": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.9971451876019576,
+            0.05984350494772978
+          ]
+        ]
+      }
+    ]
+  },
+  "BAmplitudeSelection": {
+    "seconds": 0.18444294796790928,
+    "selected": 2,
+    "proposals": [
+      {
+        "amplitude": 0.85,
+        "score": 0.001381289855769706,
+        "trainIoUBoundary": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.9970772158781946,
+            0.061054272275188115
+          ]
+        ]
+      },
+      {
+        "amplitude": 1.0,
+        "score": 0.001381289855769706,
+        "trainIoUBoundary": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.9970772158781946,
+            0.061054272275188115
+          ]
+        ]
+      },
+      {
+        "amplitude": 1.15,
+        "score": 0.001293831125987913,
+        "trainIoUBoundary": [
+          [
+            1.0,
+            0.0
+          ],
+          [
+            1.0,
+            0.0
+          ],
+          [
+            0.9972811310494835,
+            0.05813122137235999
+          ]
+        ]
+      }
+    ]
+  },
+  "sourceBoundaryPExact": true,
+  "sameLowFinalIExact": true,
+  "freshHighIndependent": true,
+  "candidateSha": {
+    "candidate-A.npz": "ffba3e32e5a27cb744a93d463b96036e71ba58ea06a3f02cb5a9cd68d375a200",
+    "candidate-B.npz": "be7884699a1aef4248a83864f4f4830dafded6b5c94178a265eee43143532adb",
+    "candidate-B-dense-intermediate.npz": "8a1f365cde39cfad482dafd47abed9c0ca1cabaf656793d08558659f5029a772"
+  }
+}

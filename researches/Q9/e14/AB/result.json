@@ -1,0 +1,832 @@
+{
+  "scope": "Actual CC0 native source elbow clipped; evaluator only after sealed geometry. Same fixed four visible silhouettes and known cuff+rig assist; no hidden source shape fit. Exact native binary readback plus actual source/candidate surface and physical raster.",
+  "freeze_sha": "6365c9a142bb611b316eeb251a59d568412a9c4ef3bcc07ab3576fb748a506ef",
+  "native": {
+    "truth": {
+      "native_raw_P_I_exact": true,
+      "source_bind_float32_exact": true,
+      "actual_native_animation_names": [
+        "Elbow60",
+        "Elbow90"
+      ],
+      "native_joints": 60,
+      "T": 336,
+      "V": 192,
+      "finite_normal_uv": true,
+      "weight_row_error": 7.811468094587326e-08,
+      "cuff_raw_P_max_m": 0.0,
+      "cuff_W_max": 0.0,
+      "actual_cuff_posed_max_m": {
+        "rest": 0.0,
+        "Elbow60@.5": 0.0,
+        "Elbow60@1": 0.0,
+        "Elbow90@.5": 0.0,
+        "Elbow90@1": 0.0
+      }
+    },
+    "A": {
+      "native_raw_P_I_exact": true,
+      "source_bind_float32_exact": true,
+      "actual_native_animation_names": [
+        "Elbow60",
+        "Elbow90"
+      ],
+      "native_joints": 60,
+      "T": 464,
+      "V": 256,
+      "finite_normal_uv": true,
+      "weight_row_error": 8.195638656616211e-08,
+      "cuff_raw_P_max_m": 0.0,
+      "cuff_W_max": 0.0,
+      "actual_cuff_posed_max_m": {
+        "rest": 0.0,
+        "Elbow60@.5": 0.0,
+        "Elbow60@1": 0.0,
+        "Elbow90@.5": 0.0,
+        "Elbow90@1": 0.0
+      }
+    },
+    "B": {
+      "native_raw_P_I_exact": true,
+      "source_bind_float32_exact": true,
+      "actual_native_animation_names": [
+        "Elbow60",
+        "Elbow90"
+      ],
+      "native_joints": 60,
+      "T": 464,
+      "V": 256,
+      "finite_normal_uv": true,
+      "weight_row_error": 1.1920928955078125e-07,
+      "cuff_raw_P_max_m": 0.0,
+      "cuff_W_max": 0.0,
+      "actual_cuff_posed_max_m": {
+        "rest": 0.0,
+        "Elbow60@.5": 0.0,
+        "Elbow60@1": 0.0,
+        "Elbow90@.5": 0.0,
+        "Elbow90@1": 0.0
+      }
+    },
+    "B-dense": {
+      "native_raw_P_I_exact": true,
+      "source_bind_float32_exact": true,
+      "actual_native_animation_names": [
+        "Elbow60",
+        "Elbow90"
+      ],
+      "native_joints": 60,
+      "T": 6832,
+      "V": 3440,
+      "finite_normal_uv": true,
+      "weight_row_error": 1.1920928955078125e-07,
+      "cuff_raw_P_max_m": 0.0,
+      "cuff_W_max": 0.0,
+      "actual_cuff_posed_max_m": {
+        "rest": 0.0,
+        "Elbow60@.5": 0.0,
+        "Elbow60@1": 0.0,
+        "Elbow90@.5": 0.0,
+        "Elbow90@1": 0.0
+      }
+    }
+  },
+  "states": {
+    "rest": {
+      "truth": {
+        "topology": {
+          "T": 336,
+          "V": 192,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "views": {}
+      },
+      "A": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.6112725090345804,
+          "candidate_to_source_RMS_mm": 0.5786867954129846,
+          "bidirectional_RMS_mm": 0.5952026913106075,
+          "source_to_candidate_p95_mm": 1.275213623885092,
+          "mean_normal_deg": 9.164121766855974,
+          "p95_normal_deg": 20.220685970866537,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9794742594616624,
+            "symmetric_contour_px": 0.9997586631623403,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9831166996326646,
+            "symmetric_contour_px": 0.8647253589869539,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9695168598834815,
+            "symmetric_contour_px": 1.4180414578571225,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9743303336213619,
+            "symmetric_contour_px": 1.1239188376934162,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9920274767319773,
+            "symmetric_contour_px": 0.4247737731081867,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      },
+      "B": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.612858621769349,
+          "candidate_to_source_RMS_mm": 0.6069557166801985,
+          "bidirectional_RMS_mm": 0.6099143104927935,
+          "source_to_candidate_p95_mm": 1.299113978117198,
+          "mean_normal_deg": 9.303033718644494,
+          "p95_normal_deg": 20.861434098140567,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9802809592646132,
+            "symmetric_contour_px": 0.9596450842375197,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9844710621157515,
+            "symmetric_contour_px": 0.7930667368830053,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9687751299401784,
+            "symmetric_contour_px": 1.453046254069375,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9736603471182438,
+            "symmetric_contour_px": 1.1541967067852665,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9920485271097197,
+            "symmetric_contour_px": 0.4221123266229797,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      }
+    },
+    "Elbow60@.5": {
+      "truth": {
+        "topology": {
+          "T": 336,
+          "V": 192,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "views": {}
+      },
+      "A": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.7892336673324355,
+          "candidate_to_source_RMS_mm": 0.7361310045908482,
+          "bidirectional_RMS_mm": 0.7631443630044505,
+          "source_to_candidate_p95_mm": 1.5657988601402335,
+          "mean_normal_deg": 10.434747834250798,
+          "p95_normal_deg": 22.538179905524814,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9795010418426536,
+            "symmetric_contour_px": 0.9885492148773203,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.980814736612181,
+            "symmetric_contour_px": 0.9683175873910601,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9684831109047225,
+            "symmetric_contour_px": 1.4612717759669032,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9684444165253261,
+            "symmetric_contour_px": 1.360015777814664,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9879710681769442,
+            "symmetric_contour_px": 0.6081761635309162,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      },
+      "B": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.7953289830653818,
+          "candidate_to_source_RMS_mm": 0.7154182994722573,
+          "bidirectional_RMS_mm": 0.7564296181812261,
+          "source_to_candidate_p95_mm": 1.5430160348156825,
+          "mean_normal_deg": 10.060957960470947,
+          "p95_normal_deg": 22.49411712303458,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9799808447106988,
+            "symmetric_contour_px": 0.9684052846403471,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9815391337593533,
+            "symmetric_contour_px": 0.9324517464389188,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9675543620908963,
+            "symmetric_contour_px": 1.5055969305197763,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9683447510108311,
+            "symmetric_contour_px": 1.3602428698101314,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9883036375687161,
+            "symmetric_contour_px": 0.5951425973338272,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      }
+    },
+    "Elbow60@1": {
+      "truth": {
+        "topology": {
+          "T": 336,
+          "V": 192,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 10,
+        "categories": {
+          "LowerArm_L|UpperArm_Twist_L": 10
+        },
+        "views": {}
+      },
+      "A": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.9316355250682933,
+          "candidate_to_source_RMS_mm": 0.9148729389843082,
+          "bidirectional_RMS_mm": 0.9232922738913881,
+          "source_to_candidate_p95_mm": 1.7666596319381476,
+          "mean_normal_deg": 11.464246055163274,
+          "p95_normal_deg": 26.180036210035954,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9719334106409324,
+            "symmetric_contour_px": 1.280053344490053,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9811024956569637,
+            "symmetric_contour_px": 0.9287512882696913,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9745606460195579,
+            "symmetric_contour_px": 1.1774166250535705,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9539733984342116,
+            "symmetric_contour_px": 1.9290705193150852,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9795818115802738,
+            "symmetric_contour_px": 0.9610179029427919,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      },
+      "B": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.9342022958712367,
+          "candidate_to_source_RMS_mm": 0.9647620327664496,
+          "bidirectional_RMS_mm": 0.9496051046300094,
+          "source_to_candidate_p95_mm": 1.7696585862191279,
+          "mean_normal_deg": 11.494350571400277,
+          "p95_normal_deg": 26.37340573987727,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9716161497031882,
+            "symmetric_contour_px": 1.2900697598068198,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9825543190249073,
+            "symmetric_contour_px": 0.8676324653403125,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9736645498692567,
+            "symmetric_contour_px": 1.2112484618458996,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9531868316915046,
+            "symmetric_contour_px": 1.9562932775794781,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9790727967712315,
+            "symmetric_contour_px": 0.9884553715301776,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      }
+    },
+    "Elbow90@.5": {
+      "truth": {
+        "topology": {
+          "T": 336,
+          "V": 192,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "views": {}
+      },
+      "A": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.7889536513599547,
+          "candidate_to_source_RMS_mm": 0.8164617498404593,
+          "bidirectional_RMS_mm": 0.8028255267948167,
+          "source_to_candidate_p95_mm": 1.4558519408493162,
+          "mean_normal_deg": 9.714899610624563,
+          "p95_normal_deg": 22.78349344553741,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9760742654799502,
+            "symmetric_contour_px": 1.1475129391897463,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9783706397879626,
+            "symmetric_contour_px": 1.0635570343310992,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9684993781361239,
+            "symmetric_contour_px": 1.4299064817364686,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9620473830126859,
+            "symmetric_contour_px": 1.6286554333282386,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9849392012838714,
+            "symmetric_contour_px": 0.7288556371890431,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      },
+      "B": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.7913863752743281,
+          "candidate_to_source_RMS_mm": 0.8448482728559226,
+          "bidirectional_RMS_mm": 0.8185539075459463,
+          "source_to_candidate_p95_mm": 1.4496566403470068,
+          "mean_normal_deg": 10.168221787622175,
+          "p95_normal_deg": 22.929145046637498,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.975936596665199,
+            "symmetric_contour_px": 1.1577060029706323,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9792158532337346,
+            "symmetric_contour_px": 1.024024713391357,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9678512449868102,
+            "symmetric_contour_px": 1.4558164974899785,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9617986972052952,
+            "symmetric_contour_px": 1.6331050148997184,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.983976139051733,
+            "symmetric_contour_px": 0.7781059693862589,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      }
+    },
+    "Elbow90@1": {
+      "truth": {
+        "topology": {
+          "T": 336,
+          "V": 192,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 25,
+        "categories": {
+          "LowerArm_L|UpperArm_Twist_L": 25
+        },
+        "views": {}
+      },
+      "A": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 1.075476495701973,
+          "candidate_to_source_RMS_mm": 0.9641362965151843,
+          "bidirectional_RMS_mm": 1.0213247502791194,
+          "source_to_candidate_p95_mm": 2.235955962323417,
+          "mean_normal_deg": 14.000131296532365,
+          "p95_normal_deg": 29.197803773740812,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9747694991278345,
+            "symmetric_contour_px": 1.148346305643696,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9786880133069966,
+            "symmetric_contour_px": 0.9827158476591267,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9703713563157195,
+            "symmetric_contour_px": 1.289487268524823,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9613075383589059,
+            "symmetric_contour_px": 1.6651013835382724,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.9740887621424116,
+            "symmetric_contour_px": 1.2600807178193882,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      },
+      "B": {
+        "topology": {
+          "T": 464,
+          "V": 256,
+          "boundary": 48,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 0
+        },
+        "strict_pairs": 0,
+        "categories": {},
+        "surface": {
+          "source_to_candidate_RMS_mm": 1.0692321684047374,
+          "candidate_to_source_RMS_mm": 1.0170053209745913,
+          "bidirectional_RMS_mm": 1.0434455550823263,
+          "source_to_candidate_p95_mm": 2.17023566969603,
+          "mean_normal_deg": 14.054667687048628,
+          "p95_normal_deg": 29.99256547262695,
+          "samples_per_direction": 750
+        },
+        "new_family": [],
+        "views": {
+          "0": {
+            "IoU": 0.9742056074766355,
+            "symmetric_contour_px": 1.1755911004144788,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "1": {
+            "IoU": 0.9799469413233458,
+            "symmetric_contour_px": 0.930003818292707,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "2": {
+            "IoU": 0.9699890820973025,
+            "symmetric_contour_px": 1.3077222995717437,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "3": {
+            "IoU": 0.9615649627492356,
+            "symmetric_contour_px": 1.6520737386452646,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          },
+          "4": {
+            "IoU": 0.973360062367747,
+            "symmetric_contour_px": 1.2967061964448097,
+            "source_clipped_image_border": false,
+            "candidate_clipped_image_border": false
+          }
+        }
+      }
+    }
+  },
+  "dense": {
+    "rest_topology": {
+      "T": 6832,
+      "V": 3440,
+      "boundary": 48,
+      "nonmanifold": 0,
+      "bad_winding": 0,
+      "degenerate": 0,
+      "Euler": 0
+    },
+    "rest_source_surface": {
+      "source_to_candidate_RMS_mm": 0.569585537038031,
+      "candidate_to_source_RMS_mm": 0.5490889972212356,
+      "bidirectional_RMS_mm": 0.5594311444996266,
+      "source_to_candidate_p95_mm": 1.2746987986780485,
+      "mean_normal_deg": 7.6461610953705765,
+      "p95_normal_deg": 17.270160942543253,
+      "samples_per_direction": 750
+    },
+    "strict_pairs_rest": 0,
+    "dense_to_final_B": {
+      "source_to_candidate_RMS_mm": 0.3217771347778801,
+      "candidate_to_source_RMS_mm": 0.3363426173545637,
+      "bidirectional_RMS_mm": 0.32914045688336496,
+      "source_to_candidate_p95_mm": 0.5612225036314149,
+      "mean_normal_deg": 5.931045198115723,
+      "p95_normal_deg": 9.972552966928202,
+      "samples_per_direction": 750
+    },
+    "held_views": {
+      "0": {
+        "IoU": 0.9805818047063183,
+        "symmetric_contour_px": 0.9437825603821692
+      },
+      "1": {
+        "IoU": 0.984051571882727,
+        "symmetric_contour_px": 0.8122935031540373
+      },
+      "2": {
+        "IoU": 0.9691477885652643,
+        "symmetric_contour_px": 1.4357088102926505
+      },
+      "3": {
+        "IoU": 0.9737691091196626,
+        "symmetric_contour_px": 1.1488999107001439
+      },
+      "4": {
+        "IoU": 0.9920297461260652,
+        "symmetric_contour_px": 0.42280721324217774
+      }
+    }
+  },
+  "gates": {
+    "A": {
+      "criteria": {
+        "same_final_budget": true,
+        "rest_IoU_mean": true,
+        "all_rest_IoU": true,
+        "rest_RMS": true,
+        "all_flex_RMS": true,
+        "rest_normal_mean": true,
+        "physical_safe": true,
+        "cuff_exact": true
+      },
+      "pass_count": 8,
+      "total": 8,
+      "numeric_pass": true,
+      "rest_mean_IoU": 0.9796931258662296,
+      "rest_min_IoU": 0.9695168598834815,
+      "all_state_mean_RMS_mm": 0.8393143696994473,
+      "mean_held_contour_px": 1.153523093576799
+    },
+    "B": {
+      "criteria": {
+        "same_final_budget": true,
+        "rest_IoU_mean": true,
+        "all_rest_IoU": true,
+        "rest_RMS": true,
+        "all_flex_RMS": true,
+        "rest_normal_mean": true,
+        "physical_safe": true,
+        "cuff_exact": true
+      },
+      "pass_count": 8,
+      "total": 8,
+      "numeric_pass": true,
+      "rest_mean_IoU": 0.9798472051097014,
+      "rest_min_IoU": 0.9687751299401784,
+      "all_state_mean_RMS_mm": 0.8406016888770067,
+      "mean_held_contour_px": 1.1547384489980312
+    }
+  },
+  "B_superiority": {
+    "at_least_10pct_RMS_gain": false,
+    "no_contour_regression": false,
+    "no_physical_regression": true,
+    "dense_at_least_8x": true,
+    "dense_trained_before_retopology": true,
+    "pass": false
+  },
+  "recovery_scope": "Aggregate key correction only; actual first held PNGs and physical source/A/B pairs preserved, reread exact native P/F. Dense rest strict predicate recomputed; no new capture or fit.",
+  "seconds": 8.139987534028478
+}

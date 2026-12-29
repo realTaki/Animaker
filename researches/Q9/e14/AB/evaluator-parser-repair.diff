@@ -1,0 +1,11 @@
+--- evaluate-original.py	2026-12-29 00:21:28.683291857 +0000
++++ evaluate.py	2026-12-29 00:21:28.686634465 +0000
+@@ -24,7 +24,7 @@
+   assert np.array_equal(q.triangles,F)and np.isfinite(q.points).all();out[s]=q.points-rig['origin']
+  return {'P':out,'F':F,'W':W,'Praw':P,'cuff':cuff,'native':{'native_raw_P_I_exact':True,'source_bind_float32_exact':True,'actual_native_animation_names':[z['name']for z in g.doc['animations']],'native_joints':len(rig['joints']),'T':len(F),'V':len(P),'finite_normal_uv':bool(np.isfinite(g.array(a['NORMAL'])).all()and np.isfinite(g.array(a['TEXCOORD_0'])).all()),'weight_row_error':float(np.max(np.abs(W.sum(1)-1)))}}
+ def top(P,F):
+- E=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);U,iv,ct=np.unique(np.sort(E,axis=1),axis=0,return_inverse=True,return_counts=True);s=np.bincount(iv,weights=np.where(E[:,0]<E[:,1],1,-1));bd=U[ct==1];ar=np.linalg.norm(np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]],axis=1);return {'T':len(F),'V':len(P),'boundary':int((ct==1).sum()),'nonmanifold':int((ct>2).sum()),'bad_winding':int(((ct==2)&(s!=0)).sum()),'degenerate':int((ar<1e-12).sum()),'Euler':len(P)-len(U)+len(F)}
++ E=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);U,iv,ct=np.unique(np.sort(E,axis=1),axis=0,return_inverse=True,return_counts=True);s=np.bincount(iv,weights=np.where(E[:,0]<E[:,1],1,-1));bd=U[ct==1];ar=np.linalg.norm(np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]]),axis=1);return {'T':len(F),'V':len(P),'boundary':int((ct==1).sum()),'nonmanifold':int((ct>2).sum()),'bad_winding':int(((ct==2)&(s!=0)).sum()),'degenerate':int((ar<1e-12).sum()),'Euler':len(P)-len(U)+len(F)}
+ def category(W,F,names,pairs):
+  fr=W[F].mean(1).argmax(1)
+  return dict(collections.Counter('|'.join(sorted((names[fr[a]],names[fr[b]])))for a,b in pairs))

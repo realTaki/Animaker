@@ -1,0 +1,4 @@
+  File "<AB_WORK>/evaluate.py", line 27
+    E=np.concatenate([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]);U,iv,ct=np.unique(np.sort(E,axis=1),axis=0,return_inverse=True,return_counts=True);s=np.bincount(iv,weights=np.where(E[:,0]<E[:,1],1,-1));bd=U[ct==1];ar=np.linalg.norm(np.cross(P[F[:,1]]-P[F[:,0]],P[F[:,2]]-P[F[:,0]],axis=1);return {'T':len(F),'V':len(P),'boundary':int((ct==1).sum()),'nonmanifold':int((ct>2).sum()),'bad_winding':int(((ct==2)&(s!=0)).sum()),'degenerate':int((ar<1e-12).sum()),'Euler':len(P)-len(U)+len(F)}
+                                                                                                                                                                                                                                                                                         ^
+SyntaxError: invalid syntax

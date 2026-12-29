@@ -1,6 +1,12 @@
 # Q7/e6 — Structured scene and attachment diagnostics for an agent
 
-**Status:** planned. An actual fixture and a model-free local operator have passed feasibility checks; a native agent execution is still pending.
+**Current measured scope:** [actual natural-error local correction](experiment.ipynb), 3/4 reject. The genuine previously rejected Akane explicit-ridge C ear (194V/384T) is the unchanged starting mesh; the CC0 source ear is 170V/336T. A whole-head contour versus B localized signed visible-ear intervals/extent/edge uses the same 65 actual bounded proposals and fixed physical root. B uses additional actual rendered visible-ear labels; this is source-assisted localization, not ordinary RGB segmentation or a matched autonomous-agent trial. Nine new angle-held views, same source identity; fit raster 180px, residual in equivalent 360px units. True p95 3.874→3.564mm (8%, below 10% criterion); held ear contour 2.075→1.776px (14.38%), contacts 71→65. O selects among the frozen bank using true geometry; it is oracle-only. No art or motion promotion. See [author report](receipts/author-report.md), [source-lock and replay lineage](archive-lineage-readback.json).
+
+The exact prior naturally erroneous C candidate is from a historical private Akane Q2/e11 follow-up, distinct from the published Sick Q9/e15. Its SHA and original helper/source receipt hashes are retained; the native CC0 archive, prior prepared study, C candidate array and actual raw source observations are not distributed. The actual frozen drivers use explicit ANIMAKE_EAR_C_WORK and ANIMAKE_REPO paths to the original authorized study and checked-out repository; replay requires those exact external inputs and the original data/code locks. The original author report and actual executed evidence are preserved.
+
+## Planned matched autonomous-agent comparison
+
+The actual local mechanism has been measured. A model-free local operator and fixture have passed feasibility checks; native agent execution and outcome comparisons are pending.
 
 **Comparison.** Within the Q7 matched agent benchmark, compare ordinary evidence with a predeclared semantic scene/attachment diagnostic and actual deformed patch readback. Keep the underlying model, skill, editable tools and evidence budget fixed.
 

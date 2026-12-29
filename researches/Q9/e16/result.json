@@ -1,0 +1,726 @@
+{
+  "scope": "Actual native full source and native reduced copies; generated diagnostic flex on original native source rig, no mocap. ROI proper crossing domain selected region vs all actual full body topology, exterior-exterior unchanged native P/I proof, no swept claim. Isolated region render excludes full-context occlusion.",
+  "native_readback": {
+    "source": {
+      "T": 16704,
+      "physical_used_V": 8421,
+      "renderV": 9807,
+      "all_four_UV_corners_exact": true,
+      "all_source_position_and_normal_corner_exact": true,
+      "source_morph_P_and_N_channels_exact": 98,
+      "skin_weight_max_delta": 1.0823085905276031e-07,
+      "source_inverse_bind_float32_exact": true,
+      "native_pose_samples": 1,
+      "source_rest_vertex_max_displacement_m": 1.1877820752297413e-07,
+      "source_deformation_max_mm": {
+        "rest": 0.0
+      }
+    },
+    "A": {
+      "T": 16508,
+      "physical_used_V": 8323,
+      "renderV": 9709,
+      "all_four_UV_corners_exact": true,
+      "all_source_position_and_normal_corner_exact": true,
+      "source_morph_P_and_N_channels_exact": 98,
+      "skin_weight_max_delta": 1.0823085905276031e-07,
+      "source_inverse_bind_float32_exact": true,
+      "native_pose_samples": 1,
+      "source_rest_vertex_max_displacement_m": 1.1877820752297413e-07,
+      "source_deformation_max_mm": {
+        "rest": 0.0
+      }
+    },
+    "B": {
+      "T": 16508,
+      "physical_used_V": 8323,
+      "renderV": 9709,
+      "all_four_UV_corners_exact": true,
+      "all_source_position_and_normal_corner_exact": true,
+      "source_morph_P_and_N_channels_exact": 98,
+      "skin_weight_max_delta": 1.0823085905276031e-07,
+      "source_inverse_bind_float32_exact": true,
+      "native_pose_samples": 1,
+      "source_rest_vertex_max_displacement_m": 1.1877820752297413e-07,
+      "source_deformation_max_mm": {
+        "rest": 0.0
+      }
+    }
+  },
+  "all_five_retained_native_poses_exact": {
+    "A": {
+      "0": 0.0,
+      "30": 0.0,
+      "60": 0.0,
+      "90": 0.0,
+      "110": 0.0
+    },
+    "B": {
+      "0": 0.0,
+      "30": 0.0,
+      "60": 0.0,
+      "90": 0.0,
+      "110": 0.0
+    }
+  },
+  "original_4_and_new_native_clip_values_exact": true,
+  "outside_and_semantic_protected_source_directed_faces_exact": {
+    "A": true,
+    "B": true
+  },
+  "states": {
+    "0": {
+      "source": {
+        "global_topology": {
+          "V": 8421,
+          "T": 16704,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 660,
+        "strict_roi_vs_full_pairs": 0,
+        "mean_actual_displacement_mm": 0.0,
+        "views": {}
+      },
+      "A": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 0,
+        "mean_actual_displacement_mm": 0.0,
+        "views": {
+          "0": {
+            "IoU": 0.9986862848134525,
+            "symmetric_contour_px": 0.07783882783882784
+          },
+          "1": {
+            "IoU": 0.9990633725656523,
+            "symmetric_contour_px": 0.04995287464655985
+          },
+          "2": {
+            "IoU": 0.998841152712214,
+            "symmetric_contour_px": 0.06355140186915888
+          },
+          "3": {
+            "IoU": 0.9989187542831036,
+            "symmetric_contour_px": 0.06367713004484304
+          },
+          "4": {
+            "IoU": 0.9984221494492408,
+            "symmetric_contour_px": 0.09869646182495345
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.11274341812799511,
+          "candidate_to_source_RMS_mm": 0.10656055177296331,
+          "bidirectional_RMS_mm": 0.1096955548902104,
+          "source_to_candidate_p95_mm": 0.2438391275202553,
+          "mean_normal_deg": 1.3746946978686452,
+          "p95_normal_deg": 4.845972367396959,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 0,
+        "lost_source_face_pairs": 0
+      },
+      "B": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 0,
+        "mean_actual_displacement_mm": 0.0,
+        "views": {
+          "0": {
+            "IoU": 0.9985473651676712,
+            "symmetric_contour_px": 0.08608058608058608
+          },
+          "1": {
+            "IoU": 0.9987627699812648,
+            "symmetric_contour_px": 0.06597549481621112
+          },
+          "2": {
+            "IoU": 0.9969823544454863,
+            "symmetric_contour_px": 0.16268324094566866
+          },
+          "3": {
+            "IoU": 0.9962404298391148,
+            "symmetric_contour_px": 0.21469486664650245
+          },
+          "4": {
+            "IoU": 0.9973679906020907,
+            "symmetric_contour_px": 0.164804469273743
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.20337367505222256,
+          "candidate_to_source_RMS_mm": 0.21036100370729002,
+          "bidirectional_RMS_mm": 0.206896838527061,
+          "source_to_candidate_p95_mm": 0.48396257467188036,
+          "mean_normal_deg": 1.9837452309789914,
+          "p95_normal_deg": 7.741039457476828,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 0,
+        "lost_source_face_pairs": 0
+      }
+    },
+    "30": {
+      "source": {
+        "global_topology": {
+          "V": 8421,
+          "T": 16704,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 660,
+        "strict_roi_vs_full_pairs": 0,
+        "mean_actual_displacement_mm": 12.56817787194692,
+        "views": {}
+      },
+      "A": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 0,
+        "mean_actual_displacement_mm": 12.4142034928797,
+        "views": {
+          "0": {
+            "IoU": 0.9967410964884925,
+            "symmetric_contour_px": 0.20372415176618403
+          },
+          "1": {
+            "IoU": 0.9984675020283061,
+            "symmetric_contour_px": 0.0874485596707819
+          },
+          "2": {
+            "IoU": 0.9990911035072711,
+            "symmetric_contour_px": 0.05172413793103448
+          },
+          "3": {
+            "IoU": 0.9987883306925156,
+            "symmetric_contour_px": 0.07766346254338287
+          },
+          "4": {
+            "IoU": 0.9963713432452393,
+            "symmetric_contour_px": 0.21972789085118488
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.1811308402682228,
+          "candidate_to_source_RMS_mm": 0.214944164509435,
+          "bidirectional_RMS_mm": 0.19875786167210027,
+          "source_to_candidate_p95_mm": 0.40255869770300884,
+          "mean_normal_deg": 1.6732585481754407,
+          "p95_normal_deg": 5.729737283498417,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 0,
+        "lost_source_face_pairs": 0
+      },
+      "B": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 0,
+        "mean_actual_displacement_mm": 12.241200173188806,
+        "views": {
+          "0": {
+            "IoU": 0.9976448201640827,
+            "symmetric_contour_px": 0.15076760065871436
+          },
+          "1": {
+            "IoU": 0.9979083270222511,
+            "symmetric_contour_px": 0.11252901605064891
+          },
+          "2": {
+            "IoU": 0.9972904559877358,
+            "symmetric_contour_px": 0.15237590333379236
+          },
+          "3": {
+            "IoU": 0.9966293356529303,
+            "symmetric_contour_px": 0.20220026092412524
+          },
+          "4": {
+            "IoU": 0.9975277327382768,
+            "symmetric_contour_px": 0.15254773615943817
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.21628876817889256,
+          "candidate_to_source_RMS_mm": 0.23121776053455353,
+          "bidirectional_RMS_mm": 0.22387773898598862,
+          "source_to_candidate_p95_mm": 0.49902309516680293,
+          "mean_normal_deg": 2.2097452683626035,
+          "p95_normal_deg": 7.924694846149689,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 0,
+        "lost_source_face_pairs": 0
+      }
+    },
+    "60": {
+      "source": {
+        "global_topology": {
+          "V": 8421,
+          "T": 16704,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 660,
+        "strict_roi_vs_full_pairs": 21,
+        "mean_actual_displacement_mm": 24.27985452785326,
+        "views": {}
+      },
+      "A": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 21,
+        "mean_actual_displacement_mm": 23.98239886694005,
+        "views": {
+          "0": {
+            "IoU": 0.9946104538061676,
+            "symmetric_contour_px": 0.3152347516386705
+          },
+          "1": {
+            "IoU": 0.9982986468307351,
+            "symmetric_contour_px": 0.09325926771736948
+          },
+          "2": {
+            "IoU": 0.9984344502277164,
+            "symmetric_contour_px": 0.09000496297099304
+          },
+          "3": {
+            "IoU": 0.9985149074238486,
+            "symmetric_contour_px": 0.08993605206559628
+          },
+          "4": {
+            "IoU": 0.9954438612873104,
+            "symmetric_contour_px": 0.2773043363303877
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.2922802572949965,
+          "candidate_to_source_RMS_mm": 0.3432018802151633,
+          "bidirectional_RMS_mm": 0.3187595327105157,
+          "source_to_candidate_p95_mm": 0.5836547670066811,
+          "mean_normal_deg": 2.5549386200047994,
+          "p95_normal_deg": 10.904872957042675,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 1,
+        "lost_source_face_pairs": 1
+      },
+      "B": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 20,
+        "mean_actual_displacement_mm": 23.648182115978944,
+        "views": {
+          "0": {
+            "IoU": 0.9965861051288187,
+            "symmetric_contour_px": 0.19926611120211807
+          },
+          "1": {
+            "IoU": 0.9982392624685936,
+            "symmetric_contour_px": 0.09738086132383719
+          },
+          "2": {
+            "IoU": 0.9965639232270657,
+            "symmetric_contour_px": 0.19448583845377265
+          },
+          "3": {
+            "IoU": 0.9951734491275082,
+            "symmetric_contour_px": 0.278941573405361
+          },
+          "4": {
+            "IoU": 0.9973287847579815,
+            "symmetric_contour_px": 0.16558131151440011
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.2724217314773966,
+          "candidate_to_source_RMS_mm": 0.28444773511170257,
+          "bidirectional_RMS_mm": 0.278499653313357,
+          "source_to_candidate_p95_mm": 0.6276971129473468,
+          "mean_normal_deg": 2.788506274691395,
+          "p95_normal_deg": 8.857493055435583,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 1,
+        "lost_source_face_pairs": 2
+      }
+    },
+    "90": {
+      "source": {
+        "global_topology": {
+          "V": 8421,
+          "T": 16704,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 660,
+        "strict_roi_vs_full_pairs": 55,
+        "mean_actual_displacement_mm": 34.336900763451744,
+        "views": {}
+      },
+      "A": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 42,
+        "mean_actual_displacement_mm": 33.916234898306016,
+        "views": {
+          "0": {
+            "IoU": 0.9955721077110543,
+            "symmetric_contour_px": 0.2468531957337578
+          },
+          "1": {
+            "IoU": 0.9984302454123369,
+            "symmetric_contour_px": 0.0902746327722732
+          },
+          "2": {
+            "IoU": 0.9982755730127176,
+            "symmetric_contour_px": 0.0935321447231948
+          },
+          "3": {
+            "IoU": 0.9980626981331455,
+            "symmetric_contour_px": 0.11463668213073222
+          },
+          "4": {
+            "IoU": 0.9957435853428301,
+            "symmetric_contour_px": 0.2548938238949514
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.4323699176077041,
+          "candidate_to_source_RMS_mm": 0.38309540425449445,
+          "bidirectional_RMS_mm": 0.4084763361646592,
+          "source_to_candidate_p95_mm": 0.9770408820170404,
+          "mean_normal_deg": 3.618790006206514,
+          "p95_normal_deg": 13.794146673339045,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 21,
+        "lost_source_face_pairs": 34
+      },
+      "B": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 44,
+        "mean_actual_displacement_mm": 33.44358098817382,
+        "views": {
+          "0": {
+            "IoU": 0.9972365259182973,
+            "symmetric_contour_px": 0.1651750565091526
+          },
+          "1": {
+            "IoU": 0.998430696461331,
+            "symmetric_contour_px": 0.09102564102564102
+          },
+          "2": {
+            "IoU": 0.9977246598965319,
+            "symmetric_contour_px": 0.12008909799882617
+          },
+          "3": {
+            "IoU": 0.9959316660796055,
+            "symmetric_contour_px": 0.2389904288780449
+          },
+          "4": {
+            "IoU": 0.9964998970557958,
+            "symmetric_contour_px": 0.21825613874868227
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.3394742056747668,
+          "candidate_to_source_RMS_mm": 0.3386550011929152,
+          "bidirectional_RMS_mm": 0.3390648508408733,
+          "source_to_candidate_p95_mm": 0.8038122777413745,
+          "mean_normal_deg": 3.536763842161255,
+          "p95_normal_deg": 11.648311954477206,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 24,
+        "lost_source_face_pairs": 35
+      }
+    },
+    "110": {
+      "source": {
+        "global_topology": {
+          "V": 8421,
+          "T": 16704,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 660,
+        "strict_roi_vs_full_pairs": 69,
+        "mean_actual_displacement_mm": 39.77778730013801,
+        "views": {}
+      },
+      "A": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 61,
+        "mean_actual_displacement_mm": 39.290464405365526,
+        "views": {
+          "0": {
+            "IoU": 0.9954376905006892,
+            "symmetric_contour_px": 0.2554523546492241
+          },
+          "1": {
+            "IoU": 0.9983705036846073,
+            "symmetric_contour_px": 0.09455182386580313
+          },
+          "2": {
+            "IoU": 0.9980976877528601,
+            "symmetric_contour_px": 0.10157367668097282
+          },
+          "3": {
+            "IoU": 0.9986436972408348,
+            "symmetric_contour_px": 0.08343494166127273
+          },
+          "4": {
+            "IoU": 0.9960766646017533,
+            "symmetric_contour_px": 0.24537676790368917
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.38693627158803645,
+          "candidate_to_source_RMS_mm": 0.3400153950470511,
+          "bidirectional_RMS_mm": 0.3642321698720838,
+          "source_to_candidate_p95_mm": 0.885444355094512,
+          "mean_normal_deg": 3.2920617100171667,
+          "p95_normal_deg": 13.541685601427433,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 20,
+        "lost_source_face_pairs": 28
+      },
+      "B": {
+        "global_topology": {
+          "V": 8323,
+          "T": 16508,
+          "boundary": 156,
+          "nonmanifold": 0,
+          "same_dir_shared": 0,
+          "degenerate": 0,
+          "duplicates": 0,
+          "Euler": -9
+        },
+        "local_triangle_count": 464,
+        "strict_roi_vs_full_pairs": 60,
+        "mean_actual_displacement_mm": 38.742915636618676,
+        "views": {
+          "0": {
+            "IoU": 0.998330388864082,
+            "symmetric_contour_px": 0.10361948423999913
+          },
+          "1": {
+            "IoU": 0.9982977481639999,
+            "symmetric_contour_px": 0.09902170265673765
+          },
+          "2": {
+            "IoU": 0.9980721343079766,
+            "symmetric_contour_px": 0.10132822192381429
+          },
+          "3": {
+            "IoU": 0.9979554241988704,
+            "symmetric_contour_px": 0.12394077167021657
+          },
+          "4": {
+            "IoU": 0.9971095011073989,
+            "symmetric_contour_px": 0.18660064155650144
+          }
+        },
+        "surface": {
+          "source_to_candidate_RMS_mm": 0.3960557123828184,
+          "candidate_to_source_RMS_mm": 0.34645598357457746,
+          "bidirectional_RMS_mm": 0.3720832405965697,
+          "source_to_candidate_p95_mm": 0.9313807783733941,
+          "mean_normal_deg": 3.513085826913914,
+          "p95_normal_deg": 11.86075764178747,
+          "samples_per_direction": 750
+        },
+        "new_source_face_pairs": 19,
+        "lost_source_face_pairs": 28
+      }
+    }
+  },
+  "candidate_freeze_sha": "a41a60f823b7baea271afda1f9f5bb8e8f5cd99388609930ae4e4e3e8b349b7e",
+  "aggregate": {
+    "A": {
+      "criteria": {
+        "same_budget": true,
+        "global_topology": true,
+        "native_attributes_and_protected_exact": true,
+        "zero_new_source_face_ROI_pairs": false,
+        "rest_RMS": true,
+        "all_flex_RMS": true,
+        "rest_normal": true,
+        "rest_mean_IoU": true,
+        "rest_each_IoU": true
+      },
+      "pass_count": 8,
+      "absolute_all_pass": false,
+      "rest_RMS_mm": 0.11274341812799511,
+      "rest_mean_IoU": 0.9987863427647327,
+      "rest_min_IoU": 0.9984221494492408,
+      "rest_mean_normal_deg": 1.3746946978686452,
+      "mean_flex_RMS_mm": 0.32317932168973995,
+      "mean_flex_contour_px": 0.15433038087507284,
+      "new_pair_occurrences": 42,
+      "lost_pair_occurrences": 63
+    },
+    "B": {
+      "criteria": {
+        "same_budget": true,
+        "global_topology": true,
+        "native_attributes_and_protected_exact": true,
+        "zero_new_source_face_ROI_pairs": false,
+        "rest_RMS": true,
+        "all_flex_RMS": true,
+        "rest_normal": true,
+        "rest_mean_IoU": true,
+        "rest_each_IoU": true
+      },
+      "pass_count": 8,
+      "absolute_all_pass": false,
+      "rest_RMS_mm": 0.20337367505222256,
+      "rest_mean_IoU": 0.9975801820071256,
+      "rest_min_IoU": 0.9962404298391148,
+      "rest_mean_normal_deg": 1.9837452309789914,
+      "mean_flex_RMS_mm": 0.3060601044284686,
+      "mean_flex_contour_px": 0.15770616991169123,
+      "new_pair_occurrences": 44,
+      "lost_pair_occurrences": 65
+    }
+  },
+  "comparison": {
+    "B_RMS_gain": 0.05297126428684762,
+    "criteria": {
+      "at_least_10pct_flex_RMS_gain": false,
+      "no_flex_contour_regression": false,
+      "rest_RMS_not_worse_A_plus_0_25mm": true,
+      "B_absolute_all_pass": false
+    },
+    "numeric_pass": false
+  },
+  "source_A_B_local_pair_counts": {
+    "source": [
+      0,
+      0,
+      21,
+      55,
+      69
+    ],
+    "A": [
+      0,
+      0,
+      21,
+      42,
+      61
+    ],
+    "B": [
+      0,
+      0,
+      20,
+      44,
+      60
+    ]
+  },
+  "seconds": 11.340389805031009
+}
