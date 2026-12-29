@@ -1,0 +1,73 @@
+{
+  "scope": "Actual source-safe author handoff. Verified entire author manifest, original notebook/figures retained (path-only reversible substitutions when necessary), no scientific rerun. Generated viewer dependency bundle omitted only when independently rebuilt byte exact; not claiming all historical private or generated files distributed.",
+  "authorManifestSHA256": "a3b242d1cc2f4102ae1f696e4e20e4c7d5c42d09dd828985b69a5834916c9fd5",
+  "authorVerifiedPayloadCount": 43,
+  "authorOriginalNotebookSHA256": "3bd798af275e3175778b9fd34a391a20c741175adef7e457fe295702db05491b",
+  "currentNotebookSHA256": "3bd798af275e3175778b9fd34a391a20c741175adef7e457fe295702db05491b",
+  "sourceTemplateFiles": {
+    "bundle-rebuild.log": {
+      "originalSHA256": "813d2999531bbea2ee009328442981a9eacc4c9c591739cdb73aa6ba7b38bcf1",
+      "archivePathTemplateSHA256": "c9eb6b1a90dc277374c83381c61ff9e83ba2b32f431f6947007a7e05723069d0",
+      "inverseExact": true
+    },
+    "capture.py": {
+      "originalSHA256": "3e034f9c6d5c3f71da51d00ebe550d07e0cb3a794a16d66bfebdd4d6ad53a6f5",
+      "archivePathTemplateSHA256": "d4748cdcfc38af2813f946fba841f136c5db922ec15b43117571904071897735",
+      "inverseExact": true
+    },
+    "dependency-pins.sha256": {
+      "originalSHA256": "a972538de312fc119160f220878e3f49f10f0c16f2b5de64644a441d14a5f2fc",
+      "archivePathTemplateSHA256": "86b4c9fb7bc85b5df5e585d44253006421c7fb5c87727a0ee46a571d62ee1e80",
+      "inverseExact": true
+    },
+    "glb.py": {
+      "originalSHA256": "9cea0305f888192b034ef6fa4a4ad53b2fb4a28083fc2cb8e66b376a8b66e3ae",
+      "archivePathTemplateSHA256": "23b1ab2ee0fa5106257c7e65a298fcac0cdbf58473182ea726246d4d5ee356ca",
+      "inverseExact": true
+    },
+    "render-config.json": {
+      "originalSHA256": "794080851b26ff1a31510d2b7abb3e615b8734ce7e7777fe020d960c5cec6ab6",
+      "archivePathTemplateSHA256": "09a0478be37dba4ef34440c4d4c90459c2ebd049506033f87a4e482f17746e8c",
+      "inverseExact": true
+    },
+    "seal.py": {
+      "originalSHA256": "18e077cac7b9c974123d50df75c0dc20c494fb84ab4ce42d39d95ba4fb17b568",
+      "archivePathTemplateSHA256": "ef2863f89bb860ca1e94b7deba2179127ad2e22be6db97bcc8e131d9aa773165",
+      "inverseExact": true
+    },
+    "source.py": {
+      "originalSHA256": "4bc1eaee43a6746b52805d07ff75269fc73e321d266bfbcb9fd57f764fd12da8",
+      "archivePathTemplateSHA256": "3fb746a33811bf5bcc52ac652a2512bc5f0635be362b7f26925fa6788dd56fb9",
+      "inverseExact": true
+    }
+  },
+  "aliasesUsed": [
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}",
+    "${ANIMAKE_CHROMIUM_CAPTURE_ROOT}",
+    "${ANIMAKE_PRIOR_PERIODIC_STUDY}",
+    "${ANIMAKE_PILOT_NATIVE_QA_ROOT}",
+    "${ANIMAKE_Q9_E40_ORIGINAL_STUDY}",
+    "${ANIMAKE_Q9_E40_REBUILT_BUNDLE}"
+  ],
+  "actualOriginalFigureSHA256": {
+    "actual-native-diagonal-departure.png": "264604d7a69be03befbdae3dc9b8948c3d4b6c9de3d45197c64b50cc502f8925",
+    "actual-native-diagonal-metrics.png": "f03ccb0359a50b048f23e28087495091ea6f307b571876a817fbebac4f8eef59",
+    "actual-native-diagonal-roster.png": "9cf7b3d7824fe7aed49bfbb9496c0e587975e7b03eb8e7f18d2928a2b5afeae3",
+    "actual-native-diagonals-all.jpg": "ff72dcdf0ea7eafd4665b844a30c76dfc2bdbfece69b809b4754ccde911cbac9",
+    "actual-native-diagonals-compact.jpg": "b05c8f948c4be7597c27d93d678dd343f3778d917c8258b41c106bd9d1bd3821"
+  },
+  "omittedGeneratedDependencies": {
+    "viewer.bundle.js": {
+      "originalSHA256": "273ae38f055feb6daa0236e370aa041d2b3841ef8fc6c54d41857241a95f45a5",
+      "originalBytes": 1361315,
+      "independentlyRebuiltSHA256": "273ae38f055feb6daa0236e370aa041d2b3841ef8fc6c54d41857241a95f45a5",
+      "allBytesExact": true,
+      "sourceSHA256": "47e8c1b31f9266596289e9e45b7783773d83f8fcf0efc1c22028154e128e0cfc",
+      "historicalRebuildLogSHA256": "813d2999531bbea2ee009328442981a9eacc4c9c591739cdb73aa6ba7b38bcf1",
+      "rebuildCommand": "esbuild viewer.mjs --bundle --format=iife --platform=browser --outfile=NEW_PRIVATE_OUTPUT.js",
+      "esbuildVersion": "0.28.2",
+      "threeVersion": "0.179.1",
+      "scope": "Generated third-party dependency bundle omitted from repo; exact original source and complete historical author manifest retained. Historical cwd/path dependency comments need same original local source custody."
+    }
+  }
+}

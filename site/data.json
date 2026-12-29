@@ -6091,6 +6091,134 @@
             },
             "evidence": "researches/Q9/e39/experiment.ipynb"
           }
+        },
+        {
+          "id": "e40",
+          "title": {
+            "en": "Native paired-wall pose-aware diagonals",
+            "zh": "原生配对墙面姿态感知对角线"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Index-only, same P, B4/7 reject despite near-identical stock.",
+            "zh": "仅索引，同P；实物近一致仍B4/7拒绝。"
+          },
+          "link": "researches/Q9/e40/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does pose-aware diagonal selection improve paired thick garment surfaces vs a competent rest-only selector?",
+              "zh": "姿态感知对角选择是否优于合格静态选择器改善厚双墙衣料？"
+            },
+            "comparison": {
+              "en": "Actual Willow mantle two shells each4748T. Original vs A rest-only and B three-development-state matched diagonals, same geometry/budget. Six held observations, five distinct poses.",
+              "zh": "真实Willow斗篷两壳各4748面。原始对A静态、B三开发姿态配对对角；同几何/预算。6留出观测，5实际独立姿态。"
+            },
+            "criteria": {
+              "en": "Hinge p95≤.9A, >30° count nonincrease; q p05≥A−.02; zero novel facing/self/cross/context IDs; parametric departure p95≤.5mm/max≤2mm; native exact/world & stock gates.",
+              "zh": "折角p95≤.9A、>30°不增；q p05≥A−.02；无新增朝向/自碰/跨壳/上下文ID；参数差p95≤.5mm及max≤2mm；原生精确实物门。"
+            },
+            "conclusion": {
+              "en": "Hinge10.499→10.486° (only .133%), 476→477 >30°, actual departure max12.337mm and new context452/457. B4/7; same P/stock not same surface.",
+              "zh": "折角10.499→10.486°（仅.133%）、>30° 476→477；实际参数面最大差12.337mm，新上下文452/457。B4/7；同P/实物不等于同表面。"
+            },
+            "evidence": "researches/Q9/e40/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e41",
+          "title": {
+            "en": "Exact native sparse morph storage",
+            "zh": "精确原生稀疏形态存储"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Both role sources6/6, exact native/pixel and smaller selected payload.",
+            "zh": "两角色源6/6，原生/像素精确，选定载荷缩小。"
+          },
+          "link": "researches/Q9/e41/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can exact sparse storage reproduce authored native morphs and reduce file size without changing actual outputs?",
+              "zh": "精确稀疏存储能否保留实际作者形态与输出并缩小文件？"
+            },
+            "comparison": {
+              "en": "Actual Pilot R212 and Willow R49 A original dense vs B repack dedicated eligible Float32 VEC3 targets, retains raw signed-zero bits and original all target IDs. 6+17 actual held states.",
+              "zh": "真实Pilot R212/Willow R49 A密集原始对B专用合格Float32 VEC3重包，保留IEEE有符号零及全部目标ID；6+17真实留出。"
+            },
+            "criteria": {
+              "en": "All original accessor raw bits/P/I/N, nonmorph view/rig/clip and target IDs exact, actual stock source/B RGBA and normal exact; selected payload ≥50% shrink and each whole file smaller.",
+              "zh": "全部原生accessor原位/P/I/N，与非形态视图/骨骼/片段及目标ID精确；实际实物RGBA/法线精确；选定载荷≥50%缩小且各全文件更小。"
+            },
+            "conclusion": {
+              "en": "Both6/6, selected bytes−92.71%/−83.78%, entire−.863%/−5.76%; 56/94 target arrays and92 actual ordinary/normal RGBA exact. Dense decoded memory unchanged; no GPU claim/default.",
+              "zh": "均6/6；选定载荷−92.71%/−83.78%，全文件−.863%/−5.76%；56/94目标数组及92实际普通/法线RGBA精确。解码密集内存不变；无GPU或默认。"
+            },
+            "evidence": "researches/Q9/e41/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e42",
+          "title": {
+            "en": "Actual paired native skin ownership",
+            "zh": "实际原生配对蒙皮归属"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Nominal paired gap improves strongly; new orientation/contact IDs reject4/6.",
+            "zh": "名义配对间隙显著改善；新增朝向/接触ID 4/6拒绝。"
+          },
+          "link": "researches/Q9/e42/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does copying explicitly known exterior weight ownership restore intended thickness without new physical defects?",
+              "zh": "复制明确已知外层权重归属能否恢复厚度而不产生新物理缺陷？"
+            },
+            "comparison": {
+              "en": "Two actual closed Willow mantle shells each4748T. Original A vs B exact exterior→paired inner J/W only2,652 assigned rows, same original geometry/rig; seven actual held+rest.",
+              "zh": "两真实闭合Willow斗篷壳各4748面；原A对B外层至配对内层J/W仅2652行；同原生几何/骨骼；7真实留出+静止。"
+            },
+            "criteria": {
+              "en": "Each thickness P95≤.5A and≤.25mm/min≥.9mm, exact protected exterior, zero new negative-facing/source strict IDs or degenerates, actual stock/normal parity gates.",
+              "zh": "各厚度误差P95≤.5A且≤.25mm，最小≥.9mm；外层保护精确、无新负向/严格源ID或退化；实物法线门。"
+            },
+            "conclusion": {
+              "en": "P95 .920→.0156/.612→.0143mm, inner up to30.726mm moves. New27 negative-facing,226 self/3069 context/1 between-shell; B4/6. Exterior exact not hidden clearance.",
+              "zh": "P95 .920→.0156/.612→.0143mm；内面最大位移30.726mm。新增27负向、226自碰/3069上下文/1跨壳；B4/6。外层精确不等于隐藏间隙。"
+            },
+            "evidence": "researches/Q9/e42/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e43",
+          "title": {
+            "en": "Native hand skeletal anchor geodesic binding",
+            "zh": "原生手部骨骼锚点测地蒙皮"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "W L1 improves but new source-relative contacts and meaningful-effect gate fail.",
+            "zh": "W L1改善但新增碰撞与有效改善门失败。"
+          },
+          "link": "researches/Q9/e43/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does mesh-edge distance improve actual same-owner hand binding relative to Euclidean distance?",
+              "zh": "网格边距离是否比欧氏距离改善真实手部同归属绑定？"
+            },
+            "comparison": {
+              "en": "Actual Pilot right glove17 geometric seed domains, same four-slot weights and fixed132 cuff rows; A Euclidean vs B shortest mesh-edge, original authored W/12 native source phases evaluator-only.",
+              "zh": "真实Pilot右手套17几何种子区域，同四权重、固定132袖口行；A欧氏/B最短网格边，原作者W及12真实原生阶段仅评估。"
+            },
+            "criteria": {
+              "en": "Absolute original custody, normalized≤4, RMS≤2mm/max≤10mm, zero new strict IDs, stock CPU parity≤.05mm. B L1≤.90A, RMS≤.90A and≥.20mm improvement, each pose≤A+.20mm.",
+              "zh": "绝对原始保护、归一≤4，RMS≤2mm及max≤10mm，无新严格ID，实物CPU≤.05mm；B L1≤.90A、RMS≤.90A且改善≥.20mm、各姿态≤A+.20mm。"
+            },
+            "conclusion": {
+              "en": "L1 .269→.226, pose RMS .4997→.4335mm improvement only .0662mm; novel pairs114→130, B49 new self in one wrist phase. Both4/5 absolute, B2/3 relative.",
+              "zh": "L1 .269→.226，姿态RMS .4997→.4335mm仅改善.0662mm；新对114→130，B单腕阶段49新增自碰。均绝对4/5，B相对2/3。"
+            },
+            "evidence": "researches/Q9/e43/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6457,6 +6585,38 @@
               "zh": "六源合格；A/B各6/6、B比较6/6非劣；均1.8963/1.9022°对静态6.4955°、光.002915/.002937对静态.016306；162/180合格、Mobile Toe_Slim静态略好。同P，非标准渲染/艺术推广。"
             },
             "evidence": "researches/Q10/e11/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e12",
+          "title": {
+            "en": "Native spatial skin-weight tangent derivative",
+            "zh": "原生空间蒙皮权重切向导数"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Gradient derivative improves relative error, absolute B3/5 reject.",
+            "zh": "梯度导数相对误差改善，绝对B3/5拒绝。"
+          },
+          "link": "researches/Q10/e12/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does including spatial weight gradients better predict actual native triangle tangent/normal than constant-local LBS?",
+              "zh": "加入空间权重梯度能否优于常权LBS预测实际原生三角切向/法线？"
+            },
+            "comparison": {
+              "en": "Real Siroino CC0 PC/Mobile separately authored knee/elbow, A blended local constant vs B analytic gradient, same frozen native rest P/I/J/W/rig and four actual held times per joint/body. Actual planar posed secants evaluator only.",
+              "zh": "真实Siroino CC0独立PC/Mobile膝肘，A常权混合/B解析梯度；同冻结原生P/I/J/W/骨骼，每关节/体型四真实留出；实际姿态平面割线仅评估。"
+            },
+            "criteria": {
+              "en": "Worst per-case normal RMS≤10°/p95≤20°, tangent RMS≤.20/p95≤20°, zero reversed/invalid facets, actual native input/custody. Relative normal ≥25%, tangent ≥20% improvement where meaningful; all absolute.",
+              "zh": "最坏各例法线RMS≤10°及p95≤20°，切向RMS≤.20及p95≤20°，零反向/无效，实际原生保护；有效时相对法线≥25%、切向≥20%改善，绝对全过。"
+            },
+            "conclusion": {
+              "en": "Mean normal9.294→3.819°, tangent .1993→.0451, reversals12→5. Worst B15.684° and5 reversed fail. A2/5 B3/5. Continuous derivative ≠ actual planar secant/native authored shading.",
+              "zh": "平均法线9.294→3.819°，切向 .1993→.0451，反向12→5。B最坏15.684°及5反向失败；A2/5 B3/5。连续导数非实际平面割线/作者着色。"
+            },
+            "evidence": "researches/Q10/e12/experiment.ipynb"
           }
         }
       ]
@@ -9497,6 +9657,162 @@
       "caption": {
         "en": "Geometric shortcuts improve but actual moving donor support fails; no prediction.",
         "zh": "几何捷径改善但实际运动供体不足；无预测。"
+      }
+    },
+    {
+      "id": "q9-native-pose-diagonals-compact",
+      "qid": "Q9/e40",
+      "title": {
+        "en": "Actual native paired-wall diagonals",
+        "zh": "实际原生配对墙面对角线"
+      },
+      "caption": {
+        "en": "Same vertices, stock near identical; actual physical surface rejection.",
+        "zh": "同顶点、实物近一致；实际物理表面拒绝。"
+      }
+    },
+    {
+      "id": "q9-native-pose-diagonals-metrics",
+      "qid": "Q9/e40",
+      "title": {
+        "en": "Actual held diagonal/contact metrics",
+        "zh": "实际留出对角与接触指标"
+      },
+      "caption": {
+        "en": "Hinge gain .133%; new stable context cases.",
+        "zh": "折角改善.133%；新增稳定上下文接触。"
+      }
+    },
+    {
+      "id": "q9-native-pose-diagonal-departure",
+      "qid": "Q9/e40",
+      "title": {
+        "en": "Actual local diagonal shape departure",
+        "zh": "实际局部对角形体差异"
+      },
+      "caption": {
+        "en": "Same four corners, actual 12.337mm parametric surface difference.",
+        "zh": "同四角，实际参数面形体差12.337mm。"
+      }
+    },
+    {
+      "id": "q9-native-sparse-morph-stock",
+      "qid": "Q9/e41",
+      "title": {
+        "en": "Actual exact sparse native morphology",
+        "zh": "实际精确稀疏原生形态"
+      },
+      "caption": {
+        "en": "Actual source/B ordinary and normal pixels exact, smaller file only.",
+        "zh": "实际源/B普通与法线像素精确，仅文件缩小。"
+      }
+    },
+    {
+      "id": "q9-native-paired-owner-compact",
+      "qid": "Q9/e42",
+      "title": {
+        "en": "Actual paired native skin-owner comparison",
+        "zh": "实际原生配对皮肤归属对比"
+      },
+      "caption": {
+        "en": "Exterior exact, local inner movement hidden.",
+        "zh": "外层精确，隐蔽内层位移。"
+      }
+    },
+    {
+      "id": "q9-native-paired-owner-gap",
+      "qid": "Q9/e42",
+      "title": {
+        "en": "Actual native gap and displacement",
+        "zh": "实际原生间隙及位移"
+      },
+      "caption": {
+        "en": "Nominal gap improves; large actual inner displacement.",
+        "zh": "名义间隙改善；实际内层位移较大。"
+      }
+    },
+    {
+      "id": "q9-native-paired-owner-contacts",
+      "qid": "Q9/e42",
+      "title": {
+        "en": "Actual native new contact identities",
+        "zh": "实际新增原生接触身份"
+      },
+      "caption": {
+        "en": "Lower self count hides new self and context identities.",
+        "zh": "自碰总数下降仍有新增自碰及上下文对。"
+      }
+    },
+    {
+      "id": "q9-native-paired-owner-witness",
+      "qid": "Q9/e42",
+      "title": {
+        "en": "Actual native paired-gap witness",
+        "zh": "实际原生配对间隙见证"
+      },
+      "caption": {
+        "en": "Actual greet32.174→1.613mm, outer unchanged.",
+        "zh": "实际greet32.174→1.613mm，外层未变。"
+      }
+    },
+    {
+      "id": "q9-native-hand-autobind-stock",
+      "qid": "Q9/e43",
+      "title": {
+        "en": "Actual native glove weight comparison",
+        "zh": "实际原生手套蒙皮对比"
+      },
+      "caption": {
+        "en": "Actual original/A/B same geometry and native pose.",
+        "zh": "实际原/A/B同原生几何与姿态。"
+      }
+    },
+    {
+      "id": "q9-native-hand-contact-witness",
+      "qid": "Q9/e43",
+      "title": {
+        "en": "Actual native wrist-contact regression",
+        "zh": "实际原生腕部接触退化"
+      },
+      "caption": {
+        "en": "New B palm/wrist proper crossing source witnesses.",
+        "zh": "B新增掌/腕严格碰撞源见证。"
+      }
+    },
+    {
+      "id": "q10-native-tangent-qualification",
+      "qid": "Q10/e12",
+      "title": {
+        "en": "Actual native skin-weight gradients",
+        "zh": "实际原生蒙皮权重梯度"
+      },
+      "caption": {
+        "en": "Real authored PC/Mobile knee and elbow qualified facets.",
+        "zh": "真实作者PC/Mobile膝肘合格面。"
+      }
+    },
+    {
+      "id": "q10-native-tangent-held-errors",
+      "qid": "Q10/e12",
+      "title": {
+        "en": "Actual held tangent and normal errors",
+        "zh": "实际留出切向及法线误差"
+      },
+      "caption": {
+        "en": "Derivative improves relative errors, absolute gate fails.",
+        "zh": "导数相对误差改善，绝对门失败。"
+      }
+    },
+    {
+      "id": "q10-native-tangent-orientation-witness",
+      "qid": "Q10/e12",
+      "title": {
+        "en": "Actual source orientation residual witness",
+        "zh": "实际源定向残差见证"
+      },
+      "caption": {
+        "en": "Red actual reversed predictor on compressed source facets.",
+        "zh": "真实压缩源面红色预测反向残差。"
       }
     }
   ],

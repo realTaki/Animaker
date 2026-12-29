@@ -1,0 +1,252 @@
+{
+  "scope": "actual native known rig, same original mesh, automatic seed weight field only",
+  "protocol_sha256": "d82c5691faa9416b9ef41c8d58684476d9f490f3ffe94407a2c8e544d1fa5fdf",
+  "candidate_sha256": {
+    "A": "d2266d0dad29af2d47229976e9330c3ae6950b9ea1ed7e533e05947d62375018",
+    "B": "419d3aa1037c8d3693eb33ecffa4bc42032668b1faaa9b1ea734c86d36db3a0e"
+  },
+  "original_source_SHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+  "actual_weight_L1": {
+    "A": 0.2693847341415599,
+    "B": 0.22602479678979726
+  },
+  "arms": {
+    "A": {
+      "all_held_RMS_mm": 0.4996688792376154,
+      "max_all_actual_source_delta_mm": 6.9558893330739,
+      "gates_pre_native": {
+        "G1_source_geometry_and_fixed_cuff": true,
+        "G2_finite_normalized_4_slots": true,
+        "G3_source_held_pose_RMS_and_max": true,
+        "G4_no_novel_proper_source_pairs": false
+      },
+      "all_novel_source_pair_occurrences": 114,
+      "gates": {
+        "G1_source_geometry_and_fixed_cuff": true,
+        "G2_finite_normalized_4_slots": true,
+        "G3_source_held_pose_RMS_and_max": true,
+        "G4_no_novel_proper_source_pairs": false,
+        "G5_actual_stock_all13_live": true
+      },
+      "passed": 4,
+      "total": 5,
+      "novel_pair_occurrences_by_owner": {
+        "hand_self": 1,
+        "TorsoContext": 75,
+        "CoatContext": 38
+      },
+      "all_stock_live_read_rows": 62088,
+      "actual_max_own_stock_CPU_mm": 0.00014135119296867994,
+      "max_state_normal_difference_p95_deg": 15.90089816449205,
+      "max_state_edge_relative_length_diff_p95": 0.15010778694422622
+    },
+    "B": {
+      "all_held_RMS_mm": 0.4334577512564,
+      "max_all_actual_source_delta_mm": 6.098159150013283,
+      "gates_pre_native": {
+        "G1_source_geometry_and_fixed_cuff": true,
+        "G2_finite_normalized_4_slots": true,
+        "G3_source_held_pose_RMS_and_max": true,
+        "G4_no_novel_proper_source_pairs": false
+      },
+      "all_novel_source_pair_occurrences": 130,
+      "gates": {
+        "G1_source_geometry_and_fixed_cuff": true,
+        "G2_finite_normalized_4_slots": true,
+        "G3_source_held_pose_RMS_and_max": true,
+        "G4_no_novel_proper_source_pairs": false,
+        "G5_actual_stock_all13_live": true
+      },
+      "passed": 4,
+      "total": 5,
+      "novel_pair_occurrences_by_owner": {
+        "hand_self": 51,
+        "TorsoContext": 66,
+        "CoatContext": 13
+      },
+      "all_stock_live_read_rows": 62088,
+      "actual_max_own_stock_CPU_mm": 0.0001396076581351607,
+      "max_state_normal_difference_p95_deg": 11.851996071995416,
+      "max_state_edge_relative_length_diff_p95": 0.1225802044200168
+    }
+  },
+  "comparison": {
+    "C1_W_L1_mean_B_at_most_.90_A": true,
+    "C2_pooled_held_RMS_B_at_most_.90_A_and_gain_.20mm": false,
+    "C3_each_actual_phase_RMS_B_at_most_A_plus_.20mm": true
+  },
+  "timing_s": {
+    "source_baseline": 36.220204958925024,
+    "A_B_build": [
+      0.3002159330062568,
+      0.24438541196286678
+    ],
+    "actual_held_CPU_contact": 155.42344610893633
+  },
+  "original_inherited": [
+    {
+      "name": "rest",
+      "clip": null,
+      "time_s": 0.0,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 35,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Idle_Glove@0.17",
+      "clip": "Idle_Glove",
+      "time_s": 0.6119999837875366,
+      "phase": 0.17,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 536
+    },
+    {
+      "name": "Idle_Glove@0.46",
+      "clip": "Idle_Glove",
+      "time_s": 1.6559999561309815,
+      "phase": 0.46,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Idle_Glove@0.79",
+      "clip": "Idle_Glove",
+      "time_s": 2.843999924659729,
+      "phase": 0.79,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Stroll_Loop@0.17",
+      "clip": "Stroll_Loop",
+      "time_s": 0.21080000162124635,
+      "phase": 0.17,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Stroll_Loop@0.46",
+      "clip": "Stroll_Loop",
+      "time_s": 0.5704000043869019,
+      "phase": 0.46,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Stroll_Loop@0.79",
+      "clip": "Stroll_Loop",
+      "time_s": 0.9796000075340271,
+      "phase": 0.79,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Run_Loop@0.17",
+      "clip": "Run_Loop",
+      "time_s": 0.10709999918937683,
+      "phase": 0.17,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Run_Loop@0.46",
+      "clip": "Run_Loop",
+      "time_s": 0.2897999978065491,
+      "phase": 0.46,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Run_Loop@0.79",
+      "clip": "Run_Loop",
+      "time_s": 0.4976999962329865,
+      "phase": 0.79,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Jump_Start@0.17",
+      "clip": "Jump_Start",
+      "time_s": 0.22666661262512208,
+      "phase": 0.17,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Jump_Start@0.46",
+      "clip": "Jump_Start",
+      "time_s": 0.6133331871032716,
+      "phase": 0.46,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    },
+    {
+      "name": "Jump_Start@0.79",
+      "clip": "Jump_Start",
+      "time_s": 1.0533330821990967,
+      "phase": 0.79,
+      "source_true_native_duplicate_pose_mm_max": 0.0,
+      "hand_self_pairs": 2,
+      "hand_vs_actual_other_Torso_pairs": 201,
+      "hand_vs_actual_Coat_pairs": 0
+    }
+  ],
+  "comparison_passed": 2,
+  "comparison_total": 3,
+  "actual_gain_L1_percent": 16.09591482232148,
+  "actual_gain_RMS_mm": 0.06621112798121537,
+  "actual_gain_RMS_percent": 13.251000959323095,
+  "all12_actual_states_improve": true,
+  "stock_original_max_CPU_mm": 0.00013998260166920995,
+  "verdict": "strict reject \u2014 both4/5 absolute, B2/3 comparative; genuine limited surface-metric improvement, not adoption",
+  "actual_new_self_pair_anatomical_classification": [
+    {
+      "state": "rest",
+      "arm": "B",
+      "actual_new_proper_self_pairs": 2,
+      "geometry_nearest_owner_label_diagnostic": {
+        "index|middle": 2
+      }
+    },
+    {
+      "state": "Idle_Glove@0.17",
+      "arm": "A",
+      "actual_new_proper_self_pairs": 1,
+      "geometry_nearest_owner_label_diagnostic": {
+        "palm|palm": 1
+      }
+    },
+    {
+      "state": "Idle_Glove@0.17",
+      "arm": "B",
+      "actual_new_proper_self_pairs": 49,
+      "geometry_nearest_owner_label_diagnostic": {
+        "palm|palm": 39,
+        "forearm|palm": 10
+      }
+    }
+  ]
+}

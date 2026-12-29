@@ -1,0 +1,122 @@
+{
+  "scope": "exact sparse native glTF morph representation, two original user roles only",
+  "protocol_sha256": "d581ad209ec39c05330ac59baaec06a432550ec84bfc2330a9a9a4bbc541a53d",
+  "source_originals_immutable": true,
+  "roles": {
+    "Pilot": {
+      "gates": {
+        "G1_schema_and_custody": true,
+        "G2_all_original_target_bits": true,
+        "G3_actual_CPU_P_I_N_parity": true,
+        "G4_actual_stock_native_target_pose": true,
+        "G5_actual_paired_pixel_fidelity": true,
+        "G6_actual_compact_storage": true
+      },
+      "passed": 6,
+      "total": 6,
+      "source_sha256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+      "candidate_sha256": "4647cc3a7ee66c521fdcc34cd26b9293563d8f84e4adc7e22b5d718f8fc781d8",
+      "eligible_morph_attrs": 2,
+      "actual_allzero_attrs": 0,
+      "selected_payload_bytes": [
+        214896,
+        15656
+      ],
+      "selected_saving_percent": 92.71461544188817,
+      "full_file_bytes": [
+        23118640,
+        22919172
+      ],
+      "full_file_saving_percent": 0.8628016180882603,
+      "all_original_accessor_raw_bit_exact": 2577,
+      "all_original_morph_raw_bit_exact": 56,
+      "all_other_source_view_raw_exact": 2579,
+      "source_images_exact": 4,
+      "native_state_count": 6,
+      "cpu_actual_all_native_posed_rows": 1075020,
+      "CPU_max_P_mm": 0.0,
+      "CPU_max_N_abs_error": 0.0,
+      "stock_actual_native_read_rows_per_arm": 78288,
+      "stock_max_A_B_P_mm": 0,
+      "stock_max_own_CPU_P_mm": 7.73190009016761e-05,
+      "actual_pixel_pairs": 24,
+      "actual_pairs_with_different_pixels": 0,
+      "stock_decoded_typed_morph_bytes": [
+        452640,
+        452640
+      ],
+      "repack_s": 0.3102516019716859,
+      "CPU_evaluate_s": 1.4557075609918684,
+      "stock_single_sequential_parse_ms": [
+        166.89999997615814,
+        119.29999995231628
+      ],
+      "stock_actual_stage_ms": [
+        5959.700000047684,
+        5791.899999976158
+      ]
+    },
+    "Willow": {
+      "gates": {
+        "G1_schema_and_custody": true,
+        "G2_all_original_target_bits": true,
+        "G3_actual_CPU_P_I_N_parity": true,
+        "G4_actual_stock_native_target_pose": true,
+        "G5_actual_paired_pixel_fidelity": true,
+        "G6_actual_compact_storage": true
+      },
+      "passed": 6,
+      "total": 6,
+      "source_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+      "candidate_sha256": "1ee966e809b952a27014d7793c7d44ed9352bf39dbc8a69de116acc7108c6a4a",
+      "eligible_morph_attrs": 14,
+      "actual_allzero_attrs": 4,
+      "selected_payload_bytes": [
+        1203024,
+        195072
+      ],
+      "selected_saving_percent": 83.78486214738858,
+      "full_file_bytes": [
+        17491472,
+        16484016
+      ],
+      "full_file_saving_percent": 5.7596982117914415,
+      "all_original_accessor_raw_bit_exact": 3601,
+      "all_original_morph_raw_bit_exact": 94,
+      "all_other_source_view_raw_exact": 3587,
+      "source_images_exact": 0,
+      "native_state_count": 17,
+      "cpu_actual_all_native_posed_rows": 3111646,
+      "CPU_max_P_mm": 0.0,
+      "CPU_max_N_abs_error": 0.0,
+      "stock_actual_native_read_rows_per_arm": 317424,
+      "stock_max_A_B_P_mm": 0,
+      "stock_max_own_CPU_P_mm": 9.130009202022096e-05,
+      "actual_pixel_pairs": 68,
+      "actual_pairs_with_different_pixels": 0,
+      "stock_decoded_typed_morph_bytes": [
+        1457184,
+        1457184
+      ],
+      "repack_s": 0.373760501970537,
+      "CPU_evaluate_s": 6.7802904261043295,
+      "stock_single_sequential_parse_ms": [
+        129.60000002384186,
+        119.60000002384186
+      ],
+      "stock_actual_stage_ms": [
+        13926.200000047684,
+        21593.199999928474
+      ]
+    }
+  },
+  "limitations": [
+    "No new morph shape, art or collision acceptance.",
+    "Pilot direct existing named controls, not a native facial animation; Willow original native expression clip midpoint and peak.",
+    "No approximate sparsification: all raw bits, even signed zeros if present, are preserved. Actual source contains no signed-zero components.",
+    "Ordinary renderer densifies morph attributes; measured typed array allocation unchanged, no GPU memory or speed improvement claim.",
+    "Unsupported schemas fail closed; prior actual r179 sparse capability does not establish arbitrary glTF reader support.",
+    "Timing sequential in one browser; descriptive, no causal speed gate."
+  ],
+  "verdict": "6/6 per source PASS in exact native representation scope"
+}

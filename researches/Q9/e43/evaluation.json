@@ -1,0 +1,961 @@
+{
+  "scope": "actual original author W and real source native poses evaluator only; proper contact selected hand/self and all actual unchanged Torso+Coat bbox-conservative; exclude unrelated props/body owners; source original inherited retained, not collision-free",
+  "original_weights_evaluator_only": {
+    "A": {
+      "L1_mean_all_physical_rows": 0.2693847341415599,
+      "L1_p95": 1.0980840063555815,
+      "L1_max": 1.9014872162072507,
+      "mean_by_geom_owner": {
+        "index_01_r": 0.30064565531549997,
+        "index_02_r": 0.1380633862085574,
+        "index_03_r": 0.05533769908346314,
+        "middle_01_r": 0.4388776791363603,
+        "middle_02_r": 0.2081909837336662,
+        "middle_03_r": 0.05728622650756755,
+        "ring_01_r": 0.41753088133323996,
+        "ring_02_r": 0.17381038765846757,
+        "ring_03_r": 0.05139074567320206,
+        "pinky_01_r": 0.28293817470522026,
+        "pinky_02_r": 0.12087851834718437,
+        "pinky_03_r": 0.04551427667184776,
+        "thumb_01_r": 0.8668079620923282,
+        "thumb_02_r": 0.1489111994302189,
+        "thumb_03_r": 0.053520020888226896,
+        "hand_r": 0.4294889242951104,
+        "lowerarm_r": 0.06479990846556034
+      },
+      "max_nonnegative_slot_sum_error": 4.470348358154297e-08,
+      "has_negative_weight": false,
+      "max_positive_slots": 4
+    },
+    "B": {
+      "L1_mean_all_physical_rows": 0.22602479678979726,
+      "L1_p95": 1.0561537062535977,
+      "L1_max": 1.9137854791188378,
+      "mean_by_geom_owner": {
+        "index_01_r": 0.22076106532963544,
+        "index_02_r": 0.07799573408135041,
+        "index_03_r": 0.03321250483832906,
+        "middle_01_r": 0.29528416154421866,
+        "middle_02_r": 0.09170063454894882,
+        "middle_03_r": 0.02687557331691926,
+        "ring_01_r": 0.29512234257234204,
+        "ring_02_r": 0.09630912797175453,
+        "ring_03_r": 0.028279341206866662,
+        "pinky_01_r": 0.2545692179454901,
+        "pinky_02_r": 0.10529194526335077,
+        "pinky_03_r": 0.03553388886547802,
+        "thumb_01_r": 0.8615932110328071,
+        "thumb_02_r": 0.13384795668358362,
+        "thumb_03_r": 0.04128100170810086,
+        "hand_r": 0.39308174436553406,
+        "lowerarm_r": 0.056788669715093
+      },
+      "max_nonnegative_slot_sum_error": 4.284083843231201e-08,
+      "has_negative_weight": false,
+      "max_positive_slots": 4
+    }
+  },
+  "rows": [
+    {
+      "name": "rest",
+      "clip": null,
+      "time_s": 0.0,
+      "original_source_pair_counts": {
+        "hand_self": 35,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.9462735684242316,
+          "p95_mm": 2.1794505969673437,
+          "max_mm": 6.9558893330739,
+          "face_normal_difference_p95_deg": 15.90089816449205,
+          "edge_relative_length_difference_p95": 0.15010778694422622,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 33,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.7743236329343188,
+          "p95_mm": 1.9326600929636286,
+          "max_mm": 6.098159150013283,
+          "face_normal_difference_p95_deg": 11.203745985303428,
+          "edge_relative_length_difference_p95": 0.1225802044200168,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 10,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 2,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 27,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Idle_Glove@0.17",
+      "clip": "Idle_Glove",
+      "time_s": 0.6119999837875366,
+      "phase": 0.17,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 536
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 1.0049075304284423,
+          "p95_mm": 2.047795691403766,
+          "max_mm": 6.409346443148146,
+          "face_normal_difference_p95_deg": 14.175363232779127,
+          "edge_relative_length_difference_p95": 0.13489355748914067,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 3,
+            "TorsoContext": 201,
+            "CoatContext": 534
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 1,
+            "TorsoContext": 13,
+            "CoatContext": 38
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 13,
+            "CoatContext": 40
+          }
+        },
+        "B": {
+          "RMS_mm": 0.8763112919979745,
+          "p95_mm": 1.9062675810874403,
+          "max_mm": 5.896635654714071,
+          "face_normal_difference_p95_deg": 11.851996071995416,
+          "edge_relative_length_difference_p95": 0.12150857541974851,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 51,
+            "TorsoContext": 201,
+            "CoatContext": 534
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 49,
+            "TorsoContext": 11,
+            "CoatContext": 13
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 11,
+            "CoatContext": 15
+          }
+        }
+      }
+    },
+    {
+      "name": "Idle_Glove@0.46",
+      "clip": "Idle_Glove",
+      "time_s": 1.6559999561309815,
+      "phase": 0.46,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.24825736896458614,
+          "p95_mm": 0.43942988890107704,
+          "max_mm": 1.6962033084898847,
+          "face_normal_difference_p95_deg": 1.782610625383389,
+          "edge_relative_length_difference_p95": 0.025284608779172844,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 3,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 3,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.21026766404481068,
+          "p95_mm": 0.385373558912828,
+          "max_mm": 1.5746258787303673,
+          "face_normal_difference_p95_deg": 1.7428085982466588,
+          "edge_relative_length_difference_p95": 0.02334150730557077,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Idle_Glove@0.79",
+      "clip": "Idle_Glove",
+      "time_s": 2.843999924659729,
+      "phase": 0.79,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.21100677018562244,
+          "p95_mm": 0.4069173515413781,
+          "max_mm": 1.488769749790372,
+          "face_normal_difference_p95_deg": 1.878136343117284,
+          "edge_relative_length_difference_p95": 0.022506899289689086,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.1822896648207169,
+          "p95_mm": 0.37257808259249275,
+          "max_mm": 1.206676695186834,
+          "face_normal_difference_p95_deg": 1.721227875405636,
+          "edge_relative_length_difference_p95": 0.022440000575668934,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Stroll_Loop@0.17",
+      "clip": "Stroll_Loop",
+      "time_s": 0.21080000162124635,
+      "phase": 0.17,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.05237495888056618,
+          "p95_mm": 0.08568680299498654,
+          "max_mm": 0.38971046552930355,
+          "face_normal_difference_p95_deg": 0.3444021755427988,
+          "edge_relative_length_difference_p95": 0.004460297487523,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.04578299916369891,
+          "p95_mm": 0.0723967605961868,
+          "max_mm": 0.3461226934883509,
+          "face_normal_difference_p95_deg": 0.30624535988227497,
+          "edge_relative_length_difference_p95": 0.0042959577334950785,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Stroll_Loop@0.46",
+      "clip": "Stroll_Loop",
+      "time_s": 0.5704000043869019,
+      "phase": 0.46,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.23487391227645446,
+          "p95_mm": 0.5651417745764905,
+          "max_mm": 1.735648293084722,
+          "face_normal_difference_p95_deg": 3.493727372847653,
+          "edge_relative_length_difference_p95": 0.04190962361136418,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 4,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.20263445811684505,
+          "p95_mm": 0.4826922239126927,
+          "max_mm": 1.5962588015159767,
+          "face_normal_difference_p95_deg": 2.8241206437611126,
+          "edge_relative_length_difference_p95": 0.035566306693254474,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 4,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Stroll_Loop@0.79",
+      "clip": "Stroll_Loop",
+      "time_s": 0.9796000075340271,
+      "phase": 0.79,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.165296863771177,
+          "p95_mm": 0.3160599318791427,
+          "max_mm": 1.032485650346017,
+          "face_normal_difference_p95_deg": 1.5312095268774866,
+          "edge_relative_length_difference_p95": 0.022702191080589622,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 4,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.14052033007466924,
+          "p95_mm": 0.3133162957219105,
+          "max_mm": 1.0065516597035893,
+          "face_normal_difference_p95_deg": 1.413363121189577,
+          "edge_relative_length_difference_p95": 0.02102192148837272,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 4,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 2,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Run_Loop@0.17",
+      "clip": "Run_Loop",
+      "time_s": 0.10709999918937683,
+      "phase": 0.17,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5837889844424085,
+          "p95_mm": 1.4186308985873755,
+          "max_mm": 3.2792963152097925,
+          "face_normal_difference_p95_deg": 7.294062028709122,
+          "edge_relative_length_difference_p95": 0.09988053428885896,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 6,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 6,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.4985696077340066,
+          "p95_mm": 1.2714812356364327,
+          "max_mm": 3.016145171360145,
+          "face_normal_difference_p95_deg": 6.337547946009183,
+          "edge_relative_length_difference_p95": 0.09012831663001271,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 5,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 5,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Run_Loop@0.46",
+      "clip": "Run_Loop",
+      "time_s": 0.2897999978065491,
+      "phase": 0.46,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.6441448131328209,
+          "p95_mm": 1.503741660075793,
+          "max_mm": 5.007045915508874,
+          "face_normal_difference_p95_deg": 9.76151518391077,
+          "edge_relative_length_difference_p95": 0.1183651540528309,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 5,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 5,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.5524758500682624,
+          "p95_mm": 1.2326622159267537,
+          "max_mm": 4.605693922284453,
+          "face_normal_difference_p95_deg": 8.055346354322271,
+          "edge_relative_length_difference_p95": 0.09851629442638225,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 4,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 4,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Run_Loop@0.79",
+      "clip": "Run_Loop",
+      "time_s": 0.4976999962329865,
+      "phase": 0.79,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.4551411603089428,
+          "p95_mm": 1.009705915710066,
+          "max_mm": 3.807969775122185,
+          "face_normal_difference_p95_deg": 7.532680772863095,
+          "edge_relative_length_difference_p95": 0.08641948647174805,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.39034882874132054,
+          "p95_mm": 0.8005721200721172,
+          "max_mm": 3.5024902920292242,
+          "face_normal_difference_p95_deg": 6.143983205977647,
+          "edge_relative_length_difference_p95": 0.06805573081927485,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 201,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 1,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Jump_Start@0.17",
+      "clip": "Jump_Start",
+      "time_s": 0.22666661262512208,
+      "phase": 0.17,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5269036784120387,
+          "p95_mm": 0.8533574295014352,
+          "max_mm": 3.8841210595212865,
+          "face_normal_difference_p95_deg": 3.227334497834412,
+          "edge_relative_length_difference_p95": 0.049261348224850655,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 10,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 8,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.45997607893826614,
+          "p95_mm": 0.7153206760974811,
+          "max_mm": 3.4528872141902234,
+          "face_normal_difference_p95_deg": 2.8699800212547837,
+          "edge_relative_length_difference_p95": 0.04550349880452731,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 10,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 8,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Jump_Start@0.46",
+      "clip": "Jump_Start",
+      "time_s": 0.6133331871032716,
+      "phase": 0.46,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5327976292384453,
+          "p95_mm": 0.8759497515003734,
+          "max_mm": 3.8951554301457123,
+          "face_normal_difference_p95_deg": 3.9470936640549494,
+          "edge_relative_length_difference_p95": 0.05828460857171108,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 205,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 12,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 8,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.4683554944088296,
+          "p95_mm": 0.7587324812697771,
+          "max_mm": 3.5392376202503377,
+          "face_normal_difference_p95_deg": 3.5908810689850648,
+          "edge_relative_length_difference_p95": 0.0543707798642298,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 10,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 8,
+            "CoatContext": 0
+          }
+        }
+      }
+    },
+    {
+      "name": "Jump_Start@0.79",
+      "clip": "Jump_Start",
+      "time_s": 1.0533330821990967,
+      "phase": 0.79,
+      "original_source_pair_counts": {
+        "hand_self": 2,
+        "TorsoContext": 201,
+        "CoatContext": 0
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.520014235254682,
+          "p95_mm": 0.8624628355919837,
+          "max_mm": 3.7979158518194147,
+          "face_normal_difference_p95_deg": 3.9141490623178483,
+          "edge_relative_length_difference_p95": 0.0569370990139334,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 205,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 12,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 8,
+            "CoatContext": 0
+          }
+        },
+        "B": {
+          "RMS_mm": 0.4574417052136756,
+          "p95_mm": 0.746464970819005,
+          "max_mm": 3.4571540329838513,
+          "face_normal_difference_p95_deg": 3.5607312845827996,
+          "edge_relative_length_difference_p95": 0.053430438720909565,
+          "degenerate_source_or_candidate": 0,
+          "unmodified_Torso_max_mm": 0.0,
+          "original_Coat_max_mm": 0.0,
+          "actual_cuff_posed_max_mm": 0.0,
+          "physical_duplicate_max_mm": 0.0,
+          "raw_pair_counts": {
+            "hand_self": 2,
+            "TorsoContext": 203,
+            "CoatContext": 0
+          },
+          "novel_pair_counts_vs_source": {
+            "hand_self": 0,
+            "TorsoContext": 10,
+            "CoatContext": 0
+          },
+          "removed_original_pairs": {
+            "hand_self": 0,
+            "TorsoContext": 8,
+            "CoatContext": 0
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_s": 155.42344610893633,
+  "arms": {
+    "A": {
+      "all_held_RMS_mm": 0.4996688792376154,
+      "max_all_actual_source_delta_mm": 6.9558893330739,
+      "gates_pre_native": {
+        "G1_source_geometry_and_fixed_cuff": true,
+        "G2_finite_normalized_4_slots": true,
+        "G3_source_held_pose_RMS_and_max": true,
+        "G4_no_novel_proper_source_pairs": false
+      },
+      "all_novel_source_pair_occurrences": 114
+    },
+    "B": {
+      "all_held_RMS_mm": 0.4334577512564,
+      "max_all_actual_source_delta_mm": 6.098159150013283,
+      "gates_pre_native": {
+        "G1_source_geometry_and_fixed_cuff": true,
+        "G2_finite_normalized_4_slots": true,
+        "G3_source_held_pose_RMS_and_max": true,
+        "G4_no_novel_proper_source_pairs": false
+      },
+      "all_novel_source_pair_occurrences": 130
+    }
+  },
+  "comparison": {
+    "C1_W_L1_mean_B_at_most_.90_A": true,
+    "C2_pooled_held_RMS_B_at_most_.90_A_and_gain_.20mm": false,
+    "C3_each_actual_phase_RMS_B_at_most_A_plus_.20mm": true
+  }
+}
