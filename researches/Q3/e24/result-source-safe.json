@@ -1,0 +1,154 @@
+{
+  "experiment": "Q3/e24",
+  "status": "actual measurement qualification stop, no geometry comparison or held result",
+  "source": {
+    "name": "Miku39s (motherpecker)",
+    "creator_page": "https://hub.vroid.com/en/characters/6808218335561003361/models/8053247685101788409",
+    "native_sha": "82d72018ade9ba2dcb1628ff3c9d418648441422c5fe7e0b147b61f83d924997",
+    "source_license_scope": "Embedded VRM metadata explicitly permits modification and requires attribution. Separate franchise rights; private local source and derived assets/images not included.",
+    "actual_full_T": 41926,
+    "actual_member_T": 580,
+    "actual_member_V": 292,
+    "actual_member_Euler": 2,
+    "actual_native_member_strict_self": 0
+  },
+  "upstream": {
+    "url": "https://github.com/tonakaitaberu/hair-from-video",
+    "commit": "ee88a21d40c3ab304bf0fdc4224425c26cc5086f",
+    "source_license": "MIT-0 source",
+    "reviewed_manifest_sha": "cd5dd1d4cb6fc71017c19afdc3623178d386e48a829255904d8f4f1b9cead25b",
+    "scope": "Known camera CPU depth.flow/field and partial geo.sheet qualification only. No Windows GPU renderer, unknown-camera calibration, neural inference, original multi-layer material build, or full twin-tail."
+  },
+  "prereg_sha": "6432d4a58bc7c84875d039c509e55e1d9b85ad9573f6b90fbf512bb733e1e378",
+  "protocol_sha": "32d2c0a7b9f32b41083764da5c217417c61c8f4471a9d6ff0d53da7b8edfc7e3",
+  "actual_source_and_preheld_receipts": {
+    "qualification-result-private.json": "6c5a9bc0ab21ccf54db741bc63c803e8bda6ea54e5fc1dc2a2d5b225168368ef",
+    "perspective-qualification-receipt.json": "2d7fc06e0526c22bc929d6e5664d83f902eb68ee91312744393016c11ceb3a34",
+    "isolated-qualification-receipt.json": "07885d27769f1423f483e577a0512539bde3bedd2fb64cd5e5cb9e5f4c00f519",
+    "guide-qualification-private.json": "28718f1f9c3dddd55e7c8877f3f1a6afc73da08dc0e5c603adefd7353a360478",
+    "training-capture-receipt-private.json": "ba23b32a873a62a2ec80eb6276e1ecd6738b2c79c059c616bf7c7685c833beab",
+    "pack-receipt-private.json": "b92e925fb9e81610a0f86a8f4352a8201957e22ccd123150630bf5377fd49eb0",
+    "depth-receipt-private.json": "8bc45d54fedfac0596f4ab784454bf89fd5aa547a53f2a0f5eff8d0534290c59",
+    "field-receipt-private.json": "3d7146a57d749b6f30279068d96db100a7f126a40485ad864e75a3b220448e09",
+    "sheet-fit-receipt-private.json": "438199bf5a4d86623a61171ed8aa8d609f2b57f0c9483d05bb216c383f4620d7",
+    "support-diagnostic-private.json": "6159966797c9895cdb1c6f9c157851d88932a07251e2c92d1eb4fa6411fc99de",
+    "acquisition-lock.sha256": "4b312d07025026084f258d59bff8e4be48469cea99bc01e80bda6962b152147a",
+    "observation-method-lock.sha256": "dbe5e618aac2323e0c940c4f5b7895b371f08508a0520294ea9318756dbdad39",
+    "depth-fork-repair.sha256": "6c8d742e517424c726c0ddbf0561f7e7cad4b970fb9dca150cfc3eae1dd44d98",
+    "candidate-method-lock.sha256": "d0852e4b9ff3ca42aedda236801dc4f46b18a3d1437435a282e7540701b8b084",
+    "fit-input-freeze.sha256": "446b9cec8abeebdfe5c12d0991d8765128ddae8226e4a1e87936ce9b5689bf80"
+  },
+  "full_context_qualification": {
+    "real_train_preview_views": 12,
+    "paired_continuous_visible_rails_qualified": false,
+    "near_profile_actual_visible_member_pixels": 197,
+    "scope": "Other native clumps obscure actual rail parts. Artist-isolated actual source member explicitly used by both proposed arms."
+  },
+  "isolated_guide": {
+    "actual_preview_views": 12,
+    "main_visible_single_run_fraction": 1.0,
+    "paired_observed_landmarks": 10,
+    "tip_view_separation_deg": 60,
+    "observed_tip_ray_condition": 3.6834008887918546,
+    "tip_ray_residual_mm": 0.042076650505097665
+  },
+  "actual_acquisition": {
+    "train_frames": 192,
+    "resolution_px": [
+      512,
+      512
+    ],
+    "prior_same_rgb_owner_frames": 12,
+    "render_capture_seconds": 11.85445554193575,
+    "packing_seconds": 3.5420724300201982,
+    "voxel_grid": [
+      77,
+      257,
+      69
+    ],
+    "known_camera": true,
+    "held_views_acquired": 0
+  },
+  "actual_cpu_flow": {
+    "scope": "Exact upstream DIS plus explicit oracle visible mask and ray condition guards; known native camera, never source true depth or P/I. No held frames. Actual reconstruction cloud is estimated only from original captured RGB pixels and camera rays.",
+    "actual_workers": 4,
+    "version_cv2": "4.11.0",
+    "frame_count": 192,
+    "flow_file_bytes": 402653312,
+    "flow_sha": "d0d59ebac22ca0ce868c65baaf25eaf6353f84a1fae8351a25442e2c102d8a14",
+    "cloud_sha": "624b7ea91316bf13a3dbae404c5346bbe3bdbe3e219a048b8c561e7f8e7d2d43",
+    "flow_seconds": 15.400655381032266,
+    "ray_seconds": 1.159376414027065,
+    "initial_pixels": 582236,
+    "at_least_four_used_rays": 345313,
+    "angular_support": 345313,
+    "condition_support": 345313,
+    "accepted_points": 254480,
+    "used_rays": {
+      "count": 254480,
+      "mean": 6.216960075447973,
+      "p95": 7.0,
+      "max": 7.0,
+      "min": 4.0
+    },
+    "actual_ray_angle_span_deg": {
+      "count": 254480,
+      "mean": 29.446285317642676,
+      "p95": 35.65707708273922,
+      "max": 35.931212202059996,
+      "min": 15.8558000682303
+    },
+    "actual_ray_matrix_condition": {
+      "count": 254480,
+      "mean": 38.97676596219154,
+      "p95": 87.11232036111242,
+      "max": 94.59327035545951,
+      "min": 23.462509824470757
+    },
+    "mean_used_ray_reprojection_px": {
+      "count": 254480,
+      "mean": 0.33632683753967285,
+      "p95": 0.628546416759491,
+      "max": 0.6999804973602295,
+      "min": 0.014783061109483242
+    },
+    "individual_used_ray_reprojection_px": {
+      "count": 1582092,
+      "mean": 0.33367693848945035,
+      "p95": 0.8366673530242961,
+      "max": 2.3264197219255345,
+      "min": 0.00026886586746322063
+    }
+  },
+  "actual_upstream_field": {
+    "foreground_mean_IoU": 0.9738223743712066,
+    "foreground_min_IoU": 0.9674039580908033,
+    "hull_seconds": 1.390910064917989,
+    "clean_seconds": 0.32089641399215907,
+    "hull_shape": [
+      77,
+      257,
+      69
+    ],
+    "hull_sha": "d453af12e9429e0bb195588a8dbb8bf9973cd2853801dffa47faab5fc8ce0bb3",
+    "estimated_hair_cloud_sha": "90e4af7770910a500cb39e6b68d06055b4756829ccadb3a2b4903de2f8891ade",
+    "cleaned_cloud_points": 189311,
+    "actual_cloud_input_sha": "624b7ea91316bf13a3dbae404c5346bbe3bdbe3e219a048b8c561e7f8e7d2d43",
+    "scope": "Exact pinned upstream code, only source-observed estimated visual hull and ray cloud; no source geometry/held data."
+  },
+  "actual_guide_stop": {
+    "first_rail_actual_raw_supported": 16,
+    "second_rail_raw_count_only_diagnostic": 17,
+    "each_total": 30,
+    "each_required": 24,
+    "qualified_near_frame_cloud_points": 32730,
+    "actual_sheet_call_entered": 1,
+    "actual_second_lift_called": false,
+    "actual_sheet_constructed": false,
+    "old_sweep_calls": 0,
+    "candidate_GLTF": 0,
+    "held_geometry_evaluation_count": 0,
+    "actual_stop_s": 0.6234630270628259,
+    "reason": "16/30 actual raw supports in first rail (<80%); no interpolation accepted as measured data. Second 17/30 supplementary exact raw count, original second lift not called."
+  }
+}

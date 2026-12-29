@@ -2595,6 +2595,38 @@
             },
             "evidence": "researches/Q2/e18/experiment.ipynb"
           }
+        },
+        {
+          "id": "e19",
+          "title": {
+            "en": "Compact local face functions vs direct fit",
+            "zh": "紧凑局部面部函数与直接拟合"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "9 vs151 controls: static noninferior, two new native blink pairs and visual reject.",
+            "zh": "9对151控制：静态非劣，但新增两对原生眨眼穿插，美术失败。"
+          },
+          "link": "researches/Q2/e19/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can compact explicit shape functions preserve accuracy and expression clearance when fitting a local editable face?",
+              "zh": "紧凑显式形状函数能否在局部可编辑面部拟合中保住准确度和表情间隙？"
+            },
+            "comparison": {
+              "en": "Actual distinct CC0 Sick donor/Akane target, same151 active vertices, front true normal raster and five profile rows; direct151 vs C2 functions9, eight held views.",
+              "zh": "真实不同CC0 Sick源/Akane目标，同151活跃点、正面真法线及5侧面行；直接151对C2函数9，8留出视角。"
+            },
+            "criteria": {
+              "en": "Compact noninferiority: depth≤A+.5mm, normals≤A+1°, 3D p95≤A+.5mm, coverage/IoU≤.02 loss and no new native expression pairs; superiority needs≥10% depth gain, art gate.",
+              "zh": "紧凑非劣：深度≤A+.5毫米、法线≤A+1°、3D p95≤A+.5毫米、覆盖/IoU降≤.02及表情无新穿插；优势需深度降≥10%，美术合格。"
+            },
+            "conclusion": {
+              "en": "Held seed/A/B3.763/2.532/2.796mm; static compact gates pass, B adds two local bilateral-blink strict pairs. Both visually pinched, reject; true normal/camera oracle, sampled endpoints only.",
+              "zh": "留出源粗模/A/B3.763/2.532/2.796毫米；紧凑静态门槛过，B新增2对双眼眨眼局部严格穿插。两者美术失败；真法线/相机辅助、仅表情端点。"
+            },
+            "evidence": "researches/Q2/e19/experiment.ipynb"
+          }
         }
       ]
     },
@@ -3313,6 +3345,166 @@
               "zh": "仅两候选准入，无一改善非根接触。零穿插试验36/11→0/0但正面 .606→1.217像素；未导出新模型或留出评估，原B不变。"
             },
             "evidence": "researches/Q3/e22/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e23",
+          "title": {
+            "en": "Independent vs joint brush assembly",
+            "zh": "独立发束与联合组装"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Actual root error−55.8%, off-root pairs only−2.2%; held ID ordering and absolute art reject.",
+            "zh": "实际根区误差降55.8%、非根穿插仅降2.2%；留出顺序与绝对美术失败。"
+          },
+          "link": "researches/Q3/e23/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do joint seating/order constraints improve a groom made from separately fitted locks?",
+              "zh": "联合落座和层次约束能否改善由独立拟合发束组装的发型？"
+            },
+            "comparison": {
+              "en": "Actual Akane:14 of26 regenerated,12 retained; same256T/lock,84 controls and336 proposals; A isolated contour vs B root/order/contact package, true source-assisted observations,8 held views.",
+              "zh": "真实Akane：14/26再造、12原生保留；同256面每束、84控制/336候选；A独立轮廓对B根/排序/接触联合，真源辅助观测，8留出。"
+            },
+            "criteria": {
+              "en": "Off-root pairs−25% and held overlap-ID error−10%, contour/shape/coverage noninferiority, root spread and strict topology; absolute selected IoU≥.90, 3D p95≤5% length, no new native contact categories and off-root0.",
+              "zh": "非根穿插降≥25%、留出重叠ID误差降≥10%、轮廓形状覆盖非劣、根 spread/严格拓扑；绝对目标IoU≥.90、3D p95≤长度5%、无新原生接触类别及非根0。"
+            },
+            "conclusion": {
+              "en": "B root/spread improve55.8%/58.7%, contacts3838→3753 only−2.2%, held ID .04067→.04218 worse. Full IoU~.987 but selected .806/.803; both true shape/contact/art reject.",
+              "zh": "B根区/分散改善55.8%/58.7%，穿插3838→3753仅降2.2%，留出ID .04067→.04218恶化。全IoU~.987但目标.806/.803；真实形状、接触、美术均失败。"
+            },
+            "evidence": "researches/Q3/e23/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e24",
+          "title": {
+            "en": "Video-derived local rail qualification",
+            "zh": "视频导出局部发轨资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "189,311 cleaned estimates, first rail16/30 vs24 required; stop before mesh.",
+            "zh": "189,311清理后估计点，但首轨16/30不足24；网格前停止。"
+          },
+          "link": "researches/Q3/e24/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does actual known-camera turntable flow provide enough raw support for two matching local sheet rails?",
+              "zh": "真实已知相机转台光流能否为两条对应局部发轨提供足够原始支持？"
+            },
+            "comparison": {
+              "en": "Actual native isolated Miku member580T,192 observed frames and source-aware masks, pinned CPU DIS, ray least squares and field cleanup. Proposed sweep/sheet arms were not constructed.",
+              "zh": "真实原生Miku隔离单片580面、192观测帧和源辅助掩膜，固定CPU DIS、射线最小二乘及场清理；拟议扫掠/发片未构建。"
+            },
+            "criteria": {
+              "en": "Guarded rays, ≥4 observations, angular spread≥8°, condition≤2500; each rail ≥24/30 raw locally supported stations (≥5 points within3px). No interpolation counted as measured.",
+              "zh": "合格射线≥4观测、角分离≥8°、条件数≤2500；每轨需≥24/30原始局部支持站点（3像素内≥5点）；插值不算测量。"
+            },
+            "conclusion": {
+              "en": "254,480 ray estimates; 189,311 cleaned, first16/30, second raw diagnostic17/30. Qualification fails, no A/B/held shape verdict. Native source isolation, scalar-only figure.",
+              "zh": "254,480射线估计、189,311清理后，首轨16/30、第二仅原始查询17/30。观测资格失败，无A/B或留出形状判断。源隔离辅助、仅标量图。"
+            },
+            "evidence": "researches/Q3/e24/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e25",
+          "title": {
+            "en": "Feasible silhouette ray intervals",
+            "zh": "轮廓可行射线区间"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Add only1/2 stations: 17/30 and19/30, still below24; no unique depth.",
+            "zh": "仅加1/2站点：17/30、19/30，仍低于24；无唯一深度。"
+          },
+          "link": "researches/Q3/e25/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can all observed calibrated silhouette cones qualify the missing rail depths without inventing correspondence?",
+              "zh": "全部观测标定轮廓锥能否在不虚构对应的情况下补足缺失发轨深度？"
+            },
+            "comparison": {
+              "en": "Same192 actual e24 observed masks, same original depth estimates; add only one contiguous feasible interval along each ray. No native true target geometry used in observer.",
+              "zh": "同192个e24真实观测掩膜、同原深度估计；只加沿射线单连续可行区间，观测器不读真目标几何。"
+            },
+            "criteria": {
+              "en": "1px silhouette tolerance,1mm sampling, contiguous interval width≤12mm; preserve direct raw estimates separately, each rail still≥24/30.",
+              "zh": "轮廓容差1像素、1毫米采样、连续区间宽≤12毫米；保留直接原估计独立记录，每轨仍需≥24/30。"
+            },
+            "conclusion": {
+              "en": "Direct16/17, inferred+1/+2 →17/30 and19/30; original estimates conflict6/16 and8/17 across masks. No candidate or held, not a geometry test. Scalar-only.",
+              "zh": "直接16/17、推断+1/+2→17/30、19/30；原估计跨掩膜冲突6/16及8/17。无候选/留出，非几何对照。仅标量。"
+            },
+            "evidence": "researches/Q3/e25/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e26",
+          "title": {
+            "en": "Rail camber and thickness identifiability",
+            "zh": "发轨弧高与厚度可辨识性"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Visible training depth−17.7%, but near-zero thickness and11 self pairs; pre-held rejection.",
+            "zh": "训练可见深度误差降17.7%，但厚度近零且11自交；留出前拒绝。"
+          },
+          "link": "researches/Q3/e26/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can independent rail midsurface camber and thickness recover a real lower lock better than a rotated ellipse?",
+              "zh": "独立发片中面弧高和厚度能否比旋转椭圆更好恢复真实下部发束？"
+            },
+            "comparison": {
+              "en": "Actual Akane hair18, same256T,11 observed rows from0/90° silhouette and one−135° true visible-depth view. A45 vs nested B54 controls, same bounded solver cap.",
+              "zh": "真实Akane hair18，同256面、0/90°轮廓及−135°真可见深度11观测行。A45对嵌套B54控制，同有界求解上限。"
+            },
+            "criteria": {
+              "en": "Successful rows then finite oriented closed geometry, strict self0 before export/held; subsequent held section/depth/shape/contact criteria only if physical gate passed.",
+              "zh": "行求解后须有限、定向闭合、严格自交0才准导出/留出；后续截面/深度/形状/接触门槛仅通过物理门槛才评。"
+            },
+            "conclusion": {
+              "en": "Both9/9 observed rows solve, visible depth2.725→2.243mm. B half-thickness .25mm vs camber>41mm,11 self pairs (A0). No native candidate or held/true thickness verdict.",
+              "zh": "两组9/9观测行求解，可见深度2.725→2.243毫米。B半厚.25毫米而弧高>41毫米、11自交（A0）；无原生候选、留出或真厚度判断。"
+            },
+            "evidence": "researches/Q3/e26/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e27",
+          "title": {
+            "en": "Directional sectional support envelope",
+            "zh": "定向截面支持包络"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "True RMS−34.36%, held IoU .9052, but source context contact rejects.",
+            "zh": "真值RMS降34.36%、留出IoU .9052，但源上下文穿插失败。"
+          },
+          "link": "researches/Q3/e27/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "When exact rails have insufficient support, can an observed multi-view sectional envelope beat an ellipse at fixed budget?",
+              "zh": "精确发轨支持不足时，多视图观测截面包络能否在同预算下优于椭圆？"
+            },
+            "comparison": {
+              "en": "Same actual native Miku member,192 known-camera source-assisted masks,29 observed centers,580T each. A fitted ellipse vs asymmetric B directional convex support;6 new held elevated views.",
+              "zh": "同真实原生Miku单片、192已知相机源辅助掩膜、29观测中心、各580面。A椭圆对B非对称凸定向支持；6新留出仰俯视。"
+            },
+            "criteria": {
+              "en": "Mean held IoU≥.90 each≥.80, shape p95≤5% span and depth RMS≤10mm, valid closed self0, context/new off-root identity nonincrease; B RMS gain≥10% and other noninferiority.",
+              "zh": "留出均值≥.90各≥.80、形状p95≤跨度5%、深度RMS≤10毫米、闭合自交0、上下文及新非根身份不退；B RMS降≥10%及其他非劣。"
+            },
+            "conclusion": {
+              "en": "RMS3.587→2.355mm, IoU .8846→.9052, depth5.264→3.274mm, both self0; context source/A/B528/558/576. B6/7 absolute,3/5 compare reject. Useful coarse shape, not accepted groom. Scalar-only.",
+              "zh": "RMS3.587→2.355毫米，IoU .8846→.9052、深度5.264→3.274毫米，两者自交0；上下文源/A/B528/558/576。B绝对6/7、比较3/5失败。可作粗形而非成品。仅标量。"
+            },
+            "evidence": "researches/Q3/e27/experiment.ipynb"
           }
         }
       ]
@@ -5981,6 +6173,114 @@
       "caption": {
         "en": "Source, prior coarse initializer A, bounded local field C with native rim/visible depth assistance. Shape improves locally; chest relief and comparative gate remain unresolved.",
         "zh": "原生源、旧粗模A、带原生边界/可见真深度辅助的局部场C。局部形状改善，胸部起伏与对照门槛仍未解决。"
+      }
+    },
+    {
+      "id": "q2-local-face-functions-clay",
+      "qid": "Q2/e19",
+      "title": {
+        "en": "Actual face local depth-function comparison",
+        "zh": "真实面部局部深度函数对照"
+      },
+      "caption": {
+        "en": "Distinct native target, registered seed, direct and compact fitted region; true observed normals and held geometry, both visual failures.",
+        "zh": "不同原生目标、注册初始块、直接及紧凑拟合区；真实观测法线及留出几何，两者美术失败。"
+      }
+    },
+    {
+      "id": "q2-local-face-functions-wire",
+      "qid": "Q2/e19",
+      "title": {
+        "en": "Actual protected native face topology",
+        "zh": "实际受保护原生面部拓扑"
+      },
+      "caption": {
+        "en": "Shared native donor indices; compact fields do not guarantee facial shape or blink clearance.",
+        "zh": "同原生源索引；紧凑函数也不保证面部形状或眨眼间隙。"
+      }
+    },
+    {
+      "id": "q3-joint-brush-assembly",
+      "qid": "Q3/e23",
+      "title": {
+        "en": "Actual layered brush composition",
+        "zh": "真实分层发束组装"
+      },
+      "caption": {
+        "en": "Native source/A independent/B joint; twelve native pieces retained, fourteen rebuilt; whole silhouette masks exaggerate apparent reconstruction.",
+        "zh": "原生源/A独立/B联合；保留12片、重建14片；整发轮廓掩盖目标区域误差。"
+      }
+    },
+    {
+      "id": "q3-joint-brush-root",
+      "qid": "Q3/e23",
+      "title": {
+        "en": "Actual shared root and local assembly wire",
+        "zh": "真实共根及局部组装线框"
+      },
+      "caption": {
+        "en": "Root grouping improves with joint fitting, but held layer order and physical contacts still fail.",
+        "zh": "联合拟合改善根区分组，但留出层次及物理接触仍失败。"
+      }
+    },
+    {
+      "id": "q3-video-rail-support-scalar",
+      "qid": "Q3/e24",
+      "title": {
+        "en": "Actual video rail qualification",
+        "zh": "真实视频发轨资格"
+      },
+      "caption": {
+        "en": "Scalar-only qualification; first rail lacks measured support. No candidate or held acquisition.",
+        "zh": "仅标量资格；首轨实际支持不足。无候选或留出采集。"
+      }
+    },
+    {
+      "id": "q3-ray-interval-augmentation-scalar",
+      "qid": "Q3/e25",
+      "title": {
+        "en": "Actual feasible interval augmentation",
+        "zh": "真实可行区间补充"
+      },
+      "caption": {
+        "en": "Scalar-only direct versus added inferred intervals; both below frozen coverage criterion.",
+        "zh": "仅标量直接与新增推断区间；两轨均低于冻结覆盖门槛。"
+      }
+    },
+    {
+      "id": "q3-rail-camber-invalid",
+      "qid": "Q3/e26",
+      "title": {
+        "en": "Actual rejected camber geometry",
+        "zh": "真实被拒弧高几何"
+      },
+      "caption": {
+        "en": "Frozen diagnostic only: red incident facets mark strict pairs in the failed training mesh, no held truth.",
+        "zh": "仅冻结诊断：红色相交关联面标记训练网格严格穿插，无留出真值。"
+      }
+    },
+    {
+      "id": "q3-rail-camber-observed-rows",
+      "qid": "Q3/e26",
+      "title": {
+        "en": "Actual observed cross-sections",
+        "zh": "真实观测截面"
+      },
+      "caption": {
+        "en": "Same observed front-facing samples; the extra camber parameter can trade against hidden thickness.",
+        "zh": "同真实可见面采样；额外弧高可与不可见厚度互相补偿。"
+      }
+    },
+    {
+      "id": "q3-directional-section-support-scalar",
+      "qid": "Q3/e27",
+      "title": {
+        "en": "Actual directional support scalar comparison",
+        "zh": "真实定向支持标量对照"
+      },
+      "caption": {
+        "en": "Scalar-only native held shape and context metrics; significant shape improvement but strict assembly reject.",
+        "zh": "仅标量原生留出形状和上下文指标；形状显著改善但严格组装失败。"
       }
     }
   ],

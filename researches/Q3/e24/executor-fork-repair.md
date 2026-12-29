@@ -1,0 +1,1 @@
+Original Python3.14 multiprocessing default forkserver failed sandbox UNIX listener bind PermissionError before any worker/flow execution; preallocated empty flow memmap only. Single execution-only repair uses explicit Linux fork start method, same worker count, exact algorithms/config and observations. Original code/lock/failure retained. No data or thresholds changed.

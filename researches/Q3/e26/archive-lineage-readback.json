@@ -1,0 +1,63 @@
+{
+  "original_author_manifest_sha256": "0b20e923a40b5384eeb13142ac0c610fb120eb318da50faef761beff47f01802",
+  "original_author_manifest_name": "author-handoff.sha256",
+  "original_reader_sha256": "c01157e40b2469a1b61b15984c4ae585bceee1a5a495a3ecb541a9de88e0dedd",
+  "path_only_adapters": [
+    {
+      "historical_name": "code/acquire.py",
+      "original_sha256": "365b0b3a36f897117278fce0a375aca89f0b98a70501b61552d3cf8f3b22b768",
+      "published_name": "code/acquire.py",
+      "published_sha256": "2a5e87689557dc201d74255698160fbb4023ccd533e7a44e6ad584c07b4d5280",
+      "change": "External absolute source/helper paths replaced by named placeholders or required environment variables; private original byte locks remain authoritative."
+    },
+    {
+      "historical_name": "code/fit.py",
+      "original_sha256": "81bc5c6bd0c45aab7fb81d3b79ed347e9a8fdb16340cbf41f62d1f47201a3c78",
+      "published_name": "code/fit.py",
+      "published_sha256": "e5e7d9c5ef798cb3f2bc90da7e9e001b155a359f3676d9f6598064d860bee63c",
+      "change": "External absolute source/helper paths replaced by named placeholders or required environment variables; private original byte locks remain authoritative."
+    },
+    {
+      "historical_name": "receipts/planned-dependencies.sha256",
+      "original_sha256": "c67742c398b097afcdcfbee6d8cb08493cf556dab7666ea810b41fb3f5461576",
+      "published_name": "receipts/planned-dependencies.public.sha256",
+      "published_sha256": "4416b1503ac2eeefb2454da4b7b457d78ef5010aaf56a8802d384ad18b35a036",
+      "change": "External absolute source/helper paths replaced by named placeholders or required environment variables; private original byte locks remain authoritative."
+    }
+  ],
+  "verified_external_dependency_entries": [
+    {
+      "basename": "controls.json",
+      "sha256": "62c802b35bc3f6c1cb4bc04c8f4c1411c4c2faefc2010bc844e0bb6c4f059f04"
+    },
+    {
+      "basename": "fit.py",
+      "sha256": "239e5f9696dd6034cd306f85e4f04b5285efdf0bbd1b17d8527cb001cae9885c"
+    },
+    {
+      "basename": "evaluate.py",
+      "sha256": "9f2b32bda5f9ba4a72a70b330de43c74dda5b7bd3ac393e4d99f1981168bb5d5"
+    },
+    {
+      "basename": "render_views.py",
+      "sha256": "afc66718c770f76dfb06b83b921668bdea77947e6edb730b36ecfe02ded6b386"
+    },
+    {
+      "basename": "strict_crossing_gate.py",
+      "sha256": "21ffac1bfb38eb94ba8c066911c193da1b5b05a8484c00a01f5659f9583031e8"
+    },
+    {
+      "basename": "tiny_glb.py",
+      "sha256": "9619c39e36b9086c0992f5d07a2e391c4796b2fff52afb3e6fbad657e2d68987"
+    },
+    {
+      "basename": "posed_glb.py",
+      "sha256": "1c3e2f2ac78c3c2430c27da704a6898df54e47598de89bd44da73562606eff60"
+    }
+  ],
+  "original_entry_count": 18,
+  "executed_code_cells": 4,
+  "inline_images": 2,
+  "scope": "Exact original handoff and private dependency files were independently rehashed. Reader and stored numerical receipts/observed controls/figures remain original. Any explicit path-only public adapter is documented separately; historical original locks remain private authority. A fresh measurement run must use independently acquired authorized source and separate run-specific hashes, not claim identical historical timings.",
+  "exact_unmodified_author_entries": 15
+}

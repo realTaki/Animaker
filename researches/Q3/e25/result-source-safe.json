@@ -1,0 +1,85 @@
+{
+  "experiment": "Q3/e25",
+  "status": "actual source-observed measurement augmentation stopped before A/B or held evaluation",
+  "original_e24_seal": "570111f7195a9ac3ef736b419f8c50573bd12219203860786c98e8e9cac3b0ca",
+  "original_e24_result_sha": "c6bcf4409051336463196199bf8e9486f3bdec525c0fd8c5aa914745c76b5fbd",
+  "protocol_sha": "cb48d227293f74e9f00ebcf24a957cd53089ca162f8fe33a604e2e6f0bbcfcae",
+  "augmentation_lock_sha": "e741fd70253c466b3d2df7eea824e81181baabeee35f5707e1edeab52f71f8e8",
+  "actual_private_result_sha": "553a301eb6d95ad8fc36192f6b586a4edc3f2f06db16b0936f3115951291351a",
+  "bridge_sha": "a395bc63ed32189453a5fd61dfcd572fdc738da97a63d8bf91dd0c60592fec3c",
+  "camera_audit": {
+    "max_projection_agreement_px": 3.126388037344441e-13,
+    "pixel_ray_origin_error_m": 0.0,
+    "pixel_ray_direction_error": 2.220446049250313e-16
+  },
+  "actual_192_train_cones": 192,
+  "actual_ray_grid_samples": 11580,
+  "feasible_samples": 971,
+  "actual_projection_seconds": 5.9018683129688725,
+  "seconds": 6.120429093018174,
+  "rails": [
+    {
+      "rail": 0,
+      "direct": 16,
+      "added_interval": 1,
+      "unknown": 13,
+      "combined": 17,
+      "required": 24,
+      "gate": false,
+      "added_width_mm": {
+        "count": 1,
+        "mean": 11.000000000000231,
+        "p95": 11.000000000000231,
+        "max": 11.000000000000231
+      },
+      "empty": 3,
+      "disjoint": 0,
+      "direct_outside_tol_any_view": 6,
+      "too_wide_single_intervals": {
+        "count": 10,
+        "min_width_mm": 17.000000000000014,
+        "max_width_mm": 37.000000000000036,
+        "mean_width_mm": 28.299999999999926
+      }
+    },
+    {
+      "rail": 1,
+      "direct": 17,
+      "added_interval": 2,
+      "unknown": 11,
+      "combined": 19,
+      "required": 24,
+      "gate": false,
+      "added_width_mm": {
+        "count": 2,
+        "mean": 3.0000000000000018,
+        "p95": 3.9000000000001025,
+        "max": 4.000000000000114
+      },
+      "empty": 1,
+      "disjoint": 0,
+      "direct_outside_tol_any_view": 8,
+      "too_wide_single_intervals": {
+        "count": 10,
+        "min_width_mm": 18.000000000000348,
+        "max_width_mm": 36.00000000000014,
+        "mean_width_mm": 29.300000000000125
+      }
+    }
+  ],
+  "original_tip_bridge": {
+    "status": "accepted",
+    "input_count": 2,
+    "visible_count": 2,
+    "max_acute_ray_angle_deg": 62.804792306910606,
+    "ray_condition": 1.9192188225400075,
+    "data_condition": 1.9319079277431013,
+    "weighted_rms_px": 0.02649492746544631,
+    "max_error_px": 0.026555776559571687
+  },
+  "actual_source_scope": "Same existing author-attributed Miku native artist-isolated part, true original train images and flow cloud; only source-observed cones, no native hidden source geometry or held renders. Model and derived visuals private per franchise caveat.",
+  "coverage_gate": false,
+  "candidate_constructed": false,
+  "held_acquired": false,
+  "unknown_count_interpretation": "Do not count unknown/interpolated points as measured or interval-constrained depth."
+}

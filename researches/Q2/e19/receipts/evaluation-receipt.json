@@ -1,0 +1,988 @@
+{
+  "elapsedEvaluationSec": 21.04673612001352,
+  "lockedSourceTrueTargetSHA": "0e81dce397a86a06c9b7746c6a91fa88d7e88cc4534a65c3e722270d14ab6fb1",
+  "finalCandidateFreezeSHA": "056fc80396814b0f6a8130e18723d0bafab479e74c8de38e88957506c3eb011e",
+  "heldCameras": [
+    [
+      30,
+      0
+    ],
+    [
+      -30,
+      0
+    ],
+    [
+      60,
+      0
+    ],
+    [
+      -60,
+      0
+    ],
+    [
+      15,
+      20
+    ],
+    [
+      -15,
+      20
+    ],
+    [
+      35,
+      -15
+    ],
+    [
+      -35,
+      -15
+    ]
+  ],
+  "sourceTargetNativeGeometryScope": "local visible facial region only; no full head or target rig claim",
+  "aggregates": {
+    "Seed": {
+      "frontGraph": {
+        "px": 12424,
+        "depthMeanMm": 7.009896545285414,
+        "depthP95Mm": 27.494132121761023,
+        "normalMeanDeg": 25.527243242608595,
+        "normalP95Deg": 45.84366252657879
+      },
+      "frontROIIoU": 0.986031746031746,
+      "heldMeanDepthMm": 3.7630753232070697,
+      "heldMeanNormalDeg": 27.66475736378434,
+      "heldPairMeanDepthMm": 3.7532737162390024,
+      "heldPairMeanNormalDeg": 27.645415516380314,
+      "heldMeanROIIoU": 0.7035189488050986,
+      "heldMeanTargetCoverage": 0.8669708909894693,
+      "trueSampledRegionP95Mm": 6.802029976167242,
+      "trueSampledRegionRMSMm": 3.6363427411812417,
+      "observedProfileMeanAbsMm": 4.12064751533463
+    },
+    "A": {
+      "frontGraph": {
+        "px": 12424,
+        "depthMeanMm": 5.998387717437604,
+        "depthP95Mm": 26.964246067470416,
+        "normalMeanDeg": 19.385959314378724,
+        "normalP95Deg": 33.0893188788739
+      },
+      "frontROIIoU": 0.986031746031746,
+      "heldMeanDepthMm": 2.531745407805057,
+      "heldMeanNormalDeg": 20.185279941536834,
+      "heldPairMeanDepthMm": 2.528107184520847,
+      "heldPairMeanNormalDeg": 20.274219043743308,
+      "heldMeanROIIoU": 0.705876553054418,
+      "heldMeanTargetCoverage": 0.867739560356447,
+      "trueSampledRegionP95Mm": 6.8103311284355925,
+      "trueSampledRegionRMSMm": 3.143511120178529,
+      "observedProfileMeanAbsMm": 0.9443150555975194,
+      "physicalMorphGate": true
+    },
+    "B": {
+      "frontGraph": {
+        "px": 12424,
+        "depthMeanMm": 6.136115960676968,
+        "depthP95Mm": 26.95062938068649,
+        "normalMeanDeg": 18.82545452666723,
+        "normalP95Deg": 33.92874117995978
+      },
+      "frontROIIoU": 0.986031746031746,
+      "heldMeanDepthMm": 2.795923596166291,
+      "heldMeanNormalDeg": 19.55976204933133,
+      "heldPairMeanDepthMm": 2.7967518532927507,
+      "heldPairMeanNormalDeg": 19.554347469594944,
+      "heldMeanROIIoU": 0.7033673188582148,
+      "heldMeanTargetCoverage": 0.8647050910503756,
+      "trueSampledRegionP95Mm": 6.585882154868246,
+      "trueSampledRegionRMSMm": 3.1293735312476065,
+      "observedProfileMeanAbsMm": 2.1461705809034535,
+      "physicalMorphGate": false
+    }
+  },
+  "geometrySamples": {
+    "Seed": {
+      "actualSamplesEach": 8192,
+      "sourceLocalParentFacets": 180,
+      "candidateLocalParentFacets": 320,
+      "directionalP95Mm": [
+        6.363330346036746,
+        7.240729606297737
+      ],
+      "meanDirectionalP95Mm": 6.802029976167242,
+      "symmetricRMSMm": 3.6363427411812417
+    },
+    "A": {
+      "actualSamplesEach": 8192,
+      "sourceLocalParentFacets": 180,
+      "candidateLocalParentFacets": 320,
+      "directionalP95Mm": [
+        6.329694000816334,
+        7.290968256054851
+      ],
+      "meanDirectionalP95Mm": 6.8103311284355925,
+      "symmetricRMSMm": 3.143511120178529
+    },
+    "B": {
+      "actualSamplesEach": 8192,
+      "sourceLocalParentFacets": 180,
+      "candidateLocalParentFacets": 320,
+      "directionalP95Mm": [
+        5.876290635527792,
+        7.2954736742087
+      ],
+      "meanDirectionalP95Mm": 6.585882154868246,
+      "symmetricRMSMm": 3.1293735312476065
+    }
+  },
+  "observedProfileSupport": {
+    "Seed": {
+      "rows": [
+        {
+          "row": 357,
+          "sourceObservedZ": 0.1029398730436682,
+          "candidateForwardZ": 0.10079370246276474,
+          "absoluteErrorMm": 2.146170580903453
+        },
+        {
+          "row": 344,
+          "sourceObservedZ": 0.10422757539221027,
+          "candidateForwardZ": 0.10379834127602958,
+          "absoluteErrorMm": 0.42923411618069063
+        },
+        {
+          "row": 331,
+          "sourceObservedZ": 0.09177978602297024,
+          "candidateForwardZ": 0.10336910715984889,
+          "absoluteErrorMm": 11.589321136878647
+        },
+        {
+          "row": 318,
+          "sourceObservedZ": 0.0892043813258861,
+          "candidateForwardZ": 0.09521365895241576,
+          "absoluteErrorMm": 6.009277626529669
+        },
+        {
+          "row": 305,
+          "sourceObservedZ": 0.0892043813258861,
+          "candidateForwardZ": 0.08963361544206679,
+          "absoluteErrorMm": 0.42923411618069063
+        }
+      ],
+      "meanAbsObservedSupportErrorMm": 4.12064751533463
+    },
+    "A": {
+      "rows": [
+        {
+          "row": 357,
+          "sourceObservedZ": 0.1029398730436682,
+          "candidateForwardZ": 0.1025106389274875,
+          "absoluteErrorMm": 0.42923411618069063
+        },
+        {
+          "row": 344,
+          "sourceObservedZ": 0.10422757539221027,
+          "candidateForwardZ": 0.10379834127602958,
+          "absoluteErrorMm": 0.42923411618069063
+        },
+        {
+          "row": 331,
+          "sourceObservedZ": 0.09177978602297024,
+          "candidateForwardZ": 0.09521365895241576,
+          "absoluteErrorMm": 3.433872929445525
+        },
+        {
+          "row": 318,
+          "sourceObservedZ": 0.0892043813258861,
+          "candidateForwardZ": 0.08963361544206679,
+          "absoluteErrorMm": 0.42923411618069063
+        },
+        {
+          "row": 305,
+          "sourceObservedZ": 0.0892043813258861,
+          "candidateForwardZ": 0.0892043813258861,
+          "absoluteErrorMm": 0.0
+        }
+      ],
+      "meanAbsObservedSupportErrorMm": 0.9443150555975194
+    },
+    "B": {
+      "rows": [
+        {
+          "row": 357,
+          "sourceObservedZ": 0.1029398730436682,
+          "candidateForwardZ": 0.10122293657894543,
+          "absoluteErrorMm": 1.7169364647227625
+        },
+        {
+          "row": 344,
+          "sourceObservedZ": 0.10422757539221027,
+          "candidateForwardZ": 0.10165217069512612,
+          "absoluteErrorMm": 2.575404697084144
+        },
+        {
+          "row": 331,
+          "sourceObservedZ": 0.09177978602297024,
+          "candidateForwardZ": 0.09650136130095784,
+          "absoluteErrorMm": 4.721575277987597
+        },
+        {
+          "row": 318,
+          "sourceObservedZ": 0.0892043813258861,
+          "candidateForwardZ": 0.08963361544206679,
+          "absoluteErrorMm": 0.42923411618069063
+        },
+        {
+          "row": 305,
+          "sourceObservedZ": 0.0892043813258861,
+          "candidateForwardZ": 0.08791667897734402,
+          "absoluteErrorMm": 1.287702348542072
+        }
+      ],
+      "meanAbsObservedSupportErrorMm": 2.1461705809034535
+    }
+  },
+  "views": [
+    {
+      "yaw": 0,
+      "pitch": 0,
+      "actualSharedCommonPx": 12424,
+      "targetRegionPx": 12424,
+      "sharedCoverage": 1.0,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.986031746031746,
+          "targetCoverage": 1.0,
+          "actualSourceRegionPx": 12424,
+          "candidateRegionPx": 12600,
+          "pairCommon": {
+            "px": 12424,
+            "depthMeanMm": 7.009896545285414,
+            "depthP95Mm": 27.494132121761023,
+            "normalMeanDeg": 25.527243242608595,
+            "normalP95Deg": 45.84366252657879
+          },
+          "allArmCommon": {
+            "px": 12424,
+            "depthMeanMm": 7.009896545285414,
+            "depthP95Mm": 27.494132121761023,
+            "normalMeanDeg": 25.527243242608595,
+            "normalP95Deg": 45.84366252657879
+          }
+        },
+        "A": {
+          "roiIoU": 0.986031746031746,
+          "targetCoverage": 1.0,
+          "actualSourceRegionPx": 12424,
+          "candidateRegionPx": 12600,
+          "pairCommon": {
+            "px": 12424,
+            "depthMeanMm": 5.998387717437604,
+            "depthP95Mm": 26.964246067470416,
+            "normalMeanDeg": 19.385959314378724,
+            "normalP95Deg": 33.0893188788739
+          },
+          "allArmCommon": {
+            "px": 12424,
+            "depthMeanMm": 5.998387717437604,
+            "depthP95Mm": 26.964246067470416,
+            "normalMeanDeg": 19.385959314378724,
+            "normalP95Deg": 33.0893188788739
+          }
+        },
+        "B": {
+          "roiIoU": 0.986031746031746,
+          "targetCoverage": 1.0,
+          "actualSourceRegionPx": 12424,
+          "candidateRegionPx": 12600,
+          "pairCommon": {
+            "px": 12424,
+            "depthMeanMm": 6.136115960676968,
+            "depthP95Mm": 26.95062938068649,
+            "normalMeanDeg": 18.82545452666723,
+            "normalP95Deg": 33.92874117995978
+          },
+          "allArmCommon": {
+            "px": 12424,
+            "depthMeanMm": 6.136115960676968,
+            "depthP95Mm": 26.95062938068649,
+            "normalMeanDeg": 18.82545452666723,
+            "normalP95Deg": 33.92874117995978
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "200ba1160dcfa41b92b833f8f49b8e2478827350c2c38bc84b364f23b9c47366"
+    },
+    {
+      "yaw": 30,
+      "pitch": 0,
+      "actualSharedCommonPx": 8868,
+      "targetRegionPx": 9994,
+      "sharedCoverage": 0.8873323994396638,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.730899200527487,
+          "targetCoverage": 0.8873323994396638,
+          "actualSourceRegionPx": 9994,
+          "candidateRegionPx": 11007,
+          "pairCommon": {
+            "px": 8868,
+            "depthMeanMm": 3.5333195787330194,
+            "depthP95Mm": 9.591856986797184,
+            "normalMeanDeg": 27.492635244216334,
+            "normalP95Deg": 48.963308835457774
+          },
+          "allArmCommon": {
+            "px": 8868,
+            "depthMeanMm": 3.5333195787330194,
+            "depthP95Mm": 9.591856986797184,
+            "normalMeanDeg": 27.492635244216334,
+            "normalP95Deg": 48.963308835457774
+          }
+        },
+        "A": {
+          "roiIoU": 0.7309594460929772,
+          "targetCoverage": 0.8873323994396638,
+          "actualSourceRegionPx": 9994,
+          "candidateRegionPx": 11006,
+          "pairCommon": {
+            "px": 8868,
+            "depthMeanMm": 2.261156453502986,
+            "depthP95Mm": 6.381555599104586,
+            "normalMeanDeg": 20.157659694311626,
+            "normalP95Deg": 34.907239928392876
+          },
+          "allArmCommon": {
+            "px": 8868,
+            "depthMeanMm": 2.261156453502986,
+            "depthP95Mm": 6.381555599104586,
+            "normalMeanDeg": 20.157659694311626,
+            "normalP95Deg": 34.907239928392876
+          }
+        },
+        "B": {
+          "roiIoU": 0.7312067260138477,
+          "targetCoverage": 0.8876325795477287,
+          "actualSourceRegionPx": 9994,
+          "candidateRegionPx": 11009,
+          "pairCommon": {
+            "px": 8871,
+            "depthMeanMm": 2.495590618033046,
+            "depthP95Mm": 7.724428029623614,
+            "normalMeanDeg": 19.561343567418014,
+            "normalP95Deg": 34.51524881713989
+          },
+          "allArmCommon": {
+            "px": 8868,
+            "depthMeanMm": 2.4945716422966684,
+            "depthP95Mm": 7.725288214929584,
+            "normalMeanDeg": 19.563791394756233,
+            "normalP95Deg": 34.51524881713989
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "5db06ed42b86c4812c390bbc55ae3cf5671f2a91578c0cbe4be3e9f192353844"
+    },
+    {
+      "yaw": -30,
+      "pitch": 0,
+      "actualSharedCommonPx": 8868,
+      "targetRegionPx": 9994,
+      "sharedCoverage": 0.8873323994396638,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.730899200527487,
+          "targetCoverage": 0.8873323994396638,
+          "actualSourceRegionPx": 9994,
+          "candidateRegionPx": 11007,
+          "pairCommon": {
+            "px": 8868,
+            "depthMeanMm": 3.533320234647258,
+            "depthP95Mm": 9.591856986797191,
+            "normalMeanDeg": 27.48931443174036,
+            "normalP95Deg": 48.963308835457774
+          },
+          "allArmCommon": {
+            "px": 8868,
+            "depthMeanMm": 3.533320234647258,
+            "depthP95Mm": 9.591856986797191,
+            "normalMeanDeg": 27.48931443174036,
+            "normalP95Deg": 48.963308835457774
+          }
+        },
+        "A": {
+          "roiIoU": 0.7309594460929772,
+          "targetCoverage": 0.8873323994396638,
+          "actualSourceRegionPx": 9994,
+          "candidateRegionPx": 11006,
+          "pairCommon": {
+            "px": 8868,
+            "depthMeanMm": 2.2611614290268935,
+            "depthP95Mm": 6.381600386309474,
+            "normalMeanDeg": 20.153591626686,
+            "normalP95Deg": 34.90719655233767
+          },
+          "allArmCommon": {
+            "px": 8868,
+            "depthMeanMm": 2.2611614290268935,
+            "depthP95Mm": 6.381600386309474,
+            "normalMeanDeg": 20.153591626686,
+            "normalP95Deg": 34.90719655233767
+          }
+        },
+        "B": {
+          "roiIoU": 0.7312067260138477,
+          "targetCoverage": 0.8876325795477287,
+          "actualSourceRegionPx": 9994,
+          "candidateRegionPx": 11009,
+          "pairCommon": {
+            "px": 8871,
+            "depthMeanMm": 2.495591273725468,
+            "depthP95Mm": 7.724428029623601,
+            "normalMeanDeg": 19.55639839619235,
+            "normalP95Deg": 34.51524881713989
+          },
+          "allArmCommon": {
+            "px": 8868,
+            "depthMeanMm": 2.494572298210908,
+            "depthP95Mm": 7.72528821492957,
+            "normalMeanDeg": 19.558844550603904,
+            "normalP95Deg": 34.51524881713989
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "1b46d51f9287bd4dcf7e3e23759de6eacad84cb6ef79f7658c59bb918c8d6579"
+    },
+    {
+      "yaw": 60,
+      "pitch": 0,
+      "actualSharedCommonPx": 5118,
+      "targetRegionPx": 6364,
+      "sharedCoverage": 0.8042111879321182,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.6679541650572937,
+          "targetCoverage": 0.8152105593966059,
+          "actualSourceRegionPx": 6364,
+          "candidateRegionPx": 6591,
+          "pairCommon": {
+            "px": 5188,
+            "depthMeanMm": 3.648582752168365,
+            "depthP95Mm": 9.061525035514435,
+            "normalMeanDeg": 28.837708992100524,
+            "normalP95Deg": 54.05813032748473
+          },
+          "allArmCommon": {
+            "px": 5118,
+            "depthMeanMm": 3.6874977731901883,
+            "depthP95Mm": 9.114706477149495,
+            "normalMeanDeg": 28.905739814603194,
+            "normalP95Deg": 54.10640727209633
+          }
+        },
+        "A": {
+          "roiIoU": 0.677855841790268,
+          "targetCoverage": 0.8186675047140164,
+          "actualSourceRegionPx": 6364,
+          "candidateRegionPx": 6532,
+          "pairCommon": {
+            "px": 5210,
+            "depthMeanMm": 2.305955463332608,
+            "depthP95Mm": 5.5304151268986494,
+            "normalMeanDeg": 20.872245172439513,
+            "normalP95Deg": 38.712533953437465
+          },
+          "allArmCommon": {
+            "px": 5118,
+            "depthMeanMm": 2.3248231060232674,
+            "depthP95Mm": 5.538540210433652,
+            "normalMeanDeg": 20.520194609247337,
+            "normalP95Deg": 37.84394393438525
+          }
+        },
+        "B": {
+          "roiIoU": 0.6681433224755701,
+          "targetCoverage": 0.8057825267127593,
+          "actualSourceRegionPx": 6364,
+          "candidateRegionPx": 6439,
+          "pairCommon": {
+            "px": 5128,
+            "depthMeanMm": 2.57936030464489,
+            "depthP95Mm": 5.8013489753095175,
+            "normalMeanDeg": 19.58081802679675,
+            "normalP95Deg": 34.470452412899796
+          },
+          "allArmCommon": {
+            "px": 5118,
+            "depthMeanMm": 2.5803197097568766,
+            "depthP95Mm": 5.801778932187408,
+            "normalMeanDeg": 19.58952217426921,
+            "normalP95Deg": 34.470452412899796
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "2fa25d761f71da8d9c1ba5c9e0893bcaff7875f6ab060c83171f2effbe3f62da"
+    },
+    {
+      "yaw": -60,
+      "pitch": 0,
+      "actualSharedCommonPx": 5118,
+      "targetRegionPx": 6364,
+      "sharedCoverage": 0.8042111879321182,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.6679541650572937,
+          "targetCoverage": 0.8152105593966059,
+          "actualSourceRegionPx": 6364,
+          "candidateRegionPx": 6591,
+          "pairCommon": {
+            "px": 5188,
+            "depthMeanMm": 3.648565960744212,
+            "depthP95Mm": 9.061525035514451,
+            "normalMeanDeg": 28.831656804909613,
+            "normalP95Deg": 54.05813032748473
+          },
+          "allArmCommon": {
+            "px": 5118,
+            "depthMeanMm": 3.687480752106073,
+            "depthP95Mm": 9.114706477149488,
+            "normalMeanDeg": 28.89960485033073,
+            "normalP95Deg": 54.10640727209633
+          }
+        },
+        "A": {
+          "roiIoU": 0.677855841790268,
+          "targetCoverage": 0.8186675047140164,
+          "actualSourceRegionPx": 6364,
+          "candidateRegionPx": 6532,
+          "pairCommon": {
+            "px": 5210,
+            "depthMeanMm": 2.305903219270871,
+            "depthP95Mm": 5.528013506735121,
+            "normalMeanDeg": 20.86548894348969,
+            "normalP95Deg": 38.71307514893054
+          },
+          "allArmCommon": {
+            "px": 5118,
+            "depthMeanMm": 2.324770010856096,
+            "depthP95Mm": 5.537205747272012,
+            "normalMeanDeg": 20.51332152234393,
+            "normalP95Deg": 37.84432882245326
+          }
+        },
+        "B": {
+          "roiIoU": 0.6681433224755701,
+          "targetCoverage": 0.8057825267127593,
+          "actualSourceRegionPx": 6364,
+          "candidateRegionPx": 6439,
+          "pairCommon": {
+            "px": 5128,
+            "depthMeanMm": 2.5793433167532163,
+            "depthP95Mm": 5.8013489753095175,
+            "normalMeanDeg": 19.574329869896054,
+            "normalP95Deg": 34.470452412899796
+          },
+          "allArmCommon": {
+            "px": 5118,
+            "depthMeanMm": 2.5803026886727616,
+            "depthP95Mm": 5.801778932187408,
+            "normalMeanDeg": 19.583021340235067,
+            "normalP95Deg": 34.470452412899796
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "5df9d9e76e809976e1b68b8b32a6a8fdc751397f29b2a46ff5dfb216b33dcb09"
+    },
+    {
+      "yaw": 15,
+      "pitch": 20,
+      "actualSharedCommonPx": 10440,
+      "targetRegionPx": 11521,
+      "sharedCoverage": 0.9061713392934642,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.7410771304903143,
+          "targetCoverage": 0.9065185313774846,
+          "actualSourceRegionPx": 11521,
+          "candidateRegionPx": 13016,
+          "pairCommon": {
+            "px": 10444,
+            "depthMeanMm": 4.041053510793329,
+            "depthP95Mm": 8.070110628963569,
+            "normalMeanDeg": 26.40750165166215,
+            "normalP95Deg": 47.925955005117565
+          },
+          "allArmCommon": {
+            "px": 10440,
+            "depthMeanMm": 4.040212536983747,
+            "depthP95Mm": 8.06980053597089,
+            "normalMeanDeg": 26.407695136041507,
+            "normalP95Deg": 47.925955005117565
+          }
+        },
+        "A": {
+          "roiIoU": 0.7409954622802042,
+          "targetCoverage": 0.9071261175245204,
+          "actualSourceRegionPx": 11521,
+          "candidateRegionPx": 13034,
+          "pairCommon": {
+            "px": 10451,
+            "depthMeanMm": 2.9129337854565156,
+            "depthP95Mm": 7.213835818468631,
+            "normalMeanDeg": 19.621654669996456,
+            "normalP95Deg": 34.461037831747
+          },
+          "allArmCommon": {
+            "px": 10440,
+            "depthMeanMm": 2.9081444100490867,
+            "depthP95Mm": 7.164003717586873,
+            "normalMeanDeg": 19.62438291011653,
+            "normalP95Deg": 34.461037831747
+          }
+        },
+        "B": {
+          "roiIoU": 0.7408797903237232,
+          "targetCoverage": 0.9078205016925615,
+          "actualSourceRegionPx": 11521,
+          "candidateRegionPx": 13055,
+          "pairCommon": {
+            "px": 10459,
+            "depthMeanMm": 3.0295504538701947,
+            "depthP95Mm": 8.305188284305169,
+            "normalMeanDeg": 19.450470182883034,
+            "normalP95Deg": 34.446242333293156
+          },
+          "allArmCommon": {
+            "px": 10440,
+            "depthMeanMm": 3.025612077081551,
+            "depthP95Mm": 8.305109430649187,
+            "normalMeanDeg": 19.465242610009984,
+            "normalP95Deg": 34.447452837273474
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "10d6fc5ddd5d2dbdc55cd6e1b6cdeec7bfa62efcbd858fa2128d7c52bc84e7db"
+    },
+    {
+      "yaw": -15,
+      "pitch": 20,
+      "actualSharedCommonPx": 10440,
+      "targetRegionPx": 11521,
+      "sharedCoverage": 0.9061713392934642,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.7410771304903143,
+          "targetCoverage": 0.9065185313774846,
+          "actualSourceRegionPx": 11521,
+          "candidateRegionPx": 13016,
+          "pairCommon": {
+            "px": 10444,
+            "depthMeanMm": 4.041053510793331,
+            "depthP95Mm": 8.070110628963576,
+            "normalMeanDeg": 26.40750165166216,
+            "normalP95Deg": 47.925955005117565
+          },
+          "allArmCommon": {
+            "px": 10440,
+            "depthMeanMm": 4.040212536983747,
+            "depthP95Mm": 8.069800535970897,
+            "normalMeanDeg": 26.407695136041507,
+            "normalP95Deg": 47.925955005117565
+          }
+        },
+        "A": {
+          "roiIoU": 0.7409954622802042,
+          "targetCoverage": 0.9071261175245204,
+          "actualSourceRegionPx": 11521,
+          "candidateRegionPx": 13034,
+          "pairCommon": {
+            "px": 10451,
+            "depthMeanMm": 2.9129339120589215,
+            "depthP95Mm": 7.21480874337405,
+            "normalMeanDeg": 19.621635045945776,
+            "normalP95Deg": 34.461037831747
+          },
+          "allArmCommon": {
+            "px": 10440,
+            "depthMeanMm": 2.9081443025153173,
+            "depthP95Mm": 7.164144231750652,
+            "normalMeanDeg": 19.624363912945743,
+            "normalP95Deg": 34.461037831747
+          }
+        },
+        "B": {
+          "roiIoU": 0.7408797903237232,
+          "targetCoverage": 0.9078205016925615,
+          "actualSourceRegionPx": 11521,
+          "candidateRegionPx": 13055,
+          "pairCommon": {
+            "px": 10459,
+            "depthMeanMm": 3.0295504538701947,
+            "depthP95Mm": 8.305188284305174,
+            "normalMeanDeg": 19.450470182883034,
+            "normalP95Deg": 34.446242333293156
+          },
+          "allArmCommon": {
+            "px": 10440,
+            "depthMeanMm": 3.025612077081551,
+            "depthP95Mm": 8.305109430649193,
+            "normalMeanDeg": 19.465242610009984,
+            "normalP95Deg": 34.447452837273474
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "aa1a0df9f83ed7eef1c69a22a48a5479dfef37a1e974135c3d850f570a16da0b"
+    },
+    {
+      "yaw": 35,
+      "pitch": -15,
+      "actualSharedCommonPx": 6928,
+      "targetRegionPx": 8082,
+      "sharedCoverage": 0.8572135609997525,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.6741452991452992,
+          "targetCoverage": 0.8588220737441228,
+          "actualSourceRegionPx": 8082,
+          "candidateRegionPx": 9155,
+          "pairCommon": {
+            "px": 6941,
+            "depthMeanMm": 3.7901504252284908,
+            "depthP95Mm": 11.164391996256066,
+            "normalMeanDeg": 27.851145474655404,
+            "normalP95Deg": 51.74034138499945
+          },
+          "allArmCommon": {
+            "px": 6928,
+            "depthMeanMm": 3.791282926974963,
+            "depthP95Mm": 11.168661451996813,
+            "normalMeanDeg": 27.860334904989827,
+            "normalP95Deg": 51.74034138499945
+          }
+        },
+        "A": {
+          "roiIoU": 0.6736954620542221,
+          "targetCoverage": 0.8578322197475873,
+          "actualSourceRegionPx": 8082,
+          "candidateRegionPx": 9142,
+          "pairCommon": {
+            "px": 6933,
+            "depthMeanMm": 2.632401609496585,
+            "depthP95Mm": 8.55975847874342,
+            "normalMeanDeg": 20.454082373378878,
+            "normalP95Deg": 36.48665562974969
+          },
+          "allArmCommon": {
+            "px": 6928,
+            "depthMeanMm": 2.6328767741986683,
+            "depthP95Mm": 8.566994324192512,
+            "normalMeanDeg": 20.447708831067793,
+            "normalP95Deg": 36.485394652220464
+          }
+        },
+        "B": {
+          "roiIoU": 0.6732394366197183,
+          "targetCoverage": 0.8575847562484533,
+          "actualSourceRegionPx": 8082,
+          "candidateRegionPx": 9144,
+          "pairCommon": {
+            "px": 6931,
+            "depthMeanMm": 3.0825175417453132,
+            "depthP95Mm": 12.87842090166132,
+            "normalMeanDeg": 19.63399691754876,
+            "normalP95Deg": 35.50327828354337
+          },
+          "allArmCommon": {
+            "px": 6928,
+            "depthMeanMm": 3.083202478583704,
+            "depthP95Mm": 12.882702059609086,
+            "normalMeanDeg": 19.629739534768106,
+            "normalP95Deg": 35.50327828354337
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "ea4e3f5b8825a8ea7c5091128fdebd668c001aa56439ce159c57deda736f7b56"
+    },
+    {
+      "yaw": -35,
+      "pitch": -15,
+      "actualSharedCommonPx": 6928,
+      "targetRegionPx": 8082,
+      "sharedCoverage": 0.8572135609997525,
+      "arms": {
+        "Seed": {
+          "roiIoU": 0.6741452991452992,
+          "targetCoverage": 0.8588220737441228,
+          "actualSourceRegionPx": 8082,
+          "candidateRegionPx": 9155,
+          "pairCommon": {
+            "px": 6941,
+            "depthMeanMm": 3.790143756804016,
+            "depthP95Mm": 11.16439199625606,
+            "normalMeanDeg": 27.84585988009595,
+            "normalP95Deg": 51.74034138499945
+          },
+          "allArmCommon": {
+            "px": 6928,
+            "depthMeanMm": 3.791276246037566,
+            "depthP95Mm": 11.168661451996833,
+            "normalMeanDeg": 27.855039392311262,
+            "normalP95Deg": 51.74034138499945
+          }
+        },
+        "A": {
+          "roiIoU": 0.6736954620542221,
+          "targetCoverage": 0.8578322197475873,
+          "actualSourceRegionPx": 8082,
+          "candidateRegionPx": 9142,
+          "pairCommon": {
+            "px": 6933,
+            "depthMeanMm": 2.632411604021393,
+            "depthP95Mm": 8.56003066060326,
+            "normalMeanDeg": 20.447394823698538,
+            "normalP95Deg": 36.48705076163521
+          },
+          "allArmCommon": {
+            "px": 6928,
+            "depthMeanMm": 2.632886776268143,
+            "depthP95Mm": 8.567396424523148,
+            "normalMeanDeg": 20.441016425575718,
+            "normalP95Deg": 36.482984942627965
+          }
+        },
+        "B": {
+          "roiIoU": 0.6732394366197183,
+          "targetCoverage": 0.8575847562484533,
+          "actualSourceRegionPx": 8082,
+          "candidateRegionPx": 9144,
+          "pairCommon": {
+            "px": 6931,
+            "depthMeanMm": 3.082510863699682,
+            "depthP95Mm": 12.87842090166134,
+            "normalMeanDeg": 19.62695261314156,
+            "normalP95Deg": 35.50327828354337
+          },
+          "allArmCommon": {
+            "px": 6928,
+            "depthMeanMm": 3.083195797646309,
+            "depthP95Mm": 12.882702059609107,
+            "normalMeanDeg": 19.622692179998147,
+            "normalP95Deg": 35.50327828354337
+          }
+        }
+      },
+      "actualSourceROIMaskSHA": "e8eaaced6fbdd16a456d45ba10deae70d1bd7603c84b8b92b2fd19ee686222d0"
+    }
+  ],
+  "actualSourceDonorMorphStates": {
+    "Rest": {
+      "A": {
+        "originalGlobalPairs": 14,
+        "candidateGlobalPairs": 14,
+        "newGlobalPairs": 0,
+        "newLocalPairs": 0,
+        "oldLocalPairs": 0,
+        "candidateLocalPairs": 0,
+        "newActiveDegenerate": 0,
+        "newActiveOrientationFlip": 0,
+        "originalGlobalDegenerate": 2,
+        "candidateGlobalDegenerate": 2,
+        "physicalGate": true
+      },
+      "B": {
+        "originalGlobalPairs": 14,
+        "candidateGlobalPairs": 14,
+        "newGlobalPairs": 0,
+        "newLocalPairs": 0,
+        "oldLocalPairs": 0,
+        "candidateLocalPairs": 0,
+        "newActiveDegenerate": 0,
+        "newActiveOrientationFlip": 0,
+        "originalGlobalDegenerate": 2,
+        "candidateGlobalDegenerate": 2,
+        "physicalGate": true
+      }
+    },
+    "BilateralBlink": {
+      "A": {
+        "originalGlobalPairs": 64,
+        "candidateGlobalPairs": 64,
+        "newGlobalPairs": 0,
+        "newLocalPairs": 0,
+        "oldLocalPairs": 24,
+        "candidateLocalPairs": 24,
+        "newActiveDegenerate": 0,
+        "newActiveOrientationFlip": 0,
+        "originalGlobalDegenerate": 2,
+        "candidateGlobalDegenerate": 2,
+        "physicalGate": true
+      },
+      "B": {
+        "originalGlobalPairs": 64,
+        "candidateGlobalPairs": 64,
+        "newGlobalPairs": 2,
+        "newLocalPairs": 2,
+        "oldLocalPairs": 24,
+        "candidateLocalPairs": 24,
+        "newActiveDegenerate": 0,
+        "newActiveOrientationFlip": 0,
+        "originalGlobalDegenerate": 2,
+        "candidateGlobalDegenerate": 2,
+        "physicalGate": false
+      }
+    },
+    "MouthA": {
+      "A": {
+        "originalGlobalPairs": 0,
+        "candidateGlobalPairs": 0,
+        "newGlobalPairs": 0,
+        "newLocalPairs": 0,
+        "oldLocalPairs": 0,
+        "candidateLocalPairs": 0,
+        "newActiveDegenerate": 0,
+        "newActiveOrientationFlip": 0,
+        "originalGlobalDegenerate": 2,
+        "candidateGlobalDegenerate": 2,
+        "physicalGate": true
+      },
+      "B": {
+        "originalGlobalPairs": 0,
+        "candidateGlobalPairs": 0,
+        "newGlobalPairs": 0,
+        "newLocalPairs": 0,
+        "oldLocalPairs": 0,
+        "candidateLocalPairs": 0,
+        "newActiveDegenerate": 0,
+        "newActiveOrientationFlip": 0,
+        "originalGlobalDegenerate": 2,
+        "candidateGlobalDegenerate": 2,
+        "physicalGate": true
+      }
+    }
+  },
+  "superiorityGatesBvsA": {
+    "heldDepthGain10pct": false,
+    "frontGraphP95Nonworse": true,
+    "heldNormalWithin1deg": true,
+    "trueSampledP95Within0p5mm": true,
+    "heldROIandCoverageWithin0p02": true,
+    "physicalMorph": false
+  },
+  "compactNoninferiorityBvsA": {
+    "frontGraphP95Within0p5mm": true,
+    "heldDepthWithin0p5mm": true,
+    "heldNormalWithin1deg": true,
+    "trueSampledP95Within0p5mm": true,
+    "heldROIandCoverageWithin0p02": true,
+    "physicalMorph": false,
+    "fewerControls9vs151": true
+  },
+  "initialSeedGain10pct": {
+    "A": true,
+    "B": true
+  },
+  "boards": {
+    "actual-held-region-clay.jpg": "c7293fcceef950617e408fcf98e9c5a2d386001489d788dfb606fa89ec75c9ad",
+    "actual-front-oblique-wire.jpg": "b7b99c4758c7d2a453ade62374ca0e4cf489406bd3c808f1a8d1f2c443b5630b",
+    "actual-donor-native-morph-clay.jpg": "08e583bf5cc339e97505960b837a3b102817281b38745ec6075bb16a89e4c480",
+    "actual-observation-qualification.jpg": "88b18f4ed665c7042b8e8ec421247bb1e3037848ad25a98b88959610ce4df811"
+  }
+}
