@@ -6,7 +6,7 @@
 
 **Metrics.** Conflict precision/recall and localization, handedness/part-count accuracy, false-positive rate on coherent views, downstream 3D quality, and runtime.
 
-- [e1](e1/experiment.ipynb): actual coarse-model chirality/occlusion (coherent-negative stage 4/4; 6 to 0 false flags on 30 known coherent observations; no positive sensitivity measured).
+- [e1](e1/experiment.ipynb): actual coarse-model visibility/identity consistency: original Fischl 30 coherent-negative observations 4/4, false flags6→0 unchanged; real retrospective GirlA semantic-ID positives now measured, 5 positives/5 unknown/0 held AI negatives, 10 native coherent controls. A1/B positives2/5→1/5, actual opposite swaps2/2→1/2, native false2→0, localization10.998px; follow-up4/8 reject. Semantic labels, not physical chirality/geometry.
 - [e2](e2/README.md): opposite-view mirror check on eleven real AI sheets, plus a worked sword-side conflict (positive for repeated panels; misses a front-oblique posing as a rear-oblique).
 - [e3](e3/experiment.ipynb): actual Fischl one-vs-two anchor comparison. 3/4 gates; zero contradictions in either arm prevents a positive primary result.
 - [e4](e4/experiment.ipynb): actual Willow video temporal residual. Motion compensation misses the distinction between a known abrupt change and ordinary changing visibility; primary gate fails.

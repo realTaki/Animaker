@@ -1,0 +1,12 @@
+{
+ "experimental_id":"Q5/e1",
+ "placement":"researches/Q5/e1/positive-conflicts",
+ "status_recommendation":"completed_scoped_mixed_negative",
+ "status_en":"Complete: original 4/4 coherent-negative gates pass; actual known-source retrospective semantic-ID positives now measured, 4/8 rejects.",
+ "status_zh":"已完成：原同源无冲突实验4/4通过；真实已生成语义错标正例已补测，4/8不通过。",
+ "criterion_en":"Original native false-conflict/coverage/localization gates retained; extension tests sensitivity ≥60%, noninferiority to yaw-aware baseline, both real opposite-ID swaps and positive coverage ≥70%. 5 qualified positive/5 unknown held AI, no held AI negatives; 10 native coherent controls separate.",
+ "criterion_zh":"保留原生一致样本误报、覆盖和定位标准；扩展要求正例检出率≥60%、不劣于相机角度基准、检出两个真实左右ID互换，正例决策覆盖≥70%。AI留出5正例/5未知、没有负例，原生10一致对照独立计分。",
+ "result_en":"Native false flags A1→B 2→0 on10, coverage .60→.80; B localization 10.998px exceeds10. Genuine AI semantic conflicts A1 2/5 vs B1/5, actual opposite swaps2/2 vs1/2. Held AI precision n/a. Original Fischl data unchanged. 1px overlap at >210px centroid separation caused false consistency.",
+ "result_zh":"10个原生一致对照A1→B误报2→0、覆盖60%→80%，B定位10.998px超10px门槛；真实AI语义错标A1检2/5、B检1/5，互换2/2→1/2。AI留出无负例，精确率不可估计。原Fischl结果不变。相距210px仍因仅1像素重合误判一致。",
+ "skill_limit":"Use coarse reprojection/visibility to reduce false conflict from ordinary occlusion. It is not sufficient to confirm semantic identity: any-overlap acceptance can miss true discrepancies. Keep identity conflicts/unknowns and independent cue evidence separate; no physical chirality or geometry correction claim. No tested replacement threshold."
+}

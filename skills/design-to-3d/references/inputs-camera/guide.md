@@ -55,3 +55,21 @@ When calibrated image observations are consistent with a genuine native source, 
 ### Distinguish camera chirality and native semantic attachment side
 
 When a known asymmetric part and camera sign could both vary, jointly evaluate local RGB/contour and independent semantic side landmarks under qualified observations, separating wrong-yaw candidates from opposite-side candidates at the same yaw. [Q1/e9](../../../../researches/Q1/e9/experiment.ipynb) actual CC0 Akane eight signed source views with known magnitude: local A already identifies all8 unique, independent known hairpin anchor B available5/8 with3 local fallbacks; both exact source placement and five fresh held images. Wrong-yaw margin improves but same-yaw opposite-side nearest rival stays at paired margin .057846, no further ambiguity. Choose an independent qualified marker when actual local sign support is weak; sample-visible cue confidence is not arbitrary image mirror correction or global camera identifiability.
+
+### Qualify local semantic conflicts with genuine positive evidence
+
+Use coarse 3D visibility to distinguish apparent side changes/occlusion from
+identity contradictions, while independently checking the actual visible
+semantic cue and its location. The original
+[Q5/e1](../../../../researches/Q5/e1/experiment.ipynb) Fischl coherent-negative
+stage passed four gates (false flags 6→0 on 30 known coherent observations).
+The appended known-source GirlA semantic-positive check is separate and
+rejected four of eight gates: A1 detects 2/5 known positives, B detects 1/5,
+despite fewer false flags in ten native coherent controls. One nominal pixel
+overlap at 210.599px centroid separation spuriously satisfied any-overlap
+acceptance. Use source-confirmed positive examples and coherent controls
+separately; test meaningful localization and cue identity rather than
+treating any overlap as consistency. Keep unknown labels unscored, and
+report AI-domain precision as unavailable when there are no eligible
+same-domain negatives. This evidence does not qualify a replacement decision
+rule or establish real physical mirror/chirality or geometry correction.

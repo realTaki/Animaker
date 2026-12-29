@@ -5231,31 +5231,31 @@
         {
           "id": "e1",
           "title": {
-            "en": "Chirality",
-            "zh": "镜像一致性"
+            "en": "Local semantic cue consistency",
+            "zh": "局部语义部件一致性"
           },
-          "status": "active",
+          "status": "mixed",
           "summary": {
-            "en": "4/4 coherent-source gates; false flags 6→0 of 30. True conflict sensitivity open.",
-            "zh": "真实一致源 4/4；30 例误报 6→0。真实冲突检出率仍待验证。"
+            "en": "Fischl coherent negatives 4/4 pass; known-source GirlA semantic positives 4/8 reject.",
+            "zh": "Fischl一致负例4/4通过；GirlA同源语义正例补测4/8拒绝。"
           },
           "link": "researches/Q5/e1/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Can a shared 3D cue model distinguish ordinary occlusion and apparent side changes from a real local inconsistency?",
-              "zh": "共享三维部件模型能否区分普通遮挡、视觉上的换侧与真正的局部矛盾？"
+              "en": "Can coarse visible cue reprojection distinguish real semantic identity conflict from ordinary occlusion or apparent side change?",
+              "zh": "粗略可见部件重投影能否区分真实语义身份矛盾与普通遮挡或表观换侧？"
             },
             "comparison": {
-              "en": "Raw and yaw-aware image-side rules versus three coarse ellipsoids with occlusion-aware reprojection; actual Fischl cues, seven training cameras and ten new held cameras.",
-              "zh": "比较原始及考虑偏航角的左右侧规则，与三个粗略椭球加遮挡重投影；真实 Fischl 部件，7 个拟合、10 个新留出视角。"
+              "en": "Original real Fischl 30 negative observations, 7 training/10 held cameras; original side and yaw-aware rules vs B coarse 3D visibility. Follow-up actual CC0 GirlA existing Q3/e12 recolor with two native cue groups: 7 native fit views, 5 known held AI positives/5 unknown, no same-sheet held negatives; 10 native coherent controls separate.",
+              "zh": "原真实Fischl 30一致负例、7拟合10留出；原始/偏航侧规则对B粗3D可见性。补测真实CC0 GirlA既有Q3/e12重着色、2原生部件：7原生拟合视角、AI留出5已知正例/5未知、无同域已知负例；10原生一致对照独立。"
             },
             "criteria": {
-              "en": "Predeclared: false flags ≤10%, ≥50% fewer than yaw-aware baseline, decision coverage ≥70%, median visible centroid error ≤10 px at 320 resolution.",
-              "zh": "预先锁定：误报率 ≤10%，比偏航基线少 ≥50%，有效判断覆盖 ≥70%，320 分辨率下可见中心误差中位数 ≤10 像素。"
+              "en": "Original four: native false flags≤10%, ≥50% reduction vs yaw, coverage≥70%, visible centroid median≤10px. Follow-up same four plus ≥60% source-confirmed semantic positive sensitivity, ≥A1, all known opposite-ID swaps flagged, positive coverage≥70%; unknowns unscored and AI precision n/a without eligible negatives.",
+              "zh": "原四门：一致源误报≤10%、相对偏航少≥50%、覆盖≥70%、可见中心中位误差≤10像素。补测同四门＋语义正例检出≥60%、≥A1、已知左右色ID互换全部检出、正例覆盖≥70%；未知不计分，无合格同域负例不报AI精确率。"
             },
             "conclusion": {
-              "en": "Coherent-negative subtest passed 4/4: false flags 6→0 of 30, coverage 70→100%, median centroid error 1.67 px. Genuine conflict detection sensitivity is still untested. Only one naturally asymmetric character, oracle semantic masks and source-derived non-cue context; no true positive conflicts or autonomous segmentation test.",
-              "zh": "真实一致源子测试 4/4 通过：30 项误报 6→0，覆盖率 70%→100%，中心误差中位数 1.67 像素。真实冲突检出率仍待验证。仅一个真实非对称角色，使用真实语义遮罩和源模型的其他部件作为遮挡先验；没有真正冲突正例或自动分割检验。"
+              "en": "Original 4/4 and 30 negatives preserved, false flags6→0. Follow-up 4/8 reject: native2→0 of10 (coverage .60→.80), localization10.998px; actual AI semantic positives A1 2/5 vs B1/5 and swaps2/2→1/2. One nominal overlap pixel at centroid separation210.599px means original any-overlap accepts a true semantic conflict. Retrospective known source, no actual physical chirality or geometry.",
+              "zh": "原4/4与30一致负例不变、误报6→0。补测4/8拒绝：10原生误报2→0（覆盖.60→.80）、定位10.998px；真实AI语义正例A1检2/5对B1/5、互换2/2→1/2。相距210.599像素仅1像素重叠，原任意重叠规则错认一致。回顾性已知源，无真实物理镜像或几何结论。"
             },
             "evidence": "researches/Q5/e1/experiment.ipynb"
           }
@@ -14280,6 +14280,30 @@
       "caption": {
         "en": "Pointed top resembles source but profile/depth fail.",
         "zh": "顶视尖端更近源，但侧面与深度失败。"
+      }
+    },
+    {
+      "id": "q5-e1-actual-semantic-positive-rear",
+      "qid": "Q5/e1",
+      "title": {
+        "en": "Actual opposite semantic ID swaps",
+        "zh": "实际左右语义ID互换"
+      },
+      "caption": {
+        "en": "One nominal overlap pixel made B accept a true semantic conflict.",
+        "zh": "仅1像素重合使B漏判真实语义矛盾。"
+      }
+    },
+    {
+      "id": "q5-e1-actual-semantic-positive-comparison",
+      "qid": "Q5/e1",
+      "title": {
+        "en": "Actual held semantic conflicts",
+        "zh": "真实留出语义矛盾"
+      },
+      "caption": {
+        "en": "Five positives/five unknown, sensitivity 2/5→1/5.",
+        "zh": "5正例/5未知，检出2/5→1/5。"
       }
     }
   ],

@@ -1,0 +1,20 @@
+protocol.md: OK
+qualification-lock.sha256: OK
+source_qualify.py: OK
+two_sided_raster.py: OK
+qualification.json: OK
+prepared/receipt.json: OK
+prepared/native-fit-masks.npz: OK
+prepared/coarse-noncue-context.npz: OK
+fit_extension.py: OK
+evaluate_extension.py: OK
+source-staging/original-e1/fit.py: OK
+source-staging/original-e1/evaluate.py: OK
+source-staging/original-e1/source_capture.py: OK
+source-staging/original-e1/config.json: OK
+native {'A0': {'n': 10, 'flags': 4, 'abstain': 3, 'coverage': 0.7, 'flagRate': 0.4, 'flagRateDecided': 0.5714285714285714, 'falseConflicts': 4, 'falseConflictRateAll': 0.4, 'falseConflictRateDecided': 0.5714285714285714}, 'A1': {'n': 10, 'flags': 2, 'abstain': 4, 'coverage': 0.6, 'flagRate': 0.2, 'flagRateDecided': 0.3333333333333333, 'falseConflicts': 2, 'falseConflictRateAll': 0.2, 'falseConflictRateDecided': 0.3333333333333333}, 'B': {'n': 10, 'flags': 0, 'abstain': 2, 'coverage': 0.8, 'flagRate': 0.0, 'flagRateDecided': 0.0, 'falseConflicts': 0, 'falseConflictRateAll': 0.0, 'falseConflictRateDecided': 0.0}} localization {'nativeTrueVisible': 6, 'nativePredictedVisible': 7, 'nativeBothVisible': 6, 'nativeVisibilityRecall': 1.0, 'nativeVisibilityPrecision': 0.8571428571428571, 'nativeMedianCommonVisibleCentroidPx': 10.997746786250746, 'nativeMeanUnionIoU': 0.23728717132284408} AI {'A0': {'sensitivityAllKnownPositive': 0.0, 'knownPositiveDecisionCoverage': 1.0, 'truePositiveFlags': 0, 'knownPositiveN': 5, 'falseNegativeOrAbstain': 5, 'knownPositiveAbstentions': 0, 'oppositeSwapFlags': 0, 'oppositeSwapN': 2, 'sameSheetKnownNegativeCount': 0, 'sameSheetFalsePositiveRate': None, 'sameSheetPrecision': None, 'knownTruthCoverage': 1.0, 'unknownCount': 5, 'unknownFlagCount': 3, 'unknownAbstentions': 1, 'unknownsNotScored': True}, 'A1': {'sensitivityAllKnownPositive': 0.4, 'knownPositiveDecisionCoverage': 0.6, 'truePositiveFlags': 2, 'knownPositiveN': 5, 'falseNegativeOrAbstain': 3, 'knownPositiveAbstentions': 2, 'oppositeSwapFlags': 2, 'oppositeSwapN': 2, 'sameSheetKnownNegativeCount': 0, 'sameSheetFalsePositiveRate': None, 'sameSheetPrecision': None, 'knownTruthCoverage': 0.6, 'unknownCount': 5, 'unknownFlagCount': 2, 'unknownAbstentions': 2, 'unknownsNotScored': True}, 'B': {'sensitivityAllKnownPositive': 0.2, 'knownPositiveDecisionCoverage': 1.0, 'truePositiveFlags': 1, 'knownPositiveN': 5, 'falseNegativeOrAbstain': 4, 'knownPositiveAbstentions': 0, 'oppositeSwapFlags': 1, 'oppositeSwapN': 2, 'sameSheetKnownNegativeCount': 0, 'sameSheetFalsePositiveRate': None, 'sameSheetPrecision': None, 'knownTruthCoverage': 1.0, 'unknownCount': 5, 'unknownFlagCount': 0, 'unknownAbstentions': 3, 'unknownsNotScored': True}} anchor {'A0': {'n': 2, 'flags': 0, 'abstain': 0, 'coverage': 1.0, 'flagRate': 0.0, 'flagRateDecided': 0.0}, 'A1': {'n': 2, 'flags': 0, 'abstain': 0, 'coverage': 1.0, 'flagRate': 0.0, 'flagRateDecided': 0.0}, 'B': {'n': 2, 'flags': 0, 'abstain': 0, 'coverage': 1.0, 'flagRate': 0.0, 'flagRateDecided': 0.0}} gates {'nativeAbsoluteFalseConflict': True, 'nativeRelativeVsA1': True, 'nativeCoverage': True, 'nativeLocalization': False, 'positiveSensitivity': False, 'positiveNoninferiorA1': False, 'allActualOppositeSwapsFlagged': False, 'positiveCoverage': True} actual elapsed 0.8479137009999249 peak 95564
+actual primary positives [(2, 3, False, {'A0': 'consistent_visible', 'A1': 'consistent_visible', 'B': 'consistent_visible'}), (3, 3, False, {'A0': 'consistent_visible', 'A1': 'abstain', 'B': 'consistent_visible'}), (5, 4, False, {'A0': 'consistent_visible', 'A1': 'abstain', 'B': 'consistent_visible'}), (6, 3, True, {'A0': 'consistent_visible', 'A1': 'conflict_side', 'B': 'conflict_localization'}), (6, 4, True, {'A0': 'consistent_visible', 'A1': 'conflict_side', 'B': 'consistent_visible'})]
+
+real	0m1.790s
+user	0m1.713s
+sys	0m0.487s

@@ -1,6 +1,6 @@
 # Q5/e1 — Coarse-model reprojection for local semantic consistency
 
-**Status:** active; actual coherent-source repeat completed, coherent-negative gate 4/4 passed and independently replayed; positive conflict sensitivity remains unmeasured.
+**Status:** mixed, completed scoped evidence. Original actual coherent-negative gate 4/4 independently passed; the retrospective real semantic-ID positive follow-up rejects 4/8. Neither result validates physical chirality correction.
 
 Read the single executed [experiment notebook](experiment.ipynb) for the real-model result, actual multi-angle projection figure, and the genuine Willow AI-reference side/occlusion challenge. The earlier synthetic check (historical label Q1/e3) remains in Git history.
 
@@ -25,3 +25,7 @@ Original frozen code/config/protocol are unchanged; portable preregistration man
 The negative cohort uses oracle visible semantic masks and nearly full source-derived non-cue context (6913 coarse triangles); it establishes actual visibility/localization under a strong prior. It cannot establish image-only reconstruction or positive detection sensitivity. Willow retains a real apparent profile-side anomaly as uncertain. This is distinct from e3 (single/two-anchor generation comparison) and e4 (temporal change).
 
 The [independent owner replay receipt](independent-replay.json) records exact scientific fields and source/candidate-comparison images. The Willow board is byte-identical with Pillow 12.1.1 on the replay host; Pillow 13 changes only presentation pixels.
+
+## Actual semantic-ID positive follow-up
+
+[Scoped extension evidence](positive-conflicts/README.md) in the same [single executed reader](experiment.ipynb): existing GirlA CC0 source and original Q3/e12 generated semantic recolor, five source-confirmed held semantic-ID positives, five unknowns, no held AI negatives, and ten separate native coherent controls. A1/B known AI positive detection 2/5→1/5; opposite semantic swaps 2/2→1/2, native false flags 2→0 of ten; one actual nominal pixel overlap at 210.599px centroid separation was wrongly accepted. B native localization 10.998px exceeds 10. Four of eight gates pass: reject sensitivity, retain false-conflict triage mechanism only. The original Fischl 30 coherent observations, four passed gates, original result/protocol and independent receipt remain unchanged. No precision estimate without same-domain held known AI negatives, no physical chirality or autonomous segmentation claim. Actual retrospective source exposure disclosed.
