@@ -87,3 +87,8 @@ When a known native fitted wardrobe dictionary offers explicit OFF controls, use
 ### An inactive component is a reversible display state, not physical stow repair
 
 When source-native OFF support contains an entire known semantic connected component, preserve original neutral/model/morph data and qualify a reversible exact inactive display mask against actual author stow across held views. [Q9/e59](../../../../researches/Q9/e59/experiment.ipynb) true Akane Q ring matches all16 held RGB/owner views, but hairpin only11/16 despite all silhouettes exact; author residual red pixels are real. Keep exact original active-face semantics explicit and test raw geometric and chosen active contact domain separately. Visibility metadata alone is not physical deletion or repair; retain source authoring controls.
+
+
+### Qualify a native accessory's actual attachment coordinates
+
+For rigid accessories moving with measured semantic hair/clothing controls, examine true support, rigid frame and original source attachment identity before predicting the pose. [Q9/e62](../../../../researches/Q9/e62/experiment.ipynb) actual Akane pin source rigid representation floor near zero, but a reasonable nearest-neutral-host correspondence gives translation vs proper Kabsch both0/2; held native RMS10.563→10.523mm and local visibility still poor. Prefer verified semantic attachment correspondence and actual local held silhouette/owner/clearance; a correct transform family cannot compensate for incorrect host anchors.

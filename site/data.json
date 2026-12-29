@@ -6827,6 +6827,134 @@
             },
             "evidence": "researches/Q9/e61/experiment.ipynb"
           }
+        },
+        {
+          "id": "e62",
+          "title": {
+            "en": "Actual native hair-host rigid attachment transfer",
+            "zh": "实际原生发型承载刚性附件传递"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both0/2; correct rigid family, incorrect attachment policy.",
+            "zh": "均0/2；刚性族正确，连接策略错误。"
+          },
+          "link": "researches/Q9/e62/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does proper rigid transport of the same known moving native hair anchors recover actual separate author hairpin pose better than translation?",
+              "zh": "同已知移动原生发型锚点的正刚性传递能否比平移更好恢复实际独立作者发夹姿态？"
+            },
+            "comparison": {
+              "en": "True CC0 Akane PC Hair_front and separate two original native pin components; two actual author short/big host endpoints known, original pin targets withheld. A mean anchor translation vs B proper Kabsch; same nearest neutral host anchors.",
+              "zh": "真实CC0 Akane PC Hair_front与独立两原生发夹部件；已知两实际作者short/big承载端点，留出原发夹目标。A均值平移/B正刚性Kabsch；同最近中性承载锚。"
+            },
+            "criteria": {
+              "en": "Actual source native local pin shape/appearance and source-relative contact gates; B ≥20% mean gain with noninferiority, exact original outside attributes.",
+              "zh": "实际源原生局部发夹形状/外观及源相对接触门；B均值改善≥20%且非劣，外部属性精确。"
+            },
+            "conclusion": {
+              "en": "Both0/2 fail, mean10.563→10.523mm; local pin IoU .2618→.2784; true author rigid floor .0000845/.0000056mm, new host168→145, self11→12. B4/5 relative reject.",
+              "zh": "均0/2失败，均值10.563→10.523mm；局部IoU .2618→.2784；真实作者刚性底误差.0000845/.0000056mm；新承载168→145、自碰11→12，B相对4/5拒绝。"
+            },
+            "evidence": "researches/Q9/e62/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e63",
+          "title": {
+            "en": "Actual native gait source-phase alignment",
+            "zh": "实际原生步态源相位对齐"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Strong relative phase benefit; both2/6 absolute reject.",
+            "zh": "相位相对收益强；均2/6绝对拒绝。"
+          },
+          "link": "researches/Q9/e63/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can source-only low-exit/swing phase matching improve actual native Walk→Run transition over matching normalized phase?",
+              "zh": "仅源低离地/摆动相位匹配能否改善实际Walk→Run原生过渡？"
+            },
+            "comparison": {
+              "en": "Actual Pilot original Walk/Run, source corrected connected outsole and same .20s blend/true source rates/25 native keys, four fixed starts. A same phase vs B source phase map, each49 actual dense states and four midpoint strict evaluations.",
+              "zh": "真实Pilot原Walk/Run、源修正连接外底，同.20s混合/真实源速率/25原生键，4固定起点。A同相位/B源相位映射，各49实际密集状态及4中点严格评估。"
+            },
+            "criteria": {
+              "en": "Preserve actual source/endpoints; source-envelope/support, virtual residual≤400mm/s, boundary≤500mm/s, zero novel exact pair IDs and actual native readback. B relative gain and noninferiority.",
+              "zh": "保真实源/端点；源包络/支撑，虚拟残差≤400mm/s、边界≤500mm/s，零新增精确对及实物读回；B相对收益和非劣。"
+            },
+            "conclusion": {
+              "en": "Both2/6, B4/4 relative; pooled2273.703→544.934mm/s (−76.03%, denominators10897→6612), support40/44→56/56, actual novel118→64. Both fail depth/residual/boundary/contact; not a true authored transition or measured slip.",
+              "zh": "均2/6、B相对4/4；池2273.703→544.934mm/s（−76.03%，分母10897→6612），支撑40/44→56/56、新118→64。均深度/残差/边界/接触失败；非真作者过渡或测滑。"
+            },
+            "evidence": "researches/Q9/e63/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e64",
+          "title": {
+            "en": "Exact native radius-bucket broadphase",
+            "zh": "精确原生半径分桶宽相"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Exact arrays and 2.956× CPU; novelty qualification fails.",
+            "zh": "数组精确和2.956×CPU；新颖度资格失败。"
+          },
+          "link": "researches/Q9/e64/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can deterministic radius class bounds accelerate the same original conservative triangle candidates and exact strict predicate?",
+              "zh": "确定性半径类别界能否加速同原三角保守候选及精确严格谓词？"
+            },
+            "comparison": {
+              "en": "Actual Willow V10 three native states and original CC0 GirlA rest, full fixed native ROI and same final sphere/AABB/index exclusion. A global max vs B5 radius classes, identical exact predicate.",
+              "zh": "真实Willow V10三个原生状态与原CC0 GirlA静止，完整固定原生ROI，同末球/AABB/索引排除。A全局最大、B5半径类，同精确谓词。"
+            },
+            "criteria": {
+              "en": "Every exact candidate/strict ID and timed parity, meaningful CPU improvement/noninferiority, genuine new native source strict variation as separate prereg gate.",
+              "zh": "全部精确候选/严格ID及测时一致，有意义CPU改善/非劣，真实新原生严格变化独立预注册门。"
+            },
+            "conclusion": {
+              "en": "All371627 conservative/11175 strict exact, CPU22.7416→7.6921s (−66.18%), raw neighbors80.75M→6.23M. Strict5/6 reject only missing actual novel strict denominator; no unsafe skipping, raw-index scope and no default.",
+              "zh": "全371627保守/11175严格精确，CPU22.7416→7.6921s（−66.18%），原邻居80.75M→6.23M。严格5/6仅缺实际新严格分母；非危险跳过，原始索引域且无默认。"
+            },
+            "evidence": "researches/Q9/e64/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e65",
+          "title": {
+            "en": "Actual native physical lineage adjacency audit",
+            "zh": "实际原生物理溯源邻接审计"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "5/5 audit integrity, real exclusion counterexample.",
+            "zh": "5/5审计完整性，真实排除反例。"
+          },
+          "link": "researches/Q9/e65/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "What actual strict positives change when a native raw-index pair exclusion uses true original physical vertex lineage?",
+              "zh": "原生原始索引对排除改用真实原物理点溯源时，哪些实际严格阳性变化？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino7 original same-triangle states, A raw-index adjacency vs B known original physical lineage only; same geometry/strict predicate. All removed candidates independent native witness verification; four genuine fresh subframes.",
+              "zh": "真实CC0 Siroino7原同三角状态，A原始索引邻接/B已知原物理溯源，仅改排除；同几何/严格谓词。所有移除候选独立原生验证，4真实新子帧。"
+            },
+            "criteria": {
+              "en": "Exact conserved original native geometry/face identities; full same-predicate audit and independent removed-pair witness agreement, not a gate claiming physical exclusion is safe.",
+              "zh": "原生几何/原面ID保留精确；全同谓词审计及独立移除对见证一致，非物理排除安全门。"
+            },
+            "conclusion": {
+              "en": "5/5 audit, 12110 excluded candidate occurrences checked, one genuine development strict pair sharing single physical vertex .506757mm away. Fresh85/85 strict and9 novel identical; not safe-adjacency-exclusion proof.",
+              "zh": "5/5审计，检查12110排除候选发生；开发一真实共享单物理点严格对距.506757mm。新85/85严格、9新对相同；非安全邻接排除证明。"
+            },
+            "evidence": "researches/Q9/e65/experiment.ipynb"
+          }
         }
       ]
     },
@@ -11041,6 +11169,126 @@
       "caption": {
         "en": "Report true local maxima separately from bulk P95.",
         "zh": "实际局部max与整体P95分开报告。"
+      }
+    },
+    {
+      "id": "q9-native-hairpin-host-source",
+      "qid": "Q9/e62",
+      "title": {
+        "en": "Actual native hair-host source qualification",
+        "zh": "实际原生发型承载源资格"
+      },
+      "caption": {
+        "en": "Source host motion known, author pin target withheld.",
+        "zh": "源承载动作已知，作者发夹目标留出。"
+      }
+    },
+    {
+      "id": "q9-native-hairpin-host-full",
+      "qid": "Q9/e62",
+      "title": {
+        "en": "Actual native hairpin host held views",
+        "zh": "实际原生发夹承载留出"
+      },
+      "caption": {
+        "en": "Actual local pose not recovered despite almost identical whole head.",
+        "zh": "实际局部姿态未恢复，尽管全头近似一致。"
+      }
+    },
+    {
+      "id": "q9-native-hairpin-host-local",
+      "qid": "Q9/e62",
+      "title": {
+        "en": "Actual local pin source/transport comparison",
+        "zh": "实际局部发夹源/传递对比"
+      },
+      "caption": {
+        "en": "Rigid family valid, nearest host anchors incorrect.",
+        "zh": "刚性族有效，最近承载锚点不准。"
+      }
+    },
+    {
+      "id": "q9-native-gait-sole-source-first",
+      "qid": "Q9/e63",
+      "title": {
+        "en": "Actual initial native sole source qualification",
+        "zh": "实际初始原生鞋底源资格"
+      },
+      "caption": {
+        "en": "Retain original broad source inspection.",
+        "zh": "保留初始宽源检查。"
+      }
+    },
+    {
+      "id": "q9-native-gait-sole-source-qualified",
+      "qid": "Q9/e63",
+      "title": {
+        "en": "Actual corrected connected outsole source qualification",
+        "zh": "实际修正连接外底源资格"
+      },
+      "caption": {
+        "en": "Before-candidate corrected actual native support.",
+        "zh": "候选前修正真实原生支撑。"
+      }
+    },
+    {
+      "id": "q9-native-gait-phase-stock",
+      "qid": "Q9/e63",
+      "title": {
+        "en": "Actual native Walk→Run phase comparison",
+        "zh": "实际原生Walk→Run相位对比"
+      },
+      "caption": {
+        "en": "Real source clips, not target motion capture.",
+        "zh": "真实源片段，非目标动作捕捉。"
+      }
+    },
+    {
+      "id": "q9-native-gait-phase-actual-metrics",
+      "qid": "Q9/e63",
+      "title": {
+        "en": "Actual gait alignment held metrics",
+        "zh": "实际步态对齐留出指标"
+      },
+      "caption": {
+        "en": "Relative improvement and absolute physical failures both shown.",
+        "zh": "同时展示相对改善及绝对物理失败。"
+      }
+    },
+    {
+      "id": "q9-native-gait-phase-sole-trajectories",
+      "qid": "Q9/e63",
+      "title": {
+        "en": "Actual held native material trajectories",
+        "zh": "实际留出原生材料轨迹"
+      },
+      "caption": {
+        "en": "Source proxy only; support and trajectory failures remain.",
+        "zh": "仅源代理；支撑及轨迹失败仍存。"
+      }
+    },
+    {
+      "id": "q9-native-radius-broadphase-scalar",
+      "qid": "Q9/e64",
+      "title": {
+        "en": "Actual exact native broadphase scalar performance",
+        "zh": "实际精确原生宽相标量性能"
+      },
+      "caption": {
+        "en": "Exact candidate/strict arrays, no novel source denominator.",
+        "zh": "候选/严格数组精确，无新源分母。"
+      }
+    },
+    {
+      "id": "q9-native-physical-lineage-adjacency-scalar",
+      "qid": "Q9/e65",
+      "title": {
+        "en": "Actual native lineage adjacency scalar audit",
+        "zh": "实际原生溯源邻接标量审计"
+      },
+      "caption": {
+        "en": "Real shared-vertex strict counterexample, audit pass not exclusion safety.",
+        "zh": "真实共享顶点严格反例，审计通过非排除安全。"
       }
     }
   ],

@@ -1,0 +1,16 @@
+{
+  "all_pass": true,
+  "checks": 277,
+  "actual_full_saved_candidate_pairs_strict_recomputed": 371627,
+  "scope": "Independent static array/aggregate readback, exact full strict predicate chunked over all saved candidate pairs; no A/B or timed broadphase regenerated. Canonical candidate arrays originally independently checked in compare.py.",
+  "result_sha256": "34297f788ab6928374f21f1e65291f4d24238c794e6fbc91e7ebab10cd871d17",
+  "exact_identity_sha256": "fe6817acfe8e0ee72f930fecf1810cbfb69e11a305899aa6d7a1957211ed1a8b",
+  "gates": {
+    "G1_exact_source_and_timed_order": true,
+    "G2_exact_candidate_ID_parity_all": true,
+    "G3_exact_strict_ID_parity_actual_nonempty_and_novel": false,
+    "G4_total_CPU_B_at_least20pct_lower": true,
+    "G5_each_source_and_block_CPU_noninferior10pct": true,
+    "G6_raw_neighbor_occurrences_reduction50pct": true
+  }
+}
