@@ -1,0 +1,19 @@
+--- evaluate.py	2026-12-29 06:27:47.845562301 +0000
++++ evaluate-readback.py	2026-12-29 06:28:50.120732304 +0000
+@@ -15,6 +15,7 @@
+         h,p=l.split(maxsplit=1);assert S(D/p)==h
+     cfg=J('config.json');q=J('qualification.json');c=J('candidate-receipt.json');g=J('geometry-result.json');r=J('held-render/receipt.json');assert g['actualCandidateReceiptSHA256']==S(D/'candidate-receipt.json')
+     assert len(r['records'])==24
++    assert len({z['id']for z in r['records']})==24 and set(r['actualFrameNPZSHA256'])=={z['id']for z in r['records']}
+     images={};summary={};gates={}
+     for role,s in SOURCE.items():
+         a=g['roles'][role]['actualHeldAggregate'];b=a['B'];src=c['roles'][role]
+@@ -31,7 +32,7 @@
+             assert all(row['actualCamera']==rows['Source']['actualCamera']for row in rows.values())
+             parity={}
+             for arm,z in ids.items():
+-                assert S(D/'held-render'/f'{z}.npz')==r['actualFrameNPZSHA256'][z+'.npz']
++                assert S(D/'held-render'/f'{z}.npz')==r['actualFrameNPZSHA256'][z]
+                 v=np.load(D/'private-geometry'/f'{z}-world.npy')
+                 assert v.shape==x[arm]['world'].shape
+                 diff=np.linalg.norm(v.astype(float)-x[arm]['world'].astype(float),axis=1)*1000

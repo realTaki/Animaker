@@ -5771,6 +5771,70 @@
             },
             "evidence": "researches/Q9/e37/experiment.ipynb"
           }
+        },
+        {
+          "id": "e38",
+          "title": {
+            "en": "Equivalent native skin transform summation",
+            "zh": "原生等效蒙皮变换求和"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "B7/7 on qualified fixed-helper source motion; no generic pruning or compression.",
+            "zh": "合格固定辅助源运动B7/7；非通用裁剪/压缩。"
+          },
+          "link": "researches/Q9/e38/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can qualified equivalent source skin matrices be summed into four slots without changing actual native source poses/contacts?",
+              "zh": "合格等效源蒙皮矩阵能否求和至四槽且保持真实原生源姿态/接触？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick6 owners,907 >4-positive source rows, source full8 CPU truth. Actual mapped Pilot diagnostic rotations; A strongest4 normalize vs B sum verified equivalent transform classes.",
+              "zh": "真实CC0 Sick六归属、907个大于四正权源点、CPU full8真值；真实Pilot映射诊断旋转，A最强4归一对B已验证等效类求和。"
+            },
+            "criteria": {
+              "en": "Source integrity and ≤4 slots; true held RMS≤.002mm,max≤.01, normal p95/max≤.01/.03°, no novel original pairs, B≥95% RMS gain if A≥.05mm, native live readback≤.05mm, actual helper matrix equality≤1e−6 across fixed roster.",
+              "zh": "源属性、≤4槽；真实留出RMS≤.002/最大.01毫米、法线p95/最大≤.01/.03°，无新增原始对；A≥.05毫米时B降≥95%，实时回读≤.05毫米，固定动作矩阵等价≤1e−6。"
+            },
+            "conclusion": {
+              "en": "A3/6 B7/7 conditional. Held true full8 RMS .650218→.000027775mm, B inherited18203 exact contacts and0 novel vs A866. Actual class equality only fixed helpers; original full8 stock static, A/B live; no full motion generalization.",
+              "zh": "A3/6、B条件7/7。留出真实full8 RMS .650218→.000027775毫米，B保留18203原接触且无新增对A866。仅固定辅助等效；原full8标准静态、A/B实时，非任意动作通用。"
+            },
+            "evidence": "researches/Q9/e38/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e39",
+          "title": {
+            "en": "Actual native animation key budget",
+            "zh": "实际原生动画键预算"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Willow source-adaptive key placement improves, Pilot and physical strict gates reject5/8.",
+            "zh": "Willow源自适应键改善，Pilot及物理严格门槛5/8失败。"
+          },
+          "link": "researches/Q9/e39/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does native source interpolation-error key selection improve half-budget animation compared with uniform keys?",
+              "zh": "按原生源插值误差选择键，能否较均匀键改善半预算动画？"
+            },
+            "comparison": {
+              "en": "Actual native Willow151→76 and Pilot85→43 keys/qualifying channel, A uniform vs B greedy largest current original-key residual; same stored selected source values/endpoints and actual between-key held.",
+              "zh": "真实Willow每合格通道151→76、Pilot85→43；A均匀对B贪心最大当前原键残差，同保留实际源值/端点及真实键间留出。"
+            },
+            "criteria": {
+              "en": "Each role B held P95≤.8A and≤1mm, part regress≤.1mm, max≤5mm, velocity P95≤1.05A and≤50mm/s, rotation≤1°/translation≤.5mm, no new strict pairs, IoU≥.995/MAE≤4, selected bytes≥48% cut.",
+              "zh": "各角色留出P95≤.8A且≤1毫米、部件退步≤.1毫米、最大≤5毫米；速度p95≤1.05A且≤50毫米/秒，旋转≤1°/平移≤.5毫米、无新增严格对、IoU≥.995/MAE≤4、选中流降≥48%。"
+            },
+            "conclusion": {
+              "en": "B5/8 reject; Willow P95 1.954→.00348mm, Pilot .518→.645; Pilot velocity86.873>50, new exact pairs Willow75→8/Pilot4→11. Streams−49.67/49.41%, whole file−.917/.172%; no production acceptance.",
+              "zh": "B5/8失败；Willow p95 1.954→.00348毫米、Pilot .518→.645；Pilot速度86.873>50、新严格对Willow75→8/Pilot4→11。流降49.67/49.41%，整文件降.917/.172%；非生产验收。"
+            },
+            "evidence": "researches/Q9/e39/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6073,6 +6137,70 @@
               "zh": "B6/7失败：假31101→2727（降91.23%），精确.5791→.9400、头发真召回.96173→.95987；边界86.331→5.831仍>5。相同实际源，仅代理非完整光照/艺术。"
             },
             "evidence": "researches/Q10/e9/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e10",
+          "title": {
+            "en": "Native face normal-field source qualification",
+            "zh": "原生面部法线场源资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Source amplitude qualification1/3, STOP before held A/B; no method verdict.",
+            "zh": "源幅度资格1/3；留出A/B前停止，无法得出方法结论。"
+          },
+          "link": "researches/Q10/e10/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can original native authored facial normal encoding supply a valid target for comparing geometry-based transport?",
+              "zh": "原生作者面部法线编码能否作为几何传输比较的有效目标？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick original custom normal face1695V3306T. Development true source contour key, two candidates A geometric-normal difference/B minimal rotation frozen before selected author directions; no held scoring.",
+              "zh": "真实CC0 Sick定制法线面部1695点3306面，开发源轮廓键；A几何法线差/B最小旋转两个候选在目标方向前冻结；无留出评估。"
+            },
+            "criteria": {
+              "en": "Original source additive endpoint unit-length residual p95≤.15,max≤.5, finite nonzero directions and≥20 active corners, ≥2/3 eligible required before held.",
+              "zh": "源加性端点单位长度残差p95≤.15、最大≤.5，有限非零方向及≥20活动角点；留出前≥2/3合格。"
+            },
+            "conclusion": {
+              "en": "aa .187396, blink .201322, jaw .042842 p95. Only1/3 qualified; original actual P and provisional diagnostics unchanged, no held angular/light result or A/B conclusion.",
+              "zh": "aa .187396、眨眼.201322、下巴.042842 p95，仅1/3合格。原实际P和预备诊断不变；无留出角度/光照或A/B结论。"
+            },
+            "evidence": "researches/Q10/e10/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e11",
+          "title": {
+            "en": "Native body-foot normal functions",
+            "zh": "原生身体足部法线函数"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Qualified standard source; both A/B6/6, B noninferior not superior.",
+            "zh": "合格标准源；A/B各6/6、B仅非劣。"
+          },
+          "link": "researches/Q10/e11/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do known native geometry changes support author-normal field prediction on a qualified standard encoding?",
+              "zh": "合格标准编码下，已知原生几何变化能否支持作者法线场预测？"
+            },
+            "comparison": {
+              "en": "Actual CC0 PC/Mobile Siroino3 native author shape endpoints each; original N normal directions held, same actual source P; A additive normal difference vs B shortest rotation, static N0 descriptive.",
+              "zh": "真实CC0 PC/Mobile Siroino各3作者形状端点；原N方向留出，同实际源P；A加性法线差对B最短旋转，静态N0描述性。"
+            },
+            "criteria": {
+              "en": "Eligible source field p95≤.15/max .5, exact source P/attributes/rig; actual endpoint & all-state geometry/author angular RMS≤15°,p95≤30°, held light MAE≤.06/tone≤.08, unit/seam/sign gates; B conditional noninferiority when A≤5°.",
+              "zh": "源法线资格p95≤.15/最大.5，源P/属性/骨精确；端点及全姿态几何/作者角RMS≤15°、p95≤30°，留出光MAE≤.06/二色≤.08、单位/接缝/方向门槛；A≤5°时B条件非劣。"
+            },
+            "conclusion": {
+              "en": "All six eligible, A/B each6/6, B6/6 comparison noninferior; mean1.8963/1.9022° vs static6.4955°, light .002915/.002937 vs static .016306; 162/180 eligible, Mobile Toe_Slim static slight better. Same P; no stock shader/art generalization.",
+              "zh": "六源合格；A/B各6/6、B比较6/6非劣；均1.8963/1.9022°对静态6.4955°、光.002915/.002937对静态.016306；162/180合格、Mobile Toe_Slim静态略好。同P，非标准渲染/艺术推广。"
+            },
+            "evidence": "researches/Q10/e11/experiment.ipynb"
           }
         }
       ]
@@ -8909,6 +9037,114 @@
       "caption": {
         "en": "Keep native wall closure and original retained vertices.",
         "zh": "保留原生双壁闭合与原始保留顶点。"
+      }
+    },
+    {
+      "id": "q9-native-influence-metric",
+      "qid": "Q9/e38",
+      "title": {
+        "en": "Actual qualified native influence errors",
+        "zh": "实际合格原生影响权重误差"
+      },
+      "caption": {
+        "en": "Known equivalent transform class-sum, true source full8 reference.",
+        "zh": "已知等效变换类求和，真实源full8参考。"
+      }
+    },
+    {
+      "id": "q9-native-influence-stock",
+      "qid": "Q9/e38",
+      "title": {
+        "en": "Actual ordinary four-slot native playback",
+        "zh": "实际常规四槽原生播放"
+      },
+      "caption": {
+        "en": "A/B live, source true full8 ordinary comparison static snapshot only.",
+        "zh": "A/B实时，源真实full8常规对照仅静态快照。"
+      }
+    },
+    {
+      "id": "q9-native-influence-technical",
+      "qid": "Q9/e38",
+      "title": {
+        "en": "Actual native class-sum contact parity",
+        "zh": "实际原生类求和接触一致性"
+      },
+      "caption": {
+        "en": "Same source face IDs; B exact source relative, not collision-free.",
+        "zh": "同源面ID；B源相对精确，非无穿插。"
+      }
+    },
+    {
+      "id": "q9-native-key-budget-compact",
+      "qid": "Q9/e39",
+      "title": {
+        "en": "Actual fixed native key-budget motion",
+        "zh": "实际固定原生键预算动作"
+      },
+      "caption": {
+        "en": "Actual two source roles, same half-key budget.",
+        "zh": "实际两个源角色，同半数键预算。"
+      }
+    },
+    {
+      "id": "q9-native-key-budget-all",
+      "qid": "Q9/e39",
+      "title": {
+        "en": "Actual native held animation frames",
+        "zh": "实际原生留出动画帧"
+      },
+      "caption": {
+        "en": "Visual closeups match but new physical and velocity fail.",
+        "zh": "视觉近似但新增物理和速度门槛失败。"
+      }
+    },
+    {
+      "id": "q9-native-key-budget-metrics",
+      "qid": "Q9/e39",
+      "title": {
+        "en": "Actual key placement role tradeoff",
+        "zh": "实际键位置的角色差异"
+      },
+      "caption": {
+        "en": "Willow improves strongly, Pilot world/velocity and contacts reject.",
+        "zh": "Willow显著改善，Pilot世界/速度及接触失败。"
+      }
+    },
+    {
+      "id": "q10-native-face-normal-qualification",
+      "qid": "Q10/e10",
+      "title": {
+        "en": "Actual native face normal source qualification",
+        "zh": "实际原生面部法线源资格"
+      },
+      "caption": {
+        "en": "Real neutral field; 1/3 eligible, STOP before held comparison.",
+        "zh": "真实中性法线，1/3合格；留出比较前停止。"
+      }
+    },
+    {
+      "id": "q10-native-body-normal-convention",
+      "qid": "Q10/e11",
+      "title": {
+        "en": "Actual native normal-delta convention",
+        "zh": "实际原生法线增量约定"
+      },
+      "caption": {
+        "en": "Separate qualified standard PC/Mobile source, all6 eligible.",
+        "zh": "独立合格标准PC/Mobile源，六均合格。"
+      }
+    },
+    {
+      "id": "q10-native-foot-normal-held",
+      "qid": "Q10/e11",
+      "title": {
+        "en": "Actual held native foot normal fields",
+        "zh": "实际留出原生足部法线场"
+      },
+      "caption": {
+        "en": "A/B both pass, static comparison descriptive; native P exact.",
+        "zh": "A/B均通过，静态对比描述性；原生P精确。"
       }
     }
   ],

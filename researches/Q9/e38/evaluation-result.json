@@ -1,0 +1,3256 @@
+{
+  "original_source_sha256": "a9a81a5539e42c3116fb78ec4d587f5741ea64cf561faf4682e442ef22575c55",
+  "common_T_sha256": "acb59342952afffedaf9feb1c14d3741f4cd82db7b79d47ec7b0bf8ef21d0cdb",
+  "native_A_sha256": "2616b7ec31433e0d691cf6177c4ef91a861c5bff511edf8528ffe082c384ce46",
+  "native_B_sha256": "9ab487072bcad483ca554ec06a610397d37f0898696bc7d8dd6055fa64098671",
+  "actual_held_geometric_states": 32,
+  "actual_all_states": 37,
+  "actual_all_source_owners": 6,
+  "actual_source_full8_independent_reader_max_mm": 6.923611508150807e-13,
+  "actual_source_FBXDup_max_gap_mm": 0.0,
+  "actual_arms": {
+    "A": {
+      "actual_pooled_held_907_rows_RMS_mm": 0.6502176443833296,
+      "actual_pooled_held_max_mm": 9.936271174172504,
+      "actual_control_max_mm": 3.3847415874879996,
+      "actual_normal_p95_max_deg": [
+        0.513753288529435,
+        4.007282811858351
+      ],
+      "actual_held_source_strict_count": 18203,
+      "actual_held_candidate_strict_count": 18640,
+      "actual_held_novel": 866,
+      "actual_all_state_novel": 866,
+      "actual_max_unaffected_world_mm": 0.0,
+      "actual_original_FBXDup_max_gap_mm": 0.0,
+      "gates_without_comparative_stock_support": {
+        "G1_integrity": true,
+        "G2_position": false,
+        "G3_normals": false,
+        "G4_physical": false
+      }
+    },
+    "B": {
+      "actual_pooled_held_907_rows_RMS_mm": 2.777516020228818e-05,
+      "actual_pooled_held_max_mm": 0.0001318294833471457,
+      "actual_control_max_mm": 0.00013172502428495484,
+      "actual_normal_p95_max_deg": [
+        2.5485992669780943e-05,
+        2.937367423147734e-05
+      ],
+      "actual_held_source_strict_count": 18203,
+      "actual_held_candidate_strict_count": 18203,
+      "actual_held_novel": 0,
+      "actual_all_state_novel": 0,
+      "actual_max_unaffected_world_mm": 0.0,
+      "actual_original_FBXDup_max_gap_mm": 0.0,
+      "gates_without_comparative_stock_support": {
+        "G1_integrity": true,
+        "G2_position": true,
+        "G3_normals": true,
+        "G4_physical": true
+      }
+    }
+  },
+  "G5_B_comparative": true,
+  "source_native_stock_snapshots": {
+    "Run": {
+      "state_index": 2,
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.24315789341926575,
+      "path": "private-static-Run.glb",
+      "sha256": "021d706d9377b73823fc72bd23f24b5b437090838df7fd9de8af3aa8f5b3a548",
+      "actual_full8_static_native_max_mm": 6.081022019347394e-05
+    },
+    "IdleGlove": {
+      "state_index": 28,
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 1.7999999523162842,
+      "path": "private-static-IdleGlove.glb",
+      "sha256": "c3bccc6c6c11ad5a4e6f78f2a0a7d91159d380cfad95bd024623bf59aa1fe89b",
+      "actual_full8_static_native_max_mm": 5.9726913541854364e-05
+    }
+  },
+  "actual_fixed_camera": {
+    "center": [
+      2.840121582359245e-09,
+      0.586620666389701,
+      0.018431194374716353
+    ],
+    "span": 1.30098005498782,
+    "yaws": [
+      0,
+      90
+    ]
+  },
+  "elapsed_s": 81.87342953681946,
+  "states": [
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.12157894670963287,
+      "phase": "held-key",
+      "phase_index": 0,
+      "source_strict_count": 592,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 544,
+        "SiroinoSotai_PC/0 | Cloth/0": 23,
+        "Skirt/0 | Skirt/0": 25
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.9140392658733214,
+          "max_mm": 8.8888586234671,
+          "normal_p95_max_deg": [
+            0.7494735109303228,
+            3.8592393820424675
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 561,
+            "SiroinoSotai_PC/0 | Cloth/0": 23,
+            "Skirt/0 | Skirt/0": 22
+          },
+          "actual_strict_total": 606,
+          "actual_novel_total": 24,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 24
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.92219251779099,
+              "max_mm": 8.8888586234671,
+              "normal_p95_max_deg": [
+                2.7174885167487552,
+                3.8592393820424675
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.22176720559660323,
+              "max_mm": 1.5090529358051454,
+              "normal_p95_max_deg": [
+                0.47615534674555154,
+                1.8670304780507605
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7357481948196692e-05,
+          "max_mm": 0.00013172631663660306,
+          "normal_p95_max_deg": [
+            2.5420864612288737e-05,
+            2.9373649199918973e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 544,
+            "SiroinoSotai_PC/0 | Cloth/0": 23,
+            "Skirt/0 | Skirt/0": 25
+          },
+          "actual_strict_total": 592,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.208156385069858e-06,
+              "max_mm": 1.5167927484710865e-05,
+              "normal_p95_max_deg": [
+                4.376209427239411e-07,
+                6.565326494675584e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.865112981264377e-05,
+              "max_mm": 0.00013172631663660306,
+              "normal_p95_max_deg": [
+                2.559861838084358e-05,
+                2.9373649199918973e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.12710526585578918,
+      "phase": "held-midpoint",
+      "phase_index": 0,
+      "source_strict_count": 588,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 548,
+        "SiroinoSotai_PC/0 | Cloth/0": 15,
+        "Skirt/0 | Skirt/0": 25
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.9051324345260602,
+          "max_mm": 8.65489827595228,
+          "normal_p95_max_deg": [
+            0.7359310707240267,
+            3.7269705330387333
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 560,
+            "SiroinoSotai_PC/0 | Cloth/0": 13,
+            "Skirt/0 | Skirt/0": 24
+          },
+          "actual_strict_total": 597,
+          "actual_novel_total": 19,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 19
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.8920170372310383,
+              "max_mm": 8.65489827595228,
+              "normal_p95_max_deg": [
+                2.666104045249413,
+                3.7269705330387333
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.22188042884259532,
+              "max_mm": 1.5372217191568731,
+              "normal_p95_max_deg": [
+                0.48794429801091327,
+                1.9263851034856425
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7359356843784007e-05,
+          "max_mm": 0.000131726356515799,
+          "normal_p95_max_deg": [
+            2.5420890241778414e-05,
+            2.9373650541683394e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 548,
+            "SiroinoSotai_PC/0 | Cloth/0": 15,
+            "Skirt/0 | Skirt/0": 25
+          },
+          "actual_strict_total": 588,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.23610507628802e-06,
+              "max_mm": 1.5272286977506814e-05,
+              "normal_p95_max_deg": [
+                4.2007717431923915e-07,
+                6.299721247173283e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8652483315416632e-05,
+              "max_mm": 0.000131726356515799,
+              "normal_p95_max_deg": [
+                2.5598645308789797e-05,
+                2.9373650541683394e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.24315789341926575,
+      "phase": "held-key",
+      "phase_index": 1,
+      "source_strict_count": 606,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 536,
+        "SiroinoSotai_PC/0 | Cloth/0": 32,
+        "Skirt/0 | Skirt/0": 38
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.8517144498385352,
+          "max_mm": 9.880141284470739,
+          "normal_p95_max_deg": [
+            0.6702393282014624,
+            3.554509204231721
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 543,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 35
+          },
+          "actual_strict_total": 610,
+          "actual_novel_total": 31,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 28,
+            "Skirt/0 | Skirt/0": 3
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.7118539177007834,
+              "max_mm": 9.880141284470739,
+              "normal_p95_max_deg": [
+                2.3931045731758247,
+                3.554509204231721
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.22102417033286517,
+              "max_mm": 1.741012479896841,
+              "normal_p95_max_deg": [
+                0.44104852068081724,
+                2.5392365717941487
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7378144570784e-05,
+          "max_mm": 0.0001317271463107743,
+          "normal_p95_max_deg": [
+            2.5421345870586074e-05,
+            2.937367423147734e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 536,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 38
+          },
+          "actual_strict_total": 606,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.550087588290313e-06,
+              "max_mm": 1.6328148753238087e-05,
+              "normal_p95_max_deg": [
+                3.1989280969867133e-07,
+                4.171022133312212e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8665107712579962e-05,
+              "max_mm": 0.0001317271463107743,
+              "normal_p95_max_deg": [
+                2.5599016291555504e-05,
+                2.937367423147734e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.24868421256542206,
+      "phase": "held-midpoint",
+      "phase_index": 1,
+      "source_strict_count": 597,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 538,
+        "SiroinoSotai_PC/0 | Cloth/0": 32,
+        "Skirt/0 | Skirt/0": 27
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.8467675057653042,
+          "max_mm": 9.936271174172504,
+          "normal_p95_max_deg": [
+            0.6702497902775358,
+            3.5703844625031738
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 544,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 25
+          },
+          "actual_strict_total": 601,
+          "actual_novel_total": 29,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 28,
+            "Skirt/0 | Skirt/0": 1
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.6951616104525935,
+              "max_mm": 9.936271174172504,
+              "normal_p95_max_deg": [
+                2.3960271060628253,
+                3.5703844625031738
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.22091580472939748,
+              "max_mm": 1.741368429633394,
+              "normal_p95_max_deg": [
+                0.44144090582973006,
+                2.539934724790554
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7378044157088513e-05,
+          "max_mm": 0.00013172715886772043,
+          "normal_p95_max_deg": [
+            2.542133702136835e-05,
+            2.937367376380172e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 538,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 27
+          },
+          "actual_strict_total": 597,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.5468729046273625e-06,
+              "max_mm": 1.6303847544553087e-05,
+              "normal_p95_max_deg": [
+                3.2444968000621344e-07,
+                4.063181332217114e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.866507697433038e-05,
+              "max_mm": 0.00013172715886772043,
+              "normal_p95_max_deg": [
+                2.5598999990828087e-05,
+                2.937367376380172e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.37578946352005005,
+      "phase": "held-key",
+      "phase_index": 2,
+      "source_strict_count": 543,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 505,
+        "SiroinoSotai_PC/0 | Cloth/0": 25,
+        "Skirt/0 | Skirt/0": 13
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.9062400287652105,
+          "max_mm": 9.548074900232486,
+          "normal_p95_max_deg": [
+            0.8310615792909647,
+            3.9988958797087606
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 528,
+            "SiroinoSotai_PC/0 | Cloth/0": 25,
+            "Skirt/0 | Skirt/0": 13
+          },
+          "actual_strict_total": 566,
+          "actual_novel_total": 23,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 23
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.893398694307809,
+              "max_mm": 9.548074900232486,
+              "normal_p95_max_deg": [
+                2.6852599779901727,
+                3.9988958797087606
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.22500245262934293,
+              "max_mm": 1.658104168600056,
+              "normal_p95_max_deg": [
+                0.5126892747410902,
+                2.211855124115845
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7359463545644418e-05,
+          "max_mm": 0.00013172713694781596,
+          "normal_p95_max_deg": [
+            2.5420774125770896e-05,
+            2.937364483573319e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 505,
+            "SiroinoSotai_PC/0 | Cloth/0": 25,
+            "Skirt/0 | Skirt/0": 13
+          },
+          "actual_strict_total": 543,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.022935886991836e-06,
+              "max_mm": 1.42280618017768e-05,
+              "normal_p95_max_deg": [
+                6.125190844851637e-07,
+                9.56215891679145e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8657249651828358e-05,
+              "max_mm": 0.00013172713694781596,
+              "normal_p95_max_deg": [
+                2.559843538133661e-05,
+                2.937364483573319e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.38131578266620636,
+      "phase": "held-midpoint",
+      "phase_index": 2,
+      "source_strict_count": 544,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 504,
+        "SiroinoSotai_PC/0 | Cloth/0": 27,
+        "Skirt/0 | Skirt/0": 13
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.9086261455549577,
+          "max_mm": 9.572582387695649,
+          "normal_p95_max_deg": [
+            0.8108334267498856,
+            4.007282811858351
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 528,
+            "SiroinoSotai_PC/0 | Cloth/0": 27,
+            "Skirt/0 | Skirt/0": 13
+          },
+          "actual_strict_total": 568,
+          "actual_novel_total": 25,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 24,
+            "SiroinoSotai_PC/0 | Cloth/0": 1
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.9011589563319964,
+              "max_mm": 9.572582387695649,
+              "normal_p95_max_deg": [
+                2.6880706642896293,
+                4.007282811858351
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2254084428369836,
+              "max_mm": 1.638800125322056,
+              "normal_p95_max_deg": [
+                0.5296351827936631,
+                2.161246889624488
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7358550311505175e-05,
+          "max_mm": 0.00013172711994459668,
+          "normal_p95_max_deg": [
+            2.5420764401833335e-05,
+            2.9373644316683003e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 504,
+            "SiroinoSotai_PC/0 | Cloth/0": 27,
+            "Skirt/0 | Skirt/0": 13
+          },
+          "actual_strict_total": 544,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.025006231985043e-06,
+              "max_mm": 1.4236068873052156e-05,
+              "normal_p95_max_deg": [
+                6.126396735466084e-07,
+                9.560944972238326e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8656244365418256e-05,
+              "max_mm": 0.00013172711994459668,
+              "normal_p95_max_deg": [
+                2.5598433921235347e-05,
+                2.9373644316683003e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.4973684251308441,
+      "phase": "held-key",
+      "phase_index": 3,
+      "source_strict_count": 569,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 521,
+        "SiroinoSotai_PC/0 | Cloth/0": 32,
+        "Skirt/0 | Skirt/0": 16
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.8020002462058872,
+          "max_mm": 9.568130474276195,
+          "normal_p95_max_deg": [
+            0.6395488647183414,
+            3.521292221952315
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 528,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 16
+          },
+          "actual_strict_total": 576,
+          "actual_novel_total": 24,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 24
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.5406573567289232,
+              "max_mm": 9.568130474276195,
+              "normal_p95_max_deg": [
+                2.1153775271111805,
+                3.521292221952315
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2236650491775145,
+              "max_mm": 1.7178705462822077,
+              "normal_p95_max_deg": [
+                0.4850024817867036,
+                2.433690568420453
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7341630184003076e-05,
+          "max_mm": 0.00013172613278952358,
+          "normal_p95_max_deg": [
+            2.5421217726810813e-05,
+            2.9373666689798526e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 521,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 16
+          },
+          "actual_strict_total": 569,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.4728376466213695e-06,
+              "max_mm": 1.5926647730785274e-05,
+              "normal_p95_max_deg": [
+                3.4898143139614767e-07,
+                4.885885076227548e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.862846639456038e-05,
+              "max_mm": 0.00013172613278952358,
+              "normal_p95_max_deg": [
+                2.5599031365557436e-05,
+                2.9373666689798526e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.5028947442770004,
+      "phase": "held-midpoint",
+      "phase_index": 3,
+      "source_strict_count": 570,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 523,
+        "SiroinoSotai_PC/0 | Cloth/0": 32,
+        "Skirt/0 | Skirt/0": 15
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.8006075422093321,
+          "max_mm": 9.590485180107338,
+          "normal_p95_max_deg": [
+            0.6235922834981997,
+            3.5123171105373783
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 524,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 13
+          },
+          "actual_strict_total": 569,
+          "actual_novel_total": 28,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 28
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.536269169017944,
+              "max_mm": 9.590485180107338,
+              "normal_p95_max_deg": [
+                2.128798182715477,
+                3.5123171105373783
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.22324909676537621,
+              "max_mm": 1.7225229298481948,
+              "normal_p95_max_deg": [
+                0.4800830381305807,
+                2.455161841574232
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7341867065997256e-05,
+          "max_mm": 0.00013172613010692827,
+          "normal_p95_max_deg": [
+            2.5421245234664315e-05,
+            2.9373668038049498e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 523,
+            "SiroinoSotai_PC/0 | Cloth/0": 32,
+            "Skirt/0 | Skirt/0": 15
+          },
+          "actual_strict_total": 570,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.4884455781446685e-06,
+              "max_mm": 1.5998628740193503e-05,
+              "normal_p95_max_deg": [
+                3.432084249439579e-07,
+                4.6145162574978045e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8628355104644722e-05,
+              "max_mm": 0.00013172613010692827,
+              "normal_p95_max_deg": [
+                2.5599060810935192e-05,
+                2.9373668038049498e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 0.3499999940395355,
+      "phase": "held-key",
+      "phase_index": 0,
+      "source_strict_count": 605,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 551,
+        "SiroinoSotai_PC/0 | Cloth/0": 47,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.7901790231284709,
+          "max_mm": 8.684720937548622,
+          "normal_p95_max_deg": [
+            0.8819408143794429,
+            3.0465687532162837
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 559,
+            "SiroinoSotai_PC/0 | Cloth/0": 47,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 613,
+          "actual_novel_total": 29,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 29
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.4205793932467485,
+              "max_mm": 8.684720937548622,
+              "normal_p95_max_deg": [
+                2.0373716197433422,
+                3.0465687532162837
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.30014596213508954,
+              "max_mm": 2.254541854304109,
+              "normal_p95_max_deg": [
+                0.5874119556701396,
+                2.2542359300158465
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8700165735130606e-05,
+          "max_mm": 0.0001318186262903234,
+          "normal_p95_max_deg": [
+            2.5420953189022914e-05,
+            2.9373652397667835e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 551,
+            "SiroinoSotai_PC/0 | Cloth/0": 47,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 605,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.3586819584257516e-06,
+              "max_mm": 1.5493224054260007e-05,
+              "normal_p95_max_deg": [
+                4.431221335825574e-07,
+                7.114182980951515e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.0060673765382577e-05,
+              "max_mm": 0.0001318186262903234,
+              "normal_p95_max_deg": [
+                2.5598978938901775e-05,
+                2.9373652397667835e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 0.3583333343267441,
+      "phase": "held-midpoint",
+      "phase_index": 0,
+      "source_strict_count": 603,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 549,
+        "SiroinoSotai_PC/0 | Cloth/0": 47,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.7879305053552875,
+          "max_mm": 8.648574771483768,
+          "normal_p95_max_deg": [
+            0.8820343699342809,
+            3.0338458496481797
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 560,
+            "SiroinoSotai_PC/0 | Cloth/0": 47,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 614,
+          "actual_novel_total": 30,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 30
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.412718956978567,
+              "max_mm": 8.648574771483768,
+              "normal_p95_max_deg": [
+                2.0283539606948957,
+                3.0338458496481797
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.3000911206712773,
+              "max_mm": 2.2571111489941575,
+              "normal_p95_max_deg": [
+                0.585184842743406,
+                2.259042079181829
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8702626713662216e-05,
+          "max_mm": 0.0001318187891192503,
+          "normal_p95_max_deg": [
+            2.5420951479159212e-05,
+            2.9373652353371068e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 549,
+            "SiroinoSotai_PC/0 | Cloth/0": 47,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 603,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.358747239929346e-06,
+              "max_mm": 1.549300886955101e-05,
+              "normal_p95_max_deg": [
+                4.431721611813717e-07,
+                7.112049966002873e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.0063261766474196e-05,
+              "max_mm": 0.0001318187891192503,
+              "normal_p95_max_deg": [
+                2.5598968338888513e-05,
+                2.9373652353371068e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 0.699999988079071,
+      "phase": "held-key",
+      "phase_index": 1,
+      "source_strict_count": 595,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 546,
+        "SiroinoSotai_PC/0 | Cloth/0": 42,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.757313620698698,
+          "max_mm": 8.145204404233283,
+          "normal_p95_max_deg": [
+            0.8788748063254718,
+            2.8550465612818896
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 551,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 600,
+          "actual_novel_total": 26,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 26
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.305566504698423,
+              "max_mm": 8.145204404233283,
+              "normal_p95_max_deg": [
+                1.9768165993825861,
+                2.8550465612818896
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2991943318738386,
+              "max_mm": 2.288596665407709,
+              "normal_p95_max_deg": [
+                0.5706405826828691,
+                2.319545003521517
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8731479285578476e-05,
+          "max_mm": 0.00013182067578909834,
+          "normal_p95_max_deg": [
+            2.542094713470278e-05,
+            2.937365276295496e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 546,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 595,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.359419277985814e-06,
+              "max_mm": 1.5488472672689466e-05,
+              "normal_p95_max_deg": [
+                4.4506748871448213e-07,
+                7.084348679562327e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.009360550830721e-05,
+              "max_mm": 0.00013182067578909834,
+              "normal_p95_max_deg": [
+                2.559884098789961e-05,
+                2.937365276295496e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 0.7083333134651184,
+      "phase": "held-midpoint",
+      "phase_index": 1,
+      "source_strict_count": 595,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 546,
+        "SiroinoSotai_PC/0 | Cloth/0": 42,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.757313620698698,
+          "max_mm": 8.145204404233283,
+          "normal_p95_max_deg": [
+            0.8788748063254718,
+            2.8550465612818896
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 551,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 600,
+          "actual_novel_total": 26,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 26
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.305566504698423,
+              "max_mm": 8.145204404233283,
+              "normal_p95_max_deg": [
+                1.9768165993825861,
+                2.8550465612818896
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2991943318738386,
+              "max_mm": 2.288596665407709,
+              "normal_p95_max_deg": [
+                0.5706405826828691,
+                2.319545003521517
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8731479285578476e-05,
+          "max_mm": 0.00013182067578909834,
+          "normal_p95_max_deg": [
+            2.542094713470278e-05,
+            2.937365276295496e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 546,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 595,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.359419277985814e-06,
+              "max_mm": 1.5488472672689466e-05,
+              "normal_p95_max_deg": [
+                4.4506748871448213e-07,
+                7.084348679562327e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.009360550830721e-05,
+              "max_mm": 0.00013182067578909834,
+              "normal_p95_max_deg": [
+                2.559884098789961e-05,
+                2.937365276295496e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 1.0499999523162842,
+      "phase": "held-key",
+      "phase_index": 2,
+      "source_strict_count": 595,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 546,
+        "SiroinoSotai_PC/0 | Cloth/0": 42,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.757313620698698,
+          "max_mm": 8.145204404233283,
+          "normal_p95_max_deg": [
+            0.8788748063254718,
+            2.8550465612818896
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 551,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 600,
+          "actual_novel_total": 26,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 26
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.305566504698423,
+              "max_mm": 8.145204404233283,
+              "normal_p95_max_deg": [
+                1.9768165993825861,
+                2.8550465612818896
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2991943318738386,
+              "max_mm": 2.288596665407709,
+              "normal_p95_max_deg": [
+                0.5706405826828691,
+                2.319545003521517
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8731479285578476e-05,
+          "max_mm": 0.00013182067578909834,
+          "normal_p95_max_deg": [
+            2.542094713470278e-05,
+            2.937365276295496e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 546,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 595,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.359419277985814e-06,
+              "max_mm": 1.5488472672689466e-05,
+              "normal_p95_max_deg": [
+                4.4506748871448213e-07,
+                7.084348679562327e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.009360550830721e-05,
+              "max_mm": 0.00013182067578909834,
+              "normal_p95_max_deg": [
+                2.559884098789961e-05,
+                2.937365276295496e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 1.0583333373069763,
+      "phase": "held-midpoint",
+      "phase_index": 2,
+      "source_strict_count": 595,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 546,
+        "SiroinoSotai_PC/0 | Cloth/0": 42,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.757313620698698,
+          "max_mm": 8.145204404233283,
+          "normal_p95_max_deg": [
+            0.8788748063254718,
+            2.8550465612818896
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 551,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 600,
+          "actual_novel_total": 26,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 26
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.305566504698423,
+              "max_mm": 8.145204404233283,
+              "normal_p95_max_deg": [
+                1.9768165993825861,
+                2.8550465612818896
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2991943318738386,
+              "max_mm": 2.288596665407709,
+              "normal_p95_max_deg": [
+                0.5706405826828691,
+                2.319545003521517
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8731479285578476e-05,
+          "max_mm": 0.00013182067578909834,
+          "normal_p95_max_deg": [
+            2.542094713470278e-05,
+            2.937365276295496e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 546,
+            "SiroinoSotai_PC/0 | Cloth/0": 42,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 595,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.359419277985814e-06,
+              "max_mm": 1.5488472672689466e-05,
+              "normal_p95_max_deg": [
+                4.4506748871448213e-07,
+                7.084348679562327e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.009360550830721e-05,
+              "max_mm": 0.00013182067578909834,
+              "normal_p95_max_deg": [
+                2.559884098789961e-05,
+                2.937365276295496e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 1.399999976158142,
+      "phase": "held-key",
+      "phase_index": 3,
+      "source_strict_count": 596,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 551,
+        "SiroinoSotai_PC/0 | Cloth/0": 39,
+        "Skirt/0 | Skirt/0": 6
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.7509094208284974,
+          "max_mm": 8.023756530038186,
+          "normal_p95_max_deg": [
+            0.8865055027245997,
+            2.805393099196681
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 548,
+            "SiroinoSotai_PC/0 | Cloth/0": 39,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 593,
+          "actual_novel_total": 27,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 27
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.2541331716977266,
+              "max_mm": 8.023756530038186,
+              "normal_p95_max_deg": [
+                1.916693831977948,
+                2.7930729407573494
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.3206383049205969,
+              "max_mm": 2.4966904798840575,
+              "normal_p95_max_deg": [
+                0.6062512273922332,
+                2.805393099196681
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8869098755803293e-05,
+          "max_mm": 0.0001318294833471457,
+          "normal_p95_max_deg": [
+            2.5420922346561067e-05,
+            2.9373651371384122e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 551,
+            "SiroinoSotai_PC/0 | Cloth/0": 39,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 596,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.376267848259221e-06,
+              "max_mm": 1.5556751483981625e-05,
+              "normal_p95_max_deg": [
+                4.3448970211404986e-07,
+                6.822199602443557e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.023804263868511e-05,
+              "max_mm": 0.0001318294833471457,
+              "normal_p95_max_deg": [
+                2.5598833326378705e-05,
+                2.9373651371384122e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Guard",
+      "time": 1.4083333015441895,
+      "phase": "held-midpoint",
+      "phase_index": 3,
+      "source_strict_count": 593,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 544,
+        "SiroinoSotai_PC/0 | Cloth/0": 43,
+        "Skirt/0 | Skirt/0": 6
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.7467566501370396,
+          "max_mm": 7.9677653934129165,
+          "normal_p95_max_deg": [
+            0.927558376955576,
+            2.920566794435059
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 546,
+            "SiroinoSotai_PC/0 | Cloth/0": 43,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 595,
+          "actual_novel_total": 23,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 23
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 2.2315451527789354,
+              "max_mm": 7.9677653934129165,
+              "normal_p95_max_deg": [
+                1.8897441858205817,
+                2.766093352294702
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.32603100685629516,
+              "max_mm": 2.5321840913776055,
+              "normal_p95_max_deg": [
+                0.6213219901511488,
+                2.920566794435059
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8846321670929728e-05,
+          "max_mm": 0.00013182754397378333,
+          "normal_p95_max_deg": [
+            2.5420912713969962e-05,
+            2.9373650823555836e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 544,
+            "SiroinoSotai_PC/0 | Cloth/0": 43,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 593,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.383428878085028e-06,
+              "max_mm": 1.5585868715491893e-05,
+              "normal_p95_max_deg": [
+                4.3038525845793056e-07,
+                6.709568472686504e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 3.0213922837925475e-05,
+              "max_mm": 0.00013182754397378333,
+              "normal_p95_max_deg": [
+                2.5598830839105097e-05,
+                2.9373650823555836e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.17714285850524902,
+      "phase": "held-key",
+      "phase_index": 0,
+      "source_strict_count": 536,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 529,
+        "Skirt/0 | Skirt/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5305279220101725,
+          "max_mm": 5.9663345504473675,
+          "normal_p95_max_deg": [
+            0.22693104751272444,
+            2.463583730368445
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 539,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 546,
+          "actual_novel_total": 20,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 20
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.7284355061123051,
+              "max_mm": 5.9663345504473675,
+              "normal_p95_max_deg": [
+                1.4221452061949813,
+                2.463583730368445
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.07257632227788534,
+              "max_mm": 0.43262525278792385,
+              "normal_p95_max_deg": [
+                0.12441199783999853,
+                0.44414830142832845
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7331729445342033e-05,
+          "max_mm": 0.0001317251746654271,
+          "normal_p95_max_deg": [
+            2.5420934613145516e-05,
+            2.937365121562085e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 529,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 536,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.395315655009171e-06,
+              "max_mm": 1.584293472351131e-05,
+              "normal_p95_max_deg": [
+                3.1425094490834763e-07,
+                4.1241733761179306e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8619824418311072e-05,
+              "max_mm": 0.0001317251746654271,
+              "normal_p95_max_deg": [
+                2.5598985081657428e-05,
+                2.937365121562085e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.18267857283353806,
+      "phase": "held-midpoint",
+      "phase_index": 0,
+      "source_strict_count": 539,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 531,
+        "Skirt/0 | Skirt/0": 8
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5349440213705169,
+          "max_mm": 5.975884087893819,
+          "normal_p95_max_deg": [
+            0.23022435537140004,
+            2.463853486017814
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 543,
+            "Skirt/0 | Skirt/0": 8
+          },
+          "actual_strict_total": 551,
+          "actual_novel_total": 20,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 20
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.7427859773016563,
+              "max_mm": 5.975884087893819,
+              "normal_p95_max_deg": [
+                1.4381301523003882,
+                2.463853486017814
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.07327027047744107,
+              "max_mm": 0.44508152763461145,
+              "normal_p95_max_deg": [
+                0.12540372308245243,
+                0.46008910693962285
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.733235222191106e-05,
+          "max_mm": 0.0001317251946318797,
+          "normal_p95_max_deg": [
+            2.542094402735279e-05,
+            2.9373651726759313e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 531,
+            "Skirt/0 | Skirt/0": 8
+          },
+          "actual_strict_total": 539,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.39637390082138e-06,
+              "max_mm": 1.5847554055710178e-05,
+              "normal_p95_max_deg": [
+                3.171097663753182e-07,
+                4.116892400379084e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8620455731503537e-05,
+              "max_mm": 0.0001317251946318797,
+              "normal_p95_max_deg": [
+                2.5598992981869505e-05,
+                2.9373651726759313e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.3653571307659149,
+      "phase": "held-key",
+      "phase_index": 1,
+      "source_strict_count": 527,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 518,
+        "Skirt/0 | Skirt/0": 9
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.4994570100464814,
+          "max_mm": 5.188916559259296,
+          "normal_p95_max_deg": [
+            0.2617952659862522,
+            2.164562590996695
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 539,
+            "Skirt/0 | Skirt/0": 10
+          },
+          "actual_strict_total": 549,
+          "actual_novel_total": 26,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 24,
+            "Skirt/0 | Skirt/0": 2
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.617161937617391,
+              "max_mm": 5.188916559259296,
+              "normal_p95_max_deg": [
+                1.31827816442509,
+                2.164562590996695
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.08941490658148815,
+              "max_mm": 0.7647659723124725,
+              "normal_p95_max_deg": [
+                0.11341800150483827,
+                0.8021533325983271
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7402569880370646e-05,
+          "max_mm": 0.00013172956500548462,
+          "normal_p95_max_deg": [
+            2.542116023255179e-05,
+            2.937366373161111e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 518,
+            "Skirt/0 | Skirt/0": 9
+          },
+          "actual_strict_total": 527,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.434487530024147e-06,
+              "max_mm": 1.6021101114475267e-05,
+              "normal_p95_max_deg": [
+                3.0668949849853043e-07,
+                3.5265078400941965e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8693487167409886e-05,
+              "max_mm": 0.00013172956500548462,
+              "normal_p95_max_deg": [
+                2.5599089575483654e-05,
+                2.937366373161111e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.37089285254478455,
+      "phase": "held-midpoint",
+      "phase_index": 1,
+      "source_strict_count": 530,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 521,
+        "Skirt/0 | Skirt/0": 9
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.49478843054663174,
+          "max_mm": 5.170945746994054,
+          "normal_p95_max_deg": [
+            0.2619728373950494,
+            2.1656696361297785
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 539,
+            "Skirt/0 | Skirt/0": 7
+          },
+          "actual_strict_total": 546,
+          "actual_novel_total": 24,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 23,
+            "Skirt/0 | Skirt/0": 1
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.6017280995462226,
+              "max_mm": 5.170945746994054,
+              "normal_p95_max_deg": [
+                1.3137336484656577,
+                2.1656696361297785
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.0891636380476304,
+              "max_mm": 0.7646530226089886,
+              "normal_p95_max_deg": [
+                0.11355328581742444,
+                0.8024299314573711
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7402035605793494e-05,
+          "max_mm": 0.0001317295451778869,
+          "normal_p95_max_deg": [
+            2.5421155137184233e-05,
+            2.9373663473578413e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 521,
+            "Skirt/0 | Skirt/0": 9
+          },
+          "actual_strict_total": 530,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.433131336992255e-06,
+              "max_mm": 1.6017674240036093e-05,
+              "normal_p95_max_deg": [
+                3.089724988999552e-07,
+                3.5354700983822914e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8692955890078665e-05,
+              "max_mm": 0.0001317295451778869,
+              "normal_p95_max_deg": [
+                2.5599081993260434e-05,
+                2.9373663473578413e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.5535714030265808,
+      "phase": "held-key",
+      "phase_index": 2,
+      "source_strict_count": 512,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 512
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3388250263851743,
+          "max_mm": 3.8155125261450515,
+          "normal_p95_max_deg": [
+            0.22615954538494304,
+            1.3339874056473071
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 528
+          },
+          "actual_strict_total": 528,
+          "actual_novel_total": 23,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 23
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.0890181844534697,
+              "max_mm": 3.8155125261450515,
+              "normal_p95_max_deg": [
+                0.9157638675626323,
+                1.3339874056473071
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.0739863418321422,
+              "max_mm": 0.5479144634766672,
+              "normal_p95_max_deg": [
+                0.12732246606567166,
+                0.5714569431341571
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7337010938046932e-05,
+          "max_mm": 0.00013172574255375055,
+          "normal_p95_max_deg": [
+            2.5420859472898935e-05,
+            2.9373647849206916e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 512
+          },
+          "actual_strict_total": 512,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.501161619402393e-06,
+              "max_mm": 1.608316730394188e-05,
+              "normal_p95_max_deg": [
+                2.7158036490011046e-07,
+                3.401689599217581e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8622949329182107e-05,
+              "max_mm": 0.00013172574255375055,
+              "normal_p95_max_deg": [
+                2.5598854483189346e-05,
+                2.9373647849206916e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.5591071248054504,
+      "phase": "held-midpoint",
+      "phase_index": 2,
+      "source_strict_count": 510,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 510
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3500173084782241,
+          "max_mm": 3.8839976966460963,
+          "normal_p95_max_deg": [
+            0.230067264765173,
+            1.3548797998041024
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 529
+          },
+          "actual_strict_total": 529,
+          "actual_novel_total": 23,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 23
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.1269066363194977,
+              "max_mm": 3.8839976966460963,
+              "normal_p95_max_deg": [
+                0.9267223417318503,
+                1.3548797998041024
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.07349403227646392,
+              "max_mm": 0.5379786739119812,
+              "normal_p95_max_deg": [
+                0.13021622441290417,
+                0.5584073827971648
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7336201939794314e-05,
+          "max_mm": 0.00013172571423658827,
+          "normal_p95_max_deg": [
+            2.5420857374597256e-05,
+            2.9373647721689714e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 510
+          },
+          "actual_strict_total": 510,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.491874394408922e-06,
+              "max_mm": 1.603805160204742e-05,
+              "normal_p95_max_deg": [
+                2.7383802701655517e-07,
+                3.3990452887981427e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8622312966138954e-05,
+              "max_mm": 0.00013172571423658827,
+              "normal_p95_max_deg": [
+                2.5598856384371018e-05,
+                2.9373647721689714e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.7417857050895691,
+      "phase": "held-key",
+      "phase_index": 3,
+      "source_strict_count": 535,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 529,
+        "Skirt/0 | Skirt/0": 6
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5025876744667827,
+          "max_mm": 5.572831481236652,
+          "normal_p95_max_deg": [
+            0.2320627482652318,
+            2.099494992060831
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 549,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 555,
+          "actual_novel_total": 29,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 29
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.6281741210178928,
+              "max_mm": 5.572831481236652,
+              "normal_p95_max_deg": [
+                1.3484192128277355,
+                2.099494992060831
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.08834383236072996,
+              "max_mm": 0.6867457186005742,
+              "normal_p95_max_deg": [
+                0.11681299684487555,
+                0.7254778219920663
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7334113651218265e-05,
+          "max_mm": 0.00013172567947867836,
+          "normal_p95_max_deg": [
+            2.542112919310532e-05,
+            2.9373661363698783e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 529,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 535,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.444129409602971e-06,
+              "max_mm": 1.578247895563009e-05,
+              "normal_p95_max_deg": [
+                2.970670859716607e-07,
+                4.25246444153203e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8621216226513466e-05,
+              "max_mm": 0.00013172567947867836,
+              "normal_p95_max_deg": [
+                2.5599155993960215e-05,
+                2.9373661363698783e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Walk_Loop",
+      "time": 0.7473214268684387,
+      "phase": "held-midpoint",
+      "phase_index": 3,
+      "source_strict_count": 529,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 523,
+        "Skirt/0 | Skirt/0": 6
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.5000590962900222,
+          "max_mm": 5.549690602070658,
+          "normal_p95_max_deg": [
+            0.23364948443902164,
+            2.0883534914193764
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 545,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 551,
+          "actual_novel_total": 28,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 28
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 1.6195560960235125,
+              "max_mm": 5.549690602070658,
+              "normal_p95_max_deg": [
+                1.3381774917627611,
+                2.0883534914193764
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.08869788344757676,
+              "max_mm": 0.6962625566966436,
+              "normal_p95_max_deg": [
+                0.11799063777763422,
+                0.7347713768605849
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7333237950726194e-05,
+          "max_mm": 0.00013172561377622488,
+          "normal_p95_max_deg": [
+            2.542113775723162e-05,
+            2.937366178646946e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 523,
+            "Skirt/0 | Skirt/0": 6
+          },
+          "actual_strict_total": 529,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.4467218802345775e-06,
+              "max_mm": 1.579241470065884e-05,
+              "normal_p95_max_deg": [
+                2.9642708212820846e-07,
+                4.2135588115187835e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8620234957168864e-05,
+              "max_mm": 0.00013172561377622488,
+              "normal_p95_max_deg": [
+                2.5599163014557243e-05,
+                2.937366178646946e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 0.6000000238418579,
+      "phase": "held-key",
+      "phase_index": 0,
+      "source_strict_count": 603,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 566,
+        "SiroinoSotai_PC/0 | Cloth/0": 37
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3764400963231197,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.571664219732041,
+            2.018023103226967
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 592,
+            "SiroinoSotai_PC/0 | Cloth/0": 37
+          },
+          "actual_strict_total": 629,
+          "actual_novel_total": 34,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 34
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246721279326,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.28993634168774474,
+              "max_mm": 2.193173539967994,
+              "normal_p95_max_deg": [
+                0.523358671011805,
+                2.018023103226967
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8281436313575566e-05,
+          "max_mm": 0.00013178713759257757,
+          "normal_p95_max_deg": [
+            2.5420776250772137e-05,
+            2.9373644239719753e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 566,
+            "SiroinoSotai_PC/0 | Cloth/0": 37
+          },
+          "actual_strict_total": 603,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966110554996e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.961609307214684e-05,
+              "max_mm": 0.00013178713759257757,
+              "normal_p95_max_deg": [
+                2.5598598953522394e-05,
+                2.9373644239719753e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 0.6083333492279053,
+      "phase": "held-midpoint",
+      "phase_index": 0,
+      "source_strict_count": 605,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 568,
+        "SiroinoSotai_PC/0 | Cloth/0": 37
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3762988311011398,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.5709586481242617,
+            2.015732636874046
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 591,
+            "SiroinoSotai_PC/0 | Cloth/0": 37
+          },
+          "actual_strict_total": 628,
+          "actual_novel_total": 34,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 34
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246721625222,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.289734176723689,
+              "max_mm": 2.1917567769751303,
+              "normal_p95_max_deg": [
+                0.5222792468679979,
+                2.015732636874046
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.8277237840120124e-05,
+          "max_mm": 0.00013178686050109865,
+          "normal_p95_max_deg": [
+            2.542077676030371e-05,
+            2.9373644259787004e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 568,
+            "SiroinoSotai_PC/0 | Cloth/0": 37
+          },
+          "actual_strict_total": 605,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966110554822e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.9611674593915605e-05,
+              "max_mm": 0.00013178686050109865,
+              "normal_p95_max_deg": [
+                2.5598600797209496e-05,
+                2.9373644259787004e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 1.2000000476837158,
+      "phase": "held-key",
+      "phase_index": 1,
+      "source_strict_count": 578,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 560,
+        "SiroinoSotai_PC/0 | Cloth/0": 18
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.37216420709189485,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.5887825220279939,
+            2.017053370631367
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 594,
+            "SiroinoSotai_PC/0 | Cloth/0": 18
+          },
+          "actual_strict_total": 612,
+          "actual_novel_total": 43,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 43
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246716489692,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.28378764314555643,
+              "max_mm": 2.170723144689964,
+              "normal_p95_max_deg": [
+                0.5083864681972708,
+                2.017053370631367
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7535153219937514e-05,
+          "max_mm": 0.00013173641909450454,
+          "normal_p95_max_deg": [
+            2.5420774819207465e-05,
+            2.937364418305339e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 560,
+            "SiroinoSotai_PC/0 | Cloth/0": 18
+          },
+          "actual_strict_total": 578,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966110019413e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.883065124041506e-05,
+              "max_mm": 0.00013173641909450454,
+              "normal_p95_max_deg": [
+                2.559859383045161e-05,
+                2.937364418305339e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 1.2083333730697632,
+      "phase": "held-midpoint",
+      "phase_index": 1,
+      "source_strict_count": 576,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 560,
+        "SiroinoSotai_PC/0 | Cloth/0": 16
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3719430982247603,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.5887825220279939,
+            2.014789917322759
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 593,
+            "SiroinoSotai_PC/0 | Cloth/0": 16
+          },
+          "actual_strict_total": 609,
+          "actual_novel_total": 40,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 40
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246716489692,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2834679963482724,
+              "max_mm": 2.168036179864814,
+              "normal_p95_max_deg": [
+                0.5070198867279214,
+                2.014789917322759
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7495155488038318e-05,
+          "max_mm": 0.00013173379985544238,
+          "normal_p95_max_deg": [
+            2.5420774819207465e-05,
+            2.937364418305339e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 560,
+            "SiroinoSotai_PC/0 | Cloth/0": 16
+          },
+          "actual_strict_total": 576,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966110019413e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8788551684005356e-05,
+              "max_mm": 0.00013173379985544238,
+              "normal_p95_max_deg": [
+                2.559859383045161e-05,
+                2.937364418305339e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 1.7999999523162842,
+      "phase": "held-key",
+      "phase_index": 2,
+      "source_strict_count": 582,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 575,
+        "SiroinoSotai_PC/0 | Cloth/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.34851988899085723,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.46059739640530184,
+            1.9575141423038027
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 591,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 598,
+          "actual_novel_total": 34,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 34
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246716489692,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.2485078182929348,
+              "max_mm": 2.108646325070744,
+              "normal_p95_max_deg": [
+                0.3427311087426224,
+                1.9575141423038027
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.731759222800191e-05,
+          "max_mm": 0.00013172449916746314,
+          "normal_p95_max_deg": [
+            2.5420774819207465e-05,
+            2.937364418305339e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 575,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 582,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966110019413e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8601653812483136e-05,
+              "max_mm": 0.00013172449916746314,
+              "normal_p95_max_deg": [
+                2.559859383045161e-05,
+                2.937364418305339e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 1.8083333373069763,
+      "phase": "held-midpoint",
+      "phase_index": 2,
+      "source_strict_count": 584,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 577,
+        "SiroinoSotai_PC/0 | Cloth/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3485719301251059,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.46059739640530184,
+            1.9585042988416013
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 593,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 600,
+          "actual_novel_total": 34,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 34
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246716489692,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.24858824566286924,
+              "max_mm": 2.1093034612136314,
+              "normal_p95_max_deg": [
+                0.3427311087426224,
+                1.9585042988416013
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.731758300869968e-05,
+          "max_mm": 0.00013172449916746314,
+          "normal_p95_max_deg": [
+            2.5420774819207465e-05,
+            2.937364418305339e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 577,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 584,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966110019413e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8601644108349315e-05,
+              "max_mm": 0.00013172449916746314,
+              "normal_p95_max_deg": [
+                2.559859383045161e-05,
+                2.937364418305339e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 2.4000000953674316,
+      "phase": "held-key",
+      "phase_index": 3,
+      "source_strict_count": 532,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 525,
+        "SiroinoSotai_PC/0 | Cloth/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.34436742160176037,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.4507058723626972,
+            1.8812813394986811
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 541,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 548,
+          "actual_novel_total": 19,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 19
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.840524664850405,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.24204396830867872,
+              "max_mm": 2.00955505337014,
+              "normal_p95_max_deg": [
+                0.3264067508541399,
+                1.8812813394986811
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.731797224573434e-05,
+          "max_mm": 0.00013172421839877576,
+          "normal_p95_max_deg": [
+            2.5420791265970647e-05,
+            2.937364484976889e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 525,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 532,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966109229557e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.860205381487677e-05,
+              "max_mm": 0.00013172421839877576,
+              "normal_p95_max_deg": [
+                2.559865926575111e-05,
+                2.937364484976889e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 2.408333420753479,
+      "phase": "held-midpoint",
+      "phase_index": 3,
+      "source_strict_count": 539,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 532,
+        "SiroinoSotai_PC/0 | Cloth/0": 7
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.3412307132431354,
+          "max_mm": 2.592755811490702,
+          "normal_p95_max_deg": [
+            0.45032828409831943,
+            1.841757568393499
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 546,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 553,
+          "actual_novel_total": 19,
+          "actual_novel_names": {
+            "Cloth/0 | Cloth/0": 19
+          },
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.8405246645759245,
+              "max_mm": 2.592755811490702,
+              "normal_p95_max_deg": [
+                0.8451707423378325,
+                1.0875447997767087
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 0.23709758951787951,
+              "max_mm": 1.972506482119398,
+              "normal_p95_max_deg": [
+                0.3215919988939887,
+                1.841757568393499
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7318538190455128e-05,
+          "max_mm": 0.00013172420552356437,
+          "normal_p95_max_deg": [
+            2.542079217772078e-05,
+            2.9373644889917026e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 532,
+            "SiroinoSotai_PC/0 | Cloth/0": 7
+          },
+          "actual_strict_total": 539,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.537966109757396e-06,
+              "max_mm": 1.625601837608654e-05,
+              "normal_p95_max_deg": [
+                2.707195714053325e-07,
+                4.111956321330285e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8602649521833712e-05,
+              "max_mm": 0.00013172420552356437,
+              "normal_p95_max_deg": [
+                2.5598662249318926e-05,
+                2.9373644889917026e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": null,
+      "time": 0.0,
+      "phase": "control-bind",
+      "phase_index": 0,
+      "source_strict_count": 470,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 470
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 2.887154560147475e-07,
+          "max_mm": 2.610254634704527e-06,
+          "normal_p95_max_deg": [
+            4.065449300800264e-08,
+            2.011900258068911e-07
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 5.80402837529217e-07,
+              "max_mm": 2.3597960061872713e-06,
+              "normal_p95_max_deg": [
+                2.4523948195311403e-08,
+                7.659996372406478e-08
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.3975378031477546e-07,
+              "max_mm": 2.610254634704527e-06,
+              "normal_p95_max_deg": [
+                4.090185541353969e-08,
+                2.011900258068911e-07
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7330530516304248e-05,
+          "max_mm": 0.00013172502428495484,
+          "normal_p95_max_deg": [
+            2.5420845696366744e-05,
+            2.9373646811197686e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.557038567301637e-06,
+              "max_mm": 1.6321347515420078e-05,
+              "normal_p95_max_deg": [
+                2.4432773148108384e-07,
+                3.3456014013454227e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8614827074524242e-05,
+              "max_mm": 0.00013172502428495484,
+              "normal_p95_max_deg": [
+                2.5598848017719527e-05,
+                2.9373646811197686e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "thigh20_knee60",
+      "time": 1.0,
+      "phase": "control-original",
+      "phase_index": 0,
+      "source_strict_count": 470,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 470
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 0.29380513392907004,
+          "max_mm": 3.3847415874879996,
+          "normal_p95_max_deg": [
+            0.030027181101448624,
+            1.448872629372708
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 0.9654357592977255,
+              "max_mm": 3.3847415874879996,
+              "normal_p95_max_deg": [
+                0.8257237292922114,
+                1.448872629372708
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.3975378031477546e-07,
+              "max_mm": 2.610254634704527e-06,
+              "normal_p95_max_deg": [
+                4.090185541353969e-08,
+                2.011900258068911e-07
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7329154953190285e-05,
+          "max_mm": 0.00013172502428495484,
+          "normal_p95_max_deg": [
+            2.5420845696366744e-05,
+            2.9373646811197686e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.494836798758992e-06,
+              "max_mm": 1.5957593603351653e-05,
+              "normal_p95_max_deg": [
+                2.693602851512332e-07,
+                3.3254583272352693e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8614827074524242e-05,
+              "max_mm": 0.00013172502428495484,
+              "normal_p95_max_deg": [
+                2.5598848017719527e-05,
+                2.9373646811197686e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "knee35",
+      "time": 1.0,
+      "phase": "control-original",
+      "phase_index": 0,
+      "source_strict_count": 470,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 470
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 2.887154560147475e-07,
+          "max_mm": 2.610254634704527e-06,
+          "normal_p95_max_deg": [
+            4.065449300800264e-08,
+            2.011900258068911e-07
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 5.80402837529217e-07,
+              "max_mm": 2.3597960061872713e-06,
+              "normal_p95_max_deg": [
+                2.4523948195311403e-08,
+                7.659996372406478e-08
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.3975378031477546e-07,
+              "max_mm": 2.610254634704527e-06,
+              "normal_p95_max_deg": [
+                4.090185541353969e-08,
+                2.011900258068911e-07
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7330530516304248e-05,
+          "max_mm": 0.00013172502428495484,
+          "normal_p95_max_deg": [
+            2.5420845696366744e-05,
+            2.9373646811197686e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.557038567301637e-06,
+              "max_mm": 1.6321347515420078e-05,
+              "normal_p95_max_deg": [
+                2.4432773148108384e-07,
+                3.3456014013454227e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8614827074524242e-05,
+              "max_mm": 0.00013172502428495484,
+              "normal_p95_max_deg": [
+                2.5598848017719527e-05,
+                2.9373646811197686e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "knee70",
+      "time": 1.0,
+      "phase": "control-original",
+      "phase_index": 0,
+      "source_strict_count": 470,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 470
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 2.887154560147475e-07,
+          "max_mm": 2.610254634704527e-06,
+          "normal_p95_max_deg": [
+            4.065449300800264e-08,
+            2.011900258068911e-07
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 5.80402837529217e-07,
+              "max_mm": 2.3597960061872713e-06,
+              "normal_p95_max_deg": [
+                2.4523948195311403e-08,
+                7.659996372406478e-08
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.3975378031477546e-07,
+              "max_mm": 2.610254634704527e-06,
+              "normal_p95_max_deg": [
+                4.090185541353969e-08,
+                2.011900258068911e-07
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7330530516304248e-05,
+          "max_mm": 0.00013172502428495484,
+          "normal_p95_max_deg": [
+            2.5420845696366744e-05,
+            2.9373646811197686e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.557038567301637e-06,
+              "max_mm": 1.6321347515420078e-05,
+              "normal_p95_max_deg": [
+                2.4432773148108384e-07,
+                3.3456014013454227e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8614827074524242e-05,
+              "max_mm": 0.00013172502428495484,
+              "normal_p95_max_deg": [
+                2.5598848017719527e-05,
+                2.9373646811197686e-05
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "clip": "knee95",
+      "time": 1.0,
+      "phase": "control-original",
+      "phase_index": 0,
+      "source_strict_count": 470,
+      "source_strict_names": {
+        "Cloth/0 | Cloth/0": 470
+      },
+      "arms": {
+        "A": {
+          "RMS_mm": 2.887154560147475e-07,
+          "max_mm": 2.610254634704527e-06,
+          "normal_p95_max_deg": [
+            4.065449300800264e-08,
+            2.011900258068911e-07
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 5.80402837529217e-07,
+              "max_mm": 2.3597960061872713e-06,
+              "normal_p95_max_deg": [
+                2.4523948195311403e-08,
+                7.659996372406478e-08
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.3975378031477546e-07,
+              "max_mm": 2.610254634704527e-06,
+              "normal_p95_max_deg": [
+                4.090185541353969e-08,
+                2.011900258068911e-07
+              ]
+            }
+          }
+        },
+        "B": {
+          "RMS_mm": 2.7330530516304248e-05,
+          "max_mm": 0.00013172502428495484,
+          "normal_p95_max_deg": [
+            2.5420845696366744e-05,
+            2.9373646811197686e-05
+          ],
+          "actual_named_strict": {
+            "Cloth/0 | Cloth/0": 470
+          },
+          "actual_strict_total": 470,
+          "actual_novel_total": 0,
+          "actual_novel_names": {},
+          "source_owner_details": {
+            "Skirt/0": {
+              "raw_rows": 84,
+              "RMS_mm": 6.557038567301637e-06,
+              "max_mm": 1.6321347515420078e-05,
+              "normal_p95_max_deg": [
+                2.4432773148108384e-07,
+                3.3456014013454227e-07
+              ]
+            },
+            "Cloth/0": {
+              "raw_rows": 823,
+              "RMS_mm": 2.8614827074524242e-05,
+              "max_mm": 0.00013172502428495484,
+              "normal_p95_max_deg": [
+                2.5598848017719527e-05,
+                2.9373646811197686e-05
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

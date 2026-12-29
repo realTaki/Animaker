@@ -1,0 +1,11 @@
+--- boards-font-original.py	2026-12-29 06:29:57.303249609 +0000
++++ boards.py	2026-12-29 06:29:57.305516334 +0000
+@@ -7,7 +7,7 @@
+ import matplotlib.pyplot as plt
+ D=Path(__file__).parent
+ q=json.load(open(D/'qualification.json'));r=json.load(open(D/'result.json'));g=json.load(open(D/'geometry-result.json'));cfg=json.load(open(D/'config.json'))
+-FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
++FONT='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf'
+ def font(n):return ImageFont.truetype(FONT,n)
+ def draw(rows,p,sz):
+     w=4*sz+32;h=78+len(rows)*(sz+56);im=Image.new('RGB',(w,h),(248,247,243));d=ImageDraw.Draw(im)

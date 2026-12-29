@@ -1,0 +1,180 @@
+{
+  "id": "Q9/e38",
+  "status": "B7/7 conditional actual native four-influence equivalence pass; A3/6 applicable reject for actual P/N and source-relative physics",
+  "exact_source_sha256": "a9a81a5539e42c3116fb78ec4d587f5741ea64cf561faf4682e442ef22575c55",
+  "common_native_full8_sha256": "acb59342952afffedaf9feb1c14d3741f4cd82db7b79d47ec7b0bf8ef21d0cdb",
+  "native_A_sha256": "2616b7ec31433e0d691cf6177c4ef91a861c5bff511edf8528ffe082c384ce46",
+  "native_B_sha256": "9ab487072bcad483ca554ec06a610397d37f0898696bc7d8dd6055fa64098671",
+  "actual_source_owners": 6,
+  "actual_weight_support_rows_exact_positive_gt4": 907,
+  "earlier_census_threshold_gt_1e_6_rows": 885,
+  "qualified_original_positive_support_joints": 26,
+  "matrix_qualification_actual_mapped_key_count": 432,
+  "matrix_qualification_actual_mapped_midpoint_count": 428,
+  "matrix_qualification_old_native_keys_midpoints": 20,
+  "actual_native_helper_matrix_max_abs_difference": 5.116812896027723e-07,
+  "actual_native_vs_analytic_mapped_matrix_max_difference": 1.9201033130133993e-07,
+  "gates": {
+    "A": {
+      "G1_integrity": true,
+      "G2_position": false,
+      "G3_normals": false,
+      "G4_physical": false,
+      "G6_stock_live": true,
+      "G7_native_matrix_qualification": true
+    },
+    "B": {
+      "G1_integrity": true,
+      "G2_position": true,
+      "G3_normals": true,
+      "G4_physical": true,
+      "G6_stock_live": true,
+      "G7_native_matrix_qualification": true,
+      "G5_comparative": true
+    }
+  },
+  "passing": {
+    "A": 3,
+    "B": 7
+  },
+  "total": {
+    "A": 6,
+    "B": 7
+  },
+  "actual_held_geometric_states": 32,
+  "actual_all_states": 37,
+  "actual_arms": {
+    "A": {
+      "actual_pooled_held_907_rows_RMS_mm": 0.6502176443833296,
+      "actual_pooled_held_max_mm": 9.936271174172504,
+      "actual_control_max_mm": 3.3847415874879996,
+      "actual_normal_p95_max_deg": [
+        0.513753288529435,
+        4.007282811858351
+      ],
+      "actual_held_source_strict_count": 18203,
+      "actual_held_candidate_strict_count": 18640,
+      "actual_held_novel": 866,
+      "actual_all_state_novel": 866,
+      "actual_max_unaffected_world_mm": 0.0,
+      "actual_original_FBXDup_max_gap_mm": 0.0,
+      "gates_without_comparative_stock_support": {
+        "G1_integrity": true,
+        "G2_position": false,
+        "G3_normals": false,
+        "G4_physical": false
+      }
+    },
+    "B": {
+      "actual_pooled_held_907_rows_RMS_mm": 2.777516020228818e-05,
+      "actual_pooled_held_max_mm": 0.0001318294833471457,
+      "actual_control_max_mm": 0.00013172502428495484,
+      "actual_normal_p95_max_deg": [
+        2.5485992669780943e-05,
+        2.937367423147734e-05
+      ],
+      "actual_held_source_strict_count": 18203,
+      "actual_held_candidate_strict_count": 18203,
+      "actual_held_novel": 0,
+      "actual_all_state_novel": 0,
+      "actual_max_unaffected_world_mm": 0.0,
+      "actual_original_FBXDup_max_gap_mm": 0.0,
+      "gates_without_comparative_stock_support": {
+        "G1_integrity": true,
+        "G2_position": true,
+        "G3_normals": true,
+        "G4_physical": true
+      }
+    }
+  },
+  "actual_pooled_held_RMS_reduction_fraction": 0.9999572832874619,
+  "actual_stock_native_readback": {
+    "A": {
+      "actual_native_poses": 37,
+      "actual_raw_positions_read": 34003,
+      "max_mm": 9.814820401851272e-05,
+      "actual_native_meshes": 6,
+      "actual_native_clips": 8
+    },
+    "B": {
+      "actual_native_poses": 37,
+      "actual_raw_positions_read": 34003,
+      "max_mm": 0.0001034970383906625,
+      "actual_native_meshes": 6,
+      "actual_native_clips": 8
+    }
+  },
+  "source_full8_stock_incompatibility_preflight": {
+    "three": "179",
+    "sourceClip": "thigh20_knee60",
+    "sourceTime": 1,
+    "parts": {
+      "Skirt/0": {
+        "actualRows": 84,
+        "actualGeometryAttributes": [
+          "position",
+          "normal",
+          "uv",
+          "skinIndex",
+          "skinWeight",
+          "joints_1",
+          "weights_1"
+        ],
+        "actualStockVsFull8_mm_max": 3.384766252480087,
+        "actualStockVsFirst4Normalized_mm_max": 4.14655609587628e-05,
+        "actualNormalizedSkinWeightSumError": 3.91155481338501e-08,
+        "actualStockVsFull8_mm_rms": 0.9654408865911568,
+        "actualStockVsFirst4_mm_rms": 2.2326301333423725e-05
+      },
+      "Cloth/0": {
+        "actualRows": 823,
+        "actualGeometryAttributes": [
+          "position",
+          "normal",
+          "uv",
+          "skinIndex",
+          "skinWeight",
+          "joints_1",
+          "weights_1"
+        ],
+        "actualStockVsFull8_mm_max": 7.717244716594201e-05,
+        "actualStockVsFirst4Normalized_mm_max": 7.717244716594201e-05,
+        "actualNormalizedSkinWeightSumError": 4.0046870708465576e-08,
+        "actualStockVsFull8_mm_rms": 2.8639157637387496e-05,
+        "actualStockVsFirst4_mm_rms": 2.8632729153650374e-05
+      }
+    }
+  },
+  "actual_source_static_snapshots": {
+    "Run": {
+      "state_index": 2,
+      "clip": "Mapped_Pilot_Run_Loop",
+      "time": 0.24315789341926575,
+      "path": "private-static-Run.glb",
+      "sha256": "021d706d9377b73823fc72bd23f24b5b437090838df7fd9de8af3aa8f5b3a548",
+      "actual_full8_static_native_max_mm": 6.081022019347394e-05
+    },
+    "IdleGlove": {
+      "state_index": 28,
+      "clip": "Mapped_Pilot_Idle_Glove",
+      "time": 1.7999999523162842,
+      "path": "private-static-IdleGlove.glb",
+      "sha256": "c3bccc6c6c11ad5a4e6f78f2a0a7d91159d380cfad95bd024623bf59aa1fe89b",
+      "actual_full8_static_native_max_mm": 5.9726913541854364e-05
+    }
+  },
+  "actual_common_T_source_bytes": 2066968,
+  "actual_native_A_B_bytes": [
+    2190032,
+    2190032
+  ],
+  "actual_source_independent_full8_pose_readback_max_mm": 6.923611508150807e-13,
+  "actual_common_export_seconds": 16.618925877963193,
+  "actual_source_full8_evaluation_seconds": 81.87342953681946,
+  "actual_visual_scope": "Ordinary true full8 independent source T static snapshot vs actual A/B native live standard renderer, same fixed cameras and source-known mapped pose. Visually tiny whole-body difference, geometry/normal/source-relative strict evidence more discriminating; real target source body+clothing subset with inherited intersections, not complete Sick avatar or art acceptance.",
+  "method_scope": "Known native original rig fixed-helper rotational motion support only. Summing exact source-positive skin transform-equivalent groups is practically exact here; do not collapse independently animated helpers, spring bones or general >4 distinct transforms. A naive strongest4 discards source equivalent influence mass. Same four-slot representation; file bytes larger due append-only original prefix, no file compression claim.",
+  "figures": {
+    "actual-technical-board.jpg": "620d94977f64c817cb0a7d7b9bca722e26e52560df4d0423820869eae991d93b",
+    "actual-stock-board.jpg": "5154811cc8af11d3c1e0ed7287628c7d9204b1c5884151ae4083d144ada48834"
+  }
+}
