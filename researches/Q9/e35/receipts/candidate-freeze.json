@@ -1,0 +1,138 @@
+{
+  "protocolSHA": "2211837f24d6bdbddd59214fa105db0bbc287934a33354103634d9f258189517",
+  "sourceNeutralQualificationSHA": "f7acbb9c957932937add5bd7c474ae13e59e396287bea3dcdb7c81477920bc73",
+  "sourceNPZSHA": [
+    "0f3c04fd75dedd1685e6710afc5fcc9523c42528750325708332d44f1af488f3",
+    "c7e7cef3e9870da698e98126a747bacb2987f9c4ea02aa6b95b610c2c9642cf1"
+  ],
+  "sourceGLBSHA": [
+    "00bef6f5b2e095a557ebab89c50f56a558ca7c3236210f55f67135c081292029",
+    "ce64af4973f646e6acf4e0f6ec6d52d2977208df048ea4b6b07c84b5d5748a71"
+  ],
+  "sourceRigClipTimes": [
+    0.33,
+    0.66
+  ],
+  "sourceRigFeatureMotionNormalization": 0.7071067811865475,
+  "sourceT": 16704,
+  "targetV": 1790,
+  "targetT": 3500,
+  "sourceTargetBindExact": true,
+  "calls": {
+    "A": {
+      "featureDims": 3,
+      "closestPointSec": 0.15618637402076274,
+      "featureDistanceP95MM": 1.2590949961279687,
+      "independentExhaustiveProbeCount": 30,
+      "independentExhaustiveMaxDiffM": 1.973247953923618e-16,
+      "independentProbeSec": 0.28319444600492716,
+      "barySumMismatchMax": 2.220446049250313e-16,
+      "baryMin": 0.0,
+      "neutralRestRMSMM": 0.5551132766635564,
+      "neutralRestP95MM": 1.2590949961279674,
+      "actualMotionSignatureRMSMM": 0.05674710283853555,
+      "leftHandMotionSignatureRMSMM": 0.13884639726750425
+    },
+    "B": {
+      "featureDims": 9,
+      "closestPointSec": 0.18806380196474493,
+      "featureDistanceP95MM": 1.272286234701398,
+      "independentExhaustiveProbeCount": 30,
+      "independentExhaustiveMaxDiffM": 1.973247953923618e-16,
+      "independentProbeSec": 0.4628133900696412,
+      "barySumMismatchMax": 2.220446049250313e-16,
+      "baryMin": 0.0,
+      "neutralRestRMSMM": 0.5553488134066568,
+      "neutralRestP95MM": 1.2590949961279674,
+      "actualMotionSignatureRMSMM": 0.05095118132341128,
+      "leftHandMotionSignatureRMSMM": 0.12466518305626988
+    }
+  },
+  "controls": {
+    "Hand_M": {
+      "sourceActualNativeDeltaSHA": "2661164af64334b6d1e92a5a27c1ba82d7b85426339b2f97c4388498ccbc86e1",
+      "sourceActiveV": 2038,
+      "sourceMaxMM": 2.805768977465455,
+      "perArm": {
+        "A": {
+          "actualMappedActiveV": 594,
+          "mapDeltaSHA": "e21ce3f8566a941d98879d8020212e6d08812c926b7bad233c40818ca4d215b3",
+          "maxMM": 2.0836140528547102
+        },
+        "B": {
+          "actualMappedActiveV": 594,
+          "mapDeltaSHA": "e21a93ef30acd0fa478d4cc84c41e514ec8b608fe6893d27a90cc29e7be10bcf",
+          "maxMM": 2.0836140528547102
+        }
+      },
+      "sourceDerivedSupportUnionV": 594,
+      "sourceDerivedSupportOneRingV": 610
+    },
+    "LowerArm_M": {
+      "sourceActualNativeDeltaSHA": "2df58da3e157194103931799ebc034a94571c9d18de33c597a23291ea03340ae",
+      "sourceActiveV": 613,
+      "sourceMaxMM": 4.691193793930949,
+      "perArm": {
+        "A": {
+          "actualMappedActiveV": 187,
+          "mapDeltaSHA": "06a96bcde0be1290588b612aa1b656d0a37e9e0ae7f00154b7723350cc186b76",
+          "maxMM": 3.9832583768742436
+        },
+        "B": {
+          "actualMappedActiveV": 187,
+          "mapDeltaSHA": "d1742e71f8e53545e27eb413c965d7ab048e419c7c81fd6a9258c4832f06bfc7",
+          "maxMM": 3.9832583768742436
+        }
+      },
+      "sourceDerivedSupportUnionV": 187,
+      "sourceDerivedSupportOneRingV": 334
+    },
+    "LowerArm_Slim": {
+      "sourceActualNativeDeltaSHA": "7852a0e1a5ff84da68b6fe8dfc69ddaf8e90b10a128e7d50656d6ca13ea59213",
+      "sourceActiveV": 580,
+      "sourceMaxMM": 5.092360727296063,
+      "perArm": {
+        "A": {
+          "actualMappedActiveV": 165,
+          "mapDeltaSHA": "ccef734bc098e00435ad8a67b6380d7947a82501af6df6874aebb680c36e58e7",
+          "maxMM": 4.982673227586275
+        },
+        "B": {
+          "actualMappedActiveV": 165,
+          "mapDeltaSHA": "9593ab0a6c0c37849ed2afa88a1e2d7429de3b9187c902ff64bff0c4b77c8a69",
+          "maxMM": 4.982673227586275
+        }
+      },
+      "sourceDerivedSupportUnionV": 165,
+      "sourceDerivedSupportOneRingV": 260
+    }
+  },
+  "arms": {
+    "A": {
+      "originalBINPrefixExact": true,
+      "sourceOriginalBINBytes": 3976980,
+      "sourceNativeOriginalTargets": 98,
+      "newTargets": 3,
+      "sha256": "e39032f2dbd1d966f3b368ff6a505dc86a430f95d3e359f656f6e2031e23cf02",
+      "exportSec": 0.023330969968810678,
+      "nativeOriginalAttrsIndicesRigClipsExact": true,
+      "newNativeReadbackExact": true
+    },
+    "B": {
+      "originalBINPrefixExact": true,
+      "sourceOriginalBINBytes": 3976980,
+      "sourceNativeOriginalTargets": 98,
+      "newTargets": 3,
+      "sha256": "1e862ebd2a8561209e9b5112d62bad5edc8f15ba48ed624d0337a6047cf0eea5",
+      "exportSec": 0.013355348957702518,
+      "nativeOriginalAttrsIndicesRigClipsExact": true,
+      "newNativeReadbackExact": true
+    }
+  },
+  "changedActualCorrespondenceV": 61,
+  "changedLeftHandCorrespondenceV": 61,
+  "changedSourceTriangleV": 8,
+  "changedLeftHandSourceTriangleV": 8,
+  "privateAssociationSHA": "dc49587f8ab51972d6f47902813f477770507b8fc8e0d8a901e65149c5142449",
+  "actualCandidateTotalSec": 1.40465652407147
+}

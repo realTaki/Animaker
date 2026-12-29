@@ -1,0 +1,236 @@
+{
+  "id": "Q9/e34",
+  "status": "5/7 source-relative strict reject; strong DQS material transverse area preservation, no novel sampled physical crossings, but axial strain and sparse corrective midpoint interpolation fail",
+  "source_sha256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+  "candidate_sha256": "f46100f00546d157d36f639b4edfeca2be05b430cc55e53bd20c4d1cfab68b9f",
+  "gates": {
+    "G1_native_exact": true,
+    "G2_material_area": true,
+    "G3_actual_strain_area_orientation": false,
+    "G4_no_new_physical": true,
+    "G5_local_design_bound": true,
+    "G6_native_interpolation": false,
+    "G7_stock_live": true
+  },
+  "passing": 5,
+  "total": 7,
+  "actual_native_source_Torso_raw_V_T": [
+    26579,
+    46359
+  ],
+  "actual_source_owners": 34,
+  "actual_eligible_raw_physical_rows": [
+    429,
+    407
+  ],
+  "selected_T": 927,
+  "held_keys": 13,
+  "all_sampled_states": 34,
+  "source_qualified_material_loops": [
+    {
+      "level": 0.25,
+      "nodes": 110,
+      "qualified": true
+    },
+    {
+      "level": 0.5,
+      "nodes": 118,
+      "qualified": true
+    },
+    {
+      "level": 0.75,
+      "nodes": null,
+      "qualified": false
+    }
+  ],
+  "area_abs_error_median_A_B": [
+    0.14950654523837353,
+    0.004247438254461666
+  ],
+  "area_abs_error_mean_A_B": [
+    0.1504633806992772,
+    0.0044020735152454
+  ],
+  "actual_edge_strain_p95_A_B": [
+    0.5552617761457591,
+    0.6187643454254718
+  ],
+  "actual_edge_strain_max_A_B": [
+    0.8624303054028748,
+    0.980181939031185
+  ],
+  "actual_B_min_face_area_ratio": 0.2664032064964615,
+  "actual_B_min_facet_dot_vs_A": 0.04747714307487742,
+  "held_actual_strict_A_B": [
+    0,
+    0
+  ],
+  "all_state_novel_pairs": 0,
+  "max_B_vs_A_mm": 3.9541206652083494,
+  "max_unaffected_mm": 0.0,
+  "physical_duplicate_seam_max_A_B_mm": [
+    0.0,
+    0.0
+  ],
+  "analytic_native_key_error_max_mm": 1.885566890572312e-07,
+  "analytic_native_midpoint_error_max_mm": 3.4783850999854615,
+  "stock_held_control_raw_readbacks": 7293,
+  "stock_key_max_mm": 0.000142538562182961,
+  "stock_three_rev": "179",
+  "native_sparse_target_count": 160,
+  "native_source_B_bytes": [
+    23118640,
+    24991668
+  ],
+  "actual_export_s": 1.6952550660353154,
+  "actual_eval_s": 60.585644245147705,
+  "actual_turn_diagnostic": {
+    "actual_adjacent_edge_count": 1447,
+    "A_p95_max_deg": [
+      19.918958428765546,
+      67.24272368464453
+    ],
+    "B_p95_max_deg": [
+      22.473352537326114,
+      93.42172524756981
+    ],
+    "scope": "Frozen output actual held key face normals, descriptive only; no new source fit or gate."
+  },
+  "diagnosis": {
+    "scope": "post-evaluation fixed native output diagnostics only, no new fit or threshold",
+    "actual_edge_groups": {
+      "both_eligible": {
+        "selected_actual_edges": 1098,
+        "A_p95_max": [
+          0.5841440493768821,
+          0.8624303054028748
+        ],
+        "B_p95_max": [
+          0.6643330753622273,
+          0.980181939031185
+        ]
+      },
+      "one_eligible_boundary": {
+        "selected_actual_edges": 349,
+        "A_p95_max": [
+          0.2340089291481422,
+          0.7366360462778563
+        ],
+        "B_p95_max": [
+          0.22870379672195912,
+          0.7096222185163501
+        ]
+      },
+      "axial_abs_cos_gt_.6": {
+        "selected_actual_edges": 978,
+        "A_p95_max": [
+          0.6050070178487763,
+          0.8624303054028748
+        ],
+        "B_p95_max": [
+          0.6825959666602595,
+          0.980181939031185
+        ]
+      },
+      "transverse_abs_cos_lt_.3": {
+        "selected_actual_edges": 367,
+        "A_p95_max": [
+          0.14711266568622805,
+          0.49918432717609706
+        ],
+        "B_p95_max": [
+          0.12612000646044447,
+          0.3849788155360463
+        ]
+      }
+    },
+    "actual_largest_edge_strain_occurrence": {
+      "A": {
+        "clip": "Run_Guard",
+        "actual_time": 0.5833333134651184,
+        "physical_edge_ids": [
+          3877,
+          3895
+        ],
+        "rest_length_mm": 2.310214894344723,
+        "posed_length_mm": 4.302614231220712,
+        "strain": 0.8624303054028748,
+        "both_original_eligible": true,
+        "abs_rest_axis_cos": 0.934922719644549,
+        "native_raw_representative_ids": [
+          24747,
+          24763
+        ]
+      },
+      "B": {
+        "clip": "Run_Guard",
+        "actual_time": 0.5833333134651184,
+        "physical_edge_ids": [
+          3895,
+          3908
+        ],
+        "rest_length_mm": 3.3415944348019107,
+        "posed_length_mm": 6.616964947361865,
+        "strain": 0.980181939031185,
+        "both_original_eligible": true,
+        "abs_rest_axis_cos": 0.8936840911125378,
+        "native_raw_representative_ids": [
+          24763,
+          24762
+        ]
+      }
+    },
+    "rapid_native_transform_keys_and_midpoints": [
+      {
+        "clip": "Guard",
+        "actual_time": 0.0833333358168602,
+        "relative_rigid_rotation_deg": 53.24663886921782,
+        "actual_axial_twist_deg": 44.37075936002026,
+        "quaternion_real_pair_abs_dot": 0.8939719244283543
+      },
+      {
+        "clip": "Guard",
+        "actual_time": 0.09166666865348816,
+        "relative_rigid_rotation_deg": 18.785383648532182,
+        "actual_axial_twist_deg": -11.806401434416102,
+        "quaternion_real_pair_abs_dot": 0.9865929860902763
+      },
+      {
+        "clip": "Guard",
+        "actual_time": 0.10000000149011612,
+        "relative_rigid_rotation_deg": 66.267835234154,
+        "actual_axial_twist_deg": -65.97722347563067,
+        "quaternion_real_pair_abs_dot": 0.8373952916443036
+      },
+      {
+        "clip": "Run_Guard",
+        "actual_time": 0.0833333358168602,
+        "relative_rigid_rotation_deg": 54.12697663379792,
+        "actual_axial_twist_deg": 43.72212330379932,
+        "quaternion_real_pair_abs_dot": 0.890502919415395
+      },
+      {
+        "clip": "Run_Guard",
+        "actual_time": 0.09166666865348816,
+        "relative_rigid_rotation_deg": 18.289055111858666,
+        "actual_axial_twist_deg": -12.473832022202998,
+        "quaternion_real_pair_abs_dot": 0.9872905956502918
+      },
+      {
+        "clip": "Run_Guard",
+        "actual_time": 0.10000000149011612,
+        "relative_rigid_rotation_deg": 66.92813776543207,
+        "actual_axial_twist_deg": -66.38669738430761,
+        "quaternion_real_pair_abs_dot": 0.8342317867516756
+      }
+    ],
+    "actual_candidate_sha256": "f46100f00546d157d36f639b4edfeca2be05b430cc55e53bd20c4d1cfab68b9f"
+  },
+  "visual_scope": "Actual ordinary material views show subtle difference because original thick cuff obscures wrist; isolated actual visualization is for legibility only. Actual held material .25/.50 loops recover nearly bind area. All original posed body/garment context included in physical gate; no source artwork approval.",
+  "figures": {
+    "actual-source-material-loops.jpg": "5d0c9c31ad22c33aeb57bf6aefee5b08a6b2dd4b72c6e6235b20b9355b0de1ea",
+    "actual-technical-board.jpg": "f9ca70e9a7700025e0482ec39834ff60fdb4aa2468ce87e085cb7eed26544f2f",
+    "actual-material-area-diagnostic.jpg": "511d4aa10c23f2f274210c23d82a4b3b199ec8750ce49dfbc4538bef2fd4c417",
+    "actual-stock-board.jpg": "2b581687e7c920172780e97520785d2f8cf854f3323884914b0cea95afcab455"
+  }
+}

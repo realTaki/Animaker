@@ -1,0 +1,258 @@
+{
+  "fineResolution": 360,
+  "outputResolution": 360,
+  "assets": {
+    "Willow-A": "${ANIMAKE_PRIOR_PERIODIC_STUDY}/candidate-native.glb",
+    "Willow-B": "${ANIMAKE_HISTORICAL_PALETTE_STUDY}/candidates/Willow.glb",
+    "Pilot-A": "${ANIMAKE_PILOT_NATIVE_QA_ROOT}/study/baseline.glb",
+    "Pilot-B": "${ANIMAKE_HISTORICAL_PALETTE_STUDY}/candidates/Pilot.glb"
+  },
+  "cases": [
+    {
+      "role": "Willow",
+      "id": "W-rest",
+      "clip": null,
+      "time": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Willow",
+      "id": "W-stand",
+      "clip": "standing",
+      "time": 0.41,
+      "yaw": 35,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Willow",
+      "id": "W-walk-a",
+      "clip": "Q4e7_new_C_Periodic_Walk",
+      "time": 0.23,
+      "yaw": -55,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Willow",
+      "id": "W-walk-b",
+      "clip": "Q4e7_new_C_Periodic_Walk",
+      "time": 0.71,
+      "yaw": 78,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Willow",
+      "id": "W-blink",
+      "clip": "Natural blink",
+      "time": 0.44,
+      "yaw": 0,
+      "pitch": 0,
+      "anchor": "Head",
+      "offset": [
+        0,
+        0.12,
+        0
+      ],
+      "span": 0.73,
+      "morphs": {}
+    },
+    {
+      "role": "Willow",
+      "id": "W-smile",
+      "clip": "Joyful smile",
+      "time": 1.5,
+      "yaw": 35,
+      "pitch": 7,
+      "anchor": "Head",
+      "offset": [
+        0,
+        0.12,
+        0
+      ],
+      "span": 0.81,
+      "morphs": {}
+    },
+    {
+      "role": "Willow",
+      "id": "W-turn",
+      "clip": "Cloth turn and rest",
+      "time": 2.4,
+      "yaw": 155,
+      "pitch": 8,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Pilot",
+      "id": "P-rest",
+      "clip": null,
+      "time": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Pilot",
+      "id": "P-walk",
+      "clip": "Walk_Loop",
+      "time": 0.37,
+      "yaw": 35,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Pilot",
+      "id": "P-run",
+      "clip": "Run_Loop",
+      "time": 0.48,
+      "yaw": -55,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Pilot",
+      "id": "P-glove",
+      "clip": "Idle_Glove",
+      "time": 1.4,
+      "yaw": 78,
+      "pitch": 0,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    },
+    {
+      "role": "Pilot",
+      "id": "P-blink",
+      "clip": null,
+      "time": 0,
+      "yaw": 0,
+      "pitch": 0,
+      "anchor": "Head",
+      "offset": [
+        0,
+        0.12,
+        0
+      ],
+      "span": 0.6,
+      "morphs": {
+        "Blink": 1
+      }
+    },
+    {
+      "role": "Pilot",
+      "id": "P-look",
+      "clip": "Idle_Look",
+      "time": 1.2,
+      "yaw": 35,
+      "pitch": 7,
+      "anchor": "Head",
+      "offset": [
+        0,
+        0.12,
+        0
+      ],
+      "span": 0.7,
+      "morphs": {}
+    },
+    {
+      "role": "Pilot",
+      "id": "P-helm",
+      "clip": "Helm_Left",
+      "time": 1.8,
+      "yaw": 155,
+      "pitch": 8,
+      "anchor": "root",
+      "offset": [
+        0,
+        0.9,
+        0
+      ],
+      "span": 1.95,
+      "morphs": {}
+    }
+  ],
+  "qualityOrder": [
+    "Willow-A",
+    "Willow-B",
+    "Pilot-B",
+    "Pilot-A"
+  ],
+  "timingOrders": [
+    [
+      "Willow-B",
+      "Willow-A",
+      "Pilot-A",
+      "Pilot-B"
+    ],
+    [
+      "Willow-A",
+      "Willow-B",
+      "Pilot-B",
+      "Pilot-A"
+    ]
+  ]
+}

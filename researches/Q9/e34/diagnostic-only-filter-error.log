@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "${ANIMAKE_HISTORICAL_WRIST_STUDY}/diagnostic.py", line 21, in <module>
+    t=r['time'];pA=a.parts(only=NAME,clip=c,time=t)[0].points[ix];pB=b.parts(only=NAME,clip=c,time=t)[0].points[ix]
+                   ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_REPO_ROOT}/base/qa/posed_glb.py", line 236, in parts
+    raise ValueError('no triangle part has the wanted name')
+ValueError: no triangle part has the wanted name

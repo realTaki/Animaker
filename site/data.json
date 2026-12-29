@@ -5611,6 +5611,166 @@
             },
             "evidence": "researches/Q9/e32/experiment.ipynb"
           }
+        },
+        {
+          "id": "e33",
+          "title": {
+            "en": "Lossless native skin palette compaction",
+            "zh": "无损原生蒙皮调色板压缩"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "7/7 scoped, both native poses/pixels exact; strict full geometry quota still invalid.",
+            "zh": "局部7/7，两组原生姿态/像素精确；整体严格几何额度仍不合格。"
+          },
+          "link": "researches/Q9/e33/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can duplicate native standard skin bindings be consolidated without altering active native deformation or other payloads?",
+              "zh": "重复原生标准蒙皮绑定能否合并而不改变实际变形与其他数据？"
+            },
+            "comparison": {
+              "en": "Actual Willow215 duplicate198-joint skins and Pilot7 duplicate158-joint skins, fixed positive global-joint grouping ≤128, same actual original W/IBM, 14 actual pose views.",
+              "zh": "真实Willow215重复198关节蒙皮、Pilot7重复158关节蒙皮；固定正权全局关节分组≤128，同真实W/IBM，14原生姿态视图。"
+            },
+            "criteria": {
+              "en": "Exact global active joint/IBM/W/non-skin semantics and valid zero slots; native world error≤1e−10m, all14 stock world/RGBA exact; files smaller, loaded skins≤32, max128 joints; official target quota errors0 and others not increased.",
+              "zh": "全局活动关节/IBM/W及非蒙皮语义精确、零槽有效；原生世界误差≤1e−10米，14标准世界/RGBA精确；文件更小、加载蒙皮≤32及最大128关节；目标配额错误0且其他不增。"
+            },
+            "conclusion": {
+              "en": "7/7; Willow215→2/Pilot7→1, file−16.97%/−.304%, matrix capacity only. Native14 poses exact. Official skin/bone errors33/7→0, but vertex/index quota remains invalid. No new default.",
+              "zh": "7/7；Willow215→2/Pilot7→1，文件降16.97%/.304%，仅矩阵容量。14姿态精确；官方蒙皮/骨错误33/7→0，但顶点/索引额度仍失败。不改默认。"
+            },
+            "evidence": "researches/Q9/e33/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e34",
+          "title": {
+            "en": "Native wrist dual-quaternion correction",
+            "zh": "原生腕部双四元数修正"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "True area error14.95→.425%, strain and native midpoint fail5/7.",
+            "zh": "真实截面积误差14.95→.425%，应变及原生中点失败5/7。"
+          },
+          "link": "researches/Q9/e34/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does same native two-bone DQ preserve transverse wrist shape and remain physically/temporally valid in a standard export?",
+              "zh": "相同原生双骨DQ能否保持腕部横截面并在标准导出中具有物理/时间有效性？"
+            },
+            "comparison": {
+              "en": "Actual Pilot Guard/Run_Guard two bone429 rows, A original LBS vs B direct DQ encoded at160 original native keys, actual source two closed material loops. Third open level abstains.",
+              "zh": "真实Pilot Guard/Run_Guard两骨429点，A原LBS对B直接DQ于160原生键编码，实际两封闭材质环；第三开环停止。"
+            },
+            "criteria": {
+              "en": "Area median≤.5A and mean≤.15, each level≤A+.02, strain p95/max≤A+.03/.05 and area≥.25/no flip, novel native contact0, displacement≤8mm, keys/readback≤.05mm, midpoint direct DQ≤.15mm.",
+              "zh": "面积中位≤.5A且均值≤.15、各级≤A+.02，应变p95/最大≤A+.03/.05及面积≥.25/不翻折，无新原生接触，位移≤8毫米、键/回读≤.05毫米，中点直接DQ≤.15毫米。"
+            },
+            "conclusion": {
+              "en": "5/7 reject; true area error14.951→.425%, sampled all34 intersections0, key stock .000143mm. P95 strain55.53→61.88%, native linear midpoint3.478mm fails. No universal runtime DQS.",
+              "zh": "5/7失败；真实面积误差14.951→.425%，34采样严格穿插0，键回读.000143毫米；p95应变55.53→61.88%，原生线性中点3.478毫米失败。非通用DQS。"
+            },
+            "evidence": "researches/Q9/e34/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e35",
+          "title": {
+            "en": "Cross-topology native shape transfer",
+            "zh": "跨拓扑原生形状键移植"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both4/6 reject; improved native matching signature not true shape or physical improvement.",
+            "zh": "两组4/6失败；原生匹配特征改善非真实形状/物理提升。"
+          },
+          "link": "researches/Q9/e35/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do native neutral movement signatures improve shape-control transfer between independently authored same-lineage density variants?",
+              "zh": "原生中性运动特征能否改善同谱系独立作者不同密度版本的形状控制移植？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino PC16704T→Mobile3500T, same3 original donor keys, A closest neutral3D triangle vs B same9D includes two diagnostic poses, exhaustive matched source triangles. Target author delta held.",
+              "zh": "真实CC0 Siroino PC16704面→Mobile3500面，同3原始捐赠键；A中性3D最近三角面对B同9D含两诊断姿态，匹配全部源三角；目标作者增量留出。"
+            },
+            "criteria": {
+              "en": "Exact native attrs/old98 keys; true support/posed and independent target-active RMS≤1mm,p95≤2mm, held IoU≥.97/depth≤1mm, no novel source-relative strict/degenerate, B≥10% mean RMS gain if A>.25mm.",
+              "zh": "原生属性/98旧键精确，真实支撑/姿态与独立目标活动区RMS≤1/p95≤2毫米，留出IoU≥.97/深度≤1毫米，无新增源相对严格/退化；A>.25毫米时B均RMS降≥10%。"
+            },
+            "conclusion": {
+              "en": "A/B true endpoint RMS .6174507/.6174609mm, same held IoU .986458, each112 new Hand_M strict occurrences and target active RMS1.05147mm. B neutral signature−10.2%, but both4/6 and no B superiority.",
+              "zh": "A/B真实端点RMS .6174507/.6174609毫米，同留出IoU .986458，各112新增Hand_M严格接触、目标活动RMS1.05147毫米。B中性特征降10.2%，但两组4/6且B不优。"
+            },
+            "evidence": "researches/Q9/e35/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e36",
+          "title": {
+            "en": "Known-owner native hair weights",
+            "zh": "已知发片归属原生权重"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "True-owner interpolation passes5+3 scoped gates, individual errors still regress.",
+            "zh": "真实归属插值局部5+3门槛通过，个别误差仍退步。"
+          },
+          "link": "researches/Q9/e36/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does same-physical-owner donor restriction improve held native hair weight estimates near neighboring parts?",
+              "zh": "同物理归属捐赠点限制能否改善邻近发片的留出原生权重估计？"
+            },
+            "comparison": {
+              "en": "Actual private Bunny-Motherpecker107 physical owners,4775 held query vertices (1323 risk); same donor KNN4 global A vs known-owner B, exact native rig and4 diagnostic root rotations, no source clips.",
+              "zh": "真实私有Bunny-Motherpecker107物理归属，4775留出点（1323风险），同捐赠KNN4全局A对已知归属B，原生骨架及4诊断根旋转，无源动作。"
+            },
+            "criteria": {
+              "en": "5 weight gates: risk B≤.8A and absolute gain≥.03, full/macro≤.9A, absolute risk≤.35/full≤.20; diagnostic risk RMS≤.85A, full RMS/risk p95≤A; exact finite normalized ≤4 slots and nonleaky split.",
+              "zh": "5权重门槛：风险B≤.8A且绝对改善≥.03、全/宏≤.9A，风险≤.35/全≤.20；诊断风险RMS≤.85A、全RMS/风险p95≤A；有限归一≤4槽及无泄漏拆分。"
+            },
+            "conclusion": {
+              "en": "All9 qualification,5/5 primary+3/3 secondary. Risk W L1 .10382→.02169, risk posed RMS3.019→.383mm. 1207/4775 weights regress, worst29.16mm. Known true owner, no autosegmentation/clip/contact, restricted scalar only.",
+              "zh": "资格9/9、主5/5次3/3；风险W L1 .10382→.02169、姿态RMS3.019→.383毫米；1207/4775权重退步、最差29.16毫米。已知真实归属，非自动分割/动作/接触；限制源标量。"
+            },
+            "evidence": "researches/Q9/e36/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e37",
+          "title": {
+            "en": "Native paired thick-wall boot LOD",
+            "zh": "原生配对厚壁靴LOD"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Both matched2600T boot shell closure and mask pass; B4/7 shape/contact reject.",
+            "zh": "同2600面双壁闭合及掩膜通过；B形状/接触4/7失败。"
+          },
+          "link": "researches/Q9/e37/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can paired-wall and weight cues improve a fixed-size native thick boot station budget, preserving shape/contact?",
+              "zh": "配对壁和权重线索能否改善固定预算原生厚靴采样并保留形状/接触？"
+            },
+            "comparison": {
+              "en": "Actual whole native Willow two uppers each10192→2600T; both shared wall/close rim station budget; A exterior error greedy vs B joint wall+gap+weight proxy, same retained true P/N/J/W, actual six native states.",
+              "zh": "真实Willow两个整靴上壳各10192→2600面；两组同双壁/闭合边预算；A外壁误差贪心对B双壁+间隙+权重代理，同真实保留P/N/J/W，六原生姿态。"
+            },
+            "criteria": {
+              "en": "Exact source/outside/retained, shell closure/Euler0 and no flip; held surface p95≤3mm/≤1.10A, gap-vector gain≥10%, magnitude≤.35mm, no new <.5mm collapse/context-face IDs/self, IoU≥.97 and noninferior.",
+              "zh": "源/外部/保留精确，壳闭合Euler0无翻转；留出表面p95≤3毫米/≤1.10A，间隙向量降≥10%且长度误差≤.35毫米，无新增<.5毫米塌陷/环境面ID/自穿插，IoU≥.97及非劣。"
+            },
+            "conclusion": {
+              "en": "B4/7: closure, exact native, gap and mask pass; true held surface1.601→1.943mm/gap-vector .2004→.2463mm worsen. New fixed context original-face occurrences A2188/B1744, despite lower total counts. Both not accepted.",
+              "zh": "B4/7：闭合、原生精确、间隙及掩膜通过；真实留出表面1.601→1.943毫米、间隙向量.2004→.2463毫米变差；固定上下文原面新增A2188/B1744，尽管总数降；均非验收。"
+            },
+            "evidence": "researches/Q9/e37/experiment.ipynb"
+          }
         }
       ]
     },
@@ -8557,6 +8717,198 @@
       "caption": {
         "en": "Same source lineage, both4/6, new strict contact occurrences; restricted source scalar only.",
         "zh": "同源拓扑谱系，两组4/6且新增严格接触；限制源仅标量。"
+      }
+    },
+    {
+      "id": "q9-native-skin-palette-compact",
+      "qid": "Q9/e33",
+      "title": {
+        "en": "Actual native skin palette comparison",
+        "zh": "实际原生蒙皮调色板对比"
+      },
+      "caption": {
+        "en": "Exact source and compact ordinary native frames, no geometry change.",
+        "zh": "精确源与压缩常规帧，几何不变。"
+      }
+    },
+    {
+      "id": "q9-native-skin-palette-all",
+      "qid": "Q9/e33",
+      "title": {
+        "en": "Actual native palette held poses",
+        "zh": "实际原生留出调色板姿态"
+      },
+      "caption": {
+        "en": "All14 source/candidate RGBA and world F32 exact.",
+        "zh": "14源/候选RGBA及世界F32精确。"
+      }
+    },
+    {
+      "id": "q9-native-skin-palette-metrics",
+      "qid": "Q9/e33",
+      "title": {
+        "en": "Actual palette storage and quota",
+        "zh": "实际调色板存储及限额"
+      },
+      "caption": {
+        "en": "7/7 scoped, vertex/index validator errors remain.",
+        "zh": "局部7/7，顶点/索引验证错误仍在。"
+      }
+    },
+    {
+      "id": "q9-native-wrist-material-area",
+      "qid": "Q9/e34",
+      "title": {
+        "en": "Actual native wrist section areas",
+        "zh": "实际原生腕部截面面积"
+      },
+      "caption": {
+        "en": "Actual two closed material loops, area error improvement.",
+        "zh": "真实两封闭材质环，截面积误差改善。"
+      }
+    },
+    {
+      "id": "q9-native-wrist-source-loops",
+      "qid": "Q9/e34",
+      "title": {
+        "en": "Actual native wrist loop qualification",
+        "zh": "实际原生腕部环资格"
+      },
+      "caption": {
+        "en": "Qualified two levels; open third level abstains.",
+        "zh": "两级合格，第三开环停止。"
+      }
+    },
+    {
+      "id": "q9-native-wrist-stock",
+      "qid": "Q9/e34",
+      "title": {
+        "en": "Actual ordinary native wrist cache playback",
+        "zh": "实际标准原生腕部缓存播放"
+      },
+      "caption": {
+        "en": "Key readback exact within tolerance; not runtime DQS.",
+        "zh": "键回读在公差内精确；非运行时DQS。"
+      }
+    },
+    {
+      "id": "q9-native-wrist-technical",
+      "qid": "Q9/e34",
+      "title": {
+        "en": "Actual wrist strain and shape",
+        "zh": "实际腕部应变与形状"
+      },
+      "caption": {
+        "en": "Area improves, axial strain and native midpoint reject.",
+        "zh": "面积改善，轴向应变及原生中点失败。"
+      }
+    },
+    {
+      "id": "q9-native-shape-transfer-contact",
+      "qid": "Q9/e35",
+      "title": {
+        "en": "Actual native Hand_M contact witness",
+        "zh": "实际原生Hand_M接触见证"
+      },
+      "caption": {
+        "en": "Same added native contact IDs, marked comparable source triangles not source crossings.",
+        "zh": "相同新增原生接触；所标源对应面非源穿插。"
+      }
+    },
+    {
+      "id": "q9-native-shape-transfer-wire",
+      "qid": "Q9/e35",
+      "title": {
+        "en": "Actual cross-topology native held wire",
+        "zh": "实际跨拓扑原生留出线框"
+      },
+      "caption": {
+        "en": "Same authored target topology and original native attributes.",
+        "zh": "相同作者目标拓扑及原生属性。"
+      }
+    },
+    {
+      "id": "q9-native-shape-transfer-held",
+      "qid": "Q9/e35",
+      "title": {
+        "en": "Actual held target shape comparison",
+        "zh": "实际留出目标形状比较"
+      },
+      "caption": {
+        "en": "Native held A/B almost identical, no physical acceptance.",
+        "zh": "原生留出A/B几乎相同，无物理验收。"
+      }
+    },
+    {
+      "id": "q9-native-shape-transfer-neutral",
+      "qid": "Q9/e35",
+      "title": {
+        "en": "Actual PC/Mobile neutral source comparison",
+        "zh": "实际PC/Mobile中性源比较"
+      },
+      "caption": {
+        "en": "Separately authored density variants, not fresh simplification.",
+        "zh": "独立作者密度版本，非新减面。"
+      }
+    },
+    {
+      "id": "q9-native-owner-weight-scalar",
+      "qid": "Q9/e36",
+      "title": {
+        "en": "Actual owner-aware weight error scalar",
+        "zh": "实际归属感知权重误差标量"
+      },
+      "caption": {
+        "en": "Known true owner oracle, native diagnostic only; restricted source scalar.",
+        "zh": "已知真实归属先验，仅原生诊断；限制源标量。"
+      }
+    },
+    {
+      "id": "q9-native-paired-boot-all",
+      "qid": "Q9/e37",
+      "title": {
+        "en": "Actual native paired boot LOD views",
+        "zh": "实际原生配对厚靴LOD视角"
+      },
+      "caption": {
+        "en": "Same2600T each, actual source native motion.",
+        "zh": "各同2600面，实际源原生动作。"
+      }
+    },
+    {
+      "id": "q9-native-paired-boot-compact",
+      "qid": "Q9/e37",
+      "title": {
+        "en": "Actual thick-wall budget comparison",
+        "zh": "实际厚壁面数预算比较"
+      },
+      "caption": {
+        "en": "Excellent visible outline; real physical contact rejection.",
+        "zh": "可见轮廓优秀；真实物理接触失败。"
+      }
+    },
+    {
+      "id": "q9-native-paired-boot-metrics",
+      "qid": "Q9/e37",
+      "title": {
+        "en": "Actual paired-wall shape and contact",
+        "zh": "实际配对壁形状与接触"
+      },
+      "caption": {
+        "en": "B worsens held corresponding surface and gap-vector error.",
+        "zh": "B留出对应表面及间隙向量误差变差。"
+      }
+    },
+    {
+      "id": "q9-native-paired-boot-wire",
+      "qid": "Q9/e37",
+      "title": {
+        "en": "Actual paired boot native wire",
+        "zh": "实际配对厚靴原生线框"
+      },
+      "caption": {
+        "en": "Keep native wall closure and original retained vertices.",
+        "zh": "保留原生双壁闭合与原始保留顶点。"
       }
     }
   ],
