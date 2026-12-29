@@ -3,7 +3,7 @@
 - **rig**: template skeleton and a local-unit, camera-parent-independent head frame.
 - **drawing**: typed face projection, mixed-angle lattice, eyelid construction/interpolation, outline, common paint codes and light model.
 - **motion**: spring chains and a loop clock. Character poses, colliders and authored hair rest lengths belong to a character.
-- **fit**: numerical registration, regularized cage fitting, eyelid fitting and structured validation. These tools consume measured point JSON, not source bitmaps at runtime. Optional [calibrated measurements](fit/calibrated-measurements.md) provides projection Jacobian, inverse rays, explicit visible-point triangulation, signed rail residuals and conditioning checks for existing Camera/rest-handle interfaces; source-assisted native validation is separately recorded.
+- **fit**: numerical registration, regularized cage fitting, eyelid fitting and structured validation. These tools consume measured point JSON, not source bitmaps at runtime. Optional [calibrated measurements](fit/calibrated-measurements.md) provides projection Jacobian, inverse rays, explicit visible-point triangulation, signed rail residuals and conditioning checks for existing Camera/rest-handle interfaces; source-assisted native validation is separately recorded. [Visual ray intervals](fit/visual-ray-intervals.md) give optional bounded discrete silhouette-feasibility ranges on qualified perspective rays, with exact prior actual replay; neither a direct depth nor mesh estimator.
 - **web**: Three.js/CSG modeling host, texture catalogue and shader adapters.
 The common module graph builds independently of role data, character texture aliases and Clay. Character adapters handle legacy specifiers.
 
