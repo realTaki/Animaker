@@ -1,0 +1,719 @@
+{
+  "scope": "Fresh exact engineering output and native context parity for the original sampled e61 study. Same original native F32 source and four existing lossy candidate byte identities; no source/default change or scientific re-scoring.",
+  "originalLocks": {
+    "handoff/SHA256SUMS": "2eda8bda56b287c95310a84c1f2c013e563e9088c7cc2b7b664172fb64d3c215",
+    "prereg.sha256": "b2d471b7421bf9dbf6c4d7009972d9287fafdb52658fdf4e969e80e9a3079fc4",
+    "dependency-pins.sha256": "dd0a57ea3519e9ab3b5cbbee56b4468c8f2e94c36e41831ad4c095e9beb4c872",
+    "candidate-freeze.sha256": "5191b82bc31fea039f64852651bee0e2488e8c934d3671583bbf5fe8a60e232e",
+    "result.json": "76028d199b310b258a08f9c175bd8702ce3af81021ab49d106ade7854107aea8",
+    "run-receipt.json": "a398c711995ce09470cebccdbc7c3a0345fa452d0edc4381e377d4132182cd06",
+    "held-render/receipt.json": "30fc916272e59764a029f73acee1a4f2806c987402fefc0a95798edb549fae8b",
+    "render-config.json": "4bab5f3488a75446fa5474ed3be53cd542bd6b57baebd3c730b81732a51975c2"
+  },
+  "moduleSHA256": "b529d6ba0860aeec5fa04eccf3ff3b1939ae5ff9ef2bc21baabd0780f4c8e2b4",
+  "originalSourceSchemaAndAuthorCandidateReceiptsExact": true,
+  "roles": {
+    "PC": {
+      "sourceSHA256": "00bef6f5b2e095a557ebab89c50f56a558ca7c3236210f55f67135c081292029",
+      "candidateReproduction": {
+        "U8": {
+          "sourceSHA256": "00bef6f5b2e095a557ebab89c50f56a558ca7c3236210f55f67135c081292029",
+          "candidateSHA256": "6b03734f45960eb256d0372b8f6cc2b95aa9640d291929b82bc48fd45f21f501",
+          "sourceBytes": 7963364,
+          "candidateBytes": 7845680,
+          "actualWeightAccessor": 7,
+          "actualWeightView": 7,
+          "actualWeightRows": 9807,
+          "precisionBits": 8,
+          "actualWeightOriginalBytes": 156912,
+          "actualWeightIntegerBytes": 39228,
+          "actualWeightIntegerSHA256": "947da8d7b60a40349533ed33d174bc41c9147d02060c5f3b094362ff44010b63",
+          "actualExactPositiveSlotsAndIntegerSum": true,
+          "allOriginalNonweightViewsAndTypedAccessorsBitExact": true,
+          "allOtherSemanticMetadataExact": true,
+          "actualRowL1ErrorMeanMax": [
+            0.002162251277806634,
+            0.015686270695106228
+          ],
+          "originalCompleteCandidateBytesExact": true,
+          "originalIndependentSourceLayoutAndPhysicalDuplicateRowsExact": true
+        },
+        "U16": {
+          "sourceSHA256": "00bef6f5b2e095a557ebab89c50f56a558ca7c3236210f55f67135c081292029",
+          "candidateSHA256": "3485ec2bc60574b7451bb33d13dafb9ed8c4ec03487412545a4210db60102f2c",
+          "sourceBytes": 7963364,
+          "candidateBytes": 7884912,
+          "actualWeightAccessor": 7,
+          "actualWeightView": 7,
+          "actualWeightRows": 9807,
+          "precisionBits": 16,
+          "actualWeightOriginalBytes": 156912,
+          "actualWeightIntegerBytes": 78456,
+          "actualWeightIntegerSHA256": "e7f3f7321b53dbb1c453114fd3aae26ed5cf6065a5c0fed9479f2adf82b5c07b",
+          "actualExactPositiveSlotsAndIntegerSum": true,
+          "allOriginalNonweightViewsAndTypedAccessorsBitExact": true,
+          "allOtherSemanticMetadataExact": true,
+          "actualRowL1ErrorMeanMax": [
+            7.617999018567865e-06,
+            6.103227288912035e-05
+          ],
+          "originalCompleteCandidateBytesExact": true,
+          "originalIndependentSourceLayoutAndPhysicalDuplicateRowsExact": true
+        }
+      },
+      "actualLoadedWeightBytesExact": true,
+      "actualContexts": [
+        {
+          "case": "REST",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "510c93e3c2b5be03fca7333e082acc427de49994501448c1a816d534ffb95e16",
+              "actualOriginalDirectNSHA256": "6664bc253b0e72293734a4df67c5a2efa12d3227abdcdc9db9dee231cecd1ee5",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "5c0dd83a44362b8fc3961e1ab033b81649c853bd3285fc1db012f8db352bc080",
+              "actualOriginalDirectNSHA256": "06c69a2c76c9ae1e71a01a48ba87e66425abde97da0e148bc5a9801f79b4b154",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "1dda629aa355d644efff801e3ca5c4e481d319af98cdf06bd7098fd3883886a4",
+              "actualOriginalDirectNSHA256": "43141eab82af8b3f68e804a9eeae107c213198331ee0a8dd66d9471825e9448a",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "ELBOW",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "38be99341f51bd2bb94b6ce5ba82f2874e0a558b1f5ecc5abb25f16285e32f17",
+              "actualOriginalDirectNSHA256": "59debca62a4945c9c58f3c4d9caafea3c80cf5b1939acc4f9c61c164a9bb522e",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "adafb55449525e9f45a59f6b4e9039551bb951633b79222f4976c468a6d59529",
+              "actualOriginalDirectNSHA256": "51ed5a5cac56ff90ebbbc202847207b2b15d75b905abefe42df361fe39bb8bdb",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "f9287ce6776ec5421e9a0cd349052782dc52dcc66795ca08bf363c8dd58de430",
+              "actualOriginalDirectNSHA256": "c0e6667fc0c510da493706aeaa0e10cad639b42148f243be6533fc2f532d49ea",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "KNEE",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "a18635f16bbf5e2babbfb74585e8a29249a05fc7669e100bfdfc98a598f9e618",
+              "actualOriginalDirectNSHA256": "6df652a4e290ed8909949e4ad17155aaba665e2b08339c2942a6c67575c48ffc",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "39a424fc2a4f77c1d1bfaa9d71043e0ebc968ae399f3950c53be397a911a8863",
+              "actualOriginalDirectNSHA256": "60c73e010389d62d604d820b3418aa79473f8d6228c16c3dfc656ab36865ccf0",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "84c0290a60a1693b4a5d92b14ce9a09ea3ade62b8da4b788f2d76295227610f3",
+              "actualOriginalDirectNSHA256": "32af8cf5918e8885680d0d02d31fb3df70e500a7f914e90c5c205c2fa00741de",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "FINGERS",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "7bad9dd040c3809965c938692f87e0748ce9b1f10b7581d6d9244b3948d33a8d",
+              "actualOriginalDirectNSHA256": "1b680eddf9fd386b0e2c7142b010dbc63b6cedbe258bc5b8c7e41f288e9093b9",
+              "actualStrictCount": 56,
+              "actualStrictSHA256": "056d472fe7f75885547b07f4dec9c067715e8366404f1f677696aa6be76b2193",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "45fbc90ff32117dfee972ef0b5e9e20962a5a4728223e4df0376031db60889fd",
+              "actualOriginalDirectNSHA256": "e3a2258bf87e6b4646a7a26a7466a338687c43b64bdb54375e011af8fad065f5",
+              "actualStrictCount": 54,
+              "actualStrictSHA256": "21698eca0764a8e08497edf98f37031bbe120431cd1eb81e4e462f696a05b81c",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "9841239cb6cafc36a12b120e1acf02ff4341e347716debd9308057a7838f6483",
+              "actualOriginalDirectNSHA256": "a2e8e25a74419ad32b0de76b9ad41b8422698800945ffb1488c9796d0b830bba",
+              "actualStrictCount": 56,
+              "actualStrictSHA256": "056d472fe7f75885547b07f4dec9c067715e8366404f1f677696aa6be76b2193",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "COMBINED",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "fb6bf02deff6810523b9a2a34244cfb60c43be3d79797d41d438fd7575b6c4ef",
+              "actualOriginalDirectNSHA256": "47ca62736f5cc7a735dff587c6a0125782dd018bcc0f82451a221660f4af3a4e",
+              "actualStrictCount": 44,
+              "actualStrictSHA256": "e9c04f999e9f1465b08729dd9a529eff27079b2942eaf15f12fc6fdbe90aec0c",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "3152faacf85afb07adf0d6b7690117f6e3254e380c3ec23dadc972a2c5a74749",
+              "actualOriginalDirectNSHA256": "c392784b8f0726bef00de9bda5eea0edca1af6e94e26241dad42053973e90e98",
+              "actualStrictCount": 44,
+              "actualStrictSHA256": "e9c04f999e9f1465b08729dd9a529eff27079b2942eaf15f12fc6fdbe90aec0c",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "b6d144eb07047d443863ee862579f372771e3ec59b2348fba0edd4b9f433ac2f",
+              "actualOriginalDirectNSHA256": "d421d7fe98ad302575d0f9a3c3d5e6d98034f97fd6a02cc8c8b0af4597adccaa",
+              "actualStrictCount": 44,
+              "actualStrictSHA256": "e9c04f999e9f1465b08729dd9a529eff27079b2942eaf15f12fc6fdbe90aec0c",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "HEEL",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "5ebcb6ae461592c7370c49b22eda77c899f3711edfef67f7948e3d2f2780aed5",
+              "actualOriginalDirectNSHA256": "8c682470619def905d105838260fb748ea4ed12c36c9c7cf593a8e5de7ff5e11",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "b86386eda1058a691adc14ca80af9087535d70a0907298b29d0cafda096686ac",
+              "actualOriginalDirectNSHA256": "e539e980208557e7fb16f61dd1e7f28f2f3915f81838929d23c68a615f57257e",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "31832959c13f5dd43dc1f0537c61055e0c961a89d49e713a9be8e513cfcef2d4",
+              "actualOriginalDirectNSHA256": "d6d71f16110804b2e04206e089ce92e637b7255ede3c80e90ee596ec812d50f4",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "COMBINED_HEEL",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "c27ae738fb765ed961380ceb60ab80d87a312e239f511670a64b9f746b65c873",
+              "actualOriginalDirectNSHA256": "80b3aba82b5a1527bd9e2f72e2eaa349200cd6c738067925f6a86f325dd367e1",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "49e9550d668a4cf227ff18f97e69fbbb9ad122303f1787f43d6c5d763b8b2ecb",
+              "actualOriginalDirectNSHA256": "58f322b3cbc06bfbda37a80dbdfe7545aa5b1c29f235310c11a64d24031bf8f8",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "e7c4826e7e10f05b09e36e23fbdc75b9ea476af9b81cba2dd85bf3bc9f4b96dd",
+              "actualOriginalDirectNSHA256": "9e66fb5e47ab932c0c545c97b34eea98a6ff1bf1b1ae7ce5197c352e1666f1a8",
+              "actualStrictCount": 38,
+              "actualStrictSHA256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        }
+      ]
+    },
+    "Mobile": {
+      "sourceSHA256": "ce64af4973f646e6acf4e0f6ec6d52d2977208df048ea4b6b07c84b5d5748a71",
+      "candidateReproduction": {
+        "U8": {
+          "sourceSHA256": "ce64af4973f646e6acf4e0f6ec6d52d2977208df048ea4b6b07c84b5d5748a71",
+          "candidateSHA256": "72462846d202dbdf648a23d3434f06ebe9a15ddd366dc7f7222c4bee18e9d83a",
+          "sourceBytes": 4067488,
+          "candidateBytes": 4039692,
+          "actualWeightAccessor": 7,
+          "actualWeightView": 7,
+          "actualWeightRows": 2317,
+          "precisionBits": 8,
+          "actualWeightOriginalBytes": 37072,
+          "actualWeightIntegerBytes": 9268,
+          "actualWeightIntegerSHA256": "3b065bfc2f6a37f0cc305b7139b63f58d5a5118cb4462f005f6ba8dea5215085",
+          "actualExactPositiveSlotsAndIntegerSum": true,
+          "allOriginalNonweightViewsAndTypedAccessorsBitExact": true,
+          "allOtherSemanticMetadataExact": true,
+          "actualRowL1ErrorMeanMax": [
+            0.002218944601686898,
+            0.011686274423190923
+          ],
+          "originalCompleteCandidateBytesExact": true,
+          "originalIndependentSourceLayoutAndPhysicalDuplicateRowsExact": true
+        },
+        "U16": {
+          "sourceSHA256": "ce64af4973f646e6acf4e0f6ec6d52d2977208df048ea4b6b07c84b5d5748a71",
+          "candidateSHA256": "a5714fdbe71b0b735571417ce3f8426012a52e8265bf811d6d9dd5e2fc197eeb",
+          "sourceBytes": 4067488,
+          "candidateBytes": 4048964,
+          "actualWeightAccessor": 7,
+          "actualWeightView": 7,
+          "actualWeightRows": 2317,
+          "precisionBits": 16,
+          "actualWeightOriginalBytes": 37072,
+          "actualWeightIntegerBytes": 18536,
+          "actualWeightIntegerSHA256": "7687cbcf8a20f92ebdc0c090fcf433aa21733130eea4bfcc0c457c4577232a90",
+          "actualExactPositiveSlotsAndIntegerSum": true,
+          "allOriginalNonweightViewsAndTypedAccessorsBitExact": true,
+          "allOtherSemanticMetadataExact": true,
+          "actualRowL1ErrorMeanMax": [
+            8.402492003761417e-06,
+            2.5026777764957514e-05
+          ],
+          "originalCompleteCandidateBytesExact": true,
+          "originalIndependentSourceLayoutAndPhysicalDuplicateRowsExact": true
+        }
+      },
+      "actualLoadedWeightBytesExact": true,
+      "actualContexts": [
+        {
+          "case": "REST",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "c8029ae6935b5f094b4627b77ef708967d9ad17af5113936b7b78686e3afa3a6",
+              "actualOriginalDirectNSHA256": "bf7609b410b8f3da62d1616f4f5cc14a994917734d40539e43da174666c68a41",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "f5e227462a855e8e359db6af09b1b614c4948868d187eb988cb06a5804f13bb5",
+              "actualOriginalDirectNSHA256": "3617db323cc262bcc8281525a972a76121622770a0bb2d718facf903df216994",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "4999984cc8e46b4bb980c33a20feb7830f324a2c7743797930ee4b2833fe3277",
+              "actualOriginalDirectNSHA256": "080bcd044ccefacad85a7673883452f4d8cd52638a177ce7aded98ed5b21d109",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "ELBOW",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "f75185d7f266e3e5f8d89c22e141dd4a21539be9b40aa549cd9147a59f9c26f6",
+              "actualOriginalDirectNSHA256": "697d846331dc031f2dd4a432db118b8ad020a3d759da573b53f1d9a9762fb71c",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "68b8c36c126513a38cc3138daa417ffde7b6107687bbc224a129e370d7783ecf",
+              "actualOriginalDirectNSHA256": "75ec248d1e09d9e3fd8965d984b5406846de54e8c1f32aa2594036e5799e5057",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "b7f22103a1300d1655002d0194e179cfb0c98703915dbeb2d49d7a236e1c1541",
+              "actualOriginalDirectNSHA256": "8b551f66416d22023d1e1e36c0e06a44e77d48ac5beda4999e4bbf6f48f79f08",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "KNEE",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "d0d2354a5c2c6281c369224261ff568559ce4989c7a21b35f1105517bad74b26",
+              "actualOriginalDirectNSHA256": "9d2239ee2935e20529439458687b9b8848f891b1a97168e590442d6f7a75f84c",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "79e023c038c29b0ed27b63bce039e6ba88fa7b3515ce1e5587ec9cab9f9f205d",
+              "actualOriginalDirectNSHA256": "8f764281dcfa75154dfa6a54dd59f492bebe1c526c786af250b98adc5a667d15",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "f19086491570ed16c43d27f1b64fa6292d2bb06b50832679c484e024e548c014",
+              "actualOriginalDirectNSHA256": "9326af26395668b27f9875518ab9e2e903ef83ebe786142f96fa1225f9db7d1d",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "FINGERS",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "8d1f6af245950a6d1254045ae08013b044cbd7dfc270af9f0318072d28071992",
+              "actualOriginalDirectNSHA256": "cb1f08cd71b0fb4c314788bb32b0cd85a6925e9e80474fc70f50469a5e7fd869",
+              "actualStrictCount": 25,
+              "actualStrictSHA256": "6b0d3907ed2bfd44e9b08e66d90dd6786d0a935b606092faea02cec3749e004f",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "a820c61b6f6dce49f0abb5fdc5d0cfec83f7553c7cd8e0ae9fcec3b6cb3b541f",
+              "actualOriginalDirectNSHA256": "98c1901edc56e2aa11d07234f5cf169985a7a73a40fdd1c9a02d7a7f122274f0",
+              "actualStrictCount": 25,
+              "actualStrictSHA256": "6b0d3907ed2bfd44e9b08e66d90dd6786d0a935b606092faea02cec3749e004f",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "2dfb4fc0b252245ecc5e90e94827148f4f8d77b0d8977489575e75d48da65801",
+              "actualOriginalDirectNSHA256": "b6298b78fe35b453bb2fdf8fc5932f6f82b229b7d684ed1964763eec5c04c0c5",
+              "actualStrictCount": 25,
+              "actualStrictSHA256": "6b0d3907ed2bfd44e9b08e66d90dd6786d0a935b606092faea02cec3749e004f",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "COMBINED",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "7ffd10f333d35ad4847adf8e909ae7aa9671100c68d5bd0147ba50f691325085",
+              "actualOriginalDirectNSHA256": "e766bd7cf7c705ecc277f6314d7656d25b09158c8adfe57952143133213ecdc1",
+              "actualStrictCount": 20,
+              "actualStrictSHA256": "39587bf64c069268b38e9e5b1f6512332ac16011461f1f6021ab50c3b1fbf961",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "0b9644c1b4dcd5d9abd575c8c3c37f7cda2084509db3b8ffcabea5672c665f3d",
+              "actualOriginalDirectNSHA256": "0f479308ceb13dfdfb8ff859802be3863f780bc45e06eecee789a9c37ce2bec7",
+              "actualStrictCount": 20,
+              "actualStrictSHA256": "39587bf64c069268b38e9e5b1f6512332ac16011461f1f6021ab50c3b1fbf961",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "2fb7906c14ddf95a0c79670f1606790e981cd31702b0f085bc9220f68c7e0c53",
+              "actualOriginalDirectNSHA256": "9d19042ffa57ba74d1f7ef9abe58ad31e013b68e378dd27d6542d8f7bc560b19",
+              "actualStrictCount": 20,
+              "actualStrictSHA256": "39587bf64c069268b38e9e5b1f6512332ac16011461f1f6021ab50c3b1fbf961",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "HEEL",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "d8b63566f6f7a96da10faf5065f6465dd35a3fc1c91f27d3ab7ca8bb1f665ecd",
+              "actualOriginalDirectNSHA256": "d36671467eadd97c8595a595836b46df3fa88f84d6de65c876738ccb8fb71510",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "7b7174f69a8e7d2d6ca0827c551b8b0a1682283ccb6f0fcafc290206775e596d",
+              "actualOriginalDirectNSHA256": "31e07f5c971d04f132536c82cfe87154ac4456b6754c4faf81b145a60fd936db",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "b22cf46e6c63b08a386bd6cae57cf220a408927e4db5c5af7645a388891ddf33",
+              "actualOriginalDirectNSHA256": "a0769f001ebf6dfe480dcec22f0c7d9adf6d10d78608c80546e9e42db2132aa6",
+              "actualStrictCount": 10,
+              "actualStrictSHA256": "004207babf3e10d6d8bddbd8acb00706f49517bcad267bd8e70a51a1aaab7fd3",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        },
+        {
+          "case": "COMBINED_HEEL",
+          "arms": {
+            "F32": {
+              "actualDirectWorldSHA256": "0f51b9e8bb15ad574d7699d7188c5203fbd414bc44dc235a6ca0a3a0042d9acf",
+              "actualOriginalDirectNSHA256": "e87cf534258c96baee5f2d4b20a0ffea2f1a6a720712e2464401d59d4cbb63c6",
+              "actualStrictCount": 15,
+              "actualStrictSHA256": "c19e775b757d16dbdb764cd2259ff04bd174f53a84d2b776037da5039964e593",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U8": {
+              "actualDirectWorldSHA256": "3e80f1ac1d48a24ca8717e34cc4d5e52cc3099fc27beb0d40ceaa477992d9f3b",
+              "actualOriginalDirectNSHA256": "5d523b552179fdfcb5773f8228c5111f927520d9185ff27e080602d8e550a371",
+              "actualStrictCount": 15,
+              "actualStrictSHA256": "c19e775b757d16dbdb764cd2259ff04bd174f53a84d2b776037da5039964e593",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            },
+            "U16": {
+              "actualDirectWorldSHA256": "7ce877029b094516effae1779474f8e4d4e57daa7ab142acafb41837725da02d",
+              "actualOriginalDirectNSHA256": "d7ae2f2cc8ca56af5bced3c2d70e33a51b87a9d7c2003f05b2ac62d290873951",
+              "actualStrictCount": 15,
+              "actualStrictSHA256": "c19e775b757d16dbdb764cd2259ff04bd174f53a84d2b776037da5039964e593",
+              "actualDegenerateCount": 0,
+              "actualDegenerateSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "actualOriginalSourceRelativeNewPairs": 0,
+              "actualOriginalSourceRelativeNewDegens": 0,
+              "actualDirectAndPhysicalExact": true,
+              "actualFreshNativeStockRecordAndArraysExact": true
+            }
+          }
+        }
+      ]
+    }
+  },
+  "actualFourCompleteCandidateBytesExact": true,
+  "actual42FreshOriginalNativeStockContextsExact": true,
+  "actual42DirectNativePAndNAndStrictIdentityContextsExact": true,
+  "actualOriginalLoadedTypedWeightAndNonWeightAttributesExact": true,
+  "actualCaptureConfigPathOnlySHA256": "cefbf2cadea4148be92570d9dd563992f61cadb886673db895977bf6f5ef2688",
+  "actualFreshPrivateStockReceiptSHA256": "6ec5ec35b6e30f2c9a4471932b1bb7377acc02ff56b0104dcd06bc80259291d3",
+  "originalScopedPerPrecisionGates": {
+    "U8": {
+      "passed": 7,
+      "total": 7,
+      "strictPass": true,
+      "macroMaxRawWorldMm": 0.2696326033350468,
+      "newStrictPairOccurrences": 0,
+      "newDegenerateOccurrences": 0
+    },
+    "U16": {
+      "passed": 7,
+      "total": 7,
+      "strictPass": true,
+      "macroMaxRawWorldMm": 0.0009806478350136705,
+      "newStrictPairOccurrences": 0,
+      "newDegenerateOccurrences": 0
+    }
+  }
+}
