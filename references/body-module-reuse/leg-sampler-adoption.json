@@ -1,0 +1,630 @@
+{
+  "canonical_candidate_sampler_source_sha256": "b34f233f9394335dd29c6c9432cf2ec8198c461b447014bffa4390b5b9fc6df5",
+  "exact_input_replay": {
+    "rows": [
+      {
+        "T": 3168,
+        "V": 1665,
+        "arm": "A",
+        "defaultOriginalP_I_exact": true,
+        "frozenP_N_I_exact": true,
+        "name": "Bare leg l",
+        "nativeWeightsJointMapExact": true
+      },
+      {
+        "T": 1584,
+        "V": 851,
+        "arm": "B",
+        "defaultOriginalP_I_exact": true,
+        "frozenP_N_I_exact": true,
+        "name": "Bare leg l",
+        "nativeWeightsJointMapExact": true
+      },
+      {
+        "T": 3168,
+        "V": 1665,
+        "arm": "A",
+        "defaultOriginalP_I_exact": true,
+        "frozenP_N_I_exact": true,
+        "name": "Bare leg r",
+        "nativeWeightsJointMapExact": true
+      },
+      {
+        "T": 1584,
+        "V": 851,
+        "arm": "B",
+        "defaultOriginalP_I_exact": true,
+        "frozenP_N_I_exact": true,
+        "name": "Bare leg r",
+        "nativeWeightsJointMapExact": true
+      }
+    ],
+    "scope": "Post-only adapter equivalence; no refit, no scoring or new artifact"
+  },
+  "existing_unit_fixture": {
+    "invalid_interface_rejections": true,
+    "isolated_existing_fixture_pass": true,
+    "postimage_sha256": "7ae83185628df41ffbfe7d07b635be6bc8d33b85434b07052794bf10d0e9dba4",
+    "preimage_sha256": "9471431a92977e4739d7d8f1e11361b135378945d47ecc02830c4897e6ee3364",
+    "sampling_contract_both_sides": true,
+    "updated": "tools/qa/body-profile-check.ts",
+    "wrong_actual_input_hash_rejects": true
+  },
+  "historical_input_exact_sha256": {
+    "A_glb": "6a36b05d11b04711ebf10b15f279b6dd0286138879b1c56c54327d6eb63d8326",
+    "B_glb": "1b041f29e07912f61dbb8c2a8337e2854e0eedecf2f4a58c9b70f9d9e56a4fbf",
+    "fit_json": "c2d6fdaaf2d6d4fa222ff822b031e520ae2727f053edace052bdf13e69990acd",
+    "old_glb": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751"
+  },
+  "historical_native_scope": {
+    "gates": {
+      "A_held_source_nonregression_2px": true,
+      "B_held_source_nonregression_1px": true,
+      "B_vs_A_IoU_each_render_ge97pct": false,
+      "B_vs_A_contour_mean_at_each_render_le1_25mm": false,
+      "held_observation_count": true,
+      "native_readback_exact": true,
+      "no_new_exposed_context_category": true,
+      "topology_open_boundary_good": true
+    },
+    "historic_pose_example_qualification": "One tested stride pose repeated at three sample times, not dynamic gait coverage.",
+    "numeric_gate_count": 6,
+    "original_actual_board_sha256": "3ddcaac57ca5323b607c216025e8b06e0e50c0d1487eeba972d5a515e548f5c0",
+    "original_actual_result_sha256": "cf2bcc9ea0d280a7d6960cbc6b461e113dde0cd6d6da4b1747feff285445f90e",
+    "overall_numeric": false,
+    "pose_samples": [
+      {
+        "clip": "rest",
+        "shared_sample_max_displacement_m": {
+          "Bare leg l/0": 0.0,
+          "Bare leg r/0": 0.0
+        },
+        "time": 0
+      },
+      {
+        "B_vs_A_pose_projection": {
+          "IoU": 0.9990523572613125,
+          "contourMeanMm": 0.03864513256826276,
+          "pixels": [
+            21100,
+            21090
+          ]
+        },
+        "clip": "stride",
+        "shared_sample_max_displacement_m": {
+          "Bare leg l/0": 0.0,
+          "Bare leg r/0": 0.0
+        },
+        "time": 0
+      },
+      {
+        "B_vs_A_pose_projection": {
+          "IoU": 0.9990523572613125,
+          "contourMeanMm": 0.03864513256826276,
+          "pixels": [
+            21100,
+            21090
+          ]
+        },
+        "clip": "stride",
+        "shared_sample_max_displacement_m": {
+          "Bare leg l/0": 0.0,
+          "Bare leg r/0": 0.0
+        },
+        "time": 0.5
+      },
+      {
+        "B_vs_A_pose_projection": {
+          "IoU": 0.9990523572613125,
+          "contourMeanMm": 0.03864513256826276,
+          "pixels": [
+            21100,
+            21090
+          ]
+        },
+        "clip": "stride",
+        "shared_sample_max_displacement_m": {
+          "Bare leg l/0": 0.0,
+          "Bare leg r/0": 0.0
+        },
+        "time": 1
+      }
+    ],
+    "readback": {
+      "A": {
+        "all_original_binary_prefix_exact": true,
+        "all_original_nodes_skin_anim_material_meta_exact": true,
+        "new_legs": [
+          {
+            "boundary_exact_all_attributes": true,
+            "matched_sample_weights_exact": true,
+            "max_weight_sum_error": 2.9802322387695312e-08,
+            "name": "Bare leg r/0",
+            "triangles": 3168,
+            "vertices": 1665
+          },
+          {
+            "boundary_exact_all_attributes": true,
+            "matched_sample_weights_exact": true,
+            "max_weight_sum_error": 2.9802322387695312e-08,
+            "name": "Bare leg l/0",
+            "triangles": 3168,
+            "vertices": 1665
+          }
+        ],
+        "unchanged_mesh_primitives": 213
+      },
+      "B": {
+        "all_original_binary_prefix_exact": true,
+        "all_original_nodes_skin_anim_material_meta_exact": true,
+        "new_legs": [
+          {
+            "boundary_exact_all_attributes": true,
+            "matched_sample_weights_exact": true,
+            "max_weight_sum_error": 2.9802322387695312e-08,
+            "name": "Bare leg r/0",
+            "triangles": 1584,
+            "vertices": 851
+          },
+          {
+            "boundary_exact_all_attributes": true,
+            "matched_sample_weights_exact": true,
+            "max_weight_sum_error": 2.9802322387695312e-08,
+            "name": "Bare leg l/0",
+            "triangles": 1584,
+            "vertices": 851
+          }
+        ],
+        "unchanged_mesh_primitives": 213
+      }
+    },
+    "rest_projection": [
+      {
+        "A_vs_L0": {
+          "IoU": 0.9542299148463532,
+          "contourMeanMm": 1.7896751489188405,
+          "pixels": [
+            21595,
+            20632
+          ]
+        },
+        "B_vs_A": {
+          "IoU": 0.9981118373275236,
+          "contourMeanMm": 0.07357324862377213,
+          "pixels": [
+            20632,
+            20639
+          ]
+        },
+        "yaw": 0
+      },
+      {
+        "A_vs_L0": {
+          "IoU": 0.9817363802396544,
+          "contourMeanMm": 0.8714508430576597,
+          "pixels": [
+            22443,
+            22045
+          ]
+        },
+        "B_vs_A": {
+          "IoU": 0.9988212358888334,
+          "contourMeanMm": 0.05457541871775853,
+          "pixels": [
+            22045,
+            22043
+          ]
+        },
+        "yaw": 315
+      },
+      {
+        "A_vs_L0": {
+          "IoU": 1.0,
+          "contourMeanMm": 0.0,
+          "pixels": [
+            3877,
+            3877
+          ]
+        },
+        "B_vs_A": {
+          "IoU": 0.9987113402061856,
+          "contourMeanMm": 0.022215392078148002,
+          "pixels": [
+            3877,
+            3878
+          ]
+        },
+        "yaw": 270
+      },
+      {
+        "A_vs_L0": {
+          "IoU": 0.0,
+          "contourMeanMm": null,
+          "pixels": [
+            0,
+            0
+          ]
+        },
+        "B_vs_A": {
+          "IoU": 0.0,
+          "contourMeanMm": null,
+          "pixels": [
+            0,
+            0
+          ]
+        },
+        "yaw": 180
+      }
+    ],
+    "sampled_pose_topology": [
+      {
+        "arms": {
+          "A": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.00016749927722706153,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.00016749795732662852,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "B": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": 0.00016711357996192713,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": 0.0001671109256456848,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "L0": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0003197213825520452,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.00031972006265347286,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          }
+        },
+        "clip": "rest",
+        "time": 0
+      },
+      {
+        "arms": {
+          "A": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0003970915258718441,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": -0.00015829608917569487,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "B": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": 0.0003958612357466197,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": -0.00016062611251887278,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "L0": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0005492948902692649,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": -6.122354375859863e-06,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          }
+        },
+        "clip": "stride",
+        "time": 0
+      },
+      {
+        "arms": {
+          "A": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0003970915258718441,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": -0.00015829608917569487,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "B": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": 0.0003958612357466197,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": -0.00016062611251887278,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "L0": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0005492948902692649,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": -6.122354375859863e-06,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          }
+        },
+        "clip": "stride",
+        "time": 0.5
+      },
+      {
+        "arms": {
+          "A": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0003970915258718441,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": -0.00015829608917569487,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "B": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": 0.0003958612357466197,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 1584,
+              "vertices": 828,
+              "volume": -0.00016062611251887278,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          },
+          "L0": {
+            "Bare leg l/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": 0.0005492948902692649,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            },
+            "Bare leg r/0": {
+              "folds": 0,
+              "openEdges": 72,
+              "overSharedEdges": 0,
+              "selfCrossings": 0,
+              "triangles": 3168,
+              "vertices": 1620,
+              "volume": -6.122354375859863e-06,
+              "wronglyTurnedEdges": 0,
+              "zeroArea": 0
+            }
+          }
+        },
+        "clip": "stride",
+        "time": 1
+      }
+    ],
+    "source": "Visible upper calf/knee/thigh width-only role correction, then same-profile longitudinal sampling. Held source views historical, approximate AI camera & costume occlusion. No entire body budget or final art claim. Actual standard GLB CPU posed readback, not dynamic live WebGL material.",
+    "source_abstentions": [
+      {
+        "reason": "central side accessory obscures material and rear boundary partly covered; not a complete leg skin interval",
+        "view": 2,
+        "y": [
+          0.58,
+          0.66,
+          0.74
+        ]
+      },
+      {
+        "reason": "rear coat occludes entire thigh or visible skin is a narrow partial span; source outer anatomical contour not available; visual/actual native visibility only",
+        "view": 3,
+        "y": [
+          0.5,
+          0.58,
+          0.66,
+          0.74
+        ]
+      }
+    ],
+    "source_view_mean_width_abs_px": {
+      "held": {
+        "A": 8.777777777777779,
+        "B": 8.777777777777779,
+        "L0": 9.88888888888889
+      },
+      "training": {
+        "A": 3.125,
+        "B": 3.1875,
+        "L0": 5.875
+      }
+    }
+  },
+  "integration": {
+    "existing_patch_paths": [
+      "tools/qa/body-profile-check.ts",
+      "references/body-module-reuse/README.md"
+    ],
+    "new_files": [
+      "base/model/body-leg-sampler.ts",
+      "references/body-module-reuse/verify-leg-sampler.ts",
+      "references/body-module-reuse/leg-sampler-adoption.json"
+    ],
+    "new_role_or_native_geometry_generated": false,
+    "original_body_ts_changed": false,
+    "raw_model_or_image_redistributed": false,
+    "read_only_base_commit": "f1a1a4dee1ca62e5880160cf67632f012ae15e72",
+    "role_defaults_changed": false
+  },
+  "new_actual_input_replay_sha256": "46685c39915764d4f71c660e540eaf2053d09de7817ec87814230fcb0e3e49c7",
+  "original_historical_handoff_manifest_sha256": "e668796aad9acb6b12b4b059ac69563b68a0ab5f94c7298de42536d8792f684b",
+  "original_sampler_exact_readback_sha256": "46685c39915764d4f71c660e540eaf2053d09de7817ec87814230fcb0e3e49c7",
+  "original_sampler_source_sha256": "b34f233f9394335dd29c6c9432cf2ec8198c461b447014bffa4390b5b9fc6df5",
+  "schema": "animake-optional-leg-sampler-operationalization-v1",
+  "scope": "Existing independently verified optional reference-sampling adapter; actual earlier authored-geometry evidence reused. No new role fit, pose evaluation, garment edit or promotion."
+}

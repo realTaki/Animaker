@@ -3,7 +3,7 @@
 - **rig**: template skeleton and a local-unit, camera-parent-independent head frame.
 - **drawing**: typed face projection, mixed-angle lattice, eyelid construction/interpolation, outline, common paint codes and light model.
 - **motion**: spring chains and a loop clock. Character poses, colliders and authored hair rest lengths belong to a character.
-- **fit**: numerical registration, regularized cage fitting, eyelid fitting and structured validation. These tools consume measured point JSON, not source bitmaps at runtime.
+- **fit**: numerical registration, regularized cage fitting, eyelid fitting and structured validation. These tools consume measured point JSON, not source bitmaps at runtime. Optional [calibrated measurements](fit/calibrated-measurements.md) provides projection Jacobian, inverse rays, explicit visible-point triangulation, signed rail residuals and conditioning checks for existing Camera/rest-handle interfaces; source-assisted native validation is separately recorded.
 - **web**: Three.js/CSG modeling host, texture catalogue and shader adapters.
 The common module graph builds independently of role data, character texture aliases and Clay. Character adapters handle legacy specifiers.
 
@@ -15,7 +15,7 @@ The common module graph builds independently of role data, character texture ali
 
 - **hand**: parameterized implicit hand surface, wrist edge, mirrored winding and joint weight blending. Each role supplies palm/finger dimensions, bind and rest pose, finish and sheet coordinates.
 
-- **body**: measured torso/arm/leg cross sections, neutral volume, garment rim/settle and blended upper-body skinning; role profiles own anatomical anchors, chest relief and proportions.
+- **body**: measured torso/arm/leg cross sections, neutral volume, garment rim/settle and blended upper-body skinning; role profiles own anatomical anchors, chest relief and proportions. The optional [leg sampling interface](../references/body-module-reuse/README.md#optional-density-control-with-fixed-leg-interfaces) separates the existing role profile from density and protects exact authored end-ring interfaces; its original partial visibility gate remains disclosed.
 
 - **toon-program**: the original vertex-color material/shadow, paint and skinning pipeline, with typed tint palettes, role-supplied decoration, optional deformation and diagnostic hooks.
 - **illustration**: role-independent soft cel fill and post-process pen contour; the role supplies its shadow tint.

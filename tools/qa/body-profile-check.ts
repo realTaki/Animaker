@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {Bone,Vector3} from 'three';
 import {createBody,type BodyProfile} from '../../base/model/body';
 import type {Rig} from '../../base/rig/humanoid';
-import {carve} from '../../base/model/form';
+import {carve,grid} from '../../base/model/form';
+import {sampleBodyLeg} from '../../base/model/body-leg-sampler';
 import {Load} from '../../base/model/weights';
 
 // Invented, deliberately simple profile, no role measurement/texture.
@@ -37,5 +38,25 @@ const mesh=await cloud(body.trunk),other=await cloud(wide.trunk);
 const maxX=(v:number[])=>Math.max(...v.filter((_,i)=>i%3===0));
 assert(maxX(other.position)-maxX(mesh.position)>.01);
 const sample=wide.flesh(rig,fb),weights:number[]=[],indices:number[]=[],load=new Load();let terms=0;sample(.09,1.05,.02,(id,share)=>{assert(Number.isFinite(share)&&share>=0);load.add(id,share);terms++});load.write(indices,weights);assert(Math.abs(weights.reduce((a,b)=>a+b,0)-1)<1e-10);
+// Sampling is independent of shape. This remains a math/API fixture, not an
+// actual character fit; the native equivalence proof lives in body-module-reuse.
+for(const side of [1,-1] as const){
+  const lo=.425,hi=.82;
+  const full=sampleBodyLeg(fa,side,lo,hi).stamp;
+  const originalGrid=grid(36,44,(u,v)=>fa.leg(side,lo+(hi-lo)*v,u*2*Math.PI,0),true);
+  assert.deepEqual(full,originalGrid);
+  const ref={radial:36,longitudinal:44,position:Float32Array.from(full.position),normal:Float32Array.from(full.normal)};
+  const low=sampleBodyLeg(fa,side,lo,hi,0,{longitudinal:22},ref);
+  assert.equal(low.stamp.index.length*2,full.index.length);
+  assert.equal(low.sourceIndex!.length,37*23);
+  assert(low.sourceIndex!.every((old,i)=>[0,1,2].every(k=>Math.fround(low.stamp.position[i*3+k])===ref.position[old*3+k])));
+  for(const i of [...Array.from({length:37},(_,i)=>i),...Array.from({length:37},(_,i)=>22*37+i)])
+    assert([0,1,2].every(k=>low.stamp.normal[i*3+k]===ref.normal[low.sourceIndex![i]*3+k]));
+  assert.throws(()=>sampleBodyLeg(fa,side,lo,hi,0,{longitudinal:23},ref));
+  assert.throws(()=>sampleBodyLeg(fa,side,lo,hi,0,{radial:18,longitudinal:22},ref));
+  assert.throws(()=>sampleBodyLeg(fa,side,lo,hi+.01,0,{longitudinal:22},ref));
+  assert.throws(()=>sampleBodyLeg(fa,side,hi,lo));
+}
+console.log('Optional leg sampler: original grid, mapped longitudinal subset, fixed end-ring normals and invalid interface rejection passed.');
 assert.deepEqual(original,rig.joints.map(j=>j.matrixWorld.elements.slice()));
 console.log('Shared body fixture', {waistRadiusBefore:a.x,waistRadiusAfter:b.x,meshHalfWidthBefore:maxX(mesh.position),meshHalfWidthAfter:maxX(other.position),legUnchanged:true,armUnchanged:true,weightTerms:terms,normalizedWeights:weights});

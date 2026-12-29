@@ -36,3 +36,34 @@ node /your/new/scratch/probe.mjs /your/local/exact-historical-willow.glb
 ```
 
 Compare the four actual named module rows from the original receipt; elapsed time is machine-dependent. The readback is an existence/reuse check only (no new role, head, full garment, fit or art claim).
+
+
+## Optional density control with fixed leg interfaces
+
+Use [sampleBodyLeg](../../base/model/body-leg-sampler.ts) when the existing measured role-specific `Figure.leg` describes the required anatomy and you need independent sampling control. Keep the same `BodyProfile`, `Rig`, part range, seam and native joints; profile adjustment and tessellation are separate operations. The adapter is not called by role defaults.
+
+```ts
+import {sampleBodyLeg} from '../../base/model/body-leg-sampler';
+const fig = createBody(measuredRoleProfile).figureOf(rig);
+
+// Historical density, equivalent to the old direct grid call.
+const full = sampleBodyLeg(fig, 1, lowerY, upperY).stamp;
+// Same shape and 36 lateral stations, half the longitudinal stations.
+const {stamp, sourceIndex} = sampleBodyLeg(fig, 1, lowerY, upperY, 0,
+  {radial:36, longitudinal:22},
+  {radial:36, longitudinal:44, position:previousNativeP, normal:previousNativeN});
+```
+
+All dimensions use the existing role metre/rest coordinates. In protected-reference mode the lateral station count stays fixed and the old longitudinal count must be divisible by the new count. The physical endpoint positions must agree exactly as Float32; endpoint normals are copied from the qualified reference. `sourceIndex` maps subset stations, so approved native skin weights can be read from the corresponding previous row **only for the same weight rule and rig**. Use a fresh appropriate weight evaluation otherwise. Check actual source input arrays for finite coordinates/normals and source identity; verify physical openings, seam attachment, context contacts and native poses on the exported asset. This sampler does not close trouser/boot openings, fit hidden skin or solve rear garment visibility.
+
+Actual earlier Willow measured role-specific width correction, then matched same-profile A/B sampling: 36×44→36×22 reduces both leg surfaces 6,336→3,168T. Default old native P/I is exact, both frozen A/B P/N/I are individually reproduced, both protected endpoint P/N rings and mapped native joint/weight rows are exact; shared posed vertex coordinates are exact; 213 other primitives, native metadata and prior animation channels were preserved in the actual role run. In three observed rest directions B/A IoU 99.81–99.88%, contour mean .022–.074mm; historical sampled stride pose 99.91%, .039mm. The strict original result remains **6/8, rejected overall**: inherited rear coat obscures the entire leg in both arms, so all-view silhouette/contour thresholds fail. The engineering equivalence is useful; it is not fresh fit or whole-role art acceptance.
+
+[Optional sampler verification receipt](leg-sampler-adoption.json). `npm run check:body` includes the deterministic sampling/mapping contract on its existing simple unit fixture. To verify actual historical native equality from the four authorized external original artifacts, compile then run the source-only adapter (no refit, no pose or rendering run):
+
+```sh
+./node_modules/.bin/esbuild references/body-module-reuse/verify-leg-sampler.ts \
+  --bundle --platform=node --format=esm --target=node20 --outfile=/tmp/verify-leg-sampler.mjs
+node /tmp/verify-leg-sampler.mjs "$OLD_WILLOW_GLB" "$FROZEN_FIT_JSON" "$A_GLB" "$B_GLB"
+```
+
+[Exact-input verifier](verify-leg-sampler.ts) checks all four hashes before opening the known meshes and reproduces the original four-row sampler equivalence result without copying geometry into the repository. No default profile or native model is changed.

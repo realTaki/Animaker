@@ -36,3 +36,5 @@
 - [e22 — Bounded local residual edit](e22/experiment.ipynb): exact prior e21 B, same256T, 25 local proposals. Eliminating target contact36/11→0/0 worsens front contour .6118px beyond .5px gate. No admissible improving proposal, abstain before new candidate/held. [Replay](e22/PORTABLE.md).
 
 Related source-budget evidence: [Q9/e12 native complexity census](../Q9/e12/experiment.ipynb) measures four game-converted sources (4.6–14.8k pure-hair triangles; 8–14 exact-position vertex masses) and eight correlated VRoid-template sources (8.9–28.7k; 60–132 masses). These are actual source topology proxies, not authored locks, quality or a universal groom count.
+
+Related [hair-from-video source audit](../../references/hair-from-video-source-audit.md) distinguishes the upstream author’s measured turntable and manually authored rails from existing Animake function families; its published single example is not an independent reproduction. Selectively adopt qualified CPU operators and test actual visible support before generating the mesh.

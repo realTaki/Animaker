@@ -1,0 +1,403 @@
+{
+  "actual_local_existing_solver_readback": [
+    {
+      "after_rms_px": 0.05113870153508803,
+      "after_true_error_mm": 0.4555463911676351,
+      "before_rms_px": 0.08007634717725032,
+      "before_true_error_mm": 0.4760438182613247,
+      "kind": "ortho",
+      "status": "tested",
+      "step_mm": 0.06463501058329829,
+      "visible_views": 3
+    },
+    {
+      "after_rms_px": 0.2055722297613193,
+      "after_true_error_mm": 0.4438423680232637,
+      "before_rms_px": 0.22432985423867718,
+      "before_true_error_mm": 0.4685257392501168,
+      "kind": "persp",
+      "status": "tested",
+      "step_mm": 0.09424293723147284,
+      "visible_views": 3
+    }
+  ],
+  "actual_one_visible_view_abstention": "insufficient_visible_views",
+  "actual_signed_normal_jacobian_max_fd_px_per_m": 8.700487796886591e-07,
+  "adapter_sha256": "a395bc63ed32189453a5fd61dfcd572fdc738da97a63d8bf91dd0c60592fec3c",
+  "aggregate": {
+    "ortho": {
+      "material_boundary_midpoint": {
+        "accepted": 2,
+        "condition": {
+          "count": 2,
+          "max": 1.554687389375053,
+          "p95": 1.554687389375053,
+          "rms": 1.554687389375053
+        },
+        "held_projection_error_px": {
+          "count": 2,
+          "max": 0.7835679365604318,
+          "p95": 0.7728306023140402,
+          "rms": 0.6846664616857069
+        },
+        "nominal_max_axis_std_mm": {
+          "count": 2,
+          "max": 0.3672317538294464,
+          "p95": 0.3672317538294464,
+          "rms": 0.3672317538294464
+        },
+        "reject_reasons": {
+          "insufficient_visible_views": 56
+        },
+        "roster": 58,
+        "training_reprojection_px": {
+          "count": 2,
+          "max": 0.07376359616114696,
+          "p95": 0.07376359616114696,
+          "rms": 0.07376359616114696
+        },
+        "true_error_mm": {
+          "count": 2,
+          "max": 0.44623404358539126,
+          "p95": 0.44591367373873186,
+          "rms": 0.4430419284672113
+        }
+      },
+      "material_centroid": {
+        "accepted": 33,
+        "condition": {
+          "count": 33,
+          "max": 2.613125929752753,
+          "p95": 2.2452503719011,
+          "rms": 1.8774988662726646
+        },
+        "held_projection_error_px": {
+          "count": 42,
+          "max": 0.6894041798300464,
+          "p95": 0.5610957650252818,
+          "rms": 0.3551793146237971
+        },
+        "nominal_max_axis_std_mm": {
+          "count": 33,
+          "max": 0.47360764269461497,
+          "p95": 0.40124683382356385,
+          "rms": 0.31885618111926284
+        },
+        "reject_reasons": {
+          "insufficient_visible_views": 23
+        },
+        "roster": 56,
+        "training_reprojection_px": {
+          "count": 33,
+          "max": 0.3102720361219201,
+          "p95": 0.2739043126724263,
+          "rms": 0.12661638879566375
+        },
+        "true_error_mm": {
+          "count": 33,
+          "max": 0.4553691076881135,
+          "p95": 0.3822472334500982,
+          "rms": 0.2525163741503556
+        }
+      }
+    },
+    "persp": {
+      "material_boundary_midpoint": {
+        "accepted": 2,
+        "condition": {
+          "count": 2,
+          "max": 1.528736285915242,
+          "p95": 1.528736285915242,
+          "rms": 1.528736285915242
+        },
+        "held_projection_error_px": {
+          "count": 2,
+          "max": 0.701569352489596,
+          "p95": 0.6924373412045285,
+          "rms": 0.6170441617023388
+        },
+        "nominal_max_axis_std_mm": {
+          "count": 2,
+          "max": 0.3601922125676372,
+          "p95": 0.3601922125676372,
+          "rms": 0.3601922125676372
+        },
+        "reject_reasons": {
+          "insufficient_visible_views": 56
+        },
+        "roster": 58,
+        "training_reprojection_px": {
+          "count": 2,
+          "max": 0.27774435602415637,
+          "p95": 0.27774435602415637,
+          "rms": 0.27774435602415637
+        },
+        "true_error_mm": {
+          "count": 2,
+          "max": 0.45472017229638567,
+          "p95": 0.45055789683052344,
+          "rms": 0.4151890294364249
+        }
+      },
+      "material_centroid": {
+        "accepted": 34,
+        "condition": {
+          "count": 34,
+          "max": 2.5683327436815495,
+          "p95": 2.4976990438055924,
+          "rms": 1.869668065896911
+        },
+        "held_projection_error_px": {
+          "count": 41,
+          "max": 0.6283538879445184,
+          "p95": 0.5879359859736751,
+          "rms": 0.3281323275952949
+        },
+        "nominal_max_axis_std_mm": {
+          "count": 34,
+          "max": 0.45430619685298074,
+          "p95": 0.43117179960046564,
+          "rms": 0.30849783989534624
+        },
+        "reject_reasons": {
+          "insufficient_visible_views": 22
+        },
+        "roster": 56,
+        "training_reprojection_px": {
+          "count": 34,
+          "max": 0.44661738408348606,
+          "p95": 0.40820000304155796,
+          "rms": 0.2525602554693577
+        },
+        "true_error_mm": {
+          "count": 34,
+          "max": 0.37425728905456124,
+          "p95": 0.336411758779895,
+          "rms": 0.22348448867688697
+        }
+      }
+    }
+  },
+  "board_sha256": "d7467e404215c4aba0043b3f6fba5a5609c91e6732b022fbdfe4c805416551fd",
+  "gates": {
+    "max_condition": 30.0,
+    "max_error_px": 2.5,
+    "max_rms_px": 1.25,
+    "min_angle_deg": 12.0,
+    "min_views": 2
+  },
+  "held_elevated_cameras": [
+    [
+      -75,
+      25
+    ],
+    [
+      35,
+      20
+    ]
+  ],
+  "helper_sha256": {
+    "base/fit/rest_handles.py": "25ad0d5c0d2c8756c12c91ab75a9d0a9a8fe95a52218a8737e88b59a5074b2d6",
+    "base/qa/posed_glb.py": "1c3e2f2ac78c3c2430c27da704a6898df54e47598de89bd44da73562606eff60",
+    "base/qa/render_views.py": "afc66718c770f76dfb06b83b921668bdea77947e6edb730b36ecfe02ded6b386"
+  },
+  "limitations": [
+    "Known native source geometry supplies oracle material identity/visibility and camera gauge, not automatic image annotations.",
+    "A quantized pixel-center annotation only on actual native source support; not independently human measured, not new-model reconstruction.",
+    "Boundary normals from the same actual projected semantic material edge, not arbitrary pixel-edge correspondence.",
+    "Uncertainty is conditional on exact camera/identity and chosen pixel sigma; no confidence about source drift or unmodeled camera.",
+    "No source native geometry distributed, no mesh modification, no skin/contact/whole-character or art gate."
+  ],
+  "marker_roster_counts": {
+    "material_boundary_midpoint": 58,
+    "material_centroid": 56
+  },
+  "observation_roster_counts": [
+    {
+      "count": 114,
+      "kind": "ortho",
+      "split": "held",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "occluded"
+    },
+    {
+      "count": 2,
+      "kind": "ortho",
+      "split": "held",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "visible"
+    },
+    {
+      "count": 1,
+      "kind": "ortho",
+      "split": "held",
+      "station_type": "material_centroid",
+      "visibility": "ambiguous"
+    },
+    {
+      "count": 65,
+      "kind": "ortho",
+      "split": "held",
+      "station_type": "material_centroid",
+      "visibility": "occluded"
+    },
+    {
+      "count": 46,
+      "kind": "ortho",
+      "split": "held",
+      "station_type": "material_centroid",
+      "visibility": "visible"
+    },
+    {
+      "count": 342,
+      "kind": "ortho",
+      "split": "train",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "occluded"
+    },
+    {
+      "count": 6,
+      "kind": "ortho",
+      "split": "train",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "visible"
+    },
+    {
+      "count": 3,
+      "kind": "ortho",
+      "split": "train",
+      "station_type": "material_centroid",
+      "visibility": "ambiguous"
+    },
+    {
+      "count": 242,
+      "kind": "ortho",
+      "split": "train",
+      "station_type": "material_centroid",
+      "visibility": "occluded"
+    },
+    {
+      "count": 91,
+      "kind": "ortho",
+      "split": "train",
+      "station_type": "material_centroid",
+      "visibility": "visible"
+    },
+    {
+      "count": 114,
+      "kind": "persp",
+      "split": "held",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "occluded"
+    },
+    {
+      "count": 2,
+      "kind": "persp",
+      "split": "held",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "visible"
+    },
+    {
+      "count": 67,
+      "kind": "persp",
+      "split": "held",
+      "station_type": "material_centroid",
+      "visibility": "occluded"
+    },
+    {
+      "count": 45,
+      "kind": "persp",
+      "split": "held",
+      "station_type": "material_centroid",
+      "visibility": "visible"
+    },
+    {
+      "count": 342,
+      "kind": "persp",
+      "split": "train",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "occluded"
+    },
+    {
+      "count": 6,
+      "kind": "persp",
+      "split": "train",
+      "station_type": "material_boundary_midpoint",
+      "visibility": "visible"
+    },
+    {
+      "count": 1,
+      "kind": "persp",
+      "split": "train",
+      "station_type": "material_centroid",
+      "visibility": "ambiguous"
+    },
+    {
+      "count": 247,
+      "kind": "persp",
+      "split": "train",
+      "station_type": "material_centroid",
+      "visibility": "occluded"
+    },
+    {
+      "count": 88,
+      "kind": "persp",
+      "split": "train",
+      "station_type": "material_centroid",
+      "visibility": "visible"
+    }
+  ],
+  "perspective_distance_m": 0.85,
+  "ray_incidence_max_world_m": 1.5154773039150995e-16,
+  "renderer_project_near_max_delta": 0.0,
+  "schema": "calibrated-measurements-native-engineering-v1",
+  "size_px": [
+    512,
+    512
+  ],
+  "source": {
+    "catalog": "https://hub.vroid.com/en/characters/5271108759876567944/models/6364672505953706157",
+    "creator": "Kutsushita",
+    "license": "CC0 1.0 catalog, embedded modification/commercial/redistribution allowance previously verified",
+    "selected_native_shell_triangles": 392,
+    "sha256": "3e8227dc015855987713dda4cac03ef842a403b700d86ac8c3cedd13738a24f2",
+    "shell_first_kemomimi_combined_face": 0,
+    "source_native_boundary_edges": 58,
+    "source_shell_positional_weld_quantum_m": 1e-07,
+    "whole_native_triangles": 14423
+  },
+  "source_assisted_material_id_and_visibility": true,
+  "source_pixel_sigma_px": {
+    "material_boundary_midpoint": 0.75,
+    "material_centroid": 0.5
+  },
+  "source_truth_camera_gauge": true,
+  "span_m": 0.28,
+  "training_cameras": [
+    [
+      -150,
+      0
+    ],
+    [
+      -90,
+      0
+    ],
+    [
+      -45,
+      0
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      45,
+      0
+    ],
+    [
+      110,
+      0
+    ]
+  ],
+  "true_source_geometry_in_solver": false
+}

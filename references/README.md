@@ -6,6 +6,8 @@
 
 [HJT known-geometry benchmarks](hjt/README.md) are Animake's primary practical art-style references: real production-style anime meshes, calibrated orthographic observations, component metadata, ordinary-render comparisons and genuine AI-generated multi-view sheets. The source game data remains in the external research environment. [HJT source attribution](https://hjtstudio.com/sources) identifies the original publishers.
 
+[Hair-from-video source audit](hair-from-video-source-audit.md) pins the upstream MIT-0 software, separates Agent-authored rail/semantic observations from numerical camera/flow/geometry steps, and compares actual available Animake operators. This is a source review and reuse plan, not a reproduced author demo or a completed upstream fit.
+
 ## Practical starter character sources
 
 [Character source catalog — links and exact input identities](character-source-catalog.md) gives 19 observed original files with explicit creator links, permissions, exact byte counts and SHA-256 identities. Start with lawful CC0 authoring bases or qualified per-model reuse, and choose actual topology/rig evidence over a preview. Original assets remain external. See [Q2/e18](../researches/Q2/e18/experiment.ipynb) for the measured source-qualification comparison.
