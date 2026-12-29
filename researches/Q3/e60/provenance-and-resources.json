@@ -1,0 +1,90 @@
+{
+  "computeHost": "304b30758f0a",
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "sourceOriginalArchiveSHA": "26b728809cccd7aa3e8c7746a5b0a4c0dd6528cd22b1e80da375bc14348bed36",
+  "sourceCatalog": "https://booth.pm/ja/items/8861598",
+  "sourceNativeSHA": "6dc8bfd74835e482f625a6a27843d2780a898153fef5a0a51de060bfe476e926",
+  "privateFiles": {
+    "candidate/A.npz": {
+      "SHA256": "ac97802249858071cad3b399c740d104de0e32761215c295eee09a62b4d76c2d",
+      "bytes": 1576
+    },
+    "candidate/B.npz": {
+      "SHA256": "5240ee371cd977581156fb0d1a0773c30573d0438424ddb1fa7ed1b1b1a832db",
+      "bytes": 1575
+    },
+    "candidate/diagnostic-glb/A.glb": {
+      "SHA256": "d67f293648bcf0d3f5071f11f2364af0457b2cd55be8e2a459e70b778893445d",
+      "bytes": 4744
+    },
+    "candidate/diagnostic-glb/B.glb": {
+      "SHA256": "85a67e7a5db1ef337aa1ab133ec322c015cee023d44a6396e949462f2d59f7a1",
+      "bytes": 4740
+    },
+    "candidate/diagnostic-glb/Bcap.glb": {
+      "SHA256": "14a9104b0d5f80a0c0a1c1f8bf8f3cc64ec898697b890e3297e27960f14862b5",
+      "bytes": 4992
+    },
+    "observations/1975-fit-input.npz": {
+      "SHA256": "9ac9679923066420093dc49895b5b4c4c86e9bf88902578549791107b00574f4",
+      "bytes": 3030
+    }
+  },
+  "oldE98OriginalReadback": {
+    "freeze": "476473968b9437904150b68987556000027a9c840dd8b4f2bfd0d1120a573990",
+    "Apositions": "3c9718121bfd266c509ba08556f34a39ec71e9a2597a6681e7b68fc2a09cb88d",
+    "Bpositions": "b26404e44c527b32bb4c42c25b35dd2809a03e292a2993614980d36f1a0d86f7",
+    "finalResult": "cab84536d9f9ad50bd1d1fc5aefd4a817d06ca88832cdf67622cba3485c1719e"
+  },
+  "actualSourceAcquisitionSeconds": 4.646696797004552,
+  "actualSourceAcquisitionPeakKiB": 313800,
+  "execution": {
+    "affinity": [
+      0,
+      1
+    ],
+    "limitRSSKiB": 2621440,
+    "limitS": 600,
+    "stages": [
+      {
+        "stage": "fit",
+        "elapsedS": 2.054134015997988,
+        "peakProcessTreeRSSKiB": 131512,
+        "returncode": 0,
+        "stop": null
+      },
+      {
+        "stage": "evaluate",
+        "elapsedS": 1.382168759999331,
+        "peakProcessTreeRSSKiB": 131504,
+        "returncode": 1,
+        "stop": null
+      }
+    ],
+    "candidateFreezeSHA": "6ce05d7a80c541659e8beb75428c250fef2f2b2afa745c26bf407dad09a7afa9",
+    "actualWallS": 3.4386749990080716,
+    "maxProcessTreeRSSKiB": 131512,
+    "completed": false
+  },
+  "recovery": {
+    "originalExecutionResourcesSHA": "5a395d2b04653f8ec196de1013a726f938e7bfe66f6c487c85110766dc306b3c",
+    "affinity": [
+      0,
+      1
+    ],
+    "limitRSSKiB": 2621440,
+    "remainingSBeforeRecovery": 596.5613250009919,
+    "elapsedS": 18.40768087899778,
+    "combinedExecutionS": 21.846355878005852,
+    "peakProcessTreeRSSKiB": 445472,
+    "combinedPeakKiB": 445472,
+    "returncode": 0,
+    "stop": null,
+    "candidateFreezeSHA": "6ce05d7a80c541659e8beb75428c250fef2f2b2afa745c26bf407dad09a7afa9",
+    "inputCandidateRegenerated": false,
+    "evaluatorOriginalSHA": "30b49312c317615b672bf0f40e8bfff06fb18298e6d8a7886ff0a19741d79b89",
+    "evaluatorImportOnlySHA": "676027db7927c58a734b8acf28083c620fa1830bf26c3caa3aade369935c1135",
+    "completed": true
+  }
+}

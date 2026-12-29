@@ -205,3 +205,24 @@ A robust constant ratio is a compact candidate when independently measured minor
 ### Measure exact known native sections by original physical edge-lineage intersection
 
 With one qualified closed, oriented physical surface and an explicitly known section plane, intersect the actual triangles, share points under exact original physical edge identity, stitch a single unambiguous simple loop, and calculate its in-plane spans, closed contour length and positive area. [Q3/e55](../../../../researches/Q3/e55/experiment.ipynb) actual eight native hair pieces × seven source planes (56 single simple loops), original physical lineage verified; adaptive nearest12 hull mean width/perimeter/area error22.676%/23.367%/59.309%, exact edge stitch matches independent source geometry to2.84e−14mm/5.68e−14mm/9.09e−13mm². Actual CPU across56 measurements.02676→.09885s; 864 crossing-edge and790 independent numeric checks. Use this when known source mesh and specified gauge already exist, with explicit qualification for a clean simple contour. Plane-touch, ambiguous, multi-loop/hole cases require separate supported treatment; actual source evidence is measurement, not hidden surface or image reconstruction. The source assay is available; toolkit implementation remains separate.
+
+### Fit a hidden lock root to its actual support
+
+Keep a measured native open root as an editable constraint when it helps
+control emergence and taper. Seat the root on the intended host and compare
+its actual support distances, visible coverage and strict host contacts;
+holding the root fixed is a useful option rather than a proven better fit.
+For a deliberately hidden, embedded preview root, compare the open exterior
+with a cap-only alternative and choose a simple intentionally open boundary
+when the source and actual assembly checks warrant it. In
+[Q3/e60](../../../../researches/Q3/e60/experiment.ipynb), one qualified native
+Akane short accent (1975; the second source 2011 stopped on qualification)
+had lower surface p95 with the fixed open root (1.453→.781 mm) but worse tip
+and new off-root host identity errors; both candidates rejected the absolute
+contact gate (7/8 each), and fixed root rejected 4/7 comparative. On the exact
+same B exterior, five additional cap triangles changed total strict host
+pairs 191→221 while producing zero cap-visible pixels and no assembled
+owner-mask change over seven held views. Use this as a scoped hidden-root
+preview heuristic, not proof that open roots, overlap, or capped meshes are
+physically safe in general. The original source has no authored animation;
+a production closure or moving attachment needs its own evidence.

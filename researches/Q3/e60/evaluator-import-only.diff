@@ -1,0 +1,9 @@
+--- evaluate.py	2026-12-29 15:38:05.926073323 -0600
++++ evaluate-import-only.py	2026-12-29 15:40:47.947367180 -0600
+@@ -1,5 +1,6 @@
+ """Post-freeze actual native evaluator. Only true original target P/I, native root/host and fixed held cameras."""
+ from source import *
++sys.path.insert(0,str(Path(__file__).resolve().parent))
+ import time,resource,struct,subprocess
+ from scipy.ndimage import binary_erosion,distance_transform_edt
+ from scipy.sparse.csgraph import connected_components

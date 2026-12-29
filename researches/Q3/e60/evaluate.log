@@ -1,0 +1,29 @@
+protocol.md: OK
+fit.py: OK
+evaluate.py: OK
+model.py: OK
+native_body.py: OK
+render_native_subset.py: OK
+acquisition-protocol.md: OK
+acquire.py: OK
+acquisition.sha256: OK
+neutral-qualification.json: OK
+observations/acquisition.json: OK
+cloud-source/manifest.sha256: OK
+neutral-observations/clay-0.png: OK
+neutral-observations/clay-90.png: OK
+neutral-observations/mask-0.png: OK
+neutral-observations/mask-90.png: OK
+observations/actual-train-clay-0.png: OK
+observations/actual-train-clay-90.png: OK
+observations/actual-train-mask-0.png: OK
+observations/actual-train-mask-90.png: OK
+Traceback (most recent call last):
+  File "ANIMAKE_LOCAL_PATHS/e60/p003", line 7, in <module>
+    from fit import data,F as Fexpect
+  File "ANIMAKE_LOCAL_PATHS/e60/p001", line 12, in <module>
+    fd=D/'frozen';fd.mkdir(exist_ok=False);arms={}
+                  ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: 'ANIMAKE_LOCAL_PATHS/e60/p002'
