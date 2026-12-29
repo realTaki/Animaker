@@ -1,0 +1,267 @@
+{
+  "prior": {
+    "sha256": "5bd09bbdd1d6e5cc5be8ca4830c4b463ab2919d5b0ae74836f8359b6babd5476",
+    "combined_weld": {
+      "physicalV": 7163,
+      "T": 14178,
+      "E": 21339,
+      "euler": 2,
+      "boundary_edges": 144,
+      "nonmanifold_edges": 0,
+      "strict_pairs": 0
+    },
+    "shared_rim_pairs": [
+      {
+        "A": "head/0",
+        "B": "eye.R/0",
+        "A_boundary_V": 96,
+        "B_boundary_V": 36,
+        "exact_shared_boundary_V": 0,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      },
+      {
+        "A": "head/0",
+        "B": "eye.L/0",
+        "A_boundary_V": 96,
+        "B_boundary_V": 36,
+        "exact_shared_boundary_V": 0,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      },
+      {
+        "A": "head/0",
+        "B": "mouth/0",
+        "A_boundary_V": 96,
+        "B_boundary_V": 24,
+        "exact_shared_boundary_V": 24,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      }
+    ],
+    "named_native_strict_pairs": [
+      {
+        "a": "head/0",
+        "b": "eye.R/0",
+        "strict_pairs": 0
+      },
+      {
+        "a": "head/0",
+        "b": "eye.L/0",
+        "strict_pairs": 0
+      },
+      {
+        "a": "head/0",
+        "b": "mouth/0",
+        "strict_pairs": 0
+      },
+      {
+        "a": "head/0",
+        "b": "skin.shared-body-field/0",
+        "strict_pairs": 231
+      }
+    ],
+    "main_carrier_dihedral_regions": {
+      "forehead_front": {
+        "edges": 452,
+        "angle_p50_p95_max_deg": [
+          3.5511939813638187,
+          6.836862815656622,
+          10.93730782757191
+        ],
+        "centroid_spacing_median_mm": 6.608645618878126,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          0.5471760589131849,
+          0.9291132655741396
+        ]
+      },
+      "orbital_cheek_front": {
+        "edges": 892,
+        "angle_p50_p95_max_deg": [
+          2.2821951462088497,
+          84.8485872058754,
+          103.35472009312734
+        ],
+        "centroid_spacing_median_mm": 2.937994212743744,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          0.7935033669608946,
+          79.66726931052808
+        ]
+      },
+      "lower_midface": {
+        "edges": 493,
+        "angle_p50_p95_max_deg": [
+          3.1908931234564255,
+          51.10242912648423,
+          93.69484287233149
+        ],
+        "centroid_spacing_median_mm": 3.3394373405686633,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          1.1447831278080394,
+          74.84696295931418
+        ]
+      },
+      "all_head": {
+        "edges": 19779,
+        "angle_p50_p95_max_deg": [
+          2.692745047031677,
+          22.823116863559594,
+          160.2104365953096
+        ],
+        "centroid_spacing_median_mm": 2.9746547660100133,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          0.6744002137548473,
+          10.844683012511208
+        ]
+      }
+    },
+    "scope": "Raw actual world P promoted from Float32. Strict cross uses separate triangle ownership; exact-common edge coincidence is not called a strict transverse crossing. Topology weld uses physical exact tuples."
+  },
+  "V5": {
+    "sha256": "302184383203819dc9ba7c7410070392e0549be9c070b3765e5452c93eced19a",
+    "combined_weld": {
+      "physicalV": 3353,
+      "T": 6702,
+      "E": 10053,
+      "euler": 2,
+      "boundary_edges": 0,
+      "nonmanifold_edges": 0,
+      "strict_pairs": 4
+    },
+    "shared_rim_pairs": [
+      {
+        "A": "new-head.craniofacial-skin/0",
+        "B": "new-head.eye-optical-R/0",
+        "A_boundary_V": 76,
+        "B_boundary_V": 24,
+        "exact_shared_boundary_V": 24,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      },
+      {
+        "A": "new-head.craniofacial-skin/0",
+        "B": "new-head.eye-optical-L/0",
+        "A_boundary_V": 76,
+        "B_boundary_V": 24,
+        "exact_shared_boundary_V": 24,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      },
+      {
+        "A": "new-head.craniofacial-skin/0",
+        "B": "new-head.neck-true-seam/0",
+        "A_boundary_V": 76,
+        "B_boundary_V": 38,
+        "exact_shared_boundary_V": 28,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      },
+      {
+        "A": "new-head.neck-true-seam/0",
+        "B": "skin.shared-body-field/0",
+        "A_boundary_V": 38,
+        "B_boundary_V": 10,
+        "exact_shared_boundary_V": 10,
+        "weight_max_abs_delta": 0,
+        "render_duplicate_weight_comparisons_gt1e7": 0
+      }
+    ],
+    "named_native_strict_pairs": [
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.eye-optical-R/0",
+        "strict_pairs": 3
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.eye-optical-L/0",
+        "strict_pairs": 3
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.neck-true-seam/0",
+        "strict_pairs": 0
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "skin.shared-body-field/0",
+        "strict_pairs": 0
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.ear.L/0",
+        "strict_pairs": 49
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.ear.R/0",
+        "strict_pairs": 49
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.teeth.upper/0",
+        "strict_pairs": 0
+      },
+      {
+        "a": "new-head.craniofacial-skin/0",
+        "b": "new-head.tongue/0",
+        "strict_pairs": 0
+      }
+    ],
+    "main_carrier_dihedral_regions": {
+      "forehead_front": {
+        "edges": 158,
+        "angle_p50_p95_max_deg": [
+          5.862025275752204,
+          27.115628607687206,
+          36.262038932985526
+        ],
+        "centroid_spacing_median_mm": 9.818465427739476,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          0.5296426363738596,
+          3.350341327295731
+        ]
+      },
+      "orbital_cheek_front": {
+        "edges": 133,
+        "angle_p50_p95_max_deg": [
+          6.911975169745526,
+          31.725623824794127,
+          178.23153148606795
+        ],
+        "centroid_spacing_median_mm": 7.631545851642433,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          0.8882431637807845,
+          6.289859031470344
+        ]
+      },
+      "lower_midface": {
+        "edges": 933,
+        "angle_p50_p95_max_deg": [
+          5.911070527769495,
+          106.27624609565211,
+          160.8222902073568
+        ],
+        "centroid_spacing_median_mm": 5.190817044042059,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          1.2432817224260189,
+          22.095121034039856
+        ]
+      },
+      "all_head": {
+        "edges": 2818,
+        "angle_p50_p95_max_deg": [
+          6.794527039723743,
+          49.674777349569815,
+          178.23153148606795
+        ],
+        "centroid_spacing_median_mm": 7.890543223357199,
+        "curvature_proxy_deg_per_mm_p50_p95": [
+          0.7294295934045139,
+          12.481795106864558
+        ]
+      }
+    },
+    "scope": "Raw actual world P promoted from Float32. Strict cross uses separate triangle ownership; exact-common edge coincidence is not called a strict transverse crossing. Topology weld uses physical exact tuples."
+  }
+}

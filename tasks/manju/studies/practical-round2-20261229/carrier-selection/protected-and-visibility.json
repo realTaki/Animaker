@@ -1,0 +1,149 @@
+{
+  "prior": {
+    "skin_T": 13218,
+    "actual_boundary_two_ring_guard_T": 576,
+    "ear_ROI_T": 2754,
+    "neck_ROI_T": 2612,
+    "protected_union_T": 5942,
+    "unprotected_T": 7276,
+    "unprotected_broad_scalp_back_T": 5963,
+    "same_region_unprotected_physical_dihedral": {
+      "forehead_front": {
+        "eligible_edges": 452,
+        "excluded_edges": 0,
+        "angle_p50_p95_max_deg": [
+          3.5511939813638187,
+          6.836862815656622,
+          10.93730782757191
+        ],
+        "median_centroid_spacing_mm": 6.608645618878126
+      },
+      "orbital_cheek_front": {
+        "eligible_edges": 397,
+        "excluded_edges": 495,
+        "angle_p50_p95_max_deg": [
+          2.881879192420871,
+          11.338692772338351,
+          19.32279498985874
+        ],
+        "median_centroid_spacing_mm": 4.067454335455289
+      },
+      "lower_midface": {
+        "eligible_edges": 277,
+        "excluded_edges": 216,
+        "angle_p50_p95_max_deg": [
+          4.6482900615046265,
+          13.963159884857419,
+          27.782317169328458
+        ],
+        "median_centroid_spacing_mm": 4.825865054264344
+      }
+    },
+    "scope": "Selected actual old/current geometry, exact boundary vertex graph two rings then approximate ear/neck spatial ROIs. Not a semantic gold segmentation or measured decimation."
+  },
+  "V5": {
+    "skin_T": 1904,
+    "actual_boundary_two_ring_guard_T": 440,
+    "ear_ROI_T": 84,
+    "neck_ROI_T": 12,
+    "protected_union_T": 508,
+    "unprotected_T": 1396,
+    "unprotected_broad_scalp_back_T": 570,
+    "same_region_unprotected_physical_dihedral": {
+      "forehead_front": {
+        "eligible_edges": 130,
+        "excluded_edges": 28,
+        "angle_p50_p95_max_deg": [
+          5.538652025190548,
+          23.05492423390259,
+          36.262038932985526
+        ],
+        "median_centroid_spacing_mm": 9.12037266434475
+      },
+      "orbital_cheek_front": {
+        "eligible_edges": 0,
+        "excluded_edges": 133,
+        "angle_p50_p95_max_deg": null,
+        "median_centroid_spacing_mm": null
+      },
+      "lower_midface": {
+        "eligible_edges": 923,
+        "excluded_edges": 10,
+        "angle_p50_p95_max_deg": [
+          5.962182094373509,
+          106.27624882456422,
+          160.8222902073568
+        ],
+        "median_centroid_spacing_mm": 5.176065573779108
+      }
+    },
+    "scope": "Selected actual old/current geometry, exact boundary vertex graph two rings then approximate ear/neck spatial ROIs. Not a semantic gold segmentation or measured decimation."
+  },
+  "prior_head_body_strict_contact_visibility": {
+    "strict_pairs": 231,
+    "distinct_head_faces": 193,
+    "distinct_body_faces": 38,
+    "common_source_ROI_chin_px": 302,
+    "views": [
+      {
+        "frame": 0,
+        "yaw": 2.6923258530335192,
+        "head_contact_triangle_visible_pixels": 59,
+        "head_contact_triangle_visible_pixels_above_common_chin": 3,
+        "body_contact_triangle_visible_pixels": 345,
+        "body_contact_triangle_visible_pixels_above_common_chin": 3,
+        "distinct_head_contact_faces_frontmost": 37,
+        "distinct_body_contact_faces_frontmost": 11
+      },
+      {
+        "frame": 45,
+        "yaw": -46.66259116633965,
+        "head_contact_triangle_visible_pixels": 82,
+        "head_contact_triangle_visible_pixels_above_common_chin": 36,
+        "body_contact_triangle_visible_pixels": 395,
+        "body_contact_triangle_visible_pixels_above_common_chin": 5,
+        "distinct_head_contact_faces_frontmost": 46,
+        "distinct_body_contact_faces_frontmost": 11
+      },
+      {
+        "frame": 70,
+        "yaw": -87.6625719961416,
+        "head_contact_triangle_visible_pixels": 105,
+        "head_contact_triangle_visible_pixels_above_common_chin": 43,
+        "body_contact_triangle_visible_pixels": 492,
+        "body_contact_triangle_visible_pixels_above_common_chin": 3,
+        "distinct_head_contact_faces_frontmost": 55,
+        "distinct_body_contact_faces_frontmost": 15
+      },
+      {
+        "frame": 90,
+        "yaw": 88.30942871794963,
+        "head_contact_triangle_visible_pixels": 116,
+        "head_contact_triangle_visible_pixels_above_common_chin": 7,
+        "body_contact_triangle_visible_pixels": 484,
+        "body_contact_triangle_visible_pixels_above_common_chin": 0,
+        "distinct_head_contact_faces_frontmost": 61,
+        "distinct_body_contact_faces_frontmost": 19
+      },
+      {
+        "frame": 138,
+        "yaw": 175.2853062442305,
+        "head_contact_triangle_visible_pixels": 40,
+        "head_contact_triangle_visible_pixels_above_common_chin": 0,
+        "body_contact_triangle_visible_pixels": 930,
+        "body_contact_triangle_visible_pixels_above_common_chin": 1,
+        "distinct_head_contact_faces_frontmost": 34,
+        "distinct_body_contact_faces_frontmost": 23
+      }
+    ],
+    "scope": "Actual frontmost triangle owner pixels for faces involved in strict transverse crossings. These are not exact visible segment intersection pixels or a guarantee of harm/occlusion. Preserve visible geometry when creating any seam."
+  },
+  "rough_6000T_budget_accounting": {
+    "target_total_head_T": 6000,
+    "old_optic_and_mouth_T": 960,
+    "old_protected_skin_T": 5942,
+    "remaining_for_unprotected_skin_T": -902,
+    "old_unprotected_skin_T": 7276,
+    "scope": "Arithmetic only; no decimator, no future physical or art gate passed; constraints may require more triangles."
+  }
+}

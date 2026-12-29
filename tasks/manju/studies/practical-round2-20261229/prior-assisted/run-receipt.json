@@ -1,0 +1,466 @@
+{
+  "disposition": "REJECT: 4/4 source observation/silhouette gates, physical contact and art fail",
+  "inputV5SHA256": "302184383203819dc9ba7c7410070392e0549be9c070b3765e5452c93eced19a",
+  "outputSHA256": "acb7190cb1369861c570894744137173fe64bb8cac95e07ea065dc1f1d55edbf",
+  "nativeTriangles": 34824,
+  "parts": 83,
+  "originalNativeSkinClipBindingsExact": true,
+  "nativePoseSamples": 30,
+  "allFiniteAndNoNearZeroArea": true,
+  "startUTC": "2026-12-29T03:09:20.463559216Z",
+  "firstNativeCandidateUTC": "2026-12-29T03:12:50.803196+00:00",
+  "firstActualStockUTC": "2026-12-29T03:14:00.782996+00:00",
+  "sourceEvaluationUTC": "2026-12-29T03:13:53.085635+00:00",
+  "lastNativeQAUTC": "2026-12-29T03:15:51.487808+00:00",
+  "evidenceClosedUTC": "2026-12-29T03:16:47.804225+00:00",
+  "elapsedWallSeconds": 447.340666,
+  "knownActualToolSeconds": {
+    "fit": 2.9976906740339473,
+    "includingNativeBuild": 3.2613527739886194,
+    "sourceEvaluations": 16.066452142084017,
+    "nativeDirectReadback": 8.113246686989442,
+    "nativeFull30PoseQA": 173.85412991803605,
+    "stockCaptures": {
+      "held-bare": 10.834568274090998,
+      "body-bust": 10.236147757037543,
+      "expressions": 7.611397903994657
+    }
+  },
+  "timingScope": "Observed elapsed plus concurrent tool stages, no full active/queue separation. Non-overlapping duration not assumed. No additional fit after result.",
+  "sourceMeasureFitParams": [
+    1.0961959851168341,
+    1.080601584344527,
+    0.0020646180662080116,
+    -0.00418746142597545,
+    0.008067392352405271,
+    0.01004184432402195,
+    0.7256282378822205,
+    0.9046773873746441,
+    1.1199785814058405,
+    -0.022157517842221672,
+    -0.014999999999999998,
+    -0.01370569553007028,
+    -0.006689448645692723
+  ],
+  "actualFitCounts": {
+    "ear.R": 7,
+    "eye.R": 5,
+    "eye.L": 2,
+    "ear.L": 2
+  },
+  "actualSourceGates": {
+    "heldEyeRelativeGainGe15": true,
+    "heldEarRelativeGainGe15": true,
+    "heldWholeHeadIoUDropLE1pp": true,
+    "heldWholeHeadContourIncreaseLEPoint3RawPx": true
+  },
+  "actualRegionMetric": {
+    "fit": {
+      "eye": {
+        "N": 7,
+        "baselineMAEPx": 12.071428571428571,
+        "candidateMAEPx": 3.75,
+        "relativeGainPct": 68.93491124260355
+      },
+      "ear": {
+        "N": 9,
+        "baselineMAEPx": 27.916666666666668,
+        "candidateMAEPx": 10.472222222222221,
+        "relativeGainPct": 62.487562189054735
+      }
+    },
+    "historical-regression": {
+      "eye": {
+        "N": 5,
+        "baselineMAEPx": 11.5,
+        "candidateMAEPx": 3.65,
+        "relativeGainPct": 68.26086956521739
+      },
+      "ear": {
+        "N": 7,
+        "baselineMAEPx": 27.928571428571427,
+        "candidateMAEPx": 9.142857142857142,
+        "relativeGainPct": 67.26342710997443
+      }
+    }
+  },
+  "actualWholeContour": {
+    "fit": {
+      "prior": {
+        "iou": 0.9766181675542496,
+        "meanSymmetricContourRawPx": 2.624482497582863
+      },
+      "V5": {
+        "iou": 0.9423931501095447,
+        "meanSymmetricContourRawPx": 6.35790919944198
+      },
+      "candidate": {
+        "iou": 0.9401535970460448,
+        "meanSymmetricContourRawPx": 6.722073671117309
+      }
+    },
+    "historical-regression": {
+      "prior": {
+        "iou": 0.9783198115647265,
+        "meanSymmetricContourRawPx": 2.412588836628149
+      },
+      "V5": {
+        "iou": 0.9426833584513284,
+        "meanSymmetricContourRawPx": 6.3013720579833885
+      },
+      "candidate": {
+        "iou": 0.9419735891313791,
+        "meanSymmetricContourRawPx": 6.501022501042667
+      }
+    }
+  },
+  "actualSameTopologyRestContacts": {
+    "head\u00d7hair": {
+      "V5": 30,
+      "candidate": 49,
+      "newNamedPairs": [
+        [
+          "new-head.ear.R/0",
+          "new-hair.pink.left-side/0"
+        ]
+      ],
+      "removedNamedPairs": [
+        [
+          "new-head.craniofacial-skin/0",
+          "new-hair.pink.left-side/0"
+        ],
+        [
+          "new-head.ear.L/0",
+          "new-hair.pink.right-side/0"
+        ]
+      ],
+      "exactNewTrianglePairs": 49,
+      "exactRemovedTrianglePairs": 30
+    },
+    "body\u00d7hair": {
+      "V5": 0,
+      "candidate": 0,
+      "newNamedPairs": [],
+      "removedNamedPairs": [],
+      "exactNewTrianglePairs": 0,
+      "exactRemovedTrianglePairs": 0
+    },
+    "head\u00d7body": {
+      "V5": 0,
+      "candidate": 0,
+      "newNamedPairs": [],
+      "removedNamedPairs": [],
+      "exactNewTrianglePairs": 0,
+      "exactRemovedTrianglePairs": 0
+    },
+    "head\u00d7head": {
+      "V5": 104,
+      "candidate": 104,
+      "newNamedPairs": [],
+      "removedNamedPairs": [],
+      "exactNewTrianglePairs": 0,
+      "exactRemovedTrianglePairs": 0
+    },
+    "hair\u00d7hair": {
+      "V5": 477,
+      "candidate": 477,
+      "newNamedPairs": [],
+      "removedNamedPairs": [],
+      "exactNewTrianglePairs": 0,
+      "exactRemovedTrianglePairs": 0
+    }
+  },
+  "actualNativePeakContacts": [
+    {
+      "clip": "Look right and return",
+      "headWithinPairs": [
+        152,
+        160
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Gentle wave and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Step in place and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Finger flex and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Blink and return",
+      "headWithinPairs": [
+        125,
+        125
+      ],
+      "headHairPairs": [
+        34,
+        49
+      ],
+      "headSelfPairs": [
+        2,
+        2
+      ]
+    },
+    {
+      "clip": "EyeSmile and return",
+      "headWithinPairs": [
+        122,
+        122
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        1,
+        3
+      ]
+    },
+    {
+      "clip": "MouthOpen and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Smile and return",
+      "headWithinPairs": [
+        134,
+        134
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "BrowRaise and return",
+      "headWithinPairs": [
+        126,
+        126
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "BrowAnger and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        49
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ]
+    }
+  ],
+  "actualCombinedNativeAnatomy": [
+    {
+      "clip": null,
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      }
+    },
+    {
+      "clip": "Blink and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 10
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 10
+      }
+    },
+    {
+      "clip": "EyeSmile and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 9
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 11
+      }
+    },
+    {
+      "clip": "MouthOpen and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      }
+    },
+    {
+      "clip": "Smile and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      }
+    }
+  ],
+  "newContactWitness": {
+    "namedPair": [
+      "new-head.ear.R/0",
+      "new-hair.pink.left-side/0"
+    ],
+    "baselineStrict": 0,
+    "candidateStrict": 49,
+    "actualWitnessFaceCenterAverageBoundsM": [
+      [
+        -0.1048783784111341,
+        1.4045230693340183,
+        -0.026450169893602528
+      ],
+      [
+        -0.0909354823331038,
+        1.4428842806243898,
+        -0.007767528916398684
+      ]
+    ]
+  },
+  "nativeStableParts": 74,
+  "nativeChangedParts": 9,
+  "seamIntegrityAllActualFiveStates": true,
+  "physicalNoNewHeadHairPairs": false,
+  "physicalNonIncreaseHeadHairAndHeadSelf": false,
+  "assetsSHA256": {
+    "held-source-native-board.jpg": "20196ebd50706d6a931f5d3c22a43327649371b14ef47919de856d74528a6971",
+    "held-clay-wire-board.jpg": "5bcc73970d13bdb5b4bcaedea585552d4746d5bd6f8fff669a4fac68c6ab0e62",
+    "body-bust-reader.jpg": "05f2790f95b78b412360c1b2d438ac38916a83e6fe763927adb2c4cbc5f352b0",
+    "expressions.png": "3f703a4cdbd3b605380d70825cca9166d77b731feb61055b52b6d0aa615806a0",
+    "new-contact-witness.jpg": "6d01048d5de464d200f48bef081ee7ebf61d920e39e60658cb11f32fdf959317"
+  },
+  "sourceScope": "Original source 13 historic shape frames already seen, alternating source fit/held. Actual visible native owner region bbox, no membership changed/excluded after fit. Source axis/yaw/crown fixed. No old ear separate native geometry; old prior used only whole head outline in this score. Source aligned raw crop pixels; not metric truth, approximate camera and line-art extrema.",
+  "visualReview": "Personally viewed actual matched stock/clay/wire/expressions. Eyes raised/widened and nearer target bbox; ear smaller and placement closer. New pronounced temporal/orbital depressions and pinched upper lateral skull are visibly worse in clay; source art still not accepted. Never use positive landmark metric alone. Candidate not production."
+}

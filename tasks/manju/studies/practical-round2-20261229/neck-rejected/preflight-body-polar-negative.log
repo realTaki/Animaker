@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "${ANIMAKE_MANJU_NECK_WORK}/preflight.py", line 59, in <module>
+    assert len(bo)==10;br=rawBody[bo];cc=br.mean(0);aa=np.arctan2(br[:,0]-cc[0],br[:,2]-cc[2]);dd=np.angle(np.exp(1j*(np.roll(aa,-1)-aa)));assert np.all(dd>0)or np.all(dd<0),dd
+                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: [-0.893858   -0.71993451 -0.55073508 -0.57271829 -0.72000101 -0.90595868
+  0.21974443 -1.18386909 -1.17757734  0.22172227]

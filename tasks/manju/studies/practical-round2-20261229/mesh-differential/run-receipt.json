@@ -1,0 +1,997 @@
+{
+  "disposition": "PARTIAL LOCAL ENGINEERING PASS; whole source/art reject (ear deliberately limited)",
+  "nativeCandidateSHA256": "b96a50e830a8f3b1dbcd090719e733d4f29d44e4d2d5ea17617482079e29f66e",
+  "nativeInputV5SHA256": "302184383203819dc9ba7c7410070392e0549be9c070b3765e5452c93eced19a",
+  "sameWholeTriangles": 34824,
+  "sameParts": 83,
+  "actualNativeSkinAndClipBindingsExact": true,
+  "time": {
+    "startUTC": "2026-12-29T03:20:44.214374279Z",
+    "firstActualNativeGLBUTC": "2026-12-29T03:22:51.544106+00:00",
+    "actualStockFirstUTC": "2026-12-29T03:24:05.122860+00:00",
+    "evaluationUTC": "2026-12-29T03:24:03.653466+00:00",
+    "full30StateQAUTC": "2026-12-29T03:26:00.144719+00:00",
+    "actualPeakPairAuditUTC": "2026-12-29T03:27:54.450389+00:00",
+    "evidenceCloseUTC": "2026-12-29T03:28:00.628345+00:00",
+    "wallSeconds": 436.413971,
+    "instrumentedSeconds": {
+      "preflight": 1.893837608047761,
+      "fit": 2.013834914076142,
+      "fitPlusBuild": 2.3584643200738356,
+      "sourceMetricAndGeometry": 26.599644895992242,
+      "nativeDirectReadback": 9.53689650807064,
+      "nativeFull30StateQA": 177.323744955007,
+      "actualPeakPairAudit": 177.04397913394496,
+      "stockCaptures": {
+        "held-bare": 15.064854228985496,
+        "body-bust": 13.829831524984911,
+        "expressions": 8.56979623902589
+      }
+    },
+    "scope": "Actual elapsed wall incl source read, solver, scripting, QA, review and parallel runs; instrumented CPU durations overlap, no fictitious queue split."
+  },
+  "actualSourceGates": {
+    "heldEyeGainGe15": true,
+    "heldEarGainGe15": false,
+    "heldWholeContourIncreaseLEPoint3": true,
+    "heldWholeIoUDropLE1pp": true,
+    "actualRestAndNativeEndpointsNormalTurnConstraint": true
+  },
+  "actualSourceBBox": {
+    "fit": {
+      "eye": {
+        "N": 7,
+        "MAEPx": {
+          "V5": 12.071428571428571,
+          "analytic": 3.75,
+          "meshDifferential": 9.035714285714286
+        },
+        "meshGainPct": 25.14792899408283
+      },
+      "ear": {
+        "N": 9,
+        "MAEPx": {
+          "V5": 27.916666666666668,
+          "analytic": 10.472222222222221,
+          "meshDifferential": 26.583333333333332
+        },
+        "meshGainPct": 4.776119402985083
+      }
+    },
+    "historical-regression": {
+      "eye": {
+        "N": 5,
+        "MAEPx": {
+          "V5": 11.5,
+          "analytic": 3.65,
+          "meshDifferential": 8.25
+        },
+        "meshGainPct": 28.26086956521739
+      },
+      "ear": {
+        "N": 7,
+        "MAEPx": {
+          "V5": 27.928571428571427,
+          "analytic": 9.142857142857142,
+          "meshDifferential": 26.464285714285715
+        },
+        "meshGainPct": 5.24296675191815
+      }
+    }
+  },
+  "actualSourceContour": {
+    "fit": {
+      "oldPrior": {
+        "iou": 0.9766181675542496,
+        "meanSymmetricContourRawPx": 2.624482497582863
+      },
+      "V5": {
+        "iou": 0.9423931501095447,
+        "meanSymmetricContourRawPx": 6.35790919944198
+      },
+      "analytic": {
+        "iou": 0.9401535970460448,
+        "meanSymmetricContourRawPx": 6.722073671117309
+      },
+      "meshDifferential": {
+        "iou": 0.9429438593094914,
+        "meanSymmetricContourRawPx": 6.298800525012664
+      }
+    },
+    "historical-regression": {
+      "oldPrior": {
+        "iou": 0.9783198115647265,
+        "meanSymmetricContourRawPx": 2.412588836628149
+      },
+      "V5": {
+        "iou": 0.9426833584513284,
+        "meanSymmetricContourRawPx": 6.3013720579833885
+      },
+      "analytic": {
+        "iou": 0.9419735891313791,
+        "meanSymmetricContourRawPx": 6.501022501042667
+      },
+      "meshDifferential": {
+        "iou": 0.9433058301031676,
+        "meanSymmetricContourRawPx": 6.235422142475645
+      }
+    }
+  },
+  "actualHistoricalTempleSupport": {
+    "oldPrior": 2.641493055555556,
+    "V5": 8.717881944444445,
+    "analytic": 13.092881944444443,
+    "meshDifferential": 8.620659722222221
+  },
+  "actualSameNativeEdgeGeometry": [
+    {
+      "nativeEndpoint": 0,
+      "baselineP95Deg": 49.674777349569815,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 360,
+        "allEdgeP95Deg": 55.70146670014188,
+        "changedIncidentEdgeCount": 1315,
+        "baselineChangedIncidentP95Deg": 36.02672613440849,
+        "candidateChangedIncidentP95Deg": 49.232031284738994,
+        "newAbove30Deg": 68,
+        "newAbove45Deg": 25,
+        "increaseGT15Deg": 83,
+        "actualMaximumIncreaseDeg": 81.86633946683739,
+        "actualGeometricEdgeBoundExcessMaxDeg": 65.0320171250012,
+        "minActualOriginalFaceNormalDot": 0.44140547130336916,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.36656174997444446
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 221,
+        "allEdgeP95Deg": 49.674777349569815,
+        "changedIncidentEdgeCount": 746,
+        "baselineChangedIncidentP95Deg": 28.668697960654594,
+        "candidateChangedIncidentP95Deg": 29.799023019063853,
+        "newAbove30Deg": 3,
+        "newAbove45Deg": 1,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 3.4634269690867914,
+        "actualGeometricEdgeBoundExcessMaxDeg": -1.9921041963771131,
+        "minActualOriginalFaceNormalDot": 0.9978848009737525,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.9413468015777139
+      }
+    },
+    {
+      "nativeEndpoint": 1,
+      "baselineP95Deg": 51.54167211985438,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 363,
+        "allEdgeP95Deg": 57.8392219782796,
+        "changedIncidentEdgeCount": 1327,
+        "baselineChangedIncidentP95Deg": 38.13803188101003,
+        "candidateChangedIncidentP95Deg": 53.42271160713874,
+        "newAbove30Deg": 66,
+        "newAbove45Deg": 26,
+        "increaseGT15Deg": 84,
+        "actualMaximumIncreaseDeg": 132.05010059416566,
+        "actualGeometricEdgeBoundExcessMaxDeg": 113.50731415129613,
+        "minActualOriginalFaceNormalDot": -0.6711074026401681,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.4163221679131242
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 221,
+        "allEdgeP95Deg": 51.499712154603735,
+        "changedIncidentEdgeCount": 746,
+        "baselineChangedIncidentP95Deg": 32.85360920235812,
+        "candidateChangedIncidentP95Deg": 32.52313320768358,
+        "newAbove30Deg": 1,
+        "newAbove45Deg": 0,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 4.999803331559505,
+        "actualGeometricEdgeBoundExcessMaxDeg": -0.00019666844049481824,
+        "minActualOriginalFaceNormalDot": 0.975813069143816,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.9407201549069665
+      }
+    },
+    {
+      "nativeEndpoint": 2,
+      "baselineP95Deg": 51.54167211985438,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 362,
+        "allEdgeP95Deg": 58.23667604031868,
+        "changedIncidentEdgeCount": 1324,
+        "baselineChangedIncidentP95Deg": 38.52014977314388,
+        "candidateChangedIncidentP95Deg": 53.197825776307326,
+        "newAbove30Deg": 65,
+        "newAbove45Deg": 27,
+        "increaseGT15Deg": 87,
+        "actualMaximumIncreaseDeg": 155.3875935671105,
+        "actualGeometricEdgeBoundExcessMaxDeg": 146.87689953686368,
+        "minActualOriginalFaceNormalDot": -0.9118228767850081,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.40394470762999585
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 222,
+        "allEdgeP95Deg": 51.54167211985438,
+        "changedIncidentEdgeCount": 751,
+        "baselineChangedIncidentP95Deg": 35.03393905403726,
+        "candidateChangedIncidentP95Deg": 35.75077018541326,
+        "newAbove30Deg": 2,
+        "newAbove45Deg": 0,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 5.365634088181274,
+        "actualGeometricEdgeBoundExcessMaxDeg": 0.0008380165968020492,
+        "minActualOriginalFaceNormalDot": 0.9741769351503767,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.8522613673741405
+      }
+    },
+    {
+      "nativeEndpoint": 3,
+      "baselineP95Deg": 48.87233756178681,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 375,
+        "allEdgeP95Deg": 53.70844387395216,
+        "changedIncidentEdgeCount": 1346,
+        "baselineChangedIncidentP95Deg": 36.16574072561457,
+        "candidateChangedIncidentP95Deg": 48.08759637475314,
+        "newAbove30Deg": 58,
+        "newAbove45Deg": 26,
+        "increaseGT15Deg": 81,
+        "actualMaximumIncreaseDeg": 81.86633946683739,
+        "actualGeometricEdgeBoundExcessMaxDeg": 65.0320171250012,
+        "minActualOriginalFaceNormalDot": 0.44140547130336916,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.30080473810274533
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 221,
+        "allEdgeP95Deg": 48.87233756178681,
+        "changedIncidentEdgeCount": 746,
+        "baselineChangedIncidentP95Deg": 28.668697960654594,
+        "candidateChangedIncidentP95Deg": 29.799023019063853,
+        "newAbove30Deg": 3,
+        "newAbove45Deg": 1,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 3.4634269690867914,
+        "actualGeometricEdgeBoundExcessMaxDeg": -1.9921041963771131,
+        "minActualOriginalFaceNormalDot": 0.9978848009737525,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.9413468015777139
+      }
+    },
+    {
+      "nativeEndpoint": 4,
+      "baselineP95Deg": 49.875857893701045,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 364,
+        "allEdgeP95Deg": 55.70146670014188,
+        "changedIncidentEdgeCount": 1332,
+        "baselineChangedIncidentP95Deg": 36.262038932985526,
+        "candidateChangedIncidentP95Deg": 50.35088131996828,
+        "newAbove30Deg": 66,
+        "newAbove45Deg": 26,
+        "increaseGT15Deg": 85,
+        "actualMaximumIncreaseDeg": 81.86633946683739,
+        "actualGeometricEdgeBoundExcessMaxDeg": 65.0320171250012,
+        "minActualOriginalFaceNormalDot": 0.44140547130336916,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.36656174997444446
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 221,
+        "allEdgeP95Deg": 49.875857893701045,
+        "changedIncidentEdgeCount": 746,
+        "baselineChangedIncidentP95Deg": 28.668697960654594,
+        "candidateChangedIncidentP95Deg": 29.79902301907576,
+        "newAbove30Deg": 3,
+        "newAbove45Deg": 1,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 3.4634269691170214,
+        "actualGeometricEdgeBoundExcessMaxDeg": -1.9921041963771131,
+        "minActualOriginalFaceNormalDot": 0.9978848009737618,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.9413468015695639
+      }
+    },
+    {
+      "nativeEndpoint": 5,
+      "baselineP95Deg": 49.674777349569815,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 360,
+        "allEdgeP95Deg": 55.70146670014188,
+        "changedIncidentEdgeCount": 1315,
+        "baselineChangedIncidentP95Deg": 36.02672613440849,
+        "candidateChangedIncidentP95Deg": 49.232031284738994,
+        "newAbove30Deg": 68,
+        "newAbove45Deg": 25,
+        "increaseGT15Deg": 83,
+        "actualMaximumIncreaseDeg": 81.86633946683739,
+        "actualGeometricEdgeBoundExcessMaxDeg": 65.0320171250012,
+        "minActualOriginalFaceNormalDot": 0.44140547130336916,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.36656174997444446
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 221,
+        "allEdgeP95Deg": 49.674777349569815,
+        "changedIncidentEdgeCount": 746,
+        "baselineChangedIncidentP95Deg": 28.668697960654594,
+        "candidateChangedIncidentP95Deg": 29.799023019063853,
+        "newAbove30Deg": 3,
+        "newAbove45Deg": 1,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 3.4634269690867914,
+        "actualGeometricEdgeBoundExcessMaxDeg": -1.9921041963771131,
+        "minActualOriginalFaceNormalDot": 0.9978848009737525,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.9413468015777139
+      }
+    },
+    {
+      "nativeEndpoint": 6,
+      "baselineP95Deg": 49.674777349569815,
+      "analytic": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 360,
+        "allEdgeP95Deg": 55.70146670014188,
+        "changedIncidentEdgeCount": 1315,
+        "baselineChangedIncidentP95Deg": 36.02672613440849,
+        "candidateChangedIncidentP95Deg": 49.232031284738994,
+        "newAbove30Deg": 68,
+        "newAbove45Deg": 25,
+        "increaseGT15Deg": 83,
+        "actualMaximumIncreaseDeg": 81.86633946683739,
+        "actualGeometricEdgeBoundExcessMaxDeg": 65.0320171250012,
+        "minActualOriginalFaceNormalDot": 0.44140547130336916,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.36656174997444446
+      },
+      "meshDifferential": {
+        "physicalSameSharedEdgeCount": 2818,
+        "actualMovedVertexCount": 221,
+        "allEdgeP95Deg": 49.674777349569815,
+        "changedIncidentEdgeCount": 746,
+        "baselineChangedIncidentP95Deg": 28.668697960654594,
+        "candidateChangedIncidentP95Deg": 29.799023019063853,
+        "newAbove30Deg": 3,
+        "newAbove45Deg": 1,
+        "increaseGT15Deg": 0,
+        "actualMaximumIncreaseDeg": 3.4634269690867914,
+        "actualGeometricEdgeBoundExcessMaxDeg": -1.9921041963771131,
+        "minActualOriginalFaceNormalDot": 0.9978848009737525,
+        "newDegenerate": 0,
+        "minDoubleAreaRatio": 0.9413468015777139
+      }
+    }
+  ],
+  "fitAmplitudes": {
+    "eye.R": 0.29845341969591577,
+    "eye.L": 0.16625819218353974,
+    "ear.R": 0.0735441284039593,
+    "ear.L": 0.0
+  },
+  "earPhysicalLimitAndAbstention": {
+    "R": {
+      "baselinePairs": {},
+      "prefix": [
+        {
+          "amplitude": 0.0,
+          "strictByHair": {},
+          "qualified": true
+        },
+        {
+          "amplitude": 0.05,
+          "strictByHair": {},
+          "qualified": true
+        },
+        {
+          "amplitude": 0.1,
+          "strictByHair": {},
+          "qualified": true
+        },
+        {
+          "amplitude": 0.15000000000000002,
+          "strictByHair": {
+            "new-hair.pink.left-side/0": 14
+          },
+          "qualified": false
+        }
+      ],
+      "maxConsecutiveQualifiedAmplitude": 0.1,
+      "sourceGoalAbstained": false
+    },
+    "L": {
+      "baselinePairs": {
+        "new-hair.pink.right-side/0": 10
+      },
+      "prefix": [
+        {
+          "amplitude": 0.0,
+          "strictByHair": {
+            "new-hair.pink.right-side/0": 10
+          },
+          "qualified": true
+        },
+        {
+          "amplitude": 0.05,
+          "strictByHair": {
+            "new-hair.pink.right-side/0": 18
+          },
+          "qualified": false
+        }
+      ],
+      "maxConsecutiveQualifiedAmplitude": 0.0,
+      "sourceGoalAbstained": true
+    }
+  },
+  "actualLocalSourceGatesPhysical": {
+    "actual30NativeFiniteNonzeroArea": true,
+    "actualAll10PeakHeadStrictCountsNonincrease": true,
+    "actualAll11RestPeakNoNewNamedHeadHairHeadPairs": true,
+    "actualClosedAnatomyAndStrictNonincreaseAllFive": true,
+    "actualNativeUnchanged77PartsAll31StateExact": true,
+    "actualRestHeadAndHairCountsNonincrease": true
+  },
+  "nativeRestCounts": {
+    "head\u00d7hair": [
+      30,
+      27
+    ],
+    "body\u00d7hair": [
+      0,
+      0
+    ],
+    "head\u00d7body": [
+      0,
+      0
+    ],
+    "head\u00d7head": [
+      104,
+      104
+    ],
+    "hair\u00d7hair": [
+      477,
+      477
+    ]
+  },
+  "nativePeakCounts": [
+    {
+      "clip": "Look right and return",
+      "headWithinPairs": [
+        152,
+        152
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        473,
+        473
+      ],
+      "bodyHairPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Gentle wave and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        477,
+        477
+      ],
+      "bodyHairPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Step in place and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        477,
+        477
+      ],
+      "bodyHairPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Finger flex and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        477,
+        477
+      ],
+      "bodyHairPairs": [
+        0,
+        0
+      ]
+    },
+    {
+      "clip": "Blink and return",
+      "headWithinPairs": [
+        125,
+        122
+      ],
+      "headHairPairs": [
+        34,
+        31
+      ],
+      "headSelfPairs": [
+        2,
+        2
+      ],
+      "hairWithinPairs": [
+        null,
+        null
+      ],
+      "bodyHairPairs": [
+        null,
+        null
+      ]
+    },
+    {
+      "clip": "EyeSmile and return",
+      "headWithinPairs": [
+        122,
+        118
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        1,
+        1
+      ],
+      "hairWithinPairs": [
+        null,
+        null
+      ],
+      "bodyHairPairs": [
+        null,
+        null
+      ]
+    },
+    {
+      "clip": "MouthOpen and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        null,
+        null
+      ],
+      "bodyHairPairs": [
+        null,
+        null
+      ]
+    },
+    {
+      "clip": "Smile and return",
+      "headWithinPairs": [
+        134,
+        134
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        null,
+        null
+      ],
+      "bodyHairPairs": [
+        null,
+        null
+      ]
+    },
+    {
+      "clip": "BrowRaise and return",
+      "headWithinPairs": [
+        126,
+        126
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        null,
+        null
+      ],
+      "bodyHairPairs": [
+        null,
+        null
+      ]
+    },
+    {
+      "clip": "BrowAnger and return",
+      "headWithinPairs": [
+        104,
+        104
+      ],
+      "headHairPairs": [
+        30,
+        27
+      ],
+      "headSelfPairs": [
+        0,
+        0
+      ],
+      "hairWithinPairs": [
+        null,
+        null
+      ],
+      "bodyHairPairs": [
+        null,
+        null
+      ]
+    }
+  ],
+  "directSameStateCrossPairIdentity": [
+    {
+      "clip": null,
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "Blink and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 3
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "EyeSmile and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 4
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "MouthOpen and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "Smile and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "BrowRaise and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    },
+    {
+      "clip": "BrowAnger and return",
+      "families": {
+        "head\u00d7head": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 0,
+          "removedExactTriangleIDs": 0
+        },
+        "head\u00d7hair": {
+          "newNamedPairs": [],
+          "addedExactTriangleIDs": 5,
+          "removedExactTriangleIDs": 8
+        }
+      }
+    }
+  ],
+  "nativePhysicalAnatomicalWeld": [
+    {
+      "clip": null,
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      }
+    },
+    {
+      "clip": "Blink and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 10
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 9
+      }
+    },
+    {
+      "clip": "EyeSmile and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 9
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 7
+      }
+    },
+    {
+      "clip": "MouthOpen and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      }
+    },
+    {
+      "clip": "Smile and return",
+      "V5": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      },
+      "candidate": {
+        "V": 3353,
+        "T": 6702,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirection": 0,
+        "degenerate": 0,
+        "strict": 4
+      }
+    }
+  ],
+  "nativeSharedRimAndLiner": [
+    {
+      "side": "R",
+      "nativeRestSixMorphSharedRimMaxErrorM": 0.0,
+      "nativeRestSixMorphActualLinerHostMaxErrorM": 1.2923192183045273e-07
+    },
+    {
+      "side": "L",
+      "nativeRestSixMorphSharedRimMaxErrorM": 0.0,
+      "nativeRestSixMorphActualLinerHostMaxErrorM": 1.0997872235130046e-07
+    }
+  ],
+  "assetsSHA256": {
+    "comparison-compact.jpg": "2becfcd06fcd20e0ce5a9d4e88d6b3318d6164f36f1aeca30303e37d6f754197",
+    "held-source-native-board.jpg": "8962861935d70c166b0bfbb2e810040e6b0121e638f1e1ce3a45790701446a23",
+    "held-clay-wire-board.jpg": "9364f1f5e79c2ac9847bce7d5d40245023e30ddcc4b5ab74f7a823eb6dcf9df4",
+    "body-bust-reader.jpg": "d5580b99d6a73d2adffd39368b3d619225c8d9893319e4295f0801b490133c18",
+    "expressions.png": "97c7dda19311f1c8661a901e16905bc4d3b0c58beb67ac5bbfbba5bb6a193cd1"
+  },
+  "sourceScope": "Actual frozen candidate P/I owner and source historic roster, no hidden source truth. All native rest and six actual original morph endpoints under exact same face/edge topology, same geometric normals not authored render normals. Raw Float32 constraint tolerance .01deg on native replay. Ear path safety/genuine observed goal partly abstained, no hair move. No held tune.",
+  "visualReview": "Personally viewed actual matched source, V5, analytic and mesh-aware stock/clay. Small useful eye position correction, no dramatic new temporal/eyelid grooves. Ear size/source differences, nose/muzzle and whole head mismatch remain. No art promotion. Differential+amplitude/physical constraints bundled; smaller displacement contributes to safer geometry. Existing nonzero contacts and replacement triangle IDs explicitly retained. No further fit."
+}
