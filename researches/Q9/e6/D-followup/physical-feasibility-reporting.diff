@@ -1,0 +1,10 @@
+--- physical_feasibility-original.py	2026-12-29 04:44:26.204830140 +0000
++++ physical_feasibility.py	2026-12-29 04:44:26.208609628 +0000
+@@ -40,6 +40,6 @@
+  relative_B=np.max(np.linalg.norm(DG-z['B']*1000,axis=2));res={'historical_only':True,'candidate_not_saved':True,'amplitude_mm':float(k),'max_increment_mm':float(np.linalg.norm(DG-C,axis=2).max()),'max_total_change_from_B_mm':float(relative_B),'active_gap_min_mm':float(min(active_margin)),'neutral_area_ratio_min':float(min(area_min)),'edge_ratio_min':float(min(edge_min)),'edge_ratio_max':float(max(edge_max)),'body_anchor_gap_min_mm':float(min(gap_min)),'new_pair_against_C_and_neutral':bad_new,'historical_rows':stats}
+  # Original C pose-neutral geometry guards retained with machine precision tolerance.
+  res['gates']={'bounded':k<=BOUND and relative_B<=5,'positive_active_full_faces':min(active_margin)>=MARGIN-1e-9,'area':min(area_min)>=.40-1e-6,'edge':min(edge_min)>=.45-1e-6 and max(edge_max)<=1.80+1e-6,'body_anchor_gap':min(gap_min)>=.5-1e-6,'no_new_vs_C_or_neutral':not bad_new}
+- res['qualified']=all(res['gates'].values());return res
++ res['gates']={k:bool(v)for k,v in res['gates'].items()};res['qualified']=all(res['gates'].values());return res
+ if __name__=='__main__':
+  p=feasibility(Path(sys.argv[1]));(D/'physical-feasibility.json').write_text(json.dumps(p,indent=2)+'\n');print({k:v for k,v in p.items()if k!='historical_rows'},flush=True)

@@ -1,0 +1,78 @@
+{
+  "support": {
+    "historical_failure_seed_faces": 15,
+    "original_seed_vertices": 19,
+    "affine_core_vertices": 38,
+    "local_editable_vertices": 78,
+    "actual_affected_faces": 176,
+    "protected_opening_rows": 128,
+    "body_support_vertices": 53,
+    "spatial_design_singular_values": [
+      6.746760239799877,
+      2.634929851185858,
+      2.429886609884567,
+      1.0952741012787777
+    ],
+    "design_cond": 6.159882929691076,
+    "core_bbox_mm": [
+      [
+        -13.84233260457082,
+        867.1417912869933,
+        87.26251822495098
+      ],
+      [
+        13.842346650318667,
+        895.7799738429327,
+        101.12057783543747
+      ]
+    ],
+    "region_bbox_mm": [
+      [
+        -37.83268909141802,
+        832.9040482638324,
+        87.26251822495098
+      ],
+      [
+        37.8327028901837,
+        922.7465470618633,
+        101.63418524653325
+      ]
+    ]
+  },
+  "method": "Body-only weighted affine displacement gradient, exact B outside actual local region. Shared core, smooth 3-ring collar. Actual pose-neutral signed area\u2265.40 and local edge length ratio .45..1.80, body bound triangle gap\u2265.5mm, positive determinant\u2265.60, fixed \u00b125mm coefficients. One SLSQP solve. Historical development states only, no authored target deltas.",
+  "initial_constraints_min": -0.07356975549608225,
+  "constraints_count": 6842,
+  "final_constraints_min": 8.581727920879226e-12,
+  "success": true,
+  "iterations": 12,
+  "status": 0,
+  "message": "Optimization terminated successfully",
+  "wall_s": 0.7577853730181232,
+  "objective_initial": 1.0822944119416302,
+  "objective_final": 1.0958008143018305,
+  "neutral_pose_constraints": {
+    "rest": {
+      "facets": 176,
+      "edges": 253,
+      "excluded_small_faces": 0,
+      "excluded_short_edges": 0
+    },
+    "bend": {
+      "facets": 176,
+      "edges": 253,
+      "excluded_small_faces": 0,
+      "excluded_short_edges": 0
+    },
+    "side": {
+      "facets": 176,
+      "edges": 253,
+      "excluded_small_faces": 0,
+      "excluded_short_edges": 0
+    }
+  },
+  "candidate_generated": true,
+  "max_edit_mm": 3.0045301088844205,
+  "unchanged_rows": 1736,
+  "protected_openings": 128,
+  "keys_sha256": "eb6ab0e0e77fcd6d7a9844c6c821d0eb46b2ff5cbbde236e2e3e9934f9fedc74"
+}

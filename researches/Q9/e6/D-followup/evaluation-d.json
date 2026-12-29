@@ -1,0 +1,4775 @@
+{
+  "scope": "Diagnostic only despite original guard FAIL. Actual same native source plus frozen C vs exact original .030mm D. All 33 historical states development regression; 12 new held shape/pose states, original same four views and unchanged actual source-relative gates; source authored key evaluator only",
+  "native_glbs": {
+    "source": "ebcf4b9de0424e89823304f3fcd5352c6b78f682d6413f478e8389cb39a8c636",
+    "C": "161528518ed7d0469c7320be6b035f60e64a488780d99b6ccac71adb48c02eeb",
+    "D": "42fe19435d352bdfa3e6f8622efbca4e925e0a662261bb92022be1a54fb17855"
+  },
+  "readback": {
+    "source": {
+      "body": {
+        "I_exact": true,
+        "UV_exact": true,
+        "J_exact": true,
+        "W_exact": true,
+        "P_neutral_error_mm": 0.0001170154081628499
+      },
+      "garment": {
+        "I_exact": true,
+        "UV_exact": true,
+        "J_exact": true,
+        "W_exact": true,
+        "P_neutral_error_mm": 7.782169509889432e-05
+      },
+      "shapePreview_error_mm": 2.159388167122407e-07,
+      "return_error_mm": 0.0,
+      "bend_moved_mm": 139.57913305905495
+    },
+    "C": {
+      "body": {
+        "I_exact": true,
+        "UV_exact": true,
+        "J_exact": true,
+        "W_exact": true,
+        "P_neutral_error_mm": 0.0001170154081628499
+      },
+      "garment": {
+        "I_exact": true,
+        "UV_exact": true,
+        "J_exact": true,
+        "W_exact": true,
+        "P_neutral_error_mm": 7.782169509889432e-05
+      },
+      "shapePreview_error_mm": 2.2086527922400786e-07,
+      "return_error_mm": 0.0,
+      "bend_moved_mm": 139.57913305905495
+    },
+    "D": {
+      "body": {
+        "I_exact": true,
+        "UV_exact": true,
+        "J_exact": true,
+        "W_exact": true,
+        "P_neutral_error_mm": 0.0001170154081628499
+      },
+      "garment": {
+        "I_exact": true,
+        "UV_exact": true,
+        "J_exact": true,
+        "W_exact": true,
+        "P_neutral_error_mm": 7.782169509889432e-05
+      },
+      "shapePreview_error_mm": 2.2086527922400786e-07,
+      "return_error_mm": 0.0,
+      "bend_moved_mm": 139.57913305905495
+    }
+  },
+  "states": [
+    {
+      "shape": "neutral",
+      "weights": [
+        0,
+        0
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1489636764014737,
+        "gap_min_mm": 2.436187259482417,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007358574289355602,
+        "alternate_pair": true,
+        "rms_mm": 0.0,
+        "p95_mm": 0.0,
+        "boundary_rms_mm": 0.0,
+        "boundary_max_mm": 0.0,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1489636764014737,
+        "gap_p05_loss_mm": 0.0,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 1.0,
+        "worst_facet_ID": 0,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 45,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 90,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 155,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007358574289355602,
+        "alternate_pair": true,
+        "rms_mm": 0.0,
+        "p95_mm": 0.0,
+        "boundary_rms_mm": 0.0,
+        "boundary_max_mm": 0.0,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1489636764014737,
+        "gap_p05_loss_mm": 0.0,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 1.0,
+        "worst_facet_ID": 0,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 45,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 90,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 155,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "shape": "neutral",
+      "weights": [
+        0,
+        0
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.140916183263877,
+        "gap_min_mm": 2.3217739312208203,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.016955127827259275,
+        "alternate_pair": true,
+        "rms_mm": 0.0,
+        "p95_mm": 0.0,
+        "boundary_rms_mm": 0.0,
+        "boundary_max_mm": 0.0,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.140916183263877,
+        "gap_p05_loss_mm": 0.0,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 1.0,
+        "worst_facet_ID": 0,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 45,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 90,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 155,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.016955127827259275,
+        "alternate_pair": true,
+        "rms_mm": 0.0,
+        "p95_mm": 0.0,
+        "boundary_rms_mm": 0.0,
+        "boundary_max_mm": 0.0,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.140916183263877,
+        "gap_p05_loss_mm": 0.0,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 1.0,
+        "worst_facet_ID": 0,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 45,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 90,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 155,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "shape": "neutral",
+      "weights": [
+        0,
+        0
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1459592808585914,
+        "gap_min_mm": 2.247108216111912,
+        "target_pair": true,
+        "alternate_pair": false
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0034730388111086086,
+        "alternate_pair": false,
+        "rms_mm": 0.0,
+        "p95_mm": 0.0,
+        "boundary_rms_mm": 0.0,
+        "boundary_max_mm": 0.0,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1459592808585914,
+        "gap_p05_loss_mm": 0.0,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 1.0,
+        "worst_facet_ID": 0,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 45,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 90,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 155,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          }
+        ]
+      },
+      "D": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0034730388111086086,
+        "alternate_pair": false,
+        "rms_mm": 0.0,
+        "p95_mm": 0.0,
+        "boundary_rms_mm": 0.0,
+        "boundary_max_mm": 0.0,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1459592808585914,
+        "gap_p05_loss_mm": 0.0,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 1.0,
+        "worst_facet_ID": 0,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 45,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 90,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          },
+          {
+            "yaw": 155,
+            "iou": 1.0,
+            "mean_contour_px": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "shape": "chest-end",
+      "weights": [
+        1,
+        0
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.115557581059206,
+        "gap_min_mm": 2.436197849747712,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007358572657381046,
+        "alternate_pair": true,
+        "rms_mm": 0.22404423475990592,
+        "p95_mm": 0.5381040863632834,
+        "boundary_rms_mm": 0.20454537012329127,
+        "boundary_max_mm": 0.6821484298628383,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.133811792610241,
+        "gap_p05_loss_mm": -0.018254211551035036,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6919243839343404,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999511403493465,
+            "mean_contour_px": 0.02834008097165992
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995960454980334,
+            "mean_contour_px": 0.01890547263681592
+          },
+          {
+            "yaw": 90,
+            "iou": 0.999369358716645,
+            "mean_contour_px": 0.0150093808630394
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9987121850707128,
+            "mean_contour_px": 0.04858657243816254
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007358572657381046,
+        "alternate_pair": true,
+        "rms_mm": 0.22404423475990592,
+        "p95_mm": 0.5381040863632834,
+        "boundary_rms_mm": 0.20454537012329127,
+        "boundary_max_mm": 0.6821484298628383,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.133811792610241,
+        "gap_p05_loss_mm": -0.018254211551035036,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6919243839343404,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999511403493465,
+            "mean_contour_px": 0.02834008097165992
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995960454980334,
+            "mean_contour_px": 0.01890547263681592
+          },
+          {
+            "yaw": 90,
+            "iou": 0.999369358716645,
+            "mean_contour_px": 0.0150093808630394
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9987121850707128,
+            "mean_contour_px": 0.04858657243816254
+          }
+        ]
+      }
+    },
+    {
+      "shape": "chest-end",
+      "weights": [
+        1,
+        0
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1154804908959206,
+        "gap_min_mm": 2.3217739312208203,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.01695511835094976,
+        "alternate_pair": true,
+        "rms_mm": 0.22377357078007515,
+        "p95_mm": 0.5374533253727184,
+        "boundary_rms_mm": 0.20454537012328722,
+        "boundary_max_mm": 0.6821484298630275,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.131567268492298,
+        "gap_p05_loss_mm": -0.016086777596377704,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.692207708218381,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996588562707603,
+            "mean_contour_px": 0.01888486642650783
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996100519930676,
+            "mean_contour_px": 0.01729106628242075
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9992469581070905,
+            "mean_contour_px": 0.017992424242424244
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9987640790056665,
+            "mean_contour_px": 0.046944198405668734
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.01695511835094976,
+        "alternate_pair": true,
+        "rms_mm": 0.22377357078007515,
+        "p95_mm": 0.5374533253727184,
+        "boundary_rms_mm": 0.20454537012328722,
+        "boundary_max_mm": 0.6821484298630275,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.131567268492298,
+        "gap_p05_loss_mm": -0.016086777596377704,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.692207708218381,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996588562707603,
+            "mean_contour_px": 0.01888486642650783
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996100519930676,
+            "mean_contour_px": 0.01729106628242075
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9992469581070905,
+            "mean_contour_px": 0.017992424242424244
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9987640790056665,
+            "mean_contour_px": 0.046944198405668734
+          }
+        ]
+      }
+    },
+    {
+      "shape": "chest-end",
+      "weights": [
+        1,
+        0
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1145397665390506,
+        "gap_min_mm": 2.247108216111912,
+        "target_pair": true,
+        "alternate_pair": false
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0034730380961036644,
+        "alternate_pair": false,
+        "rms_mm": 0.22379727971533606,
+        "p95_mm": 0.5374300553010135,
+        "boundary_rms_mm": 0.20454537012324261,
+        "boundary_max_mm": 0.6821484298573582,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1315672684890994,
+        "gap_p05_loss_mm": -0.017027501950048988,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6918530596467856,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995279390167144,
+            "mean_contour_px": 0.028027226864436167
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994478188845941,
+            "mean_contour_px": 0.02653927813163482
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9991143257805004,
+            "mean_contour_px": 0.026402640264026403
+          },
+          {
+            "yaw": 155,
+            "iou": 0.998969615093994,
+            "mean_contour_px": 0.04113345521023766
+          }
+        ]
+      },
+      "D": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0034730380961036644,
+        "alternate_pair": false,
+        "rms_mm": 0.22379727971533606,
+        "p95_mm": 0.5374300553010135,
+        "boundary_rms_mm": 0.20454537012324261,
+        "boundary_max_mm": 0.6821484298573582,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1315672684890994,
+        "gap_p05_loss_mm": -0.017027501950048988,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6918530596467856,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995279390167144,
+            "mean_contour_px": 0.028027226864436167
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994478188845941,
+            "mean_contour_px": 0.02653927813163482
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9991143257805004,
+            "mean_contour_px": 0.026402640264026403
+          },
+          {
+            "yaw": 155,
+            "iou": 0.998969615093994,
+            "mean_contour_px": 0.04113345521023766
+          }
+        ]
+      }
+    },
+    {
+      "shape": "spine-end",
+      "weights": [
+        0,
+        1
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1103139848269565,
+        "gap_min_mm": 2.458891156091485,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007171185909555788,
+        "alternate_pair": true,
+        "rms_mm": 0.3084793434164081,
+        "p95_mm": 0.7301923570045615,
+        "boundary_rms_mm": 0.08303916708148262,
+        "boundary_max_mm": 0.4799943926353675,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.068107671627327,
+        "gap_p05_loss_mm": 0.04220631319962935,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7344844019864951,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994871976234262,
+            "mean_contour_px": 0.029411764705882353
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996321381429468,
+            "mean_contour_px": 0.01694915254237288
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987350278689172,
+            "mean_contour_px": 0.029934518241347054
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999043313960441,
+            "mean_contour_px": 0.0035398230088495575
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.06026153001903367,
+        "alternate_pair": true,
+        "rms_mm": 0.30824724344663257,
+        "p95_mm": 0.7301923570045615,
+        "boundary_rms_mm": 0.08303916708148262,
+        "boundary_max_mm": 0.4799943926353675,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.068107671627327,
+        "gap_p05_loss_mm": 0.04220631319962935,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7344844019864951,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994871976234262,
+            "mean_contour_px": 0.029411764705882353
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996321381429468,
+            "mean_contour_px": 0.01694915254237288
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987350278689172,
+            "mean_contour_px": 0.029934518241347054
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999043313960441,
+            "mean_contour_px": 0.0035398230088495575
+          }
+        ]
+      }
+    },
+    {
+      "shape": "spine-end",
+      "weights": [
+        0,
+        1
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.0863538633288767,
+        "gap_min_mm": 2.393673202075729,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.016950220636545055,
+        "alternate_pair": true,
+        "rms_mm": 0.306292879399733,
+        "p95_mm": 0.7230815826717902,
+        "boundary_rms_mm": 0.08303916708147299,
+        "boundary_max_mm": 0.4799943926353675,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.067388114535138,
+        "gap_p05_loss_mm": 0.018965748793738513,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6735653793721097,
+        "worst_facet_ID": 209,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994349252643091,
+            "mean_contour_px": 0.029693486590038315
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996684936350778,
+            "mean_contour_px": 0.01447876447876448
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987626232387339,
+            "mean_contour_px": 0.02927289896128423
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999284077892325,
+            "mean_contour_px": 0.002652519893899204
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.07594080613444021,
+        "alternate_pair": true,
+        "rms_mm": 0.3060649455487913,
+        "p95_mm": 0.7223508010028006,
+        "boundary_rms_mm": 0.08303916708147299,
+        "boundary_max_mm": 0.4799943926353675,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.067388114535138,
+        "gap_p05_loss_mm": 0.018965748793738513,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6736045994922424,
+        "worst_facet_ID": 1265,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994349252643091,
+            "mean_contour_px": 0.029693486590038315
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996684936350778,
+            "mean_contour_px": 0.01447876447876448
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9988024908190963,
+            "mean_contour_px": 0.028328611898016998
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999284077892325,
+            "mean_contour_px": 0.002652519893899204
+          }
+        ]
+      }
+    },
+    {
+      "shape": "spine-end",
+      "weights": [
+        0,
+        1
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.100668736197906,
+        "gap_min_mm": 2.417150561707752,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0036315943987972332,
+        "alternate_pair": false,
+        "rms_mm": 0.3076772190128416,
+        "p95_mm": 0.725469751071124,
+        "boundary_rms_mm": 0.08303916708148247,
+        "boundary_max_mm": 0.4799943926353675,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0681076716308304,
+        "gap_p05_loss_mm": 0.03256106456707561,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6909125821803226,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994506468190679,
+            "mean_contour_px": 0.03273495248152059
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999572745671239,
+            "mean_contour_px": 0.02025586353944563
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986576680711436,
+            "mean_contour_px": 0.03956043956043956
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999532469961195,
+            "mean_contour_px": 0.0018281535648994515
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.05566723921594985,
+        "alternate_pair": true,
+        "rms_mm": 0.30744508385775804,
+        "p95_mm": 0.725469751071124,
+        "boundary_rms_mm": 0.08303916708148247,
+        "boundary_max_mm": 0.4799943926353675,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0681076716308304,
+        "gap_p05_loss_mm": 0.03256106456707561,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6909125821803226,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994506468190679,
+            "mean_contour_px": 0.03273495248152059
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999572745671239,
+            "mean_contour_px": 0.02025586353944563
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986576680711436,
+            "mean_contour_px": 0.03956043956043956
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999532469961195,
+            "mean_contour_px": 0.0018281535648994515
+          }
+        ]
+      }
+    },
+    {
+      "shape": "chest-half",
+      "weights": [
+        0.5,
+        0
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.149661590095591,
+        "gap_min_mm": 2.4361925546150696,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007358573473652541,
+        "alternate_pair": true,
+        "rms_mm": 0.11202211737995371,
+        "p95_mm": 0.26905204318168713,
+        "boundary_rms_mm": 0.10227268506164405,
+        "boundary_max_mm": 0.34107421493155476,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1406694578544583,
+        "gap_p05_loss_mm": 0.008992132241132742,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8478833947834672,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997886356430761,
+            "mean_contour_px": 0.012170385395537525
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998061848565768,
+            "mean_contour_px": 0.008964143426294821
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9996778739681901,
+            "mean_contour_px": 0.007518796992481203
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999382437471794,
+            "mean_contour_px": 0.023008849557522124
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007358573473652541,
+        "alternate_pair": true,
+        "rms_mm": 0.11202211737995371,
+        "p95_mm": 0.26905204318168713,
+        "boundary_rms_mm": 0.10227268506164405,
+        "boundary_max_mm": 0.34107421493155476,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1406694578544583,
+        "gap_p05_loss_mm": 0.008992132241132742,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8478833947834672,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997886356430761,
+            "mean_contour_px": 0.012170385395537525
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998061848565768,
+            "mean_contour_px": 0.008964143426294821
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9996778739681901,
+            "mean_contour_px": 0.007518796992481203
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999382437471794,
+            "mean_contour_px": 0.023008849557522124
+          }
+        ]
+      }
+    },
+    {
+      "shape": "chest-half",
+      "weights": [
+        0.5,
+        0
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1371253974404363,
+        "gap_min_mm": 2.3217739312208203,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.016955123089076096,
+        "alternate_pair": true,
+        "rms_mm": 0.11188678539004061,
+        "p95_mm": 0.2687266626863445,
+        "boundary_rms_mm": 0.10227268506164117,
+        "boundary_max_mm": 0.3410742149314671,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1335607855514866,
+        "gap_p05_loss_mm": 0.0035646118889494025,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8480243079889641,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9998549147624229,
+            "mean_contour_px": 0.0076045627376425855
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998243611135506,
+            "mean_contour_px": 0.007714561234329798
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995547640249333,
+            "mean_contour_px": 0.010446343779677113
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991719308207349,
+            "mean_contour_px": 0.03102836879432624
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.016955123089076096,
+        "alternate_pair": true,
+        "rms_mm": 0.11188678539004061,
+        "p95_mm": 0.2687266626863445,
+        "boundary_rms_mm": 0.10227268506164117,
+        "boundary_max_mm": 0.3410742149314671,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1335607855514866,
+        "gap_p05_loss_mm": 0.0035646118889494025,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8480243079889641,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9998549147624229,
+            "mean_contour_px": 0.0076045627376425855
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998243611135506,
+            "mean_contour_px": 0.007714561234329798
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995547640249333,
+            "mean_contour_px": 0.010446343779677113
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991719308207349,
+            "mean_contour_px": 0.03102836879432624
+          }
+        ]
+      }
+    },
+    {
+      "shape": "chest-half",
+      "weights": [
+        0.5,
+        0
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.141533140624235,
+        "gap_min_mm": 2.247108216111912,
+        "target_pair": true,
+        "alternate_pair": false
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0034730384535919256,
+        "alternate_pair": false,
+        "rms_mm": 0.11189863985766504,
+        "p95_mm": 0.2687150276504645,
+        "boundary_rms_mm": 0.10227268506163019,
+        "boundary_max_mm": 0.3410742149286788,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1390105041756575,
+        "gap_p05_loss_mm": 0.002522636448577028,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8478798568566761,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9998764516926119,
+            "mean_contour_px": 0.007391763463569166
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997091527395575,
+            "mean_contour_px": 0.013829787234042552
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9994711393170143,
+            "mean_contour_px": 0.01599528805878244
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9993964156374779,
+            "mean_contour_px": 0.024189664366896645
+          }
+        ]
+      },
+      "D": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0034730384535919256,
+        "alternate_pair": false,
+        "rms_mm": 0.11189863985766504,
+        "p95_mm": 0.2687150276504645,
+        "boundary_rms_mm": 0.10227268506163019,
+        "boundary_max_mm": 0.3410742149286788,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1390105041756575,
+        "gap_p05_loss_mm": 0.002522636448577028,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8478798568566761,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9998764516926119,
+            "mean_contour_px": 0.007391763463569166
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997091527395575,
+            "mean_contour_px": 0.013829787234042552
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9994711393170143,
+            "mean_contour_px": 0.01599528805878244
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9993964156374779,
+            "mean_contour_px": 0.024189664366896645
+          }
+        ]
+      }
+    },
+    {
+      "shape": "spine-half",
+      "weights": [
+        0,
+        0.5
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1388745722453515,
+        "gap_min_mm": 2.4614645579441743,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007304593835328888,
+        "alternate_pair": true,
+        "rms_mm": 0.15423967170820346,
+        "p95_mm": 0.36509617850229853,
+        "boundary_rms_mm": 0.04151958354073491,
+        "boundary_max_mm": 0.23999719631764144,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0986002173370437,
+        "gap_p05_loss_mm": 0.0402743549083079,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8540013922895706,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997163321750231,
+            "mean_contour_px": 0.016227180527383367
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998262493755837,
+            "mean_contour_px": 0.007976071784646061
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995965789898338,
+            "mean_contour_px": 0.009416195856873822
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999760065262249,
+            "mean_contour_px": 0.0008849557522123894
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.03067927599346376,
+        "alternate_pair": true,
+        "rms_mm": 0.1541236217233154,
+        "p95_mm": 0.36509617850229853,
+        "boundary_rms_mm": 0.04151958354073491,
+        "boundary_max_mm": 0.23999719631764144,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.097200604145515,
+        "gap_p05_loss_mm": 0.04167396809983673,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8540013922895706,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997163321750231,
+            "mean_contour_px": 0.016227180527383367
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998262493755837,
+            "mean_contour_px": 0.007976071784646061
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995965789898338,
+            "mean_contour_px": 0.009416195856873822
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999760065262249,
+            "mean_contour_px": 0.0008849557522123894
+          }
+        ]
+      }
+    },
+    {
+      "shape": "spine-half",
+      "weights": [
+        0,
+        0.5
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1292315352928775,
+        "gap_min_mm": 2.391317518839955,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.017239728487766115,
+        "alternate_pair": true,
+        "rms_mm": 0.1531464396998685,
+        "p95_mm": 0.3615407913358469,
+        "boundary_rms_mm": 0.041519583540730085,
+        "boundary_max_mm": 0.23999719631764144,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0851592519829114,
+        "gap_p05_loss_mm": 0.0440722833099658,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8260335947846233,
+        "worst_facet_ID": 209,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999707623711717,
+            "mean_contour_px": 0.01532567049808429
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998004036282185,
+            "mean_contour_px": 0.008687258687258687
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9992275166693771,
+            "mean_contour_px": 0.01806083650190114
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999952129060054,
+            "mean_contour_px": 0.0017683465959328027
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.04695116784159836,
+        "alternate_pair": true,
+        "rms_mm": 0.15303247277439783,
+        "p95_mm": 0.36117540050136626,
+        "boundary_rms_mm": 0.041519583540730085,
+        "boundary_max_mm": 0.23999719631764144,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0865071937237776,
+        "gap_p05_loss_mm": 0.04272434156909989,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8261516252272822,
+        "worst_facet_ID": 1265,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999707623711717,
+            "mean_contour_px": 0.01532567049808429
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998004036282185,
+            "mean_contour_px": 0.008687258687258687
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9992275166693771,
+            "mean_contour_px": 0.01806083650190114
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999952129060054,
+            "mean_contour_px": 0.0017683465959328027
+          }
+        ]
+      }
+    },
+    {
+      "shape": "spine-half",
+      "weights": [
+        0,
+        0.5
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.134827380003374,
+        "gap_min_mm": 2.347512751154233,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.003578941859927909,
+        "alternate_pair": false,
+        "rms_mm": 0.15383860950642075,
+        "p95_mm": 0.3627348755355241,
+        "boundary_rms_mm": 0.041519583540734824,
+        "boundary_max_mm": 0.23999719631764144,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.100690912916651,
+        "gap_p05_loss_mm": 0.03413646708672318,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8223249546348296,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996624742414553,
+            "mean_contour_px": 0.02006335797254488
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998194049392749,
+            "mean_contour_px": 0.008528784648187633
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995819874596238,
+            "mean_contour_px": 0.012181616832779624
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999765450920605,
+            "mean_contour_px": 0.0009140767824497258
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0262270814629062,
+        "alternate_pair": true,
+        "rms_mm": 0.15372254192887844,
+        "p95_mm": 0.3627348755355241,
+        "boundary_rms_mm": 0.041519583540734824,
+        "boundary_max_mm": 0.23999719631764144,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.100668736197906,
+        "gap_p05_loss_mm": 0.034158643805467986,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8223249546348296,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996624742414553,
+            "mean_contour_px": 0.02006335797254488
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9998194049392749,
+            "mean_contour_px": 0.008528784648187633
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995819874596238,
+            "mean_contour_px": 0.012181616832779624
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9999765450920605,
+            "mean_contour_px": 0.0009140767824497258
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-35-65",
+      "weights": [
+        0.35,
+        0.65
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.133761335287831,
+        "gap_min_mm": 2.4614626993181914,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007273583049709487,
+        "alternate_pair": true,
+        "rms_mm": 0.2074558532266636,
+        "p95_mm": 0.4656746431488869,
+        "boundary_rms_mm": 0.08965826314948315,
+        "boundary_max_mm": 0.3119963552130783,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0661926820731837,
+        "gap_p05_loss_mm": 0.06756865321464736,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7918547528334257,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996302556518064,
+            "mean_contour_px": 0.02129817444219067
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994832820203673,
+            "mean_contour_px": 0.023952095808383235
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9988930618699348,
+            "mean_contour_px": 0.026217228464419477
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9995961611554542,
+            "mean_contour_px": 0.01504424778761062
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.039611201921673,
+        "alternate_pair": true,
+        "rms_mm": 0.20731004126895825,
+        "p95_mm": 0.466067560757201,
+        "boundary_rms_mm": 0.08965826314948315,
+        "boundary_max_mm": 0.3119963552130783,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0661038097003477,
+        "gap_p05_loss_mm": 0.06765752558748331,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7918547528334257,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996302556518064,
+            "mean_contour_px": 0.02129817444219067
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994832820203673,
+            "mean_contour_px": 0.023952095808383235
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989325531746659,
+            "mean_contour_px": 0.025280898876404494
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9995961611554542,
+            "mean_contour_px": 0.01504424778761062
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-35-65",
+      "weights": [
+        0.35,
+        0.65
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1195405768965143,
+        "gap_min_mm": 2.3991627130702837,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.01722115174371197,
+        "alternate_pair": true,
+        "rms_mm": 0.20612693711727273,
+        "p95_mm": 0.46254823195666367,
+        "boundary_rms_mm": 0.0896582631494811,
+        "boundary_max_mm": 0.3119963552130783,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0579324454499726,
+        "gap_p05_loss_mm": 0.061608131446541474,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7781856074003787,
+        "worst_facet_ID": 209,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996735345327916,
+            "mean_contour_px": 0.017142857142857144
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995609317029264,
+            "mean_contour_px": 0.019777871272567513
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9988839730559209,
+            "mean_contour_px": 0.026540284360189573
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9994082420053495,
+            "mean_contour_px": 0.022143489813994686
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.055780194700304264,
+        "alternate_pair": true,
+        "rms_mm": 0.2059838407718022,
+        "p95_mm": 0.46293780377539634,
+        "boundary_rms_mm": 0.0896582631494811,
+        "boundary_max_mm": 0.3119963552130783,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0579324454499726,
+        "gap_p05_loss_mm": 0.061608131446541474,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.778301396480014,
+        "worst_facet_ID": 1265,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996735345327916,
+            "mean_contour_px": 0.017142857142857144
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995609317029264,
+            "mean_contour_px": 0.019777871272567513
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9988839730559209,
+            "mean_contour_px": 0.026540284360189573
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9994082420053495,
+            "mean_contour_px": 0.022143489813994686
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-35-65",
+      "weights": [
+        0.35,
+        0.65
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.130796299742917,
+        "gap_min_mm": 2.3902313650864424,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.003600873850842845,
+        "alternate_pair": false,
+        "rms_mm": 0.20697394814790984,
+        "p95_mm": 0.4651551366075991,
+        "boundary_rms_mm": 0.08965826314948397,
+        "boundary_max_mm": 0.3119963552130783,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0657256177683365,
+        "gap_p05_loss_mm": 0.06507068197458052,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7447758643267055,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995942202854572,
+            "mean_contour_px": 0.024312896405919663
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995525526869211,
+            "mean_contour_px": 0.02127659574468085
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989952366775826,
+            "mean_contour_px": 0.02973568281938326
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9996052203799173,
+            "mean_contour_px": 0.015088957316879394
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.03510488587718896,
+        "alternate_pair": true,
+        "rms_mm": 0.20682815467038387,
+        "p95_mm": 0.46554773767643215,
+        "boundary_rms_mm": 0.08965826314948397,
+        "boundary_max_mm": 0.3119963552130783,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0657256177683365,
+        "gap_p05_loss_mm": 0.06507068197458052,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7447758643267055,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995942202854572,
+            "mean_contour_px": 0.024312896405919663
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995525526869211,
+            "mean_contour_px": 0.02127659574468085
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989952366775826,
+            "mean_contour_px": 0.02973568281938326
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9996052203799173,
+            "mean_contour_px": 0.015088957316879394
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-65-35",
+      "weights": [
+        0.65,
+        0.35
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.145867370527754,
+        "gap_min_mm": 2.4614626993181914,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007328470595666658,
+        "alternate_pair": true,
+        "rms_mm": 0.1718977172110308,
+        "p95_mm": 0.38151508573783977,
+        "boundary_rms_mm": 0.13609406931150994,
+        "boundary_max_mm": 0.44339647941075006,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0712363671344094,
+        "gap_p05_loss_mm": 0.07463100339334455,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8013050211910284,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994739610731194,
+            "mean_contour_px": 0.03048780487804878
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996574682622936,
+            "mean_contour_px": 0.01593625498007968
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989724944672779,
+            "mean_contour_px": 0.024894101450810124
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9992918348558884,
+            "mean_contour_px": 0.02654867256637168
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.021715889443100878,
+        "alternate_pair": true,
+        "rms_mm": 0.17184670500754187,
+        "p95_mm": 0.38151508573783977,
+        "boundary_rms_mm": 0.13609406931150994,
+        "boundary_max_mm": 0.44339647941075006,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0712363671344094,
+        "gap_p05_loss_mm": 0.07463100339334455,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8013050211910284,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994739610731194,
+            "mean_contour_px": 0.03048780487804878
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996574682622936,
+            "mean_contour_px": 0.01593625498007968
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989724944672779,
+            "mean_contour_px": 0.024894101450810124
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9992918348558884,
+            "mean_contour_px": 0.02654867256637168
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-65-35",
+      "weights": [
+        0.65,
+        0.35
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1339905836010034,
+        "gap_min_mm": 2.376838477203381,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.01720687168372592,
+        "alternate_pair": true,
+        "rms_mm": 0.17136539647185217,
+        "p95_mm": 0.38151487588582256,
+        "boundary_rms_mm": 0.13609406931151827,
+        "boundary_max_mm": 0.44339647941090965,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.071606810519748,
+        "gap_p05_loss_mm": 0.06238377308125532,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.801489189243951,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996208701931757,
+            "mean_contour_px": 0.019028607640774943
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995634522198454,
+            "mean_contour_px": 0.019758808479328434
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9991246916527413,
+            "mean_contour_px": 0.02091254752851711
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991064710308503,
+            "mean_contour_px": 0.03411589368612153
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.03803271155970833,
+        "alternate_pair": true,
+        "rms_mm": 0.17131550042208385,
+        "p95_mm": 0.38151487588582256,
+        "boundary_rms_mm": 0.13609406931151827,
+        "boundary_max_mm": 0.44339647941090965,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.071606810519748,
+        "gap_p05_loss_mm": 0.06238377308125532,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.801489189243951,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996208701931757,
+            "mean_contour_px": 0.019028607640774943
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995634522198454,
+            "mean_contour_px": 0.019758808479328434
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9991246916527413,
+            "mean_contour_px": 0.02091254752851711
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991064710308503,
+            "mean_contour_px": 0.03411589368612153
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-65-35",
+      "weights": [
+        0.65,
+        0.35
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.141276379314475,
+        "gap_min_mm": 2.320218548792573,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0035522320044094613,
+        "alternate_pair": false,
+        "rms_mm": 0.171651392666904,
+        "p95_mm": 0.38141949357842847,
+        "boundary_rms_mm": 0.13609406931148935,
+        "boundary_max_mm": 0.4433964794073171,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0752735020917736,
+        "gap_p05_loss_mm": 0.0660028772227015,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7922824895266076,
+        "worst_facet_ID": 1529,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999507960496257,
+            "mean_contour_px": 0.02959830866807611
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996219449818756,
+            "mean_contour_px": 0.01754358197481177
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9988878591288229,
+            "mean_contour_px": 0.033112582781456956
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999354094579008,
+            "mean_contour_px": 0.026507413302585568
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.017326921503183712,
+        "alternate_pair": true,
+        "rms_mm": 0.17160043243028877,
+        "p95_mm": 0.38141949357842847,
+        "boundary_rms_mm": 0.13609406931148935,
+        "boundary_max_mm": 0.4433964794073171,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0752735020917736,
+        "gap_p05_loss_mm": 0.0660028772227015,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7922824895266076,
+        "worst_facet_ID": 1529,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999507960496257,
+            "mean_contour_px": 0.02959830866807611
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996219449818756,
+            "mean_contour_px": 0.01754358197481177
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9988878591288229,
+            "mean_contour_px": 0.033112582781456956
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999354094579008,
+            "mean_contour_px": 0.026507413302585568
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-full",
+      "weights": [
+        1,
+        1
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.091493287973325,
+        "gap_min_mm": 2.4614589820679935,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007171183777927581,
+        "alternate_pair": true,
+        "rms_mm": 0.3616348015819547,
+        "p95_mm": 0.786317284138335,
+        "boundary_rms_mm": 0.22075849167389322,
+        "boundary_max_mm": 0.6821484298628383,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0462093687745835,
+        "gap_p05_loss_mm": 0.04528391919874156,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6819795074874192,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9989928807084564,
+            "mean_contour_px": 0.058704453441295545
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992395437262357,
+            "mean_contour_px": 0.03582089552238806
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9983302341467117,
+            "mean_contour_px": 0.04100652376514446
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9986033194441212,
+            "mean_contour_px": 0.053003533568904596
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.060261527124282566,
+        "alternate_pair": true,
+        "rms_mm": 0.3614368360391939,
+        "p95_mm": 0.7846576762203973,
+        "boundary_rms_mm": 0.22075849167389322,
+        "boundary_max_mm": 0.6821484298628383,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0462093687745835,
+        "gap_p05_loss_mm": 0.04528391919874156,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6819795074874192,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9989928807084564,
+            "mean_contour_px": 0.058704453441295545
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992395437262357,
+            "mean_contour_px": 0.03582089552238806
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9983302341467117,
+            "mean_contour_px": 0.04100652376514446
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9986033194441212,
+            "mean_contour_px": 0.053003533568904596
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-full",
+      "weights": [
+        1,
+        1
+      ],
+      "pose": "bend",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.073842424057397,
+        "gap_min_mm": 2.39367320207576,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.016950206776300547,
+        "alternate_pair": true,
+        "rms_mm": 0.35980556045689605,
+        "p95_mm": 0.7803421634443204,
+        "boundary_rms_mm": 0.2207584916738752,
+        "boundary_max_mm": 0.6821484298630275,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0367640510635607,
+        "gap_p05_loss_mm": 0.03707837299383619,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6735657794883936,
+        "worst_facet_ID": 209,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9990706651892626,
+            "mean_contour_px": 0.050046367300353105
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992461608046695,
+            "mean_contour_px": 0.03362151777137368
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9982374803632323,
+            "mean_contour_px": 0.043273753527751646
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9985384865215979,
+            "mean_contour_px": 0.05580159433126661
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.07594078910946678,
+        "alternate_pair": true,
+        "rms_mm": 0.35961154492389436,
+        "p95_mm": 0.7788009494316674,
+        "boundary_rms_mm": 0.2207584916738752,
+        "boundary_max_mm": 0.6821484298630275,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0367640510635607,
+        "gap_p05_loss_mm": 0.03707837299383619,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.673605003165706,
+        "worst_facet_ID": 1265,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9990706651892626,
+            "mean_contour_px": 0.050046367300353105
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992461608046695,
+            "mean_contour_px": 0.03362151777137368
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9982757299409917,
+            "mean_contour_px": 0.04233301975540922
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9985384865215979,
+            "mean_contour_px": 0.05580159433126661
+          }
+        ]
+      }
+    },
+    {
+      "shape": "mixed-full",
+      "weights": [
+        1,
+        1
+      ],
+      "pose": "side",
+      "pose_time": 1.0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.0858364194464327,
+        "gap_min_mm": 2.417150561707752,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.003631593354555207,
+        "alternate_pair": false,
+        "rms_mm": 0.36093551036024474,
+        "p95_mm": 0.7855613102356189,
+        "boundary_rms_mm": 0.22075849167384592,
+        "boundary_max_mm": 0.6821484298573582,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0352843719856257,
+        "gap_p05_loss_mm": 0.05055204746080713,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6192239739503327,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.998973556019485,
+            "mean_contour_px": 0.06187176303455373
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9989907632901117,
+            "mean_contour_px": 0.04883227176220807
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9978947368421053,
+            "mean_contour_px": 0.06441048034934498
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9988849190997429,
+            "mean_contour_px": 0.044789762340036565
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.05566723784667715,
+        "alternate_pair": true,
+        "rms_mm": 0.36073764718808515,
+        "p95_mm": 0.7840338424361755,
+        "boundary_rms_mm": 0.22075849167384592,
+        "boundary_max_mm": 0.6821484298573582,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0352843719856257,
+        "gap_p05_loss_mm": 0.05055204746080713,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6192239739503327,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.998973556019485,
+            "mean_contour_px": 0.06187176303455373
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9989907632901117,
+            "mean_contour_px": 0.04883227176220807
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9978947368421053,
+            "mean_contour_px": 0.06441048034934498
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9988849190997429,
+            "mean_contour_px": 0.044789762340036565
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-20-80",
+      "weights": [
+        0.2,
+        0.8
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.127285695273843,
+        "gap_min_mm": 2.458891156091485,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007235037102759634,
+        "alternate_pair": true,
+        "rms_mm": 0.24612562038510574,
+        "p95_mm": 0.562189353882424,
+        "boundary_rms_mm": 0.07801714183509927,
+        "boundary_max_mm": 0.38399551410834654,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0747033700990274,
+        "gap_p05_loss_mm": 0.052582325174815696,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7629614234386348,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994885090921918,
+            "mean_contour_px": 0.030455853493626214
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996547035846084,
+            "mean_contour_px": 0.015952143569292122
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986940003166059,
+            "mean_contour_px": 0.03089887640449438
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9997141087339781,
+            "mean_contour_px": 0.010619469026548672
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.04849993070376968,
+        "alternate_pair": true,
+        "rms_mm": 0.24593944340068713,
+        "p95_mm": 0.562189353882424,
+        "boundary_rms_mm": 0.07801714183509927,
+        "boundary_max_mm": 0.38399551410834654,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0747033700990274,
+        "gap_p05_loss_mm": 0.052582325174815696,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7629614234386348,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994885090921918,
+            "mean_contour_px": 0.030455853493626214
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996547035846084,
+            "mean_contour_px": 0.015952143569292122
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986544245686243,
+            "mean_contour_px": 0.031835205992509365
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9997141087339781,
+            "mean_contour_px": 0.010619469026548672
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-20-80",
+      "weights": [
+        0.2,
+        0.8
+      ],
+      "pose": "bend",
+      "pose_time": 0.5,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1243191389756557,
+        "gap_min_mm": 2.458891156091485,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.009119101944122576,
+        "alternate_pair": true,
+        "rms_mm": 0.24569447463659952,
+        "p95_mm": 0.5617378909271205,
+        "boundary_rms_mm": 0.07801714183508872,
+        "boundary_max_mm": 0.38399551410834654,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.077563405395595,
+        "gap_p05_loss_mm": 0.04675573358006073,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7774240891010434,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995078221128494,
+            "mean_contour_px": 0.0262381474065959
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999634636463281,
+            "mean_contour_px": 0.016553067185978577
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9990083693625799,
+            "mean_contour_px": 0.023386342376052385
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9998138322628688,
+            "mean_contour_px": 0.006980802792321117
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.05677857543213349,
+        "alternate_pair": true,
+        "rms_mm": 0.24550914131191073,
+        "p95_mm": 0.5617378909271205,
+        "boundary_rms_mm": 0.07801714183508872,
+        "boundary_max_mm": 0.38399551410834654,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.077563405395595,
+        "gap_p05_loss_mm": 0.04675573358006073,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7774240891010434,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995078221128494,
+            "mean_contour_px": 0.0262381474065959
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999634636463281,
+            "mean_contour_px": 0.016553067185978577
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9990083693625799,
+            "mean_contour_px": 0.023386342376052385
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9998138322628688,
+            "mean_contour_px": 0.006980802792321117
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-20-80",
+      "weights": [
+        0.2,
+        0.8
+      ],
+      "pose": "side",
+      "pose_time": 0.5,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1243191389756557,
+        "gap_min_mm": 2.458891156091485,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0014426980366692987,
+        "alternate_pair": false,
+        "rms_mm": 0.2459701111476755,
+        "p95_mm": 0.5618504225660195,
+        "boundary_rms_mm": 0.07801714183508916,
+        "boundary_max_mm": 0.38399551410834654,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0774628371036394,
+        "gap_p05_loss_mm": 0.04685630187201617,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7428339086964216,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995588339097904,
+            "mean_contour_px": 0.02566735112936345
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995615381242601,
+            "mean_contour_px": 0.020366598778004074
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987396402245732,
+            "mean_contour_px": 0.034927179700403085
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9996474321306852,
+            "mean_contour_px": 0.013808267579678192
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.04628514067007927,
+        "alternate_pair": true,
+        "rms_mm": 0.24578393101145235,
+        "p95_mm": 0.5618504225660195,
+        "boundary_rms_mm": 0.07801714183508916,
+        "boundary_max_mm": 0.38399551410834654,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0774628371036394,
+        "gap_p05_loss_mm": 0.04685630187201617,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7428339086964216,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995588339097904,
+            "mean_contour_px": 0.02566735112936345
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995615381242601,
+            "mean_contour_px": 0.020366598778004074
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987396402245732,
+            "mean_contour_px": 0.034927179700403085
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9996474321306852,
+            "mean_contour_px": 0.013808267579678192
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-80-20",
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1352131137709107,
+        "gap_min_mm": 2.458891156091485,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007345600681674114,
+        "alternate_pair": true,
+        "rms_mm": 0.18330196206989238,
+        "p95_mm": 0.42474156820572073,
+        "boundary_rms_mm": 0.16447692093935948,
+        "boundary_max_mm": 0.5457187438902162,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.107303245659455,
+        "gap_p05_loss_mm": 0.027909868111455557,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7544862655295806,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995800524934383,
+            "mean_contour_px": 0.02230835061387051
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994877595885002,
+            "mean_contour_px": 0.024414306880156344
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987766377269139,
+            "mean_contour_px": 0.028571215455844207
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990825040581551,
+            "mean_contour_px": 0.034513274336283185
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.012731542458880085,
+        "alternate_pair": true,
+        "rms_mm": 0.18328634275979555,
+        "p95_mm": 0.42474156820572073,
+        "boundary_rms_mm": 0.16447692093935948,
+        "boundary_max_mm": 0.5457187438902162,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.107326897764284,
+        "gap_p05_loss_mm": 0.027886216006626618,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7544862655295806,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995800524934383,
+            "mean_contour_px": 0.02230835061387051
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994877595885002,
+            "mean_contour_px": 0.024414306880156344
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9987766377269139,
+            "mean_contour_px": 0.028571215455844207
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990825040581551,
+            "mean_contour_px": 0.034513274336283185
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-80-20",
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "pose": "bend",
+      "pose_time": 0.5,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.141547968285354,
+        "gap_min_mm": 2.458891156091485,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.00903960360938072,
+        "alternate_pair": true,
+        "rms_mm": 0.183227860199189,
+        "p95_mm": 0.42474156820578046,
+        "boundary_rms_mm": 0.16447692093935404,
+        "boundary_max_mm": 0.5457187438903561,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1005556458500716,
+        "gap_p05_loss_mm": 0.040992322435283016,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7545967353977007,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996165644171779,
+            "mean_contour_px": 0.021359223300970873
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999681129227695,
+            "mean_contour_px": 0.014084274486493627
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9990901538826694,
+            "mean_contour_px": 0.0215962441314554
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990124477515961,
+            "mean_contour_px": 0.03842794759825328
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.021015127531882172,
+        "alternate_pair": true,
+        "rms_mm": 0.1832123326153048,
+        "p95_mm": 0.42474156820578046,
+        "boundary_rms_mm": 0.16447692093935404,
+        "boundary_max_mm": 0.5457187438903561,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.101060666509498,
+        "gap_p05_loss_mm": 0.04048730177585612,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7545967353977007,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996165644171779,
+            "mean_contour_px": 0.021359223300970873
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999681129227695,
+            "mean_contour_px": 0.014084274486493627
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9990901538826694,
+            "mean_contour_px": 0.0215962441314554
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990124477515961,
+            "mean_contour_px": 0.03842794759825328
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-80-20",
+      "weights": [
+        0.8,
+        0.2
+      ],
+      "pose": "side",
+      "pose_time": 0.5,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1372828733747773,
+        "gap_min_mm": 2.4036341720382657,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0013911967947137782,
+        "alternate_pair": false,
+        "rms_mm": 0.18325091331160057,
+        "p95_mm": 0.424741568205353,
+        "boundary_rms_mm": 0.1644769209393403,
+        "boundary_max_mm": 0.5457187438880439,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.1096094368315557,
+        "gap_p05_loss_mm": 0.027673436543221904,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7544673208215471,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999509881146178,
+            "mean_contour_px": 0.029275552863663894
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994577594620974,
+            "mean_contour_px": 0.025901221575667533
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9994668494611372,
+            "mean_contour_px": 0.015069967707212056
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990947285346208,
+            "mean_contour_px": 0.03469750889679715
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.010590673241779314,
+        "alternate_pair": true,
+        "rms_mm": 0.18323529926299492,
+        "p95_mm": 0.424741568205353,
+        "boundary_rms_mm": 0.1644769209393403,
+        "boundary_max_mm": 0.5457187438880439,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.1096094368315557,
+        "gap_p05_loss_mm": 0.027673436543221904,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7544673208215471,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999509881146178,
+            "mean_contour_px": 0.029275552863663894
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994577594620974,
+            "mean_contour_px": 0.025901221575667533
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9994668494611372,
+            "mean_contour_px": 0.015069967707212056
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990947285346208,
+            "mean_contour_px": 0.03469750889679715
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-80-80",
+      "weights": [
+        0.8,
+        0.8
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.122071182341959,
+        "gap_min_mm": 2.4588889188539444,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007235035883468299,
+        "alternate_pair": true,
+        "rms_mm": 0.28930784126556214,
+        "p95_mm": 0.6290538273106856,
+        "boundary_rms_mm": 0.1766067933391185,
+        "boundary_max_mm": 0.5457187438902162,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0568656800034555,
+        "gap_p05_loss_mm": 0.0652055023385033,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7306209982307482,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9992324064059175,
+            "mean_contour_px": 0.042592409729765315
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992769957045039,
+            "mean_contour_px": 0.03437943142683503
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9981099324975892,
+            "mean_contour_px": 0.04522123770708433
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990154250082048,
+            "mean_contour_px": 0.03716814159292035
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0484999295785542,
+        "alternate_pair": true,
+        "rms_mm": 0.2891494688313535,
+        "p95_mm": 0.6277261409763348,
+        "boundary_rms_mm": 0.1766067933391185,
+        "boundary_max_mm": 0.5457187438902162,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0568656800034555,
+        "gap_p05_loss_mm": 0.0652055023385033,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7306209982307482,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9992324064059175,
+            "mean_contour_px": 0.042592409729765315
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992769957045039,
+            "mean_contour_px": 0.03437943142683503
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9980713596914176,
+            "mean_contour_px": 0.04615363884213601
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990154250082048,
+            "mean_contour_px": 0.03716814159292035
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-80-80",
+      "weights": [
+        0.8,
+        0.8
+      ],
+      "pose": "bend",
+      "pose_time": 0.5,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.119926474426927,
+        "gap_min_mm": 2.4588889188539444,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.00911909863486926,
+        "alternate_pair": true,
+        "rms_mm": 0.28893997587499637,
+        "p95_mm": 0.6281220582930143,
+        "boundary_rms_mm": 0.17660679333911244,
+        "boundary_max_mm": 0.5457187438903561,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0568656800033245,
+        "gap_p05_loss_mm": 0.06306079442360218,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.74762672514474,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9992701237314056,
+            "mean_contour_px": 0.040776699029126215
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994283052426527,
+            "mean_contour_px": 0.025740420995027692
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9984516528605714,
+            "mean_contour_px": 0.037383177570093455
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9989471033898693,
+            "mean_contour_px": 0.04104803493449782
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.05677857102455164,
+        "alternate_pair": true,
+        "rms_mm": 0.2887823969022096,
+        "p95_mm": 0.6267957391430921,
+        "boundary_rms_mm": 0.17660679333911244,
+        "boundary_max_mm": 0.5457187438903561,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0568656800033245,
+        "gap_p05_loss_mm": 0.06306079442360218,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.74762672514474,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9992701237314056,
+            "mean_contour_px": 0.040776699029126215
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994283052426527,
+            "mean_contour_px": 0.025740420995027692
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9984516528605714,
+            "mean_contour_px": 0.037383177570093455
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9989471033898693,
+            "mean_contour_px": 0.04104803493449782
+          }
+        ]
+      }
+    },
+    {
+      "shape": "new-80-80",
+      "weights": [
+        0.8,
+        0.8
+      ],
+      "pose": "side",
+      "pose_time": 0.5,
+      "fresh_held": false,
+      "historical_regression": true,
+      "prior_held_shape": true,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.118792083079476,
+        "gap_min_mm": 2.4588889188539444,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0014426977967332277,
+        "alternate_pair": false,
+        "rms_mm": 0.2891675176463148,
+        "p95_mm": 0.6289272677766139,
+        "boundary_rms_mm": 0.17660679333910076,
+        "boundary_max_mm": 0.5457187438880439,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0568656800012297,
+        "gap_p05_loss_mm": 0.06192640307824647,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7061602756010075,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9992670029145361,
+            "mean_contour_px": 0.043656655784202206
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992869952250286,
+            "mean_contour_px": 0.0340271759316578
+          },
+          {
+            "yaw": 90,
+            "iou": 0.998472713726951,
+            "mean_contour_px": 0.043897216274089934
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990055044174107,
+            "mean_contour_px": 0.03825622775800712
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.04628513994714467,
+        "alternate_pair": true,
+        "rms_mm": 0.2890091658179191,
+        "p95_mm": 0.6276008964179118,
+        "boundary_rms_mm": 0.17660679333910076,
+        "boundary_max_mm": 0.5457187438880439,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0568656800012297,
+        "gap_p05_loss_mm": 0.06192640307824647,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7061602756010075,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9992670029145361,
+            "mean_contour_px": 0.043656655784202206
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9992869952250286,
+            "mean_contour_px": 0.0340271759316578
+          },
+          {
+            "yaw": 90,
+            "iou": 0.998472713726951,
+            "mean_contour_px": 0.043897216274089934
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990055044174107,
+            "mean_contour_px": 0.03825622775800712
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-15-45",
+      "weights": [
+        0.15,
+        0.45
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1399076245523325,
+        "gap_min_mm": 2.458892647583692,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007313325940003779,
+        "alternate_pair": true,
+        "rms_mm": 0.13933898633346942,
+        "p95_mm": 0.3188976367966408,
+        "boundary_rms_mm": 0.048349897598218054,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.095127271457492,
+        "gap_p05_loss_mm": 0.0447803530948406,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8601898712859981,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997170245127516,
+            "mean_contour_px": 0.016227180527383367
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997834138311927,
+            "mean_contour_px": 0.009970089730807577
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9993167751788441,
+            "mean_contour_px": 0.016022620169651274
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9998087862708542,
+            "mean_contour_px": 0.007079646017699115
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.02769443316105935,
+        "alternate_pair": true,
+        "rms_mm": 0.13923493362577807,
+        "p95_mm": 0.3188976367966408,
+        "boundary_rms_mm": 0.048349897598218054,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.095127271457492,
+        "gap_p05_loss_mm": 0.0447803530948406,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8601898712859981,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997170245127516,
+            "mean_contour_px": 0.016227180527383367
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997834138311927,
+            "mean_contour_px": 0.009970089730807577
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9993167751788441,
+            "mean_contour_px": 0.016022620169651274
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9998087862708542,
+            "mean_contour_px": 0.007079646017699115
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-15-45",
+      "weights": [
+        0.15,
+        0.45
+      ],
+      "pose": "bend75",
+      "pose_time": 0.75,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1383614981712813,
+        "gap_min_mm": 2.458892647583692,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.013217996710807256,
+        "alternate_pair": true,
+        "rms_mm": 0.13880051570397453,
+        "p95_mm": 0.31822903426371585,
+        "boundary_rms_mm": 0.04834989759822799,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0852302628350277,
+        "gap_p05_loss_mm": 0.05313123533625362,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8659002504839183,
+        "worst_facet_ID": 2128,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997503032032532,
+            "mean_contour_px": 0.01338432122370937
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997824194952132,
+            "mean_contour_px": 0.009699321047526674
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995155625529853,
+            "mean_contour_px": 0.011363636363636364
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999859287054409,
+            "mean_contour_px": 0.0052585451358457495
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.040061114920035834,
+        "alternate_pair": true,
+        "rms_mm": 0.13869752951418196,
+        "p95_mm": 0.31822903426371585,
+        "boundary_rms_mm": 0.04834989759822799,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0852682449581663,
+        "gap_p05_loss_mm": 0.05309325321311512,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8660934636837909,
+        "worst_facet_ID": 2824,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997503032032532,
+            "mean_contour_px": 0.01338432122370937
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997824194952132,
+            "mean_contour_px": 0.009699321047526674
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9995155625529853,
+            "mean_contour_px": 0.011363636363636364
+          },
+          {
+            "yaw": 155,
+            "iou": 0.999859287054409,
+            "mean_contour_px": 0.0052585451358457495
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-15-45",
+      "weights": [
+        0.15,
+        0.45
+      ],
+      "pose": "side25",
+      "pose_time": 0.25,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.148767366710468,
+        "gap_min_mm": 2.458892647583692,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.00034143768789363094,
+        "alternate_pair": false,
+        "rms_mm": 0.13931737359964494,
+        "p95_mm": 0.31883945616630166,
+        "boundary_rms_mm": 0.048349897598238566,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.09810819227594,
+        "gap_p05_loss_mm": 0.05065917443452823,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8562427665055975,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997170695478418,
+            "mean_contour_px": 0.016243654822335026
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997164172592818,
+            "mean_contour_px": 0.013078470824949699
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9993229788928714,
+            "mean_contour_px": 0.0187018701870187
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9997626225461106,
+            "mean_contour_px": 0.008857395925597875
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.02661443878304226,
+        "alternate_pair": true,
+        "rms_mm": 0.13921332076565485,
+        "p95_mm": 0.31883945616630166,
+        "boundary_rms_mm": 0.048349897598238566,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0971324161067226,
+        "gap_p05_loss_mm": 0.05163495060374551,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8562427665055975,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9997170695478418,
+            "mean_contour_px": 0.016243654822335026
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9997164172592818,
+            "mean_contour_px": 0.013078470824949699
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9993627782866701,
+            "mean_contour_px": 0.0176017601760176
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9997626225461106,
+            "mean_contour_px": 0.008857395925597875
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-15-45",
+      "weights": [
+        0.15,
+        0.45
+      ],
+      "pose": "side75",
+      "pose_time": 0.75,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.139786590885187,
+        "gap_min_mm": 2.402378710806868,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.002493226304778773,
+        "alternate_pair": false,
+        "rms_mm": 0.13914489987135228,
+        "p95_mm": 0.3183751272449621,
+        "boundary_rms_mm": 0.04834989759821684,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.097522771261337,
+        "gap_p05_loss_mm": 0.04226381962384998,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8391455901342145,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999734381640459,
+            "mean_contour_px": 0.015608740894901144
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996886744201561,
+            "mean_contour_px": 0.014659685863874346
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9994269778813463,
+            "mean_contour_px": 0.01646542261251372
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9997887621461766,
+            "mean_contour_px": 0.008122743682310469
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.024397620295417255,
+        "alternate_pair": true,
+        "rms_mm": 0.13904084593494043,
+        "p95_mm": 0.3183751272449621,
+        "boundary_rms_mm": 0.04834989759821684,
+        "boundary_max_mm": 0.21599747668588393,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0975972635709295,
+        "gap_p05_loss_mm": 0.042189327314257494,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.8391455901342145,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.999734381640459,
+            "mean_contour_px": 0.015608740894901144
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996886744201561,
+            "mean_contour_px": 0.014659685863874346
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9994269778813463,
+            "mean_contour_px": 0.01646542261251372
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9997887621461766,
+            "mean_contour_px": 0.008122743682310469
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-55-90",
+      "weights": [
+        0.55,
+        0.9
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.111739020480288,
+        "gap_min_mm": 2.46146102655531,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.000720494401605265,
+        "alternate_pair": true,
+        "rms_mm": 0.29163078575619766,
+        "p95_mm": 0.6460271718021949,
+        "boundary_rms_mm": 0.1350614570122525,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.056820466559608,
+        "gap_p05_loss_mm": 0.05491855392068031,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7233189014733709,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993168681029952,
+            "mean_contour_px": 0.03955375253549696
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999444064317482,
+            "mean_contour_px": 0.025896414342629483
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986410933374748,
+            "mean_contour_px": 0.03271028037383177
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9992923359988677,
+            "mean_contour_px": 0.02654867256637168
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.05439534333692109,
+        "alternate_pair": true,
+        "rms_mm": 0.2914319294149851,
+        "p95_mm": 0.6465712122428168,
+        "boundary_rms_mm": 0.1350614570122525,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.056820466559608,
+        "gap_p05_loss_mm": 0.05491855392068031,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7233189014733709,
+        "worst_facet_ID": 100,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993168681029952,
+            "mean_contour_px": 0.03955375253549696
+          },
+          {
+            "yaw": 45,
+            "iou": 0.999444064317482,
+            "mean_contour_px": 0.025896414342629483
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986410933374748,
+            "mean_contour_px": 0.03271028037383177
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9992923359988677,
+            "mean_contour_px": 0.02654867256637168
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-55-90",
+      "weights": [
+        0.55,
+        0.9
+      ],
+      "pose": "bend75",
+      "pose_time": 0.75,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.104752562575655,
+        "gap_min_mm": 2.46146102655531,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.013138265134188032,
+        "alternate_pair": true,
+        "rms_mm": 0.29060869844603016,
+        "p95_mm": 0.6435822655337669,
+        "boundary_rms_mm": 0.1350614570122379,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.056230338876375,
+        "gap_p05_loss_mm": 0.04852222369927965,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.747195879284091,
+        "worst_facet_ID": 209,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993996963169604,
+            "mean_contour_px": 0.031517741158612236
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994201404548676,
+            "mean_contour_px": 0.026137463697967087
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9984776923377181,
+            "mean_contour_px": 0.036619718309859155
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9993984266543267,
+            "mean_contour_px": 0.02280701754385965
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.06652935769190549,
+        "alternate_pair": true,
+        "rms_mm": 0.2904119513991428,
+        "p95_mm": 0.643712200554135,
+        "boundary_rms_mm": 0.1350614570122379,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.056230338876375,
+        "gap_p05_loss_mm": 0.04852222369927965,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7478238391230608,
+        "worst_facet_ID": 1265,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993996963169604,
+            "mean_contour_px": 0.031517741158612236
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994201404548676,
+            "mean_contour_px": 0.026137463697967087
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9984776923377181,
+            "mean_contour_px": 0.036619718309859155
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9993984266543267,
+            "mean_contour_px": 0.02280701754385965
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-55-90",
+      "weights": [
+        0.55,
+        0.9
+      ],
+      "pose": "side25",
+      "pose_time": 0.25,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.110547926737445,
+        "gap_min_mm": 2.46146102655531,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.00036217990646036924,
+        "alternate_pair": false,
+        "rms_mm": 0.2915893638732249,
+        "p95_mm": 0.645981935823896,
+        "boundary_rms_mm": 0.1350614570122486,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.057610244398571,
+        "gap_p05_loss_mm": 0.05293768233887407,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7153259025628593,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993169398907104,
+            "mean_contour_px": 0.03959390862944162
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9993322563274099,
+            "mean_contour_px": 0.03118712273641851
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9981537751451979,
+            "mean_contour_px": 0.05274577754648247
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9994846930410137,
+            "mean_contour_px": 0.01950354609929078
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.05330187735137315,
+        "alternate_pair": true,
+        "rms_mm": 0.2913905098939526,
+        "p95_mm": 0.6465259487326523,
+        "boundary_rms_mm": 0.1350614570122486,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.057610244398571,
+        "gap_p05_loss_mm": 0.05293768233887407,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7153259025628593,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993169398907104,
+            "mean_contour_px": 0.03959390862944162
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9993322563274099,
+            "mean_contour_px": 0.03118712273641851
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9981537751451979,
+            "mean_contour_px": 0.05274577754648247
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9994846930410137,
+            "mean_contour_px": 0.01950354609929078
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-55-90",
+      "weights": [
+        0.55,
+        0.9
+      ],
+      "pose": "side75",
+      "pose_time": 0.75,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.109436821780737,
+        "gap_min_mm": 2.46146102655531,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.0025360797351083875,
+        "alternate_pair": false,
+        "rms_mm": 0.2912588171016872,
+        "p95_mm": 0.6456210204382933,
+        "boundary_rms_mm": 0.13506145701223787,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0553635638225853,
+        "gap_p05_loss_mm": 0.054073257958151766,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6840777498133379,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993160654472757,
+            "mean_contour_px": 0.04012480448383733
+          },
+          {
+            "yaw": 45,
+            "iou": 0.99914398595259,
+            "mean_contour_px": 0.0407098121085595
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986713415759365,
+            "mean_contour_px": 0.0391304347826087
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991434590365071,
+            "mean_contour_px": 0.03333333333333333
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.051013921301944265,
+        "alternate_pair": true,
+        "rms_mm": 0.29105998182257103,
+        "p95_mm": 0.6459181483931045,
+        "boundary_rms_mm": 0.13506145701223787,
+        "boundary_max_mm": 0.431994953371857,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0553635638225853,
+        "gap_p05_loss_mm": 0.054073257958151766,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.6840777498133379,
+        "worst_facet_ID": 1156,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9993160654472757,
+            "mean_contour_px": 0.04012480448383733
+          },
+          {
+            "yaw": 45,
+            "iou": 0.99914398595259,
+            "mean_contour_px": 0.0407098121085595
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9986713415759365,
+            "mean_contour_px": 0.0391304347826087
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991434590365071,
+            "mean_contour_px": 0.03333333333333333
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-90-25",
+      "weights": [
+        0.9,
+        0.25
+      ],
+      "pose": "rest",
+      "pose_time": 0,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.132041564714677,
+        "gap_min_mm": 2.4614621417305136,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.0007340617191857746,
+        "alternate_pair": true,
+        "rms_mm": 0.2081503633502795,
+        "p95_mm": 0.4764695990533162,
+        "boundary_rms_mm": 0.18525766860189954,
+        "boundary_max_mm": 0.6139335868765273,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.092710225017298,
+        "gap_p05_loss_mm": 0.03933133969737882,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7232062469910245,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994761472375497,
+            "mean_contour_px": 0.029380969196278257
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994891443167305,
+            "mean_contour_px": 0.02390438247011952
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989796719252806,
+            "mean_contour_px": 0.02388737367887142
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991085671389697,
+            "mean_contour_px": 0.03356890459363958
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.015728053190059654,
+        "alternate_pair": true,
+        "rms_mm": 0.2081288714676243,
+        "p95_mm": 0.4764695990533162,
+        "boundary_rms_mm": 0.18525766860189954,
+        "boundary_max_mm": 0.6139335868765273,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.092710225017298,
+        "gap_p05_loss_mm": 0.03933133969737882,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7232062469910245,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994761472375497,
+            "mean_contour_px": 0.029380969196278257
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9994891443167305,
+            "mean_contour_px": 0.02390438247011952
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989796719252806,
+            "mean_contour_px": 0.02388737367887142
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9991085671389697,
+            "mean_contour_px": 0.03356890459363958
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-90-25",
+      "weights": [
+        0.9,
+        0.25
+      ],
+      "pose": "bend75",
+      "pose_time": 0.75,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1268720326208745,
+        "gap_min_mm": 2.4523351432501164,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.013144621199842277,
+        "alternate_pair": true,
+        "rms_mm": 0.20794769690384526,
+        "p95_mm": 0.47610264662384694,
+        "boundary_rms_mm": 0.1852576686018928,
+        "boundary_max_mm": 0.6139335868765042,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0775689851282997,
+        "gap_p05_loss_mm": 0.04930304749257465,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7233952144008698,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996832993173341,
+            "mean_contour_px": 0.016267041749998167
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995512916390675,
+            "mean_contour_px": 0.020309477756286266
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9991337900622096,
+            "mean_contour_px": 0.02071563088512241
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9988962979995402,
+            "mean_contour_px": 0.04248777073602748
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.02807768954932044,
+        "alternate_pair": true,
+        "rms_mm": 0.2079264868243671,
+        "p95_mm": 0.47610264662384694,
+        "boundary_rms_mm": 0.1852576686018928,
+        "boundary_max_mm": 0.6139335868765042,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0775689851282997,
+        "gap_p05_loss_mm": 0.04930304749257465,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7233952144008698,
+        "worst_facet_ID": 900,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9996832993173341,
+            "mean_contour_px": 0.016267041749998167
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995512916390675,
+            "mean_contour_px": 0.020309477756286266
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9991337900622096,
+            "mean_contour_px": 0.02071563088512241
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9988962979995402,
+            "mean_contour_px": 0.04248777073602748
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-90-25",
+      "weights": [
+        0.9,
+        0.25
+      ],
+      "pose": "side25",
+      "pose_time": 0.25,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.1320415647153212,
+        "gap_min_mm": 2.461386988516096,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.000330300925213578,
+        "alternate_pair": false,
+        "rms_mm": 0.2081355821483197,
+        "p95_mm": 0.4763608065612029,
+        "boundary_rms_mm": 0.18525766860190224,
+        "boundary_max_mm": 0.6139335868752102,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.09591115495383,
+        "gap_p05_loss_mm": 0.03613040976149133,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7231926695739372,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995284172284906,
+            "mean_contour_px": 0.027411167512690356
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995068610634649,
+            "mean_contour_px": 0.023092369477911646
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9989896634802207,
+            "mean_contour_px": 0.02826086956521739
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9988593244407198,
+            "mean_contour_px": 0.043785748378363576
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.014659229577716815,
+        "alternate_pair": true,
+        "rms_mm": 0.20811409204885187,
+        "p95_mm": 0.4763608065612029,
+        "boundary_rms_mm": 0.18525766860190224,
+        "boundary_max_mm": 0.6139335868752102,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.095337594262547,
+        "gap_p05_loss_mm": 0.03670397045277447,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7231926695739372,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9995284172284906,
+            "mean_contour_px": 0.027411167512690356
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9995068610634649,
+            "mean_contour_px": 0.023092369477911646
+          },
+          {
+            "yaw": 90,
+            "iou": 0.999028484824933,
+            "mean_contour_px": 0.02717391304347826
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9988593244407198,
+            "mean_contour_px": 0.043785748378363576
+          }
+        ]
+      }
+    },
+    {
+      "shape": "D-90-25",
+      "weights": [
+        0.9,
+        0.25
+      ],
+      "pose": "side75",
+      "pose_time": 0.75,
+      "fresh_held": true,
+      "historical_regression": false,
+      "prior_held_shape": false,
+      "source": {
+        "cross": 0,
+        "self": 10,
+        "gap_p05_mm": 3.131573886222171,
+        "gap_min_mm": 2.358634114572138,
+        "target_pair": false,
+        "alternate_pair": true
+      },
+      "C": {
+        "target_pair": true,
+        "target_dynamic_gap_mm": -0.002464194636360162,
+        "alternate_pair": false,
+        "rms_mm": 0.20801756579521494,
+        "p95_mm": 0.47569945637425304,
+        "boundary_rms_mm": 0.18525766860189116,
+        "boundary_max_mm": 0.6139335868728429,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 1,
+        "gap_p05_mm": 3.0887628001490186,
+        "gap_p05_loss_mm": 0.042811086073152316,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7231664267676376,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994755794846695,
+            "mean_contour_px": 0.03229166666666667
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996284802657459,
+            "mean_contour_px": 0.01768990634755463
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9990332775608849,
+            "mean_contour_px": 0.02888254538456604
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990790412819746,
+            "mean_contour_px": 0.035633543082036374
+          }
+        ]
+      },
+      "D": {
+        "target_pair": false,
+        "target_dynamic_gap_mm": 0.012487364150302938,
+        "alternate_pair": true,
+        "rms_mm": 0.20799608990963905,
+        "p95_mm": 0.47569945637425304,
+        "boundary_rms_mm": 0.18525766860189116,
+        "boundary_max_mm": 0.6139335868728429,
+        "cross": 0,
+        "self": 10,
+        "new_cross_pairs": 0,
+        "new_self_pairs": 0,
+        "gap_p05_mm": 3.0890375044466967,
+        "gap_p05_loss_mm": 0.04253638177547422,
+        "opposite_facets": 0,
+        "new_near_zero_facets": 0,
+        "min_facet_area_ratio": 0.7231664267676376,
+        "worst_facet_ID": 1957,
+        "views": [
+          {
+            "yaw": 0,
+            "iou": 0.9994755794846695,
+            "mean_contour_px": 0.03229166666666667
+          },
+          {
+            "yaw": 45,
+            "iou": 0.9996284802657459,
+            "mean_contour_px": 0.01768990634755463
+          },
+          {
+            "yaw": 90,
+            "iou": 0.9990332775608849,
+            "mean_contour_px": 0.02888254538456604
+          },
+          {
+            "yaw": 155,
+            "iou": 0.9990790412819746,
+            "mean_contour_px": 0.035633543082036374
+          }
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "historical_regression": {
+      "C": {
+        "mean_rms_mm": 0.2049675813455793,
+        "max_rms_mm": 0.3616348015819547,
+        "max_p95_mm": 0.786317284138335,
+        "max_boundary_rms_mm": 0.22075849167389322,
+        "max_boundary_max_mm": 0.6821484298630275,
+        "max_gap_p05_loss_mm": 0.07463100339334455,
+        "mean_iou": 0.999392274088472,
+        "min_iou": 0.9978947368421053,
+        "mean_contour_px": 0.023156392120001118,
+        "max_new_cross": 0,
+        "max_cross": 0,
+        "max_new_self": 1,
+        "max_self": 10,
+        "min_area_ratio": 0.6192239739503327,
+        "max_opposite": 0,
+        "max_new_near_zero": 0,
+        "gates_without_stock": {
+          "G1_readback": true,
+          "G2_physical": false,
+          "G3_geometry": true,
+          "G4_boundary_gap": true,
+          "G5_view": true,
+          "G6_facets": true,
+          "G7_morph_pose_pending_stock": true
+        }
+      },
+      "D": {
+        "mean_rms_mm": 0.20486778066056394,
+        "max_rms_mm": 0.3614368360391939,
+        "max_p95_mm": 0.7846576762203973,
+        "max_boundary_rms_mm": 0.22075849167389322,
+        "max_boundary_max_mm": 0.6821484298630275,
+        "max_gap_p05_loss_mm": 0.07463100339334455,
+        "mean_iou": 0.9993925730271742,
+        "min_iou": 0.9978947368421053,
+        "mean_contour_px": 0.0231491753040878,
+        "max_new_cross": 0,
+        "max_cross": 0,
+        "max_new_self": 0,
+        "max_self": 10,
+        "min_area_ratio": 0.6192239739503327,
+        "max_opposite": 0,
+        "max_new_near_zero": 0,
+        "gates_without_stock": {
+          "G1_readback": true,
+          "G2_physical": true,
+          "G3_geometry": true,
+          "G4_boundary_gap": true,
+          "G5_view": true,
+          "G6_facets": true,
+          "G7_morph_pose_pending_stock": true
+        }
+      }
+    },
+    "fresh_held": {
+      "C": {
+        "mean_rms_mm": 0.21282838740693674,
+        "max_rms_mm": 0.29163078575619766,
+        "max_p95_mm": 0.6460271718021949,
+        "max_boundary_rms_mm": 0.18525766860190224,
+        "max_boundary_max_mm": 0.6139335868765273,
+        "max_gap_p05_loss_mm": 0.05491855392068031,
+        "mean_iou": 0.9993554821836236,
+        "min_iou": 0.9981537751451979,
+        "mean_contour_px": 0.024717344015827303,
+        "max_new_cross": 0,
+        "max_cross": 0,
+        "max_new_self": 1,
+        "max_self": 10,
+        "min_area_ratio": 0.6840777498133379,
+        "max_opposite": 0,
+        "max_new_near_zero": 0,
+        "gates_without_stock": {
+          "G1_readback": true,
+          "G2_physical": false,
+          "G3_geometry": true,
+          "G4_boundary_gap": true,
+          "G5_view": true,
+          "G6_facets": true,
+          "G7_morph_pose_pending_stock": true
+        }
+      },
+      "D": {
+        "mean_rms_mm": 0.21272054521847408,
+        "max_rms_mm": 0.2914319294149851,
+        "max_p95_mm": 0.6465712122428168,
+        "max_boundary_rms_mm": 0.18525766860190224,
+        "max_boundary_max_mm": 0.6139335868765273,
+        "max_gap_p05_loss_mm": 0.05491855392068031,
+        "mean_iou": 0.9993571201156759,
+        "min_iou": 0.9981537751451979,
+        "mean_contour_px": 0.024671780129728548,
+        "max_new_cross": 0,
+        "max_cross": 0,
+        "max_new_self": 0,
+        "max_self": 10,
+        "min_area_ratio": 0.6840777498133379,
+        "max_opposite": 0,
+        "max_new_near_zero": 0,
+        "gates_without_stock": {
+          "G1_readback": true,
+          "G2_physical": true,
+          "G3_geometry": true,
+          "G4_boundary_gap": true,
+          "G5_view": true,
+          "G6_facets": true,
+          "G7_morph_pose_pending_stock": true
+        }
+      }
+    }
+  },
+  "eval_elapsed_s": 190.7063554970082,
+  "stock_pending": true
+}

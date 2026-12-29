@@ -1,0 +1,50 @@
+(0, 0) rest sep 0.000736 0.000736 area 1.0 extra 0
+(0, 0) bend sep 0.016955 0.016955 area 1.0 extra 0
+(0, 0) side sep -0.003473 -0.003473 area 1.0 extra 0
+(1, 0) rest sep 0.000736 0.000736 area 1.0 extra 0
+(1, 0) bend sep 0.016955 0.016955 area 1.0 extra 0
+(1, 0) side sep -0.003473 -0.003473 area 1.0 extra 0
+(0, 1) rest sep 0.060261 0.060261 area 0.80529 extra 0
+(0, 1) bend sep 0.075912 0.07594 area 0.6728 extra 0
+(0, 1) side sep 0.055656 0.055667 area 0.80357 extra 1
+(0.5, 0) rest sep 0.000736 0.000736 area 1.0 extra 0
+(0.5, 0) bend sep 0.016955 0.016955 area 1.0 extra 0
+(0.5, 0) side sep -0.003473 -0.003473 area 1.0 extra 0
+(0, 0.5) rest sep 0.030679 0.030679 area 0.90006 extra 0
+(0, 0.5) bend sep 0.046943 0.046951 area 0.82787 extra 0
+(0, 0.5) side sep 0.02622 0.026227 area 0.89918 extra 1
+(0.35, 0.65) rest sep 0.039611 0.039611 area 0.87108 extra 0
+(0.35, 0.65) bend sep 0.055767 0.05578 area 0.77956 extra 0
+(0.35, 0.65) side sep 0.035097 0.035105 area 0.86995 extra 1
+(0.65, 0.35) rest sep 0.021716 0.021716 area 0.9295 extra 0
+(0.65, 0.35) bend sep 0.038028 0.038033 area 0.87772 extra 0
+(0.65, 0.35) side sep 0.017322 0.017327 area 0.92888 extra 1
+(1, 1) rest sep 0.060261 0.060261 area 0.80529 extra 0
+(1, 1) bend sep 0.075912 0.07594 area 0.6728 extra 0
+(1, 1) side sep 0.055656 0.055667 area 0.80357 extra 1
+(0.2, 0.8) rest sep 0.0485 0.0485 area 0.84258 extra 0
+(0.2, 0.8) bendhalf sep 0.05677 0.056778 area 0.82343 extra 0
+(0.2, 0.8) sidehalf sep 0.046283 0.046285 area 0.84198 extra 1
+(0.8, 0.2) rest sep 0.012731 0.012731 area 0.9594 extra 0
+(0.8, 0.2) bendhalf sep 0.021014 0.021015 area 0.9541 extra 0
+(0.8, 0.2) sidehalf sep 0.01059 0.010591 area 0.95925 extra 1
+(0.8, 0.8) rest sep 0.0485 0.0485 area 0.84258 extra 0
+(0.8, 0.8) bendhalf sep 0.05677 0.056778 area 0.82343 extra 0
+(0.8, 0.8) sidehalf sep 0.046283 0.046285 area 0.84198 extra 1
+Traceback (most recent call last):
+  File "${ANIMAKE_ACTUAL_STUDY_ROOT}/D-followup/physical_feasibility.py", line 45, in <module>
+    p=feasibility(Path(sys.argv[1]));(D/'physical-feasibility.json').write_text(json.dumps(p,indent=2)+'\n');print({k:v for k,v in p.items()if k!='historical_rows'},flush=True)
+                                                                                ~~~~~~~~~~^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type bool is not JSON serializable
+when serializing dict item 'bounded'
+when serializing dict item 'gates'

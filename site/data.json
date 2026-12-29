@@ -4495,33 +4495,33 @@
         {
           "id": "e6",
           "title": {
-            "en": "Garment morph transfer",
-            "zh": "服装形变迁移"
+            "en": "Actual fitted garment morph transfer",
+            "zh": "真实贴身衣物形变迁移"
           },
-          "status": "planned",
+          "status": "mixed",
           "summary": {
-            "en": "Compare independent fit with bound body-to-garment deformation.",
-            "zh": "对照独立拟合与身体–服装联动形变。"
+            "en": "Fixed bind 12.64× faster; A/B5/7, C6/7 reject; D source-relative7/7 diagnostic, original gap guard fails.",
+            "zh": "固定绑定快12.64×；A/B5/7、C6/7不通过；D源相对诊断7/7，原间隙门槛仍失败。"
           },
-          "link": "researches/Q9/e6/README.md",
+          "link": "researches/Q9/e6/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Can a fixed rest-space body-to-garment binding propagate real body-shape edits while preserving fit, attachments and UVs?",
-              "zh": "固定于静止姿态的身体到服装绑定，能否在真实体型修改时自动传递形变、保持服装贴合及接缝 UV？"
+              "en": "Can rest-space binding preserve an actual fitted garment under real native body controls and physical motion?",
+              "zh": "静止绑定能否在真实原生体型控制和运动下保住原贴身衣物？"
             },
             "comparison": {
-              "en": "Planned: same real fitted body and garment, independent per-shape fitting vs bound Surface Deform or equivalent cage/delta transfer; identical body controls and attachment seams, held combinations.",
-              "zh": "计划：同一真实已贴合身体和衣物，独立逐体型调整对比 Surface Deform 或等价控制笼/位移绑定；身体控制、接缝一致，测试留出组合。"
+              "en": "Actual CC0 Akane torso, same native two size keys/rig. A independent per-key adjustment, B fixed body bind, C local coherent gradient, D fixed .030mm pair separation after STOP.",
+              "zh": "真实CC0 Akane躯干，同两个原生体型键/骨架。A逐键调整、B固定绑定、C局部连续梯度、D停止后固定.030毫米穿插分离。"
             },
             "criteria": {
-              "en": "Planned evaluation: actual intermediate/full morph clearance, crossings and collar/hem drift; source silhouette, UVs, editing time and native GLB replay. No numerical pass threshold or suitable matched body/garment fixture has been finalized.",
-              "zh": "计划评价真实中间/完整形变时的间隙、穿插、领口和下摆漂移，以及轮廓、UV、编辑时间和原生 GLB 回放。尚未锁定数值通过标准，也未找到合格的配对体型/服装样本。"
+              "en": "Original held RMS≤2mm/p95≤4mm, mean/min IoU≥.98/.95, opening RMS/max≤2/4mm, gap loss≤1mm, area ratio≥.25, no new native pair IDs, exact UV/weights/readback. B≤.5×time; C/D independent anchor≥.5mm.",
+              "zh": "原留出RMS≤2/p95≤4毫米，均值/最小IoU≥.98/.95，开口RMS/最大≤2/4毫米，间隙损≤1毫米、面积比≥.25、无新原生穿插对、UV/权重回读一致；B耗时≤.5×，C/D独立锚间隙≥.5毫米。"
             },
             "conclusion": {
-              "en": "No measured result yet. Requires corresponding real body shape controls and independent fitted garment targets; existing panel and dynamics tests are not this morph-transfer experiment.",
-              "zh": "尚无实测结论。需要真实可对应的身体体型控制及独立贴合的服装目标；现有衣片和动态试验不能替代此形变传递实验。"
+              "en": "B12.64× faster at .176mm; C improves area .111→.619 but retains new pair. D passes7/7 source-relative on33 historical+12 fresh states (zero new IDs), but historical independent guard .49956<.5mm fails; diagnostic only.",
+              "zh": "B快12.64×，RMS .176毫米；C面积比.111→.619仍有新穿插。D在33历史+12新状态源相对7/7（无新对），但独立历史门槛.49956<.5毫米仍失败，仅诊断。"
             },
-            "evidence": "researches/Q9/e6/README.md"
+            "evidence": "researches/Q9/e6/experiment.ipynb"
           }
         },
         {
@@ -6741,6 +6741,78 @@
       "caption": {
         "en": "Fresh real unilateral wink is outside the selected symmetric family; no candidate or held score.",
         "zh": "新真实单眼眨眼不符合对称族；未生成候选、无留出评分。"
+      }
+    },
+    {
+      "id": "q9-garment-morph-ab",
+      "qid": "Q9/e6",
+      "title": {
+        "en": "Actual fitted torso morph: A/B",
+        "zh": "实际贴身衣物形变：A/B"
+      },
+      "caption": {
+        "en": "Actual source/refit/fixed binding in native pose; mean held RMS about .176 mm, both physically rejected.",
+        "zh": "实际源、独立拟合、固定绑定原生姿态；留出RMS约.176毫米，两组物理不通过。"
+      }
+    },
+    {
+      "id": "q9-garment-morph-c-wire",
+      "qid": "Q9/e6",
+      "title": {
+        "en": "Actual local fold facet recovery",
+        "zh": "实际局部褶皱面片恢复"
+      },
+      "caption": {
+        "en": "A historical native crease witness: continuous local gradient restores compressed facet area; one new pair remains.",
+        "zh": "历史原生褶皱：连续局部梯度恢复压缩面片面积；仍有一新增穿插对。"
+      }
+    },
+    {
+      "id": "q9-garment-morph-c",
+      "qid": "Q9/e6",
+      "title": {
+        "en": "Actual C native shape/pose audit",
+        "zh": "实际C原生体型/姿态检验"
+      },
+      "caption": {
+        "en": "Fresh nine actual native states; visual shape remains close, strict pair identity fails.",
+        "zh": "九个新原生状态；视觉形状接近，严格穿插身份未过。"
+      }
+    },
+    {
+      "id": "q9-garment-morph-d-stop",
+      "qid": "Q9/e6",
+      "title": {
+        "en": "Actual D preflight STOP",
+        "zh": "实际D预检停止"
+      },
+      "caption": {
+        "en": "Actual rotating fold support and original bound failure before export; not an accepted candidate.",
+        "zh": "实际旋转褶皱支撑与导出前界限失败；不是通过的候选。"
+      }
+    },
+    {
+      "id": "q9-garment-morph-d-native",
+      "qid": "Q9/e6",
+      "title": {
+        "en": "Actual D held native diagnostic",
+        "zh": "实际D留出原生诊断"
+      },
+      "caption": {
+        "en": "Fixed .030 mm local correction, source/C/D ordinary native renders; virtually unchanged visible art.",
+        "zh": "固定.030毫米局部修正，源/C/D普通原生渲染；视觉几乎不变。"
+      }
+    },
+    {
+      "id": "q9-garment-morph-d-held",
+      "qid": "Q9/e6",
+      "title": {
+        "en": "Actual held physical/contact scores",
+        "zh": "实际留出物理/接触评分"
+      },
+      "caption": {
+        "en": "33 historical + 12 fresh source-relative rows pass7/7; original independent historical .5 mm gap guard remains failed.",
+        "zh": "33历史+12新状态的源相对7/7；独立历史.5毫米间隙条件仍失败。"
       }
     }
   ],
