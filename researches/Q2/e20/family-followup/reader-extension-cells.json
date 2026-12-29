@@ -1,0 +1,22 @@
+[
+  {
+    "cell_type": "markdown",
+    "source": "## Follow-up C: actual observed eye-function category before continuous estimation\nOriginal A/B retained; old held angles are now historical regression. Fresh actual original author wink is independently preselected and abstained asymmetry, no new fitting. Same source training camera and prior, additional aperture cue + restricted native eye family and class guard."
+  },
+  {
+    "cell_type": "code",
+    "source": "C=Path('family-followup'); ce=json.loads((C/'results/evaluationC.json').read_text()); cf=json.loads((C/'results/C-freeze.json').read_text())\nassert hashlib.sha256((C/'results/C-freeze.json').read_bytes()).hexdigest()==ce['CFreezeSHA']\nassert all(hashlib.sha256((C/'results'/name).read_bytes()).hexdigest()==digest for name,digest in ce['boards'].items())\nprint('Historical C:',ce['aggregateC'])\nfor x in cf['cases']:\n print(x['case'],x['status'],x.get('branchBest'),x.get('selectionRenderPairs'),x.get('fitRenderPairs'))\nprint('Gates:',ce['gates'])"
+  },
+  {
+    "cell_type": "code",
+    "source": "display(Image(filename=str(C/'results/actual-C-comparison.jpg')))\ndisplay(Image(filename=str(C/'results/actual-C-geometry-fresh-abstention.jpg')))"
+  },
+  {
+    "cell_type": "code",
+    "source": "wi=json.loads((C/'results/contact-witness.json').read_text())\nprint('Actual novel skin pairs:',wi['actualNovelSkinStrictPairCount'],'native witness verts:',wi['uniqueIncidentVertices'])\nprint('Per-key physical contribution at actual witness:',wi['actualPerKeyDifferenceAtPhysicalWitness'])"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "True eye family recovered on the two historical source cases. Fresh unilateral wink abstained by prelocked asymmetric rule. C corrects actual eye closure but leaves new mouth-region skin contacts (not an ocular closure failure). Whole physical gate still fails; no generalization or artistic acceptance."
+  }
+]

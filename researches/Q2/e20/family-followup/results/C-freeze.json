@@ -1,0 +1,1100 @@
+{
+  "prospectiveProtocolSHA": "4d42c414137fc74c654d157749d4e3c498ac3e1a79759a0c75133474cbeb1643",
+  "oldObservationLockSHA": "03c8b1e921b878a77165ab9e6ed7d0da8610230e710e1766334e49bab64cdb53",
+  "freshObservationLockSHA": "a00952ffd934376ff1b93bbb6b94ddbe146ee6e3ba08012e0ab290f351ca201c",
+  "freshSourcePrelockSHA": "177e0f5552ad135dee865c4fd1ff0ff87abccc505e980a99b76353428e6ac3ca",
+  "fitSourceSHA": "f2babf305b6d728597dc87488abd3664a68a894926e106b745014e8907f27733",
+  "apertureCoreSHA": "e157ffa5e5d94302e4b09a011447e622d5226ac7c738e2142a412818eb6c7a6f",
+  "cases": [
+    {
+      "case": "case01",
+      "sourceApertureMeasures": [
+        {
+          "irisPixels": 1015,
+          "scleraLikePixels": 499,
+          "unionPixels": 1514,
+          "robustVerticalSpanPx": 24.0,
+          "bbox": [
+            92,
+            219,
+            155,
+            247
+          ]
+        },
+        {
+          "irisPixels": 1015,
+          "scleraLikePixels": 499,
+          "unionPixels": 1514,
+          "robustVerticalSpanPx": 24.0,
+          "bbox": [
+            228,
+            219,
+            291,
+            247
+          ]
+        }
+      ],
+      "sourceApertureClass": {
+        "class": "open",
+        "relative": [
+          {
+            "areaRatio": 0.8616960728514513,
+            "heightRatio": 0.7741935483870968,
+            "irisRatio": 0.796078431372549,
+            "scleraRatio": 1.0352697095435686
+          },
+          {
+            "areaRatio": 0.8616960728514513,
+            "heightRatio": 0.7741935483870968,
+            "irisRatio": 0.796078431372549,
+            "scleraRatio": 1.0352697095435686
+          }
+        ]
+      },
+      "knownNativeClasses": {
+        "EYE_BIG": "open",
+        "EYE_Narrowed1": "open",
+        "EYE_Narrowed2": "open",
+        "EYE_close": "closed"
+      },
+      "scope": "actual train source visible aperture only; previous cases historical regression, fresh actual separate author pose if eligible",
+      "branchProposals": [
+        {
+          "key": "EYE_BIG",
+          "strength": 0.25,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 1.0984632896983495,
+                "heightRatio": 1.064516129032258,
+                "irisRatio": 1.095686274509804,
+                "scleraRatio": 1.1058091286307055
+              },
+              {
+                "areaRatio": 1.0984632896983495,
+                "heightRatio": 1.064516129032258,
+                "irisRatio": 1.095686274509804,
+                "scleraRatio": 1.1058091286307055
+              }
+            ]
+          },
+          "score": 0.5865554273661009,
+          "eligible": true
+        },
+        {
+          "key": "EYE_BIG",
+          "strength": 0.5,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 1.199203187250996,
+                "heightRatio": 1.096774193548387,
+                "irisRatio": 1.1952941176470588,
+                "scleraRatio": 1.2095435684647302
+              },
+              {
+                "areaRatio": 1.199203187250996,
+                "heightRatio": 1.096774193548387,
+                "irisRatio": 1.1952941176470588,
+                "scleraRatio": 1.2095435684647302
+              }
+            ]
+          },
+          "score": 0.5313216765630141,
+          "eligible": true
+        },
+        {
+          "key": "EYE_BIG",
+          "strength": 0.75,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 1.2953898690950483,
+                "heightRatio": 1.1290322580645162,
+                "irisRatio": 1.287843137254902,
+                "scleraRatio": 1.3153526970954357
+              },
+              {
+                "areaRatio": 1.2953898690950483,
+                "heightRatio": 1.1290322580645162,
+                "irisRatio": 1.287843137254902,
+                "scleraRatio": 1.3153526970954357
+              }
+            ]
+          },
+          "score": 0.4794410736965911,
+          "eligible": true
+        },
+        {
+          "key": "EYE_BIG",
+          "strength": 1.0,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 1.402390438247012,
+                "heightRatio": 1.1612903225806452,
+                "irisRatio": 1.392156862745098,
+                "scleraRatio": 1.429460580912863
+              },
+              {
+                "areaRatio": 1.402390438247012,
+                "heightRatio": 1.1612903225806452,
+                "irisRatio": 1.392156862745098,
+                "scleraRatio": 1.429460580912863
+              }
+            ]
+          },
+          "score": 0.43656923847453627,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed1",
+          "strength": 0.25,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.9083665338645418,
+                "heightRatio": 0.9032258064516129,
+                "irisRatio": 0.9443137254901961,
+                "scleraRatio": 0.8132780082987552
+              },
+              {
+                "areaRatio": 0.9083665338645418,
+                "heightRatio": 0.9032258064516129,
+                "irisRatio": 0.9443137254901961,
+                "scleraRatio": 0.8132780082987552
+              }
+            ]
+          },
+          "score": 0.59727628973756,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed1",
+          "strength": 0.5,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.7894137734775185,
+                "heightRatio": 0.8064516129032258,
+                "irisRatio": 0.8564705882352941,
+                "scleraRatio": 0.6120331950207469
+              },
+              {
+                "areaRatio": 0.7894137734775185,
+                "heightRatio": 0.8064516129032258,
+                "irisRatio": 0.8564705882352941,
+                "scleraRatio": 0.6120331950207469
+              }
+            ]
+          },
+          "score": 0.5996421436745213,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed1",
+          "strength": 0.75,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.6778599886169607,
+                "heightRatio": 0.6774193548387096,
+                "irisRatio": 0.7654901960784314,
+                "scleraRatio": 0.4460580912863071
+              },
+              {
+                "areaRatio": 0.6778599886169607,
+                "heightRatio": 0.6774193548387096,
+                "irisRatio": 0.7654901960784314,
+                "scleraRatio": 0.4460580912863071
+              }
+            ]
+          },
+          "score": 0.578549090448261,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed1",
+          "strength": 1.0,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.5577689243027888,
+                "heightRatio": 0.5483870967741935,
+                "irisRatio": 0.6486274509803922,
+                "scleraRatio": 0.31742738589211617
+              },
+              {
+                "areaRatio": 0.5577689243027888,
+                "heightRatio": 0.5483870967741935,
+                "irisRatio": 0.6486274509803922,
+                "scleraRatio": 0.31742738589211617
+              }
+            ]
+          },
+          "score": 0.4765253287858425,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed2",
+          "strength": 0.25,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.9618668184405236,
+                "heightRatio": 0.9354838709677419,
+                "irisRatio": 0.9505882352941176,
+                "scleraRatio": 0.991701244813278
+              },
+              {
+                "areaRatio": 0.9618668184405236,
+                "heightRatio": 0.9354838709677419,
+                "irisRatio": 0.9505882352941176,
+                "scleraRatio": 0.991701244813278
+              }
+            ]
+          },
+          "score": 0.6993583367038432,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed2",
+          "strength": 0.5,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.9277177006260672,
+                "heightRatio": 0.8887096774193552,
+                "irisRatio": 0.8988235294117647,
+                "scleraRatio": 1.004149377593361
+              },
+              {
+                "areaRatio": 0.9277177006260672,
+                "heightRatio": 0.8887096774193552,
+                "irisRatio": 0.8988235294117647,
+                "scleraRatio": 1.004149377593361
+              }
+            ]
+          },
+          "score": 0.7838264590113623,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed2",
+          "strength": 0.75,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.8958451906659078,
+                "heightRatio": 0.8387096774193549,
+                "irisRatio": 0.8470588235294118,
+                "scleraRatio": 1.0248962655601659
+              },
+              {
+                "areaRatio": 0.8958451906659078,
+                "heightRatio": 0.8387096774193549,
+                "irisRatio": 0.8470588235294118,
+                "scleraRatio": 1.0248962655601659
+              }
+            ]
+          },
+          "score": 0.8743685534762845,
+          "eligible": true
+        },
+        {
+          "key": "EYE_Narrowed2",
+          "strength": 1.0,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.8616960728514513,
+                "heightRatio": 0.7741935483870968,
+                "irisRatio": 0.796078431372549,
+                "scleraRatio": 1.0352697095435686
+              },
+              {
+                "areaRatio": 0.8616960728514513,
+                "heightRatio": 0.7741935483870968,
+                "irisRatio": 0.796078431372549,
+                "scleraRatio": 1.0352697095435686
+              }
+            ]
+          },
+          "score": 1.0,
+          "eligible": true
+        }
+      ],
+      "branchDistinctScoreMargin": 0.36098826237637904,
+      "branchBest": {
+        "key": "EYE_Narrowed2",
+        "strength": 1.0,
+        "score": 1.0
+      },
+      "otherBranchBest": [
+        {
+          "key": null,
+          "strength": 0,
+          "score": 0.639011737623621
+        },
+        {
+          "key": "EYE_Narrowed1",
+          "strength": 0.5,
+          "score": 0.5996421436745213
+        },
+        {
+          "key": "EYE_BIG",
+          "strength": 0.25,
+          "score": 0.5865554273661009
+        }
+      ],
+      "status": "fit",
+      "allowedKeys": [
+        "A",
+        "E",
+        "O",
+        "eyebrows_top",
+        "eyebrows_under",
+        "PUPIL_round",
+        "EYE_Narrowed2"
+      ],
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.9996471347363812,
+        0.0,
+        0.0,
+        0.04857266206992096,
+        0.04735291288785464
+      ],
+      "initialNeutralBObjective": 2.848630200070728,
+      "selectedInitialBObjective": 0.9168016224885283,
+      "finalBObjective": 0.8139563264657412,
+      "selectionRenderPairs": 12,
+      "fitRenderPairs": 75,
+      "postFitRankDiagnosticRenderPairs": 9,
+      "elapsedSec": 14.45886790403165,
+      "iterations": [
+        {
+          "it": 0,
+          "before": 0.9168016224885283,
+          "afterBest": 0.853592933377749,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.853592933377749,
+              "class": "open"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8673468512488169,
+              "class": "open"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8855688894143352,
+              "class": "open"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.9062414017906638,
+              "class": "open"
+            }
+          ]
+        },
+        {
+          "it": 1,
+          "before": 0.853592933377749,
+          "afterBest": 0.8257989446367503,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8257989446367503,
+              "class": "open"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.853103679080194,
+              "class": "open"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8580785256296569,
+              "class": "open"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8561661341224795,
+              "class": "open"
+            }
+          ]
+        },
+        {
+          "it": 2,
+          "before": 0.8257989446367503,
+          "afterBest": 0.82578369978638,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.82578369978638,
+              "class": "open"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.825790520768395,
+              "class": "open"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8257945323417801,
+              "class": "open"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8257966883990671,
+              "class": "open"
+            }
+          ]
+        },
+        {
+          "it": 3,
+          "before": 0.82578369978638,
+          "afterBest": 0.8215657313819177,
+          "scale": 0.125,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8359211008335237,
+              "class": "open"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8253189114614372,
+              "class": "open"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8272685361565757,
+              "class": "open"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8215657313819177,
+              "class": "open"
+            }
+          ]
+        },
+        {
+          "it": 4,
+          "before": 0.8215657313819177,
+          "afterBest": 0.8139563264657412,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8139563264657412,
+              "class": "open"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8188213012186752,
+              "class": "open"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8200563744220447,
+              "class": "open"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8257811403438636,
+              "class": "open"
+            }
+          ]
+        },
+        {
+          "it": 5,
+          "before": 0.8139563264657412,
+          "afterBest": 0.8160244260822564,
+          "scale": 0.25,
+          "accepted": false,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8219226285696751,
+              "class": "open"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8189019506715555,
+              "class": "open"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8160244260822564,
+              "class": "open"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8172584024130526,
+              "class": "open"
+            }
+          ]
+        }
+      ],
+      "initialRestrictedRank": {
+        "singularValues": [
+          14.184080934202202,
+          5.205062739374031,
+          3.769300962842014,
+          3.2432537123373386,
+          1.3469174971748465,
+          0.3789619141192703,
+          0.360068075920507
+        ],
+        "effectiveRank": 5,
+        "numericalRank": 7
+      },
+      "finalRestrictedRank": {
+        "singularValues": [
+          13.527911960400562,
+          3.769300962842014,
+          3.243253712337338,
+          1.3469174971748463,
+          1.1725809638662001,
+          0.3789619141192703,
+          0.360068075920507
+        ],
+        "effectiveRank": 5,
+        "numericalRank": 7
+      },
+      "actualFinalApertureClass": {
+        "class": "open",
+        "relative": [
+          {
+            "areaRatio": 0.8616960728514513,
+            "heightRatio": 0.7741935483870968,
+            "irisRatio": 0.796078431372549,
+            "scleraRatio": 1.0352697095435686
+          },
+          {
+            "areaRatio": 0.8616960728514513,
+            "heightRatio": 0.7741935483870968,
+            "irisRatio": 0.796078431372549,
+            "scleraRatio": 1.0352697095435686
+          }
+        ]
+      },
+      "actualFinalApertureMeasures": [
+        {
+          "irisPixels": 1015,
+          "scleraLikePixels": 499,
+          "unionPixels": 1514,
+          "robustVerticalSpanPx": 24.0,
+          "bbox": [
+            92,
+            219,
+            155,
+            247
+          ]
+        },
+        {
+          "irisPixels": 1015,
+          "scleraLikePixels": 499,
+          "unionPixels": 1514,
+          "robustVerticalSpanPx": 24.0,
+          "bbox": [
+            228,
+            219,
+            291,
+            247
+          ]
+        }
+      ],
+      "nativeCandidatePSHA": "d4ac04b2609abc7cfb286bb442b3e0a48ae6f9d537d957ba079a9faab02b54fc",
+      "note": "additional one final front-only observation check outside fit calls, no update"
+    },
+    {
+      "case": "case02",
+      "sourceApertureMeasures": [
+        {
+          "irisPixels": 0,
+          "scleraLikePixels": 0,
+          "unionPixels": 0,
+          "robustVerticalSpanPx": 0.0,
+          "bbox": null
+        },
+        {
+          "irisPixels": 0,
+          "scleraLikePixels": 0,
+          "unionPixels": 0,
+          "robustVerticalSpanPx": 0.0,
+          "bbox": null
+        }
+      ],
+      "sourceApertureClass": {
+        "class": "closed",
+        "relative": [
+          {
+            "areaRatio": 0.0,
+            "heightRatio": 0.0,
+            "irisRatio": 0.0,
+            "scleraRatio": 0.0
+          },
+          {
+            "areaRatio": 0.0,
+            "heightRatio": 0.0,
+            "irisRatio": 0.0,
+            "scleraRatio": 0.0
+          }
+        ]
+      },
+      "knownNativeClasses": {
+        "EYE_BIG": "open",
+        "EYE_Narrowed1": "open",
+        "EYE_Narrowed2": "open",
+        "EYE_close": "closed"
+      },
+      "scope": "actual train source visible aperture only; previous cases historical regression, fresh actual separate author pose if eligible",
+      "branchProposals": [
+        {
+          "key": "EYE_close",
+          "strength": 0.25,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.701195219123506,
+                "heightRatio": 0.7096774193548387,
+                "irisRatio": 0.7788235294117647,
+                "scleraRatio": 0.495850622406639
+              },
+              {
+                "areaRatio": 0.701195219123506,
+                "heightRatio": 0.7096774193548387,
+                "irisRatio": 0.7788235294117647,
+                "scleraRatio": 0.495850622406639
+              }
+            ]
+          },
+          "score": 0.193260618757896,
+          "eligible": false
+        },
+        {
+          "key": "EYE_close",
+          "strength": 0.5,
+          "sourceClass": {
+            "class": "open",
+            "relative": [
+              {
+                "areaRatio": 0.36254980079681276,
+                "heightRatio": 0.3870967741935484,
+                "irisRatio": 0.4454901960784314,
+                "scleraRatio": 0.14315352697095435
+              },
+              {
+                "areaRatio": 0.36254980079681276,
+                "heightRatio": 0.3870967741935484,
+                "irisRatio": 0.4454901960784314,
+                "scleraRatio": 0.14315352697095435
+              }
+            ]
+          },
+          "score": 0.24136369899415389,
+          "eligible": false
+        },
+        {
+          "key": "EYE_close",
+          "strength": 0.75,
+          "sourceClass": {
+            "class": "closed",
+            "relative": [
+              {
+                "areaRatio": 0.06033010813887308,
+                "heightRatio": 0.06451612903225806,
+                "irisRatio": 0.08313725490196078,
+                "scleraRatio": 0.0
+              },
+              {
+                "areaRatio": 0.06033010813887308,
+                "heightRatio": 0.06451612903225806,
+                "irisRatio": 0.08313725490196078,
+                "scleraRatio": 0.0
+              }
+            ]
+          },
+          "score": 0.33678008811416066,
+          "eligible": true
+        },
+        {
+          "key": "EYE_close",
+          "strength": 1.0,
+          "sourceClass": {
+            "class": "closed",
+            "relative": [
+              {
+                "areaRatio": 0.0,
+                "heightRatio": 0.0,
+                "irisRatio": 0.0,
+                "scleraRatio": 0.0
+              },
+              {
+                "areaRatio": 0.0,
+                "heightRatio": 0.0,
+                "irisRatio": 0.0,
+                "scleraRatio": 0.0
+              }
+            ]
+          },
+          "score": 1.0,
+          "eligible": true
+        }
+      ],
+      "branchDistinctScoreMargin": null,
+      "branchBest": {
+        "key": "EYE_close",
+        "strength": 1.0,
+        "score": 1.0
+      },
+      "otherBranchBest": [],
+      "status": "fit",
+      "allowedKeys": [
+        "A",
+        "E",
+        "O",
+        "eyebrows_top",
+        "eyebrows_under",
+        "EYE_close"
+      ],
+      "coefficients": [
+        0.0385016496199218,
+        0.0829818603895122,
+        0.01681814628589421,
+        0.0,
+        0.0,
+        0.0,
+        0.9998836313268766,
+        0.0,
+        0.06204739940057133,
+        0.07430401616983043
+      ],
+      "initialNeutralBObjective": 6.548930589271691,
+      "selectedInitialBObjective": 0.9668827723461507,
+      "finalBObjective": 0.8154802632826595,
+      "selectionRenderPairs": 4,
+      "fitRenderPairs": 75,
+      "postFitRankDiagnosticRenderPairs": 9,
+      "elapsedSec": 14.58458486397285,
+      "iterations": [
+        {
+          "it": 0,
+          "before": 0.9668827723461507,
+          "afterBest": 0.8722743581462247,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8722743581462247,
+              "class": "closed"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8962926270166669,
+              "class": "closed"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.9227426368636157,
+              "class": "closed"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.9474910874942796,
+              "class": "closed"
+            }
+          ]
+        },
+        {
+          "it": 1,
+          "before": 0.8722743581462247,
+          "afterBest": 0.8307268799400186,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8307268799400186,
+              "class": "closed"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8642204294465206,
+              "class": "closed"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8760802632810529,
+              "class": "closed"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8748473301835173,
+              "class": "closed"
+            }
+          ]
+        },
+        {
+          "it": 2,
+          "before": 0.8307268799400186,
+          "afterBest": 0.8273091425158006,
+          "scale": 0.5,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.833331722779393,
+              "class": "closed"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8273091425158006,
+              "class": "closed"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8300286690338273,
+              "class": "closed"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.83003028195128,
+              "class": "closed"
+            }
+          ]
+        },
+        {
+          "it": 3,
+          "before": 0.8273091425158006,
+          "afterBest": 0.8230908659421525,
+          "scale": 0.125,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8301274575332755,
+              "class": "closed"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8268430888522118,
+              "class": "closed"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8287933571039745,
+              "class": "closed"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8230908659421525,
+              "class": "closed"
+            }
+          ]
+        },
+        {
+          "it": 4,
+          "before": 0.8230908659421525,
+          "afterBest": 0.8154802632826595,
+          "scale": 1,
+          "accepted": true,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8154802632826595,
+              "class": "closed"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.8203458038237501,
+              "class": "closed"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.821581184733824,
+              "class": "closed"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8273061107121519,
+              "class": "closed"
+            }
+          ]
+        },
+        {
+          "it": 5,
+          "before": 0.8154802632826595,
+          "afterBest": 0.8175481746393515,
+          "scale": 0.25,
+          "accepted": false,
+          "steps": [
+            {
+              "scale": 1,
+              "obj": 0.8227665902193337,
+              "class": "closed"
+            },
+            {
+              "scale": 0.5,
+              "obj": 0.819746184092427,
+              "class": "closed"
+            },
+            {
+              "scale": 0.25,
+              "obj": 0.8175481746393515,
+              "class": "closed"
+            },
+            {
+              "scale": 0.125,
+              "obj": 0.8187822424813483,
+              "class": "closed"
+            }
+          ]
+        }
+      ],
+      "initialRestrictedRank": {
+        "singularValues": [
+          14.184080934202202,
+          5.2946926218302774,
+          5.205062739374031,
+          3.5154233466564206,
+          1.2563747377826657,
+          0.33623561242464844
+        ],
+        "effectiveRank": 5,
+        "numericalRank": 6
+      },
+      "finalRestrictedRank": {
+        "singularValues": [
+          13.52791196040056,
+          5.958903836690057,
+          5.2946926218302774,
+          1.603042999973114,
+          1.1725809638662006,
+          0.6102785602269861
+        ],
+        "effectiveRank": 5,
+        "numericalRank": 6
+      },
+      "actualFinalApertureClass": {
+        "class": "closed",
+        "relative": [
+          {
+            "areaRatio": 0.0,
+            "heightRatio": 0.0,
+            "irisRatio": 0.0,
+            "scleraRatio": 0.0
+          },
+          {
+            "areaRatio": 0.0,
+            "heightRatio": 0.0,
+            "irisRatio": 0.0,
+            "scleraRatio": 0.0
+          }
+        ]
+      },
+      "actualFinalApertureMeasures": [
+        {
+          "irisPixels": 0,
+          "scleraLikePixels": 0,
+          "unionPixels": 0,
+          "robustVerticalSpanPx": 0.0,
+          "bbox": null
+        },
+        {
+          "irisPixels": 0,
+          "scleraLikePixels": 0,
+          "unionPixels": 0,
+          "robustVerticalSpanPx": 0.0,
+          "bbox": null
+        }
+      ],
+      "nativeCandidatePSHA": "60d4ea7daf03f931b37483ffb529264b2142b5af0224f2ebcf59a2fa1a9ac2ce",
+      "note": "additional one final front-only observation check outside fit calls, no update"
+    },
+    {
+      "case": "case03",
+      "sourceApertureMeasures": [
+        {
+          "irisPixels": 1275,
+          "scleraLikePixels": 482,
+          "unionPixels": 1757,
+          "robustVerticalSpanPx": 31.0,
+          "bbox": [
+            94,
+            211,
+            155,
+            247
+          ]
+        },
+        {
+          "irisPixels": 0,
+          "scleraLikePixels": 0,
+          "unionPixels": 0,
+          "robustVerticalSpanPx": 0.0,
+          "bbox": null
+        }
+      ],
+      "sourceApertureClass": {
+        "class": "ambiguous_or_asymmetric",
+        "relative": [
+          {
+            "areaRatio": 1.0,
+            "heightRatio": 1.0,
+            "irisRatio": 1.0,
+            "scleraRatio": 1.0
+          },
+          {
+            "areaRatio": 0.0,
+            "heightRatio": 0.0,
+            "irisRatio": 0.0,
+            "scleraRatio": 0.0
+          }
+        ]
+      },
+      "knownNativeClasses": {
+        "EYE_BIG": "open",
+        "EYE_Narrowed1": "open",
+        "EYE_Narrowed2": "open",
+        "EYE_close": "closed"
+      },
+      "scope": "actual train source visible aperture only; previous cases historical regression, fresh actual separate author pose if eligible",
+      "status": "abstain asymmetric or ambiguous observed aperture",
+      "fitRenderPairs": 0,
+      "selectionRenderPairs": 0,
+      "elapsedSec": 0.024106614058837295
+    }
+  ],
+  "truthAccess": "No author target positions, actual weights, or held source observations read by this fitter. Prior original B only initial normalized objective parity for exact same observations."
+}

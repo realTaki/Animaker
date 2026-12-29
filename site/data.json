@@ -2659,6 +2659,38 @@
             },
             "evidence": "researches/Q2/e19/experiment.ipynb"
           }
+        },
+        {
+          "id": "e20",
+          "title": {
+            "en": "Native expression family before strength",
+            "zh": "先辨识原生表情函数族，再拟合强度"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "A/B 7/13; C 7/10 historical, correct eyelid family; 34 new oral skin pairs, fresh wink abstains.",
+            "zh": "A/B 7/13；C历史复核7/10、修正眼睑函数族，新增34对口部皮肤穿插；新单眼眨眼拒答。"
+          },
+          "link": "researches/Q2/e20/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can local visible measurements identify actual native facial functions and strengths beyond silhouette?",
+              "zh": "局部可见测量能否比轮廓更准确地辨识原生表情函数和强度？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane two authored poses, 10 native keys; A silhouette, B visible local+silhouette, C measured aperture family then fit. New real unilateral wink separately qualified.",
+              "zh": "真实CC0 Akane两作者姿态、10原生键；A轮廓、B局部+轮廓、C测开口辨函数族后拟合；另有真实新单眼眨眼资格判断。"
+            },
+            "criteria": {
+              "en": "A/B coefficient≤.10 and ≥30% gain, active≤.15, geometry/depth≥30% gain, selected RMS/depth≤1mm, local IoU gain≥.10, outer IoU loss≤.01, no new native pairs. C absolute gates, correct class, historical local loss≤.02/outer≤.01, no new pairs.",
+              "zh": "A/B系数≤.10且改善≥30%、活跃≤.15、几何/深度改善≥30%、RMS/深度≤1毫米、局部IoU增≥.10、外轮廓降≤.01、无新增原生穿插。C绝对门槛与正确开口类、历史局部降≤.02/外轮廓≤.01、无新增穿插。"
+            },
+            "conclusion": {
+              "en": "True selected RMS A/B/C3.989/2.161/.803mm; historical C depth .032mm and correct closed eye, but 34 novel mouth skin pairs. Original held cameras become regression; fresh wink abstains, no whole-expression or automatic image result.",
+              "zh": "真选区RMS A/B/C3.989/2.161/.803毫米；C历史深度.032毫米、真闭眼，但34对新口部皮肤穿插。原留出变历史复核，新单眼眨眼拒答；不代表完整表情或自动图像推断。"
+            },
+            "evidence": "researches/Q2/e20/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6649,6 +6681,66 @@
       "caption": {
         "en": "Six held view scores, native surface RMS and raw strict face-pair counts; four actual private source members, no source/candidate visual or raw geometry shared.",
         "zh": "六留出视图评分、原生面RMS和严格穿插对；四真实私有源发片，不共享原图、候选图或原始几何。"
+      }
+    },
+    {
+      "id": "q2-native-expression-held",
+      "qid": "Q2/e20",
+      "title": {
+        "en": "Actual held expression: A/B",
+        "zh": "实际留出表情：A/B"
+      },
+      "caption": {
+        "en": "Real source and matched silhouette/local fit at five untouched held angles before original freeze.",
+        "zh": "真实源及轮廓/局部拟合，原冻结前五视角留出。"
+      }
+    },
+    {
+      "id": "q2-native-expression-geometry",
+      "qid": "Q2/e20",
+      "title": {
+        "en": "Actual native geometry and expression",
+        "zh": "真实原生几何与表情"
+      },
+      "caption": {
+        "en": "Unlit source texture and actual clay/wire; fixed native basis, original A/B physical rejection.",
+        "zh": "真实源纹理及白模/线框；固定原生形变，A/B物理不通过。"
+      }
+    },
+    {
+      "id": "q2-native-expression-aperture",
+      "qid": "Q2/e20",
+      "title": {
+        "en": "Actual aperture vs hidden pupil",
+        "zh": "真实眼睑开口与瞳孔遮挡"
+      },
+      "caption": {
+        "en": "Source-observed aperture class and actual native endpoint functions; pupil disappearance alone is insufficient.",
+        "zh": "观察实际睑裂类别与原生形变端点；瞳孔消失不等于闭眼。"
+      }
+    },
+    {
+      "id": "q2-native-expression-family",
+      "qid": "Q2/e20",
+      "title": {
+        "en": "Actual eye-family follow-up C",
+        "zh": "真实眼部函数族后续C"
+      },
+      "caption": {
+        "en": "Two original poses, historical view regression: genuine smile eye closure restored; oral interference remains.",
+        "zh": "原两姿态的历史视角复核：修正实际微笑闭眼，但仍有口部干涉。"
+      }
+    },
+    {
+      "id": "q2-native-expression-abstention",
+      "qid": "Q2/e20",
+      "title": {
+        "en": "Actual geometry and fresh wink abstention",
+        "zh": "真实几何与新眨眼拒答"
+      },
+      "caption": {
+        "en": "Fresh real unilateral wink is outside the selected symmetric family; no candidate or held score.",
+        "zh": "新真实单眼眨眼不符合对称族；未生成候选、无留出评分。"
       }
     }
   ],

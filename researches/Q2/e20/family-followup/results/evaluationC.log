@@ -1,0 +1,14 @@
+case01 true selected strict {'actualPairs': 422, 'newVsExactAuthor': 0, 'removedVsExactAuthor': 0, 'newVsNeutral': 108} full {'actualPairs': 536, 'newVsExactAuthor': 0, 'removedVsExactAuthor': 0, 'newVsNeutral': 124}
+case02 true selected strict {'actualPairs': 312, 'newVsExactAuthor': 35, 'removedVsExactAuthor': 1, 'newVsNeutral': 161} full {'actualPairs': 518, 'newVsExactAuthor': 35, 'removedVsExactAuthor': 1, 'newVsNeutral': 357}
+fresh case03 actual qualification abstain asymmetric or ambiguous observed aperture
+C aggregate {
+  "coefficientMAE": 0.025042201852011933,
+  "activeCoefficientMAE": 0.0632929022789311,
+  "historicalMeanOuterIoU": 0.9997506573742112,
+  "historicalMeanContourPx": 0.009772700461549585,
+  "historicalMeanCommonDepthMAEMM": 0.03168912957061726,
+  "historicalLocalFeatureIoU": 0.6933449795960183,
+  "meanSelectedVertexRMSMM": 0.803197279558597,
+  "meanFullVertexRMSMM": 0.5741118818193761,
+  "meanTrueMovedVertexRMSMM": 1.6464850940581361
+} gates {'meanCoeffAbsolute': True, 'meanActiveAbsolute': True, 'selectedRMSAbsolute': True, 'historicalDepthAbsolute': True, 'historicalLocalNoninferior': True, 'historicalOuterNoninferior': True, 'actualExactSourceClassBoth': True, 'zeroNovelSelectedPhysical': False, 'zeroNovelSkinPhysical': False, 'zeroNovelFullPhysical': False}

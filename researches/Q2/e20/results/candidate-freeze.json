@@ -1,0 +1,1428 @@
+{
+  "protocolSHA": "e8d3f379eeddd43eb6cc211bc69950c0efa080b2fe5c891fd79f4532aa8aa86a",
+  "fitSourceSHA": "83ecb6631bef5d652acd2ee595f0649b2b2bf7b9511896891a022f46cfed5620",
+  "actualSourceObservationLockSHA": "03c8b1e921b878a77165ab9e6ed7d0da8610230e710e1766334e49bab64cdb53",
+  "cases": [
+    {
+      "case": "case01",
+      "arm": "A",
+      "coefficientOrder": [
+        "A",
+        "E",
+        "O",
+        "EYE_BIG",
+        "EYE_Narrowed1",
+        "EYE_Narrowed2",
+        "EYE_close",
+        "PUPIL_round",
+        "eyebrows_top",
+        "eyebrows_under"
+      ],
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.07611427036691797,
+        0.0
+      ],
+      "fitRenderPairs": 60,
+      "postFitRankDiagnosticRenderPairs": 11,
+      "actualRenderedTrainViewsTotal": 142,
+      "runtimeSec": 9.497800778015517,
+      "sourceObsLockSHA": "03c8b1e921b878a77165ab9e6ed7d0da8610230e710e1766334e49bab64cdb53",
+      "nativeCandidatePSHA": "b277ca1ed3bcadff2bbcbda9aa48e50f23e51c0bfbbfb18bec6363a6118007e3",
+      "groups": [
+        {
+          "view": 0,
+          "group": "silhouette",
+          "activeCells": 1178,
+          "groupScale": 0.02913582733740325
+        },
+        {
+          "view": 90,
+          "group": "silhouette",
+          "activeCells": 1023,
+          "groupScale": 0.03126526997403612
+        }
+      ],
+      "initialObjective": 0.00025965298142717496,
+      "finalObjective": 5.214043938139457e-06,
+      "iterations": [
+        {
+          "it": 0,
+          "before": 0.00025965298142717496,
+          "afterBest": 5.497781228923686e-06,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.497781228923686e-06
+            ],
+            [
+              0.5,
+              7.774296925640002e-05
+            ],
+            [
+              0.25,
+              0.00015308065922514595
+            ],
+            [
+              0.125,
+              0.00015282295073004015
+            ]
+          ]
+        },
+        {
+          "it": 1,
+          "before": 5.497781228923686e-06,
+          "afterBest": 5.306680744823499e-06,
+          "scale": 0.25,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              2.0027365842822724e-05
+            ],
+            [
+              0.5,
+              2.0392665343968123e-05
+            ],
+            [
+              0.25,
+              5.306680744823499e-06
+            ],
+            [
+              0.125,
+              5.4018084501972185e-06
+            ]
+          ]
+        },
+        {
+          "it": 2,
+          "before": 5.306680744823499e-06,
+          "afterBest": 5.214043938139457e-06,
+          "scale": 0.125,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              1.9862130652361672e-05
+            ],
+            [
+              0.5,
+              2.0214732501744722e-05
+            ],
+            [
+              0.25,
+              2.0395927620259824e-05
+            ],
+            [
+              0.125,
+              5.214043938139457e-06
+            ]
+          ]
+        },
+        {
+          "it": 3,
+          "before": 5.214043938139457e-06,
+          "afterBest": 1.962800147703604e-05,
+          "scale": 1,
+          "accepted": false,
+          "candidateObjective": [
+            [
+              1,
+              1.962800147703604e-05
+            ],
+            [
+              0.5,
+              2.004819913891759e-05
+            ],
+            [
+              0.25,
+              2.0265554942548667e-05
+            ],
+            [
+              0.125,
+              2.0376047087536777e-05
+            ]
+          ]
+        }
+      ],
+      "neutralDataJacobian": {
+        "singularValues": [
+          0.2235706775102591,
+          0.18053339379657288,
+          0.08539639992107723,
+          0.07477938017178325,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numericalRankRelative1e-5": 4,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 0,
+        "individualColumnNorms": [
+          0.09770396866886286,
+          0.1381742775891818,
+          0.09770396866886286,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.19540793733772574,
+          0.1381742775891818
+        ],
+        "weakestModes": [
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 1.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 1.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": -0.7071067811865475,
+            "E": -4.53646148736883e-17,
+            "O": 0.7071067811865475,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          }
+        ]
+      },
+      "finalDataJacobian": {
+        "singularValues": [
+          0.18053339379657288,
+          0.15808834214197492,
+          0.07477938017178325,
+          0.06038437347311207,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numericalRankRelative1e-5": 4,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 0,
+        "individualColumnNorms": [
+          0.09770396866886286,
+          0.1381742775891818,
+          0.09770396866886286,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09770396866886287,
+          0.1381742775891818
+        ],
+        "weakestModes": [
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 1.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 1.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": -0.7071067811865475,
+            "E": -4.53646148736883e-17,
+            "O": 0.7071067811865475,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "case01",
+      "arm": "B",
+      "coefficientOrder": [
+        "A",
+        "E",
+        "O",
+        "EYE_BIG",
+        "EYE_Narrowed1",
+        "EYE_Narrowed2",
+        "EYE_close",
+        "PUPIL_round",
+        "eyebrows_top",
+        "eyebrows_under"
+      ],
+      "coefficients": [
+        0.0,
+        0.0,
+        0.0,
+        0.04674168242053983,
+        0.03379530863447836,
+        0.9966262047027772,
+        0.0005464043890340982,
+        0.17047291350656668,
+        0.3948158370578879,
+        0.512107542131757
+      ],
+      "fitRenderPairs": 141,
+      "postFitRankDiagnosticRenderPairs": 14,
+      "actualRenderedTrainViewsTotal": 310,
+      "runtimeSec": 20.915757933980785,
+      "sourceObsLockSHA": "03c8b1e921b878a77165ab9e6ed7d0da8610230e710e1766334e49bab64cdb53",
+      "nativeCandidatePSHA": "cf99dc5bf30d77a67fcdf0ecf7626aa1e1dd3e2ab8893dd89c94cb1cd442c6a1",
+      "groups": [
+        {
+          "view": 0,
+          "group": "silhouette",
+          "activeCells": 1178,
+          "groupScale": 0.02913582733740325
+        },
+        {
+          "view": 0,
+          "group": "lid",
+          "activeCells": 382,
+          "groupScale": 0.02558222550483254
+        },
+        {
+          "view": 0,
+          "group": "iris",
+          "activeCells": 272,
+          "groupScale": 0.03031695312954162
+        },
+        {
+          "view": 0,
+          "group": "brow",
+          "activeCells": 228,
+          "groupScale": 0.033113308926626096
+        },
+        {
+          "view": 0,
+          "group": "mouth",
+          "activeCells": 40,
+          "groupScale": 0.07905694150420949
+        },
+        {
+          "view": 90,
+          "group": "silhouette",
+          "activeCells": 1023,
+          "groupScale": 0.03126526997403612
+        },
+        {
+          "view": 90,
+          "group": "lid",
+          "activeCells": 118,
+          "groupScale": 0.04602873089491617
+        },
+        {
+          "view": 90,
+          "group": "iris",
+          "activeCells": 42,
+          "groupScale": 0.07715167498104596
+        },
+        {
+          "view": 90,
+          "group": "brow",
+          "activeCells": 63,
+          "groupScale": 0.0629940788348712
+        }
+      ],
+      "initialObjective": 2.848630200070728,
+      "finalObjective": 0.09554728689177218,
+      "iterations": [
+        {
+          "it": 0,
+          "before": 2.848630200070728,
+          "afterBest": 2.3983045860489174,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              2.3983045860489174
+            ],
+            [
+              0.5,
+              2.6046975967683745
+            ],
+            [
+              0.25,
+              2.710177321099185
+            ],
+            [
+              0.125,
+              2.7971862824996943
+            ]
+          ]
+        },
+        {
+          "it": 1,
+          "before": 2.3983045860489174,
+          "afterBest": 1.971176503654246,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              1.971176503654246
+            ],
+            [
+              0.5,
+              2.134454019043179
+            ],
+            [
+              0.25,
+              2.245249747792729
+            ],
+            [
+              0.125,
+              2.3366344905611482
+            ]
+          ]
+        },
+        {
+          "it": 2,
+          "before": 1.971176503654246,
+          "afterBest": 1.5309639419721581,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              1.5309639419721581
+            ],
+            [
+              0.5,
+              1.7447768527192156
+            ],
+            [
+              0.25,
+              1.858418934055705
+            ],
+            [
+              0.125,
+              1.9275931009419138
+            ]
+          ]
+        },
+        {
+          "it": 3,
+          "before": 1.5309639419721581,
+          "afterBest": 1.219235634721181,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              1.219235634721181
+            ],
+            [
+              0.5,
+              1.3475386060278873
+            ],
+            [
+              0.25,
+              1.420538471269127
+            ],
+            [
+              0.125,
+              1.4537189906672565
+            ]
+          ]
+        },
+        {
+          "it": 4,
+          "before": 1.219235634721181,
+          "afterBest": 1.0943296013659194,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              1.0943296013659194
+            ],
+            [
+              0.5,
+              1.1582823882775894
+            ],
+            [
+              0.25,
+              1.1817692884847597
+            ],
+            [
+              0.125,
+              1.1981014674797645
+            ]
+          ]
+        },
+        {
+          "it": 5,
+          "before": 1.0943296013659194,
+          "afterBest": 1.0214380143615114,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              1.0214380143615114
+            ],
+            [
+              0.5,
+              1.036287641751381
+            ],
+            [
+              0.25,
+              1.0832095506742068
+            ],
+            [
+              0.125,
+              1.0933402887222667
+            ]
+          ]
+        },
+        {
+          "it": 6,
+          "before": 1.0214380143615114,
+          "afterBest": 0.47728508335473463,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              0.47728508335473463
+            ],
+            [
+              0.5,
+              0.8110843133733198
+            ],
+            [
+              0.25,
+              0.9550633038660723
+            ],
+            [
+              0.125,
+              1.0399320369426786
+            ]
+          ]
+        },
+        {
+          "it": 7,
+          "before": 0.47728508335473463,
+          "afterBest": 0.09554728689177218,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              0.09554728689177218
+            ],
+            [
+              0.5,
+              0.21835237385698708
+            ],
+            [
+              0.25,
+              0.31232032210871585
+            ],
+            [
+              0.125,
+              0.3889150647617887
+            ]
+          ]
+        }
+      ],
+      "neutralDataJacobian": {
+        "singularValues": [
+          14.184080934202202,
+          9.209565962026456,
+          5.205062739374031,
+          3.769300962842015,
+          3.450582647556317,
+          2.8962501191490975,
+          1.8036517460387227,
+          1.3469174971748463,
+          0.6015654369859817,
+          0.36006807592050694
+        ],
+        "numericalRankRelative1e-5": 10,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 8,
+        "individualColumnNorms": [
+          2.098589363237517,
+          1.853931196400582,
+          2.882763832764253,
+          3.5376721754612968,
+          2.8382659249206013,
+          3.0670889521719205,
+          8.852790047760653,
+          0.6132919478562573,
+          13.51548834593021,
+          6.753695643115902
+        ],
+        "weakestModes": [
+          {
+            "A": 0.24029034084317324,
+            "E": 0.7621495208243387,
+            "O": -0.6011561028590683,
+            "EYE_BIG": -0.0,
+            "EYE_Narrowed1": -0.0,
+            "EYE_Narrowed2": -0.0,
+            "EYE_close": -0.0,
+            "PUPIL_round": -0.0,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          },
+          {
+            "A": -0.0,
+            "E": -0.0,
+            "O": -0.0,
+            "EYE_BIG": -0.03322489329133074,
+            "EYE_Narrowed1": 0.04400053489216077,
+            "EYE_Narrowed2": -0.009551433123818702,
+            "EYE_close": -0.014029570076402497,
+            "PUPIL_round": -0.9983346135859139,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          },
+          {
+            "A": 0.8034577885557769,
+            "E": -0.5036851742170033,
+            "O": -0.3174221594077,
+            "EYE_BIG": -0.0,
+            "EYE_Narrowed1": -0.0,
+            "EYE_Narrowed2": -0.0,
+            "EYE_close": -0.0,
+            "PUPIL_round": -0.0,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          }
+        ]
+      },
+      "finalDataJacobian": {
+        "singularValues": [
+          10.847877912726219,
+          10.095913174058657,
+          3.769300962842015,
+          3.5862591681774885,
+          2.972990597013656,
+          2.0692677630358642,
+          1.3469174971748463,
+          1.2316637283997809,
+          0.36006807592050694,
+          0.22934133883984098
+        ],
+        "numericalRankRelative1e-5": 10,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 8,
+        "individualColumnNorms": [
+          2.098589363237517,
+          1.853931196400582,
+          2.882763832764253,
+          2.2271808873942334,
+          4.919459867126241,
+          2.951345718422994,
+          9.48873759071849,
+          0.232065830385158,
+          9.348529358931918,
+          5.639011400454604
+        ],
+        "weakestModes": [
+          {
+            "A": -0.0,
+            "E": -0.0,
+            "O": -0.0,
+            "EYE_BIG": -0.0,
+            "EYE_Narrowed1": -0.0,
+            "EYE_Narrowed2": -0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": -0.0,
+            "eyebrows_top": -0.510576792721405,
+            "eyebrows_under": -0.8598321573041587
+          },
+          {
+            "A": 0.8034577885557769,
+            "E": -0.5036851742170033,
+            "O": -0.3174221594077,
+            "EYE_BIG": -0.0,
+            "EYE_Narrowed1": -0.0,
+            "EYE_Narrowed2": -0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": -0.0,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          },
+          {
+            "A": -0.0,
+            "E": -0.0,
+            "O": -0.0,
+            "EYE_BIG": -0.016794587071810654,
+            "EYE_Narrowed1": -0.00019738576369357695,
+            "EYE_Narrowed2": -0.0020754995151334157,
+            "EYE_close": -0.0014195291332194484,
+            "PUPIL_round": -0.9998557796616221,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "case02",
+      "arm": "A",
+      "coefficientOrder": [
+        "A",
+        "E",
+        "O",
+        "EYE_BIG",
+        "EYE_Narrowed1",
+        "EYE_Narrowed2",
+        "EYE_close",
+        "PUPIL_round",
+        "eyebrows_top",
+        "eyebrows_under"
+      ],
+      "coefficients": [
+        0.06181727096456206,
+        0.10009286948285451,
+        0.03346260037738203,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.06770077458349269,
+        0.0
+      ],
+      "fitRenderPairs": 65,
+      "postFitRankDiagnosticRenderPairs": 13,
+      "actualRenderedTrainViewsTotal": 156,
+      "runtimeSec": 9.677549181040376,
+      "sourceObsLockSHA": "03c8b1e921b878a77165ab9e6ed7d0da8610230e710e1766334e49bab64cdb53",
+      "nativeCandidatePSHA": "cae02c80a871319ae24aea339acd68bc718e42d993dc830a6661e73d729cb119",
+      "groups": [
+        {
+          "view": 0,
+          "group": "silhouette",
+          "activeCells": 1178,
+          "groupScale": 0.02913582733740325
+        },
+        {
+          "view": 90,
+          "group": "silhouette",
+          "activeCells": 1023,
+          "groupScale": 0.03126526997403612
+        }
+      ],
+      "initialObjective": 0.000748411534701857,
+      "finalObjective": 6.340990258213662e-05,
+      "iterations": [
+        {
+          "it": 0,
+          "before": 0.000748411534701857,
+          "afterBest": 0.0001641244943898491,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              0.0001641244943898491
+            ],
+            [
+              0.5,
+              0.0003694157765788893
+            ],
+            [
+              0.25,
+              0.0005658387926295707
+            ],
+            [
+              0.125,
+              0.0006416735300244503
+            ]
+          ]
+        },
+        {
+          "it": 1,
+          "before": 0.0001641244943898491,
+          "afterBest": 6.408093038204381e-05,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              6.408093038204381e-05
+            ],
+            [
+              0.5,
+              9.071539815386712e-05
+            ],
+            [
+              0.25,
+              0.0001654850189846105
+            ],
+            [
+              0.125,
+              0.00016477495937177177
+            ]
+          ]
+        },
+        {
+          "it": 2,
+          "before": 6.408093038204381e-05,
+          "afterBest": 6.340990258213662e-05,
+          "scale": 0.25,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              0.00010845673749625858
+            ],
+            [
+              0.5,
+              7.821904689612028e-05
+            ],
+            [
+              0.25,
+              6.340990258213662e-05
+            ],
+            [
+              0.125,
+              6.371960806658309e-05
+            ]
+          ]
+        },
+        {
+          "it": 3,
+          "before": 6.340990258213662e-05,
+          "afterBest": 6.34081153687845e-05,
+          "scale": 0.125,
+          "accepted": false,
+          "candidateObjective": [
+            [
+              1,
+              6.410631685968182e-05
+            ],
+            [
+              0.5,
+              6.355504915394857e-05
+            ],
+            [
+              0.25,
+              6.343171072630243e-05
+            ],
+            [
+              0.125,
+              6.34081153687845e-05
+            ]
+          ]
+        }
+      ],
+      "neutralDataJacobian": {
+        "singularValues": [
+          0.2235706775102591,
+          0.18053339379657288,
+          0.08539639992107723,
+          0.07477938017178325,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numericalRankRelative1e-5": 4,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 0,
+        "individualColumnNorms": [
+          0.09770396866886286,
+          0.1381742775891818,
+          0.09770396866886286,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.19540793733772574,
+          0.1381742775891818
+        ],
+        "weakestModes": [
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 1.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 1.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": -0.7071067811865475,
+            "E": -4.53646148736883e-17,
+            "O": 0.7071067811865475,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          }
+        ]
+      },
+      "finalDataJacobian": {
+        "singularValues": [
+          0.2970367878453428,
+          0.13817427758918183,
+          0.08502824003225129,
+          3.7258062787656685e-17,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "numericalRankRelative1e-5": 3,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 0,
+        "individualColumnNorms": [
+          0.15448353871566814,
+          0.15448353871566814,
+          0.21847271561508697,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.09770396866886287,
+          0.09770396866886287
+        ],
+        "weakestModes": [
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 1.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 1.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 1.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          }
+        ]
+      }
+    },
+    {
+      "case": "case02",
+      "arm": "B",
+      "coefficientOrder": [
+        "A",
+        "E",
+        "O",
+        "EYE_BIG",
+        "EYE_Narrowed1",
+        "EYE_Narrowed2",
+        "EYE_close",
+        "PUPIL_round",
+        "eyebrows_top",
+        "eyebrows_under"
+      ],
+      "coefficients": [
+        0.036106352192305964,
+        0.11004544676970206,
+        0.012487663009153055,
+        0.0,
+        0.21642476465056382,
+        0.0,
+        0.16504241705220218,
+        1.0,
+        0.3082981766245595,
+        0.3763626412396831
+      ],
+      "fitRenderPairs": 145,
+      "postFitRankDiagnosticRenderPairs": 15,
+      "actualRenderedTrainViewsTotal": 320,
+      "runtimeSec": 25.3192765499698,
+      "sourceObsLockSHA": "03c8b1e921b878a77165ab9e6ed7d0da8610230e710e1766334e49bab64cdb53",
+      "nativeCandidatePSHA": "74c0cc49c888a6b9972027bc94f110b6da38804f252b8f2d3a39440f247cac24",
+      "groups": [
+        {
+          "view": 0,
+          "group": "silhouette",
+          "activeCells": 1178,
+          "groupScale": 0.02913582733740325
+        },
+        {
+          "view": 0,
+          "group": "lid",
+          "activeCells": 566,
+          "groupScale": 0.02101656758545993
+        },
+        {
+          "view": 0,
+          "group": "iris",
+          "activeCells": 272,
+          "groupScale": 0.03031695312954162
+        },
+        {
+          "view": 0,
+          "group": "brow",
+          "activeCells": 228,
+          "groupScale": 0.033113308926626096
+        },
+        {
+          "view": 0,
+          "group": "mouth",
+          "activeCells": 46,
+          "groupScale": 0.07372097807744857
+        },
+        {
+          "view": 90,
+          "group": "silhouette",
+          "activeCells": 1023,
+          "groupScale": 0.03126526997403612
+        },
+        {
+          "view": 90,
+          "group": "lid",
+          "activeCells": 159,
+          "groupScale": 0.03965257928590721
+        },
+        {
+          "view": 90,
+          "group": "iris",
+          "activeCells": 36,
+          "groupScale": 0.08333333333333333
+        },
+        {
+          "view": 90,
+          "group": "brow",
+          "activeCells": 63,
+          "groupScale": 0.0629940788348712
+        }
+      ],
+      "initialObjective": 6.548930589271691,
+      "finalObjective": 4.879958920399412,
+      "iterations": [
+        {
+          "it": 0,
+          "before": 6.548930589271691,
+          "afterBest": 6.321131583125611,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              6.321131583125611
+            ],
+            [
+              0.5,
+              6.430528614728702
+            ],
+            [
+              0.25,
+              6.481653808612693
+            ],
+            [
+              0.125,
+              6.532066894741138
+            ]
+          ]
+        },
+        {
+          "it": 1,
+          "before": 6.321131583125611,
+          "afterBest": 5.913945338182173,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.913945338182173
+            ],
+            [
+              0.5,
+              6.124972518766798
+            ],
+            [
+              0.25,
+              6.2546016316029345
+            ],
+            [
+              0.125,
+              6.29354152883309
+            ]
+          ]
+        },
+        {
+          "it": 2,
+          "before": 5.913945338182173,
+          "afterBest": 5.791296079896711,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.791296079896711
+            ],
+            [
+              0.5,
+              5.854636938270667
+            ],
+            [
+              0.25,
+              5.888273744111595
+            ],
+            [
+              0.125,
+              5.895486122128019
+            ]
+          ]
+        },
+        {
+          "it": 3,
+          "before": 5.791296079896711,
+          "afterBest": 5.772202665174632,
+          "scale": 0.5,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.78204185277895
+            ],
+            [
+              0.5,
+              5.772202665174632
+            ],
+            [
+              0.25,
+              5.782444157406937
+            ],
+            [
+              0.125,
+              5.7729234399879354
+            ]
+          ]
+        },
+        {
+          "it": 4,
+          "before": 5.772202665174632,
+          "afterBest": 5.743230480415023,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.743230480415023
+            ],
+            [
+              0.5,
+              5.754002432297403
+            ],
+            [
+              0.25,
+              5.774560618443737
+            ],
+            [
+              0.125,
+              5.763412185328523
+            ]
+          ]
+        },
+        {
+          "it": 5,
+          "before": 5.743230480415023,
+          "afterBest": 5.699940573261383,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.699940573261383
+            ],
+            [
+              0.5,
+              5.729755660520002
+            ],
+            [
+              0.25,
+              5.739329457795521
+            ],
+            [
+              0.125,
+              5.7507223705797985
+            ]
+          ]
+        },
+        {
+          "it": 6,
+          "before": 5.699940573261383,
+          "afterBest": 5.517157771401647,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              5.517157771401647
+            ],
+            [
+              0.5,
+              5.732071223800549
+            ],
+            [
+              0.25,
+              5.70805463961442
+            ],
+            [
+              0.125,
+              5.695029442405547
+            ]
+          ]
+        },
+        {
+          "it": 7,
+          "before": 5.517157771401647,
+          "afterBest": 4.879958920399412,
+          "scale": 1,
+          "accepted": true,
+          "candidateObjective": [
+            [
+              1,
+              4.879958920399412
+            ],
+            [
+              0.5,
+              5.180467358128309
+            ],
+            [
+              0.25,
+              5.371561420419783
+            ],
+            [
+              0.125,
+              5.4597108183934875
+            ]
+          ]
+        }
+      ],
+      "neutralDataJacobian": {
+        "singularValues": [
+          14.184080934202202,
+          8.708436239909297,
+          5.205062739374031,
+          3.5154233466564198,
+          3.2355516581513126,
+          2.6502813896336566,
+          1.6576517763002645,
+          1.256374737782666,
+          0.6278250738838753,
+          0.33623561242464844
+        ],
+        "numericalRankRelative1e-5": 10,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 8,
+        "individualColumnNorms": [
+          1.9572627792999022,
+          1.7295198380237586,
+          2.688422719303562,
+          3.238598523122714,
+          2.563624545275798,
+          2.8079750247069692,
+          8.43275322894505,
+          0.6441113983342108,
+          13.51548834593021,
+          6.753695643115902
+        ],
+        "weakestModes": [
+          {
+            "A": 0.23996139101188524,
+            "E": 0.7622704540219614,
+            "O": -0.6011341661798925,
+            "EYE_BIG": -0.0,
+            "EYE_Narrowed1": -0.0,
+            "EYE_Narrowed2": -0.0,
+            "EYE_close": -0.0,
+            "PUPIL_round": -0.0,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          },
+          {
+            "A": -0.0,
+            "E": -0.0,
+            "O": -0.0,
+            "EYE_BIG": -0.04127926550853106,
+            "EYE_Narrowed1": 0.06662707401067289,
+            "EYE_Narrowed2": -0.013966641574594074,
+            "EYE_close": -0.017823935220755486,
+            "PUPIL_round": -0.9966664916130299,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          },
+          {
+            "A": 0.8035505387231832,
+            "E": -0.5034222898427795,
+            "O": -0.3176043604976718,
+            "EYE_BIG": -0.0,
+            "EYE_Narrowed1": -0.0,
+            "EYE_Narrowed2": -0.0,
+            "EYE_close": -0.0,
+            "PUPIL_round": -0.0,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          }
+        ]
+      },
+      "finalDataJacobian": {
+        "singularValues": [
+          12.704819354086505,
+          6.574429399314343,
+          6.388335032984347,
+          2.2414870557021906,
+          2.1854925090794843,
+          1.7998416684168121,
+          1.5857602151319554,
+          1.0957901362467162,
+          0.9651592677409537,
+          0.7965221691232196
+        ],
+        "numericalRankRelative1e-5": 10,
+        "effectiveRankAt0_1StepAnd0_1NormalizedPx": 8,
+        "individualColumnNorms": [
+          3.748297370142618,
+          1.9336619631277747,
+          5.2146912827573555,
+          2.4296170215494253,
+          2.6203259705249167,
+          2.2523752447988246,
+          6.018866937286313,
+          0.8887444671789392,
+          10.653058619333263,
+          7.102070989008458
+        ],
+        "weakestModes": [
+          {
+            "A": 0.0,
+            "E": 0.0,
+            "O": 0.0,
+            "EYE_BIG": 0.1276852638001008,
+            "EYE_Narrowed1": 0.8280105604324737,
+            "EYE_Narrowed2": -0.18693476667405745,
+            "EYE_close": -0.28908448429791495,
+            "PUPIL_round": -0.4237694410494036,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": 0.5986472800059273,
+            "E": -0.7759006702829249,
+            "O": -0.19899644216923404,
+            "EYE_BIG": 0.0,
+            "EYE_Narrowed1": 0.0,
+            "EYE_Narrowed2": 0.0,
+            "EYE_close": 0.0,
+            "PUPIL_round": 0.0,
+            "eyebrows_top": 0.0,
+            "eyebrows_under": 0.0
+          },
+          {
+            "A": -0.0,
+            "E": -0.0,
+            "O": -0.0,
+            "EYE_BIG": -0.18123572032568472,
+            "EYE_Narrowed1": -0.376855288187602,
+            "EYE_Narrowed2": 0.0722926562628027,
+            "EYE_close": 0.11111768963856626,
+            "PUPIL_round": -0.898643609192724,
+            "eyebrows_top": -0.0,
+            "eyebrows_under": -0.0
+          }
+        ]
+      }
+    }
+  ],
+  "truthAccess": "No reads of author target weights/native target P or held images in this script. Final data Jacobian diagnostics after frozen parameter choice."
+}

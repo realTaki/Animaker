@@ -1,0 +1,30 @@
+# Q2/e20 follow-up C — observed aperture family, then native continuous estimation
+**Useful scoped eye-family selection/estimation; physical whole-expression gate remains REJECT.** The original two actual author poses A/B source/evidence remain immutable. This is deliberately post-result mechanism follow-up, not new blind cases: all five previous held views are historical regression. A newly selected actual updated v1.1 author wink provides a separate genuine source qualification, but the frozen symmetric-family procedure abstains.
+
+Original CC0 Akane minto_akayama (creator https://booth.pm/ja/items/8861598), same original source geometry+texture, source 0/+90 cameras, original actual author F01_JITO/F02_smile and original ten source candidate keys. No access to actual target coefficients/native target P in C fitter; original author metadata was known in source discovery, but class/function selection uses only true training pixels and original known source basis endpoint renders. Source-assisted semantic masks and already present original unlit RGB used, not an independent automatic landmark detector. Current source case03 is the actual original updated F03_wink.anim from 1.1 patch chosen prospectively by filename; v1.0 inventory metadata was earlier exposed, exact updated clip values/images not accessed before the new source lock. Source original actual mesh fully preserved; no new role geometry, no source asset/texture distribution.
+
+## Function selection then continuous strength
+Real two-eye visible iris + pale-sclera-like mask inside actual original fixed front eye windows. Compare area and robust vertical span to same neutral true source render; actual cases:
+- Original case01 open: each eye area .861696 / height .774194 / iris .796078.
+- Original case02 closed: each eye area, height, iris and sclera-like pixels all zero.
+- Known original native PUPIL_round endpoint leaves aperture .891292 and sclera-like 1.1556; it is not a genuine closed eyelid. Original candidate eye functions are classified by actual observed own endpoint: big/narrow1/narrow2 open, close closed.
+- New updated actor wink source has one eye exactly neutral-visible area/height and other entirely zero; prelocked asymmetric/ambiguous abstention. Actual new source clip SHA9c34021e… and after freeze evaluator disclosed three of its four nonzero native keys outside original restricted ten. No candidate, no held, no new fitted identity success.
+
+C selects one source-compatible actual native eyelid function from real 2D observed aperture/lid/iris masks at .25/.5/.75/1 strengths; no true target values. Then continuous fit uses exactly same original B normalized objective (neutral objective parity exact) and BVLS update, eye member restricted plus aperture class guard; all original independent mouth and brow controls retained, and pupil control only allowed for open class. Source extra RGB-derived aperture information, categorical restriction and accepted class guard are one bundled intervention, not isolated factor inference. Original A/B unused wrong function preserved. Actual selected case01 native EYE_Narrowed2@1 (next distinct branch score margin .361), C .9996; case02 EYE_close@1→.9999, PUPIL_round=0. Actual two fitted cases cost 12+75 and 4+75 paired render calls selection+continuous, both ≤193 cap as original, final Jacobian diagnostics separate. Fresh wink zero selection/fit.
+
+## Actual results (historical angle regression / same two original author poses)
+| Metric | Original A | Original B | C |
+|---|---:|---:|---:|
+| All 10 coefficient MAE | .11842 | .18567 | .02504 |
+| Actual active coefficient MAE | .46917 | .23792 | .06329 |
+| True selected vertex RMS mm | 3.989 | 2.161 | .803 |
+| True full native vertex RMS mm | 3.216 |1.872 | .574 |
+| True target-moved RMS mm | 8.043 |3.513 |1.646 |
+| Mean five historical common depth MAE mm | .5884 | .3643 | .03169 |
+| Historical local visible feature IoU | .3573 |.5975 |.6933 |
+| Historical outer mask IoU | .99761 |.99885 |.99975 |
+
+C fixes the genuine closed smile eye (actual source vs C both iris and pale aperture counts zero; prior B falsely showed open/pupil-shifted eyes). Case01 C selected native RMS .801 vs original B .328mm, local IoU .737 vs B .853; true selected and full source-author strict contact ID sets now exact (0 new/removed) rather than B14/26 new. Brow height still less close than B. Case02 C selected RMS .805mm vs prior B3.993, historical local .650 vs .342, true selected/full pair novel35/35 vs B135/583, eye-only category has **zero novel pair IDs vs actual author**. But C introduces34 new skin strict triangle pairs; original exact author closed pose has 0 skin strict pairs and 8 selected nearzero area triangles, direction/source defects separate. Absolute coefficient and static geometry/visibility regression gates pass; strict physical gate fails, no overall pass.
+Actual read-only witness localization: all 34 novel skin pairs involve only 29 actual native vertices near oral region Y1.2065–1.2155m / |X|≤8.65mm; differing source mouth A/E/O contributions max .265/.623/.143mm, eye-close delta at these vertices max2.83e−8mm, max net difference .298mm. This is **oral function interference**, not failure of the corrected eyelid closure. Source target author's E mouth.197; C retains unlocked multiple A/E/O strengths. Further mouth-family identification/contact gating is a distinct mechanism, not another eye retune. All broad shape and physical comparisons use original real exact geometry, no arbitrary synthetic target errors.
+
+No new role or full animation, topology or native expression acceptance. User-visible actual ordinary source/old A/B/C and fresh asymmetric source proof in figures. Exact source lock / result freeze, original A/B preserved. Candidate native arrays/author source archive/raw atlas excluded from source-safe handoff. The sole canonical archive owner incorporates C into the **one existing Q2/e20 reader**, preserving earlier A/B result and source bytes; reader-extension-cells.json supplies proposed additional cells, not a second user-facing notebook.

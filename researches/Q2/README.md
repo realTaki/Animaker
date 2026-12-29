@@ -26,6 +26,8 @@
 
 - [e19](e19/experiment.ipynb): explicit local depth functions versus independent vertex fitting (Sick to Akane, actual CC0 donor/target). 9 vs151 controls; 8 held depth MAE seed/A/B3.763/2.532/2.796mm and static compact noninferiority, but two new local bilateral-blink strict pair identities and both visual failures. Original TRF failure and matrix-equivalent BVLS repair preserved; [source replay](e19/PORTABLE.md).
 
+- [e20](e20/experiment.ipynb): actual authored Akane native expression inverse, original held A/B 7/13; observed aperture-family C 7/10 on the same historical views, selected true RMS A/B/C3.989/2.161/.803 mm and correct eye closure, but 34 actual new oral skin pairs. A fresh real unilateral wink abstains; no new held generalization or whole-expression acceptance.
+
 For actual e1–e3, the [shared historical study workflow](actual-workflow/README.md) organizes the 24 original path-adapted scripts, dependencies, exact input/receipt identities, and three analytical figures. These entries share their real camera and fitting code.
 
 The [actual Willow continuous-carrier role study](../../tasks/willow/studies/semantic-face-patch/README.md) adds an exploratory engineering result: local cuts preserve most parent facets and unchanged position/normal values through a shared physical assembly. A useful next controlled comparison is same-carrier extraction versus a separately fitted patch and transition collar, on a visually coherent shared face with matched feature controls. Compare retained geometry, the physical seam and neighboring normal bands, held contours, and local edit response.

@@ -1,0 +1,40 @@
+case01 true active native verts 286 native baseline/target selected pairs 378 422
+case02 true active native verts 1056 native baseline/target selected pairs 378 278
+aggregate {
+  "Seed": {
+    "coefficientMAE": 0.12585,
+    "activeCoefficientMAE": 0.5161666666666667,
+    "heldMeanOuterIoU": 0.9975542187013839,
+    "heldMeanContourPx": 0.12690014798712787,
+    "heldMeanCommonDepthMAEMM": 0.5925205352698558,
+    "heldMeanCommonRGBMAE": 8.398270485425517,
+    "heldLocalFeatureIoU": 0.31564184938003487,
+    "meanSelectedVertexRMSMM": 4.078817632032885,
+    "meanAllNativeVertexRMSMM": 3.276919681564838,
+    "meanTrueMovedVertexRMSMM": 8.240764409945742
+  },
+  "A": {
+    "coefficientMAE": 0.11841859784543395,
+    "activeCoefficientMAE": 0.469172491730546,
+    "heldMeanOuterIoU": 0.9976127956870873,
+    "heldMeanContourPx": 0.12182701810815079,
+    "heldMeanCommonDepthMAEMM": 0.588357636719344,
+    "heldMeanCommonRGBMAE": 8.38045252407165,
+    "heldLocalFeatureIoU": 0.35726332890359935,
+    "meanSelectedVertexRMSMM": 3.9886799502891055,
+    "meanAllNativeVertexRMSMM": 3.215946210596283,
+    "meanTrueMovedVertexRMSMM": 8.043444469301324
+  },
+  "B": {
+    "coefficientMAE": 0.18567226086659236,
+    "activeCoefficientMAE": 0.23791579355588688,
+    "heldMeanOuterIoU": 0.9988453912923192,
+    "heldMeanContourPx": 0.05684346649365212,
+    "heldMeanCommonDepthMAEMM": 0.3643298203950336,
+    "heldMeanCommonRGBMAE": 5.429822275341255,
+    "heldLocalFeatureIoU": 0.5975311485478817,
+    "meanSelectedVertexRMSMM": 2.1606033729147986,
+    "meanAllNativeVertexRMSMM": 1.8716313815056158,
+    "meanTrueMovedVertexRMSMM": 3.512679700489407
+  }
+} gates {'meanCoefficientMAEAbsolute': False, 'meanCoefficientMAEReduction': False, 'meanActiveCoefficientMAEAbsolute': False, 'selectedVertexRMSRelative': True, 'fullOriginalVertexRMSRelative': True, 'heldDepthRelative': True, 'heldOuterIoUNoninferior': True, 'heldLocalMaskIoUGain': True, 'selectedVertexRMSAbsolute': False, 'heldDepthAbsolute': True, 'physicalNewSelectedPairsZeroEveryCase': False, 'physicalNewSkinPairsZeroEveryCase': True, 'physicalNewFullPairsZeroEveryCase': False}
