@@ -1,0 +1,1 @@
+Before any forward objective/solver call, NumPy mixed advanced-array indexing returned transposed leading axes, causing unpack ValueError. Replaced only indexing expression to explicit staged indexing world[:,n][:,:,:3,3]. Original source and prereg preserved, no score/fit/held read. Same actual world matrices/observations and controls.

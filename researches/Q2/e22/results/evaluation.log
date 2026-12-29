@@ -1,0 +1,55 @@
+case01 {'A': {'nativeOpticsRMS': 0.0, 'redHeldIoU': 1.0, 'opticalHeldIoU': 1.0, 'novelIDsOccurrences': 0}, 'B': {'nativeOpticsRMS': 0.0, 'redHeldIoU': 1.0, 'opticalHeldIoU': 1.0, 'novelIDsOccurrences': 0}}
+case02 {'A': {'nativeOpticsRMS': 0.514689, 'redHeldIoU': 0.8823779818452863, 'opticalHeldIoU': 0.9521453605018492, 'novelIDsOccurrences': 14}, 'B': {'nativeOpticsRMS': 0.0, 'redHeldIoU': 1.0, 'opticalHeldIoU': 1.0, 'novelIDsOccurrences': 0}}
+{
+  "aggregate": {
+    "A": {
+      "actualQualifiedCaseCount": 2,
+      "actualMeanSelectedOpticsRMSMM": 0.25734461722535973,
+      "actualWorstSelectedOpticsRMSMM": 0.5146892344507195,
+      "actualWorstSelectedOpticsP95MM": 0.5146920680998492,
+      "heldMeanVisibleRedCueIoU": 0.9411889909226432,
+      "heldMeanActualOpticsIoU": 0.9760726802509245,
+      "heldMeanCommonOpticalDepthMM": 0.13306201282214253,
+      "actualNovelOpticalStrictPairOccurrences": 14,
+      "actualNovelDegenerateOccurrences": 0,
+      "allNonGazeNativePExact": true,
+      "gates": {
+        "nativeSelectedOpticsRMS": true,
+        "nativeSelectedOpticsP95": true,
+        "heldBothOpticalIoU": false,
+        "heldCommonOpticalDepth": true,
+        "noNovelStrictOrDegenerate": false,
+        "nonGazePExact": true
+      }
+    },
+    "B": {
+      "actualQualifiedCaseCount": 2,
+      "actualMeanSelectedOpticsRMSMM": 0.0,
+      "actualWorstSelectedOpticsRMSMM": 0.0,
+      "actualWorstSelectedOpticsP95MM": 0.0,
+      "heldMeanVisibleRedCueIoU": 1.0,
+      "heldMeanActualOpticsIoU": 1.0,
+      "heldMeanCommonOpticalDepthMM": 0.0,
+      "actualNovelOpticalStrictPairOccurrences": 0,
+      "actualNovelDegenerateOccurrences": 0,
+      "allNonGazeNativePExact": true,
+      "gates": {
+        "nativeSelectedOpticsRMS": true,
+        "nativeSelectedOpticsP95": true,
+        "heldBothOpticalIoU": true,
+        "heldCommonOpticalDepth": true,
+        "noNovelStrictOrDegenerate": true,
+        "nonGazePExact": true
+      }
+    }
+  },
+  "relative": {
+    "opticsRMSGainOrNoninferiority": true,
+    "heldOrdinaryRedIoUNoninferior": true,
+    "heldActualOpticalIoUNoninferior": true,
+    "heldVisibleOpticalDepthNoninferior": true,
+    "noNovelPhysicalRegression": true,
+    "BAllModelGates": true
+  },
+  "numericSec": 8.537691585952416
+}

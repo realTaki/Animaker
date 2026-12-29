@@ -1,0 +1,1644 @@
+{
+  "scope": "Actual fixed native role sources and ordinary Three r179 rendering. B no-cull reference for pixel visibility, not artistic truth. All actual native world Float32 pose digests, every posed local vertex containment and actual native morph fallback tested at14 fixed source clip times. Warm two repeats per role, fixed order, viewport256px, rendering and gl.finish separated from untimed pixel/pose checks. No new geometry.",
+  "actualPreregSHA256": "62d7f78a29eb23f2e9d0f4f6cef26daa613aafb12e930450ec3596fd70a9f915",
+  "actualSourceMetadataSHA256": "4e21416fa42d585583c18827a7ba91815ea80f21476829fc9189db5ee6b61280",
+  "actualRendererReceiptSHA256": "5bfdafcfebca11eb71591fd0f2632cc2bb35e47947180c70bff6517c6ac2b6c2",
+  "actualBoardSHA256": "f3dd8a8b8924baf2a67dc60d1f8b88a12e44cf596b018aaa12c7e92b50e575f5",
+  "actualCaptureWallSeconds": 59.759809007984586,
+  "backend": "Three r179 WebGLRenderer SwiftShader native GLTFLoader",
+  "webGL": {
+    "renderer": "WebKit WebGL",
+    "vendor": "WebKit",
+    "unmaskedRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "safety": {
+    "C_allActualPixelsExactVsB": true,
+    "D_allActualPixelsExactVsB": true,
+    "allActualNativePoseWorldPositionsExact": true,
+    "C_allActualPosedVertexBoundsEnclose": true,
+    "D_allActualPosedVertexBoundsEnclose": true,
+    "D_ActualNativeMorphFallbackExercised": true
+  },
+  "actualSafetyPassed": 6,
+  "actualSafetyTotal": 6,
+  "actualSafetyPass": true,
+  "roles": {
+    "Willow": {
+      "actualNativeMetadata": {
+        "nativeSkinnedMeshes": 215,
+        "nativeV": 183038,
+        "nativeT": 326632,
+        "actualDValidCaches": 215,
+        "actualDJointBoxes": 773,
+        "actualDPrepareMs": 151.59999990463257,
+        "actualDWeightSumRange": [
+          0.9999999552965164,
+          1.0000000447034836
+        ]
+      },
+      "arms": {
+        "A": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 10,
+            "actualAllPixelsEqualVsNoCull": false,
+            "actualPixelMismatchFrames": 7,
+            "actualTotalDifferentPixels": 45728,
+            "actualTotalMissingReferenceForeground": 43892,
+            "actualMaxRGBADelta": 201,
+            "actualSphereOmissionFrames": 9,
+            "actualMaxOutsideSphereM": 1.3468415816936745,
+            "actualOutsideSphereVertexOccurrences": 982789,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 21,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 20,
+          "timing": {
+            "poseMs": {
+              "median": 5.299999952316284,
+              "p95": 9.720000046491624,
+              "mean": 6.125000005960464
+            },
+            "boundUpdateMs": {
+              "median": 0.0,
+              "p95": 0.10000002384185791,
+              "mean": 0.01499999761581421
+            },
+            "renderMs": {
+              "median": 5.100000023841858,
+              "p95": 60.26499997377396,
+              "mean": 11.064999997615814
+            },
+            "totalMs": {
+              "median": 10.499999940395355,
+              "p95": 65.5399999320507,
+              "mean": 17.205000001192094
+            },
+            "drawCalls": {
+              "median": 76.0,
+              "p95": 94.0,
+              "mean": 65.7
+            },
+            "drawTriangles": {
+              "median": 156260.0,
+              "p95": 156628.0,
+              "mean": 123123.6
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "W-travel-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "815404951729128a01c8621377825ce5dafc3fbb3e4a4ca602c4cfdad5051cae",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-1",
+              "vsNoCull": {
+                "differentPixels": 99,
+                "missingReferenceForeground": 56,
+                "extraForeground": 0,
+                "maxChannelDelta": 201,
+                "MAE": 0.11925125122070312
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "b81f673956a604b8a280492325b799c6e96143d423ae949f53d5d9317ba029c4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 112362,
+                "actualMaxOutsideSphereM": 0.7388745780548602
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 75
+            },
+            {
+              "case": "W-travel-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "0491b240253c26c27cd54a0c578aa78339838f90ff86ade37afbb08a69a0361d",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 168754,
+                "actualMaxOutsideSphereM": 1.1793581188646207
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-3",
+              "vsNoCull": {
+                "differentPixels": 2191,
+                "missingReferenceForeground": 410,
+                "extraForeground": 0,
+                "maxChannelDelta": 188,
+                "MAE": 0.9763755798339844
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "6f7d2bb583d9ee028f1cdf4ebe58b86023460be092131fbc1a858b882ed70287",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 183038,
+                "actualMaxOutsideSphereM": 1.1933227690169403
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 54
+            },
+            {
+              "case": "W-travel-4",
+              "vsNoCull": {
+                "differentPixels": 22422,
+                "missingReferenceForeground": 22422,
+                "extraForeground": 0,
+                "maxChannelDelta": 201,
+                "MAE": 31.593395233154297
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ccb2137beb1791bbfcc3aa798aea6eead5ec52447bf3fe5a32cbf1246c984296",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 183038,
+                "actualMaxOutsideSphereM": 1.3451213132355426
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 0
+            },
+            {
+              "case": "W-travel-5",
+              "vsNoCull": {
+                "differentPixels": 21004,
+                "missingReferenceForeground": 21004,
+                "extraForeground": 0,
+                "maxChannelDelta": 201,
+                "MAE": 29.75442123413086
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "917eba11ac0bf3c92d3c7b3cf8dc21897766f90d698a29fadd547634acb8abe4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 183038,
+                "actualMaxOutsideSphereM": 1.3468415816936745
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 0
+            },
+            {
+              "case": "W-blink-0",
+              "vsNoCull": {
+                "differentPixels": 4,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 39,
+                "MAE": 0.00103759765625
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "110f024e3de06ea2135b844e7e4ca5e6c4ca3f2f20d9681963a1050b628a1d9e",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 38175,
+                "actualMaxOutsideSphereM": 0.43566328991144737
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 94
+            },
+            {
+              "case": "W-blink-1",
+              "vsNoCull": {
+                "differentPixels": 4,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 39,
+                "MAE": 0.00103759765625
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "7dc55d104615b62b54f433efc627a4608ca0b002fc239f3c273d429223c2c249",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 38044,
+                "actualMaxOutsideSphereM": 0.43566328991144737
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {},
+              "qualityDrawCalls": 94
+            },
+            {
+              "case": "W-blink-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "05b1f30a28931120ddfe3966451f68733ef1cd9aea1821dbab7ba2676fd56294",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 38165,
+                "actualMaxOutsideSphereM": 0.43566328991144737
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {},
+              "qualityDrawCalls": 94
+            },
+            {
+              "case": "W-smile",
+              "vsNoCull": {
+                "differentPixels": 4,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 39,
+                "MAE": 0.00103759765625
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "02b50f100ad97e54b4d918bed848771cad830d7c57bf6fcce7289c20adf27937",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 38175,
+                "actualMaxOutsideSphereM": 0.43566328991144737
+              },
+              "activeMorphMeshes": 5,
+              "boundModes": {},
+              "qualityDrawCalls": 94
+            }
+          ]
+        },
+        "B": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 10,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 0,
+            "actualMaxOutsideSphereM": 0,
+            "actualOutsideSphereVertexOccurrences": 0,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 21,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 20,
+          "timing": {
+            "poseMs": {
+              "median": 5.299999952316284,
+              "p95": 6.944999980926514,
+              "mean": 5.579999995231629
+            },
+            "boundUpdateMs": {
+              "median": 0.0,
+              "p95": 0.10000002384185791,
+              "mean": 0.015000003576278686
+            },
+            "renderMs": {
+              "median": 11.250000059604645,
+              "p95": 70.40499997735024,
+              "mean": 18.11000000834465
+            },
+            "totalMs": {
+              "median": 16.399999976158142,
+              "p95": 77.07500002384187,
+              "mean": 23.705000007152556
+            },
+            "drawCalls": {
+              "median": 215.0,
+              "p95": 215.0,
+              "mean": 215.0
+            },
+            "drawTriangles": {
+              "median": 326632.0,
+              "p95": 326632.0,
+              "mean": 326632.0
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "W-travel-0",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "815404951729128a01c8621377825ce5dafc3fbb3e4a4ca602c4cfdad5051cae",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-travel-1",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "b81f673956a604b8a280492325b799c6e96143d423ae949f53d5d9317ba029c4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-travel-2",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "0491b240253c26c27cd54a0c578aa78339838f90ff86ade37afbb08a69a0361d",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-travel-3",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "6f7d2bb583d9ee028f1cdf4ebe58b86023460be092131fbc1a858b882ed70287",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-travel-4",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ccb2137beb1791bbfcc3aa798aea6eead5ec52447bf3fe5a32cbf1246c984296",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-travel-5",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "917eba11ac0bf3c92d3c7b3cf8dc21897766f90d698a29fadd547634acb8abe4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-blink-0",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "110f024e3de06ea2135b844e7e4ca5e6c4ca3f2f20d9681963a1050b628a1d9e",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-blink-1",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "7dc55d104615b62b54f433efc627a4608ca0b002fc239f3c273d429223c2c249",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-blink-2",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "05b1f30a28931120ddfe3966451f68733ef1cd9aea1821dbab7ba2676fd56294",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            },
+            {
+              "case": "W-smile",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "02b50f100ad97e54b4d918bed848771cad830d7c57bf6fcce7289c20adf27937",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 5,
+              "boundModes": {},
+              "qualityDrawCalls": 215
+            }
+          ]
+        },
+        "C": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 10,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 0,
+            "actualMaxOutsideSphereM": 1.6653345369377348e-16,
+            "actualOutsideSphereVertexOccurrences": 0,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 21,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 20,
+          "timing": {
+            "poseMs": {
+              "median": 5.400000035762787,
+              "p95": 10.884999930858614,
+              "mean": 6.5150000035762785
+            },
+            "boundUpdateMs": {
+              "median": 58.34999996423721,
+              "p95": 110.38000009059907,
+              "mean": 63.30000001192093
+            },
+            "renderMs": {
+              "median": 6.25,
+              "p95": 12.004999995231628,
+              "mean": 6.749999982118607
+            },
+            "totalMs": {
+              "median": 69.60000002384186,
+              "p95": 128.175,
+              "mean": 76.56499999761581
+            },
+            "drawCalls": {
+              "median": 76.0,
+              "p95": 103.0,
+              "mean": 86.1
+            },
+            "drawTriangles": {
+              "median": 156260.0,
+              "p95": 164788.0,
+              "mean": 157447.2
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "W-travel-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "815404951729128a01c8621377825ce5dafc3fbb3e4a4ca602c4cfdad5051cae",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "b81f673956a604b8a280492325b799c6e96143d423ae949f53d5d9317ba029c4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 73
+            },
+            {
+              "case": "W-travel-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "0491b240253c26c27cd54a0c578aa78339838f90ff86ade37afbb08a69a0361d",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-3",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "6f7d2bb583d9ee028f1cdf4ebe58b86023460be092131fbc1a858b882ed70287",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.6653345369377348e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 72
+            },
+            {
+              "case": "W-travel-4",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ccb2137beb1791bbfcc3aa798aea6eead5ec52447bf3fe5a32cbf1246c984296",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1796119636642288e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-5",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "917eba11ac0bf3c92d3c7b3cf8dc21897766f90d698a29fadd547634acb8abe4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1449174941446927e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-blink-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "110f024e3de06ea2135b844e7e4ca5e6c4ca3f2f20d9681963a1050b628a1d9e",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.6653345369377348e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 103
+            },
+            {
+              "case": "W-blink-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "7dc55d104615b62b54f433efc627a4608ca0b002fc239f3c273d429223c2c249",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.6653345369377348e-16
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {},
+              "qualityDrawCalls": 103
+            },
+            {
+              "case": "W-blink-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "05b1f30a28931120ddfe3966451f68733ef1cd9aea1821dbab7ba2676fd56294",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.6653345369377348e-16
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {},
+              "qualityDrawCalls": 103
+            },
+            {
+              "case": "W-smile",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "02b50f100ad97e54b4d918bed848771cad830d7c57bf6fcce7289c20adf27937",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.6653345369377348e-16
+              },
+              "activeMorphMeshes": 5,
+              "boundModes": {},
+              "qualityDrawCalls": 103
+            }
+          ]
+        },
+        "D": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 10,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 0,
+            "actualMaxOutsideSphereM": 5.551115123125783e-17,
+            "actualOutsideSphereVertexOccurrences": 0,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215,
+              215
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 21,
+            "actualDExactFallbackMorphMeshOccurrences": 21,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 20,
+          "timing": {
+            "poseMs": {
+              "median": 5.199999928474426,
+              "p95": 6.53499997854233,
+              "mean": 5.405000001192093
+            },
+            "boundUpdateMs": {
+              "median": 1.699999988079071,
+              "p95": 6.500000095367433,
+              "mean": 2.925000011920929
+            },
+            "renderMs": {
+              "median": 5.250000059604645,
+              "p95": 10.629999905824661,
+              "mean": 6.484999984502792
+            },
+            "totalMs": {
+              "median": 13.399999976158142,
+              "p95": 21.249999928474427,
+              "mean": 14.814999997615814
+            },
+            "drawCalls": {
+              "median": 76.0,
+              "p95": 109.0,
+              "mean": 88.6
+            },
+            "drawTriangles": {
+              "median": 147780.0,
+              "p95": 192940.0,
+              "mean": 163397.6
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "W-travel-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "815404951729128a01c8621377825ce5dafc3fbb3e4a4ca602c4cfdad5051cae",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 75
+            },
+            {
+              "case": "W-travel-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "b81f673956a604b8a280492325b799c6e96143d423ae949f53d5d9317ba029c4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 74
+            },
+            {
+              "case": "W-travel-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "0491b240253c26c27cd54a0c578aa78339838f90ff86ade37afbb08a69a0361d",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-3",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "6f7d2bb583d9ee028f1cdf4ebe58b86023460be092131fbc1a858b882ed70287",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 74
+            },
+            {
+              "case": "W-travel-4",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ccb2137beb1791bbfcc3aa798aea6eead5ec52447bf3fe5a32cbf1246c984296",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 76
+            },
+            {
+              "case": "W-travel-5",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "917eba11ac0bf3c92d3c7b3cf8dc21897766f90d698a29fadd547634acb8abe4",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 75
+            },
+            {
+              "case": "W-blink-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "110f024e3de06ea2135b844e7e4ca5e6c4ca3f2f20d9681963a1050b628a1d9e",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 215
+              },
+              "qualityDrawCalls": 109
+            },
+            {
+              "case": "W-blink-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "7dc55d104615b62b54f433efc627a4608ca0b002fc239f3c273d429223c2c249",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 5.551115123125783e-17
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {
+                "conservative-joint-box": 207,
+                "active native morph": 8
+              },
+              "qualityDrawCalls": 109
+            },
+            {
+              "case": "W-blink-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "05b1f30a28931120ddfe3966451f68733ef1cd9aea1821dbab7ba2676fd56294",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 2.7755575615628914e-17
+              },
+              "activeMorphMeshes": 8,
+              "boundModes": {
+                "conservative-joint-box": 207,
+                "active native morph": 8
+              },
+              "qualityDrawCalls": 109
+            },
+            {
+              "case": "W-smile",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "02b50f100ad97e54b4d918bed848771cad830d7c57bf6fcce7289c20adf27937",
+                "actualV": 183038,
+                "actualSphereMeshes": 215,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 2.7755575615628914e-17
+              },
+              "activeMorphMeshes": 5,
+              "boundModes": {
+                "conservative-joint-box": 210,
+                "active native morph": 5
+              },
+              "qualityDrawCalls": 109
+            }
+          ]
+        }
+      },
+      "actualDVsCMedianBoundUpdateSpeedup": 34.32352963141504,
+      "actualMedianDTotalRelativeToB": 0.8170731704657734,
+      "actualMedianDTotalRelativeToC": 0.19252873522367672,
+      "actualApproxWarmCrossoverFramesDVsB": 50.53333330154419,
+      "actualApproxWarmCrossoverFramesDVsC": 2.6975088928114825,
+      "DUpdate2xGate": true,
+      "DTotalNoSlowerThanB": true
+    },
+    "Pilot": {
+      "actualNativeMetadata": {
+        "nativeSkinnedMeshes": 7,
+        "nativeV": 168447,
+        "nativeT": 292260,
+        "actualDValidCaches": 7,
+        "actualDJointBoxes": 139,
+        "actualDPrepareMs": 125.29999995231628,
+        "actualDWeightSumRange": [
+          0.9999999552965164,
+          1.0000000521540642
+        ]
+      },
+      "arms": {
+        "A": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 4,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 3,
+            "actualMaxOutsideSphereM": 0.19571351737416381,
+            "actualOutsideSphereVertexOccurrences": 76708,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              7,
+              7,
+              7,
+              7
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 0,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 8,
+          "timing": {
+            "poseMs": {
+              "median": 0.6999999284744263,
+              "p95": 0.7650000631809234,
+              "mean": 0.6749999821186066
+            },
+            "boundUpdateMs": {
+              "median": 0.0,
+              "p95": 0.0,
+              "mean": 0.0
+            },
+            "renderMs": {
+              "median": 0.949999988079071,
+              "p95": 63.739999961853016,
+              "mean": 15.599999994039536
+            },
+            "totalMs": {
+              "median": 1.699999988079071,
+              "p95": 64.33999994397162,
+              "mean": 16.274999976158142
+            },
+            "drawCalls": {
+              "median": 5.0,
+              "p95": 5.0,
+              "mean": 5.0
+            },
+            "drawTriangles": {
+              "median": 268644.0,
+              "p95": 268644.0,
+              "mean": 268644.0
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "P-motion-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "4c38cd9d17a945f46a2f2c57f3f42aa04861d45ebee2da949c9b5f8c212d3f80",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "a46b4ea7a1fefc1eae3d01fb2798ab5e567f8269a16bd354dec962c57c0d94d5",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 4186,
+                "actualMaxOutsideSphereM": 0.053375224659741205
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ea4dbcfee0c5372445414c7d1c907ba77fdee53abb9bb039a3167f03587c55b4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 37283,
+                "actualMaxOutsideSphereM": 0.18923149883770457
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-3",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "c420cdd532569e93888b5294e77d65d911bbd9a450099d9861aa0ddf015a6fd4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 35239,
+                "actualMaxOutsideSphereM": 0.19571351737416381
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 5
+            }
+          ]
+        },
+        "B": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 4,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 0,
+            "actualMaxOutsideSphereM": 0,
+            "actualOutsideSphereVertexOccurrences": 0,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              7,
+              7,
+              7,
+              7
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 0,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 8,
+          "timing": {
+            "poseMs": {
+              "median": 0.6999999284744263,
+              "p95": 0.8650000870227813,
+              "mean": 0.699999988079071
+            },
+            "boundUpdateMs": {
+              "median": 0.0,
+              "p95": 0.0,
+              "mean": 0.0
+            },
+            "renderMs": {
+              "median": 0.8999999761581421,
+              "p95": 50.23999994397163,
+              "mean": 13.137500002980232
+            },
+            "totalMs": {
+              "median": 1.649999976158142,
+              "p95": 50.96999999880791,
+              "mean": 13.837499991059303
+            },
+            "drawCalls": {
+              "median": 7.0,
+              "p95": 7.0,
+              "mean": 7.0
+            },
+            "drawTriangles": {
+              "median": 292260.0,
+              "p95": 292260.0,
+              "mean": 292260.0
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "P-motion-0",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "4c38cd9d17a945f46a2f2c57f3f42aa04861d45ebee2da949c9b5f8c212d3f80",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 7
+            },
+            {
+              "case": "P-motion-1",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "a46b4ea7a1fefc1eae3d01fb2798ab5e567f8269a16bd354dec962c57c0d94d5",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 7
+            },
+            {
+              "case": "P-motion-2",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ea4dbcfee0c5372445414c7d1c907ba77fdee53abb9bb039a3167f03587c55b4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 7
+            },
+            {
+              "case": "P-motion-3",
+              "vsNoCull": null,
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "c420cdd532569e93888b5294e77d65d911bbd9a450099d9861aa0ddf015a6fd4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 7
+            }
+          ]
+        },
+        "C": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 4,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 0,
+            "actualMaxOutsideSphereM": 1.1102230246251565e-16,
+            "actualOutsideSphereVertexOccurrences": 0,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              7,
+              7,
+              7,
+              7
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 0,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 8,
+          "timing": {
+            "poseMs": {
+              "median": 0.7000000476837158,
+              "p95": 0.7999999523162842,
+              "mean": 0.7250000089406967
+            },
+            "boundUpdateMs": {
+              "median": 46.09999996423721,
+              "p95": 52.07500002384186,
+              "mean": 47.375
+            },
+            "renderMs": {
+              "median": 1.350000023841858,
+              "p95": 2.9650000393390643,
+              "mean": 1.5250000208616257
+            },
+            "totalMs": {
+              "median": 48.250000059604645,
+              "p95": 54.40999998450279,
+              "mean": 49.62500002980232
+            },
+            "drawCalls": {
+              "median": 4.5,
+              "p95": 5.0,
+              "mean": 4.5
+            },
+            "drawTriangles": {
+              "median": 240916.0,
+              "p95": 268644.0,
+              "mean": 240916.0
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "P-motion-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "4c38cd9d17a945f46a2f2c57f3f42aa04861d45ebee2da949c9b5f8c212d3f80",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "a46b4ea7a1fefc1eae3d01fb2798ab5e567f8269a16bd354dec962c57c0d94d5",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ea4dbcfee0c5372445414c7d1c907ba77fdee53abb9bb039a3167f03587c55b4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 4
+            },
+            {
+              "case": "P-motion-3",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "c420cdd532569e93888b5294e77d65d911bbd9a450099d9861aa0ddf015a6fd4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 1.1102230246251565e-16
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {},
+              "qualityDrawCalls": 4
+            }
+          ]
+        },
+        "D": {
+          "quality": {
+            "allActualPoseWorldPositionHashesExactVsB": true,
+            "allActualCameraAnchorExactVsB": true,
+            "actualFrames": 4,
+            "actualAllPixelsEqualVsNoCull": true,
+            "actualPixelMismatchFrames": 0,
+            "actualTotalDifferentPixels": 0,
+            "actualTotalMissingReferenceForeground": 0,
+            "actualMaxRGBADelta": 0,
+            "actualSphereOmissionFrames": 0,
+            "actualMaxOutsideSphereM": 0,
+            "actualOutsideSphereVertexOccurrences": 0,
+            "actualAllNativeSkinVVerified": true,
+            "actualSphereCountPerCase": [
+              7,
+              7,
+              7,
+              7
+            ],
+            "actualTotalActiveMorphMeshOccurrences": 0,
+            "actualDExactFallbackMorphMeshOccurrences": 0,
+            "actualOtherFallbackModes": []
+          },
+          "actualTimedFrames": 8,
+          "timing": {
+            "poseMs": {
+              "median": 0.7000000476837158,
+              "p95": 0.8000000715255737,
+              "mean": 0.7374999970197678
+            },
+            "boundUpdateMs": {
+              "median": 0.19999998807907104,
+              "p95": 1.5050000071525564,
+              "mean": 0.4375
+            },
+            "renderMs": {
+              "median": 0.699999988079071,
+              "p95": 0.9649999916553497,
+              "mean": 0.7250000089406967
+            },
+            "totalMs": {
+              "median": 1.699999988079071,
+              "p95": 2.90500002503395,
+              "mean": 1.9000000059604645
+            },
+            "drawCalls": {
+              "median": 5.0,
+              "p95": 5.0,
+              "mean": 5.0
+            },
+            "drawTriangles": {
+              "median": 268644.0,
+              "p95": 268644.0,
+              "mean": 268644.0
+            }
+          },
+          "caseQuality": [
+            {
+              "case": "P-motion-0",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "4c38cd9d17a945f46a2f2c57f3f42aa04861d45ebee2da949c9b5f8c212d3f80",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 7
+              },
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-1",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "a46b4ea7a1fefc1eae3d01fb2798ab5e567f8269a16bd354dec962c57c0d94d5",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 7
+              },
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-2",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "ea4dbcfee0c5372445414c7d1c907ba77fdee53abb9bb039a3167f03587c55b4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 7
+              },
+              "qualityDrawCalls": 5
+            },
+            {
+              "case": "P-motion-3",
+              "vsNoCull": {
+                "differentPixels": 0,
+                "missingReferenceForeground": 0,
+                "extraForeground": 0,
+                "maxChannelDelta": 0,
+                "MAE": 0
+              },
+              "poseBounds": {
+                "actualPoseWorldFloat32SHA256": "c420cdd532569e93888b5294e77d65d911bbd9a450099d9861aa0ddf015a6fd4",
+                "actualV": 168447,
+                "actualSphereMeshes": 7,
+                "actualOutsideSphereVertices": 0,
+                "actualMaxOutsideSphereM": 0
+              },
+              "activeMorphMeshes": 0,
+              "boundModes": {
+                "conservative-joint-box": 7
+              },
+              "qualityDrawCalls": 5
+            }
+          ]
+        }
+      },
+      "actualDVsCMedianBoundUpdateSpeedup": 230.50001356005748,
+      "actualMedianDTotalRelativeToB": 1.0303030379657028,
+      "actualMedianDTotalRelativeToC": 0.035233160331171215,
+      "actualApproxWarmCrossoverFramesDVsB": null,
+      "actualApproxWarmCrossoverFramesDVsC": 2.691729318147987,
+      "DUpdate2xGate": true,
+      "DTotalNoSlowerThanB": false
+    }
+  }
+}

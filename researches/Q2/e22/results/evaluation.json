@@ -1,0 +1,1171 @@
+{
+  "protocolSHA": "7ae066f1af869fd86700abfce2acceefe5b77447ff695aea2ce68d65e59cb5db",
+  "candidateFreezeSHA": "c27e9c62a0330cf1a6f6ee3206a47a8d446b968af936f878bb9834bf240b796c",
+  "actualAuthorTargetLockSHA": "fdc136216f30fa018bbae5651aaf198f524da5f27067edb0db2812e45887dac6",
+  "actualCases": [
+    {
+      "case": "case01",
+      "sourceCaseQualified": true,
+      "actualAuthorTarget": {
+        "actualAuthorKey": "PUPIL_right",
+        "nativeStoredWeight": 1.0,
+        "actualTrueTargetSHA": "68953ca9d7e439486bf3796c4977e876ff85693edd39129ed204e512318e1ff5"
+      },
+      "arms": {
+        "A": {
+          "actualSelectedOpticalP": {
+            "N": 244,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "actualAllNativeP": {
+            "N": 4077,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "actualMovedAuthorNativeP": {
+            "N": 790,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "allNonGazeNativePExact": true,
+          "actualNativeBranchMatches": true,
+          "actualStrengthErrorIfSameBranch": 0.0,
+          "observedShiftRMSEPx": 0.2744410703648789,
+          "heldMean_actualVisibleRedCueIoU": 1.0,
+          "heldSupportViews_actualVisibleRedCueIoU": 5,
+          "heldMean_actualVisibleOpticalIoU": 1.0,
+          "heldSupportViews_actualVisibleOpticalIoU": 5,
+          "heldMean_actualCommonVisibleOpticalDepthMAEMM": 0.0,
+          "heldSupportViews_actualCommonVisibleOpticalDepthMAEMM": 5,
+          "actualNovelOpticalStrictPairOccurrences": 0,
+          "actualNovelOpticalDegenerateOccurrences": 0
+        },
+        "B": {
+          "actualSelectedOpticalP": {
+            "N": 244,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "actualAllNativeP": {
+            "N": 4077,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "actualMovedAuthorNativeP": {
+            "N": 790,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "allNonGazeNativePExact": true,
+          "actualNativeBranchMatches": true,
+          "actualStrengthErrorIfSameBranch": 0.0,
+          "observedShiftRMSEPx": 0.0,
+          "heldMean_actualVisibleRedCueIoU": 1.0,
+          "heldSupportViews_actualVisibleRedCueIoU": 5,
+          "heldMean_actualVisibleOpticalIoU": 1.0,
+          "heldSupportViews_actualVisibleOpticalIoU": 5,
+          "heldMean_actualCommonVisibleOpticalDepthMAEMM": 0.0,
+          "heldSupportViews_actualCommonVisibleOpticalDepthMAEMM": 5,
+          "actualNovelOpticalStrictPairOccurrences": 0,
+          "actualNovelOpticalDegenerateOccurrences": 0
+        }
+      },
+      "trainingActualVisibilityDiagnosis": {
+        "-58": {
+          "actualNearROISourceCuePixels": 269,
+          "actualTargetCueNearEyeOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetCueAnyOpticsOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetIsolatedNearCuePixelsEvaluatorOnly": 290,
+          "actualVisibleToIsolatedNearCuePixelRatio": 0.9275862068965517
+        },
+        "58": {
+          "actualNearROISourceCuePixels": 283,
+          "actualTargetCueNearEyeOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetCueAnyOpticsOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetIsolatedNearCuePixelsEvaluatorOnly": 288,
+          "actualVisibleToIsolatedNearCuePixelRatio": 0.9826388888888888
+        },
+        "75": {
+          "actualNearROISourceCuePixels": 167,
+          "actualTargetCueNearEyeOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetCueAnyOpticsOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetIsolatedNearCuePixelsEvaluatorOnly": 170,
+          "actualVisibleToIsolatedNearCuePixelRatio": 0.9823529411764705
+        }
+      },
+      "heldViews": {
+        "-75": {
+          "actualRGBSHA": {
+            "source": "ecb2ef55bb68d0cb3342f6e1d152504d5faf99ded68f9ebd2910055f37a26aa1",
+            "A": "ecb2ef55bb68d0cb3342f6e1d152504d5faf99ded68f9ebd2910055f37a26aa1",
+            "B": "ecb2ef55bb68d0cb3342f6e1d152504d5faf99ded68f9ebd2910055f37a26aa1"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 315,
+              "actualCandidateOpticalPixels": 315,
+              "actualCommonVisibilityPixels": 315,
+              "actualSourceRedCuePixels": 136,
+              "actualCandidateRedCuePixels": 136,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 315,
+              "actualCandidateOpticalPixels": 315,
+              "actualCommonVisibilityPixels": 315,
+              "actualSourceRedCuePixels": 136,
+              "actualCandidateRedCuePixels": 136,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "-35": {
+          "actualRGBSHA": {
+            "source": "f31f3405325cfe80efbbc71a421b51f218c95d75584d123bbfe20651c4e65203",
+            "A": "f31f3405325cfe80efbbc71a421b51f218c95d75584d123bbfe20651c4e65203",
+            "B": "f31f3405325cfe80efbbc71a421b51f218c95d75584d123bbfe20651c4e65203"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 1430,
+              "actualCandidateOpticalPixels": 1430,
+              "actualCommonVisibilityPixels": 1430,
+              "actualSourceRedCuePixels": 591,
+              "actualCandidateRedCuePixels": 591,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 1430,
+              "actualCandidateOpticalPixels": 1430,
+              "actualCommonVisibilityPixels": 1430,
+              "actualSourceRedCuePixels": 591,
+              "actualCandidateRedCuePixels": 591,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "0": {
+          "actualRGBSHA": {
+            "source": "e21b455c9a4bb4ec31e132870232991162f0b510e8bf47b2f35a6c0f510b5545",
+            "A": "e21b455c9a4bb4ec31e132870232991162f0b510e8bf47b2f35a6c0f510b5545",
+            "B": "e21b455c9a4bb4ec31e132870232991162f0b510e8bf47b2f35a6c0f510b5545"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 2309,
+              "actualCandidateOpticalPixels": 2309,
+              "actualCommonVisibilityPixels": 2309,
+              "actualSourceRedCuePixels": 935,
+              "actualCandidateRedCuePixels": 935,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 2309,
+              "actualCandidateOpticalPixels": 2309,
+              "actualCommonVisibilityPixels": 2309,
+              "actualSourceRedCuePixels": 935,
+              "actualCandidateRedCuePixels": 935,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "35": {
+          "actualRGBSHA": {
+            "source": "6025d90c56e4a1a2a1c41fbf42d327f54d35a199588bb3be6b6e5e20dab402c4",
+            "A": "6025d90c56e4a1a2a1c41fbf42d327f54d35a199588bb3be6b6e5e20dab402c4",
+            "B": "6025d90c56e4a1a2a1c41fbf42d327f54d35a199588bb3be6b6e5e20dab402c4"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 2018,
+              "actualCandidateOpticalPixels": 2018,
+              "actualCommonVisibilityPixels": 2018,
+              "actualSourceRedCuePixels": 834,
+              "actualCandidateRedCuePixels": 834,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 2018,
+              "actualCandidateOpticalPixels": 2018,
+              "actualCommonVisibilityPixels": 2018,
+              "actualSourceRedCuePixels": 834,
+              "actualCandidateRedCuePixels": 834,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "85": {
+          "actualRGBSHA": {
+            "source": "4e1ae6c2f0f0d9e270e49d1cb93ee1cf5135bf71a6d98769b33c82d67d3be72d",
+            "A": "4e1ae6c2f0f0d9e270e49d1cb93ee1cf5135bf71a6d98769b33c82d67d3be72d",
+            "B": "4e1ae6c2f0f0d9e270e49d1cb93ee1cf5135bf71a6d98769b33c82d67d3be72d"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 156,
+              "actualCandidateOpticalPixels": 156,
+              "actualCommonVisibilityPixels": 156,
+              "actualSourceRedCuePixels": 66,
+              "actualCandidateRedCuePixels": 66,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 156,
+              "actualCandidateOpticalPixels": 156,
+              "actualCommonVisibilityPixels": 156,
+              "actualSourceRedCuePixels": 66,
+              "actualCandidateRedCuePixels": 66,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        }
+      },
+      "actualNativeStress": {
+        "originalIdentity": {
+          "actualTrueSourcePairs": {
+            "eyePositiveSelf": 0,
+            "eyeNegativeSelf": 0,
+            "positiveEyeVsSkinLid": 38,
+            "negativeEyeVsSkinLid": 23,
+            "eyeEye": 0
+          },
+          "actualTrueSourceDegenerateCounts": [
+            0,
+            0
+          ],
+          "arms": {
+            "A": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 38,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 23,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            },
+            "B": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 38,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 23,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            }
+          }
+        },
+        "nativeBlink": {
+          "actualTrueSourcePairs": {
+            "eyePositiveSelf": 0,
+            "eyeNegativeSelf": 0,
+            "positiveEyeVsSkinLid": 37,
+            "negativeEyeVsSkinLid": 26,
+            "eyeEye": 0
+          },
+          "actualTrueSourceDegenerateCounts": [
+            0,
+            0
+          ],
+          "arms": {
+            "A": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 37,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 26,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            },
+            "B": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 37,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 26,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            }
+          }
+        },
+        "nativeMouthA": {
+          "actualTrueSourcePairs": {
+            "eyePositiveSelf": 0,
+            "eyeNegativeSelf": 0,
+            "positiveEyeVsSkinLid": 38,
+            "negativeEyeVsSkinLid": 23,
+            "eyeEye": 0
+          },
+          "actualTrueSourceDegenerateCounts": [
+            0,
+            0
+          ],
+          "arms": {
+            "A": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 38,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 23,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            },
+            "B": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 38,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 23,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "case02",
+      "sourceCaseQualified": true,
+      "actualAuthorTarget": {
+        "actualAuthorKey": "PUPIL_top",
+        "nativeStoredWeight": 1.0,
+        "actualTrueTargetSHA": "5b74d2b44c8c5601830783cac05459c1a0034dd7a9b4f706dec238351c238c62"
+      },
+      "arms": {
+        "A": {
+          "actualSelectedOpticalP": {
+            "N": 244,
+            "RMSMM": 0.5146892344507195,
+            "p95MM": 0.5146920680998492,
+            "maxMM": 0.5146920680998492
+          },
+          "actualAllNativeP": {
+            "N": 4077,
+            "RMSMM": 0.22481279827125378,
+            "p95MM": 0.5146920680998492,
+            "maxMM": 0.6769478321075973
+          },
+          "actualMovedAuthorNativeP": {
+            "N": 790,
+            "RMSMM": 0.5107140920601001,
+            "p95MM": 0.5146920680998492,
+            "maxMM": 0.6769478321075973
+          },
+          "allNonGazeNativePExact": true,
+          "actualNativeBranchMatches": true,
+          "actualStrengthErrorIfSameBranch": 0.050000000000000044,
+          "observedShiftRMSEPx": 0.38527481477729153,
+          "heldMean_actualVisibleRedCueIoU": 0.8823779818452863,
+          "heldSupportViews_actualVisibleRedCueIoU": 5,
+          "heldMean_actualVisibleOpticalIoU": 0.9521453605018492,
+          "heldSupportViews_actualVisibleOpticalIoU": 5,
+          "heldMean_actualCommonVisibleOpticalDepthMAEMM": 0.26612402564428506,
+          "heldSupportViews_actualCommonVisibleOpticalDepthMAEMM": 5,
+          "actualNovelOpticalStrictPairOccurrences": 14,
+          "actualNovelOpticalDegenerateOccurrences": 0
+        },
+        "B": {
+          "actualSelectedOpticalP": {
+            "N": 244,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "actualAllNativeP": {
+            "N": 4077,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "actualMovedAuthorNativeP": {
+            "N": 790,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "allNonGazeNativePExact": true,
+          "actualNativeBranchMatches": true,
+          "actualStrengthErrorIfSameBranch": 0.0,
+          "observedShiftRMSEPx": 0.0,
+          "heldMean_actualVisibleRedCueIoU": 1.0,
+          "heldSupportViews_actualVisibleRedCueIoU": 5,
+          "heldMean_actualVisibleOpticalIoU": 1.0,
+          "heldSupportViews_actualVisibleOpticalIoU": 5,
+          "heldMean_actualCommonVisibleOpticalDepthMAEMM": 0.0,
+          "heldSupportViews_actualCommonVisibleOpticalDepthMAEMM": 5,
+          "actualNovelOpticalStrictPairOccurrences": 0,
+          "actualNovelOpticalDegenerateOccurrences": 0
+        }
+      },
+      "trainingActualVisibilityDiagnosis": {
+        "-58": {
+          "actualNearROISourceCuePixels": 286,
+          "actualTargetCueNearEyeOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetCueAnyOpticsOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetIsolatedNearCuePixelsEvaluatorOnly": 286,
+          "actualVisibleToIsolatedNearCuePixelRatio": 1.0
+        },
+        "58": {
+          "actualNearROISourceCuePixels": 287,
+          "actualTargetCueNearEyeOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetCueAnyOpticsOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetIsolatedNearCuePixelsEvaluatorOnly": 287,
+          "actualVisibleToIsolatedNearCuePixelRatio": 1.0
+        },
+        "75": {
+          "actualNearROISourceCuePixels": 154,
+          "actualTargetCueNearEyeOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetCueAnyOpticsOwnerPrecisionEvaluatorOnly": 1.0,
+          "actualTargetIsolatedNearCuePixelsEvaluatorOnly": 165,
+          "actualVisibleToIsolatedNearCuePixelRatio": 0.9333333333333333
+        }
+      },
+      "heldViews": {
+        "-75": {
+          "actualRGBSHA": {
+            "source": "a29477e04844faa9be7184367508935e008141f7f40153346b2e3cf67350cb24",
+            "A": "8e6530b1242bc14d19bdaadf975ecbdc48bcc12102ad0bf9b4a0d532277ed92b",
+            "B": "a29477e04844faa9be7184367508935e008141f7f40153346b2e3cf67350cb24"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 0.8902439024390244,
+              "actualVisibleOpticalIoU": 0.949748743718593,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.30920206841381404,
+              "actualSourceOpticalPixels": 190,
+              "actualCandidateOpticalPixels": 198,
+              "actualCommonVisibilityPixels": 189,
+              "actualSourceRedCuePixels": 153,
+              "actualCandidateRedCuePixels": 157,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 190,
+              "actualCandidateOpticalPixels": 190,
+              "actualCommonVisibilityPixels": 190,
+              "actualSourceRedCuePixels": 153,
+              "actualCandidateRedCuePixels": 153,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "-35": {
+          "actualRGBSHA": {
+            "source": "e84bf94a3eb1b9c34f3b55d87ab49863726fa1ff1bd8ed6712e4427486535e7c",
+            "A": "cb858c083f1989bcee72ca6b0d216fad6d502ecdf87055acecf60c6194558055",
+            "B": "e84bf94a3eb1b9c34f3b55d87ab49863726fa1ff1bd8ed6712e4427486535e7c"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 0.8735483870967742,
+              "actualVisibleOpticalIoU": 0.9604743083003953,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.12700479435619091,
+              "actualSourceOpticalPixels": 972,
+              "actualCandidateOpticalPixels": 1012,
+              "actualCommonVisibilityPixels": 972,
+              "actualSourceRedCuePixels": 725,
+              "actualCandidateRedCuePixels": 727,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 972,
+              "actualCandidateOpticalPixels": 972,
+              "actualCommonVisibilityPixels": 972,
+              "actualSourceRedCuePixels": 725,
+              "actualCandidateRedCuePixels": 725,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "0": {
+          "actualRGBSHA": {
+            "source": "9a34d35bb0bba15f7cd11f1777aa2928d553486b1331a0b1345c2cd252f33e0f",
+            "A": "3222dfada6edba6ee4b0e574dbd2b2840adf50526c102e0556ffd684dac29372",
+            "B": "9a34d35bb0bba15f7cd11f1777aa2928d553486b1331a0b1345c2cd252f33e0f"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 0.8645928636779506,
+              "actualVisibleOpticalIoU": 0.96045197740113,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.10741522016930921,
+              "actualSourceOpticalPixels": 1360,
+              "actualCandidateOpticalPixels": 1416,
+              "actualCommonVisibilityPixels": 1360,
+              "actualSourceRedCuePixels": 1017,
+              "actualCandidateRedCuePixels": 1021,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 1360,
+              "actualCandidateOpticalPixels": 1360,
+              "actualCommonVisibilityPixels": 1360,
+              "actualSourceRedCuePixels": 1017,
+              "actualCandidateRedCuePixels": 1017,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "35": {
+          "actualRGBSHA": {
+            "source": "42abc79ec1e84f53e62cc073383e88c3fcf5432fd3020539ea1c6bb2302abe45",
+            "A": "25d15fc175991b58c8900e390d3f1daa76fb0bf1127a203178a13428ba290af7",
+            "B": "42abc79ec1e84f53e62cc073383e88c3fcf5432fd3020539ea1c6bb2302abe45"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 0.8730569948186528,
+              "actualVisibleOpticalIoU": 0.9604743083003953,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.1270047943561912,
+              "actualSourceOpticalPixels": 972,
+              "actualCandidateOpticalPixels": 1012,
+              "actualCommonVisibilityPixels": 972,
+              "actualSourceRedCuePixels": 720,
+              "actualCandidateRedCuePixels": 726,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 972,
+              "actualCandidateOpticalPixels": 972,
+              "actualCommonVisibilityPixels": 972,
+              "actualSourceRedCuePixels": 720,
+              "actualCandidateRedCuePixels": 720,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        },
+        "85": {
+          "actualRGBSHA": {
+            "source": "a6096a5dce09724f56bdc59201accde42eb6e46664cb7eee7c52f04d8131e098",
+            "A": "08c058ab36133aa99b29a03a0ee508a9dd345815ea6067d57ae2b73cfc9b3ad6",
+            "B": "a6096a5dce09724f56bdc59201accde42eb6e46664cb7eee7c52f04d8131e098"
+          },
+          "metricArms": {
+            "A": {
+              "actualVisibleRedCueIoU": 0.9104477611940298,
+              "actualVisibleOpticalIoU": 0.9295774647887324,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.6599932509259201,
+              "actualSourceOpticalPixels": 66,
+              "actualCandidateOpticalPixels": 71,
+              "actualCommonVisibilityPixels": 66,
+              "actualSourceRedCuePixels": 63,
+              "actualCandidateRedCuePixels": 65,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            },
+            "B": {
+              "actualVisibleRedCueIoU": 1.0,
+              "actualVisibleOpticalIoU": 1.0,
+              "actualCommonVisibleOpticalDepthMAEMM": 0.0,
+              "actualSourceOpticalPixels": 66,
+              "actualCandidateOpticalPixels": 66,
+              "actualCommonVisibilityPixels": 66,
+              "actualSourceRedCuePixels": 63,
+              "actualCandidateRedCuePixels": 63,
+              "sourceWinnerAlphaUnder128": 0,
+              "candidateWinnerAlphaUnder128": 0
+            }
+          }
+        }
+      },
+      "actualNativeStress": {
+        "originalIdentity": {
+          "actualTrueSourcePairs": {
+            "eyePositiveSelf": 0,
+            "eyeNegativeSelf": 0,
+            "positiveEyeVsSkinLid": 30,
+            "negativeEyeVsSkinLid": 30,
+            "eyeEye": 0
+          },
+          "actualTrueSourceDegenerateCounts": [
+            0,
+            0
+          ],
+          "arms": {
+            "A": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 28,
+                  "newVsTrueSourcePairIDs": [
+                    [
+                      100,
+                      117
+                    ],
+                    [
+                      101,
+                      117
+                    ]
+                  ],
+                  "removedCount": 4
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 28,
+                  "newVsTrueSourcePairIDs": [
+                    [
+                      100,
+                      884
+                    ],
+                    [
+                      101,
+                      884
+                    ]
+                  ],
+                  "removedCount": 4
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            },
+            "B": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            }
+          }
+        },
+        "nativeBlink": {
+          "actualTrueSourcePairs": {
+            "eyePositiveSelf": 0,
+            "eyeNegativeSelf": 0,
+            "positiveEyeVsSkinLid": 30,
+            "negativeEyeVsSkinLid": 30,
+            "eyeEye": 0
+          },
+          "actualTrueSourceDegenerateCounts": [
+            0,
+            0
+          ],
+          "arms": {
+            "A": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [
+                    [
+                      18,
+                      119
+                    ],
+                    [
+                      23,
+                      112
+                    ],
+                    [
+                      100,
+                      119
+                    ]
+                  ],
+                  "removedCount": 3
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [
+                    [
+                      19,
+                      882
+                    ],
+                    [
+                      22,
+                      873
+                    ],
+                    [
+                      101,
+                      882
+                    ]
+                  ],
+                  "removedCount": 3
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            },
+            "B": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            }
+          }
+        },
+        "nativeMouthA": {
+          "actualTrueSourcePairs": {
+            "eyePositiveSelf": 0,
+            "eyeNegativeSelf": 0,
+            "positiveEyeVsSkinLid": 30,
+            "negativeEyeVsSkinLid": 30,
+            "eyeEye": 0
+          },
+          "actualTrueSourceDegenerateCounts": [
+            0,
+            0
+          ],
+          "arms": {
+            "A": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 28,
+                  "newVsTrueSourcePairIDs": [
+                    [
+                      100,
+                      117
+                    ],
+                    [
+                      101,
+                      117
+                    ]
+                  ],
+                  "removedCount": 4
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 28,
+                  "newVsTrueSourcePairIDs": [
+                    [
+                      100,
+                      884
+                    ],
+                    [
+                      101,
+                      884
+                    ]
+                  ],
+                  "removedCount": 4
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            },
+            "B": {
+              "categories": {
+                "eyePositiveSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeNegativeSelf": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "positiveEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "negativeEyeVsSkinLid": {
+                  "actualPairs": 30,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                },
+                "eyeEye": {
+                  "actualPairs": 0,
+                  "newVsTrueSourcePairIDs": [],
+                  "removedCount": 0
+                }
+              },
+              "newDegenerateIDs": [
+                [],
+                []
+              ],
+              "allUnchangedNonGazeNativeP": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "case03",
+      "sourceCaseQualified": false,
+      "actualAuthorKeyForAcquisitionOnly": "PUPIL_under",
+      "actualSourceViewsQualified": [],
+      "scope": "Entire native target refused by actual RGB cue; no fit and no held geometry/metrics."
+    }
+  ],
+  "cohortActualSourceQualification": {
+    "eligible": 2,
+    "requested": 3,
+    "minimumEligibleForMatchedFit": 2,
+    "fullCohortQualified": false
+  },
+  "aggregate": {
+    "A": {
+      "actualQualifiedCaseCount": 2,
+      "actualMeanSelectedOpticsRMSMM": 0.25734461722535973,
+      "actualWorstSelectedOpticsRMSMM": 0.5146892344507195,
+      "actualWorstSelectedOpticsP95MM": 0.5146920680998492,
+      "heldMeanVisibleRedCueIoU": 0.9411889909226432,
+      "heldMeanActualOpticsIoU": 0.9760726802509245,
+      "heldMeanCommonOpticalDepthMM": 0.13306201282214253,
+      "actualNovelOpticalStrictPairOccurrences": 14,
+      "actualNovelDegenerateOccurrences": 0,
+      "allNonGazeNativePExact": true,
+      "gates": {
+        "nativeSelectedOpticsRMS": true,
+        "nativeSelectedOpticsP95": true,
+        "heldBothOpticalIoU": false,
+        "heldCommonOpticalDepth": true,
+        "noNovelStrictOrDegenerate": false,
+        "nonGazePExact": true
+      }
+    },
+    "B": {
+      "actualQualifiedCaseCount": 2,
+      "actualMeanSelectedOpticsRMSMM": 0.0,
+      "actualWorstSelectedOpticsRMSMM": 0.0,
+      "actualWorstSelectedOpticsP95MM": 0.0,
+      "heldMeanVisibleRedCueIoU": 1.0,
+      "heldMeanActualOpticsIoU": 1.0,
+      "heldMeanCommonOpticalDepthMM": 0.0,
+      "actualNovelOpticalStrictPairOccurrences": 0,
+      "actualNovelDegenerateOccurrences": 0,
+      "allNonGazeNativePExact": true,
+      "gates": {
+        "nativeSelectedOpticsRMS": true,
+        "nativeSelectedOpticsP95": true,
+        "heldBothOpticalIoU": true,
+        "heldCommonOpticalDepth": true,
+        "noNovelStrictOrDegenerate": true,
+        "nonGazePExact": true
+      }
+    }
+  },
+  "relativeGates": {
+    "opticsRMSGainOrNoninferiority": true,
+    "heldOrdinaryRedIoUNoninferior": true,
+    "heldActualOpticalIoUNoninferior": true,
+    "heldVisibleOpticalDepthNoninferior": true,
+    "noNovelPhysicalRegression": true,
+    "BAllModelGates": true
+  },
+  "actualEvaluatorNumericSec": 8.537691585952416,
+  "boards": {
+    "actual-observation-and-abstention.jpg": "552cda4cc3a00a2bb1dd7d466bbe2cd3e3faf384ca6dafcea5de726441c05415",
+    "actual-fit-visibility-board.jpg": "50ccf934a337f23d72fb486913ba1de7cafa4046820d7dc2522052434813a265",
+    "actual-held-gaze-board.jpg": "29cf30dabb7d90a4654933dab2c67deea6187cdb51886e2c667484f37109e1f0"
+  },
+  "scope": "Actual 2/3 source eligible native authored directional gaze keys. One ordinary measured color-cue forward visibility ablation. Actual source target owner precision only after fit, source-relative selected optics identity/blink/mouth stress. No synthetic/general new-source or hard under-gaze target assumption."
+}

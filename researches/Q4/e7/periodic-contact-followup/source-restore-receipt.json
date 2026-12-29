@@ -1,0 +1,37 @@
+{
+  "scope": "Exact historical commit source exports attempted once without fitting or evaluating previous candidate; both expected byte identities fail. Actual discrepancy cause not established. Different new exact preexisting role pair selected, not old case replication.",
+  "historical": [
+    {
+      "role": "Pilot R194",
+      "commit": "b0cc740892fc41d13bbca486bd19b93c4c60ca26",
+      "expectedGLB": "e43f7d2e9a521cab0f27e3834fe471696aeed376fa0d69545d2392a5c9d72775",
+      "expectedBytes": 23107252,
+      "command": "npm run export:cage",
+      "actual": "35818652db4ff4e9d24d500d625ad2e3b0f25faee91e0ff2b0633dfab9523bd7",
+      "actualBytes": 23103564,
+      "exact": false
+    },
+    {
+      "role": "Willow R46b",
+      "commit": "b135bd75ae94df09fc4b307f7f3d202e2ce81ce4",
+      "expectedGLB": "d930176e28ffb34fb78e628639938a0ff1d427bd4bb19ab6347f75052de478c4",
+      "expectedBytes": 17386704,
+      "command": "npm run export:glb",
+      "actual": "31b0c5a66befce9fa56396460a1209e1fe4b7ee087b94ccd7343c28f96e2e275",
+      "actualBytes": 17386780,
+      "exact": false
+    }
+  ],
+  "newActualSource": {
+    "pilot": "${ANIMAKE_PRIOR_PILOT_STUDY}/study/baseline.glb",
+    "pilotSHA": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+    "willow": "${ANIMAKE_HISTORICAL_REPO_ROOT}/dist/willow/willow-wardrobe.glb",
+    "willowSHA": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751"
+  },
+  "actualOriginalGaitSourceCodeSHA": {
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}/tasks/pilot/motion/gait.ts": "00f279f0b5cd1b0d7fb696081c426372376085423a5725bbdac3f42019587195",
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}/tasks/pilot/motion/gaits.ts": "024091def74aece422ff1ec98e852818099c58f8fc12895ae09dbddcec557ae1",
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}/tasks/pilot/pose/poser.ts": "6e6da9a8c6f234fef8c529a00c934f262ccd18fe1b829417b622e7a919acd8e0",
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}/tasks/pilot/pose/rig.ts": "5dff0319b41aafebc2029e462ad66476564627159e6751504d855550e6989ad4"
+  }
+}

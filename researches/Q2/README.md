@@ -37,3 +37,5 @@ The [actual Willow continuous-carrier role study](../../tasks/willow/studies/sem
 [e13](e13/experiment.ipynb): actual semantic anatomical module head comparison. B structural strict pairs 0 vs A+620–704 in 18 states; original oral cap orientation corrected separately, all 13 closed oral solids consistently oriented across sampled poses. Source contour and art reject; separate from topology family observation and retopology.
 
 For a wider source-class allocation comparison, [Q9/e12](../Q9/e12/experiment.ipynb) reports 16 native full-role records; separable game-converted main face skin spans 2,176–2,634 triangles, known heads 4,708–6,968. Descriptive source allocations and missing regions are kept distinct from prototype fit or art acceptance.
+
+- [e22 — Visibility-aware native gaze recovery](e22/experiment.ipynb): real Akane author gaze endpoints, same visible RGB centroid shift and four known native key branches; two eligible, lower bright cue absent (abstain). B6/6 absolute+6/6 comparative vs A4/6; actual top source RMS .514689→0, new host pair occurrences14→0, exact B source held pixels. Strong known-source cue/camera, no arbitrary gaze or animation claim.

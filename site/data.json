@@ -2755,6 +2755,38 @@
             },
             "evidence": "researches/Q2/e21/experiment.ipynb"
           }
+        },
+        {
+          "id": "e22",
+          "title": {
+            "en": "Native gaze visibility and inverse control",
+            "zh": "原生视线可见性与反演控制"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Two eligible actual native endpoints; B6/6+6/6, absent lower cue abstains.",
+            "zh": "两个合格实际原生端点；B6/6+6/6，向下线索缺失停止。"
+          },
+          "link": "researches/Q2/e22/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does full physical host visibility improve a qualified known-source RGB gaze function measurement?",
+              "zh": "完整物理遮挡是否改善合格已知源RGB视线函数测量？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane three author gaze endpoints, same native four-key basis, same visible near-eye centroid and fixed camera/ROI. A isolated neutral-calibrated optics vs B full visible head;114 render calls per matched case/arm.",
+              "zh": "真实CC0 Akane三个作者视线端点，同四原生键、可见近眼质心及固定相机/区域。A独立中性标定眼部对B完整头部遮挡；每配对样本/方法114调用。"
+            },
+            "criteria": {
+              "en": "Each cue≥20px,≥2 views including both signs; RMS≤1mm/p95≤2, mean held red/optic IoU≥.95, depth≤1mm, exact non-gaze P and no novel optic/host pairs; B≥30% RMS gain if A>.25mm else noninferiority.",
+              "zh": "每线索≥20px、含双向≥2视角；RMS≤1/p95≤2毫米，留出红/眼部IoU≥.95、深度≤1毫米，非视线P精确及无新增眼部/宿主对；A>.25毫米时B降≥30%，否则非劣。"
+            },
+            "conclusion": {
+              "en": "B6/6 absolute+6/6 relative, A4/6. Right both exact; top true RMS.514689→0, novel host14→0; original overlaps remain. Lower red cue absent, no fit/held; B ~15–18× slower. Same source known keys, not general gaze.",
+              "zh": "B绝对6/6相对6/6，A4/6；向右均精确，向上真实RMS .514689→0、新宿主14→0；原重叠保留。向下红色线索缺失未拟合/留出；B慢约15–18倍。仅已知源，非通用视线。"
+            },
+            "evidence": "researches/Q2/e22/experiment.ipynb"
+          }
         }
       ]
     },
@@ -3978,26 +4010,26 @@
           },
           "status": "negative",
           "summary": {
-            "en": "Foot plant drift and ground gap improve; reach and velocity gates fail, 4/6.",
-            "zh": "落脚漂移与地面间隙改善；可达性及速度连续性未通过，4/6。"
+            "en": "Original4/6 reject; new actual pair C5/6 improves contact but phase derivative fails.",
+            "zh": "原4/6失败；实际新角色对C5/6改善接触，但相位速度失败。"
           },
           "link": "researches/Q4/e7/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Can fixed-material foot-contact correction improve cross-role native retargeting without breaking reach or motion continuity?",
-              "zh": "固定材质落脚约束能否改善原生跨角色动作重定向，同时保持骨骼可达与运动连续性？"
+              "en": "Can foot contact correction preserve real native reach and exported motion continuity?",
+              "zh": "落脚修正能否保持真实原生可达及导出运动连续性？"
             },
             "comparison": {
-              "en": "Same actual Pilot Walk_Loop retargeted onto Willow native boots: A exact common-bind-axis retarget, B bounded IK fixed forefoot pin; identical travel, original other bones and target geometry.",
-              "zh": "把同一Pilot原生行走动作重定向到Willow靴子：A相同绑定轴直接重定向，B受限IK固定前足；保持行进距离、其他骨和目标几何。"
+              "en": "Original native Pilot→Willow hard IK. Separate non-replicating actual R212/current Willow pair: A same-axis transfer vs C fixed24-control soft periodic joint solution.",
+              "zh": "原Pilot→Willow硬IK；另非重复的实际R212/当前Willow，A同轴移植对C固定24控制的软周期关节求解。"
             },
             "criteria": {
-              "en": "Held horizontal drift B≤50% A and ≤5 mm; floor height error ≤90% A, penetration ≤3 mm; preserve bone lengths, no core reach saturation or flips, cyclic correction derivative jump ≤.12 m/s, no new selected lower-limb crossings and native reload.",
-              "zh": "留出水平漂移≤A的50%且≤5毫米，地面高度误差≤A的90%、穿地≤3毫米；保持骨长、核心段无可达饱和/翻折，循环修正速度突变≤.12米/秒，无新增所测下肢穿插且原生重载一致。"
+              "en": "Original and new: held tangent≤.5A and≤5mm, floor≤.90A, core penetration≤3mm, physical reach/length/orientation, correction derivative≤.12m/s at phase/loop, no novel selected strict pair IDs; native reload. New168 held times and9 physical states.",
+              "zh": "原及新：留出切向≤.5A且≤5毫米、地面≤.90A、核心穿地≤3毫米、可达/骨长/朝向、相位/循环速度突变≤.12米/秒、无新增所测严格对，原生重载；新168留出时间、9物理姿态。"
             },
             "conclusion": {
-              "en": "Negative 4/6 numeric: drift .419→.062 mm, floor gap 6.589→.525 mm, no new sampled contacts, but 5 core reach saturations and cyclic derivative .8185 m/s fail. Only selected lower limbs and fixed native action, not whole animation acceptance.",
-              "zh": "未通过4/6数值门槛：漂移.419→.062毫米，地面间隙6.589→.525毫米，无新增采样接触，但核心段5次可达饱和、速度突变.8185米/秒失败。范围仅所测下肢及固定原生动作，不是完整动画验收。"
+              "en": "Original4/6 reject; C5/6 on a genuinely different pair, tangent .412→.151mm and floor6.585→1.202mm; nine pair sets exact. Phase .2731m/s>.12 fails; hard desired pin still infeasible at five points. No full animation/art pass. Separate stock visibility fix changes no native pose.",
+              "zh": "原4/6失败；真实另角色对C5/6，切向.412→.151毫米、地面6.585→1.202毫米；九组接触对精确。相位.2731>.12米/秒失败，五点硬固定目标仍不可达。非完整动画/艺术通过；查看器修复不改原生姿态。"
             },
             "evidence": "researches/Q4/e7/experiment.ipynb"
           }
@@ -4591,31 +4623,31 @@
         {
           "id": "e4",
           "title": {
-            "en": "Three-Live CPU verification",
-            "zh": "Three-Live CPU 验证"
+            "en": "Native renderer and animated bounds",
+            "zh": "原生渲染器与动态包围"
           },
           "status": "mixed",
           "summary": {
-            "en": "8 exact masks: 12.42→0.65 s with local MCP. Color and rig gates remain open.",
-            "zh": "8 张遮罩逐字节一致，本地 MCP 12.42→0.65秒；材质和骨骼仍需验证。"
+            "en": "Static CPU masks exact; new ordinary animated C/D14/14 match no-cull, D6/6 safety.",
+            "zh": "静态CPU掩膜精确；新普通原生动画C/D全部14帧与无裁剪一致，D6/6安全门槛。"
           },
           "link": "researches/Q9/e4/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Can Three-Live's lightweight native CPU renderer and persistent MCP replace stock browser capture for fast, trustworthy model inspection and export?",
-              "zh": "Three-Live 轻量原生 CPU 渲染器及持久 MCP 能否替代浏览器截图，更快且可靠地检查模型与导出？"
+              "en": "Can efficient native diagnostics preserve actual geometry visibility in static and animated views?",
+              "zh": "高效原生诊断能否保持静态及动态实际几何可见性？"
             },
             "comparison": {
-              "en": "Same actual Willow head, eight fixed cameras, native CLI vs stock Three.js browser (mask, clay, color). Additional native validation/export probes on known bad hair and the real rig, plus an eight-mask persistent MCP timing repeat.",
-              "zh": "同一个 Willow 真实头部、八个固定相机，原生 CLI 对比标准 Three.js 浏览器的掩膜、白模和彩色；另用真实问题发束及整角色骨骼测试验证/导出，再测一次持久 MCP 的八张掩膜。"
+              "en": "Original same Willow eight cameras Three-Live CLI/MCP vs stock browser. Separate ordinary Three r179 actual Willow/Pilot14 frames: stock cached A, no-cull B, exact dynamic C, conservative joint boxes D with active-morph fallback.",
+              "zh": "原相同Willow八相机Three-Live CLI/MCP对标准浏览器；另常规Three r179真实Willow/Pilot14帧：缓存A、无裁剪B、精确动态C、关节盒D及表情回退。"
             },
             "criteria": {
-              "en": "All eight raw-mask IoU ≥0.98, boundary p95 ≤1.5 px, six source-region IoU differences ≤0.01; separate color/clay parity requires RGB MAE ≤5/255 and p95 ≤20/255 per view. Verify exact native repeat, actual GLB resources/attributes and motion-support scope.",
-              "zh": "八个原始掩膜 IoU 均 ≥0.98、轮廓距离 P95 ≤1.5 像素，六个参考区域 IoU 差 ≤0.01；彩色/白模一致性另要求每视角 RGB MAE ≤5/255、P95 ≤20/255。检查原生重复像素、实际 GLB 资源属性和运动支持范围。"
+              "en": "Static mask IoU≥.98, boundary p95≤1.5px, region diff≤.01; color/clay MAE≤5/255 &p95≤20. Animated C/D pixel and actual world P exact vs B, enclosure error≤1µm, genuine morph fallback, D bound-update≤.5C each role; timed repeats separately.",
+              "zh": "静态IoU≥.98、轮廓p95≤1.5px、区域差≤.01；彩色/白模MAE≤5/255、p95≤20。动态C/D像素及世界P对B精确、包围误差≤1µm、实际表情回退、更新D≤.5C各角色；单独计时。"
             },
             "conclusion": {
-              "en": "Mixed: all eight geometry-mask gates pass; persistent MCP reproduces the eight cold CLI PNGs byte-for-byte, reducing time 12.42→0.65 s. Stock color and clay parity fail and complete rig validation is not established; use as a fast geometry check, not a full viewer replacement.",
-              "zh": "混合结果：八个几何掩膜门槛均通过；持久 MCP 与冷启动 CLI 八张 PNG 字节一致，总耗时 12.42→0.65 秒。标准彩色与白模一致性失败、完整骨骼验证未成立；适合作为快速几何检查，不是完整替代渲染器。"
+              "en": "Static eight exact masks12.42→.65s, color/clay not matched. Animated C/D14/14 exact; stock Willow7/10 wrong43,892px, D6/6 safety, bounds58.35→1.70ms, frame16.4→13.4ms, Pilot no total gain. Scoped four-weight ordinary viewer, no role/default/artist changes.",
+              "zh": "静态八掩膜精确12.42→.65秒，色彩/白模未一致。动态C/D14/14精确；缓存Willow7/10漏绘43892px；D6/6安全，范围58.35→1.70毫秒、全帧16.4→13.4毫秒，Pilot无总体改善；仅四权重常规查看器，不改角色/默认/艺术。"
             },
             "evidence": "researches/Q9/e4/experiment.ipynb"
           }
@@ -5322,6 +5354,38 @@
               "zh": "A7/7、B6/7及比较5/7；亚毫米几何、稀疏少89.03%，仍43新增源相对对主要在手指。仅已知源；细微物理差异重要。"
             },
             "evidence": "researches/Q9/e26/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e27",
+          "title": {
+            "en": "Native tight-layer normal offset",
+            "zh": "原生紧身层法向偏移"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Known-body normal B improves held geometry, 7/8 still rejects new seam/body/self pairs.",
+            "zh": "已知身体法向B改善留出几何，7/8仍因新增接缝/身体/自接触失败。"
+          },
+          "link": "researches/Q9/e27/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a true source-normal offset better estimate a fitted native stocking than radial inflation while preserving motion?",
+              "zh": "真实源法向偏移是否比径向膨胀更好恢复原生紧身袜并保持运动？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick body466V897T, same observed1.000508mm magnitude from59 observed native marks, shape/UV/body W fixed. A horizontal radial vs B source normals, actual context and five native stress poses; no target P in fit.",
+              "zh": "真实CC0 Sick身体466点897面，59原生观测得同1.000508毫米长度，同形状拓扑/UV/身体权重；A水平径向对B源法向，实际环境、五原生姿态；拟合不读目标点。"
+            },
+            "criteria": {
+              "en": "No novel source-relative contact IDs/count increases; unseen RMS≤.25mm/p95≤.50mm, held IoU mean/min≥.98/.95 and contour≤1px; area≥.80, seam max≤.50mm/p95≤.25mm/turn≤5°; exact native readback. B≥25% unseen/≥20% seam gains.",
+              "zh": "无新源相对接触及增量；未见RMS≤.25/p95≤.50毫米，留出IoU均/最小≥.98/.95及轮廓≤1px；面积≥.80、接缝最大≤.50/p95≤.25毫米/转角≤5°、原生重载；B未见降≥25%/接缝≥20%。"
+            },
+            "conclusion": {
+              "en": "A4/8 B7/8, B4/4 comparison. True unseen RMS.31251→.022874mm and seam .715→.107mm but 70 novel source-adjacent seam,14 skin,1 self occurrences. Source inherited overlaps explicit, not full garment approval.",
+              "zh": "A4/8 B7/8，B比较4/4；真实未见RMS .31251→.022874毫米、接缝.715→.107毫米，但70新增源相邻接缝、14皮肤、1自穿插发生。原始重叠明确，非完整衣物通过。"
+            },
+            "evidence": "researches/Q9/e27/experiment.ipynb"
           }
         }
       ]
@@ -7757,6 +7821,198 @@
       "caption": {
         "en": "Matched12 fixed rounds, actual held shape peaks earlier, context contacts reject. Restricted source, scalar only.",
         "zh": "匹配12固定轮，实际留出形状较早达峰，环境接触失败；限制源仅标量。"
+      }
+    },
+    {
+      "id": "q4-periodic-native-physical",
+      "qid": "Q4/e7",
+      "title": {
+        "en": "Actual periodic native trajectory errors",
+        "zh": "实际周期性原生轨迹误差"
+      },
+      "caption": {
+        "en": "Actual source-relative held stance/phase corrections, derivative gate fails.",
+        "zh": "实际源相对留出站姿/相位修正；速度突变失败。"
+      }
+    },
+    {
+      "id": "q4-periodic-native-contact",
+      "qid": "Q4/e7",
+      "title": {
+        "en": "Actual selected lower-limb contact witnesses",
+        "zh": "实际所测下肢接触见证"
+      },
+      "caption": {
+        "en": "Exact9 source-relative proper contact sets unchanged, not clearance of whole role.",
+        "zh": "9组源相对严格接触精确不变，非整角色无穿插。"
+      }
+    },
+    {
+      "id": "q4-periodic-native-cull-before",
+      "qid": "Q4/e7",
+      "title": {
+        "en": "Actual cached-cull defect",
+        "zh": "实际缓存裁剪缺陷"
+      },
+      "caption": {
+        "en": "Same native poses, missing late limbs from stock diagnostic viewport culling.",
+        "zh": "相同原生姿态；原视口裁剪导致后期肢体缺失。"
+      }
+    },
+    {
+      "id": "q4-periodic-native-stock",
+      "qid": "Q4/e7",
+      "title": {
+        "en": "Actual new-pair stock stance comparison",
+        "zh": "实际新角色对原生站姿对比"
+      },
+      "caption": {
+        "en": "Same actual source and native pose, diagnostic culling corrected only; C5/6.",
+        "zh": "相同实际源与姿态，仅修正诊断裁剪；C5/6。"
+      }
+    },
+    {
+      "id": "q9-animated-bounds-witness",
+      "qid": "Q9/e4",
+      "title": {
+        "en": "Actual animated bound containment witness",
+        "zh": "实际动态包围范围见证"
+      },
+      "caption": {
+        "en": "Actual pose geometry unchanged; cached stock bounds omit pixels.",
+        "zh": "实际姿态几何不变；缓存范围漏绘像素。"
+      }
+    },
+    {
+      "id": "q9-animated-bounds-timing",
+      "qid": "Q9/e4",
+      "title": {
+        "en": "Actual warm frame costs",
+        "zh": "实际热启动帧耗时"
+      },
+      "caption": {
+        "en": "Two warm repeats; Willow exact update58.35→1.70ms, not general speed.",
+        "zh": "两次热启动；Willow精确更新58.35→1.70毫秒，非普遍速度。"
+      }
+    },
+    {
+      "id": "q9-animated-bounds-compact",
+      "qid": "Q9/e4",
+      "title": {
+        "en": "Actual native animated culling comparison",
+        "zh": "实际原生动画裁剪对比"
+      },
+      "caption": {
+        "en": "B no-cull, C/D exact pixels all14 actual frames.",
+        "zh": "B关闭裁剪，C/D全部14实际帧像素精确。"
+      }
+    },
+    {
+      "id": "q9-animated-bounds-board",
+      "qid": "Q9/e4",
+      "title": {
+        "en": "Actual native root and morph views",
+        "zh": "实际原生根运动及表情视图"
+      },
+      "caption": {
+        "en": "Same P/pose and actual morph fallback; scope native ordinary viewer.",
+        "zh": "同位置/姿态及实际表情回退；常规原生查看器范围。"
+      }
+    },
+    {
+      "id": "q2-native-gaze-observation",
+      "qid": "Q2/e22",
+      "title": {
+        "en": "Actual native gaze visible RGB cue",
+        "zh": "实际原生视线可见RGB线索"
+      },
+      "caption": {
+        "en": "Same native source cue and calibrated ROI for both models.",
+        "zh": "两方法使用相同原生源线索和标定区域。"
+      }
+    },
+    {
+      "id": "q2-native-gaze-visibility",
+      "qid": "Q2/e22",
+      "title": {
+        "en": "Actual isolated vs full visibility",
+        "zh": "实际独立与全可见性"
+      },
+      "caption": {
+        "en": "Native author upper gaze recovered exactly by visibility-aware fit.",
+        "zh": "可见性感知拟合精确恢复作者向上视线。"
+      }
+    },
+    {
+      "id": "q2-native-gaze-held",
+      "qid": "Q2/e22",
+      "title": {
+        "en": "Actual native held gaze comparison",
+        "zh": "实际原生留出视线对比"
+      },
+      "caption": {
+        "en": "Both eligible source B held views exact, original contacts remain.",
+        "zh": "B两合格源留出精确；原始接触保留。"
+      }
+    },
+    {
+      "id": "q2-native-gaze-scout",
+      "qid": "Q2/e22",
+      "title": {
+        "en": "Actual source-neutral cue qualification",
+        "zh": "实际源中性线索资格"
+      },
+      "caption": {
+        "en": "Actual red cue absent at lower gaze, abstain; not a detector failure claimed.",
+        "zh": "向下视线红色线索缺失，停止；不声称通用检测失败。"
+      }
+    },
+    {
+      "id": "q9-native-stockings-observed",
+      "qid": "Q9/e27",
+      "title": {
+        "en": "Actual known-body stocking measurements",
+        "zh": "实际已知身体紧身袜测量"
+      },
+      "caption": {
+        "en": "59 actual material identities, shared observed offset magnitude.",
+        "zh": "59实际材质标识，共用实测偏移长度。"
+      }
+    },
+    {
+      "id": "q9-native-stockings-stock",
+      "qid": "Q9/e27",
+      "title": {
+        "en": "Actual radial vs normal native stocking",
+        "zh": "实际径向与法向原生袜片"
+      },
+      "caption": {
+        "en": "Same466V897T body-derived source support, small shape differences.",
+        "zh": "相同466点897面身体派生支撑，形状差异小。"
+      }
+    },
+    {
+      "id": "q9-native-stockings-seam",
+      "qid": "Q9/e27",
+      "title": {
+        "en": "Actual source-relative stocking seam contact",
+        "zh": "实际源相对袜片接缝接触"
+      },
+      "caption": {
+        "en": "Normal offset improves seam location but still adds exact native contact IDs.",
+        "zh": "法向偏移改善接缝位置，仍新增精确原生接触。"
+      }
+    },
+    {
+      "id": "q9-native-stockings-held",
+      "qid": "Q9/e27",
+      "title": {
+        "en": "Actual held shape and native stress",
+        "zh": "实际留出形状与原生应力姿态"
+      },
+      "caption": {
+        "en": "Unseen RMS .31251→.022874mm, strict physical gate fails.",
+        "zh": "未见RMS .31251→.022874毫米，严格物理门槛失败。"
       }
     }
   ],

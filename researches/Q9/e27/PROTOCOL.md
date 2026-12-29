@@ -1,0 +1,24 @@
+# Q9/e27 — Actual body-derived tight stocking band, radial versus native-normal offset
+
+Source qualification and exact source correspondence are development evidence only, no whole original garment reconstructed. Actual CC0 Sick v1.1, original separately fitted Sock on actual Siroino body with common native 77-joint union. Body-selected known positive X annulus y.282–.572,466V/897T, two open boundaries15/20. Actual author target matching directed topology897/897 known in private evaluator. Full native original stocking top opening (20 V) is above band, not reconstructed. Original source target raw matching body P difference ≈1mm, actual authored body normal prior; source identity/rest previously inspected. Candidate receives no source target P or nearest map, only actual independent visible oracle correspondence samples labeled by body ID. No original source garment weights in fit.
+
+Actual source marker qualification frozen 53f2e973…, actual 59/59 material IDs and313 visible quantized 2D observations from 12 orthographic1600px/.34m source-isolated Socks+known body images, max true triang error .173mm. Both arms use one shared magnitude median norm of triangulated source marker minus known body point (1.000508mm from observations, no direction-specific fitting; known prior ~1mm). A horizontal radial unit direction from original body native joint axis, B normalized original actual authored body per-corner normal average. Both generated same known body P/F/weights/topology and identical independently constructed cylindrical chart UV (no original sock textural UV transfer assertion). Boundaries not clamped to actual target original garment; report the genuine posed interface gap to actual adjacent native source SockContext. No skin suppression, no source garment P imported before fit freeze. Candidate patch reintegration as independent object alongside untouched actual source SockContext; other original body/Skirt/Panties/Cloth fixed known context. Actual source reference target uses evaluator-only mapping and original native source garment weights. The two generated mesh candidates use same exact source-body weights (body/source garment weight difference documented).
+
+Fresh held roster from OBSERVATION_PROTOCOL: source/arms fixed orthographic yaw15,75,135,195,255,315 tilt0 plus yaw105 tilt+15 and yaw285 tilt−15, same calibrated center(.055,.427,.015)m/span.34m at 800px held raster resolution (training observation 1600px). Actual true known native joint controlled positive LowerLeg_L x35,70,95; mixed UpperLeg_L x20 and LowerLeg_L x60. Fresh peak + rest/new cameras, native rest returns; no author animation/mocap. No held acquisition before candidate and metric lock.
+
+Absolute eight gates:
+G1 exact generated466V/897T physical orientation, same authored body J/W, same new UV, source actual matching original native triangle identities; actual unchanged source body and all garment context native attributes exact; same 35 two-cut boundary vertices. No source weight transfer claim.
+G2 strict native source-relative no new self or target-vs-original body/SockContext/Panties/Skirt/Cloth pair IDs, and no total count rise vs source at every tested state. Actual touching/near contact/coplanar limitations explicit.
+G3 unseen original actual matched source garment point RMS≤.25mm and p95≤.50mm in every sampled state, excluding visible train59 and cut rim35.
+G4 actual held visible target garment owner mask mean IoU≥.98,min≥.95, contour≤1px. Source support≥200 pixels; require ≥3 qualified views per state. Fixed actual occlusion/context (full body and all garments); report clipping/abstentions.
+G5 actual source-relative physical facets: no new near-zero or opposite and min area ratio≥.80.
+G6 actual corresponding source cut-rim P gap (posed) max≤.50mm and p95≤.25mm plus p95 absolute actual normal-turn difference across true source SockContext attachment edge≤5°. Seam not forced by replacing hidden old source P.
+G7 actual train marker RMS≤.25mm, same one shared thickness, no direction-specific estimator.
+G8 actual full native PosedGLB CPU vs independently recomputed native source/candidate skin≤.01mm, true endpoint return≤.005mm; standard stock actual native-pose static snapshots of exact full8 results read positions verbatim (no live skin1 consumer claim).
+
+Comparative on four new native held peaks:
+R1 B mean true unseen RMS improves ≥25% from A.
+R2 B pooled true source seam boundary p95 position gap improves ≥20% from A (if zero baseline, N/A).
+R3 no increase in new source-relative strict owner/self pairs (each category).
+R4 pooled held actual source mask mean IoU not reduced >.01.
+Record exact actual rest shape and visible comparison separately. Only one A/B; no parameter sweep, hidden donor P, reconstruction of original full opening, or whole-garment art claim. Source context original garment array kept in evaluator only; fit output will precede preparation of export evaluator data.

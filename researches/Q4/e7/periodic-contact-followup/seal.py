@@ -1,0 +1,45 @@
+from pathlib import Path
+from datetime import datetime,timezone
+import json,hashlib,shutil,os
+import nbformat as nbf
+from IPython.core.interactiveshell import InteractiveShell
+from IPython.utils.capture import capture_output
+D=Path(__file__).parent;S=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest();J=lambda p:json.load(open(D/p));U=lambda p:datetime.fromtimestamp((D/p).stat().st_mtime,timezone.utc).isoformat()
+# Earlier failed locks explicitly retained. Verify only live final code/checks or original saved failed versions.
+lock=['qualification-lock.sha256','prereg.sha256','prefit-code-repair.sha256','candidate-freeze.sha256','eval-prelock.sha256','stock-lock.sha256','stock-presentation-repair.sha256','stock-cull-repair.sha256','board-presentation-repair.sha256']
+for f in lock:
+ for line in (D/f).read_text().splitlines():
+  h,p=line.split(maxsplit=1);assert S(D/p.strip())==h,(f,p)
+q=J('qualification.json');f=J('fit-receipt.json');e=J('evaluation/physical-result.json');v=J('stock-readback-compact.json');w=J('presentation-repair.json');src=J('source-restore-receipt.json')
+assert e['actualCandidateFreezeSHA256']==S(D/'candidate-freeze.sha256') and f['actualCandidateSHA']==e['candidateSHA']==v['actualCandidateSHA256']==w['actualCandidateSHA256']==S(D/'candidate-native.glb')
+assert e['actualPairSetSHA256']==S(D/'evaluation/strict-pairs-private.json') and e['actualNativePositionSHA256']==S(D/'evaluation/native-positions-private.json')
+assert v['actualNativeCaptureSHA256']==S(D/'stock.json') and v['actualStockScreenshotSHA256']==S(D/'stock.png')
+assert w['actualDefaultAndDirectRootPngExactlyEqual'] and w['actualRuntimeAndDirectRootAllExact'] and w['actualOnlyCullDisplayCaptureSHA256']==S(D/'stock-nocull.png')
+old=J('historical-prospective-plan.json');assert not src['historical'][0]['exact'] and not src['historical'][1]['exact']
+gate={**e['numericGates'],'G6':v['actualG6']}
+assert sum(gate.values())==5 and not gate['G4']
+assets=['actual-native-stock-board.jpg','actual-physical-clay-wire.jpg','actual-contact-trajectory.png','actual-native-stock-first-crop.jpg','stock.png','stock-fixed.png','stock-nocull.png','actual-contact-trajectory-first.png']
+start=(D/'start.utc').read_text().strip();end=datetime.now(timezone.utc);
+r={'id':'Q4/e7 new-pair periodic joint-space C','disposition':'5/6 numeric REJECT; actual floor/tangent improvement, physical/ordinary/native binding pass, derivative jump fails at stance transitions. Independent visual G7 not scored. Distinct current role pair, old result not replicated.','sourceRestoreReceipt':src,'actualQualification':q,'actualOneFit':f,'actualHeldEvaluation':e,'actualNativeConsumerG6':v,'presentationOnlyRepair':w,'actualGates':gate,'passed':sum(gate.values()),'total':len(gate),'strictNumericPass':all(gate.values()),'independentVisualG7':'not measured, author visual only','actualNativeCandidateSHA256':S(D/'candidate-native.glb'),'actualA_SHA256':S(D/'A-native.glb'),'actualPhysicalEvalResultSHA256':S(D/'evaluation/physical-result.json'),'actualStrictPairPrivateSHA256':S(D/'evaluation/strict-pairs-private.json'),'actualDirectNativePrivateSHA256':S(D/'evaluation/native-positions-private.json'),'actualOriginalStockRawPrivateSHA256':S(D/'stock.json'),'actualLockSHA256':{n:S(D/n)for n in lock},'actualAssetsSHA256':{n:S(D/n)for n in assets},'actualVisualDisposition':'Personally viewed actual corrected complete native A/C frames, matched true physical clay-wire, original culled frame issue, actual 168-held contact/velocity chart. C foot floor contact subtly improved; no independent dynamic/art pass. Native geometry untouched, only six rotation tracks. Viewer static animated bounds issue scoped.','sourceScoutStartUTC':start,'sourceQualificationUTC':U('qualification.json'),'preregUTC':(D/'prereg.utc').read_text().strip(),'candidateFrozenUTC':(D/'candidate-freeze.utc').read_text().strip(),'actualNewHeldDoneUTC':U('evaluation/physical-result.json'),'actualNativeG6DoneUTC':U('stock-readback-compact.json'),'presentationFinalUTC':U('presentation-repair.json'),'endUTC':end.isoformat(),'wallFromSourceScoutSeconds':(end-datetime.fromisoformat(start.replace('Z','+00:00'))).total_seconds(),'actualMeasuredToolsSeconds':{'actualRestSourceKeyQualification':q['actualElapsedSeconds'],'actualSingleSolver':f['actualOneSolveSeconds'],'actualFitAndExport':f['actualFitAndExportWallSeconds'],'actualHeldPhysical':e['actualEvalSeconds'],'actualOrdinaryNativeG6Capture':v['actualNativeCaptureWallSeconds'],'actualPresentationDirectRootOnly':J('stock-fixed.json')['wallSeconds'],'actualPresentationDisableCullOnly':J('stock-nocull.json')['wallSeconds']},'timingScope':'PHX CPU. Wall includes exact historical source restore attempt and new-pair qualification, implementation, one solver, actual native evaluation/render, presentation-only culling investigation and packaging. Timed tools separated; uninstrumented source scouting/author/review not invented. Old experiments unmodified.'}
+(D/'run-receipt.json').write_text(json.dumps(r,indent=2)+'\n')
+nb=nbf.v4.new_notebook();nb.metadata['kernelspec']={'display_name':'Python 3','language':'python','name':'python3'};nb.cells=[nbf.v4.new_markdown_cell((D/'outcome.md').read_text())]
+codes=["import json,hashlib\nfrom pathlib import Path\nfrom IPython.display import display,Image\nP=Path('.');r=json.load(open(P/'run-receipt.json'))\ndef asset(n):\n assert hashlib.sha256((P/n).read_bytes()).hexdigest()==r['actualAssetsSHA256'][n];display(Image(filename=str(P/n)))\nprint(r['disposition']);print('Historical restoration mismatch',r['sourceRestoreReceipt']['historical']);q=r['actualQualification'];print('Actual new pair',q['sourceSHA'],q['targetSHA'],q['nativeA_SHA']);print('Actual common native rig/keys/root',q['actualCommonBindAxesParentsExact'],q['nativeKeys'],q['actualRootDisplacementM']);print(q['actualNativeKeySummary'])",
+"f=r['actualOneFit'];print('One bounded fit',f['actualNfev'],f['actualOneSolveSeconds'],f['actualKeyPhysicalGuardsPass'],f['actualCoefficientsDegrees']);print('Actual candidate SHA',r['actualNativeCandidateSHA256'],'original byte data exact',f['actualOriginalInputExact']);e=r['actualHeldEvaluation'];print('Actual held core aggregate',e['allCore']);print('Actual held gates',r['actualGates']);print('Exact physical and kinematic guards',e['poseGuards']);asset('actual-physical-clay-wire.jpg')",
+"print('Actual failed event',max(r['actualHeldEvaluation']['loop']['events'],key=lambda e:e['kneeCorrectionVelocityJumpMps']));print('Actual native lower limb strict physical comparisons',[(z['interval'],z['fraction'],z['arms']['A']['total'],z['arms']['C']['total'],z['newExactStrictPairs'],z['newDegenerate'])for z in r['actualHeldEvaluation']['physical']]);print('Native G6 actual arrays and max world delta=',r['actualNativeConsumerG6']['actualNativeArrays'],r['actualNativeConsumerG6']['actualTotalNativeVertexPoses'],r['actualNativeConsumerG6']['actualMaxWorldDeltaM']);asset('actual-contact-trajectory.png')",
+"print('View-only observed skinned cull repair',r['presentationOnlyRepair']);asset('actual-native-stock-first-crop.jpg');asset('actual-native-stock-board.jpg');print(r['actualVisualDisposition']);print('Actual wall seconds',r['wallFromSourceScoutSeconds'],'instrumented tool seconds',r['actualMeasuredToolsSeconds'])"]
+sh=InteractiveShell.instance();os.chdir(D)
+for i,code in enumerate(codes,1):
+ with capture_output(stdout=True,stderr=True,display=True)as cap:z=sh.run_cell(code,store_history=False)
+ assert z.error_before_exec is None and z.error_in_exec is None,(i,z.error_before_exec,z.error_in_exec)
+ out=[]
+ if cap.stdout:out.append(nbf.v4.new_output('stream',name='stdout',text=cap.stdout))
+ if cap.stderr:out.append(nbf.v4.new_output('stream',name='stderr',text=cap.stderr))
+ for o in cap.outputs:out.append(nbf.v4.new_output('display_data',data=o.data,metadata=o.metadata))
+ nb.cells.append(nbf.v4.new_code_cell(code,execution_count=i,outputs=out))
+nbf.write(nb,D/'experiment.ipynb');H=D/'handoff';assert not H.exists();H.mkdir()
+files=['outcome.md','regularized-protocol.md','prospective-plan.json','historical-prospective-plan.json','source-restore-receipt.json','qualification.json','fit-receipt.json','evaluation/physical-result.json','stock-readback-compact.json','presentation-repair.json','stock-config.json','stock-fixed-config.json','stock-fixed.json','stock-nocull.json','run-receipt.json','experiment.ipynb','start.utc','prereg.utc','candidate-freeze.utc','prereg-first.sha256','prefit-array-adapter.md',*lock,*assets]
+files+=[p.name for p in D.glob('*.py')]+[p.name for p in D.glob('*.mjs')if 'bundle.js'not in p.name]+[p.name for p in D.glob('*.log')if not p.name.endswith('.chrome.log')]
+for n in sorted(set(files)):
+ p=H/n;p.parent.mkdir(parents=True,exist_ok=True);shutil.copy2(D/n,p)
+(H/'SHA256SUMS').write_text(''.join(f'{S(p)}  {p.relative_to(H)}\n'for p in sorted(H.rglob('*'))if p.is_file()))
+print('manifest',S(H/'SHA256SUMS'),'files',len((H/'SHA256SUMS').read_text().splitlines()),'reader',S(D/'experiment.ipynb'),'receipt',S(D/'run-receipt.json'),'wall seconds',r['wallFromSourceScoutSeconds'])

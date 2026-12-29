@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "${ANIMAKE_NEW_MOTION_STUDY_ROOT}/fit-periodic.py", line 10, in <module>
+    n=[S.nm[f'{name}_{side}']for name in ('thigh','calf','foot')];H,K,F=world[:,n,:3,3].transpose(1,0,2);U=K-H;V0=F-K;normal=unit(np.cross(U,V0));e=unit(np.cross(normal,U));assert norm(np.cross(unit(U),unit(V0))).min()>1e-6
+                                                                  ^^^^^
+ValueError: too many values to unpack (expected 3)

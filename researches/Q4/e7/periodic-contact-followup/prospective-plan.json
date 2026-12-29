@@ -1,0 +1,237 @@
+{
+  "experiment": "Q4/e7 distinct newer actual role pair, current Pilot native R212 to current Willow",
+  "phase": "Rest/native source key qualification only, not historical replication. Other original phase and contact definitions retained; new held protocol separate.",
+  "question": "When a genuine authored walk is transferred to a second native character whose bind axes and leg lengths are identical but whose footwear contact geometry differs, does a fixed material forefoot contact with bounded two-bone IK reduce actual held stance slipping/floor error without changing the common root travel, protected pose, ordinary animation playback or physical limb integrity?",
+  "ledger": {
+    "canonical": "researches/Q4/e7/README.md",
+    "canonicalBlobSHA": "42af565b087072be7f5b92636a2a786adfb69b06",
+    "methodInventory": "D09/D10/D12/D13/D14 (spatial pin, rest-axis mapping, two-bone contact, gait phases, loop/root ownership)",
+    "openPRsExamined": [
+      3,
+      7,
+      8,
+      12,
+      13,
+      14
+    ],
+    "scopeSeparation": "PR8 Q9/e2 changes mesh shape/volume under bends; this study changes only six leg rotation tracks with shared root motion and exact mesh/weights. Q4/e5 changes topology; Q9/e5 tests roundtrip consumers; none is this retarget/contact intervention."
+  },
+  "source": {
+    "role": "Pilot native R212 preexisting actual authorized baseline",
+    "sourceCommit": "b0cc740892fc41d13bbca486bd19b93c4c60ca26",
+    "glbSHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+    "bytes": 23118640,
+    "motion": "Walk_Loop",
+    "nativeClips": 29,
+    "originalChannels": {
+      "rotation": 52,
+      "pelvisTranslation": 1,
+      "rootTranslation": 0
+    },
+    "keys": 85,
+    "all53TimeArraysByteValueIdentical": true,
+    "interpolation": "LINEAR",
+    "cycleSecondsAuthor": 0.93,
+    "actualLastKeySecondsFloat32": 0.9300000071525574,
+    "metersPerSecondAuthor": 1.45,
+    "phaseStartCycles": 0.66,
+    "stanceFraction": 0.55,
+    "footfallStarts": {
+      "l": 0.0,
+      "r": 0.505
+    },
+    "authorFilesSHA256": {
+      "reference/pilot/motion/gait.ts": "00f279f0b5cd1b0d7fb696081c426372376085423a5725bbdac3f42019587195",
+      "reference/pilot/motion/gaits.ts": "024091def74aece422ff1ec98e852818099c58f8fc12895ae09dbddcec557ae1",
+      "reference/pilot/pose/poser.ts": "6e6da9a8c6f234fef8c529a00c934f262ccd18fe1b829417b622e7a919acd8e0",
+      "reference/pilot/pose/rig.ts": "5dff0319b41aafebc2029e462ad66476564627159e6751504d855550e6989ad4"
+    },
+    "interpretation": "Actual in-place native clip; author gait plant moves backward at gait speed with intentional heel/toe roll. External common world travel is required to test fixed ground. Not mocap and no ideal target motion truth.",
+    "path": "${ANIMAKE_PRIOR_PILOT_STUDY}/study/baseline.glb"
+  },
+  "target": {
+    "role": "Willow current preexisting canonical native study 3a81d995",
+    "sourceCommit": "b135bd75ae94df09fc4b307f7f3d202e2ce81ce4",
+    "glbSHA256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+    "bytes": 17491472,
+    "nativeClips": 13,
+    "nativeSkinObjects": 215,
+    "jointMapping": "All 52 actually animated source rotation joints and pelvis have exact same named parents within skeleton and bit-identical inverse bind matrices; root parents have different role-container names only. Check actual local/rest rotations and transforms before bake. Target 198 joints vs source 158; unmatched target joints remain native rest/default. No cross-skeleton scale generalization.",
+    "legNodeIDs": {
+      "l": [
+        149,
+        150,
+        151,
+        152
+      ],
+      "r": [
+        156,
+        157,
+        158,
+        159
+      ]
+    },
+    "footMeshes": {
+      "l": {
+        "bareLeg": 225,
+        "suedeBoot": 267,
+        "weltAndSole": 268,
+        "outsole": 269
+      },
+      "r": {
+        "bareLeg": 229,
+        "suedeBoot": 304,
+        "weltAndSole": 305,
+        "outsole": 306
+      }
+    },
+    "outsoleEach": {
+      "vertices": 318,
+      "triangles": 520,
+      "weights": "all actual rigid foot_l/r; not ball or calf"
+    },
+    "restOutsoleMinYMetres": 0.0063342187,
+    "world": "native +Y up, +Z travel, metres, fixed authored y=0 floor. Actual target rest sole does not touch it (6.334 mm gap); do not change registration/floor per arm. Actual Pilot boot articulation is different. Not a test of artistic character likeness.",
+    "path": "${ANIMAKE_HISTORICAL_REPO_ROOT}/dist/willow/willow-wardrobe.glb"
+  },
+  "fixedMaterialContact": {
+    "selection": "Rest geometry only: native outsole triangle all 3 vertex Y<=side minY+.0015m; centroid within .045m X and .04m Z of native ball x/z; outward face normal ny<-.1. Contact anchor = eligible centroid nearest (ball.x,side minY,ball.z), tie lowest native triangle ID. Independently scored material patch = all OTHER eligible triangle centroids (equal-weight fixed IDs). No observed posed result used for selection.",
+    "l": {
+      "anchorFace": 328,
+      "anchorIndices": [
+        167,
+        168,
+        220
+      ],
+      "eligibleTotal": 25,
+      "heldOtherFaces": 24,
+      "anchorNativeKey": 45,
+      "actualAnchorTime": 0.4982142746448517
+    },
+    "r": {
+      "anchorFace": 399,
+      "anchorIndices": [
+        203,
+        256,
+        255
+      ],
+      "eligibleTotal": 27,
+      "heldOtherFaces": 26,
+      "anchorNativeKey": 3,
+      "actualAnchorTime": 0.03321428596973419
+    },
+    "contactPlane": "Mean fixed anchor x,z at its one same-side A native time; y=0, no learned/reselected target from held. Each step instance translates by exactly one cycle travel using integer phase-unwrapping. Each independent material point gets its own A anchor-time x,z reference on that step and y=0; solver never sees those other points, their error or any held frame.",
+    "actualSourcePhases": "p=t/.93+.66, q=(p-begin_side) mod 1, u=q/.55. Integer step ordinal floor(p-begin_side). For native first/last key, clamp nominal phase t to planned cycle .93 but output original float32 times; right support wraps across boundary. Full influence u=[.25,.47]; quintic smoothstep zero-to-one on [.18,.25] and one-to-zero on [.47,.54]; otherwise zero. Narrow central forefoot contact only; do not flatten whole sole or change intended ankle/heel/toe roll."
+  },
+  "arms": {
+    "A": "Competent exact common rest-axis transfer of original 52 native rotation channels and pelvis translation to same-name Willow bones, preserving source local quaternion values when rest transforms verified exact. Same true signed forward world root trajectory +Z 1.45m/s, relative duration .93, travel1.3485m, convert through target static parent inverse to root local translation. In-place source is not a baseline skating on a false fixed floor.",
+    "B": "Same A frames, all geometry/weights, root/pelvis/other tracks and source toe-ball orientation. For each foot at native keys with nonzero fixed phase influence, translate desired world ankle by w(u)*(fixed step anchor - actual A anchor), clamp vector magnitude to .025m. This is the only contact target input. Solve analytic two-bone lengths from real bind. Clamp hip-to-ankle span to [max(.06,abs(L1-L2)+1e-8),.9985*(L1+L2)], source actual knee-bend pole projected perpendicular to new reach axis, law of cosines. Preserve old A thigh/calf world roll by minimum swing of each old segment direction onto new segment direction; recover each local quaternion with actual updated parent. Restore A ankle world orientation at each key; leave ball local and unrelated rotations exact. Hemisphere align changed quats to original; outside influence keep original float rows. A and B keys exactly same; solve only native keys, no IK at held interpolation times. Report reach/cap residuals and wall time, not silently relax. No candidate search/retuning.",
+    "output": "One actual standard glTF derivative of Willow containing two new native actions, A and B. Original BIN prefix, accessors, materials, nodes/meshes/skins/weights/morphs and original 12 actions unchanged; new appended data only. Both arms include common root translation, pelvis and same channel roster. Retain original source files read-only; no production replacement.",
+    "loop": "A finite travel clip plays normally; runtime continuous repetition must accumulate world cycle displacement, not a naive unshifted native repeat. Verify root-relative pose and seam/velocity after explicit unwrap; no claim Blender looping travel clip autonomously handles displacement."
+  },
+  "held": {
+    "times": "All 84 adjacent-native-key temporal midpoints, float64 of actual 85 original float32 keys. Never used for solver, anchor or choice. Fixed side phase roster by actual author time and zero-based interval IDs.",
+    "coreIntervals": {
+      "l": [
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "r": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        83
+      ]
+    },
+    "rampIntervals": {
+      "l": [
+        37,
+        38,
+        39,
+        50,
+        51,
+        52,
+        53
+      ],
+      "r": [
+        9,
+        10,
+        11,
+        79,
+        80,
+        81,
+        82
+      ]
+    },
+    "physicalAndNativeSampleIntervals": [
+      3,
+      7,
+      10,
+      38,
+      44,
+      49,
+      51,
+      80,
+      83
+    ],
+    "representatives": "Per-side nearest midpoint to phase u=.215,.35,.505 and q=.75 (l38/44/51/7; r80/3/10/49), plus interval83 at cyclic seam. Full A/B lower-limb actual strict test at these same 9 union times. Fixed native render representatives [3,44,51,80] both arms, side/three-quarter fixed root-following registration with floor and actual patch contact marker; same orthographic size/camera relative root. Separate root follows camera for inspection only, evaluate true world contact with no camera influence."
+  },
+  "metricsAndGates": [
+    {
+      "id": "G1",
+      "method": "All held core midpoint material patch centroid horizontal distance to its own fixed A anchor-time x/z, with exact integer world step unwrap. RMS over both sides/equal material centroid samples. Report separately per side and the excluded solver anchor.",
+      "gate": "Aggregate B<=.50*A and B<=.005m; each side B<=A+.001m. If A already<=.002m, label low residual / floor effect explicitly, keep numerical criterion; no forced improvement claim."
+    },
+    {
+      "id": "G2",
+      "method": "All held core fixed other centroid world y absolute error, all actual outsole vertices signed minY and absolute maximum penetration. Also all 84 per-side actual outsole minY and corresponding A/B changes by phase.",
+      "gate": "Core independent centroid mean |y| B<=.90*A, core max actual penetration<=.003m; all non-core midpoint penetration depth B<=A+.001m. Report heel/toe effects as separate observations, no new source floor shift."
+    },
+    {
+      "id": "G3",
+      "method": "All keys and held midpoints actual world adjacent bone lengths, signed knee pole alignment with A, world foot orientation, rotation deltas, reach and clamp events. Outside ramps/core keep exact affected source key quats and all remaining source channels (including toe, pelvis/root). For held sample with both surrounding keys outside influence verify same transforms.",
+      "gate": "bone length error<=1e-6m, no cap/reach saturation in core native keys, active signed knee pole dot>0/no inversion, active unsigned bend>=2deg, thigh/calf world rotation change<=15deg, world ankle orientation difference<=.01deg at keys and <=1deg held, exact unrelated and protected key data and outside-interval transform equality to numerical roundoff."
+    },
+    {
+      "id": "G4",
+      "method": "Actual root +Z travel for A and B exactly same; root-relative world joint pose at native endpoints; derive delta v=(D_{i+1}-D_i)/dt by ordinary one-sided finite differences of correction D=P_B-P_A, using periodic (root-unwrapped) midpoint roster. At nearest midpoint to each active phase boundary u=.18,.25,.47,.54 per side and loop seam, compare norm of adjacent correction derivative difference for actual knee and ankle separately.",
+      "gate": "root displacement within 1e-6m of1.3485, no changed root/pelvis channels; root-relative endpoint joint drift B<=A+.0005m; knee/ankle correction derivative jump <=.12m/s at each named event. Preserve raw derivative values; optional diagnostics acceleration/jerk, no further tuning."
+    },
+    {
+      "id": "G5",
+      "method": "Actual Float64 posed vertices from identical target skin+weights at 9 fixed held times; actual bare leg, suede boot, welt/sole, outsole both sides, pair IDs fixed. Strict exact gate excludes shared vertices, exact tangencies and coplanar contacts. Compare A/B self, same-side pair and cross-leg strict crossing sets with unchanged indexed geometry; degenerate threshold true area2<=1e-12m^2. Scope includes actual selected lower-limb meshes, not whole character clothing.",
+      "gate": "No newly introduced strict crossing pair ID or degenerate face in tested lower-limb domain across these nine times. Retain preexisting contacts and category counts, never call this full-body clearance."
+    },
+    {
+      "id": "G6",
+      "method": "Read actual derivative binary and verify original prefix/accessors/scene/mesh/skin/action preservation; evaluate both new ordinary imported Blender 5.2.6 actions at the fixed nine midpoints and cross-check actual evaluated lower-limb mesh positions (coordinate transform read from importer). Report elapsed direct solver/consumer time and native action names/key/frame readback.",
+      "gate": "Original protected input bytes exact; both actual new actions recognized and actual selected lower-limb positions reach direct GLB evaluator within .0001m maximum (coordinate/pose matching; otherwise report consumer failure, not assume correct)."
+    },
+    {
+      "id": "G7",
+      "method": "Independent visual review same actual lower-limb A/B source-camera stance/swing board and motion trajectories with real floor; inspect knee, sole, gait phase, silhouette, obvious pop/sleeve or shoe distortion.",
+      "gate": "Reviewer sees credible intended support behavior with no new apparent knee/boot/articulation defect; overall requires all G1-G7."
+    }
+  ],
+  "sharedTools": {
+    "blenderVersion": "5.2.6 LTS build7ff2de0bb2c1",
+    "blenderSHA256": "c5907a884f93fb077567b5fc68e6cc62d9fdc5f9e44641331c033ec17e986f17",
+    "canonicalStrictGateSHA256": "67459475126b63a0faef380e3437f00b0dd67541a7db2b31f9f82c8d0e06f36a",
+    "CPU": "existing NumPy/SciPy/standard glTF reader plus shared Blender and exact prior canonical strict gate. Two CPU threads maximum, no installation or external service; candidate-only append rather than duplicate source. Log version and actual timing."
+  },
+  "decision": "Any gate failure = strict negative for this method/source; no reweight, reroll, alternative phase choice or threshold revision. A low source-geometry mismatch may make contact correction unnecessary. Source pose not motion-capture truth; unseen camera not claimed; held times test interpolation and held material points, not unseen motion generalization. Scope common-bind cross-role retarget with a genuinely different rigid outsole, not arbitrary character retarget, IK/FK switching, all-foot rolling, or full-body art. One current notebook/runner/aggregate and actual author-owned lower-limb screenshot; original external native assets exact hashes, no source GLB distribution. Sole canonical owner integrates only after actual independent QA."
+}
