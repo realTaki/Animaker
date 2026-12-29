@@ -8,6 +8,8 @@
 
 [Hair-from-video source audit](hair-from-video-source-audit.md) pins the upstream MIT-0 software, separates Agent-authored rail/semantic observations from numerical camera/flow/geometry steps, and compares actual available Animake operators. This is a source review and reuse plan, not a reproduced author demo or a completed upstream fit.
 
+[Practitioner layered modeling checklist](practitioner-layered-modeling.md) links gznnk’s reported shared-edge, ray support and adaptive section workflow and the pinned CheshireMew workflow to measured Animake tools and native verification. Author-specific numeric settings are not independently validated tolerances.
+
 ## Practical starter character sources
 
 [Character source catalog — links and exact input identities](character-source-catalog.md) gives 19 observed original files with explicit creator links, permissions, exact byte counts and SHA-256 identities. Start with lawful CC0 authoring bases or qualified per-model reuse, and choose actual topology/rig evidence over a preview. Original assets remain external. See [Q2/e18](../researches/Q2/e18/experiment.ipynb) for the measured source-qualification comparison.
