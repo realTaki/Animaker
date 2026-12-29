@@ -38,25 +38,35 @@ configuration in its own Q/e. Make failed experiments reproducible too.
 
 ## Retention and publication
 
+Choose one authoritative home for each artifact; keep other copies only for a
+specific transfer, review or recovery need.
+
+| Storage tier | Authoritative contents |
+| --- | --- |
+| GitHub repository | Versioned code, skills, configuration, tests, Q/e protocols, source provenance and source-safe results/evidence; selected current/best role model, approved editable authoring project and compact site preview. Publish only material approved for that repository and its audience. |
+| Machine project workspace | Private licensed/reference originals, necessary editable private source, unaccepted candidates, unique private evidence and active job inputs. Keep these in project-scoped ignored storage (reference originals in `references-local/` or a configured shared reference store); use `dist/` and `.scratch/` for disposable outputs. |
+| Library (materials space) | User-facing final deliverables and actual cross-machine handoffs. It is not a second project repository or a default backup for intermediate work. |
+
 - Record source IDs/hashes, parameters, tool versions, elapsed time, scripts,
   metrics, success criteria and a small selection of result images. Keep
-  reproducible source and evidence in the matching experiment or role directory;
-  avoid duplicating them across folders.
-- Keep the selected current/best role model, its necessary editable authoring
-  project and supporting source; provide the compact approved preview needed
-  by the site. Retain revisions with a concrete reproducibility, comparison
-  or recovery purpose and a short provenance record.
-- Keep downloaded third-party reference models in the local ignored
-  `references-local/` store (or configured shared reference store), with the
-  download list and license/provenance in `references/`. Publish only assets
-  approved for redistribution; check repository visibility and protect credentials,
-  restricted source data and incidental personal material.
-- Once evidence and necessary artifacts have been archived and read back against
-  exact hashes, remove reproducible intermediate outputs, redundant transport
-  archives, temporary browser profiles and caches owned by the completed job.
-  Preserve active inputs, unique source, canonical checkouts and archival
-  receipts. For consolidation, verify dependencies and provide a path mapping
-  before moving anything that another job may use.
+  reproducible evidence in the matching experiment or role directory, not
+  duplicated across tiers. Record reference downloads, licenses and provenance
+  in `references/`; keep restricted raw data, credentials and incidental
+  personal material private. Retain revisions for a concrete reproducibility,
+  comparison or recovery purpose, with a short provenance record.
+- For an actual handoff, transfer a manifest with the exact hashes, intended
+  receiving environment and provenance. Verify the recipient's extracted files
+  and destination commit or authoritative private source against the manifest;
+  retain the compact custody receipt, including the restored location and any
+  reconstruction mapping needed by the next agent.
+- Close the transfer after verified stable custody. Within the user's approved
+  retention scope, retire redundant temporary transport copies, including
+  Library handoff copies, reproducible intermediate outputs, browser profiles
+  and caches when no job depends on them. Retain user-facing final deliveries
+  and unique evidence until explicitly authorized otherwise. Preserve active
+  inputs, canonical checkouts and archival receipts; verify dependencies and
+  exact hashes before removing copies, and provide a path mapping before moving
+  anything another job may use.
 
 ## Finish the job
 
