@@ -37,6 +37,8 @@ Bake modifiers/pose on a disposable copy first (disable subdivision for the cage
 
 ## 4. Whole-form visual review
 
+Label the accepted scope: a coherent silhouette/parameter scaffold is useful for local editing; final form also needs source-specific anatomy, feature depth, layer/seam continuity and posed geometry. Inspect local residuals in the indexed overlay, then verify the whole form again.
+
 - Review the **bare head** first (cranium/forehead, cheeks/jaw/neck, brow/eye recess, nose–lip–chin profile, ear attachment), then **major flowing hair pieces** (part/crown, broad fringe, side and rear silhouettes, overlaps, scalp coverage), before fine locks, pigment, and ink.
 - Show reference above render plus a clean contour/interior-feature overlay (e.g., red = source only, cyan = model only, white = overlap) at normal view size and enlarged crops of the worst regions.
 - For hair, review several independently editable broad pieces first: root/mid/tip sections, thin crescent or leaf profile, smooth cubic/centripetal guide, transport and real overlap. Choose a concealed liner only for genuine coverage gaps. A fixed-light clay turntable, contour overlays and separate textured/toon turntable make both flow and shading easy to assess. To diagnose wrinkles, compare curve parameterization, section frame continuity, and actual foldovers against shader/ink strokes.

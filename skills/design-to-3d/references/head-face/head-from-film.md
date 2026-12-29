@@ -1,6 +1,6 @@
 # A painted head from one turntable film
 
-Use this when you have a film of a bald head that turns once, and want a head with neck, eye openings and mouth in a standard GLB. A script does everything that can be calculated. This page describes the few numbers that somebody has to read off the pictures by eye.
+Use this when you have a film of a bald head that turns once and need an editable first head/neck scaffold with eye and mouth openings in a standard GLB. The script estimates the measured broad form and this page explains the source marks read by eye. Treat the result as a base to qualify against the local anatomy and target style: a low registered outline error and technically clean export establish useful initial support, while ear relief, brow/orbit, nose/lips, jaw/throat and expression still need their own source-guided form and physical checks (see [base carrier](base-carrier.md)).
 
 ```bash
 python base/fit/film_head.py look  notes.json out/    # pictures with rulers, to read the numbers from
@@ -134,7 +134,7 @@ So the outline carries the shape, and most rows only say where to look. The chee
 
 Start with the fresh `report.json`. `export validation` says whether the file can be opened and edited, `surface status` whether its surface is ready for the next part:
 
-- **`PASS`, `CLEAN`**: the GLB read back with its four parts, clean rims (24+36+36 open edges on the head, 36 on each eye, 24 on the mouth pocket), neighbouring faces turned the same way and a head with positive volume.
+- **`PASS`, `CLEAN`**: the GLB read back with its four parts, clean rims (24+36+36 open edges on the head, 36 on each eye, 24 on the mouth pocket), neighbouring faces turned the same way and a head with positive volume. This is a technical scaffold check; look at the actual local form and depth before accepting the artwork.
 - **`PASS`, `NEEDS_REVIEW`**: a good base to edit. `export warnings` counts folds (neighbouring faces turned by more than 170°) and crossing surfaces, by part and with a place to look at. View it in plain shading, then move the row or line that the warning suggests and build again, or decide that the spot may stay. Settle this before you add ears, hair or a rig. The heads of our five films had none. **[measured, Q2/e17]**
 - **`FAIL`, `NEEDS_REPAIR`**: the file needs a repair, and the command ends with an error. `export failures` lists the faults; correct the notes and build again.
 - **`NOT_BUILT`**: this run stopped early, and any `head.glb` in the folder is an older one.

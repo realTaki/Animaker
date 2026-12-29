@@ -22,6 +22,8 @@ See [Cube to Sorin study notes](../research/cube-to-sorin.md) for a timecoded br
 
 ## Assembly and delivery order
 
+Keep physically continuous deforming skin at palm, limb, trunk and neck joints; author semantic regions locally. Seat independent optical/oral, hair, cloth and accessory parts through actual interfaces. Test their shared rest assembly, native weights/morphs and intermediate poses.
+
 - Seat eyeballs, eyelids, brows, and hair roots cleanly. For animated delivery, check the assembled rig early with a short real joint-motion sequence before expensive appearance work. Diagnose joint placement, weights, static form, and secondary dynamics separately.
 - Allocate UV density by part and expected close-up. Prefer surface-attached masks and verified face-corner texture transfer to preserve approved geometry. See [component texturing and UV transfer](../materials-render/appearance.md#component-texturing-and-uv-transfer) and the [paired material diagnostics](../materials-render/appearance.md#6-lighting-animation-and-export-checks).
 - Develop expressions on the approved neutral Basis, beginning with a complete blink and a real opening mouth. Test intermediate and combined poses (including lash/optical followers, head turns, and hair off/on) for attachment, light leaks, clipping, and reversed normals. Add independent clothing/hair motion after the underlying form and skeletal motion are stable.

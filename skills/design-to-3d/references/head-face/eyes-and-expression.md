@@ -2,6 +2,8 @@
 
 ## Ocular depth and blink QA
 
+On a qualified neutral carrier, fit optical volume and paired lid curves from measured canthi, visible iris/sclera and oblique exposure. Seat brows and lashes to the actual surface; estimate expression motion separately from the identity and neutral aperture.
+
 A local eyelid fix can improve frontal appearance while causing oblique gaps, closed-eye light leaks, or lash-to-skin crossings. To catch these:
 
 1. **Check visibility numerically & visually**: On an upright orthographic camera (`+Z` forward, yaw `theta`), screen right is `u = x cos(theta) - z sin(theta)` and depth is `d = x sin(theta) + z cos(theta)` (use the full camera basis for perspective/tilted cameras). Compare rendered semantic IDs against actual triangle depth to spot hidden-wall leaks or backface culling mismatches.
