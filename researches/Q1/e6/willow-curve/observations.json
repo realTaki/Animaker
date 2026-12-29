@@ -1,0 +1,38 @@
+{
+ "scope":"Three new manually read source semantics on same continuous actual Willow head-turn frames; one reader, all source views previously seen but selected tip observations kept out of fitting. Source-only face cameras fixed before fits (prior audit). No native model in estimate; no claim that painted ink endpoint is real 3D identity, only repeated apparent semantic feature. Local visible guide from crease start to flared hook's prior tip, not full strand centerline, hidden root or sheet thickness.",
+ "prior_observation_sha256":"04058dda898a7685755e7a8f505f3e3f56cb4854acabfa4611f98e8a6c8272dd",
+ "prior_result_sha256":"b4eccd55c5083f51e35557f109dd1fea7670591d8bdee11ae6a6ff76493f3438",
+ "prior_native_terminal_sha256":"1f03fc1ccf7f12a4160e363b7c1bd8be35833454e67b8a56d0590a98e20c5ed5",
+ "roster":[239,269,289,299,309,319,329],
+ "train":[239,269,289,309,329],"held":[299,319],
+ "labels":{
+  "flared_hook_crease_free_end":{"kind":"apparent visible ink feature","sigma_px":4,"semantic":"Interior short brown ink curve begins in the flared ear-return blade; fades slightly so endpoint approximate. Same visible branch in all seven source frames."},
+  "temple_front_blade_tip":{"kind":"material terminal as drawn","sigma_px":3,"semantic":"Pointed broad front side blade over outer near-eye/cheek, distinct from the flared hook behind ear."},
+  "ear_front_small_spike_tip":{"kind":"material terminal as drawn","sigma_px":4,"semantic":"Separate narrow pointed short tuft just in front of near ear behind the broad front blade. Occluded/ambiguous in f239; no mark or inferred depth from it there."}
+ },
+ "positions":{
+  "239":{"flared_hook_crease_free_end":[510,373],"temple_front_blade_tip":[404.5,365.5],"ear_front_small_spike_tip":null},
+  "269":{"flared_hook_crease_free_end":[501,373],"temple_front_blade_tip":[359.5,362.5],"ear_front_small_spike_tip":[388,379]},
+  "289":{"flared_hook_crease_free_end":[462,373],"temple_front_blade_tip":[289.5,361],"ear_front_small_spike_tip":[341,376.5]},
+  "299":{"flared_hook_crease_free_end":[434,373],"temple_front_blade_tip":[255.5,359],"ear_front_small_spike_tip":[311.5,376]},
+  "309":{"flared_hook_crease_free_end":[392,373],"temple_front_blade_tip":[216.5,361.5],"ear_front_small_spike_tip":[278.5,375.5]},
+  "319":{"flared_hook_crease_free_end":[346,373],"temple_front_blade_tip":[181.5,359.5],"ear_front_small_spike_tip":[244.5,374.5]},
+  "329":{"flared_hook_crease_free_end":[286,374],"temple_front_blade_tip":[145,361],"ear_front_small_spike_tip":[208,374]}
+ },
+ "visible_terminal_path":{
+  "scope":"Manual short interior crease curve source trace from free end to area where it merges toward visible terminal, plus remaining short visible terminal edge connection to established tip. These feature curves are a local guide, not exact same-t physical correspondences, not full-strand geometric centerline. Last point prior visible tip and penultimate approximate merging boundary. Explicitly no hidden root.",
+  "polylines":{
+   "239":[[510,373],[517,376],[527,376.5],[537,373.5],[545,367.5],[550,362],[551.5,358]],
+   "269":[[501,373],[510,376],[520,376],[531,373],[542,367],[550,361],[553.5,355.5]],
+   "289":[[462,373],[472,376],[483,376.5],[495,373.5],[508,367],[517,360],[523.5,354]],
+   "299":[[434,373],[445,376],[456,376.5],[468,373],[480,367],[488,362],[492.5,360]],
+   "309":[[392,373],[402,376],[413,376.5],[425,373],[439,366.5],[447,359],[450,354.5]],
+   "319":[[346,373],[355,376],[365,376.3],[377,372],[387,366],[394,359],[396.5,353.5]],
+   "329":[[286,374],[293,377],[301,377],[309,374.5],[317,367],[322,360],[324,354.5]]
+  }
+ },
+ "checks":{
+  "points":{"same_prior_triangulation":{"min_angle_deg":20,"max_condition":20,"max_rms_px":5,"max_error_px":8,"min_views":3},"held_max_px":8,"nominal_pixel_interval_halfwidth":8,"sensitivity":"Re-use exact prior 3 camera initializations and 6 leave-one-facial-label-out cameras; no new pose fitting. Report accepted point and actual held max for every camera variant. Relative depth and ±5% scale/±10mm eye-origin scenario only as sensitivity; abstain if nominal fit/held gate fails, not exact metric truth even if passes."},
+  "curve":{"endpoints":"New source crease start point (require nominal point and held pass), prior source-only flared hook tip fit (unchanged). Use single original quadratic Bezier P1 with bounds ±20mm each axis from midpoint, compare straight same endpoints. For fitted P1 use only training source polylines, symmetric projected distance to polyline segments, both directions; uniform arclength resampling of observed and projected line to fixed 40 samples solely for geometric residual weighting, not same material t. No new fit to held, no alternate curve family. Measure actual held per-view symmetric RMS and p95, mean held improvement vs straight. Gate each held view RMS<=5px and p95<=8px and mean held RMS at least10% below straight; report curve-conditioning and bound hits, show unresolved if point/curve gate fails. Variant cameras may be used for sensitivity only: no selection by held."}
+ }
+}

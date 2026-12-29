@@ -1,0 +1,956 @@
+{
+  "sourceResultSHA": "161e18922e6ae9682cccf58ff6256f37f4baa64ab54118489c40bfc7d2be16bf",
+  "observationsSHA": "c9a7630d158b294aada6dda861715b656ba23e1b7fd7f4987eea0a6e5a34e485",
+  "sourceBoardSHA": "2e304d38f152a5f12488f21c4bf69a356764db3eb4b8f4af33e524ec28cfd586",
+  "actualIndependentRegisteredCameraVariants": 7,
+  "totalCameraVariants": 9,
+  "targets": {
+    "near_temple_main_terminal": {
+      "rejected3DDisplayOnly": {
+        "scope": "display-only actual training diagnostic replay of rejected estimate; XYZ intentionally not exposed as modeling control",
+        "trainResidualParityMaxPx": 0.0,
+        "rows": [
+          {
+            "frame": 0,
+            "split": "train",
+            "observedXY": [
+              204.0,
+              1091.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              207.08679639580743,
+              1100.9052554877535
+            ],
+            "residualXYpx": [
+              3.0867963958074256,
+              9.905255487753493
+            ],
+            "distancePx": 10.375085458290954
+          },
+          {
+            "frame": 15,
+            "split": "train",
+            "observedXY": [
+              220.0,
+              1093.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              220.68529175128907,
+              1101.67766221465
+            ],
+            "residualXYpx": [
+              0.6852917512890713,
+              8.6776622146499
+            ],
+            "distancePx": 8.704679563082575
+          },
+          {
+            "frame": 30,
+            "split": "train",
+            "observedXY": [
+              269.5,
+              1097.5
+            ],
+            "rejectedSharedPointProjectedXY": [
+              267.66436557522644,
+              1097.9378032088873
+            ],
+            "residualXYpx": [
+              -1.8356344247735592,
+              0.43780320888731694
+            ],
+            "distancePx": 1.8871209264712707
+          },
+          {
+            "frame": 45,
+            "split": "held",
+            "observedXY": [
+              349.5,
+              1102.5
+            ],
+            "rejectedSharedPointProjectedXY": [
+              345.8861951039537,
+              1090.6192300123848
+            ],
+            "residualXYpx": [
+              -3.613804896046304,
+              -11.880769987615167
+            ],
+            "distancePx": 12.418223758867672
+          },
+          {
+            "frame": 60,
+            "split": "train",
+            "observedXY": [
+              443.5,
+              1102.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              440.332080139533,
+              1093.308468276871
+            ],
+            "residualXYpx": [
+              -3.167919860467009,
+              -8.691531723128946
+            ],
+            "distancePx": 9.250861578063859
+          },
+          {
+            "frame": 75,
+            "split": "held",
+            "observedXY": [
+              526.0,
+              1095.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              523.8028445876116,
+              1086.7178439000454
+            ],
+            "residualXYpx": [
+              -2.1971554123883834,
+              -8.282156099954591
+            ],
+            "distancePx": 8.568640590560594
+          },
+          {
+            "frame": 89,
+            "split": "train",
+            "observedXY": [
+              579.0,
+              1085.5
+            ],
+            "rejectedSharedPointProjectedXY": [
+              582.3641260000593,
+              1067.9328891444004
+            ],
+            "residualXYpx": [
+              3.3641260000592865,
+              -17.567110855599594
+            ],
+            "distancePx": 17.88632795062195
+          }
+        ],
+        "heldDistancePx": [
+          12.418223758867672,
+          8.568640590560594
+        ],
+        "trainHorizontalRMSPx": 2.635167945372155,
+        "trainVerticalRMSPx": 10.561758252734506
+      },
+      "horizontalOnlyPostGateDiagnostic": {
+        "scope": "descriptive horizontal-only source X/Z observation with same frozen cameras, no vertical fit or accepted point",
+        "rank": 2,
+        "condition": 1.5499381902428284,
+        "trainRMSPx": 2.63516794537213,
+        "trainMaxPx": 3.3641260000555633,
+        "heldAbsPx": [
+          3.6138048960496008,
+          2.19715541239259
+        ],
+        "conditionalXZinChosenRoleGaugeM": [
+          -0.06862101945931048,
+          0.1046355357411881
+        ],
+        "eyeRelativeXZinInterocularUnits": [
+          -0.4646405291404669,
+          0.24791168454066345
+        ],
+        "conditional8pxHorizontalBoxXZ_M": [
+          [
+            -0.07199976479756828,
+            -0.06640894706559264
+          ],
+          [
+            0.10060641133290318,
+            0.10710185069175547
+          ]
+        ],
+        "rows": [
+          {
+            "frame": 0,
+            "split": "source-train",
+            "observedX": 204.0,
+            "diagnosticProjectedX": 207.08679639580626,
+            "horizontalResidualPx": 3.0867963958062603,
+            "faceRegisteredVerticalOffsetFrontPx": 601.5
+          },
+          {
+            "frame": 15,
+            "split": "source-train",
+            "observedX": 220.0,
+            "diagnosticProjectedX": 220.6852917512879,
+            "horizontalResidualPx": 0.685291751287906,
+            "faceRegisteredVerticalOffsetFrontPx": 602.7385421937878
+          },
+          {
+            "frame": 30,
+            "split": "source-train",
+            "observedX": 269.5,
+            "diagnosticProjectedX": 267.6643655752243,
+            "horizontalResidualPx": -1.8356344247757193,
+            "faceRegisteredVerticalOffsetFrontPx": 610.9645927871953
+          },
+          {
+            "frame": 45,
+            "split": "held",
+            "observedX": 349.5,
+            "diagnosticProjectedX": 345.8861951039504,
+            "horizontalResidualPx": -3.6138048960496008,
+            "faceRegisteredVerticalOffsetFrontPx": 623.5296621931084
+          },
+          {
+            "frame": 60,
+            "split": "source-train",
+            "observedX": 443.5,
+            "diagnosticProjectedX": 440.332080139529,
+            "horizontalResidualPx": -3.167919860470988,
+            "faceRegisteredVerticalOffsetFrontPx": 620.2574514079827
+          },
+          {
+            "frame": 75,
+            "split": "held",
+            "observedX": 526.0,
+            "diagnosticProjectedX": 523.8028445876074,
+            "horizontalResidualPx": -2.19715541239259,
+            "faceRegisteredVerticalOffsetFrontPx": 619.9629723429807
+          },
+          {
+            "frame": 89,
+            "split": "source-train",
+            "observedX": 579.0,
+            "diagnosticProjectedX": 582.3641260000555,
+            "horizontalResidualPx": 3.364126000055535,
+            "faceRegisteredVerticalOffsetFrontPx": 630.1847733380337
+          }
+        ]
+      },
+      "faceRegisteredVerticalOffsetRangeFrontPx": [
+        601.5,
+        630.1847733380337
+      ],
+      "faceRegisteredVerticalOffsetSpanFrontPx": 28.684773338033665,
+      "horizontalCameraSensitivity": [
+        {
+          "cameraOmitted": null,
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 2.63516794537213,
+          "heldAbsPx": [
+            3.6138048960496008,
+            2.19715541239259
+          ],
+          "xz": [
+            -0.06862101945931048,
+            0.1046355357411881
+          ],
+          "box": [
+            [
+              -0.07199976479756828,
+              -0.06640894706559264
+            ],
+            [
+              0.10060641133290318,
+              0.10710185069175547
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": null,
+          "initialization": -1,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 2.6351794446764973,
+          "heldAbsPx": [
+            3.61383179899633,
+            2.197149350600853
+          ],
+          "xz": [
+            -0.06862101141550257,
+            0.1046355585746954
+          ],
+          "box": [
+            [
+              -0.07199974550099132,
+              -0.06640894706559264
+            ],
+            [
+              0.10060644024199636,
+              0.10710186650346401
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": null,
+          "initialization": 1,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 2.635168570571767,
+          "heldAbsPx": [
+            3.6138063350961716,
+            2.197155057231157
+          ],
+          "xz": [
+            -0.06862101910948853,
+            0.10463553700002715
+          ],
+          "box": [
+            [
+              -0.07199976378921444,
+              -0.06640894706559264
+            ],
+            [
+              0.10060641288296357,
+              0.1071018515552711
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "far_pupil",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 2.647513787698599,
+          "heldAbsPx": [
+            3.487329143388365,
+            2.1679166135179457
+          ],
+          "xz": [
+            -0.06864060106939009,
+            0.10464147682556656
+          ],
+          "box": [
+            [
+              -0.07195574279854033,
+              -0.06640894706559264
+            ],
+            [
+              0.10058638263020704,
+              0.10710577303330614
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_outer_upper_ink",
+          "initialization": 0,
+          "cameraGate": false,
+          "earGate": true,
+          "horizontalRMS": 2.5123429399382964,
+          "heldAbsPx": [
+            4.791403963267783,
+            2.437497800280198
+          ],
+          "xz": [
+            -0.06858338674607398,
+            0.10428367455460959
+          ],
+          "box": [
+            [
+              -0.07178414067739324,
+              -0.06640894706559264
+            ],
+            [
+              0.10003456057377286,
+              0.10694262643886715
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_inner_upper_ink",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 3.091347047330348,
+          "heldAbsPx": [
+            3.699181427177791,
+            1.5766746545054957
+          ],
+          "xz": [
+            -0.068598804419863,
+            0.1050802855757319
+          ],
+          "box": [
+            [
+              -0.07179566645120884,
+              -0.06640894706559264
+            ],
+            [
+              0.10141651946620284,
+              0.10719981824663313
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_mouth_stroke_endpoint",
+          "initialization": 0,
+          "cameraGate": false,
+          "earGate": true,
+          "horizontalRMS": 2.71324752105649,
+          "heldAbsPx": [
+            4.2291336905944945,
+            2.946987345344951
+          ],
+          "xz": [
+            -0.06856923694229525,
+            0.09949551271479756
+          ],
+          "box": [
+            [
+              -0.07158417664230929,
+              -0.06640894706559264
+            ],
+            [
+              0.09604980495853277,
+              0.10188791182433989
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "far_mouth_stroke_endpoint",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 2.660438940389436,
+          "heldAbsPx": [
+            3.5901434137207957,
+            2.2416900560263002
+          ],
+          "xz": [
+            -0.06859919521301493,
+            0.10465592501064214
+          ],
+          "box": [
+            [
+              -0.07196476176901699,
+              -0.06640894706559264
+            ],
+            [
+              0.1006531443746556,
+              0.10710228838554817
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_helix_inner_apex",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 2.5288716808518874,
+          "heldAbsPx": [
+            0.6879151722641836,
+            2.2841313787689614
+          ],
+          "xz": [
+            -0.06927092949804949,
+            0.10496467328643488
+          ],
+          "box": [
+            [
+              -0.07257350598712786,
+              -0.06640894706559264
+            ],
+            [
+              0.10102842228142998,
+              0.10757020039743118
+            ]
+          ]
+        }
+      ],
+      "horizontalQualifiedCameraVariantUnionXZ_M": [
+        [
+          -0.07257350598712786,
+          -0.06640894706559264
+        ],
+        [
+          0.10058638263020704,
+          0.10757020039743118
+        ]
+      ],
+      "assumedGaugeExpandedHorizontalUnionXZ_M": [
+        [
+          -0.07442377219557517,
+          -0.0648669088032221
+        ],
+        [
+          0.08990706349869669,
+          0.11859871041730273
+        ]
+      ],
+      "geometryControlQualified": false
+    },
+    "near_temple_fine_terminal": {
+      "rejected3DDisplayOnly": {
+        "scope": "display-only actual training diagnostic replay of rejected estimate; XYZ intentionally not exposed as modeling control",
+        "trainResidualParityMaxPx": 0.0,
+        "rows": [
+          {
+            "frame": 0,
+            "split": "train",
+            "observedXY": [
+              162.0,
+              1059.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              163.35313831915587,
+              1071.0716697533994
+            ],
+            "residualXYpx": [
+              1.3531383191558746,
+              12.07166975339942
+            ],
+            "distancePx": 12.147271049330643
+          },
+          {
+            "frame": 15,
+            "split": "train",
+            "observedXY": [
+              177.5,
+              1061.5
+            ],
+            "rejectedSharedPointProjectedXY": [
+              176.78529150160983,
+              1071.806386810307
+            ],
+            "residualXYpx": [
+              -0.7147084983901664,
+              10.306386810307004
+            ],
+            "distancePx": 10.331138239387823
+          },
+          {
+            "frame": 30,
+            "split": "train",
+            "observedXY": [
+              221.0,
+              1067.5
+            ],
+            "rejectedSharedPointProjectedXY": [
+              219.87930767374905,
+              1068.2978097386592
+            ],
+            "residualXYpx": [
+              -1.1206923262509463,
+              0.7978097386592253
+            ],
+            "distancePx": 1.375664082985835
+          },
+          {
+            "frame": 45,
+            "split": "held",
+            "observedXY": [
+              298.0,
+              1074.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              297.81764309742067,
+              1061.385142223238
+            ],
+            "residualXYpx": [
+              -0.18235690257932902,
+              -12.614857776761937
+            ],
+            "distancePx": 12.616175758440013
+          },
+          {
+            "frame": 60,
+            "split": "train",
+            "observedXY": [
+              397.5,
+              1077.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              398.28167964803424,
+              1064.0163514776632
+            ],
+            "residualXYpx": [
+              0.7816796480342418,
+              -12.983648522336807
+            ],
+            "distancePx": 13.007157722720583
+          },
+          {
+            "frame": 75,
+            "split": "held",
+            "observedXY": [
+              494.0,
+              1075.0
+            ],
+            "rejectedSharedPointProjectedXY": [
+              492.7898473716467,
+              1057.8449075487601
+            ],
+            "residualXYpx": [
+              -1.2101526283532849,
+              -17.155092451239852
+            ],
+            "distancePx": 17.197722709547826
+          },
+          {
+            "frame": 89,
+            "split": "train",
+            "observedXY": [
+              565.5,
+              1066.5
+            ],
+            "rejectedSharedPointProjectedXY": [
+              565.1077081329476,
+              1040.02536180564
+            ],
+            "residualXYpx": [
+              -0.39229186705244956,
+              -26.474638194360068
+            ],
+            "distancePx": 26.47754445622223
+          }
+        ],
+        "heldDistancePx": [
+          12.616175758440013,
+          17.197722709547826
+        ],
+        "trainHorizontalRMSPx": 0.9340940873020557,
+        "trainVerticalRMSPx": 14.980419997929001
+      },
+      "horizontalOnlyPostGateDiagnostic": {
+        "scope": "descriptive horizontal-only source X/Z observation with same frozen cameras, no vertical fit or accepted point",
+        "rank": 2,
+        "condition": 1.5499381902428284,
+        "trainRMSPx": 0.9340940873020543,
+        "trainMaxPx": 1.3531383191558461,
+        "heldAbsPx": [
+          0.18235690257938586,
+          1.2101526283533985
+        ],
+        "conditionalXZinChosenRoleGaugeM": [
+          -0.08831123087759526,
+          0.09429661435293424
+        ],
+        "eyeRelativeXZinInterocularUnits": [
+          -0.7414358334230644,
+          0.1025722145460405
+        ],
+        "conditional8pxHorizontalBoxXZ_M": [
+          [
+            -0.0916052789252948,
+            -0.08531861334867664
+          ],
+          [
+            0.09046663054439989,
+            0.09833734453346593
+          ]
+        ],
+        "rows": [
+          {
+            "frame": 0,
+            "split": "source-train",
+            "observedX": 162.0,
+            "diagnosticProjectedX": 163.35313831915585,
+            "horizontalResidualPx": 1.3531383191558461,
+            "faceRegisteredVerticalOffsetFrontPx": 569.5
+          },
+          {
+            "frame": 15,
+            "split": "source-train",
+            "observedX": 177.5,
+            "diagnosticProjectedX": 176.78529150160983,
+            "horizontalResidualPx": -0.7147084983901664,
+            "faceRegisteredVerticalOffsetFrontPx": 571.2782868845843
+          },
+          {
+            "frame": 30,
+            "split": "source-train",
+            "observedX": 221.0,
+            "diagnosticProjectedX": 219.87930767374903,
+            "horizontalResidualPx": -1.1206923262509747,
+            "faceRegisteredVerticalOffsetFrontPx": 580.7686491568562
+          },
+          {
+            "frame": 45,
+            "split": "held",
+            "observedX": 298.0,
+            "diagnosticProjectedX": 297.8176430974206,
+            "horizontalResidualPx": -0.18235690257938586,
+            "faceRegisteredVerticalOffsetFrontPx": 594.445218048258
+          },
+          {
+            "frame": 60,
+            "split": "source-train",
+            "observedX": 397.5,
+            "diagnosticProjectedX": 398.2816796480342,
+            "horizontalResidualPx": 0.781679648034185,
+            "faceRegisteredVerticalOffsetFrontPx": 594.7953228608569
+          },
+          {
+            "frame": 75,
+            "split": "held",
+            "observedX": 494.0,
+            "diagnosticProjectedX": 492.7898473716466,
+            "horizontalResidualPx": -1.2101526283533985,
+            "faceRegisteredVerticalOffsetFrontPx": 599.297539931548
+          },
+          {
+            "frame": 89,
+            "split": "source-train",
+            "observedX": 565.5,
+            "diagnosticProjectedX": 565.1077081329474,
+            "horizontalResidualPx": -0.39229186705256325,
+            "faceRegisteredVerticalOffsetFrontPx": 609.8734744518205
+          }
+        ]
+      },
+      "faceRegisteredVerticalOffsetRangeFrontPx": [
+        569.5,
+        609.8734744518205
+      ],
+      "faceRegisteredVerticalOffsetSpanFrontPx": 40.37347445182047,
+      "horizontalCameraSensitivity": [
+        {
+          "cameraOmitted": null,
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 0.9340940873020543,
+          "heldAbsPx": [
+            0.18235690257938586,
+            1.2101526283533985
+          ],
+          "xz": [
+            -0.08831123087759526,
+            0.09429661435293424
+          ],
+          "box": [
+            [
+              -0.0916052789252948,
+              -0.08531861334867664
+            ],
+            [
+              0.09046663054439989,
+              0.09833734453346593
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": null,
+          "initialization": -1,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 0.9340975375346197,
+          "heldAbsPx": [
+            0.18238222212221444,
+            1.210145234977972
+          ],
+          "xz": [
+            -0.08831122574108254,
+            0.0942966488649514
+          ],
+          "box": [
+            [
+              -0.09160527500989993,
+              -0.08531861334867664
+            ],
+            [
+              0.0904666628514294,
+              0.09833737592447302
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": null,
+          "initialization": 1,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 0.9340942283996497,
+          "heldAbsPx": [
+            0.18235820059175012,
+            1.210152201604842
+          ],
+          "xz": [
+            -0.08831123064741102,
+            0.09429661622927799
+          ],
+          "box": [
+            [
+              -0.09160527886703304,
+              -0.08531861334867664
+            ],
+            [
+              0.09046663229147495,
+              0.09833734623326042
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "far_pupil",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 0.943546979906691,
+          "heldAbsPx": [
+            0.014755901063381316,
+            1.176491284160818
+          ],
+          "xz": [
+            -0.08832887539377247,
+            0.09429324037702329
+          ],
+          "box": [
+            [
+              -0.09169968736410722,
+              -0.08531861334867664
+            ],
+            [
+              0.09045934451810296,
+              0.0983323586522624
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_outer_upper_ink",
+          "initialization": 0,
+          "cameraGate": false,
+          "earGate": true,
+          "horizontalRMS": 1.2709098726212802,
+          "heldAbsPx": [
+            1.6958695569375664,
+            1.5131741404075
+          ],
+          "xz": [
+            -0.08828856803390395,
+            0.09375626669150412
+          ],
+          "box": [
+            [
+              -0.09159630352683247,
+              -0.08531861334867664
+            ],
+            [
+              0.09009187312632833,
+              0.09794476811320454
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_inner_upper_ink",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 0.8546628245921,
+          "heldAbsPx": [
+            0.07570811382140619,
+            0.39692683790588035
+          ],
+          "xz": [
+            -0.08824977717532596,
+            0.09488377353273118
+          ],
+          "box": [
+            [
+              -0.09176006653894142,
+              -0.08531861334867664
+            ],
+            [
+              0.0907724078463011,
+              0.09864765699864607
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_mouth_stroke_endpoint",
+          "initialization": 0,
+          "cameraGate": false,
+          "earGate": true,
+          "horizontalRMS": 1.2050605349622188,
+          "heldAbsPx": [
+            0.6505164417745277,
+            2.229335323791247
+          ],
+          "xz": [
+            -0.08827606298262382,
+            0.08867545580301839
+          ],
+          "box": [
+            [
+              -0.09173469940858711,
+              -0.08531861334867664
+            ],
+            [
+              0.0852048545044741,
+              0.09220840761225718
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "far_mouth_stroke_endpoint",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 0.9637931410264238,
+          "heldAbsPx": [
+            0.18360751478348902,
+            1.267791665601635
+          ],
+          "xz": [
+            -0.08827377321264179,
+            0.09435383447082656
+          ],
+          "box": [
+            [
+              -0.091560540801115,
+              -0.08531861334867664
+            ],
+            [
+              0.09051441071866315,
+              0.0983745681219358
+            ]
+          ]
+        },
+        {
+          "cameraOmitted": "near_helix_inner_apex",
+          "initialization": 0,
+          "cameraGate": true,
+          "earGate": true,
+          "horizontalRMS": 1.203514875366529,
+          "heldAbsPx": [
+            3.4702625665831306,
+            0.6627865731395559
+          ],
+          "xz": [
+            -0.08887675580540509,
+            0.09493840303888454
+          ],
+          "box": [
+            [
+              -0.09163820970749506,
+              -0.08531861334867664
+            ],
+            [
+              0.09134821935887424,
+              0.09920426601511113
+            ]
+          ]
+        }
+      ],
+      "horizontalQualifiedCameraVariantUnionXZ_M": [
+        [
+          -0.09176006653894142,
+          -0.08531861334867664
+        ],
+        [
+          0.09045934451810296,
+          0.09920426601511113
+        ]
+      ],
+      "assumedGaugeExpandedHorizontalUnionXZ_M": [
+        [
+          -0.0945696607749794,
+          -0.0828310917721519
+        ],
+        [
+          0.08028637729219781,
+          0.10981447931586669
+        ]
+      ],
+      "geometryControlQualified": false
+    }
+  },
+  "finalDisposition": "ABSTAIN on full 3D terminal/curve fit; no candidate or geometry modification. Horizontal-only evidence explicitly post-gate descriptive, source scale/origin uncertain and source hair length differs from role body film."
+}

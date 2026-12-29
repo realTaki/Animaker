@@ -2004,6 +2004,38 @@
             },
             "evidence": "researches/Q1/e5/experiment.ipynb"
           }
+        },
+        {
+          "id": "e6",
+          "title": {
+            "en": "Source-only semantic point and curve qualification",
+            "zh": "纯源语义点与局部曲线资格"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Willow conditional tip/path qualify; Pilot face camera passes yet both terminal 3D tracks reject.",
+            "zh": "Willow局部条件点/曲线通过；Pilot脸部相机合格但两末端3D轨迹都失败。"
+          },
+          "link": "researches/Q1/e6/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can an approximate source-only face camera constrain homologous visible hair features while abstaining from drift?",
+              "zh": "纯源近似脸部相机能否约束同身份的可见头发特征，并在漂移时弃权？"
+            },
+            "comparison": {
+              "en": "Actual Willow input: five feature-fit/two held tip and later local curve traces (same endpoints straight/quadratic); actual separate Pilot cohort: two terminal tracks and two feature-only held. Face cameras use all source frames.",
+              "zh": "真实Willow输入：五特征拟合/两末端留出及局部曲线轨迹（同端点直线/二次）；真实独立Pilot队列：两末端轨迹/两特征留出。脸部相机用所有源帧。"
+            },
+            "criteria": {
+              "en": "Actual visible point≥3, ray angle≥20°, condition≤20, train RMS≤5/max≤8px and held max≤8px; curve held each RMS≤5/p95≤8px and mean gain≥10%. Use fixed camera/labels; uncertain gauge and rejected controls separate.",
+              "zh": "点≥3可见、射线角≥20°、条件数≤20、训练RMS≤5/最大≤8像素及留出最大≤8；曲线留出各RMS≤5/p95≤8且均改善≥10%。相机/标记固定，未知尺度和拒绝控制独立。"
+            },
+            "conclusion": {
+              "en": "Willow held tip old native85.42/103.66→estimate5.28/1.09px; path7.813→1.016px,8/9 correlated camera variants. Pilot face camera1.506px but both full3D train10.886/15.010px reject, empty bands. Conditional source gauge/feature-only holds; no metric truth, hidden geometry or mesh edit.",
+              "zh": "Willow原生末端留出85.42/103.66→估计5.28/1.09像素；路径7.813→1.016像素，相关相机扰动8/9。Pilot脸部相机1.506像素但两末端全3D训练10.886/15.010失败、区间空。条件源尺度/仅特征留出，无公制真值、隐藏几何或网格编辑。"
+            },
+            "evidence": "researches/Q1/e6/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6537,6 +6569,42 @@
       "caption": {
         "en": "Same native geometry and ordinary stock material view; arms look almost identical despite scoped numeric benefit.",
         "zh": "同原生几何及常规材质显示；局部数值改善但各组外观几乎相同。"
+      }
+    },
+    {
+      "id": "q1-willow-semantic-tip-observation",
+      "qid": "Q1/e6",
+      "title": {
+        "en": "Actual Willow source tip qualification",
+        "zh": "真实Willow源末端观测资格"
+      },
+      "caption": {
+        "en": "Same face-only camera and actual held feature projections: source observation versus conditional point and old native endpoint. No mesh change.",
+        "zh": "同纯脸部相机及真实特征留出投影：源观测、条件点及旧原生末端；无网格更改。"
+      }
+    },
+    {
+      "id": "q1-willow-local-observed-curve",
+      "qid": "Q1/e6",
+      "title": {
+        "en": "Actual visible terminal-path constraint",
+        "zh": "真实可见末端曲线路径约束"
+      },
+      "caption": {
+        "en": "Same endpoint straight and quadratic source-visible path, local feature-only holdouts; no inferred hidden root or complete sheet.",
+        "zh": "同端点直线和二次源可见曲线、局部特征留出；无推断隐藏根区或整发片。"
+      }
+    },
+    {
+      "id": "q1-pilot-terminal-abstention",
+      "qid": "Q1/e6",
+      "title": {
+        "en": "Actual Pilot source track rejection",
+        "zh": "真实Pilot源末端轨迹拒绝"
+      },
+      "caption": {
+        "en": "Face camera qualifies internally but both actual temple tip full-3D fits fail; horizontal diagnostic is not an accepted 3D point.",
+        "zh": "脸部相机内在合格但两个真实颞部末端全3D拟合失败；水平诊断非接受3D点。"
       }
     }
   ],

@@ -1,0 +1,479 @@
+diff --git a/base/fit/projected_curve_fit.py b/base/fit/projected_curve_fit.py
+new file mode 100644
+index 0000000..96eda1a
+--- /dev/null
++++ b/base/fit/projected_curve_fit.py
+@@ -0,0 +1,272 @@
++"""Fit one editable visible quadratic guide with registered Camera observations.
++
++Caller certifies feature identity, ordered visible path and endpoint controls.
++Projection residuals compare geometric paths, not homologous interior samples.
++No camera fit, image matching, hidden root inference, sheet or collision solver.
++"""
++from numbers import Integral, Real
++import numpy as np
++from scipy.optimize import least_squares
++from base.fit.calibrated_measurements import projection_jacobian, pixel_ray, VISIBLE
++
++VISIBILITY = {VISIBLE, "occluded", "ambiguous", "unknown", "out_of_view"}
++
++
++def _finite(x, name, shape=None):
++    a = np.asarray(x)
++    if a.dtype.kind not in "fiu":
++        raise ValueError(f"{name} must contain real numbers")
++    a = a.astype(float)
++    if (shape is not None and a.shape != shape) or not np.isfinite(a).all():
++        raise ValueError(f"{name} must be finite, expected shape {shape}")
++    return a
++
++
++def _positive(x, name, zero=False):
++    if isinstance(x, (bool, np.bool_)) or not isinstance(x, Real) or not np.isfinite(x) or x < 0 or (x == 0 and not zero):
++        raise ValueError(f"{name} must be {'nonnegative' if zero else 'positive'} finite")
++    return float(x)
++
++
++def _count(x, name, lo, hi):
++    if not isinstance(x, Integral) or isinstance(x, (bool, np.bool_)) or not lo <= x <= hi:
++        raise ValueError(f"{name} must be an integer in {lo}..{hi}")
++    return int(x)
++
++
++def quadratic_bezier(controls, t):
++    """P0, P1, P2 in metres; scalar or 1-D t in [0,1], returns N×3 or xyz."""
++    c = _finite(controls, "quadratic controls", (3, 3))
++    x = _finite(t, "quadratic parameter")
++    if x.ndim > 1 or np.any((x < 0) | (x > 1)):
++        raise ValueError("quadratic parameter must be scalar or vector in [0,1]")
++    x = x[..., None]
++    return (1-x)**2*c[0] + 2*x*(1-x)*c[1] + x**2*c[2]
++
++
++def _arclength(points, n):
++    # Uniform projected arclength is only a residual weighting rule.
++    a = np.asarray(points, float)
++    ds = np.r_[0, np.cumsum(np.linalg.norm(np.diff(a, axis=0), axis=1))]
++    keep = np.r_[True, np.diff(ds) > 1e-10]
++    a, ds = a[keep], ds[keep]
++    if ds[-1] < 1e-8:
++        raise ValueError("collapsed projected or observed guide")
++    return np.stack([np.interp(np.linspace(0, ds[-1], n), ds, a[:, k])
++                     for k in range(a.shape[1])], axis=1)
++
++
++def _distance_segments(points, poly):
++    a, w = poly[:-1], poly[1:]-poly[:-1]
++    l = np.sum(w*w, axis=1)
++    keep = l > 1e-12
++    a, w, l = a[keep], w[keep], l[keep]
++    if not len(l):
++        raise ValueError("polyline has no nonzero segment")
++    dif = points[:, None] - a[None]
++    u = np.clip(np.einsum("nki,ki->nk", dif, w)/l, 0, 1)
++    return np.linalg.norm(dif-u[:, :, None]*w[None], axis=2).min(axis=1)
++
++
++def _endpoint(endpoint, name):
++    """Existing triangulate_track receipt or explicitly conditional 3D control."""
++    if not isinstance(endpoint, dict) or not isinstance(endpoint.get("status"), str):
++        raise ValueError(f"{name} requires explicit endpoint status")
++    scope = endpoint.get("uncertainty_scope")
++    out = {"status": endpoint["status"], "uncertainty_scope": scope,
++           "reason": endpoint.get("reason")}
++    if endpoint["status"] not in {"accepted", "conditional_control"}:
++        return None, out
++    if not isinstance(scope, str) or not scope.strip():
++        raise ValueError(f"{name} needs uncertainty_scope, even if unknown")
++    xyz = _finite(endpoint.get("xyz"), name, (3,))
++    out["xyz"] = xyz.tolist()
++    if "nominal_std_world" in endpoint:
++        std = _finite(endpoint["nominal_std_world"], "endpoint std", (3,))
++        if np.any(std < 0):
++            raise ValueError("endpoint standard deviation must be nonnegative")
++        out["nominal_std_world"] = std.tolist()
++    return xyz, out
++
++
++def fit_projected_quadratic(
++        views, start, end, *, control_offset_limit_m,
++        min_train_views=3, min_held_views=1, min_ray_angle_deg=20.,
++        endpoint_max_px=8., max_data_condition=50.,
++        max_held_rms_px=5., max_held_p95_px=8., min_held_relative_gain=.10,
++        arc_samples=40, curve_samples=65, max_nfev=120):
++    """Fit only P1, preserving fixed independently qualified P0 and P2.
++
++    Each view is {view_id, role:'train'|'held', visibility, camera, polyline_px,
++    sigma_px?(optional measurement metadata)}. Ordered pixel-edge coordinates
++    Nx2, same semantic start→terminal path. Excluded visibility rows may omit
++    camera/points; ignored. At least the explicit number of *visible* train
++    and held views is required. Only train rows enter optimization. Report
++    equal-view symmetric distance from arclength samples to the *other
++    polyline segments*, not shared physical parameter correspondences.
++
++    Endpoints: pass an accepted calibrated_measurements.triangulate_track
++    receipt, or {status:'conditional_control',xyz,uncertainty_scope}. Rejected
++    endpoint => no fit. Optional sigma_px is disclosed, not used to weight
++    views; this measured recipe uses equal view and direction weighting.
++    The bounded box for P1 is relative to the endpoint midpoint (metres);
++    this is an explicit representation prior, not confidence.
++
++    Accepted output contains controls_world_m [P0,P1,P2]. Rejected output
++    omits usable controls; a post-fit diagnostic_candidate_controls_world_m
++    can preserve a failed candidate. Straight comparator uses exactly the
++    same two endpoint controls. Conditioning is data Jacobian in metre
++    parameters, not a confidence interval (arc residuals are correlated).
++    """
++    limit = _positive(control_offset_limit_m, "control offset limit")
++    min_train_views = _count(min_train_views, "min train views", 2, 128)
++    min_held_views = _count(min_held_views, "min held views", 1, 128)
++    arc_samples = _count(arc_samples, "arclength samples", 2, 256)
++    curve_samples = _count(curve_samples, "curve samples", 3, 512)
++    max_nfev = _count(max_nfev, "max evaluations", 1, 1000)
++    angle_gate = _positive(min_ray_angle_deg, "minimum ray angle")
++    cond_gate = _positive(max_data_condition, "maximum data condition")
++    ep_gate = _positive(endpoint_max_px, "endpoint max error")
++    rms_gate = _positive(max_held_rms_px, "maximum held RMS")
++    p95_gate = _positive(max_held_p95_px, "maximum held p95")
++    gain_gate = _positive(min_held_relative_gain, "minimum held gain", zero=True)
++    if angle_gate > 90 or cond_gate < 1 or gain_gate >= 1:
++        raise ValueError("angle≤90, condition≥1, gain<1 required")
++    a, a_meta = _endpoint(start, "start")
++    c, c_meta = _endpoint(end, "end")
++    report = {"status": "rejected", "reason": None, "rows": [],
++              "endpoint_start": a_meta, "endpoint_end": c_meta,
++              "uncertainty_scope": (
++                  "Conditional on caller-certified visibility, feature identity, ordered paths, "
++                  "camera and endpoint controls. Equal arc-sample/view weights; optional sigma only "
++                  "metadata. Jacobian conditioning and observed held errors are not statistical "
++                  "covariance or a hidden-surface guarantee."),
++              "gates_requested": {"min_train_views": min_train_views, "min_held_views": min_held_views,
++                                  "min_ray_angle_deg": angle_gate, "endpoint_max_px": ep_gate,
++                                  "max_data_condition": cond_gate, "max_held_rms_px": rms_gate,
++                                  "max_held_p95_px": p95_gate, "min_held_relative_gain": gain_gate}}
++    def reject(reason):
++        report["reason"] = reason
++        return report
++    if a is None or c is None:
++        return reject("unqualified_endpoint")
++    if np.linalg.norm(a-c) < .001:
++        return reject("collapsed_endpoints")
++    if not isinstance(views, (list, tuple)) or not 1 <= len(views) <= 128:
++        raise ValueError("explicit nonempty bounded view roster required")
++    used, seen = [], set()
++    for ob in views:
++        if not isinstance(ob, dict) or not isinstance(ob.get("view_id"), str) or not ob["view_id"] or ob["view_id"] in seen:
++            raise ValueError("unique nonempty view_id required")
++        seen.add(ob["view_id"])
++        role, vis = ob.get("role"), ob.get("visibility")
++        if not isinstance(role, str) or not isinstance(vis, str) or role not in {"train", "held"} or vis not in VISIBILITY:
++            raise ValueError("each view requires explicit role and visibility")
++        row = {"view_id": ob["view_id"], "role": role, "visibility": vis}
++        report["rows"].append(row)
++        if vis != VISIBLE:
++            continue
++        cam = ob.get("camera")
++        if cam is None:
++            raise ValueError("visible view requires Camera")
++        poly = _finite(ob.get("polyline_px"), "observed polyline")
++        if poly.ndim != 2 or poly.shape[1] != 2 or not 2 <= len(poly) <= 4096:
++            raise ValueError("visible polyline must contain 2..4096 xy coordinates")
++        if np.linalg.norm(np.diff(poly, axis=0), axis=1).sum() < 1e-8:
++            raise ValueError("collapsed visible polyline")
++        if ob.get("sigma_px") is not None:
++            row["sigma_px"] = _positive(ob["sigma_px"], "polyline sigma")
++        else:
++            row["sigma_px"] = None
++        # Check existing Camera and observed raster geometry, without inferring visibility.
++        pp, _, _ = projection_jacobian(cam, np.stack([a, c]))
++        h, w = cam.size
++        if np.any(poly < 0) or np.any(poly >= [w, h]):
++            raise ValueError("visible polyline lies outside source raster")
++        if role == "train":
++            row["endpoint_errors_px"] = np.linalg.norm(pp-poly[[0, -1]], axis=1).tolist()
++        used.append((row, cam, poly))
++    fit = [x for x in used if x[0]["role"] == "train"]
++    held = [x for x in used if x[0]["role"] == "held"]
++    report.update(train_visible_count=len(fit), held_visible_count=len(held))
++    if len(fit) < min_train_views or len(held) < min_held_views:
++        return reject("insufficient_visible_views")
++    if any(max(row["endpoint_errors_px"]) > ep_gate for row, _, _ in fit):
++        return reject("train_endpoint_semantic_gate")
++    midpoint = (a+c)/2
++    # Ray directions at the midpoint are an explicit geometry observability check.
++    rays = []
++    for _, cam, _ in fit:
++        pixel, _, _ = projection_jacobian(cam, midpoint)
++        _, direction = pixel_ray(cam, pixel)
++        rays.append(direction)
++    rays = np.asarray(rays)
++    acute = np.degrees(np.arccos(np.clip(np.abs(rays@rays.T), 0, 1)))
++    np.fill_diagonal(acute, 0)
++    report["max_acute_ray_angle_deg"] = float(acute.max())
++    if report["max_acute_ray_angle_deg"] < angle_gate:
++        return reject("ray_geometry_unobservable")
++    t = np.linspace(0, 1, curve_samples)
++    def residual(b, roster):
++        x = quadratic_bezier(np.stack([a, b, c]), t)
++        residuals = []
++        for _, cam, source in roster:
++            q = projection_jacobian(cam, x)[0]
++            sr, qr = _arclength(source, arc_samples), _arclength(q, arc_samples)
++            residuals.extend(np.r_[_distance_segments(qr, source), _distance_segments(sr, q)])
++        return np.asarray(residuals)
++    try:
++        sol = least_squares(lambda b: residual(b, fit), midpoint,
++                            bounds=(midpoint-limit, midpoint+limit),
++                            diff_step=1e-5, x_scale=.01, max_nfev=max_nfev)
++    except (ValueError, FloatingPointError, np.linalg.LinAlgError):
++        return reject("projection_or_refinement_invalid")
++    if not np.isfinite(sol.x).all() or not np.isfinite(sol.jac).all():
++        return reject("nonfinite_refinement")
++    controls = np.stack([a, sol.x, c])
++    report["diagnostic_candidate_controls_world_m"] = controls.tolist()
++    singular = np.linalg.svd(sol.jac, compute_uv=False)
++    rank = int(np.linalg.matrix_rank(sol.jac))
++    cond = float(singular[0]/singular[-1]) if rank == 3 and singular[-1] > 0 else None
++    if cond is not None and not np.isfinite(cond):
++        cond = None
++    report.update(solver_success=bool(sol.success), nfev=int(sol.nfev), data_rank=rank,
++                  data_condition=cond, data_singular_values=singular.tolist(),
++                  control_offset_from_midpoint_m=(sol.x-midpoint).tolist(),
++                  bound_hits=(np.abs(sol.x-midpoint) >= limit-min(1e-6, limit*.01)).tolist(),
++                  curve_length_m=float(np.linalg.norm(np.diff(quadratic_bezier(controls,t),axis=0),axis=1).sum()),
++                  endpoint_distance_m=float(np.linalg.norm(a-c)))
++    def score(b, entry):
++        q = residual(b, [entry])
++        return {"rms_px": float(np.sqrt(np.mean(q*q))),
++                "p95_px": float(np.percentile(q,95)), "max_px": float(q.max())}
++    try:
++        for x in used:
++            if x[0]["role"] == "held":
++                pp, _, _ = projection_jacobian(x[1], np.stack([a,c]))
++                x[0]["endpoint_errors_px"] = np.linalg.norm(pp-x[2][[0,-1]],axis=1).tolist()
++            x[0]["straight"] = score(midpoint, x)
++            x[0]["quadratic"] = score(sol.x, x)
++    except (ValueError, FloatingPointError, np.linalg.LinAlgError):
++        return reject("evaluation_projection_invalid")
++    base = float(np.mean([q[0]["straight"]["rms_px"] for q in held]))
++    better = float(np.mean([q[0]["quadratic"]["rms_px"] for q in held]))
++    gain = 1-better/base if base > 1e-12 else None
++    held_rms = max(q[0]["quadratic"]["rms_px"] for q in held)
++    held_p95 = max(q[0]["quadratic"]["p95_px"] for q in held)
++    report.update(mean_held_straight_rms_px=base, mean_held_curve_rms_px=better,
++                  held_mean_rms_relative_gain=gain,
++                  held_rms_max_px=held_rms,held_p95_max_px=held_p95)
++    if not sol.success:
++        return reject("refinement_failed")
++    if rank != 3 or cond is None or cond > cond_gate:
++        return reject("control_unobservable")
++    if any(max(q[0]["endpoint_errors_px"]) > ep_gate for q in held):
++        return reject("held_endpoint_semantic_gate")
++    if held_rms > rms_gate or held_p95 > p95_gate:
++        return reject("held_projection_gate")
++    if gain is None or gain < gain_gate:
++        return reject("straight_comparator_not_improved")
++    report.update(status="accepted", reason=None, controls_world_m=controls.tolist())
++    report.pop("diagnostic_candidate_controls_world_m")
++    return report
+diff --git a/base/fit/projected-curve-fit.md b/base/fit/projected-curve-fit.md
+new file mode 100644
+index 0000000..f099551
+--- /dev/null
++++ b/base/fit/projected-curve-fit.md
+@@ -0,0 +1,63 @@
++# Observed local curves from registered views
++
++Use a small editable curve where the same visible semantic feature is identifiable across several registered images. Fit independent source endpoint observations first (see [calibrated measurements](calibrated-measurements.md)), then use local visible path traces to estimate a low-dimensional curve. A blade edge, terminal shape, or visible ink crease can provide a useful projected guide without claiming complete hair geometry.
++
++`projected_curve_fit.py` is an optional transparent Python tool. It estimates one quadratic interior control P1:
++
++```
++S(t) = (1-t)^2 P0 + 2(1-t)t P1 + t^2 P2,  0 ≤ t ≤ 1
++```
++
++P0 and P2 remain exact supplied fixed controls (metres in the caller's gauge). P1 is constrained within an explicit box around their midpoint. The method uses actual Camera projection, samples each projected guide and observed polyline uniformly by **projected arc length** and measures both directions to continuous polyline segments. This weighting improves a visible geometric path comparison; it does not create homologous interior material samples. The comparator is the straight path using the same endpoints.
++
++## Minimal use
++
++```python
++from base.fit.calibrated_measurements import triangulate_track
++from base.fit.projected_curve_fit import fit_projected_quadratic, quadratic_bezier
++
++# Honest independently qualified same-feature endpoint observations.
++# Existing row format: camera, view_id, visibility, xy, sigma_px.
++point_gates = dict(min_angle_deg=20, max_condition=20,
++                   max_rms_px=5, max_error_px=8, min_views=3)
++start = triangulate_track(start_train_rows, **point_gates)
++end = triangulate_track(end_train_rows, **point_gates)
++
++# cameras/paths are caller-measured actual observations, not inferred source
++# depth. Use one semantic identity and distinct train/held feature rosters.
++views = [
++    dict(view_id=v, role=split[v], visibility=visibility[v],
++         camera=cameras[v], polyline_px=paths[v], sigma_px=None)
++    for v in view_ids
++]
++guide = fit_projected_quadratic(
++    views, start, end, control_offset_limit_m=.02,
++    min_train_views=3, min_held_views=2,
++    min_ray_angle_deg=20, endpoint_max_px=8, max_data_condition=50,
++    max_held_rms_px=5, max_held_p95_px=8, min_held_relative_gain=.10)
++if guide['status'] == 'accepted':
++    samples = quadratic_bezier(guide['controls_world_m'],
++                               [0., .25, .5, .75, 1.])
++```
++
++The supplied example tolerances describe the actual Willow lineage, not universal settings. Choose thresholds according to image resolution, source repeatability, and the geometric task **before fitting**. A declared 3D conditional control can replace a triangulation receipt using `{status:'conditional_control', xyz:[x,y,z], uncertainty_scope:'...'}`. Explicit unknown uncertainty is valid; preserve that in the report.
++
++### Observation contract and interpretation
++- Each view has a unique ID; role is `train` or `held`. Visibility is `visible`, `occluded`, `ambiguous`, `unknown` or `out_of_view`. Visible rows supply finite ordered Nx2 pixel-edge coordinates within the Camera raster. Corresponding ordered start/end semantics are caller-certified. Excluded rows may omit coordinates or camera and never enter the objective. Invalid visible coordinates raise an input error; incomplete visibility, unqualified endpoints and unmet gates return rejected.
++- Only visible training rows fit P1. Held feature traces measure actual new residual and gain after fit; an observed source already used for camera calibration is **feature-held**, not an independent camera or subject holdout.
++- Use the returned `controls_world_m` only when accepted. A rejected fitted result may include `diagnostic_candidate_controls_world_m` for inspection, not adoption. If the straight path already describes the source, select it rather than forcing curvature. Inadequate angles or rank/condition, reversed semantic endpoints and insufficient evidence surface separate reasons.
++- The report exposes per-view errors, uncertainty scopes supplied by endpoint measurements, optional source sigma metadata, fit numerical rank/condition and acute ray angle. The measured recipe weights views and directions equally; supplied sigmas are **metadata**, not statistically independent observations or objective weights. Jacobian values and held errors are conditional observations, not confidence intervals; per-curve samples are correlated. Camera/gauge uncertainty should be varied or independently calibrated by the caller.
++
++### From a guide to a sheet
++
++In character work this is one local measurement operator, not a whole-groom fitter. Preserve unknown root, width and back/underside as unknown. A visible curve can guide a local semantic rail or ridge; establish the second rail/section and thickness independently, preserve native attachments, select a reasonable sampling, then render real held/reference views and check native topology/pose/clearance. Re-register the gauge when a carrier changes. Existing curve and paired-sheet math can be freely composed or edited rather than constrained to this interface.
++
++## Actual source engineering verification
++
++Existing Willow user reference video SHA256 `e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b`; exact prior source-only cameras and manual visible path from previous practical follow-up. Seven actual 560×720 crop files and decoded pixels verified 7/7. Five training feature views f239/269/289/309/329; two held feature views f299/319. Source is a coherent segment of an AI-generated turntable, *not* known true camera calibration or a native geometry oracle.
++
++The actual observed local crease-to-tip path, not hidden root or full lock centreline, original result against straight same endpoints: mean held symmetric RMS **7.813→1.016px**, held view RMS1.396/0.636px. Exact source-only conditional guide length41.53mm; no true metric ground truth. Three camera initializations and six leave-one-face-label-out sensitivities replayed from stored inputs: **8/9 accepted; 1 abstain** when helix omission made the earlier terminal endpoint unqualified. These are correlated variants of the same source, not nine independent examples.
++
++Standalone extraction reproduces all eight historical usable controls, path lengths, straight/quadratic per-view RMS/p95/max, held gains, Jacobian conditions, and solver evaluation counts **exactly** (all deltas0). The new explicit ray-angle/endpoint/control-condition guards passed those eight; omission abstains before fitting. This is evidence of a working measurement function on actual manually annotated input, not proof of complete hairstyle reconstruction or artistic acceptance. Eleven new pure mathematical/API regressions include held mutation nonleakage, ambiguous/occluded rows, rejected endpoints, unordered semantics, rank/condition, raster validation and orthographic/perspective projection; the existing nine calibrated-measurement tests also pass. No role mesh, source video, raw crops or new model assets in the utility package.
++
++Run tests with `python -m unittest base.qa.test_projected_curve_fit base.qa.test_calibrated_measurements -v`. The separate actual-source replay script consumes the exact prior source camera and curve audit receipts; optional original source video/crop hash readback verifies actual inputs without new fitting of cameras or endpoints.
+diff --git a/base/qa/test_projected_curve_fit.py b/base/qa/test_projected_curve_fit.py
+new file mode 100644
+index 0000000..e6bc1aa
+--- /dev/null
++++ b/base/qa/test_projected_curve_fit.py
+@@ -0,0 +1,126 @@
++"""Math/API regression fixtures only, not modeling evidence."""
++import copy
++import unittest
++import numpy as np
++from base.qa.render_views import Camera
++from base.fit.projected_curve_fit import fit_projected_quadratic, quadratic_bezier
++
++
++def control(p):
++    return {"status":"conditional_control","xyz":np.asarray(p).tolist(),
++            "uncertainty_scope":"analytical API fixture, not observed model"}
++
++
++def fixture(perspective=False, straight=False):
++    C = np.array([[-.03,.93,.02],[.015,.85,-.035],[.06,.94,.025]])
++    if straight:
++        C[1]=(C[0]+C[2])/2
++    world=quadratic_bezier(C,np.linspace(0,1,65))
++    cams=[Camera([.01,.9,.0],.35,y,p,(360,420),.8 if perspective else None)
++          for y,p in [(-70,0),(-8,11),(48,-7),(93,0),(27,5)]]
++    obs=[{"view_id":str(i),"role":"train" if i<3 else "held","visibility":"visible",
++          "camera":cam,"polyline_px":cam(world)[:,:2].tolist(),"sigma_px":None}
++         for i,cam in enumerate(cams)]
++    return C,obs
++
++
++def run(controls,views,**kwargs):
++    opts={"control_offset_limit_m":.12,"min_train_views":3,"min_held_views":2}
++    opts.update(kwargs)
++    return fit_projected_quadratic(views,control(controls[0]),control(controls[2]),**opts)
++
++
++class ProjectedCurveFit(unittest.TestCase):
++    def test_quadratic_endpoints_and_scalar(self):
++        C=np.array([[0,1,0],[.1,0,.2],[.2,1,.3]])
++        np.testing.assert_array_equal(quadratic_bezier(C,[0,1]),C[[0,2]])
++        np.testing.assert_allclose(quadratic_bezier(C,.5),(C[0]+2*C[1]+C[2])/4)
++        with self.assertRaises(ValueError):quadratic_bezier(C,[-.1,1])
++        with self.assertRaises(ValueError):quadratic_bezier(C,np.nan)
++
++    def test_orthographic_and_perspective_math(self):
++        for perspective in (False,True):
++            C,v=fixture(perspective);r=run(C,v)
++            self.assertEqual(r["status"],"accepted",r)
++            np.testing.assert_allclose(r["controls_world_m"],C,atol=3e-5)
++            self.assertEqual(r["data_rank"],3)
++            self.assertLess(r["mean_held_curve_rms_px"],.03)
++            self.assertGreater(r["held_mean_rms_relative_gain"],.99)
++
++    def test_held_observation_change_cannot_change_fit(self):
++        C,v=fixture();a=run(C,v)
++        w=copy.deepcopy(v)
++        for row in w:
++            if row["role"]=="held":
++                row["polyline_px"]=(np.asarray(row["polyline_px"])+[0,15]).tolist()
++        b=run(C,w)
++        self.assertEqual(a["status"],"accepted")
++        self.assertEqual(b["status"],"rejected")
++        self.assertEqual(b["reason"],"held_endpoint_semantic_gate")
++        self.assertNotIn("controls_world_m",b)
++        np.testing.assert_array_equal(a["controls_world_m"],b["diagnostic_candidate_controls_world_m"])
++
++    def test_occluded_or_ambiguous_rows_excluded(self):
++        C,v=fixture();a=run(C,v)
++        v.append({"view_id":"unknown","role":"train","visibility":"ambiguous","polyline_px":[np.nan]})
++        b=run(C,v)
++        np.testing.assert_array_equal(a["controls_world_m"],b["controls_world_m"])
++        self.assertNotIn("quadratic",b["rows"][-1])
++        w=copy.deepcopy(v);w[0]["visibility"]="occluded"
++        c=run(C,w)
++        self.assertEqual(c["reason"],"insufficient_visible_views")
++        self.assertNotIn("diagnostic_candidate_controls_world_m",c)
++
++    def test_unqualified_endpoint_fails_closed(self):
++        C,v=fixture()
++        r=fit_projected_quadratic(v,{"status":"rejected","reason":"occluded"},control(C[2]),control_offset_limit_m=.12)
++        self.assertEqual(r["reason"],"unqualified_endpoint")
++        self.assertNotIn("controls_world_m",r)
++        self.assertNotIn("diagnostic_candidate_controls_world_m",r)
++        with self.assertRaises(ValueError):
++            fit_projected_quadratic(v,{"status":"conditional_control","xyz":C[0]},control(C[2]),control_offset_limit_m=.12)
++
++    def test_duplicate_ids_and_malformed_observations(self):
++        C,v=fixture()
++        bad=copy.deepcopy(v);bad[1]["view_id"]=bad[0]["view_id"]
++        with self.assertRaises(ValueError):run(C,bad)
++        for poly in ([],[[1,2],[np.nan,3]],[[1,2],[1,2]],[[1,2],[500,2]],["a","b"]):
++            bad=copy.deepcopy(v);bad[0]["polyline_px"]=poly
++            with self.assertRaises(ValueError):run(C,bad)
++        bad=copy.deepcopy(v);bad[0]["visibility"]="maybe"
++        with self.assertRaises(ValueError):run(C,bad)
++
++    def test_ordered_endpoint_semantics(self):
++        C,v=fixture();v[0]["polyline_px"]=v[0]["polyline_px"][::-1]
++        r=run(C,v)
++        self.assertEqual(r["reason"],"train_endpoint_semantic_gate")
++        self.assertNotIn("diagnostic_candidate_controls_world_m",r)
++
++    def test_collinear_camera_roster_is_not_depth_support(self):
++        C,v=fixture()
++        cam=v[0]["camera"];poly=v[0]["polyline_px"]
++        for row in v:
++            row["camera"]=cam;row["polyline_px"]=poly
++        r=run(C,v)
++        self.assertEqual(r["reason"],"ray_geometry_unobservable")
++        self.assertNotIn("controls_world_m",r)
++
++    def test_straight_is_valid_comparator_not_forced_curve(self):
++        C,v=fixture(straight=True);r=run(C,v)
++        self.assertEqual(r["status"],"rejected")
++        self.assertNotIn("controls_world_m",r)
++
++    def test_declared_sigma_is_metadata_not_hidden_weight(self):
++        C,v=fixture();a=run(C,v)
++        for i,row in enumerate(v):row["sigma_px"]=float(i+1)
++        b=run(C,v)
++        np.testing.assert_array_equal(a["controls_world_m"],b["controls_world_m"])
++        self.assertEqual(b["rows"][0]["sigma_px"],1.)
++
++    def test_condition_gate_rejects_without_exportable_controls(self):
++        C,v=fixture();r=run(C,v,max_data_condition=1)
++        self.assertEqual(r["reason"],"control_unobservable")
++        self.assertNotIn("controls_world_m",r)
++        self.assertIn("diagnostic_candidate_controls_world_m",r)
++
++if __name__=="__main__":unittest.main()

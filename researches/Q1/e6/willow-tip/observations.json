@@ -1,0 +1,26 @@
+{
+  "scope":"Manual visible semantic readings on actual contiguous Willow Gemini source frames, crop 360:920 by entire 720 height. One reader, approximate point centres; uncertainty values engineering tolerances, not empirical reader variances. No candidate projection inspected while tracing. Hair lock is visible viewer-right ear-flared hook, tracked as same source semantic strand across this sequence; root occluded, crease endpoint not homologous enough, omitted. Tip is material terminus as drawn; not arbitrary moving width extremum. Face marked calibration evidence (pupil and ink-junctions may drift); near helix/tragus and independent hair target tested separately. No claim of true camera or 3D.",
+  "roster":[239,269,289,299,309,319,329],
+  "camera_assumptions":{"model":"source-only yaw orthographic, frame-specific scale and near-pupil anchor, front f239 yaw=0; monotone turning to viewer left; no target mesh coordinates","yaw_initial":[0,15,38,53,64,78,89],"yaw_lower":[0,3,17,29,40,55,68],"yaw_upper":[0,32,64,79,92,104,117],"scale_bounds":[0.92,1.08],"physical_gauge":{"sheet_front_pupils_x":[246,317],"sheet_m_per_px":0.0013,"role_eye_world_y":1.55,"role_eye_world_z_approx":0.087,"meaning":"Existing role gauge only; convert source-relative coordinates using approximate film-to-sheet interocular scale, not true geometry or held truth. Positive X from viewer right."}},
+  "labels":{
+    "near_pupil":{"kind":"camera_anchor","sigma_px":2.0},
+    "far_pupil":{"kind":"camera_fit","sigma_px":2.5},
+    "near_inner_ink":{"kind":"camera_fit","sigma_px":3.5},
+    "near_outer_ink":{"kind":"camera_fit","sigma_px":3.5},
+    "near_helix_inner_apex":{"kind":"camera_fit","sigma_px":3.5},
+    "near_tragus_concha_junction":{"kind":"camera_check","sigma_px":4.0},
+    "near_mouth_stroke_endpoint":{"kind":"camera_fit","sigma_px":3.0},
+    "far_mouth_stroke_endpoint":{"kind":"camera_fit","sigma_px":3.0},
+    "hair_tip":{"kind":"target","sigma_px":3.0}
+  },
+  "points":{
+    "239":{"near_pupil":[354.5,334.5],"far_pupil":[209,335.5],"near_inner_ink":[325,319],"near_outer_ink":[416,325],"near_helix_inner_apex":[434,363],"near_tragus_concha_junction":[414,382],"near_mouth_stroke_endpoint":[308,426.5],"far_mouth_stroke_endpoint":[261,427],"hair_tip":[551.5,358]},
+    "269":{"near_pupil":[308.5,332.5],"far_pupil":[169,335.5],"near_inner_ink":[273,316.5],"near_outer_ink":[373,322.5],"near_helix_inner_apex":[420,359.5],"near_tragus_concha_junction":[398.5,379],"near_mouth_stroke_endpoint":[253.5,426],"far_mouth_stroke_endpoint":[209,427],"hair_tip":[553.5,355.5]},
+    "289":{"near_pupil":[242.5,331.5],"far_pupil":[134,336.5],"near_inner_ink":[209,316.5],"near_outer_ink":[301.5,320.5],"near_helix_inner_apex":[378.5,359],"near_tragus_concha_junction":[354.5,378],"near_mouth_stroke_endpoint":[187.5,426],"far_mouth_stroke_endpoint":[152.5,427],"hair_tip":[523.5,354]},
+    "299":{"near_pupil":[211.5,331.5],"far_pupil":[123,338],"near_inner_ink":[179.5,316.5],"near_outer_ink":[267,319],"near_helix_inner_apex":[350,359],"near_tragus_concha_junction":[330.5,378.5],"near_mouth_stroke_endpoint":[160.5,426],"far_mouth_stroke_endpoint":[131,427],"hair_tip":[492.5,360]},
+    "309":{"near_pupil":[181.5,331.5],"far_pupil":null,"near_inner_ink":[153.5,316.5],"near_outer_ink":[227,319.5],"near_helix_inner_apex":[318,357.5],"near_tragus_concha_junction":[299,378],"near_mouth_stroke_endpoint":[136,425.5],"far_mouth_stroke_endpoint":null,"hair_tip":[450,354.5]},
+    "319":{"near_pupil":[154.5,331],"far_pupil":null,"near_inner_ink":[132,315.5],"near_outer_ink":[190,320.5],"near_helix_inner_apex":[283,358],"near_tragus_concha_junction":[265,379],"near_mouth_stroke_endpoint":[116.5,425.5],"far_mouth_stroke_endpoint":null,"hair_tip":[396.5,353.5]},
+    "329":{"near_pupil":[131,331],"far_pupil":null,"near_inner_ink":[116,313.5],"near_outer_ink":[151,318.5],"near_helix_inner_apex":[240,357],"near_tragus_concha_junction":[227.5,377.5],"near_mouth_stroke_endpoint":[104.5,424.5],"far_mouth_stroke_endpoint":null,"hair_tip":[324,354.5]}
+  },
+  "planned_checks":{"camera_fit":"Source-only shared 3D anchor estimate + per-frame yaw/scale under declared bounds; coordinate residuals, monotonic angle and raw Jacobian rank/condition. Conditional descriptive fit tolerances RMS<=4px, max<=8px; independent tragus fitted from first+last only and checked middle, report max<=6px; leave-one-calibration-label-out sensitivity, not independent ground truth. If shape/angle unstable or gates fail, no metric-depth control; still report conditional band and observed projection tracks.","tip":"No tip used in camera fit. Existing triangulate_track with minimum ray angle20deg, max condition20, RMS<=5px, max<=8px, min_views3. Hold f299/319 from tip triangulation and report them. Report local nominal covariance and explicit camera-variation range; fixed-camera pixel rectangle feasibility interval (±8px, not CI). Compare existing authored tip only after estimation as geometry prior, not camera fit. If camera insufficient, report conditional z constraint with warning and no direct geometry control."}
+}

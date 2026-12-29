@@ -1,0 +1,250 @@
+{
+  "scope": "Actual historical Willow source curve parity at fixed recorded camera, source path observations, and accepted source-only endpoint receipts. No camera or point refit, native model, new source acquisition, or shape edit. Nine camera sensitivity variants = 3 initializations and 6 leave-one-anchor-out, not independent cases. New optional observability and ordered endpoint guards measured separately, do not replace historical gates.",
+  "source_video_sha256": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+  "source_actual_readback": {
+    "verified_video": true,
+    "verified_crop_bytes": 7,
+    "verified_decoded_crops": 7
+  },
+  "source_observations_sha256": "cbc43a0cc18652380bc57e29bb7b7bdf5ede92dac36692b56093408673311f50",
+  "prior_camera_result_sha256": "b4eccd55c5083f51e35557f109dd1fea7670591d8bdee11ae6a6ff76493f3438",
+  "old_curve_result_sha256": "0cb82f2bdee6ca48a503375afc27ff37b22d6d301e168b6b5dbfdd49799760ed",
+  "tool_sha256": "d0f6aad2fb6aba71bd2fef0c6fbf81e251508f1a6e1d46151c5ed14d667fae47",
+  "cases": [
+    {
+      "variant": 0,
+      "omitted_label": null,
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.183015869229862,
+      "new_condition": 4.183015869229862,
+      "nfev_old_new": [
+        12,
+        12
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 88.69504492844376,
+        "endpoint_max_px": 5.2754156702765,
+        "data_condition": 4.183015869229862
+      }
+    },
+    {
+      "variant": -1,
+      "omitted_label": null,
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.183015902896375,
+      "new_condition": 4.183015902896375,
+      "nfev_old_new": [
+        12,
+        12
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 88.69504520517106,
+        "endpoint_max_px": 5.275416420308266,
+        "data_condition": 4.183015902896375
+      }
+    },
+    {
+      "variant": 1,
+      "omitted_label": null,
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.183015879430619,
+      "new_condition": 4.183015879430619,
+      "nfev_old_new": [
+        12,
+        12
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 88.69504545179008,
+        "endpoint_max_px": 5.275415863665109,
+        "data_condition": 4.183015879430619
+      }
+    },
+    {
+      "variant": 0,
+      "omitted_label": "far_pupil",
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.180471614121377,
+      "new_condition": 4.180471614121377,
+      "nfev_old_new": [
+        10,
+        10
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 88.59634962083956,
+        "endpoint_max_px": 5.302298589595103,
+        "data_condition": 4.180471614121377
+      }
+    },
+    {
+      "variant": 0,
+      "omitted_label": "near_inner_ink",
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.1790904203625105,
+      "new_condition": 4.1790904203625105,
+      "nfev_old_new": [
+        9,
+        9
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 89.00001969376805,
+        "endpoint_max_px": 5.279307436023635,
+        "data_condition": 4.1790904203625105
+      }
+    },
+    {
+      "variant": 0,
+      "omitted_label": "near_outer_ink",
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.17893947256413,
+      "new_condition": 4.17893947256413,
+      "nfev_old_new": [
+        9,
+        9
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 88.40203239406671,
+        "endpoint_max_px": 5.293216226453066,
+        "data_condition": 4.17893947256413
+      }
+    },
+    {
+      "variant": 0,
+      "omitted_label": "near_helix_inner_apex",
+      "old_status": "abstain",
+      "new_status": "rejected",
+      "new_reason": "unqualified_endpoint"
+    },
+    {
+      "variant": 0,
+      "omitted_label": "near_mouth_stroke_endpoint",
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.180312056130454,
+      "new_condition": 4.180312056130454,
+      "nfev_old_new": [
+        15,
+        15
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 89.12854232764943,
+        "endpoint_max_px": 5.224973073537886,
+        "data_condition": 4.180312056130454
+      }
+    },
+    {
+      "variant": 0,
+      "omitted_label": "far_mouth_stroke_endpoint",
+      "old_status": "conditional_local_guide",
+      "new_status": "accepted",
+      "new_reason": null,
+      "controls_max_abs_m": 0.0,
+      "curve_length_delta_m": 0.0,
+      "held_mean_rms_delta_px": 0.0,
+      "held_gain_delta": 0.0,
+      "straight_curve_metrics_max_delta_px": 0.0,
+      "old_rank": 3,
+      "new_rank": 3,
+      "old_condition": 4.1672138688783935,
+      "new_condition": 4.1672138688783935,
+      "nfev_old_new": [
+        12,
+        12
+      ],
+      "condition_delta": 0.0,
+      "evaluations_exact": true,
+      "new_extra_gate": {
+        "acute_ray_angle_deg": 88.43540681743843,
+        "endpoint_max_px": 5.282628029744965,
+        "data_condition": 4.1672138688783935
+      }
+    }
+  ],
+  "statuses_exact": true,
+  "cases_accepted": 8,
+  "cases_abstain": 1,
+  "max_absolute_deltas": {
+    "controls_max_abs_m": 0.0,
+    "curve_length_delta_m": 0.0,
+    "held_mean_rms_delta_px": 0.0,
+    "held_gain_delta": 0.0,
+    "straight_curve_metrics_max_delta_px": 0.0,
+    "condition_delta": 0.0
+  },
+  "all_applicable_numerical_values_exact": true
+}

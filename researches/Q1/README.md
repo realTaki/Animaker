@@ -12,3 +12,5 @@
 - [e5](e5/experiment.ipynb): turn angles of AI turntable films from marks followed on the face and ears, without the outline. Within about 1° on average on two heads with a known turn while marks are in view; on Pilot, Manju and Willow the angles read by eye were 7 to 8° off on average. A bare back of the head cannot be dated this way.
 
 (Historical label `Q1/e3` maps to [Q5/e1](../Q5/e1/README.md).)
+
+- [e6 — Actual source-only semantic feature/local projected curve qualification](e6/experiment.ipynb): Willow face camera1.123px RMS, held tip errors existing native85.42/103.66→source estimate5.28/1.09px; three additional conditional semantic tracks and local straight/quadratic held path7.813→1.016px,8/9 correlated camera variations. Independent real Pilot source cohort has internally qualified face camera1.506px but both actual full3D terminal tracks reject (train10.886/15.010px, vertical drift, horizontal-only exploratory diagnostic). All actual holds feature-only on historical source; conditional eye gauge, no metric truth or mesh edits. [Optional projected curve](../../base/fit/projected-curve-fit.md).
