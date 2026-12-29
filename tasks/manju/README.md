@@ -37,3 +37,5 @@ The [same-source face and neck follow-ups](studies/marker-head-joined/experiment
 - [Independent full-character practice rebuild · Dec 28 WIP](studies/skills-rebuild-20261228/experiment.ipynb): actual source-grounded new editable GLB, recorded build/review time and physical/matched-view evidence. Rejected for production/art; current role default is unchanged.
 
 - [Whole-turn head registration and coarse study](../../researches/Q7/e3/experiment.ipynb): the former head preview remains an archived research record; the home presentation selects the most representative available assembled role.
+
+- [Historical native sleeve/cuff interface](studies/cuff-interface/experiment.ipynb): actual native geometry repair closes sampled visible wrist slit; independent same-geometry weight-only comparison removes .0776mm sampled left-wave gap and8 own strict pairs (subpixel). The exact role/rig context remains WIP; no default or production promotion.
