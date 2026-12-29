@@ -1,0 +1,38 @@
+{
+  "checks": 116,
+  "all_pass": true,
+  "scope": "Independent static scalar recomputation from sealed actual correspondence and native true rows; atan2 angle independent of original arccos, no fit/source rerun.",
+  "result_sha256": "0af6c0c125cf59690b8d3020c5aaf30e2e41244cd177ec5e86499fe575e7264f",
+  "prediction_freeze_sha256": "7f844a07acea02660b2b8d5dc50b8045db451ca0012061acb19321e9d059a956",
+  "paired_rows": 157,
+  "matched_rows": 157,
+  "equal_owner_matched_RMS": {
+    "native_endpoint_distance_mm": {
+      "A": 4.748816525768972,
+      "B": 0.22147608556865575
+    },
+    "native_arc_position_error_mm": {
+      "A": 4.752958385120759,
+      "B": 0.22134699147286835
+    },
+    "native_chord_width_absolute_error_mm": {
+      "A": 2.4095734913259075,
+      "B": 0.015757627724786668
+    },
+    "native_signed_chord_angle_error_deg": {
+      "A": 19.47658530726769,
+      "B": 1.251020869535124
+    },
+    "native_midpoint_error_mm": {
+      "A": 1.038679889040144,
+      "B": 0.035008166953876374
+    }
+  },
+  "gates": {
+    "G1_source_same_common_and_endpoints": true,
+    "G2_each_coverage90pct_and_order": true,
+    "G3_equal_owner_RMS2mm_and_30pct_and_2mm_gain": true,
+    "G4_each_endpoint_p95_le5mm_noninferior05mm": true,
+    "G5_each_chord_RMS_le15mm_noninferior025mm": true
+  }
+}

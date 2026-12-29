@@ -1,0 +1,3138 @@
+{
+  "source_results": {
+    "Pee-AvatarSample-A": {
+      "source_sha256": "8fa54b3a91843e6d6085021acbd65ce0c2dd4b73598ed24af12357b436faf2fc",
+      "source_native_scope": {
+        "selected_hair_T": 8872,
+        "selected_hair_physical_owners": 74,
+        "topology": {
+          "closed": true,
+          "oriented": true,
+          "Euler": 2,
+          "minimum_cross_area_m2": 3.710004175192662e-11,
+          "degenerate_T_le1e16m2": 0
+        },
+        "original_raw_target_slots": 171,
+        "original_target_T": 194,
+        "native_chart_rows": 33,
+        "native_rails": 3,
+        "original_arc_length_mm": 338.7190401464995,
+        "centerline_total_turn_deg": 167.837236188833,
+        "top20pct_turn_fraction": 0.42995274921192,
+        "peak_turn_deg": 14.316864364412949,
+        "max_halfsection_mm": 9.305580214854754,
+        "rest_duplicate_max_m": 0.0,
+        "target_duplicate_normalized_W_max": 0.0,
+        "target_active_joint_count": 3,
+        "position_accessor": 135,
+        "position_accessor_stride_bytes": 12,
+        "source_full_T": 28125,
+        "source_original_clips": 0
+      },
+      "source_actual_material_frame_transport_jumps": {
+        "max_deg": 3.106974530806293,
+        "p90_deg": 1.5956346975503657,
+        "count_ge30deg": 0
+      },
+      "candidate_comparison": {
+        "A": {
+          "actual_held_subsequent_material_frame_error": {
+            "RMS_deg": 45.31742349305547,
+            "mean_deg": 30.50994428541401,
+            "median_deg": 20.01258327859349,
+            "p95_deg": 106.64206051277594,
+            "max_deg": 112.858926985523,
+            "count": 28
+          },
+          "actual_relative_tangent_transport_frame_jumps": {
+            "max_deg": 86.23496569680378,
+            "p90_deg": 66.94288831023839,
+            "count_ge30deg": 7
+          },
+          "poses": {
+            "rest": {
+              "source_actual_diagnostic_not_authored_clip": false,
+              "actual_source_motion": {
+                "RMS_mm": 0.0,
+                "mean_mm": 0.0,
+                "p95_mm": 0.0,
+                "max_mm": 0.0
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 4.780656847149574,
+                "mean_mm": 2.635969253340646,
+                "p95_mm": 13.618538306808517,
+                "max_mm": 15.36163407924029
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 5.189978104745094,
+                "mean_mm": 3.106678048580048,
+                "p95_mm": 13.799741163291419,
+                "max_mm": 15.36163407924029
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 1.6970044054381354e-05,
+                "mean_mm": 7.659903646066524e-06,
+                "p95_mm": 3.975582774309249e-05,
+                "max_mm": 3.975582774330922e-05
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 2.042108955447198,
+                  "mean_mm": 1.168864031629701,
+                  "p95_mm": 4.968819935492335,
+                  "max_mm": 8.313466962074859
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 2.1940941903909166,
+                  "mean_mm": 1.2499914963752574,
+                  "p95_mm": 5.417521521628783,
+                  "max_mm": 8.128565737399528
+                },
+                "bidirectional": {
+                  "RMS_mm": 2.1194643547633465,
+                  "mean_mm": 1.2094277640024793,
+                  "p95_mm": 5.231009259451596,
+                  "max_mm": 8.313466962074859
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 24,
+              "source_original_strict_contacts": {
+                "all": 532,
+                "own": 0,
+                "external": 532
+              },
+              "candidate_strict_contacts": {
+                "all": 729,
+                "own": 10,
+                "external": 719
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 361,
+                "own": 10,
+                "external": 351
+              },
+              "removed_source_strict_contacts": {
+                "all": 164,
+                "own": 0,
+                "external": 164
+              }
+            },
+            "H1": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 12.08993087487938,
+                "mean_mm": 7.361861618814954,
+                "p95_mm": 26.88714463704843,
+                "max_mm": 28.313466707459376
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 4.776955594132186,
+                "mean_mm": 2.6343310965923954,
+                "p95_mm": 13.569702295787469,
+                "max_mm": 15.361634079240273
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 5.185959949346256,
+                "mean_mm": 3.1047473638410383,
+                "p95_mm": 13.791601828121237,
+                "max_mm": 15.361634079240273
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.0011495841583623236,
+                "mean_mm": 0.00028938573653132266,
+                "p95_mm": 0.0008967223538101414,
+                "max_mm": 0.006459744788638789
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 2.042309991437629,
+                  "mean_mm": 1.169047342323569,
+                  "p95_mm": 4.968819935492338,
+                  "max_mm": 8.3134669620749
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 2.194117590247414,
+                  "mean_mm": 1.2499549909356051,
+                  "p95_mm": 5.422441454078726,
+                  "max_mm": 8.128786752432266
+                },
+                "bidirectional": {
+                  "RMS_mm": 2.1195733180240643,
+                  "mean_mm": 1.2095011666295872,
+                  "p95_mm": 5.231009259451556,
+                  "max_mm": 8.3134669620749
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 24,
+              "source_original_strict_contacts": {
+                "all": 487,
+                "own": 0,
+                "external": 487
+              },
+              "candidate_strict_contacts": {
+                "all": 797,
+                "own": 10,
+                "external": 787
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 468,
+                "own": 10,
+                "external": 458
+              },
+              "removed_source_strict_contacts": {
+                "all": 158,
+                "own": 0,
+                "external": 158
+              }
+            },
+            "H2": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 15.508382986591233,
+                "mean_mm": 9.423522651257978,
+                "p95_mm": 34.904640308126254,
+                "max_mm": 37.018634332612656
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 4.780073261070149,
+                "mean_mm": 2.6351811336957778,
+                "p95_mm": 13.616118717053729,
+                "max_mm": 15.361634079240293
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 5.189344551852409,
+                "mean_mm": 3.1057491932843093,
+                "p95_mm": 13.799337898332258,
+                "max_mm": 15.361634079240293
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.0010435039603921455,
+                "mean_mm": 0.00032346374188745486,
+                "p95_mm": 0.0017837496021252724,
+                "max_mm": 0.005215342930926689
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 2.0459017770718217,
+                  "mean_mm": 1.1705868100582382,
+                  "p95_mm": 4.9688199354923634,
+                  "max_mm": 8.31346696207478
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 2.1891798322894607,
+                  "mean_mm": 1.2472995979513324,
+                  "p95_mm": 5.411262325651268,
+                  "max_mm": 8.127678353375384
+                },
+                "bidirectional": {
+                  "RMS_mm": 2.118752276639314,
+                  "mean_mm": 1.2089432040047854,
+                  "p95_mm": 5.231009259451634,
+                  "max_mm": 8.31346696207478
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 24,
+              "source_original_strict_contacts": {
+                "all": 547,
+                "own": 0,
+                "external": 547
+              },
+              "candidate_strict_contacts": {
+                "all": 736,
+                "own": 10,
+                "external": 726
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 373,
+                "own": 10,
+                "external": 363
+              },
+              "removed_source_strict_contacts": {
+                "all": 184,
+                "own": 0,
+                "external": 184
+              }
+            },
+            "H3": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 10.53300144740967,
+                "mean_mm": 6.383412163177609,
+                "p95_mm": 24.081242709753663,
+                "max_mm": 26.172957886774892
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 4.775962420720979,
+                "mean_mm": 2.6336487107615354,
+                "p95_mm": 13.558473147062262,
+                "max_mm": 15.361634079240298
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 5.184881740132924,
+                "mean_mm": 3.103943123397523,
+                "p95_mm": 13.78973030333368,
+                "max_mm": 15.361634079240298
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.0013826581137526403,
+                "mean_mm": 0.0003890864451655165,
+                "p95_mm": 0.0014069193850559567,
+                "max_mm": 0.007544889465833661
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 2.039074197705791,
+                  "mean_mm": 1.1673099471502524,
+                  "p95_mm": 4.961302884680053,
+                  "max_mm": 8.313466962074838
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 2.1926810277666733,
+                  "mean_mm": 1.2496219359754603,
+                  "p95_mm": 5.418177676756885,
+                  "max_mm": 8.128169154019506
+                },
+                "bidirectional": {
+                  "RMS_mm": 2.1172710824641032,
+                  "mean_mm": 1.2084659415628562,
+                  "p95_mm": 5.2339259348455025,
+                  "max_mm": 8.313466962074838
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 24,
+              "source_original_strict_contacts": {
+                "all": 543,
+                "own": 0,
+                "external": 543
+              },
+              "candidate_strict_contacts": {
+                "all": 725,
+                "own": 10,
+                "external": 715
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 358,
+                "own": 10,
+                "external": 348
+              },
+              "removed_source_strict_contacts": {
+                "all": 176,
+                "own": 0,
+                "external": 176
+              }
+            }
+          },
+          "views": [
+            {
+              "pose": "rest",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 410,
+                "candidate_pixels": 565,
+                "intersection_pixels": 403,
+                "union_pixels": 572,
+                "iou": 0.7045454545454546
+              },
+              "full_overlap": {
+                "source_pixels": 266651,
+                "candidate_pixels": 266800,
+                "intersection_pixels": 266645,
+                "union_pixels": 266806,
+                "iou": 0.9993965652946335
+              },
+              "owner_contour": {
+                "mean_px": 0.666891416185659,
+                "p95_px": 3.0,
+                "sample_count": 662
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 444,
+                "candidate_pixels": 713,
+                "intersection_pixels": 328,
+                "union_pixels": 829,
+                "iou": 0.3956574185765983
+              },
+              "full_overlap": {
+                "source_pixels": 318782,
+                "candidate_pixels": 318832,
+                "intersection_pixels": 318680,
+                "union_pixels": 318934,
+                "iou": 0.9992035969824478
+              },
+              "owner_contour": {
+                "mean_px": 13.353649518794441,
+                "p95_px": 66.36784181017362,
+                "sample_count": 475
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 4288,
+                "candidate_pixels": 3491,
+                "intersection_pixels": 3169,
+                "union_pixels": 4610,
+                "iou": 0.6874186550976139
+              },
+              "full_overlap": {
+                "source_pixels": 340346,
+                "candidate_pixels": 340346,
+                "intersection_pixels": 340346,
+                "union_pixels": 340346,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 4.640027014423372,
+                "p95_px": 30.403940701468468,
+                "sample_count": 1345
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 5850,
+                "candidate_pixels": 5830,
+                "intersection_pixels": 5228,
+                "union_pixels": 6452,
+                "iou": 0.810291382517049
+              },
+              "full_overlap": {
+                "source_pixels": 262476,
+                "candidate_pixels": 262476,
+                "intersection_pixels": 262476,
+                "union_pixels": 262476,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 1.7869042512995477,
+                "p95_px": 7.0,
+                "sample_count": 1870
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 1951,
+                "candidate_pixels": 5933,
+                "intersection_pixels": 1945,
+                "union_pixels": 5939,
+                "iou": 0.32749621148341473
+              },
+              "full_overlap": {
+                "source_pixels": 299912,
+                "candidate_pixels": 300523,
+                "intersection_pixels": 299911,
+                "union_pixels": 300524,
+                "iou": 0.9979602294658663
+              },
+              "owner_contour": {
+                "mean_px": 3.3150416937144356,
+                "p95_px": 13.0,
+                "sample_count": 2571
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 3429,
+                "candidate_pixels": 3056,
+                "intersection_pixels": 2506,
+                "union_pixels": 3979,
+                "iou": 0.6298064840412164
+              },
+              "full_overlap": {
+                "source_pixels": 292411,
+                "candidate_pixels": 292436,
+                "intersection_pixels": 292156,
+                "union_pixels": 292691,
+                "iou": 0.9981721337519773
+              },
+              "owner_contour": {
+                "mean_px": 2.557847555166511,
+                "p95_px": 8.0,
+                "sample_count": 1080
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 296080,
+                "candidate_pixels": 296080,
+                "intersection_pixels": 296080,
+                "union_pixels": 296080,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 283918,
+                "candidate_pixels": 283918,
+                "intersection_pixels": 283918,
+                "union_pixels": 283918,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 424,
+                "candidate_pixels": 917,
+                "intersection_pixels": 408,
+                "union_pixels": 933,
+                "iou": 0.43729903536977494
+              },
+              "full_overlap": {
+                "source_pixels": 266752,
+                "candidate_pixels": 267199,
+                "intersection_pixels": 266737,
+                "union_pixels": 267214,
+                "iou": 0.9982149138892423
+              },
+              "owner_contour": {
+                "mean_px": 2.0083871259817134,
+                "p95_px": 10.108921464952054,
+                "sample_count": 590
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 221,
+                "candidate_pixels": 579,
+                "intersection_pixels": 205,
+                "union_pixels": 595,
+                "iou": 0.3445378151260504
+              },
+              "full_overlap": {
+                "source_pixels": 315021,
+                "candidate_pixels": 315047,
+                "intersection_pixels": 315021,
+                "union_pixels": 315047,
+                "iou": 0.9999174726310678
+              },
+              "owner_contour": {
+                "mean_px": 13.900909310445515,
+                "p95_px": 71.74330530299343,
+                "sample_count": 427
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 3907,
+                "candidate_pixels": 3150,
+                "intersection_pixels": 2828,
+                "union_pixels": 4229,
+                "iou": 0.6687160085126508
+              },
+              "full_overlap": {
+                "source_pixels": 334642,
+                "candidate_pixels": 334641,
+                "intersection_pixels": 334641,
+                "union_pixels": 334642,
+                "iou": 0.9999970117319404
+              },
+              "owner_contour": {
+                "mean_px": 4.803267121444722,
+                "p95_px": 30.4138126514911,
+                "sample_count": 1261
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 5827,
+                "candidate_pixels": 5777,
+                "intersection_pixels": 5148,
+                "union_pixels": 6456,
+                "iou": 0.7973977695167286
+              },
+              "full_overlap": {
+                "source_pixels": 257718,
+                "candidate_pixels": 257718,
+                "intersection_pixels": 257718,
+                "union_pixels": 257718,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 1.8081668403910258,
+                "p95_px": 7.0710678118654755,
+                "sample_count": 1903
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 1787,
+                "candidate_pixels": 5337,
+                "intersection_pixels": 1780,
+                "union_pixels": 5344,
+                "iou": 0.33308383233532934
+              },
+              "full_overlap": {
+                "source_pixels": 301480,
+                "candidate_pixels": 302142,
+                "intersection_pixels": 301477,
+                "union_pixels": 302145,
+                "iou": 0.9977891409753595
+              },
+              "owner_contour": {
+                "mean_px": 3.027210050273562,
+                "p95_px": 13.0,
+                "sample_count": 2485
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 1371,
+                "candidate_pixels": 1483,
+                "intersection_pixels": 1073,
+                "union_pixels": 1781,
+                "iou": 0.6024705221785513
+              },
+              "full_overlap": {
+                "source_pixels": 286962,
+                "candidate_pixels": 287085,
+                "intersection_pixels": 286962,
+                "union_pixels": 287085,
+                "iou": 0.9995715554626678
+              },
+              "owner_contour": {
+                "mean_px": 1.9771848445330842,
+                "p95_px": 8.0,
+                "sample_count": 772
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 287144,
+                "candidate_pixels": 287144,
+                "intersection_pixels": 287144,
+                "union_pixels": 287144,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 435,
+                "candidate_pixels": 291,
+                "intersection_pixels": 282,
+                "union_pixels": 444,
+                "iou": 0.6351351351351351
+              },
+              "full_overlap": {
+                "source_pixels": 281588,
+                "candidate_pixels": 281437,
+                "intersection_pixels": 281436,
+                "union_pixels": 281589,
+                "iou": 0.9994566549119461
+              },
+              "owner_contour": {
+                "mean_px": 1.0422927302843348,
+                "p95_px": 4.47213595499958,
+                "sample_count": 253
+              }
+            }
+          ],
+          "view_aggregate": {
+            "eligible_owner_view_states": 13,
+            "both_empty_owner_view_states": 3,
+            "owner_visible_pooled_iou": 0.6001233308825273,
+            "owner_visible_worst_eligible_iou": 0.32749621148341473,
+            "full_silhouette_pooled_iou": 0.9993585918759089,
+            "target_source_visible_pixels_total": 30344,
+            "target_candidate_visible_pixels_total": 37122,
+            "owner_contour_mean_of_view_means_px": 4.222136882533686,
+            "owner_contour_mean_of_view_p95_px": 20.967771207534135
+          },
+          "nonrest_native_pooled_vertex_RMS_mm": 4.777664079640021,
+          "novel_source_relative_strict_pair_occurrences": 1560,
+          "absolute_gates": {
+            "same_native_export_scope_topology_attrs": true,
+            "native_anchor_four_external_and_indexed_nonlocal_duplicate_exact": true,
+            "actual_all_pose_unlabelled_surface_RMS_le2mm": false,
+            "actual_owner_visible_pooled95_worst90": false,
+            "actual_no_novel_source_relative_strict_pairs": false,
+            "native_no_new_degenerate_and_sign_orientation": true
+          },
+          "absolute_pass": false
+        },
+        "B": {
+          "actual_held_subsequent_material_frame_error": {
+            "RMS_deg": 12.001399315874538,
+            "mean_deg": 11.141984809913671,
+            "median_deg": 12.892044542228785,
+            "p95_deg": 16.17609870140132,
+            "max_deg": 16.483324279332574,
+            "count": 28
+          },
+          "actual_relative_tangent_transport_frame_jumps": {
+            "max_deg": 8.537736462515939e-07,
+            "p90_deg": 0.0,
+            "count_ge30deg": 0
+          },
+          "poses": {
+            "rest": {
+              "source_actual_diagnostic_not_authored_clip": false,
+              "actual_source_motion": {
+                "RMS_mm": 0.0,
+                "mean_mm": 0.0,
+                "p95_mm": 0.0,
+                "max_mm": 0.0
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.3395541287049773,
+                "mean_mm": 1.0125878873761969,
+                "p95_mm": 2.2046425191555286,
+                "max_mm": 2.2765012845242443
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.454247150628464,
+                "mean_mm": 1.193407152979089,
+                "p95_mm": 2.223155720055083,
+                "max_mm": 2.2765012845242443
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 1.9623906494772568e-05,
+                "mean_mm": 1.0501696012181085e-05,
+                "p95_mm": 3.975582774352595e-05,
+                "max_mm": 3.977521588003671e-05
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.9392560776430576,
+                  "mean_mm": 0.6369902759498471,
+                  "p95_mm": 2.0582635608841873,
+                  "max_mm": 2.2138054910555223
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.9374883440485446,
+                  "mean_mm": 0.6229093461190407,
+                  "p95_mm": 2.0661671093965785,
+                  "max_mm": 2.1646516346612836
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.938372627109376,
+                  "mean_mm": 0.6299498110344439,
+                  "p95_mm": 2.063590925899059,
+                  "max_mm": 2.2138054910555223
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 532,
+                "own": 0,
+                "external": 532
+              },
+              "candidate_strict_contacts": {
+                "all": 496,
+                "own": 0,
+                "external": 496
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 168,
+                "own": 0,
+                "external": 168
+              },
+              "removed_source_strict_contacts": {
+                "all": 204,
+                "own": 0,
+                "external": 204
+              }
+            },
+            "H1": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 12.08993087487938,
+                "mean_mm": 7.361861618814954,
+                "p95_mm": 26.88714463704843,
+                "max_mm": 28.313466707459376
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.338679719170204,
+                "mean_mm": 1.0119924251841375,
+                "p95_mm": 2.2030634665506885,
+                "max_mm": 2.2765012845242354
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.4532978738899003,
+                "mean_mm": 1.1927053582527334,
+                "p95_mm": 2.222892544620964,
+                "max_mm": 2.2765012845242354
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.00029720196709788824,
+                "mean_mm": 0.00012929841483081544,
+                "p95_mm": 0.0007347182896257571,
+                "max_mm": 0.0012198916505237708
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.9380021084036442,
+                  "mean_mm": 0.6362902700140625,
+                  "p95_mm": 2.058263560884219,
+                  "max_mm": 2.213805491055511
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.9370480856183219,
+                  "mean_mm": 0.6227269914133461,
+                  "p95_mm": 2.066295673866255,
+                  "max_mm": 2.1646516346613036
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.9375252183623233,
+                  "mean_mm": 0.6295086307137043,
+                  "p95_mm": 2.0629596053869474,
+                  "max_mm": 2.213805491055511
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 487,
+                "own": 0,
+                "external": 487
+              },
+              "candidate_strict_contacts": {
+                "all": 475,
+                "own": 0,
+                "external": 475
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 169,
+                "own": 0,
+                "external": 169
+              },
+              "removed_source_strict_contacts": {
+                "all": 181,
+                "own": 0,
+                "external": 181
+              }
+            },
+            "H2": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 15.508382986591233,
+                "mean_mm": 9.423522651257978,
+                "p95_mm": 34.904640308126254,
+                "max_mm": 37.018634332612656
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.3382116289026864,
+                "mean_mm": 1.0116395804111866,
+                "p95_mm": 2.2030634665506628,
+                "max_mm": 2.27650128452425
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.4527897055948031,
+                "mean_mm": 1.1922895054846128,
+                "p95_mm": 2.2228925446209415,
+                "max_mm": 2.27650128452425
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.00019882284421683907,
+                "mean_mm": 0.00010553766309085225,
+                "p95_mm": 0.0003845780582732697,
+                "max_mm": 0.0007650815242669876
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.9386495686661388,
+                  "mean_mm": 0.636749544372513,
+                  "p95_mm": 2.0582635608841806,
+                  "max_mm": 2.2138054910555245
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.9355776880155676,
+                  "mean_mm": 0.6218573814973019,
+                  "p95_mm": 2.062959605386979,
+                  "max_mm": 2.1646516346612916
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.9371148870521915,
+                  "mean_mm": 0.6293034629349075,
+                  "p95_mm": 2.062638338969151,
+                  "max_mm": 2.2138054910555245
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 547,
+                "own": 0,
+                "external": 547
+              },
+              "candidate_strict_contacts": {
+                "all": 503,
+                "own": 0,
+                "external": 503
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 191,
+                "own": 0,
+                "external": 191
+              },
+              "removed_source_strict_contacts": {
+                "all": 235,
+                "own": 0,
+                "external": 235
+              }
+            },
+            "H3": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 10.53300144740967,
+                "mean_mm": 6.383412163177609,
+                "p95_mm": 24.081242709753663,
+                "max_mm": 26.172957886774892
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.3378171659021207,
+                "mean_mm": 1.0114006991762634,
+                "p95_mm": 2.203063466550644,
+                "max_mm": 2.276501284524219
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.4523614685550985,
+                "mean_mm": 1.1920079668863104,
+                "p95_mm": 2.22289254462094,
+                "max_mm": 2.276501284524219
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.0003553844146777244,
+                "mean_mm": 0.00017314376935226346,
+                "p95_mm": 0.0008299147175572021,
+                "max_mm": 0.0013465390327078305
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.9378605594191197,
+                  "mean_mm": 0.6351820626488222,
+                  "p95_mm": 2.058190025264758,
+                  "max_mm": 2.2138054910554943
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.936491255373042,
+                  "mean_mm": 0.621341187923179,
+                  "p95_mm": 2.069383070998599,
+                  "max_mm": 2.1646516346612876
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.9371761574816445,
+                  "mean_mm": 0.6282616252860006,
+                  "p95_mm": 2.062959605386985,
+                  "max_mm": 2.2138054910554943
+                },
+                "samples_each": 2910
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 543,
+                "own": 0,
+                "external": 543
+              },
+              "candidate_strict_contacts": {
+                "all": 493,
+                "own": 0,
+                "external": 493
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 172,
+                "own": 0,
+                "external": 172
+              },
+              "removed_source_strict_contacts": {
+                "all": 222,
+                "own": 0,
+                "external": 222
+              }
+            }
+          },
+          "views": [
+            {
+              "pose": "rest",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 410,
+                "candidate_pixels": 624,
+                "intersection_pixels": 409,
+                "union_pixels": 625,
+                "iou": 0.6544
+              },
+              "full_overlap": {
+                "source_pixels": 266651,
+                "candidate_pixels": 266860,
+                "intersection_pixels": 266651,
+                "union_pixels": 266860,
+                "iou": 0.9992168178070898
+              },
+              "owner_contour": {
+                "mean_px": 0.6241795970068641,
+                "p95_px": 3.1379360111431263,
+                "sample_count": 684
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 444,
+                "candidate_pixels": 284,
+                "intersection_pixels": 251,
+                "union_pixels": 477,
+                "iou": 0.5262054507337526
+              },
+              "full_overlap": {
+                "source_pixels": 318782,
+                "candidate_pixels": 318594,
+                "intersection_pixels": 318594,
+                "union_pixels": 318782,
+                "iou": 0.9994102552841754
+              },
+              "owner_contour": {
+                "mean_px": 2.072663991955009,
+                "p95_px": 10.079508302333824,
+                "sample_count": 317
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 4288,
+                "candidate_pixels": 3692,
+                "intersection_pixels": 3652,
+                "union_pixels": 4328,
+                "iou": 0.8438077634011091
+              },
+              "full_overlap": {
+                "source_pixels": 340346,
+                "candidate_pixels": 340346,
+                "intersection_pixels": 340346,
+                "union_pixels": 340346,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 6.34992781173274,
+                "p95_px": 32.14031735997639,
+                "sample_count": 1159
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 5850,
+                "candidate_pixels": 5961,
+                "intersection_pixels": 5754,
+                "union_pixels": 6057,
+                "iou": 0.9499752352649826
+              },
+              "full_overlap": {
+                "source_pixels": 262476,
+                "candidate_pixels": 262476,
+                "intersection_pixels": 262476,
+                "union_pixels": 262476,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.3015088734283837,
+                "p95_px": 2.0,
+                "sample_count": 1769
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 1951,
+                "candidate_pixels": 3658,
+                "intersection_pixels": 1933,
+                "union_pixels": 3676,
+                "iou": 0.5258433079434167
+              },
+              "full_overlap": {
+                "source_pixels": 299912,
+                "candidate_pixels": 300416,
+                "intersection_pixels": 299911,
+                "union_pixels": 300417,
+                "iou": 0.9983156745457148
+              },
+              "owner_contour": {
+                "mean_px": 1.506303922312385,
+                "p95_px": 5.0,
+                "sample_count": 2274
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 3429,
+                "candidate_pixels": 2083,
+                "intersection_pixels": 2083,
+                "union_pixels": 3429,
+                "iou": 0.6074657334499854
+              },
+              "full_overlap": {
+                "source_pixels": 292411,
+                "candidate_pixels": 292065,
+                "intersection_pixels": 292065,
+                "union_pixels": 292411,
+                "iou": 0.9988167339805958
+              },
+              "owner_contour": {
+                "mean_px": 2.5142901721578523,
+                "p95_px": 5.0,
+                "sample_count": 1011
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 296080,
+                "candidate_pixels": 296080,
+                "intersection_pixels": 296080,
+                "union_pixels": 296080,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 5,
+                "intersection_pixels": 0,
+                "union_pixels": 5,
+                "iou": 0.0
+              },
+              "full_overlap": {
+                "source_pixels": 283918,
+                "candidate_pixels": 283918,
+                "intersection_pixels": 283918,
+                "union_pixels": 283918,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 424,
+                "candidate_pixels": 841,
+                "intersection_pixels": 423,
+                "union_pixels": 842,
+                "iou": 0.502375296912114
+              },
+              "full_overlap": {
+                "source_pixels": 266752,
+                "candidate_pixels": 267139,
+                "intersection_pixels": 266752,
+                "union_pixels": 267139,
+                "iou": 0.9985513159815677
+              },
+              "owner_contour": {
+                "mean_px": 1.2808444059644692,
+                "p95_px": 4.123105625617661,
+                "sample_count": 602
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 221,
+                "candidate_pixels": 221,
+                "intersection_pixels": 188,
+                "union_pixels": 254,
+                "iou": 0.7401574803149606
+              },
+              "full_overlap": {
+                "source_pixels": 315021,
+                "candidate_pixels": 315021,
+                "intersection_pixels": 315021,
+                "union_pixels": 315021,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 7.990095516554571,
+                "p95_px": 64.48794556692113,
+                "sample_count": 272
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 3907,
+                "candidate_pixels": 3300,
+                "intersection_pixels": 3260,
+                "union_pixels": 3947,
+                "iou": 0.8259437547504433
+              },
+              "full_overlap": {
+                "source_pixels": 334642,
+                "candidate_pixels": 334641,
+                "intersection_pixels": 334641,
+                "union_pixels": 334642,
+                "iou": 0.9999970117319404
+              },
+              "owner_contour": {
+                "mean_px": 4.829837701151791,
+                "p95_px": 27.799044165929068,
+                "sample_count": 1109
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 5827,
+                "candidate_pixels": 6019,
+                "intersection_pixels": 5815,
+                "union_pixels": 6031,
+                "iou": 0.9641850439396452
+              },
+              "full_overlap": {
+                "source_pixels": 257718,
+                "candidate_pixels": 257718,
+                "intersection_pixels": 257718,
+                "union_pixels": 257718,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.2266469641115705,
+                "p95_px": 1.4142135623730951,
+                "sample_count": 1820
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 1787,
+                "candidate_pixels": 3253,
+                "intersection_pixels": 1762,
+                "union_pixels": 3278,
+                "iou": 0.537522879804759
+              },
+              "full_overlap": {
+                "source_pixels": 301480,
+                "candidate_pixels": 301756,
+                "intersection_pixels": 301473,
+                "union_pixels": 301763,
+                "iou": 0.9990389809221144
+              },
+              "owner_contour": {
+                "mean_px": 1.2868400778400282,
+                "p95_px": 4.47213595499958,
+                "sample_count": 2198
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 1371,
+                "candidate_pixels": 781,
+                "intersection_pixels": 781,
+                "union_pixels": 1371,
+                "iou": 0.5696571845368344
+              },
+              "full_overlap": {
+                "source_pixels": 286962,
+                "candidate_pixels": 286931,
+                "intersection_pixels": 286931,
+                "union_pixels": 286962,
+                "iou": 0.999891971759327
+              },
+              "owner_contour": {
+                "mean_px": 1.5995307103312693,
+                "p95_px": 4.242640687119285,
+                "sample_count": 711
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 287144,
+                "candidate_pixels": 287144,
+                "intersection_pixels": 287144,
+                "union_pixels": 287144,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 435,
+                "candidate_pixels": 553,
+                "intersection_pixels": 435,
+                "union_pixels": 553,
+                "iou": 0.786618444846293
+              },
+              "full_overlap": {
+                "source_pixels": 281588,
+                "candidate_pixels": 281635,
+                "intersection_pixels": 281588,
+                "union_pixels": 281635,
+                "iou": 0.9998331173327178
+              },
+              "owner_contour": {
+                "mean_px": 0.7500807620906556,
+                "p95_px": 2.8284271247461903,
+                "sample_count": 271
+              }
+            }
+          ],
+          "view_aggregate": {
+            "eligible_owner_view_states": 14,
+            "both_empty_owner_view_states": 2,
+            "owner_visible_pooled_iou": 0.7669543773119606,
+            "owner_visible_worst_eligible_iou": 0.0,
+            "full_silhouette_pooled_iou": 0.9995727965356676,
+            "target_source_visible_pixels_total": 30344,
+            "target_candidate_visible_pixels_total": 31275,
+            "owner_contour_mean_of_view_means_px": 2.4102115774336608,
+            "owner_contour_mean_of_view_p95_px": 12.825021104704565
+          },
+          "nonrest_native_pooled_vertex_RMS_mm": 1.3382362177670504,
+          "novel_source_relative_strict_pair_occurrences": 700,
+          "absolute_gates": {
+            "same_native_export_scope_topology_attrs": true,
+            "native_anchor_four_external_and_indexed_nonlocal_duplicate_exact": true,
+            "actual_all_pose_unlabelled_surface_RMS_le2mm": true,
+            "actual_owner_visible_pooled95_worst90": false,
+            "actual_no_novel_source_relative_strict_pairs": false,
+            "native_no_new_degenerate_and_sign_orientation": true
+          },
+          "absolute_pass": false
+        }
+      },
+      "private_stable_contact_identities_sha256": "952809d36c44e786b9612aee512c7494caedbab7c9953f1fa8d2d706fb1f4586",
+      "actual_evaluation_wall_s": 37.23778750596102
+    },
+    "Miry-imagine-anime": {
+      "source_sha256": "efdfc7e11e26dbfb5ca21c6d2ffef9037a120b0f463b21b3f9cd7b7411579b23",
+      "source_native_scope": {
+        "selected_hair_T": 20688,
+        "selected_hair_physical_owners": 70,
+        "topology": {
+          "closed": true,
+          "oriented": true,
+          "Euler": 2,
+          "minimum_cross_area_m2": 4.828883301812553e-11,
+          "degenerate_T_le1e16m2": 0
+        },
+        "original_raw_target_slots": 266,
+        "original_target_T": 308,
+        "native_chart_rows": 52,
+        "native_rails": 3,
+        "original_arc_length_mm": 489.0884847629677,
+        "centerline_total_turn_deg": 271.32283789060796,
+        "top20pct_turn_fraction": 0.48495372983524426,
+        "peak_turn_deg": 24.648095692023784,
+        "max_halfsection_mm": 24.071979868625355,
+        "rest_duplicate_max_m": 0.0,
+        "target_duplicate_normalized_W_max": 0.0,
+        "target_active_joint_count": 5,
+        "position_accessor": 140,
+        "position_accessor_stride_bytes": 12,
+        "source_full_T": 41577,
+        "source_original_clips": 0
+      },
+      "source_actual_material_frame_transport_jumps": {
+        "max_deg": 8.608351855156505,
+        "p90_deg": 1.6467302714515577,
+        "count_ge30deg": 0
+      },
+      "candidate_comparison": {
+        "A": {
+          "actual_held_subsequent_material_frame_error": {
+            "RMS_deg": 82.5885047481635,
+            "mean_deg": 57.32428308759243,
+            "median_deg": 27.673349234117353,
+            "p95_deg": 153.62313132631093,
+            "max_deg": 168.7211009671623,
+            "count": 47
+          },
+          "actual_relative_tangent_transport_frame_jumps": {
+            "max_deg": 81.73706860262988,
+            "p90_deg": 61.50802502159659,
+            "count_ge30deg": 8
+          },
+          "poses": {
+            "rest": {
+              "source_actual_diagnostic_not_authored_clip": false,
+              "actual_source_motion": {
+                "RMS_mm": 0.0,
+                "mean_mm": 0.0,
+                "p95_mm": 0.0,
+                "max_mm": 0.0
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 18.360560731917264,
+                "mean_mm": 10.861578383795292,
+                "p95_mm": 42.969186086839876,
+                "max_mm": 46.9879603953267
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 19.312508293905516,
+                "mean_mm": 12.017065445901176,
+                "p95_mm": 44.19902510826198,
+                "max_mm": 46.9879603953267
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 1.7537220457518162e-05,
+                "mean_mm": 8.760928840125506e-06,
+                "p95_mm": 3.978198918164186e-05,
+                "max_mm": 3.9815174775078644e-05
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 4.501037193653428,
+                  "mean_mm": 2.681436475224721,
+                  "p95_mm": 10.395976888991603,
+                  "max_mm": 18.820952560382512
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 5.580381760127851,
+                  "mean_mm": 3.3192291556972613,
+                  "p95_mm": 13.975702097314919,
+                  "max_mm": 21.615351031590173
+                },
+                "bidirectional": {
+                  "RMS_mm": 5.069516565088783,
+                  "mean_mm": 3.0003328154609914,
+                  "p95_mm": 12.389988432642271,
+                  "max_mm": 21.615351031590173
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 78,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 961,
+                "own": 4,
+                "external": 957
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 650,
+                "own": 4,
+                "external": 646
+              },
+              "removed_source_strict_contacts": {
+                "all": 187,
+                "own": 0,
+                "external": 187
+              }
+            },
+            "H1": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 23.56387444680963,
+                "mean_mm": 15.78259694152131,
+                "p95_mm": 48.19962931177197,
+                "max_mm": 50.30352345916792
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 18.357925081320186,
+                "mean_mm": 10.858605442619329,
+                "p95_mm": 42.96918608683988,
+                "max_mm": 46.9879603953267
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 19.309735991645297,
+                "mean_mm": 12.013776234387343,
+                "p95_mm": 44.19902510826198,
+                "max_mm": 46.9879603953267
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.008445666861816801,
+                "mean_mm": 0.0029514697368911904,
+                "p95_mm": 0.020826922257679313,
+                "max_mm": 0.03580303055001923
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 4.498281421137815,
+                  "mean_mm": 2.6799440674794623,
+                  "p95_mm": 10.384372502886949,
+                  "max_mm": 18.735228090663266
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 5.568309095772192,
+                  "mean_mm": 3.313600539378209,
+                  "p95_mm": 13.919544953481351,
+                  "max_mm": 21.615351031590187
+                },
+                "bidirectional": {
+                  "RMS_mm": 5.061650023945401,
+                  "mean_mm": 2.9967723034288354,
+                  "p95_mm": 12.263481260656357,
+                  "max_mm": 21.615351031590187
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 78,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 962,
+                "own": 5,
+                "external": 957
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 651,
+                "own": 5,
+                "external": 646
+              },
+              "removed_source_strict_contacts": {
+                "all": 187,
+                "own": 0,
+                "external": 187
+              }
+            },
+            "H2": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 29.970551688126015,
+                "mean_mm": 20.226930656605326,
+                "p95_mm": 61.33326402252381,
+                "max_mm": 63.67415580435766
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 18.354025775686566,
+                "mean_mm": 10.856608169785236,
+                "p95_mm": 42.96918608683983,
+                "max_mm": 46.98796039532669
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 19.30563451710488,
+                "mean_mm": 12.011566485719836,
+                "p95_mm": 44.199025108262035,
+                "max_mm": 46.98796039532669
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.02000983387603836,
+                "mean_mm": 0.00493097640585571,
+                "p95_mm": 0.02044788696765681,
+                "max_mm": 0.11626037034073688
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 4.500194354811787,
+                  "mean_mm": 2.680261503522664,
+                  "p95_mm": 10.38437250288694,
+                  "max_mm": 19.476953663603453
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 5.5786895681829325,
+                  "mean_mm": 3.3183625561311927,
+                  "p95_mm": 13.968281009081355,
+                  "max_mm": 21.615351031590247
+                },
+                "bidirectional": {
+                  "RMS_mm": 5.068211051704188,
+                  "mean_mm": 2.9993120298269282,
+                  "p95_mm": 12.263318320413564,
+                  "max_mm": 21.615351031590247
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 78,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 983,
+                "own": 4,
+                "external": 979
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 671,
+                "own": 4,
+                "external": 667
+              },
+              "removed_source_strict_contacts": {
+                "all": 186,
+                "own": 0,
+                "external": 186
+              }
+            },
+            "H3": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 16.712083566784152,
+                "mean_mm": 11.286298905113824,
+                "p95_mm": 34.50072718483656,
+                "max_mm": 37.60258181773351
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 18.355129533579525,
+                "mean_mm": 10.856248293716744,
+                "p95_mm": 42.96918608683988,
+                "max_mm": 46.98796039532671
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 19.306795501988372,
+                "mean_mm": 12.011168324963206,
+                "p95_mm": 44.199025108262,
+                "max_mm": 46.98796039532671
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.01529369735762461,
+                "mean_mm": 0.004660082114763834,
+                "p95_mm": 0.025171755610370057,
+                "max_mm": 0.08131716615967122
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 4.50302006356834,
+                  "mean_mm": 2.6821649751035617,
+                  "p95_mm": 10.39597688899166,
+                  "max_mm": 18.775083520531275
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 5.578119682992363,
+                  "mean_mm": 3.317700280605165,
+                  "p95_mm": 13.892041358018712,
+                  "max_mm": 21.615351031590166
+                },
+                "bidirectional": {
+                  "RMS_mm": 5.069152241286794,
+                  "mean_mm": 2.9999326278543634,
+                  "p95_mm": 12.349386644709426,
+                  "max_mm": 21.615351031590166
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 78,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 962,
+                "own": 5,
+                "external": 957
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 650,
+                "own": 5,
+                "external": 645
+              },
+              "removed_source_strict_contacts": {
+                "all": 186,
+                "own": 0,
+                "external": 186
+              }
+            }
+          },
+          "views": [
+            {
+              "pose": "rest",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 3000,
+                "candidate_pixels": 3166,
+                "intersection_pixels": 1546,
+                "union_pixels": 4620,
+                "iou": 0.3346320346320346
+              },
+              "full_overlap": {
+                "source_pixels": 271002,
+                "candidate_pixels": 271002,
+                "intersection_pixels": 271002,
+                "union_pixels": 271002,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 67.13435363946135,
+                "p95_px": 263.1930724945766,
+                "sample_count": 1118
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 1970,
+                "candidate_pixels": 2776,
+                "intersection_pixels": 1439,
+                "union_pixels": 3307,
+                "iou": 0.4351375869368007
+              },
+              "full_overlap": {
+                "source_pixels": 260927,
+                "candidate_pixels": 260930,
+                "intersection_pixels": 260927,
+                "union_pixels": 260930,
+                "iou": 0.9999885026635497
+              },
+              "owner_contour": {
+                "mean_px": 30.223606230993067,
+                "p95_px": 171.930853100833,
+                "sample_count": 1223
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 92,
+                "candidate_pixels": 965,
+                "intersection_pixels": 92,
+                "union_pixels": 965,
+                "iou": 0.09533678756476684
+              },
+              "full_overlap": {
+                "source_pixels": 272276,
+                "candidate_pixels": 272871,
+                "intersection_pixels": 272276,
+                "union_pixels": 272871,
+                "iou": 0.9978194824660737
+              },
+              "owner_contour": {
+                "mean_px": 122.76812535609292,
+                "p95_px": 284.3593606784369,
+                "sample_count": 420
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 267124,
+                "candidate_pixels": 267124,
+                "intersection_pixels": 267124,
+                "union_pixels": 267124,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 268138,
+                "candidate_pixels": 268138,
+                "intersection_pixels": 268138,
+                "union_pixels": 268138,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 660,
+                "candidate_pixels": 468,
+                "intersection_pixels": 410,
+                "union_pixels": 718,
+                "iou": 0.5710306406685237
+              },
+              "full_overlap": {
+                "source_pixels": 252901,
+                "candidate_pixels": 252667,
+                "intersection_pixels": 252663,
+                "union_pixels": 252905,
+                "iou": 0.9990431189577114
+              },
+              "owner_contour": {
+                "mean_px": 1.7406456806678188,
+                "p95_px": 7.235255119351365,
+                "sample_count": 394
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 1614,
+                "candidate_pixels": 4066,
+                "intersection_pixels": 1562,
+                "union_pixels": 4118,
+                "iou": 0.3793103448275862
+              },
+              "full_overlap": {
+                "source_pixels": 247464,
+                "candidate_pixels": 248594,
+                "intersection_pixels": 247464,
+                "union_pixels": 248594,
+                "iou": 0.995454435746639
+              },
+              "owner_contour": {
+                "mean_px": 12.449831673564185,
+                "p95_px": 72.37609620217472,
+                "sample_count": 1364
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 2591,
+                "candidate_pixels": 3988,
+                "intersection_pixels": 2357,
+                "union_pixels": 4222,
+                "iou": 0.5582662245381336
+              },
+              "full_overlap": {
+                "source_pixels": 269728,
+                "candidate_pixels": 269728,
+                "intersection_pixels": 269728,
+                "union_pixels": 269728,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 34.90366919333654,
+                "p95_px": 163.83821165103365,
+                "sample_count": 1346
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 3382,
+                "candidate_pixels": 3233,
+                "intersection_pixels": 1660,
+                "union_pixels": 4955,
+                "iou": 0.3350151362260343
+              },
+              "full_overlap": {
+                "source_pixels": 272547,
+                "candidate_pixels": 272547,
+                "intersection_pixels": 272547,
+                "union_pixels": 272547,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 58.957016159916414,
+                "p95_px": 247.93785335445196,
+                "sample_count": 1190
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 1704,
+                "candidate_pixels": 2594,
+                "intersection_pixels": 1270,
+                "union_pixels": 3028,
+                "iou": 0.4194187582562748
+              },
+              "full_overlap": {
+                "source_pixels": 258679,
+                "candidate_pixels": 258675,
+                "intersection_pixels": 258672,
+                "union_pixels": 258682,
+                "iou": 0.9999613424977385
+              },
+              "owner_contour": {
+                "mean_px": 39.47882301812014,
+                "p95_px": 198.65652270256194,
+                "sample_count": 1068
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 556,
+                "candidate_pixels": 2787,
+                "intersection_pixels": 539,
+                "union_pixels": 2804,
+                "iou": 0.19222539229671898
+              },
+              "full_overlap": {
+                "source_pixels": 281365,
+                "candidate_pixels": 282642,
+                "intersection_pixels": 281348,
+                "union_pixels": 282659,
+                "iou": 0.9953619025044311
+              },
+              "owner_contour": {
+                "mean_px": 70.17251746729401,
+                "p95_px": 277.8566049581374,
+                "sample_count": 772
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 219,
+                "candidate_pixels": 231,
+                "intersection_pixels": 219,
+                "union_pixels": 231,
+                "iou": 0.948051948051948
+              },
+              "full_overlap": {
+                "source_pixels": 266705,
+                "candidate_pixels": 266717,
+                "intersection_pixels": 266705,
+                "union_pixels": 266717,
+                "iou": 0.9999550084921471
+              },
+              "owner_contour": {
+                "mean_px": 0.21018164530967337,
+                "p95_px": 1.0,
+                "sample_count": 157
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 271873,
+                "candidate_pixels": 271873,
+                "intersection_pixels": 271873,
+                "union_pixels": 271873,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 882,
+                "candidate_pixels": 382,
+                "intersection_pixels": 333,
+                "union_pixels": 931,
+                "iou": 0.3576799140708915
+              },
+              "full_overlap": {
+                "source_pixels": 252311,
+                "candidate_pixels": 251929,
+                "intersection_pixels": 251928,
+                "union_pixels": 252312,
+                "iou": 0.9984780747645772
+              },
+              "owner_contour": {
+                "mean_px": 5.0127279568604415,
+                "p95_px": 13.375298774518916,
+                "sample_count": 432
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 2232,
+                "candidate_pixels": 5338,
+                "intersection_pixels": 2141,
+                "union_pixels": 5429,
+                "iou": 0.39436360287345734
+              },
+              "full_overlap": {
+                "source_pixels": 251896,
+                "candidate_pixels": 253402,
+                "intersection_pixels": 251896,
+                "union_pixels": 253402,
+                "iou": 0.9940568740578212
+              },
+              "owner_contour": {
+                "mean_px": 11.848646622045361,
+                "p95_px": 67.49993714558302,
+                "sample_count": 1472
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 2607,
+                "candidate_pixels": 3960,
+                "intersection_pixels": 2333,
+                "union_pixels": 4234,
+                "iou": 0.5510155880963628
+              },
+              "full_overlap": {
+                "source_pixels": 266568,
+                "candidate_pixels": 266576,
+                "intersection_pixels": 266568,
+                "union_pixels": 266576,
+                "iou": 0.9999699897965308
+              },
+              "owner_contour": {
+                "mean_px": 30.928741265380573,
+                "p95_px": 147.2874650250113,
+                "sample_count": 1324
+              }
+            }
+          ],
+          "view_aggregate": {
+            "eligible_owner_view_states": 13,
+            "both_empty_owner_view_states": 3,
+            "owner_visible_pooled_iou": 0.4019260906930893,
+            "owner_visible_worst_eligible_iou": 0.09533678756476684,
+            "full_silhouette_pooled_iou": 0.9987722081368063,
+            "target_source_visible_pixels_total": 21509,
+            "target_candidate_visible_pixels_total": 33954,
+            "owner_contour_mean_of_view_means_px": 37.37145276223404,
+            "owner_contour_mean_of_view_p95_px": 147.42665624666697
+          },
+          "nonrest_native_pooled_vertex_RMS_mm": 18.35569353688763,
+          "novel_source_relative_strict_pair_occurrences": 2622,
+          "absolute_gates": {
+            "same_native_export_scope_topology_attrs": true,
+            "native_anchor_four_external_and_indexed_nonlocal_duplicate_exact": true,
+            "actual_all_pose_unlabelled_surface_RMS_le2mm": false,
+            "actual_owner_visible_pooled95_worst90": false,
+            "actual_no_novel_source_relative_strict_pairs": false,
+            "native_no_new_degenerate_and_sign_orientation": true
+          },
+          "absolute_pass": false
+        },
+        "B": {
+          "actual_held_subsequent_material_frame_error": {
+            "RMS_deg": 5.17474066570663,
+            "mean_deg": 4.042987006388708,
+            "median_deg": 3.1249998929998415,
+            "p95_deg": 5.904486780510992,
+            "max_deg": 21.484617142409938,
+            "count": 47
+          },
+          "actual_relative_tangent_transport_frame_jumps": {
+            "max_deg": 8.537736462515939e-07,
+            "p90_deg": 0.0,
+            "count_ge30deg": 0
+          },
+          "poses": {
+            "rest": {
+              "source_actual_diagnostic_not_authored_clip": false,
+              "actual_source_motion": {
+                "RMS_mm": 0.0,
+                "mean_mm": 0.0,
+                "p95_mm": 0.0,
+                "max_mm": 0.0
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.0567525729877252,
+                "mean_mm": 0.8161975737058208,
+                "p95_mm": 2.067787353182676,
+                "max_mm": 2.405069352141831
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.1115424593190144,
+                "mean_mm": 0.9030271028234614,
+                "p95_mm": 2.118332315113425,
+                "max_mm": 2.405069352141831
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 1.835933688789034e-05,
+                "mean_mm": 9.201888049772276e-06,
+                "p95_mm": 3.978253378512663e-05,
+                "max_mm": 4.005048039775675e-05
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.7763794558744298,
+                  "mean_mm": 0.558652283620829,
+                  "p95_mm": 1.5492874414151092,
+                  "max_mm": 2.309250266858754
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.7776553820300224,
+                  "mean_mm": 0.559679760445767,
+                  "p95_mm": 1.554365940097602,
+                  "max_mm": 2.3083987681851754
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.7770176808490704,
+                  "mean_mm": 0.5591660220332979,
+                  "p95_mm": 1.550815730607413,
+                  "max_mm": 2.309250266858754
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 486,
+                "own": 2,
+                "external": 484
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 60,
+                "own": 2,
+                "external": 58
+              },
+              "removed_source_strict_contacts": {
+                "all": 72,
+                "own": 0,
+                "external": 72
+              }
+            },
+            "H1": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 23.56387444680963,
+                "mean_mm": 15.78259694152131,
+                "p95_mm": 48.19962931177197,
+                "max_mm": 50.30352345916792
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.0555368465191586,
+                "mean_mm": 0.8155417961642855,
+                "p95_mm": 2.061225723218512,
+                "max_mm": 2.4050693521418025
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.1102637005790104,
+                "mean_mm": 0.9023015617136775,
+                "p95_mm": 2.109400135959657,
+                "max_mm": 2.4050693521418025
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.0015302523174967528,
+                "mean_mm": 0.000528481910121236,
+                "p95_mm": 0.004879997193215229,
+                "max_mm": 0.00568127986958804
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.7752323632368119,
+                  "mean_mm": 0.5580228739110983,
+                  "p95_mm": 1.5492874414151092,
+                  "max_mm": 2.309250266858733
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.7768747571539444,
+                  "mean_mm": 0.5592492654096182,
+                  "p95_mm": 1.5527918363788464,
+                  "max_mm": 2.30839876818518
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.7760539946784413,
+                  "mean_mm": 0.5586360696603583,
+                  "p95_mm": 1.5507328830432692,
+                  "max_mm": 2.309250266858733
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 486,
+                "own": 2,
+                "external": 484
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 60,
+                "own": 2,
+                "external": 58
+              },
+              "removed_source_strict_contacts": {
+                "all": 72,
+                "own": 0,
+                "external": 72
+              }
+            },
+            "H2": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 29.970551688126015,
+                "mean_mm": 20.226930656605326,
+                "p95_mm": 61.33326402252381,
+                "max_mm": 63.67415580435766
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.05649996904387,
+                "mean_mm": 0.815979624942815,
+                "p95_mm": 2.0668112540175003,
+                "max_mm": 2.4050693521418265
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.1112767585143382,
+                "mean_mm": 0.9027859680218377,
+                "p95_mm": 2.1159422686995324,
+                "max_mm": 2.4050693521418265
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.000945385927787323,
+                "mean_mm": 0.00033158557698901046,
+                "p95_mm": 0.0028497865031304435,
+                "max_mm": 0.003980078532824063
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.7762723040738466,
+                  "mean_mm": 0.5585469857775652,
+                  "p95_mm": 1.5492874414151092,
+                  "max_mm": 2.3092502668587542
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.7773271365863219,
+                  "mean_mm": 0.5595087130849374,
+                  "p95_mm": 1.5530425966570063,
+                  "max_mm": 2.3083987681852314
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.7767998993774423,
+                  "mean_mm": 0.5590278494312514,
+                  "p95_mm": 1.5507460809526459,
+                  "max_mm": 2.3092502668587542
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 486,
+                "own": 2,
+                "external": 484
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 61,
+                "own": 2,
+                "external": 59
+              },
+              "removed_source_strict_contacts": {
+                "all": 73,
+                "own": 0,
+                "external": 73
+              }
+            },
+            "H3": {
+              "source_actual_diagnostic_not_authored_clip": true,
+              "actual_source_motion": {
+                "RMS_mm": 16.712083566784152,
+                "mean_mm": 11.286298905113824,
+                "p95_mm": 34.50072718483656,
+                "max_mm": 37.60258181773351
+              },
+              "source_all_native_target_vertex_error": {
+                "RMS_mm": 1.0552265895278228,
+                "mean_mm": 0.8153375825621899,
+                "p95_mm": 2.0594775867832835,
+                "max_mm": 2.4050693521418203
+              },
+              "actual_held_interior_labelled_vertex_error": {
+                "RMS_mm": 1.1099373575655314,
+                "mean_mm": 0.9020756232602952,
+                "p95_mm": 2.107610494082569,
+                "max_mm": 2.4050693521418203
+              },
+              "source_centerline_native_error": {
+                "RMS_mm": 0.0017465290094987197,
+                "mean_mm": 0.0006077289345319591,
+                "p95_mm": 0.005554969152532986,
+                "max_mm": 0.006527264911185167
+              },
+              "true_unlabelled_sampled_surface_error": {
+                "source_to_reconstruction": {
+                  "RMS_mm": 0.7748871183435568,
+                  "mean_mm": 0.5576236183626705,
+                  "p95_mm": 1.5492874414151092,
+                  "max_mm": 2.3092502668587525
+                },
+                "reconstruction_to_source": {
+                  "RMS_mm": 0.7760622609857815,
+                  "mean_mm": 0.5585375116471618,
+                  "p95_mm": 1.549802549447996,
+                  "max_mm": 2.3083987681852274
+                },
+                "bidirectional": {
+                  "RMS_mm": 0.7754749122638156,
+                  "mean_mm": 0.5580805650049161,
+                  "p95_mm": 1.5497585269489058,
+                  "max_mm": 2.3092502668587525
+                },
+                "samples_each": 4620
+              },
+              "exact_initial_anchor_max_error_mm": 0.0,
+              "four_external_plus_anchor_max_error_mm": 0.0,
+              "native_nonlocal_actual_indexed_pose_max_error_m": 0.0,
+              "native_raw_duplicate_pose_error_m": 0.0,
+              "new_degenerate_faces": 0,
+              "native_signed_volume_sign_same": true,
+              "source_relative_face_normal_nonpositive_dot_count": 0,
+              "source_original_strict_contacts": {
+                "all": 498,
+                "own": 0,
+                "external": 498
+              },
+              "candidate_strict_contacts": {
+                "all": 486,
+                "own": 2,
+                "external": 484
+              },
+              "novel_source_relative_strict_contacts": {
+                "all": 60,
+                "own": 2,
+                "external": 58
+              },
+              "removed_source_strict_contacts": {
+                "all": 72,
+                "own": 0,
+                "external": 72
+              }
+            }
+          },
+          "views": [
+            {
+              "pose": "rest",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 3000,
+                "candidate_pixels": 3003,
+                "intersection_pixels": 2990,
+                "union_pixels": 3013,
+                "iou": 0.9923664122137404
+              },
+              "full_overlap": {
+                "source_pixels": 271002,
+                "candidate_pixels": 271002,
+                "intersection_pixels": 271002,
+                "union_pixels": 271002,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.057034220532319393,
+                "p95_px": 1.0,
+                "sample_count": 789
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 1970,
+                "candidate_pixels": 2141,
+                "intersection_pixels": 1967,
+                "union_pixels": 2144,
+                "iou": 0.9174440298507462
+              },
+              "full_overlap": {
+                "source_pixels": 260927,
+                "candidate_pixels": 260930,
+                "intersection_pixels": 260927,
+                "union_pixels": 260930,
+                "iou": 0.9999885026635497
+              },
+              "owner_contour": {
+                "mean_px": 0.29184357670803746,
+                "p95_px": 2.0,
+                "sample_count": 1053
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 92,
+                "candidate_pixels": 95,
+                "intersection_pixels": 91,
+                "union_pixels": 96,
+                "iou": 0.9479166666666666
+              },
+              "full_overlap": {
+                "source_pixels": 272276,
+                "candidate_pixels": 272276,
+                "intersection_pixels": 272276,
+                "union_pixels": 272276,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.049261344739799144,
+                "p95_px": 0.0,
+                "sample_count": 135
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 267124,
+                "candidate_pixels": 267124,
+                "intersection_pixels": 267124,
+                "union_pixels": 267124,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 268138,
+                "candidate_pixels": 268138,
+                "intersection_pixels": 268138,
+                "union_pixels": 268138,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 660,
+                "candidate_pixels": 733,
+                "intersection_pixels": 653,
+                "union_pixels": 740,
+                "iou": 0.8824324324324324
+              },
+              "full_overlap": {
+                "source_pixels": 252901,
+                "candidate_pixels": 252961,
+                "intersection_pixels": 252901,
+                "union_pixels": 252961,
+                "iou": 0.999762809286807
+              },
+              "owner_contour": {
+                "mean_px": 0.4200383504833402,
+                "p95_px": 2.0,
+                "sample_count": 409
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 1614,
+                "candidate_pixels": 1675,
+                "intersection_pixels": 1607,
+                "union_pixels": 1682,
+                "iou": 0.955410225921522
+              },
+              "full_overlap": {
+                "source_pixels": 247464,
+                "candidate_pixels": 247475,
+                "intersection_pixels": 247461,
+                "union_pixels": 247478,
+                "iou": 0.9999313070252709
+              },
+              "owner_contour": {
+                "mean_px": 0.1520240293885298,
+                "p95_px": 1.0,
+                "sample_count": 903
+              }
+            },
+            {
+              "pose": "rest",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 2591,
+                "candidate_pixels": 2567,
+                "intersection_pixels": 2492,
+                "union_pixels": 2666,
+                "iou": 0.9347336834208552
+              },
+              "full_overlap": {
+                "source_pixels": 269728,
+                "candidate_pixels": 269728,
+                "intersection_pixels": 269728,
+                "union_pixels": 269728,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.35229906203321126,
+                "p95_px": 1.0,
+                "sample_count": 918
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 26,
+              "pitch_deg": 8,
+              "owner_overlap": {
+                "source_pixels": 3382,
+                "candidate_pixels": 3407,
+                "intersection_pixels": 3380,
+                "union_pixels": 3409,
+                "iou": 0.9914931064828395
+              },
+              "full_overlap": {
+                "source_pixels": 272547,
+                "candidate_pixels": 272547,
+                "intersection_pixels": 272547,
+                "union_pixels": 272547,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.06836616454229433,
+                "p95_px": 1.0,
+                "sample_count": 863
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 71,
+              "pitch_deg": -14,
+              "owner_overlap": {
+                "source_pixels": 1704,
+                "candidate_pixels": 1857,
+                "intersection_pixels": 1667,
+                "union_pixels": 1894,
+                "iou": 0.8801478352692714
+              },
+              "full_overlap": {
+                "source_pixels": 258679,
+                "candidate_pixels": 258688,
+                "intersection_pixels": 258679,
+                "union_pixels": 258688,
+                "iou": 0.9999652090549233
+              },
+              "owner_contour": {
+                "mean_px": 0.44558027563934793,
+                "p95_px": 2.23606797749979,
+                "sample_count": 859
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 116,
+              "pitch_deg": 18,
+              "owner_overlap": {
+                "source_pixels": 556,
+                "candidate_pixels": 583,
+                "intersection_pixels": 504,
+                "union_pixels": 635,
+                "iou": 0.7937007874015748
+              },
+              "full_overlap": {
+                "source_pixels": 281365,
+                "candidate_pixels": 281349,
+                "intersection_pixels": 281322,
+                "union_pixels": 281392,
+                "iou": 0.9997512367089327
+              },
+              "owner_contour": {
+                "mean_px": 0.5934458612135223,
+                "p95_px": 2.0,
+                "sample_count": 410
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 161,
+              "pitch_deg": -12,
+              "owner_overlap": {
+                "source_pixels": 219,
+                "candidate_pixels": 185,
+                "intersection_pixels": 185,
+                "union_pixels": 219,
+                "iou": 0.8447488584474886
+              },
+              "full_overlap": {
+                "source_pixels": 266705,
+                "candidate_pixels": 266671,
+                "intersection_pixels": 266671,
+                "union_pixels": 266705,
+                "iou": 0.9998725183254907
+              },
+              "owner_contour": {
+                "mean_px": 0.33459033723754017,
+                "p95_px": 1.4142135623730951,
+                "sample_count": 154
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 206,
+              "pitch_deg": 14,
+              "owner_overlap": {
+                "source_pixels": 0,
+                "candidate_pixels": 0,
+                "intersection_pixels": 0,
+                "union_pixels": 0,
+                "iou": null
+              },
+              "full_overlap": {
+                "source_pixels": 271873,
+                "candidate_pixels": 271873,
+                "intersection_pixels": 271873,
+                "union_pixels": 271873,
+                "iou": 1.0
+              },
+              "owner_contour": null
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 251,
+              "pitch_deg": -18,
+              "owner_overlap": {
+                "source_pixels": 882,
+                "candidate_pixels": 925,
+                "intersection_pixels": 846,
+                "union_pixels": 961,
+                "iou": 0.8803329864724245
+              },
+              "full_overlap": {
+                "source_pixels": 252311,
+                "candidate_pixels": 252386,
+                "intersection_pixels": 252311,
+                "union_pixels": 252386,
+                "iou": 0.9997028361319567
+              },
+              "owner_contour": {
+                "mean_px": 0.41279566446293475,
+                "p95_px": 2.0,
+                "sample_count": 506
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 296,
+              "pitch_deg": 12,
+              "owner_overlap": {
+                "source_pixels": 2232,
+                "candidate_pixels": 2426,
+                "intersection_pixels": 2206,
+                "union_pixels": 2452,
+                "iou": 0.899673735725938
+              },
+              "full_overlap": {
+                "source_pixels": 251896,
+                "candidate_pixels": 251961,
+                "intersection_pixels": 251873,
+                "union_pixels": 251984,
+                "iou": 0.9995594958410058
+              },
+              "owner_contour": {
+                "mean_px": 0.42304625797815026,
+                "p95_px": 1.4142135623730951,
+                "sample_count": 997
+              }
+            },
+            {
+              "pose": "H1",
+              "yaw_deg": 341,
+              "pitch_deg": -8,
+              "owner_overlap": {
+                "source_pixels": 2607,
+                "candidate_pixels": 2649,
+                "intersection_pixels": 2521,
+                "union_pixels": 2735,
+                "iou": 0.9217550274223034
+              },
+              "full_overlap": {
+                "source_pixels": 266568,
+                "candidate_pixels": 266568,
+                "intersection_pixels": 266568,
+                "union_pixels": 266568,
+                "iou": 1.0
+              },
+              "owner_contour": {
+                "mean_px": 0.4378958622858303,
+                "p95_px": 1.0,
+                "sample_count": 951
+              }
+            }
+          ],
+          "view_aggregate": {
+            "eligible_owner_view_states": 13,
+            "both_empty_owner_view_states": 3,
+            "owner_visible_pooled_iou": 0.9321292943566193,
+            "owner_visible_worst_eligible_iou": 0.7937007874015748,
+            "full_silhouette_pooled_iou": 0.999910439578617,
+            "target_source_visible_pixels_total": 21509,
+            "target_candidate_visible_pixels_total": 22246,
+            "owner_contour_mean_of_view_means_px": 0.3106323851726813,
+            "owner_contour_mean_of_view_p95_px": 1.3895765463266139
+          },
+          "nonrest_native_pooled_vertex_RMS_mm": 1.0557546075668387,
+          "novel_source_relative_strict_pair_occurrences": 241,
+          "absolute_gates": {
+            "same_native_export_scope_topology_attrs": true,
+            "native_anchor_four_external_and_indexed_nonlocal_duplicate_exact": true,
+            "actual_all_pose_unlabelled_surface_RMS_le2mm": true,
+            "actual_owner_visible_pooled95_worst90": false,
+            "actual_no_novel_source_relative_strict_pairs": false,
+            "native_no_new_degenerate_and_sign_orientation": true
+          },
+          "absolute_pass": false
+        }
+      },
+      "private_stable_contact_identities_sha256": "85a50f2c776372fb41f9a992b9a79327c68fa6f47e0879135674a72b26bc5992",
+      "actual_evaluation_wall_s": 45.190070917014964
+    }
+  },
+  "known_dense_centerline_and_dephased_profile_oracle": true,
+  "one_shared_signed_initial_rail_only": true,
+  "subsequent_true_source_orientation_evaluator_only": true,
+  "equal_source_A_frame_RMS_deg": 63.95296412060949,
+  "equal_source_B_frame_RMS_deg": 8.588069990790585,
+  "equal_source_A_held_labelled_vertex_RMS_mm": 12.251243199325305,
+  "equal_source_B_held_labelled_vertex_RMS_mm": 1.2828948049737392,
+  "comparative_gates_by_source": {
+    "Pee-AvatarSample-A": {
+      "held_source_frame_RMS_noninferior_5deg": true,
+      "held_source_labelled_vertex_RMS_noninferior_0p2mm": true,
+      "actual_B_source_surface_RMS_le2_each_pose": true,
+      "native_nonrest_pooled_RMS_noninferior_0p2mm": true,
+      "actual_owner_absolute_and_relative": false,
+      "actual_novel_strict_pair_B_zero_and_nonincrease": false,
+      "native_topology_original_scope_and_nonlocal_custody": true
+    },
+    "Miry-imagine-anime": {
+      "held_source_frame_RMS_noninferior_5deg": true,
+      "held_source_labelled_vertex_RMS_noninferior_0p2mm": true,
+      "actual_B_source_surface_RMS_le2_each_pose": true,
+      "native_nonrest_pooled_RMS_noninferior_0p2mm": true,
+      "actual_owner_absolute_and_relative": false,
+      "actual_novel_strict_pair_B_zero_and_nonincrease": false,
+      "native_topology_original_scope_and_nonlocal_custody": true
+    }
+  },
+  "comparative_gates": {
+    "mean_held_frame_RMS_25pct_and_10deg": true,
+    "mean_held_labelled_vertex_RMS_25pct_and_0p5mm": true,
+    "held_source_frame_RMS_noninferior_5deg": true,
+    "held_source_labelled_vertex_RMS_noninferior_0p2mm": true,
+    "actual_B_source_surface_RMS_le2_each_pose": true,
+    "native_nonrest_pooled_RMS_noninferior_0p2mm": true,
+    "actual_owner_absolute_and_relative": false,
+    "actual_novel_strict_pair_B_zero_and_nonincrease": false,
+    "native_topology_original_scope_and_nonlocal_custody": true
+  },
+  "comparison_pass": false,
+  "actual_evaluator_total_seconds": 82.4284669450717,
+  "source_safe_prediction_and_export_receipts": {
+    "Pee-AvatarSample-A": {
+      "A": {
+        "pure_frame_prediction_receipt": {
+          "nearzero_curvature_fallback_count": 0,
+          "curvature_sign_continuity_flips": 0,
+          "one_constant_initial_offset_deg": -83.15029420328706,
+          "arm": "A",
+          "common_source_input_sha256": "15e704e632491e022b23dae366ad288e0c1eef02a90d4af039fe98ca36502d19",
+          "prediction_sha256": "42bcda64d8cee301f8dd1d6f22c7274f6d2e7e38da1d3e13be6e2403c38694b0",
+          "interior_rows": 29,
+          "rails": 3,
+          "actual_signed_initial_anchor_count": 1,
+          "exact_initial_frame_anchor_error": 0.0,
+          "source_input_only_frame_and_shape_elapsed_s": 0.003910089028067887,
+          "original_source_or_evaluator_truth_loaded": false
+        },
+        "native_export_receipt": {
+          "candidate_sha256": "25be7a4b2007769018f3b8abb6035111d92965199ec8b1eb3d326a5afdca9e36",
+          "source_sha256": "8fa54b3a91843e6d6085021acbd65ce0c2dd4b73598ed24af12357b436faf2fc",
+          "prediction_sha256": "42bcda64d8cee301f8dd1d6f22c7274f6d2e7e38da1d3e13be6e2403c38694b0",
+          "actual_common_frame_input_sha256": "15e704e632491e022b23dae366ad288e0c1eef02a90d4af039fe98ca36502d19",
+          "native_export": {
+            "native_source_T": 28125,
+            "native_candidate_T": 28125,
+            "native_position_accessor_raw_count": 8146,
+            "original_target_interior_raw_slots": 145,
+            "changed_target_raw_slots": 140,
+            "changed_native_binary_bytes": 1074,
+            "all_nonlocal_source_raw_P_exact": true,
+            "all_native_index_arrays_exact": true,
+            "all_other_attribute_arrays_exact_count": 71,
+            "primitives_checked": 15,
+            "native_json_only_position_bounds_changed": true,
+            "binary_diff_only_approved_position_spans": true,
+            "candidate_sha256": "25be7a4b2007769018f3b8abb6035111d92965199ec8b1eb3d326a5afdca9e36"
+          },
+          "exact_source_initial_and_four_external_rows_preserved": true,
+          "native_export_elapsed_s": 0.07886548899114132
+        }
+      },
+      "B": {
+        "pure_frame_prediction_receipt": {
+          "nearzero_curvature_fallback_count": 0,
+          "curvature_sign_continuity_flips": 0,
+          "one_constant_initial_offset_deg": null,
+          "arm": "B",
+          "common_source_input_sha256": "15e704e632491e022b23dae366ad288e0c1eef02a90d4af039fe98ca36502d19",
+          "prediction_sha256": "22eb3849da2d52daf347297eaabf4a2c8cbc0893685bdcce42cd3a2e285ca6d2",
+          "interior_rows": 29,
+          "rails": 3,
+          "actual_signed_initial_anchor_count": 1,
+          "exact_initial_frame_anchor_error": 0.0,
+          "source_input_only_frame_and_shape_elapsed_s": 0.002439084928482771,
+          "original_source_or_evaluator_truth_loaded": false
+        },
+        "native_export_receipt": {
+          "candidate_sha256": "26249b535ca558c95e15692199183a14d1cc26c152b790b22a92a1d2495920ea",
+          "source_sha256": "8fa54b3a91843e6d6085021acbd65ce0c2dd4b73598ed24af12357b436faf2fc",
+          "prediction_sha256": "22eb3849da2d52daf347297eaabf4a2c8cbc0893685bdcce42cd3a2e285ca6d2",
+          "actual_common_frame_input_sha256": "15e704e632491e022b23dae366ad288e0c1eef02a90d4af039fe98ca36502d19",
+          "native_export": {
+            "native_source_T": 28125,
+            "native_candidate_T": 28125,
+            "native_position_accessor_raw_count": 8146,
+            "original_target_interior_raw_slots": 145,
+            "changed_target_raw_slots": 140,
+            "changed_native_binary_bytes": 1071,
+            "all_nonlocal_source_raw_P_exact": true,
+            "all_native_index_arrays_exact": true,
+            "all_other_attribute_arrays_exact_count": 71,
+            "primitives_checked": 15,
+            "native_json_only_position_bounds_changed": true,
+            "binary_diff_only_approved_position_spans": true,
+            "candidate_sha256": "26249b535ca558c95e15692199183a14d1cc26c152b790b22a92a1d2495920ea"
+          },
+          "exact_source_initial_and_four_external_rows_preserved": true,
+          "native_export_elapsed_s": 0.06637082097586244
+        }
+      }
+    },
+    "Miry-imagine-anime": {
+      "A": {
+        "pure_frame_prediction_receipt": {
+          "nearzero_curvature_fallback_count": 0,
+          "curvature_sign_continuity_flips": 24,
+          "one_constant_initial_offset_deg": -83.90103012469537,
+          "arm": "A",
+          "common_source_input_sha256": "0edb96a0cf626de7567200564eecb6c97b94eef44a1066de97619c0df2fcef7b",
+          "prediction_sha256": "4204611d390f92222159cf879aa91fccccfd6831e044879fc58db982c9478155",
+          "interior_rows": 48,
+          "rails": 3,
+          "actual_signed_initial_anchor_count": 1,
+          "exact_initial_frame_anchor_error": 0.0,
+          "source_input_only_frame_and_shape_elapsed_s": 0.004738731076940894,
+          "original_source_or_evaluator_truth_loaded": false
+        },
+        "native_export_receipt": {
+          "candidate_sha256": "e09abc0823443bb796e7239e28001ca91ba7720a51b071264d11f6bf1672802f",
+          "source_sha256": "efdfc7e11e26dbfb5ca21c6d2ffef9037a120b0f463b21b3f9cd7b7411579b23",
+          "prediction_sha256": "4204611d390f92222159cf879aa91fccccfd6831e044879fc58db982c9478155",
+          "actual_common_frame_input_sha256": "0edb96a0cf626de7567200564eecb6c97b94eef44a1066de97619c0df2fcef7b",
+          "native_export": {
+            "native_source_T": 41577,
+            "native_candidate_T": 41577,
+            "native_position_accessor_raw_count": 16894,
+            "original_target_interior_raw_slots": 240,
+            "changed_target_raw_slots": 235,
+            "changed_native_binary_bytes": 1937,
+            "all_nonlocal_source_raw_P_exact": true,
+            "all_native_index_arrays_exact": true,
+            "all_other_attribute_arrays_exact_count": 84,
+            "primitives_checked": 17,
+            "native_json_only_position_bounds_changed": true,
+            "binary_diff_only_approved_position_spans": true,
+            "candidate_sha256": "e09abc0823443bb796e7239e28001ca91ba7720a51b071264d11f6bf1672802f"
+          },
+          "exact_source_initial_and_four_external_rows_preserved": true,
+          "native_export_elapsed_s": 0.06716462306212634
+        }
+      },
+      "B": {
+        "pure_frame_prediction_receipt": {
+          "nearzero_curvature_fallback_count": 0,
+          "curvature_sign_continuity_flips": 0,
+          "one_constant_initial_offset_deg": null,
+          "arm": "B",
+          "common_source_input_sha256": "0edb96a0cf626de7567200564eecb6c97b94eef44a1066de97619c0df2fcef7b",
+          "prediction_sha256": "ce0da1846bd54697dd4a9f677b73380d3d27087657d78cb07c3539b4effc1f8f",
+          "interior_rows": 48,
+          "rails": 3,
+          "actual_signed_initial_anchor_count": 1,
+          "exact_initial_frame_anchor_error": 0.0,
+          "source_input_only_frame_and_shape_elapsed_s": 0.004272849066182971,
+          "original_source_or_evaluator_truth_loaded": false
+        },
+        "native_export_receipt": {
+          "candidate_sha256": "986c68f2fd19e5cca935abaafccf1dc079857cefcb9f4af9217390fab4e4b34e",
+          "source_sha256": "efdfc7e11e26dbfb5ca21c6d2ffef9037a120b0f463b21b3f9cd7b7411579b23",
+          "prediction_sha256": "ce0da1846bd54697dd4a9f677b73380d3d27087657d78cb07c3539b4effc1f8f",
+          "actual_common_frame_input_sha256": "0edb96a0cf626de7567200564eecb6c97b94eef44a1066de97619c0df2fcef7b",
+          "native_export": {
+            "native_source_T": 41577,
+            "native_candidate_T": 41577,
+            "native_position_accessor_raw_count": 16894,
+            "original_target_interior_raw_slots": 240,
+            "changed_target_raw_slots": 235,
+            "changed_native_binary_bytes": 1739,
+            "all_nonlocal_source_raw_P_exact": true,
+            "all_native_index_arrays_exact": true,
+            "all_other_attribute_arrays_exact_count": 84,
+            "primitives_checked": 17,
+            "native_json_only_position_bounds_changed": true,
+            "binary_diff_only_approved_position_spans": true,
+            "candidate_sha256": "986c68f2fd19e5cca935abaafccf1dc079857cefcb9f4af9217390fab4e4b34e"
+          },
+          "exact_source_initial_and_four_external_rows_preserved": true,
+          "native_export_elapsed_s": 0.06598858104553074
+        }
+      }
+    }
+  },
+  "no_refit_after_evaluation": true,
+  "original_qualification_sha256": "7a9441e56c0ac3e066eeb714d0ed032c85151b53de6c88f6f541596714fe10bd"
+}

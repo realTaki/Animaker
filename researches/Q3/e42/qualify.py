@@ -1,0 +1,16 @@
+"""Only native source topology/derived geometry and source actual diagnostic motion qualification. No fitting or view capture."""
+from source import *
+import argparse,time
+p=argparse.ArgumentParser();p.add_argument('miku');p.add_argument('kimi');p.add_argument('out',type=Path);a=p.parse_args();D=a.out;D.mkdir(parents=True,exist_ok=True);private=D/'private';private.mkdir(exist_ok=True,mode=0o700);out={};t0=time.monotonic()
+for name,src in [('Miku39s',a.miku),('Kimi',a.kimi)]:
+ start=time.monotonic();s=geometry(name,src);m=s['m'];rec=s['native_geom_info'];r=s['r'];raw=s['rawids'];g=s['groups'];p4=s['P4'];coords=s['rawcoords'];u,first=np.unique(g,return_index=True);source_poses={};roots,names,poses=native_poses(m);rest=None;dup=0.
+ for label,turn in poses.items():
+  target=next(p for p in m.parts(turn=turn)if p.name==r['name']);x=target.points[raw];xx=target.points[raw[first]];err=float(np.max(np.abs(x-xx[np.searchsorted(u,g)])));dup=max(dup,err)
+  if label=='rest':rest=xx
+  d=np.linalg.norm(xx-rest,axis=1)*1000;source_poses[label]={'actual_source_max_motion_mm':float(d.max()),'actual_source_fraction_motion_ge1mm':float((d>=1).mean()),'actual_source_RMS_motion_mm':float(np.sqrt(np.mean(d*d))),'actual_source_raw_duplicate_pose_max_m':err}
+ motion=any(v['actual_source_max_motion_mm']>=5 and v['actual_source_fraction_motion_ge1mm']>=.2 for k,v in source_poses.items()if k!='rest');go={'exact_native_source_identity_target_raw_scope':True,'exact_closed_oriented_uv_chart_native_4rails':rec['topology']['closed'] and rec['topology']['oriented'] and rec['topology']['Euler']==2 and rec['topology']['degenerate_T_le1e16m2']==0,'actual_nonuniform_native_curve_support':rec['native_chart_rows']>=30 and rec['centerline_total_turn_deg']>=70 and rec['top20pct_turn_fraction']>=.55 and rec['max_halfsection_mm']>=4,'exact_native_attribute_duplicate_guard':rec['rest_duplicate_max_m']<=1e-8 and rec['target_duplicate_normalized_W_max']<=1e-8 and dup<=1e-8,'actual_native_source_diagnostic_motion_support':motion,'same_12_native_station_budget_achievable_by_count':len(p4)>12 and p4.shape[1:]==(4,3)}
+ # Private exact source roster for verified candidate only after approval. No interpolation, no held view.
+ rr=private/(name+'-source-roster.npz');np.savez_compressed(rr,raw_ids=raw,raw_coords=coords,physical_R=s['R'],native_P4=p4,station_t=s['t'],target_native_face_ids=s['faceids'],groups=g)
+ out[name]={'source_sha256':SOURCES[name]['sha'],'actual_owner':SOURCES[name]['target'],**rec,'source_motion_qualified':motion,'actual_diagnostic_root_count':len(roots),'actual_source_poses':source_poses,'actual_native_original_coordinate_count':int(p4.size),'common_final_coordinate_control_count':12*4*3,'original_native_triangles_unchanged_budget':rec['original_target_T'],'private_source_roster_sha256':sha(rr),'source_qualification_seconds':time.monotonic()-start,'gates':go,'qualified':all(go.values())}
+ print(name,json.dumps(out[name],indent=2),flush=True)
+result={'source_targets':out,'qualified':all(s['qualified']for s in out.values()),'candidate_created':False,'control_knots_selected':False,'held_camera_capture':False,'all_original_geometry_known_for_proposed_compression':True,'total_source_qualification_seconds':time.monotonic()-t0};dump(D/'qualification.json',result)
