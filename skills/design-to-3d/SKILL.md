@@ -39,6 +39,7 @@ Read only the relevant guide and its linked references. For revisions, return to
 
 ## Further reference, only when useful
 
+- [Semantic shape mathematics atlas](../../references/shape-math-atlas.md) and [optional curve/surface functions](../../base/model/shape-math.md): choose and estimate a geometry family from semantic measurements; use the native example to distinguish a useful shape hypothesis from an accepted final model.
 - [Beginner modeling methods](references/research/beginner-modeling-methods.md) and [Cube to Sorin progression](references/research/cube-to-sorin.md): construction order and choices.
 - [Production workflow study](references/research/production-methods.md), [Blender compatibility and experiment map](../../references/blender-skills-tooling-review.md), [iteration field notes](references/research/iteration-field-notes.md): practical workflow alternatives.
 - [Research protocol](references/research/inverse-modeling-research.md): freeze comparisons, measure actual evidence and regenerate accepted results.

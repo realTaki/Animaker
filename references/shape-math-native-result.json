@@ -1,0 +1,108 @@
+{
+  "scope": "Native CC0 source geometry/API qualification only. Truth points from original GLB graph, not RGB observations or an inferred authored lock. Different construction families are descriptive; no science winner, no role/model promotion.",
+  "source": {
+    "catalog": "https://hub.vroid.com/en/characters/5271108759876567944/models/6364672505953706157",
+    "license": "CC0 creator original source, no third-party shaders/textures used",
+    "sha256": "3e8227dc015855987713dda4cac03ef842a403b700d86ac8c3cedd13738a24f2"
+  },
+  "reader_sha256": "1c3e2f2ac78c3c2430c27da704a6898df54e47598de89bd44da73562606eff60",
+  "topology_reader_sha256": "f340931616d5d601d2a34d2d41c134381e2a311653393a1866c72fd181b0cb9e",
+  "implementation_sha256": {
+    "curve-math.mjs": "27d5a674295ade60dd77589dc155d5fba965af49741b374728c7095d0c411b4e",
+    "surface-math.mjs": "810dcbd2ace11f5d82a0f5f771c34ee18f6b8aa549cc35365e057d049827e091"
+  },
+  "analytic_independent_basis": {
+    "rows": 2124,
+    "max_abs": 3.3306690738754696e-16,
+    "scope": "Analytic basis parity to SciPy, not source accuracy"
+  },
+  "actual_hair_basis_max_abs": 1.1102230246251565e-16,
+  "actual_hair_curve": {
+    "native_part": "other/3",
+    "native_raw_chart_triangles": 862,
+    "raw_boundary_cycle_edges": 192,
+    "selected_interval_points": 49,
+    "train": 25,
+    "held": 24,
+    "cubic_controls": 8,
+    "coordinate_parameter": "uniform topology index (not oracle arc length)",
+    "actual_interval_polyline_length_mm": 700.1255157868133,
+    "train_fit": {
+      "n": 25,
+      "rms_mm": 23.231500906480353,
+      "p95_mm": 44.149218973968544,
+      "max_mm": 48.33092163376765
+    },
+    "held_spline": {
+      "n": 24,
+      "rms_mm": 24.267938608129846,
+      "p95_mm": 50.66630354762567,
+      "max_mm": 56.278973312858255
+    },
+    "held_piecewise_linear_training_points": {
+      "n": 24,
+      "rms_mm": 7.419006180658864,
+      "p95_mm": 15.127391330045981,
+      "max_mm": 16.325379148516607
+    }
+  },
+  "actual_tail": {
+    "native_part": "kemomimi/0",
+    "source_triangles": 320,
+    "welded_vertices": 162,
+    "native_ring_count": 16,
+    "vertices_per_ring": 10,
+    "train_stations": 10,
+    "held_interior_stations": 8,
+    "cubic_controls": 6,
+    "centerline_held": {
+      "n": 8,
+      "rms_mm": 5.856343720467258,
+      "p95_mm": 7.5044785125901114,
+      "max_mm": 7.686991348815188
+    },
+    "centerline_held_linear": {
+      "n": 8,
+      "rms_mm": 7.342538015020992,
+      "p95_mm": 10.69223454625481,
+      "max_mm": 11.672599613789895
+    },
+    "held_mean_radius": {
+      "n": 8,
+      "rms_mm": 1.888520351376529,
+      "p95_mm": 3.681742834618243,
+      "max_mm": 4.763028841895835
+    },
+    "held_ring_symmetric_nearest_sample": {
+      "n": 160,
+      "rms_mm": 6.227472917176532,
+      "p95_mm": 8.944539332584876,
+      "max_mm": 11.541966195767477
+    },
+    "invalid_negative_radius_held_stations": [],
+    "frame_orthogonality_max_abs": 4.440892098500626e-16,
+    "frame_determinant_min": 0.9999999999999998
+  },
+  "actual_tail_patch": {
+    "native_chart_rows": 7,
+    "columns": 5,
+    "actual_source_triangles": 48,
+    "observed_boundary_points": 20,
+    "held_interior_points": 15,
+    "coons_boundary_max_mm": 1.1443937539853683e-13,
+    "coons_held": {
+      "n": 15,
+      "rms_mm": 1.9586916492277173,
+      "p95_mm": 3.0221029565980575,
+      "max_mm": 3.170889329664249
+    },
+    "ruled_two_edge_held": {
+      "n": 15,
+      "rms_mm": 6.7481188431900705,
+      "p95_mm": 8.065515967670894,
+      "max_mm": 8.065525490812625
+    },
+    "warning": "Coons sees four borders and ruled sees two; not a matched scientific comparison. No inferred G1 or collision/volume guarantee."
+  },
+  "actual_plot_sha256": "22ca6a13ff56f592641f634db29e9a27899db360028f6407affbd44286b8bf4c"
+}

@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import {bezier,bezierDerivative,clampedKnots,splineBasis,bspline,helicalArc,sampleArcLength,transportFrames} from '../../base/model/curve-math.mjs';
+import {ruledPoint,coonsPatch,tensorSpline,sweepPoint} from '../../base/model/surface-math.mjs';
+let count=0;
+const near=(a,b,eps=1e-10)=>{assert.equal(a.length,b.length);assert.ok(a.every((v,i)=>Math.abs(v-b[i])<=eps),JSON.stringify({a,b,eps}));count++};
+const equal=(a,b)=>{assert.deepEqual(a,b);count++};
+const throws=f=>{assert.throws(f,RangeError);count++};
+const P=[[0,0],[1,2],[2,2],[3,0]];
+near(bezier(P,0),P[0]);near(bezier(P,1),P[3]);near(bezier(P,.5),[1.5,1.5]);
+near(bezierDerivative(P,0),[3,6]);near(bezierDerivative(P,1),[3,-6]);near(bezierDerivative(P,.5),[3,0]);
+near(bezierDerivative([[8,9]],.5),[0,0]);
+equal(P,[[0,0],[1,2],[2,2],[3,0]]);
+throws(()=>bezier([[0,0],[1]],.5));throws(()=>bezier(P,NaN));throws(()=>bezier(P,1.1));throws(()=>bezier([[0,Infinity]],0));
+equal(clampedKnots(4,3),[0,0,0,0,1,1,1,1]);equal(clampedKnots(5,2),[0,0,0,1/3,2/3,1,1,1]);
+for(let i=0;i<=20;i++){
+ const t=i/20;near(bspline(P,t),bezier(P,t));
+ const N=splineBasis(7,3,t);assert.ok(N.every(x=>x>=0));near([N.reduce((a,b)=>a+b,0)],[1]);
+}
+near(bspline([[1,0],[1,1],[0,1]],.5,{degree:2,weights:[1,Math.SQRT1_2,1]}),[Math.SQRT1_2,Math.SQRT1_2]);
+near(bspline([[0],[3],[5]],.25,{degree:1,knots:[0,0,.5,1,1]}),[1.5]);
+near(bspline([[0],[3],[5]],.75,{degree:1,knots:[0,0,.5,1,1]}),[4]);
+near(bspline([[0],[3]],2.5,{degree:1,knots:[1,2,3,4]}),[1.5]);
+near(bspline([[0],[3]],3,{degree:1,knots:[1,2,3,4]}),[3]);
+near(bspline([[0],[1],[2],[3]],.5,{degree:1,knots:[0,0,.5,.5,1,1]}),[2]);
+near(bspline([[0],[1],[2],[3]],1,{degree:1,knots:[0,0,.5,.5,1,1]}),[3]);
+near(bspline([[2],[3]],0,{degree:1,weights:[1e-300,1e300]}),[2]);
+throws(()=>clampedKnots(3,3));throws(()=>splineBasis(3,2,.75,[0,0,0,.5,1,1]));throws(()=>splineBasis(5,1,.5,[0,0,.5,.5,.5,1,1]));throws(()=>bspline(P,.5,{weights:[1,1,1,0]}));throws(()=>bspline(P,.5,{knots:[0,0,0,0,0,0,0,0]}));
+near(helicalArc(0),[1,0,0]);near(helicalArc(.25),[0,0,-1]);near(helicalArc(1,{rise:3,scale:[1,.5]}),[.5,3,0]);
+near(helicalArc(.5,{origin:[2,3,4],axis:[0,0,1],radial:[2,0,0],angle:[0,Math.PI],rise:2}),[2,5,5]);
+throws(()=>helicalArc(.5,{axis:[0,1,0],radial:[0,1,0]}));throws(()=>helicalArc(.5,{scale:[1,-1]}));
+const arc=sampleArcLength(t=>[t*t,0],5,{dense:1000});
+near(arc.points.map(a=>a[0]),[0,.25,.5,.75,1],1e-6);near([arc.length],[1]);
+const plateau=sampleArcLength(t=>[Math.max(0,t-.5),0],3,{dense:100});near(plateau.t,[0,.75,1]);
+throws(()=>sampleArcLength(()=>[1,1,1],6));throws(()=>sampleArcLength(t=>[t],5,{dense:2}));
+const f=transportFrames([[0,1,0],[1,0,0],[0,-1,0]],[1,0,0]);
+near(f[0].width,[1,0,0]);near(f[1].width,[0,-1,0]);near(f[2].width,[-1,0,0]);
+for(const F of f){near(F.depth,[0,0,-1]);near([Math.hypot(...F.width),Math.hypot(...F.depth),Math.hypot(...F.tangent)],[1,1,1]);}
+const r=transportFrames([[0,0,1],[0,0,1]],[1,0,0],{roll:[Math.PI/2,0]});
+near(r[0].width,[0,1,0]);near(r[1].width,[1,0,0]);
+throws(()=>transportFrames([[0,1,0],[0,-1,0]],[1,0,0]));throws(()=>transportFrames([[0,1,0]],[0,1,0]));throws(()=>transportFrames([[0,0,0]],[1,0,0]));throws(()=>transportFrames([[0,0,1]],[1,0,0],{roll:[]}));
+near(ruledPoint(u=>[u,0,0],u=>[u,2,0],.3,.5),[.3,1,0]);
+const bottom=u=>[u,0,u*(1-u)],top=u=>[u,1,.5*u*(1-u)],left=v=>[0,v,0],right=v=>[1,v,0];
+const patch=coonsPatch({bottom,top,left,right});
+for(let i=0;i<=10;i++){const t=i/10;near(patch(t,0),bottom(t));near(patch(t,1),top(t));near(patch(0,t),left(t));near(patch(1,t),right(t));}
+near(patch(.5,.5),[.5,.5,.1875]);throws(()=>coonsPatch({bottom,top,left:v=>[1,v,0],right}));throws(()=>patch(-.1,.5));
+const G=[[[0,0,0],[2,0,0]],[[0,3,0],[2,3,1]]];
+near(tensorSpline(G,.25,.5,{degreeU:1,degreeV:1}),[.5,1.5,.125]);
+near(tensorSpline(G,0,0,{degreeU:1,degreeV:1,weights:[[1e-300,1e300],[1e300,1e300]]}),[0,0,0]);
+throws(()=>tensorSpline([G[0],[G[1][0]]],.3,.4,{degreeU:1,degreeV:1}));
+throws(()=>tensorSpline(G,.3,.4,{degreeU:1,degreeV:1,weights:[[1,1],[1,-1]]}));
+near(sweepPoint([2,3,4],f[0],[1,-1],[.2,.3]),[2.2,3,4.3]);
+near(sweepPoint([2,3,4],f[0],[1,-1],[0,0]),[2,3,4]);
+throws(()=>sweepPoint([0,0,0],{tangent:[0,1,0],width:[1,0,0],depth:[0,0,1]},[0,0]));
+throws(()=>sweepPoint([0,0,0],f[0],[0,0],[-1,1]));
+console.log(JSON.stringify({scope:'analytic API correctness only (not source accuracy)',assertions:count,status:'pass'}));

@@ -1,5 +1,5 @@
 # Reusable character library
-- **model**: implicit surfaces, polygon construction, seams, neutral jaw and strand curves.
+- **model**: implicit surfaces, polygon construction, seams, neutral jaw and strand curves. Optional [editable reference mathematics](model/shape-math.md) provides dependency-free Bézier, rational spline, helix, transport, ruled/Coons and tensor-surface point evaluators. Choose and fit suitable families with measured semantic controls, then use the existing mesh/rig/export tools; no role defaults change.
 - **rig**: template skeleton and a local-unit, camera-parent-independent head frame.
 - **drawing**: typed face projection, mixed-angle lattice, eyelid construction/interpolation, outline, common paint codes and light model.
 - **motion**: spring chains and a loop clock. Character poses, colliders and authored hair rest lengths belong to a character.
