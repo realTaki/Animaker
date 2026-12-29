@@ -1,0 +1,183 @@
+{
+  "scope": "Generic brush-math API qualification and exact previously frozen actual e21 B geometry replay. NOT a new e, raw-model distribution, fresh fit, held evaluation, or local edit approval.",
+  "source": "Original CC0 Akane PC1.1 FBX geometry (known source in historical e21; not read by this replay), SHA6dc8bfd74835e482f625a6a27843d2780a898153fef5a0a51de060bfe476e926 creator https://booth.pm/ja/items/8861598. Fitter observations from actual native orthogonal masks only.",
+  "pinned_historical_input_sha256": {
+    "protocol.md": "4f25ae0d7f97ae1afc1ffa6c57206d4d7fa1b973aaade9888e8c4e7ccd5d77e7",
+    "fit.py": "4219a09291148ea3d86a49d2e15a5c4a7a046bbd6cbc5f31819755bc63bd614f",
+    "fit-receipt.json": "74914d5fbf7e8ae777e8424faa382f2fb98dc42623e2438581994341e56a4034",
+    "candidate-freeze.json": "cb13162ce2b5c3e7309949d969360c5f32f8922eddfce65b23bde13e89e77656",
+    "evaluation-receipt.json": "6a9afc4ade93cd54fbf8a16bea1a4cc99742b590a29c144312202b13a67c9973",
+    "observations/observed-controls.json": "8110726f176644f52d82fa9ae50633d44a1c877e2ae302067eade2e5b406d6db"
+  },
+  "implementation_sha256": {
+    "brush-math.mjs": "61e08481f5a3e6187978ba60c27dc81713806fd20878a544aaa5581614a7e1cf",
+    "curve-math.mjs": "27d5a674295ade60dd77589dc155d5fba965af49741b374728c7095d0c411b4e",
+    "surface-math.mjs": "810dcbd2ace11f5d82a0f5f771c34ee18f6b8aa549cc35365e057d049827e091"
+  },
+  "strict_gate_sha256": "21ffac1bfb38eb94ba8c066911c193da1b5b05a8484c00a01f5659f9583031e8",
+  "frozen_B_replay": {
+    "front-edge-1": {
+      "frozen_npz_sha256": "98c9af3d6d6c13c5d95b292dc6361d7e2e46b19bda743241d7bddf516ccd264a",
+      "frozen_glb_sha256": "06a50247478e639bc2e8f9563e9cad2861a147767b617a32675b1a83364e2363",
+      "float32_P_sha256": "ed558ae75aa2a91c3b45b030d44259f58bf41567b0d2719b82944a581942a52d",
+      "int64_I_sha256": "2a88be500eb4bbb8db74b0a36755f31d3d33b03fff12817e30023e638dffc613",
+      "P_I_numerically_exact": true,
+      "GLB_triangle_corner_P_exact": true,
+      "support_max_error_mm": 5.662647151183364e-05,
+      "physical": {
+        "V": 130,
+        "T": 256,
+        "Euler": 2,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "minFacetAreaMm2": 0.012500190361974806,
+        "signedVolumeM3": 9.276495556250249e-05,
+        "strictSelf": 0
+      },
+      "historical_original_held": {
+        "A_IoU": 0.8298896140523002,
+        "B_IoU": 0.9111021126283025,
+        "A_true_p95_mm": 4.6446685763108615,
+        "B_true_p95_mm": 4.779561901029962,
+        "A_normal_mean_deg": 24.577953430697626,
+        "B_normal_mean_deg": 17.188713118483793,
+        "B_strict_context_pairs": 303,
+        "B_off_root_pairs": 130,
+        "gates": {
+          "trueP95Gain10pct": false,
+          "heldContourNonworse": true,
+          "heldDepthNonworse": true,
+          "heldNormalNonworse1Deg": true,
+          "physicalAndContext": false,
+          "absoluteHeldIoU": true,
+          "absoluteP95Under5PctLength": true
+        },
+        "full_pass": false
+      }
+    },
+    "front-edge-4": {
+      "frozen_npz_sha256": "a731436b8caf86c94d763207d2e7950ac106af5a33bbba9d3212cb07d5dde675",
+      "frozen_glb_sha256": "5f2213ebc3af0cef35af3bf107c3e60da99ea119480835bf1734d3c15a60f70a",
+      "float32_P_sha256": "4ece6167d280d7d61479760b7071d27f0461d1103b985382943d62eb3c6c47bb",
+      "int64_I_sha256": "2a88be500eb4bbb8db74b0a36755f31d3d33b03fff12817e30023e638dffc613",
+      "P_I_numerically_exact": true,
+      "GLB_triangle_corner_P_exact": true,
+      "support_max_error_mm": 5.600422081641909e-05,
+      "physical": {
+        "V": 130,
+        "T": 256,
+        "Euler": 2,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "minFacetAreaMm2": 0.012500018649721015,
+        "signedVolumeM3": 6.077929149583737e-05,
+        "strictSelf": 0
+      },
+      "historical_original_held": {
+        "A_IoU": 0.8369322172586638,
+        "B_IoU": 0.8560560114003302,
+        "A_true_p95_mm": 4.658783210231159,
+        "B_true_p95_mm": 5.191197984111831,
+        "A_normal_mean_deg": 26.574041366121484,
+        "B_normal_mean_deg": 13.88316557452547,
+        "B_strict_context_pairs": 302,
+        "B_off_root_pairs": 179,
+        "gates": {
+          "trueP95Gain10pct": false,
+          "heldContourNonworse": true,
+          "heldDepthNonworse": true,
+          "heldNormalNonworse1Deg": true,
+          "physicalAndContext": false,
+          "absoluteHeldIoU": false,
+          "absoluteP95Under5PctLength": true
+        },
+        "full_pass": false
+      }
+    },
+    "front-edge-5": {
+      "frozen_npz_sha256": "42d825b44a256d1744aa3c2b33015a2a8a166d22f05a6e7f44b110fe32e50686",
+      "frozen_glb_sha256": "1c83882ee5093e83ad39f1a9136ebe0b92861a9d5eb01e7c713fbd5a71945dd9",
+      "float32_P_sha256": "b9f10fe9ecdabb20fa3fdc955a1163bd3796ac7a2b953207f3b6062823e63049",
+      "int64_I_sha256": "2a88be500eb4bbb8db74b0a36755f31d3d33b03fff12817e30023e638dffc613",
+      "P_I_numerically_exact": true,
+      "GLB_triangle_corner_P_exact": true,
+      "support_max_error_mm": 5.6757319288891495e-05,
+      "physical": {
+        "V": 130,
+        "T": 256,
+        "Euler": 2,
+        "boundary": 0,
+        "nonmanifold": 0,
+        "sameDirected": 0,
+        "degenerate": 0,
+        "minFacetAreaMm2": 0.012499747984069665,
+        "signedVolumeM3": 6.45482337546053e-05,
+        "strictSelf": 0
+      },
+      "historical_original_held": {
+        "A_IoU": 0.8423952925951248,
+        "B_IoU": 0.8766177376318359,
+        "A_true_p95_mm": 3.931893310790908,
+        "B_true_p95_mm": 4.9932059619303,
+        "A_normal_mean_deg": 28.264734638798522,
+        "B_normal_mean_deg": 20.664335221733708,
+        "B_strict_context_pairs": 314,
+        "B_off_root_pairs": 177,
+        "gates": {
+          "trueP95Gain10pct": false,
+          "heldContourNonworse": true,
+          "heldDepthNonworse": false,
+          "heldNormalNonworse1Deg": true,
+          "physicalAndContext": false,
+          "absoluteHeldIoU": false,
+          "absoluteP95Under5PctLength": true
+        },
+        "full_pass": false
+      }
+    }
+  },
+  "local_edit": {
+    "scope": "One deliberately authored local ridge translation; no source-fit/candidate promotion; no retained-groom context or held recomputation. Only the unskinned isolated diagnostic geometry is checked.",
+    "station": 8,
+    "normalized_ridgeX_before": 0.0,
+    "normalized_ridgeX_after": 0.15,
+    "changed_vertices": 3,
+    "exact_other_vertices": 127,
+    "physical_indices_exact": true,
+    "all_station_axis_extrema_exact": true,
+    "both_caps_exact": true,
+    "max_movement_mm": 3.0796935316175222,
+    "physical_after": {
+      "V": 130,
+      "T": 256,
+      "Euler": 2,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "sameDirected": 0,
+      "degenerate": 0,
+      "minFacetAreaMm2": 0.012500190361974806,
+      "signedVolumeM3": 9.27583959921041e-05,
+      "strictSelf": 0
+    },
+    "physical_before": {
+      "V": 130,
+      "T": 256,
+      "Euler": 2,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "sameDirected": 0,
+      "degenerate": 0,
+      "minFacetAreaMm2": 0.012500190361974806,
+      "signedVolumeM3": 9.276495556250249e-05,
+      "strictSelf": 0
+    },
+    "new_isolated_self_pairs": 0,
+    "context_tested": false,
+    "held_tested": false
+  },
+  "actual_plot_sha256": "1e37d0e164f89c6dec0f6c1f0a80bb591eb6892a73aeb78c41a2b2e583b30438"
+}

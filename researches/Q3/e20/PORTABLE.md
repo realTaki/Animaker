@@ -1,0 +1,5 @@
+# Source-only replay
+
+Original source-only handoff and observed controls/results are preserved. A fresh authorized replay uses the original private working layout with source-only code at the study root and exact external data; raw native source geometry, depth/raster arrays, candidate GLBs and private source outputs are not included. Verify the [current archive manifest](manifest.sha256) and [original/normalized path lineage](archive-lineage-readback.json); original historical author manifests preserve exact digests, while `*.public.sha256` lists substitute placeholders only for verified absolute external paths. A path substitution is not a new scientific execution.
+
+Use the current `replay.py` with prior exact e16-D and e16 prepared external working directories. The source-free actual saved maps, safe target roster and camera inputs are required; the replay explicitly forbids native true depth or additional model calls, and preserves abstention. The track-preseal path list is normalized for public source provenance only.

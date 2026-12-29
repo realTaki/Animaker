@@ -1,0 +1,470 @@
+{
+  "LOTO_pre_fit_checks": [],
+  "accepted_source_free_tracks": [],
+  "accepted_track_count": 0,
+  "camera_sha256": "6c07ea1836feeb892ad7a669711ca733dc512a186a6170c6d309c4ee916dbcd3",
+  "descriptor_thresholds": {
+    "epipolar_row_tolerance_128px": 1,
+    "pair_baseline_deg": [
+      45,
+      120
+    ],
+    "patch_descriptor_l2_max": 0.7745966692414834,
+    "patch_source_rgb_pixels": 11,
+    "reciprocal_ratio_max": 0.8,
+    "std_min_gray": 6
+  },
+  "feature_stats": [
+    {
+      "native_safe_target_pixels": 79,
+      "rejected_low_texture_or_margin": 0,
+      "source_free_same_modal_proxy_pixels": 4,
+      "valid_local_texture_descriptor_pixels": 4,
+      "view": 1
+    },
+    {
+      "native_safe_target_pixels": 65,
+      "rejected_low_texture_or_margin": 0,
+      "source_free_same_modal_proxy_pixels": 65,
+      "valid_local_texture_descriptor_pixels": 65,
+      "view": 2
+    },
+    {
+      "native_safe_target_pixels": 72,
+      "rejected_low_texture_or_margin": 12,
+      "source_free_same_modal_proxy_pixels": 70,
+      "valid_local_texture_descriptor_pixels": 58,
+      "view": 3
+    },
+    {
+      "native_safe_target_pixels": 101,
+      "rejected_low_texture_or_margin": 6,
+      "source_free_same_modal_proxy_pixels": 101,
+      "valid_local_texture_descriptor_pixels": 95,
+      "view": 4
+    },
+    {
+      "native_safe_target_pixels": 111,
+      "rejected_low_texture_or_margin": 0,
+      "source_free_same_modal_proxy_pixels": 111,
+      "valid_local_texture_descriptor_pixels": 111,
+      "view": 5
+    },
+    {
+      "native_safe_target_pixels": 212,
+      "rejected_low_texture_or_margin": 25,
+      "source_free_same_modal_proxy_pixels": 207,
+      "valid_local_texture_descriptor_pixels": 182,
+      "view": 6
+    }
+  ],
+  "identifiability_gates": {
+    "all_leave_one_track_out_identifiable": false,
+    "all_six_connected": false,
+    "every_view_anchor_depth_spread_ge10pct": false,
+    "every_view_ge8_anchors": false,
+    "joint_matrix_rank12_condition_le100": false
+  },
+  "identifiable_for_B_fit": false,
+  "joint_condition": null,
+  "joint_design_rank": 0,
+  "joint_design_rows": 0,
+  "joint_singular_values": [],
+  "native_safe_target_pixel_total": 640,
+  "normalization_from_observed_D_foreground_only": [
+    {
+      "raw_native_mask_median": 4.097835540771484,
+      "raw_native_mask_p10": 3.372206687927246,
+      "raw_native_mask_p90": 4.504841899871827,
+      "raw_native_mask_spread": 1.1326352119445806,
+      "view": 1
+    },
+    {
+      "raw_native_mask_median": 3.7854244709014893,
+      "raw_native_mask_p10": 2.8640573978424073,
+      "raw_native_mask_p90": 4.710488891601562,
+      "raw_native_mask_spread": 1.8464314937591548,
+      "view": 2
+    },
+    {
+      "raw_native_mask_median": 4.30152702331543,
+      "raw_native_mask_p10": 3.4701805830001833,
+      "raw_native_mask_p90": 4.664493465423584,
+      "raw_native_mask_spread": 1.194312882423401,
+      "view": 3
+    },
+    {
+      "raw_native_mask_median": 3.326648712158203,
+      "raw_native_mask_p10": 1.9386721014976502,
+      "raw_native_mask_p90": 4.561652612686157,
+      "raw_native_mask_spread": 2.622980511188507,
+      "view": 4
+    },
+    {
+      "raw_native_mask_median": 3.871999740600586,
+      "raw_native_mask_p10": 2.8223327875137327,
+      "raw_native_mask_p90": 4.181243658065796,
+      "raw_native_mask_spread": 1.3589108705520632,
+      "view": 5
+    },
+    {
+      "raw_native_mask_median": 4.134113788604736,
+      "raw_native_mask_p10": 3.0950691938400268,
+      "raw_native_mask_p90": 4.626517200469971,
+      "raw_native_mask_spread": 1.5314480066299443,
+      "view": 6
+    }
+  ],
+  "original_same_source_free_proxy_targets_exact": true,
+  "overlap_graph": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "pair_stats": [
+    {
+      "baseline_deg": 45.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 18,
+      "left_observations": 4,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 0,
+      "right_observations": 65,
+      "selection_attrition": {
+        "left_empty": 2,
+        "left_ratio": 1,
+        "left_ratio_pass": 1,
+        "right_distance": 5,
+        "right_empty": 56,
+        "right_ratio": 1,
+        "right_ratio_pass": 3
+      },
+      "views": [
+        1,
+        2
+      ]
+    },
+    {
+      "baseline_deg": 90.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 10,
+      "left_observations": 4,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 0,
+      "right_observations": 58,
+      "selection_attrition": {
+        "left_distance": 2,
+        "left_empty": 2,
+        "right_distance": 5,
+        "right_empty": 53
+      },
+      "views": [
+        1,
+        3
+      ]
+    },
+    {
+      "baseline_deg": 45.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 6,
+      "left_observations": 4,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 0,
+      "right_observations": 95,
+      "selection_attrition": {
+        "left_distance": 2,
+        "left_empty": 2,
+        "right_distance": 5,
+        "right_empty": 90
+      },
+      "views": [
+        1,
+        4
+      ]
+    },
+    {
+      "baseline_deg": 90.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 15,
+      "left_observations": 4,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 0,
+      "right_observations": 111,
+      "selection_attrition": {
+        "left_distance": 2,
+        "left_empty": 2,
+        "right_distance": 12,
+        "right_empty": 99
+      },
+      "views": [
+        1,
+        5
+      ]
+    },
+    {
+      "baseline_deg": 180.0,
+      "eligible_angular_pair": false,
+      "left_observations": 4,
+      "right_observations": 182,
+      "views": [
+        1,
+        6
+      ]
+    },
+    {
+      "baseline_deg": 45.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 800,
+      "left_observations": 65,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 2,
+      "right_observations": 58,
+      "selection_attrition": {
+        "left_distance": 56,
+        "left_ratio": 2,
+        "left_ratio_pass": 7,
+        "right_distance": 52,
+        "right_ratio": 2,
+        "right_ratio_pass": 4
+      },
+      "views": [
+        2,
+        3
+      ]
+    },
+    {
+      "baseline_deg": 90.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 0,
+      "left_observations": 65,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 0,
+      "right_observations": 95,
+      "selection_attrition": {
+        "left_empty": 65,
+        "right_empty": 95
+      },
+      "views": [
+        2,
+        4
+      ]
+    },
+    {
+      "baseline_deg": 135.0,
+      "eligible_angular_pair": false,
+      "left_observations": 65,
+      "right_observations": 111,
+      "views": [
+        2,
+        5
+      ]
+    },
+    {
+      "baseline_deg": 135.0,
+      "eligible_angular_pair": false,
+      "left_observations": 65,
+      "right_observations": 182,
+      "views": [
+        2,
+        6
+      ]
+    },
+    {
+      "baseline_deg": 135.0,
+      "eligible_angular_pair": false,
+      "left_observations": 58,
+      "right_observations": 95,
+      "views": [
+        3,
+        4
+      ]
+    },
+    {
+      "baseline_deg": 180.0,
+      "eligible_angular_pair": false,
+      "left_observations": 58,
+      "right_observations": 111,
+      "views": [
+        3,
+        5
+      ]
+    },
+    {
+      "baseline_deg": 90.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 1107,
+      "left_observations": 58,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 0,
+      "right_observations": 182,
+      "selection_attrition": {
+        "left_distance": 52,
+        "left_ratio": 4,
+        "left_ratio_pass": 2,
+        "right_distance": 88,
+        "right_empty": 89,
+        "right_ratio": 5
+      },
+      "views": [
+        3,
+        6
+      ]
+    },
+    {
+      "baseline_deg": 45.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 1754,
+      "left_observations": 95,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 11,
+      "right_observations": 111,
+      "selection_attrition": {
+        "left_distance": 27,
+        "left_empty": 1,
+        "left_ratio": 42,
+        "left_ratio_pass": 25,
+        "right_distance": 43,
+        "right_empty": 4,
+        "right_ratio": 43,
+        "right_ratio_pass": 21
+      },
+      "views": [
+        4,
+        5
+      ]
+    },
+    {
+      "baseline_deg": 135.0,
+      "eligible_angular_pair": false,
+      "left_observations": 95,
+      "right_observations": 182,
+      "views": [
+        4,
+        6
+      ]
+    },
+    {
+      "baseline_deg": 90.0,
+      "eligible_angular_pair": true,
+      "epipolar_same_target_candidate_pairs": 1683,
+      "left_observations": 111,
+      "reciprocal_and_same_proxy_pairs": 0,
+      "reciprocal_appearance_epipolar_pairs": 1,
+      "right_observations": 182,
+      "selection_attrition": {
+        "left_distance": 89,
+        "left_empty": 3,
+        "left_ratio": 18,
+        "left_ratio_pass": 1,
+        "right_distance": 93,
+        "right_empty": 70,
+        "right_ratio": 12,
+        "right_ratio_pass": 6,
+        "right_single": 1
+      },
+      "views": [
+        5,
+        6
+      ]
+    }
+  ],
+  "rejected_proxy_tracks": {},
+  "saved_D_inference_receipt_sha256": "b6540fa45d7a44c7984e123afe705802dcdb181fde01abbc4ddfe16adde8f2ae",
+  "schema": "Q3-e20-source-free-correspondence-identifiability-v1",
+  "scope": "Proxy-seeded reciprocal patch correspondences under visible target IDs are hypotheses, not verified actual native surface correspondences. No hidden/source native depth, no fitted metric or held truth read.",
+  "source_safe_mask_sha256": "a8487dcc18873b4576ca9f00ffdd428f9a0ccdc4fe69f4b99a6791249c04de22",
+  "source_truth_depth_read": false,
+  "total_epipolar_same_target_pairs": 5393,
+  "total_mutual_descriptor_pairs": 14,
+  "total_mutual_same_proxy_pairs": 0,
+  "unique_proxy_track_candidates": 0,
+  "view_anchor_coverage_and_relative_spread": [
+    {
+      "accepted_track_observations": 0,
+      "native_safe_pixels": 79,
+      "relative_scalar_spread_track_vs_native_mask": 0.0,
+      "safe_target_coverage": 0.0,
+      "view": 1
+    },
+    {
+      "accepted_track_observations": 0,
+      "native_safe_pixels": 65,
+      "relative_scalar_spread_track_vs_native_mask": 0.0,
+      "safe_target_coverage": 0.0,
+      "view": 2
+    },
+    {
+      "accepted_track_observations": 0,
+      "native_safe_pixels": 72,
+      "relative_scalar_spread_track_vs_native_mask": 0.0,
+      "safe_target_coverage": 0.0,
+      "view": 3
+    },
+    {
+      "accepted_track_observations": 0,
+      "native_safe_pixels": 101,
+      "relative_scalar_spread_track_vs_native_mask": 0.0,
+      "safe_target_coverage": 0.0,
+      "view": 4
+    },
+    {
+      "accepted_track_observations": 0,
+      "native_safe_pixels": 111,
+      "relative_scalar_spread_track_vs_native_mask": 0.0,
+      "safe_target_coverage": 0.0,
+      "view": 5
+    },
+    {
+      "accepted_track_observations": 0,
+      "native_safe_pixels": 212,
+      "relative_scalar_spread_track_vs_native_mask": 0.0,
+      "safe_target_coverage": 0.0,
+      "view": 6
+    }
+  ]
+}

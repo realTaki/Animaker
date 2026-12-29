@@ -3154,6 +3154,166 @@
             },
             "evidence": "researches/Q3/e17/experiment.ipynb"
           }
+        },
+        {
+          "id": "e18",
+          "title": {
+            "en": "Two-view locks and third-view orientation",
+            "zh": "双视图发束与第三视角方向"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Two widths fit train .967–.989 but miss actual shape; third view helps two lower locks, still rejects absolute.",
+            "zh": "双宽度训练IoU .967–.989却形状偏差；第三视图改善两下部发束，绝对门槛仍失败。"
+          },
+          "link": "researches/Q3/e18/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Are two orthogonal guide widths sufficient, and does a third width identify section orientation?",
+              "zh": "两正交视图的导线宽度够不够？第三宽度能否确定截面方向？"
+            },
+            "comparison": {
+              "en": "Three actual CC0 Akane locks, 11 shared-y centers, same130V256T. A native sweep, B variable ellipse, C cubic version, D earlier B plus fixed45° width and covariance. Source-assisted isolated masks, fresh angle-held views.",
+              "zh": "三真实CC0 Akane发束、11同高中心、130顶点256面。A原生扫掠、B可变椭圆、C三次曲线、D在B上加固定45°宽度与相关项。源辅助独立掩膜，新留出角度。"
+            },
+            "criteria": {
+              "en": "Held IoU ≥.90, true p95 ≤5% observed length, matched improvement ≥10%, clean isolated geometry and assembly contact. D extra observation compared separately.",
+              "zh": "留出IoU≥.90、真实P95≤观测长度5%、同条件改善≥10%、独立网格及组装接触；D额外观测单独比较。"
+            },
+            "conclusion": {
+              "en": "C held .739–.774; native section cannot be identified by width alone. D lower-lock p95−31%/−27%, held .8935/.8848; neither absolute nor all contact gates pass. Fixed midpoint misses14–29px. No full groom.",
+              "zh": "C留出 .739–.774；宽度不能唯一确定原生截面。D两下部P95降31%/27%，留出 .8935/.8848；绝对和接触门槛仍未全过。固定中点偏14–29像素，非完整发型。"
+            },
+            "evidence": "researches/Q3/e18/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e19",
+          "title": {
+            "en": "Actual tapered spiral family",
+            "zh": "真实渐缩螺旋函数族"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Explicit spiral loses terminal curl: held .8742→.8007; both fail. Scalar evidence only.",
+            "zh": "显式螺旋丢末端回卷：留出 .8742→.8007；均失败。仅标量证据。"
+          },
+          "link": "researches/Q3/e19/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a specialized variable-pitch tapered spiral outperform a generic guided centerline for an actual deeply curled lock?",
+              "zh": "针对实际大回卷发束，可变螺距渐缩螺旋是否优于通用导线？"
+            },
+            "comparison": {
+              "en": "Private actual Karyl native 986T closed shell, four measured isolated masks, same960T/13 proposals. A direct cubic center; B explicit distal nonlinear phase with shared sections, five held cameras.",
+              "zh": "私有真实Karyl 986面闭合组件，四测量掩膜，同960面/13候选。A直接三次中心线、B显式非线性末端相位，共用截面，五留出相机。"
+            },
+            "criteria": {
+              "en": "Held mean silhouette ≥.85, intrahull negative space ≥.95, true RMS ≤8mm, phase error ≤25°, relative contact/topology and matched comparative gates.",
+              "zh": "留出平均轮廓≥.85、凸包内负空间≥.95、真实RMS≤8毫米、相位误差≤25°，另有接触/拓扑及对照门槛。"
+            },
+            "conclusion": {
+              "en": "A7/8, B3/8, B1/5 comparator; held IoU .8742/.8007, true RMS8.32/11.98mm; source −2.989 turns vs A−2.995/B−2.131. Restricted source/candidate images and geometry remain private.",
+              "zh": "A7/8、B3/8、B优越性1/5；留出IoU .8742/.8007、真实RMS8.32/11.98毫米；原生−2.989圈，A−2.995/B−2.131。受限源及候选图像/几何保留私有。"
+            },
+            "evidence": "researches/Q3/e19/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e20",
+          "title": {
+            "en": "Cross-view depth gauge support",
+            "zh": "跨视图深度尺度可辨性"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "5,393 epipolar candidates →14 reciprocal→0 verified tracks; rank0/12. Abstain, no fit.",
+            "zh": "5,393同极线候选→14互选→0通过轨迹；秩0/12。弃权，未拟合。"
+          },
+          "link": "researches/Q3/e20/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can source-free multi-view correspondence calibrate the earlier saved relative depth maps to a shared metric gauge?",
+              "zh": "无真值的跨视图对应能否将既有相对深度统一到度量尺度？"
+            },
+            "comparison": {
+              "en": "Actual saved six e16-D maps and 640 safe target pixels; fixed cameras, reciprocal grayscale patches and same silhouette-front proxy identity. No new inference or native depth.",
+              "zh": "实际保存的六张e16-D图和640安全目标像素；固定相机、互选灰度局部及同轮廓前代理身份。无新推理或原生深度。"
+            },
+            "criteria": {
+              "en": "≥8 distinct tracks/view, connected graph, spread≥.10, rank12 and condition≤100; leave-one-track-out support and consistency, then optional held metric qualification.",
+              "zh": "每视角≥8独立轨迹、连通图、深度跨度≥.10、满秩12且条件数≤100；再做留一轨迹稳定性及一致性，通过才可评估真实度量。"
+            },
+            "conclusion": {
+              "en": "14 reciprocal of 5,393 possible, zero same-proxy or ≥3-view verified tracks; all identifiability gates fail, 0/12 rank. No calibration, held metric score or reconstructed geometry; not proof all matching fails.",
+              "zh": "5,393候选中14互选、同代理与三视角验证轨迹均零；可辨门槛全部失败、秩0/12。无校准、留出度量或重建几何，不代表所有匹配方法无效。"
+            },
+            "evidence": "researches/Q3/e20/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e21",
+          "title": {
+            "en": "Asymmetric hair section and width compression",
+            "zh": "不对称发束截面与宽度压缩"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Flat-backed lens improves sections52–57% and held normals; true p95/contact and sparse width fail.",
+            "zh": "平背月牙截面误差改善52–57%及留出法线；真实P95/接触与稀疏宽度仍失败。"
+          },
+          "link": "researches/Q3/e21/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do a pointed flat-backed section and sparse width descriptors improve editable actual front locks?",
+              "zh": "尖端平背截面与少量宽度描述能否改善可编辑真实额前发束？"
+            },
+            "comparison": {
+              "en": "Three actual CC0 Akane front pieces, source-assisted orthogonal silhouettes, same11 centers/256T. A ellipse, B same widths flat-backed pointed lens, C ellipse with six width descriptors. Same eight new held views.",
+              "zh": "三真实CC0 Akane额前发片、源辅助正交轮廓、同11中心/256面。A椭圆、B同宽度尖端平背片、C椭圆六宽度描述。同八新留出视角。"
+            },
+            "criteria": {
+              "en": "B held IoU≥.90 and actual p95 benefit, source shape and contact/assembly. C p95 noninferiority, held IoU loss ≤.02 and nonworse contact; actual native section diagnostic.",
+              "zh": "B留出IoU≥.90且真实P95改善、真实形状及组装接触；C P95不劣、留出IoU降≤.02及接触不退；真实原生截面诊断。"
+            },
+            "conclusion": {
+              "en": "B held IoU .8299/.8369/.8424→.9111/.8561/.8766 and normal benefit, but p95 worsens all and assembly gates fail. C held .776/.790/.783 all miss; source-assisted only, no native skin/motion or full art pass.",
+              "zh": "B留出IoU .8299/.8369/.8424→.9111/.8561/.8766且法线改善，但P95全变差及组装失败。C .776/.790/.783全未过；仅源辅助，非原生蒙皮/运动或全美术。"
+            },
+            "evidence": "researches/Q3/e21/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e22",
+          "title": {
+            "en": "Local residual edit and abstention",
+            "zh": "局部残差修正与弃权"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Candidate removes36/11 target contacts, but +.6118px front contour violates .5px gate; no eligible improvement.",
+            "zh": "候选消除36/11目标穿插，但正面轮廓恶化.6118像素超.5门槛，无合格改善。"
+          },
+          "link": "researches/Q3/e22/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a small local contact correction improve the actual prior flat-backed brush without visible regression?",
+              "zh": "一个小局部接触修正能否改善先前真实平背发片而不破坏可见形状？"
+            },
+            "comparison": {
+              "en": "Actual frozen e21 B256T, two local root/back controls, same host and 25 proposals, original0/90° and newly observed ±45° source-assisted masks.",
+              "zh": "实际冻结的e21 B256面，两个局部根/背控制，同宿主、25候选，原0/90°及新观测±45°源辅助掩膜。"
+            },
+            "criteria": {
+              "en": "Strict self/host/other-contact nonincrease, fixed protected region and at most .5px original frontal whole contour degradation; improve target off-root contacts before held.",
+              "zh": "严格自交、宿主/其他接触不退，保护区域固定、原正面全轮廓恶化≤.5像素；先改善目标非根接触才进入留出。"
+            },
+            "conclusion": {
+              "en": "Only two pass eligibility; neither improves off-root. Zero-contact trial36/11→0/0 but front .606→1.217px; abstain before new export/held. Original B intact.",
+              "zh": "仅两候选准入，无一改善非根接触。零穿插试验36/11→0/0但正面 .606→1.217像素；未导出新模型或留出评估，原B不变。"
+            },
+            "evidence": "researches/Q3/e22/experiment.ipynb"
+          }
         }
       ]
     },
@@ -4394,6 +4554,70 @@
               "zh": "两组8/9失败，B对照1/4。平均弯曲RMS .3232→.3061毫米，静态 .1127→.2034；新面身份对42/44，尽管原始总数更少。原源穿插不代表干净运动。"
             },
             "evidence": "researches/Q9/e16/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e17",
+          "title": {
+            "en": "Continuous torso section families",
+            "zh": "连续躯干截面函数族"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Fast ~4.8s coarse scaffold with98% held IoU still loses anatomical relief and adds native contacts.",
+            "zh": "约4.8秒快速粗模，98%留出IoU仍缺解剖起伏并新增接触。"
+          },
+          "link": "researches/Q9/e17/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do asymmetric positive support sections improve a measured editable torso beyond variable ellipse?",
+              "zh": "不对称正支持截面是否比可变椭圆更好地拟合可编辑躯干？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino torso source3198T, same1658T A variable ellipse vs B asymmetric harmonic support; six calibrated masks with true cuff/rig assistance, 13 proposals and actual five native poses.",
+              "zh": "真实CC0 Siroino躯干源3198面，同1658面A可变椭圆与B不对称谐波支持；六标定轮廓、有真实袖口/骨架辅助，13候选和五实际原生姿势。"
+            },
+            "criteria": {
+              "en": "Same open topology/true cuff P/W; rest RMS≤4mm and normal≤20°, held mean IoU≥.93 each≥.88, flex RMS≤8mm, no worse true-source self/context; B ≥10% rest RMS gain and nonworse contour.",
+              "zh": "同开放拓扑/真实边界与权重；静态RMS≤4毫米、法线≤20°，留出均值≥.93各≥.88，弯曲RMS≤8毫米，真实源自交/接触不退；B静态RMS降≥10%且轮廓不退。"
+            },
+            "conclusion": {
+              "en": "A/B7/8, B2/4; held IoU97.747→98.021% but RMS3.968→3.877mm (2.29%) and 5/6 new source-relative context pairs vs0. Actual breast/abdomen/pelvis form lost. Useful coarse scaffold, not final model.",
+              "zh": "A/B7/8、B2/4；留出IoU97.747→98.021%，RMS3.968→3.877毫米仅降2.29%，新增5/6上下文接触（源零）。胸腹盆起伏缺失；有用粗模而非成品。"
+            },
+            "evidence": "researches/Q9/e17/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e18",
+          "title": {
+            "en": "Local anatomical fields on a torso",
+            "zh": "躯干局部解剖函数修正"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "RMS2.303→1.812mm, actual sampled poses safe; comparative6/7 narrowly rejects held-depth20% gate.",
+            "zh": "RMS2.303→1.812毫米、原生样本姿势安全；对照6/7，留出深度20%门槛略未过。"
+          },
+          "link": "researches/Q9/e18/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a localized signed depth-residual field recover anatomy missed by the previous coarse torso family?",
+              "zh": "局部带符号深度残差场能否恢复旧粗躯干缺失的解剖形状？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino front patch, same498T/native rim/rig and exact outside context. A prior B coarse field reprojected to source rim; C five bounded local signed fields from three true visible-depth views. Five fresh held cameras/poses.",
+              "zh": "真实CC0 Siroino前片，同498面/原生边界/骨架及外部。A旧B粗场重投影原生边界；C从三真实可见深度拟合五有界带符号局部场。五新留出相机及姿势。"
+            },
+            "criteria": {
+              "en": "Absolute9 shape/topology/rim/native contact gates, comparative7 including held depth reduction≥20%, source relief/normal and seam checks; exact rim/outside unchanged.",
+              "zh": "绝对9项形状/拓扑/边界/原生接触门槛，比较7项含留出深度降≥20%、源起伏/法线和接缝；边界外精确不变。"
+            },
+            "conclusion": {
+              "en": "Both9/9, C6/7 comparative: held depth improves19.741% (<20%), RMS2.303→1.812mm, sampled contacts zero. Chest contrast source+1.70mm, A−6.25/C−1.71 still wrong sign. True depth/rim assistance only, not RGB or full-role art.",
+              "zh": "两组9/9，C比较6/7：留出深度改善19.741% (<20%)、RMS2.303→1.812毫米、采样接触零；胸部原+1.70毫米、A−6.25/C−1.71仍反号。真深度及边界辅助，非纯RGB或全角色美术。"
+            },
+            "evidence": "researches/Q9/e18/experiment.ipynb"
           }
         }
       ]
@@ -5637,6 +5861,126 @@
       "caption": {
         "en": "Native rest wire and full native flex, same local464T. Preserved band shifts the surrounding deformation burden.",
         "zh": "原生静态线框与实际原生弯曲，同局部464面；保护环区转移了周边形变负担。"
+      }
+    },
+    {
+      "id": "q3-two-view-hair-locks",
+      "qid": "Q3/e18",
+      "title": {
+        "en": "Actual two-view lock estimates",
+        "zh": "实际双视图发束估计"
+      },
+      "caption": {
+        "en": "Native source vs matched sweep/ellipse/cubic; high training support does not identify actual section shape.",
+        "zh": "原生源与同预算扫掠/椭圆/三次模型；训练支持较高仍不能确定真实截面。"
+      }
+    },
+    {
+      "id": "q3-third-view-hair-locks",
+      "qid": "Q3/e18",
+      "title": {
+        "en": "Actual third-view width correction",
+        "zh": "实际第三视图宽度修正"
+      },
+      "caption": {
+        "en": "One real45° width supports oriented ellipse, improves lower locks but misses centered section/absolute gates.",
+        "zh": "一真实45°宽度支持定向椭圆，改善下部发束但中心截面/绝对门槛失败。"
+      }
+    },
+    {
+      "id": "q3-native-spiral-scalar",
+      "qid": "Q3/e19",
+      "title": {
+        "en": "Native spiral scalar results",
+        "zh": "原生螺旋标量结果"
+      },
+      "caption": {
+        "en": "Aggregate metric chart only. Restricted source and all derived geometry or capture images stay private.",
+        "zh": "仅聚合指标图；受限源与全部衍生几何、捕获图像保持私有。"
+      }
+    },
+    {
+      "id": "q3-depth-correspondence-abstention",
+      "qid": "Q3/e20",
+      "title": {
+        "en": "Actual correspondence support audit",
+        "zh": "实际对应支持审计"
+      },
+      "caption": {
+        "en": "Saved real predictor maps and calibrated silhouettes; reciprocal candidates cannot verify a common proxy identity, so no gauge or geometry fit.",
+        "zh": "保存的实际预测图和标定轮廓；互选候选无法验证同代理身份，因此无尺度或几何拟合。"
+      }
+    },
+    {
+      "id": "q3-asymmetric-brush-sections",
+      "qid": "Q3/e21",
+      "title": {
+        "en": "Actual flat-backed hair profile",
+        "zh": "真实平背发束截面"
+      },
+      "caption": {
+        "en": "Native source and same-budget A ellipse/B lens/C compressed widths; local B visible shape improves but true tail/contact fail.",
+        "zh": "原生源及同预算A椭圆/B平背/C压缩宽度；B局部可见形状改善但真实尾误差/接触失败。"
+      }
+    },
+    {
+      "id": "q3-asymmetric-brush-context",
+      "qid": "Q3/e21",
+      "title": {
+        "en": "Actual retained context for hair locks",
+        "zh": "发束实际保留上下文"
+      },
+      "caption": {
+        "en": "Native nonselected layers retained for physical comparison; isolated clean shells do not establish assembly clearance.",
+        "zh": "保留原生非目标发层供物理对照；独立闭壳干净不代表组装无穿插。"
+      }
+    },
+    {
+      "id": "q3-local-root-tradeoff",
+      "qid": "Q3/e22",
+      "title": {
+        "en": "Actual local-root repair trade-off",
+        "zh": "真实局部根区修复取舍"
+      },
+      "caption": {
+        "en": "Same scored grid: first zero-target-contact trial fails original front contour; no accepted candidate.",
+        "zh": "同一已评分网格：首个零目标接触试验未过原正面轮廓门槛，无合格候选。"
+      }
+    },
+    {
+      "id": "q9-torso-section-families",
+      "qid": "Q9/e17",
+      "title": {
+        "en": "Near-perfect silhouette, incomplete anatomy",
+        "zh": "接近完整轮廓、解剖仍不足"
+      },
+      "caption": {
+        "en": "Actual Siroino source with matched ellipse and harmonic torso sections, native poses and local anatomy differences.",
+        "zh": "实际Siroino源、同预算椭圆与谐波躯干截面、原生姿势及局部解剖差异。"
+      }
+    },
+    {
+      "id": "q9-torso-context-witness",
+      "qid": "Q9/e17",
+      "title": {
+        "en": "Actual torso context-contact witness",
+        "zh": "实际躯干上下文接触证据"
+      },
+      "caption": {
+        "en": "Both coarse shapes preserve supplied cuffs yet introduce true new lower-context contacts.",
+        "zh": "两粗模保留给定边界，却新增真实下部上下文穿插。"
+      }
+    },
+    {
+      "id": "q9-anatomical-local-fields",
+      "qid": "Q9/e18",
+      "title": {
+        "en": "Actual localized anatomical field edit",
+        "zh": "真实解剖局部函数编辑"
+      },
+      "caption": {
+        "en": "Source, prior coarse initializer A, bounded local field C with native rim/visible depth assistance. Shape improves locally; chest relief and comparative gate remain unresolved.",
+        "zh": "原生源、旧粗模A、带原生边界/可见真深度辅助的局部场C。局部形状改善，胸部起伏与对照门槛仍未解决。"
       }
     }
   ],

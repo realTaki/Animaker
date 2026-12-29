@@ -1,0 +1,7 @@
+from pathlib import Path
+import json,platform,hashlib
+D=Path('.');d=json.load(open('export-receipt.json'));t=json.load(open('eval-private/truth-export.json'))
+def safe(x):return {k:v for k,v in x.items()if k not in ['cuff','obs_cuff_ids']}
+(D/'native-export-scalar.json').write_text(json.dumps({'candidates':{k:safe(v)for k,v in d.items()},'evaluator_native_original':{k:safe(v)for k,v in t.items()},'private_exact_export_receipt_sha':hashlib.sha256((D/'export-receipt.json').read_bytes()).hexdigest()},indent=2)+'\n')
+f=json.load(open('fit-receipt.json'));r=json.load(open('evaluation/result.json'))
+(D/'run-receipt.json').write_text(json.dumps({'machine':platform.machine(),'start_utc':(D/'start.utc').read_text().strip(),'prereg_utc':(D/'prereg.utc').read_text().strip(),'candidate_freeze_utc':(D/'candidate-freeze.utc').read_text().strip(),'actual_visual_end_utc':(D/'end.utc').read_text().strip(),'fit_wall_seconds':{k:v['fit_wall_seconds']for k,v in f['arms'].items()},'actual_eval_seconds':r['seconds'],'native_export_stock_wall':'Not separately timed; actual exact native files and ordinary viewer receipt retained.','author_visual':'Both fail actual torso anatomy and junction appearance. Convex sweep suppresses paired chest volume/central cleft, abdominal and hip relief, leaves jagged horizontal interface band despite exact cuffs. Actual body stock and local clay/wire examined. No new optimization.'},indent=2)+'\n')

@@ -1,0 +1,543 @@
+{
+  "scope": "Actual source native anterior patch and exact source outside native context; same source-assisted rim, true newly visible depth training oracle, frozen prior B and common chart/rig/skin. Held oblique depth/physical normals and actual native diagnostic pose, no captured motion, no hidden target fitting.",
+  "candidate_freeze_sha": "4337de86a529b6eba8715cdeee62b38a63b48415d6d34cd6bc931be8f7404826",
+  "native": {
+    "source": {
+      "V": 639,
+      "T": 1160,
+      "actual_bind_exact": true,
+      "actual_P_I_exact": true,
+      "finite_normal": true,
+      "weight_row_error": 1.145344867836684e-07,
+      "clips": [
+        "TorsoBend_X",
+        "TorsoSide_Z"
+      ],
+      "actual_cuff_P_max_m": 0.0,
+      "actual_cuff_W_max": 0.0,
+      "actual_cuff_pose_max_m": {
+        "rest": 0.0,
+        "bend_half": 0.0,
+        "bend_full": 0.0,
+        "side_half": 0.0,
+        "side_full": 0.0
+      },
+      "actual_rest_geometric_seam": {
+        "matching_rim_edges_measured": 116,
+        "mean_geometric_join_dihedral_deg": 4.984505087793953,
+        "p95_geometric_join_dihedral_deg": 12.445082058730165,
+        "max_geometric_join_dihedral_deg": 24.166084861807704
+      }
+    },
+    "A": {
+      "V": 308,
+      "T": 498,
+      "actual_bind_exact": true,
+      "actual_P_I_exact": true,
+      "finite_normal": true,
+      "weight_row_error": 8.509960025548935e-08,
+      "clips": [
+        "TorsoBend_X",
+        "TorsoSide_Z"
+      ],
+      "actual_cuff_P_max_m": 0.0,
+      "actual_cuff_W_max": 0.0,
+      "actual_cuff_pose_max_m": {
+        "rest": 0.0,
+        "bend_half": 0.0,
+        "bend_full": 0.0,
+        "side_half": 0.0,
+        "side_full": 0.0
+      },
+      "actual_rest_geometric_seam": {
+        "matching_rim_edges_measured": 116,
+        "mean_geometric_join_dihedral_deg": 11.096654216616626,
+        "p95_geometric_join_dihedral_deg": 25.278608313989213,
+        "max_geometric_join_dihedral_deg": 33.01885657947288
+      }
+    },
+    "C": {
+      "V": 308,
+      "T": 498,
+      "actual_bind_exact": true,
+      "actual_P_I_exact": true,
+      "finite_normal": true,
+      "weight_row_error": 8.509960025548935e-08,
+      "clips": [
+        "TorsoBend_X",
+        "TorsoSide_Z"
+      ],
+      "actual_cuff_P_max_m": 0.0,
+      "actual_cuff_W_max": 0.0,
+      "actual_cuff_pose_max_m": {
+        "rest": 0.0,
+        "bend_half": 0.0,
+        "bend_full": 0.0,
+        "side_half": 0.0,
+        "side_full": 0.0
+      },
+      "actual_rest_geometric_seam": {
+        "matching_rim_edges_measured": 116,
+        "mean_geometric_join_dihedral_deg": 10.507314907658321,
+        "p95_geometric_join_dihedral_deg": 25.082677521706312,
+        "max_geometric_join_dihedral_deg": 31.118165447453652
+      }
+    }
+  },
+  "states": {
+    "rest": {
+      "source": {
+        "topology": {
+          "T": 1160,
+          "V": 639,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0
+      },
+      "A": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 2.3031404429162587,
+          "candidate_to_source_RMS_mm": 2.1610326962922293,
+          "bidirectional_RMS_mm": 2.233217210017933,
+          "source_to_candidate_p95_mm": 5.31706212556071,
+          "mean_normal_deg": 11.798155102015008,
+          "p95_normal_deg": 35.60165073412926,
+          "samples_per_direction": 750
+        },
+        "views": {
+          "0": {
+            "IoU": 0.9964215955563694,
+            "symmetric_contour_px": 0.26325128233073547,
+            "common_visible_pixels": 127369,
+            "depth_RMS_mm": 3.5560058772018897,
+            "actual_screen_geometric_normal_mean_deg": 11.933756679425404
+          },
+          "1": {
+            "IoU": 0.9979069094255877,
+            "symmetric_contour_px": 0.16746666112405334,
+            "common_visible_pixels": 131147,
+            "depth_RMS_mm": 3.6167803050173344,
+            "actual_screen_geometric_normal_mean_deg": 11.475408806500463
+          },
+          "2": {
+            "IoU": 1.0,
+            "symmetric_contour_px": 0.0,
+            "common_visible_pixels": 172268,
+            "depth_RMS_mm": 2.733435484592988,
+            "actual_screen_geometric_normal_mean_deg": 11.47398584068165
+          },
+          "3": {
+            "IoU": 0.9852216748768473,
+            "symmetric_contour_px": 0.9028109593668405,
+            "common_visible_pixels": 93207,
+            "depth_RMS_mm": 4.821397649193504,
+            "actual_screen_geometric_normal_mean_deg": 11.494161185529853
+          },
+          "4": {
+            "IoU": 0.9854045251093381,
+            "symmetric_contour_px": 0.8920426568770118,
+            "common_visible_pixels": 93215,
+            "depth_RMS_mm": 4.876854552710676,
+            "actual_screen_geometric_normal_mean_deg": 11.441555989144339
+          }
+        }
+      },
+      "C": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 1.8123717630333112,
+          "candidate_to_source_RMS_mm": 1.751117900061216,
+          "bidirectional_RMS_mm": 1.7820080397342875,
+          "source_to_candidate_p95_mm": 3.833654341734124,
+          "mean_normal_deg": 10.953225241155446,
+          "p95_normal_deg": 32.358965141345045,
+          "samples_per_direction": 750
+        },
+        "views": {
+          "0": {
+            "IoU": 0.9967725691265336,
+            "symmetric_contour_px": 0.2405392381199067,
+            "common_visible_pixels": 127415,
+            "depth_RMS_mm": 2.84287465182933,
+            "actual_screen_geometric_normal_mean_deg": 10.907514402424265
+          },
+          "1": {
+            "IoU": 0.9979069094255877,
+            "symmetric_contour_px": 0.16746666112405334,
+            "common_visible_pixels": 131147,
+            "depth_RMS_mm": 2.8784598823867023,
+            "actual_screen_geometric_normal_mean_deg": 10.73974632299401
+          },
+          "2": {
+            "IoU": 1.0,
+            "symmetric_contour_px": 0.0,
+            "common_visible_pixels": 172268,
+            "depth_RMS_mm": 2.1292261300976882,
+            "actual_screen_geometric_normal_mean_deg": 10.549125165947448
+          },
+          "3": {
+            "IoU": 0.987003676658849,
+            "symmetric_contour_px": 0.8009889253882403,
+            "common_visible_pixels": 93381,
+            "depth_RMS_mm": 3.915295599636816,
+            "actual_screen_geometric_normal_mean_deg": 10.61848196432177
+          },
+          "4": {
+            "IoU": 0.9868589513791444,
+            "symmetric_contour_px": 0.8112873871067118,
+            "common_visible_pixels": 93357,
+            "depth_RMS_mm": 3.9684761407584133,
+            "actual_screen_geometric_normal_mean_deg": 10.766699556712771
+          }
+        }
+      }
+    },
+    "bend_half": {
+      "source": {
+        "topology": {
+          "T": 1160,
+          "V": 639,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0
+      },
+      "A": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 2.243324383410313,
+          "candidate_to_source_RMS_mm": 2.720192653188302,
+          "bidirectional_RMS_mm": 2.493185949710017,
+          "source_to_candidate_p95_mm": 4.234974328753839,
+          "mean_normal_deg": 12.18081033533005,
+          "p95_normal_deg": 36.33487039148728,
+          "samples_per_direction": 750
+        }
+      },
+      "C": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 1.8356419599450302,
+          "candidate_to_source_RMS_mm": 1.9629810744995897,
+          "bidirectional_RMS_mm": 1.9003783970507555,
+          "source_to_candidate_p95_mm": 3.4480709687609914,
+          "mean_normal_deg": 11.129010349830777,
+          "p95_normal_deg": 32.63235063782528,
+          "samples_per_direction": 750
+        }
+      }
+    },
+    "bend_full": {
+      "source": {
+        "topology": {
+          "T": 1160,
+          "V": 639,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0
+      },
+      "A": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 2.450966704507376,
+          "candidate_to_source_RMS_mm": 2.7391111747466352,
+          "bidirectional_RMS_mm": 2.5990351877404083,
+          "source_to_candidate_p95_mm": 4.637914133045137,
+          "mean_normal_deg": 13.11633649413326,
+          "p95_normal_deg": 37.114699778177005,
+          "samples_per_direction": 750
+        }
+      },
+      "C": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 2.0112558092895534,
+          "candidate_to_source_RMS_mm": 2.1772735839717865,
+          "bidirectional_RMS_mm": 2.0959091332715647,
+          "source_to_candidate_p95_mm": 3.9341716995642124,
+          "mean_normal_deg": 11.883820173702768,
+          "p95_normal_deg": 33.782126706835086,
+          "samples_per_direction": 750
+        }
+      }
+    },
+    "side_half": {
+      "source": {
+        "topology": {
+          "T": 1160,
+          "V": 639,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0
+      },
+      "A": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 2.219684595065967,
+          "candidate_to_source_RMS_mm": 2.3980720957308344,
+          "bidirectional_RMS_mm": 2.3106005147900452,
+          "source_to_candidate_p95_mm": 4.545520456611104,
+          "mean_normal_deg": 11.548704391933624,
+          "p95_normal_deg": 35.80745622336447,
+          "samples_per_direction": 750
+        }
+      },
+      "C": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 1.7745652767979843,
+          "candidate_to_source_RMS_mm": 1.9173847845212153,
+          "bidirectional_RMS_mm": 1.8473557228550452,
+          "source_to_candidate_p95_mm": 3.6419371412440813,
+          "mean_normal_deg": 10.523812965089,
+          "p95_normal_deg": 31.680074118912486,
+          "samples_per_direction": 750
+        }
+      }
+    },
+    "side_full": {
+      "source": {
+        "topology": {
+          "T": 1160,
+          "V": 639,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0
+      },
+      "A": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 2.1671613926060855,
+          "candidate_to_source_RMS_mm": 2.35670384324735,
+          "bidirectional_RMS_mm": 2.2639171259543907,
+          "source_to_candidate_p95_mm": 3.8162897574285304,
+          "mean_normal_deg": 11.48023324804426,
+          "p95_normal_deg": 35.18726732170452,
+          "samples_per_direction": 750
+        }
+      },
+      "C": {
+        "topology": {
+          "T": 498,
+          "V": 308,
+          "boundary": 116,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "Euler": 1
+        },
+        "self": 0,
+        "context": 0,
+        "surface": {
+          "source_to_candidate_RMS_mm": 1.7705119286969597,
+          "candidate_to_source_RMS_mm": 1.9230192954043572,
+          "bidirectional_RMS_mm": 1.848339214018317,
+          "source_to_candidate_p95_mm": 3.5070173889809175,
+          "mean_normal_deg": 10.65977566178687,
+          "p95_normal_deg": 31.278240326352428,
+          "samples_per_direction": 750
+        }
+      }
+    }
+  },
+  "views": {},
+  "anatomy": {
+    "source": {
+      "chest_bilateral_minus_midline_depth_mm": 1.6978486022059813,
+      "chest_valid_fraction": 1.0,
+      "navel_ring_minus_center_depth_mm": 5.948432585679217
+    },
+    "A": {
+      "chest_bilateral_minus_midline_depth_mm": -6.245451327411001,
+      "chest_valid_fraction": 1.0,
+      "navel_ring_minus_center_depth_mm": -0.2089154963270945
+    },
+    "C": {
+      "chest_bilateral_minus_midline_depth_mm": -1.7103288806531447,
+      "chest_valid_fraction": 1.0,
+      "navel_ring_minus_center_depth_mm": 1.7795619671349265
+    }
+  },
+  "aggregate": {
+    "A": {
+      "criteria": {
+        "same_valid_disk": true,
+        "rest_RMS": true,
+        "rest_geometric_normal": true,
+        "held_mean_depth_RMS": true,
+        "mean_held_IoU": true,
+        "each_held_IoU": true,
+        "all_flex_RMS": true,
+        "native_cuff_exact": true,
+        "source_relative_contacts": true
+      },
+      "count": 9,
+      "total": 9,
+      "all_pass": true,
+      "rest_RMS_mm": 2.3031404429162587,
+      "rest_surface_normal_deg": 11.798155102015008,
+      "held_mean_depth_RMS_mm": 3.920894773743278,
+      "held_mean_screen_normal_deg": 11.563773700256343,
+      "held_mean_IoU": 0.9929909409936284,
+      "min_held_IoU": 0.9852216748768473,
+      "mean_flex_RMS_mm": 2.270284268897435
+    },
+    "C": {
+      "criteria": {
+        "same_valid_disk": true,
+        "rest_RMS": true,
+        "rest_geometric_normal": true,
+        "held_mean_depth_RMS": true,
+        "mean_held_IoU": true,
+        "each_held_IoU": true,
+        "all_flex_RMS": true,
+        "native_cuff_exact": true,
+        "source_relative_contacts": true
+      },
+      "count": 9,
+      "total": 9,
+      "all_pass": true,
+      "rest_RMS_mm": 1.8123717630333112,
+      "rest_surface_normal_deg": 10.953225241155446,
+      "held_mean_depth_RMS_mm": 3.1468664809417897,
+      "held_mean_screen_normal_deg": 10.716313482480054,
+      "held_mean_IoU": 0.993708421318023,
+      "min_held_IoU": 0.9868589513791444,
+      "mean_flex_RMS_mm": 1.8479937436823821
+    }
+  },
+  "comparison": {
+    "criteria": {
+      "rest_RMS_gain20pct": true,
+      "visible_depth_gain20pct": false,
+      "no_held_normal_regression": true,
+      "no_flex_RMS_regression_over1mm": true,
+      "chest_contrast_error_gain30pct": true,
+      "no_new_context_vs_A": true,
+      "C_absolute_all_pass": true
+    },
+    "count": 6,
+    "total": 7,
+    "all_pass": false,
+    "rest_relative_RMS_gain": 0.21308673615297713,
+    "held_depth_relative_RMS_gain": 0.19741113635205354,
+    "chest_contrast_abs_error_A_mm": 7.943299929616982,
+    "chest_contrast_abs_error_C_mm": 3.4081774828591263
+  },
+  "seconds": 13.803034684970044
+}

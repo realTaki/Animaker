@@ -1,0 +1,5 @@
+# Source-only replay
+
+Original source-only handoff and observed controls/results are preserved. A fresh authorized replay uses the original private working layout with source-only code at the study root and exact external data; raw native source geometry, depth/raster arrays, candidate GLBs and private source outputs are not included. Verify the [current archive manifest](manifest.sha256) and [original/normalized path lineage](archive-lineage-readback.json); original historical author manifests preserve exact digests, while `*.public.sha256` lists substitute placeholders only for verified absolute external paths. A path substitution is not a new scientific execution.
+
+Set `ANIMAKE_REPO`, `ANIMAKE_E18_WORK` and `ANIMAKE_E21_WORK` to the exact prior studies and pinned repository. Source, observed 2D masks, unchanged host and actual historical B selected array are required externally. As in the original result, no held evaluator or accepted candidate exists; run only the prescribed original grid and diagnostic replay if authorized.
