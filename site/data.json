@@ -3922,6 +3922,166 @@
             },
             "evidence": "researches/Q3/e35/experiment.ipynb"
           }
+        },
+        {
+          "id": "e36",
+          "title": {
+            "en": "Native width template vs measured interpolation",
+            "zh": "原生宽度模板与实测插值"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Six shared observed widths; fixed family fails all5 gates.",
+            "zh": "共享六个实测宽度；固定族五门均失败。"
+          },
+          "link": "researches/Q3/e36/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a small fixed width-family library replace observed shape-preserving width interpolation?",
+              "zh": "少量固定宽度函数族能否取代实测保形宽度插值？"
+            },
+            "comparison": {
+              "en": "Real Pee/Bunny native development profiles; eight fresh actual Kimi/Akari physical owners. Same six observed widths per owner and known native arc: A PCHIP6 vs B3 continuous plus discrete family; 274 original held widths.",
+              "zh": "真实Pee/Bunny原生开发轮廓；8个独立Kimi/Akari真实物理发片。同每片6实测宽度及已知原生弧长：A六控件PCHIP，B三连续加离散族；274原生留出宽度。"
+            },
+            "criteria": {
+              "en": "B pooled MAE≤.85 A and ≥.20mm gain; macro MAE≤.85 A, tip≤A, max≤1.10A, each source macro≤1.05A. All five.",
+              "zh": "B微均MAE≤.85A且改善≥.20mm；宏均≤.85A、尖端≤A、最大≤1.10A、各源宏均≤1.05A。五门均需。"
+            },
+            "conclusion": {
+              "en": "Actual MAE .413→3.595mm, RMS .870→5.316, tip .496→3.312; all8 worse,0/5. Native width/arc oracle only, no image or mesh result.",
+              "zh": "实际MAE .413→3.595mm、RMS .870→5.316、尖端 .496→3.312；8片均恶化，0/5。仅原生宽度/弧长先验，无图像或网格结果。"
+            },
+            "evidence": "researches/Q3/e36/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e37",
+          "title": {
+            "en": "Adaptive native width source qualification",
+            "zh": "自适应原生宽度源资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Observed size and root class diversity fail; STOP4/6.",
+            "zh": "实测尺寸及根型多样性不足；停止4/6。"
+          },
+          "link": "researches/Q3/e37/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Is there sufficiently varied actual native source support to compare adaptive beta and measured PCHIP widths?",
+              "zh": "是否有足够多样实测原生源，以对比自适应beta及实测PCHIP宽度？"
+            },
+            "comparison": {
+              "en": "Fresh actual Miry/Miku four owners each, native arc oracle and six observed widths each; intended A6 PCHIP vs B5 adaptive beta not run. 252 unobserved rows untouched.",
+              "zh": "独立Miry/Miku各4真实发片、原生弧长先验及每片6实测宽度；未执行A6 PCHIP与B5 beta。252未观测行不读。"
+            },
+            "criteria": {
+              "en": "Require4 per source, six finite positive distinct measured rows, ≥7 unobserved rows each, measured max≥4mm, actual point and flared classes, width-vector variation≥.08.",
+              "zh": "每源4片，各6个有限正值不同观测行、≥7未观测行、实测最大≥4mm、实际尖根及展根类、宽度向量变化≥.08。"
+            },
+            "conclusion": {
+              "en": "Actual seven point, one intermediate, zero flared; Miry41 max3.646mm. 4/6 source STOP; no predictions, held or A/B conclusion.",
+              "zh": "实际7尖根、1中间、0展根；Miry41最大3.646mm。源资格4/6停止；无预测、留出、A/B结论。"
+            },
+            "evidence": "researches/Q3/e37/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e38",
+          "title": {
+            "en": "Measured-two-point adaptive width function",
+            "zh": "双尖端观测自适应宽度函数"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Fresh qualified eight; adaptive beta fails0/5.",
+            "zh": "8个独立合格发片；自适应beta 0/5失败。"
+          },
+          "link": "researches/Q3/e38/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "For narrower measured point-ended native locks, does a compact asymmetric beta bump replace measured PCHIP?",
+              "zh": "对实测双尖端窄域原生发片，紧凑非对称beta能否取代实测PCHIP？"
+            },
+            "comparison": {
+              "en": "Separate actual Miry/Miku135 screened with exactly six source widths; eight selected before 242 held widths, same known native arc. A6 PCHIP, B5 controls with145 observed-only calls each.",
+              "zh": "独立Miry/Miku 135真实片以六实测宽度筛查；8片冻结后才读242留出；同原生弧长。A6 PCHIP，B5控制每片145观测调用。"
+            },
+            "criteria": {
+              "en": "Same five numeric held gates as e36, exact original measured endpoints; both observed ends≤.08 of observed max, max≥4mm.",
+              "zh": "同e36五项留出数值门，原生已测端点精确；两实测端≤实测最大.08、最大≥4mm。"
+            },
+            "conclusion": {
+              "en": "MAE .509→.958mm, near-tip .811→1.724, max5.863→13.191,7/8 worsen and0/5. One metadata-only evaluation repair; frozen predictions unchanged.",
+              "zh": "MAE .509→.958mm、尖端 .811→1.724、最大5.863→13.191，7/8恶化、0/5；一次仅元数据评估修复，冻结预测未改。"
+            },
+            "evidence": "researches/Q3/e38/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e39",
+          "title": {
+            "en": "Actual tiny native cap to physical apex",
+            "zh": "实际微小原生端帽转物理尖极"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Physical apex closes; triangulation and new strict contacts reject6/8.",
+            "zh": "物理尖极闭合；三角质量及新严格碰撞6/8拒绝。"
+          },
+          "link": "researches/Q3/e39/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can collapsing a qualified tiny finite native end improve local triangle conditioning without physical or shape loss?",
+              "zh": "压缩合格的真实微小有限端能否改善三角条件且无物理/形状损失？"
+            },
+            "comparison": {
+              "en": "Two actual Kimi caps original A vs B18 original raw P slots to two physical points, 10 fewer triangles, preserve nonlocal positions and surviving indices/all N UV J W; rest + three rig diagnostic poses.",
+              "zh": "两真实Kimi端帽原A对B18原始P行归两物理点，少10面，不改非局部P、保留I及N/UV/J/W；静止+3诊断姿态。"
+            },
+            "criteria": {
+              "en": "Closed oriented Euler2, exact original surviving attributes, displacement and sampled distance≤.01mm, q min≥.02 and median≥10×A all four poses, no new strict original IDs, visible geometry diff≤.01%.",
+              "zh": "闭合定向Euler2，原始保留属性精确，位移及采样距离≤.01mm，四姿态q最小≥.02且中位≥10×A，无新增严格原生ID，可见几何差≤.01%。"
+            },
+            "conclusion": {
+              "en": "Tiny displacement .003077/.001915mm and silhouettes identical, hidden cap; poor fan quality remains, aggregate pairs95→33 but11 novel external IDs each pose. Strict6/8 reject.",
+              "zh": "微位移 .003077/.001915mm、轮廓一致且端帽隐藏；扇面仍差，总对95→33但每姿态新增11外部ID。严格6/8拒绝。"
+            },
+            "evidence": "researches/Q3/e39/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e40",
+          "title": {
+            "en": "Within-owner native hair skin qualification",
+            "zh": "归属内原生头发蒙皮资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Actual moving-neighbour support fails5/6; source STOP.",
+            "zh": "实际运动邻居支撑5/6失败；源资格停止。"
+          },
+          "link": "researches/Q3/e40/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do intrinsic mesh-edge neighbours within an owner offer sufficiently informative actual motion support for a weight comparison?",
+              "zh": "同归属网格边内在邻居是否有足够实际运动支撑权重对比？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane two known owners,553 original donors,1108 held-input groups,35 geometry-risk queries. Euclidean K4 vs mesh-edge Dijkstra K4 neighbours only; no weight predictions.",
+              "zh": "真实CC0 Akane两已知归属，553原生供体、1108待留出组、35几何风险；仅欧氏K4与网格边Dijkstra K4邻居，无权重预测。"
+            },
+            "criteria": {
+              "en": "Risk proximity≤3mm but native path≥15mm/≥5×; ≥80% risk queries each owner with nearby donor actual motion≥2mm and ≥2 poses median≥1mm. Source donor/duplicate validity before A/B.",
+              "zh": "风险近距≤3mm但原生路径≥15mm/≥5×；各归属≥80%风险查询有实际近供体移动≥2mm且≥2姿态中位≥1mm。A/B前供体/重复点有效。"
+            },
+            "conclusion": {
+              "en": "Geometry shortcut slots40→2, but only1/28 and2/7 actual donors support motion, medians0 in all4. Qualification5/6 STOP; no held W or pose predictions, no method verdict.",
+              "zh": "几何捷径槽40→2，但仅1/28及2/7风险查询有实际运动供体，4姿态中位均0。资格5/6停止；无留出W或姿态预测、无方法结论。"
+            },
+            "evidence": "researches/Q3/e40/experiment.ipynb"
+          }
         }
       ]
     },
@@ -9277,6 +9437,66 @@
       "caption": {
         "en": "15,028 matched pixels, B micro and coverage fail despite view macro gain. Scalar only.",
         "zh": "15028匹配像素，B微均和覆盖失败尽管视角宏均改善；仅标量。"
+      }
+    },
+    {
+      "id": "q3-native-width-family-scalar",
+      "qid": "Q3/e36",
+      "title": {
+        "en": "Actual native width function errors",
+        "zh": "实际原生宽度函数误差"
+      },
+      "caption": {
+        "en": "All8 held pieces worsen under fixed template, 0/5. Scalar only.",
+        "zh": "固定模板8片留出均恶化，0/5。仅标量。"
+      }
+    },
+    {
+      "id": "q3-native-adaptive-width-qualification-scalar",
+      "qid": "Q3/e37",
+      "title": {
+        "en": "Actual adaptive width source qualification",
+        "zh": "实际自适应宽度源资格"
+      },
+      "caption": {
+        "en": "Observed size and root diversity fail; no A/B or held.",
+        "zh": "实测尺寸及根型多样性失败；无A/B或留出。"
+      }
+    },
+    {
+      "id": "q3-native-two-point-width-scalar",
+      "qid": "Q3/e38",
+      "title": {
+        "en": "Actual measured-two-point width errors",
+        "zh": "实际双尖端观测宽度误差"
+      },
+      "caption": {
+        "en": "Fresh narrow cohort, measured PCHIP stronger; B0/5.",
+        "zh": "独立新窄域，实测PCHIP更强；B0/5。"
+      }
+    },
+    {
+      "id": "q3-native-tiny-apex-scalar",
+      "qid": "Q3/e39",
+      "title": {
+        "en": "Actual tiny apex topology/contact metrics",
+        "zh": "实际微小端帽尖极拓扑与接触"
+      },
+      "caption": {
+        "en": "10 fewer triangles but new pair identities and poor fan; 6/8.",
+        "zh": "少10面仍有新碰撞对与差扇面；6/8。"
+      }
+    },
+    {
+      "id": "q3-native-intrinsic-skin-qualification-scalar",
+      "qid": "Q3/e40",
+      "title": {
+        "en": "Actual hair donor-motion support",
+        "zh": "实际头发供体运动支撑"
+      },
+      "caption": {
+        "en": "Geometric shortcuts improve but actual moving donor support fails; no prediction.",
+        "zh": "几何捷径改善但实际运动供体不足；无预测。"
       }
     }
   ],

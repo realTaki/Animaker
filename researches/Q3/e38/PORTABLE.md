@@ -1,0 +1,5 @@
+Acquire exact credited originals under authorized terms. Private source filename layout/digests/material selectors in native_profiles.py. CPU Python NumPy/SciPy and Animake base/qa posed_glb.py/topology_gate.py; PYTHONPATH to base/qa.
+1. `python code/qualify.py SOURCE_ROOT PRIVATE_QUAL` freezes original chart/arc roster before six input widths, screens endpoints and size, then deterministic four actual source pieces per asset. No held widths.
+2. Seal qualification and prospective code; `python code/predict.py PRIVATE_QUAL PRIVATE_PRED` estimates A/B from same observed values, no mesh reader. Seal candidate hashes before evaluator.
+3. `python code/evaluate.py SOURCE_ROOT PRIVATE_QUAL PRIVATE_PRED PRIVATE_EVAL` independent original held widths and actual errors. Original prefreeze evaluator and exact one-line descriptive schema amendment preserved; no changes to prediction or metric.
+4. `python code/verify_aggregate.py PRIVATE_EVAL` independent aggregate readback, no additional fit. All private native measurements and candidates stay local. Reader uses aggregate result only.

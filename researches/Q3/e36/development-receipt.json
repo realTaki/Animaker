@@ -1,0 +1,73 @@
+{
+  "development_source_sha256": {
+    "Pee-AvatarSample-A": "8fa54b3a91843e6d6085021acbd65ce0c2dd4b73598ed24af12357b436faf2fc",
+    "Bunny-Motherpecker": "53c9082c92eabccdb5a6bdbb5df64cae20d81cf6116eb1b6b6c7b21467ffec93"
+  },
+  "sources": {
+    "Pee-AvatarSample-A": {
+      "physical_owners": 74,
+      "native_selected_T": 8872,
+      "shared_exact_rest_duplicate_max_m": 0.0,
+      "topology_eligible": 32,
+      "profile_count": 32
+    },
+    "Bunny-Motherpecker": {
+      "physical_owners": 107,
+      "native_selected_T": 28216,
+      "shared_exact_rest_duplicate_max_m": 0.0,
+      "topology_eligible": 100,
+      "profile_count": 90
+    }
+  },
+  "native_profile_count": 122,
+  "registry": [
+    {
+      "family": "flared-mid",
+      "source_counts": {
+        "Bunny-Motherpecker": 53
+      }
+    },
+    {
+      "family": "point-late",
+      "source_counts": {
+        "Pee-AvatarSample-A": 5
+      }
+    },
+    {
+      "family": "point-mid",
+      "source_counts": {
+        "Pee-AvatarSample-A": 27,
+        "Bunny-Motherpecker": 35
+      }
+    }
+  ],
+  "excluded_small_groups": {
+    "flared-early": 2
+  },
+  "prototype_separation": [
+    {
+      "a": "flared-mid",
+      "b": "point-late",
+      "normalized_rms_distance": 0.12706589634235926
+    },
+    {
+      "a": "flared-mid",
+      "b": "point-mid",
+      "normalized_rms_distance": 0.15247892926027087
+    },
+    {
+      "a": "point-late",
+      "b": "point-mid",
+      "normalized_rms_distance": 0.11209891459107726
+    }
+  ],
+  "gates": {
+    "atleast3_registry_families": true,
+    "both_point_and_flared": true,
+    "both_actual_developer_sources": true,
+    "family_prototypes_separated_ge0015": true
+  },
+  "qualified": true,
+  "private_library_sha256": "559bc67d49a3de115620fcc40b784a6f558d2455d24ce90f16c02d06d8f63116",
+  "elapsed_s": 0.7612762750359252
+}

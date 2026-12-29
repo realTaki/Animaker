@@ -1,0 +1,98 @@
+{
+  "source_sha256": "68e1b0b1393af9010762dcea2aaa037a92cc4bb6e1c501b8929e45aa99db4409",
+  "source_native_geometry_scope": "original bind-local POSITION and indexed triangles; no W-derived rendered coordinates in input",
+  "source_total_hair_T": 10945,
+  "source_owners_total": 23,
+  "target_owners": [
+    {
+      "owner": 1,
+      "physical_vertices": 995,
+      "source_T": 1974,
+      "donors": 331,
+      "queries": 664,
+      "risk_queries": 28,
+      "A_shortcut_slots": 33,
+      "B_shortcut_slots": 1,
+      "B_any_shortcut_queries": 1,
+      "neighbor_lists_differ_queries": 528,
+      "A_direct_mm_median": 12.928784097232832,
+      "B_graph_mm_median": 16.606442377138023,
+      "A_shortcut_min_geo_ratio": 12.787652289960622,
+      "graph_min_minus_euclidean_mm": -1.4210854715202004e-14,
+      "risk_donor_actual_motion": {
+        "risk_n": 28,
+        "fraction_with_union_near_actual_donor_max_ge2mm": 0.03571428571428571,
+        "median_max_near_donor_mm_each_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_donor_motion_mm": 9.81830953023619
+      }
+    },
+    {
+      "owner": 2,
+      "physical_vertices": 666,
+      "source_T": 1330,
+      "donors": 222,
+      "queries": 444,
+      "risk_queries": 7,
+      "A_shortcut_slots": 7,
+      "B_shortcut_slots": 1,
+      "B_any_shortcut_queries": 1,
+      "neighbor_lists_differ_queries": 324,
+      "A_direct_mm_median": 17.058888547433384,
+      "B_graph_mm_median": 20.05889076145302,
+      "A_shortcut_min_geo_ratio": 11.350579461801791,
+      "graph_min_minus_euclidean_mm": -1.4210854715202004e-14,
+      "risk_donor_actual_motion": {
+        "risk_n": 7,
+        "fraction_with_union_near_actual_donor_max_ge2mm": 0.2857142857142857,
+        "median_max_near_donor_mm_each_pose": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "max_donor_motion_mm": 66.14878442053542
+      }
+    }
+  ],
+  "targets_physical_count": 1661,
+  "donors": 553,
+  "held_queries": 1108,
+  "risk_queries": 35,
+  "candidate_not_run": true,
+  "query_W_read": false,
+  "query_posed_points_read": false,
+  "exact_source_original_raw_donor_count": 756,
+  "donor_normalized_duplicate_max_error": 0.0,
+  "donor_independent_lbs_max_error_m": 4.440892098500626e-16,
+  "native_bind_matrix_spread_max": 6.424805265581313e-08,
+  "source_native_authored_clips": 0,
+  "diagnostic_actual_root_names": [
+    "back.001",
+    "back_.L.001",
+    "back_.R.001",
+    "front_.L.001",
+    "front_.R.001",
+    "hair_front.001"
+  ],
+  "private_roster_sha256": "2a2dc90229ceac39bbb1ac461c67c0acf2dfa67c4ca20a28da90c346eff57e82",
+  "timing_seconds": {
+    "geometry": 0.04049184697214514,
+    "A_euclidean_neighbor_compute": 0.011473385035060346,
+    "B_graph_neighbor_compute": 0.07365111890248954,
+    "qualification_total": 0.2627025260590017
+  },
+  "gates": {
+    "source_native_geometry_and_binding": true,
+    "identical_exact_group_disjoint_split": true,
+    "query_donor_minimum_and_exact_K4": true,
+    "geometry_shortcut_risk_minimum": true,
+    "donor_native_duplicate_W_and_LBS": true,
+    "actual_donor_motion_support": false
+  },
+  "qualified": false
+}

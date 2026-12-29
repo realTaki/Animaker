@@ -1,0 +1,627 @@
+{
+  "exact_source_independent_observed_readback_mm": 0.0,
+  "candidate_complete_eight": true,
+  "source_development_library_freeze_sha256": "559bc67d49a3de115620fcc40b784a6f558d2455d24ce90f16c02d06d8f63116",
+  "target_observed_input_sha256": "07b37bb4014eebb1af5de912b13983e1590c0528a400f6a1cf5b71d92c5c4cd2",
+  "private_prediction_sha256": "62e281861e8be95d263ec8aaad16841d9dfd59f72a4104c29d24b5bc14c57dba",
+  "selected_pieces": 8,
+  "observed_rows": 48,
+  "held_rows": 274,
+  "metrics": {
+    "A": {
+      "all": {
+        "N": 274,
+        "mean_mm": 0.4125106406031974,
+        "RMS_mm": 0.8700566448542565,
+        "P95_mm": 1.5579855184015416,
+        "max_mm": 4.800568518941219
+      },
+      "near_root": {
+        "N": 51,
+        "mean_mm": 0.8383722779074607,
+        "RMS_mm": 1.5875263996140894,
+        "P95_mm": 4.444925643778598,
+        "max_mm": 4.800568518941219
+      },
+      "near_tip": {
+        "N": 52,
+        "mean_mm": 0.49606504054083533,
+        "RMS_mm": 0.9970214871845129,
+        "P95_mm": 2.471038930518791,
+        "max_mm": 3.740552015936915
+      }
+    },
+    "B": {
+      "all": {
+        "N": 274,
+        "mean_mm": 3.5953989743519132,
+        "RMS_mm": 5.315790387257853,
+        "P95_mm": 12.30164866010915,
+        "max_mm": 13.980845143607688
+      },
+      "near_root": {
+        "N": 51,
+        "mean_mm": 5.930407518804871,
+        "RMS_mm": 8.206578612900577,
+        "P95_mm": 13.595099367081907,
+        "max_mm": 13.980845143607688
+      },
+      "near_tip": {
+        "N": 52,
+        "mean_mm": 3.3119231134852596,
+        "RMS_mm": 4.259527379832013,
+        "P95_mm": 8.403962153448468,
+        "max_mm": 9.18906509457041
+      }
+    }
+  },
+  "piece_macro_normalized_MAE": {
+    "A": 0.019348250671844088,
+    "B": 0.09524717485989015
+  },
+  "source_macro_normalized_MAE": {
+    "Kimi": {
+      "A": 0.022377498266566716,
+      "B": 0.05914377652139173
+    },
+    "Akari-Kira": {
+      "A": 0.016319003077121457,
+      "B": 0.13135057319838855
+    }
+  },
+  "piece_rows": [
+    {
+      "source": "Kimi",
+      "owner": 80,
+      "source_rings": 16,
+      "held_count": 10,
+      "observed_count": 6,
+      "observed_root_class": "point",
+      "selected_family": "point-late",
+      "held_near_root_count": 2,
+      "held_near_tip_count": 2,
+      "actual_max_held_width_mm": 6.968604281283781,
+      "actual_held_peak_arc_fraction": 0.46623846457809554,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 10,
+          "mean_mm": 0.10773802821174314,
+          "RMS_mm": 0.1413310220668452,
+          "P95_mm": 0.25813833932308994,
+          "max_mm": 0.32153422853325964
+        },
+        "near_root": {
+          "N": 2,
+          "mean_mm": 0.21383231241613743,
+          "RMS_mm": 0.23942422719627232,
+          "P95_mm": 0.3107640369215474,
+          "max_mm": 0.32153422853325964
+        },
+        "near_tip": {
+          "N": 2,
+          "mean_mm": 0.043377645193038994,
+          "RMS_mm": 0.058619349338281855,
+          "P95_mm": 0.07886331119529659,
+          "max_mm": 0.08280616297332521
+        },
+        "normalized_MAE": 0.015460488766897703,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.16058447492352101,
+        "held_peak_arc_fraction_abs_error": 0.06670036797315881
+      },
+      "B": {
+        "held": {
+          "N": 10,
+          "mean_mm": 0.49638298058120417,
+          "RMS_mm": 0.557010466662045,
+          "P95_mm": 0.941230415437327,
+          "max_mm": 1.0725012458507934
+        },
+        "near_root": {
+          "N": 2,
+          "mean_mm": 0.5281605061385237,
+          "RMS_mm": 0.5854693135495637,
+          "P95_mm": 0.7555255110526343,
+          "max_mm": 0.7807882893764244
+        },
+        "near_tip": {
+          "N": 2,
+          "mean_mm": 0.791611569811991,
+          "RMS_mm": 0.8399689801209257,
+          "P95_mm": 1.0444122782469132,
+          "max_mm": 1.0725012458507934
+        },
+        "normalized_MAE": 0.07123133421629141,
+        "observed_train_MAE_mm": 0.28220133852791607,
+        "held_peak_width_abs_error_mm": 0.48239538040833096,
+        "held_peak_arc_fraction_abs_error": 0.06670036797315881
+      }
+    },
+    {
+      "source": "Kimi",
+      "owner": 58,
+      "source_rings": 32,
+      "held_count": 26,
+      "observed_count": 6,
+      "observed_root_class": "flared",
+      "selected_family": "flared-mid",
+      "held_near_root_count": 5,
+      "held_near_tip_count": 5,
+      "actual_max_held_width_mm": 4.418475191325092,
+      "actual_held_peak_arc_fraction": 0.31795501078124777,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 26,
+          "mean_mm": 0.0588630357310334,
+          "RMS_mm": 0.10096831930003437,
+          "P95_mm": 0.24625039732341514,
+          "max_mm": 0.32085536388050195
+        },
+        "near_root": {
+          "N": 5,
+          "mean_mm": 0.07473400808630659,
+          "RMS_mm": 0.07703233706019524,
+          "P95_mm": 0.09803694249222658,
+          "max_mm": 0.09968276503072238
+        },
+        "near_tip": {
+          "N": 5,
+          "mean_mm": 0.1853942026516237,
+          "RMS_mm": 0.2129722500762526,
+          "P95_mm": 0.3087596201387757,
+          "max_mm": 0.32085536388050195
+        },
+        "normalized_MAE": 0.013322024721696015,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.012629869046471676,
+        "held_peak_arc_fraction_abs_error": 0.06474623456296569
+      },
+      "B": {
+        "held": {
+          "N": 26,
+          "mean_mm": 0.20658165621328567,
+          "RMS_mm": 0.23606695400900213,
+          "P95_mm": 0.4459787607996145,
+          "max_mm": 0.49617729541843225
+        },
+        "near_root": {
+          "N": 5,
+          "mean_mm": 0.11932430302790165,
+          "RMS_mm": 0.12933511532663827,
+          "P95_mm": 0.17322113360070243,
+          "max_mm": 0.17619950352022418
+        },
+        "near_tip": {
+          "N": 5,
+          "mean_mm": 0.35752453129652034,
+          "RMS_mm": 0.37338509853072716,
+          "P95_mm": 0.48917798172770244,
+          "max_mm": 0.49617729541843225
+        },
+        "normalized_MAE": 0.04675406045480868,
+        "observed_train_MAE_mm": 0.15914498393841137,
+        "held_peak_width_abs_error_mm": 0.19551930671547169,
+        "held_peak_arc_fraction_abs_error": 0.0
+      }
+    },
+    {
+      "source": "Kimi",
+      "owner": 42,
+      "source_rings": 40,
+      "held_count": 34,
+      "observed_count": 6,
+      "observed_root_class": "point",
+      "selected_family": "point-mid",
+      "held_near_root_count": 6,
+      "held_near_tip_count": 6,
+      "actual_max_held_width_mm": 32.78514810640331,
+      "actual_held_peak_arc_fraction": 0.5648796245496747,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 34,
+          "mean_mm": 0.539753232232282,
+          "RMS_mm": 1.0589146377281735,
+          "P95_mm": 2.9253663364910034,
+          "max_mm": 3.740552015936915
+        },
+        "near_root": {
+          "N": 6,
+          "mean_mm": 0.2503019676824883,
+          "RMS_mm": 0.32360639143075426,
+          "P95_mm": 0.5322204229692264,
+          "max_mm": 0.5710917833661266
+        },
+        "near_tip": {
+          "N": 6,
+          "mean_mm": 2.0695568223304037,
+          "RMS_mm": 2.461926267816369,
+          "P95_mm": 3.678107052333168,
+          "max_mm": 3.740552015936915
+        },
+        "normalized_MAE": 0.01646334585649964,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.1259731682437888,
+        "held_peak_arc_fraction_abs_error": 0.0
+      },
+      "B": {
+        "held": {
+          "N": 34,
+          "mean_mm": 1.084353487965103,
+          "RMS_mm": 1.4852853370968702,
+          "P95_mm": 3.431529430679462,
+          "max_mm": 4.200821049946162
+        },
+        "near_root": {
+          "N": 6,
+          "mean_mm": 0.6748306174037971,
+          "RMS_mm": 0.7572958755133508,
+          "P95_mm": 1.1458633075254125,
+          "max_mm": 1.1857515425661056
+        },
+        "near_tip": {
+          "N": 6,
+          "mean_mm": 3.0965218805792247,
+          "RMS_mm": 3.1836002943955517,
+          "P95_mm": 4.115152110388374,
+          "max_mm": 4.200821049946162
+        },
+        "normalized_MAE": 0.03307453376284478,
+        "observed_train_MAE_mm": 0.5763383573840155,
+        "held_peak_width_abs_error_mm": 0.39605215913660885,
+        "held_peak_arc_fraction_abs_error": 0.025670762517709056
+      }
+    },
+    {
+      "source": "Kimi",
+      "owner": 38,
+      "source_rings": 41,
+      "held_count": 35,
+      "observed_count": 6,
+      "observed_root_class": "point",
+      "selected_family": "point-late",
+      "held_near_root_count": 6,
+      "held_near_tip_count": 7,
+      "actual_max_held_width_mm": 7.686886448084515,
+      "actual_held_peak_arc_fraction": 0.45059391805934695,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 35,
+          "mean_mm": 0.3402533696374895,
+          "RMS_mm": 0.6479226734032736,
+          "P95_mm": 1.7346334621041202,
+          "max_mm": 2.348411381415289
+        },
+        "near_root": {
+          "N": 6,
+          "mean_mm": 0.19128075888549037,
+          "RMS_mm": 0.24552683475358783,
+          "P95_mm": 0.3938118809333224,
+          "max_mm": 0.4192688295200022
+        },
+        "near_tip": {
+          "N": 7,
+          "mean_mm": 1.1391913868812773,
+          "RMS_mm": 1.4088120170071272,
+          "P95_mm": 2.270481760063076,
+          "max_mm": 2.348411381415289
+        },
+        "normalized_MAE": 0.044264133721173514,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.13548626454974944,
+        "held_peak_arc_fraction_abs_error": 0.0751025936180692
+      },
+      "B": {
+        "held": {
+          "N": 35,
+          "mean_mm": 0.6573454601957933,
+          "RMS_mm": 0.8029414583258591,
+          "P95_mm": 1.4277715493739649,
+          "max_mm": 2.3367761826289213
+        },
+        "near_root": {
+          "N": 6,
+          "mean_mm": 0.679395004828688,
+          "RMS_mm": 0.7170021359431732,
+          "P95_mm": 0.9510981710026947,
+          "max_mm": 0.9851843217474467
+        },
+        "near_tip": {
+          "N": 7,
+          "mean_mm": 1.1344527420437227,
+          "RMS_mm": 1.3306909505419553,
+          "P95_mm": 2.16205451741503,
+          "max_mm": 2.3367761826289213
+        },
+        "normalized_MAE": 0.08551517765162206,
+        "observed_train_MAE_mm": 0.4016587064387667,
+        "held_peak_width_abs_error_mm": 0.505548225151462,
+        "held_peak_arc_fraction_abs_error": 0.17524428742738746
+      }
+    },
+    {
+      "source": "Akari-Kira",
+      "owner": 57,
+      "source_rings": 18,
+      "held_count": 12,
+      "observed_count": 6,
+      "observed_root_class": "point",
+      "selected_family": "point-mid",
+      "held_near_root_count": 2,
+      "held_near_tip_count": 2,
+      "actual_max_held_width_mm": 10.486057401505734,
+      "actual_held_peak_arc_fraction": 0.48028219202202727,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 12,
+          "mean_mm": 0.25338194417147697,
+          "RMS_mm": 0.3613233519632356,
+          "P95_mm": 0.6765809370553075,
+          "max_mm": 1.006406152923844
+        },
+        "near_root": {
+          "N": 2,
+          "mean_mm": 0.6809222827751038,
+          "RMS_mm": 0.7547151150643933,
+          "P95_mm": 0.9738577659089699,
+          "max_mm": 1.006406152923844
+        },
+        "near_tip": {
+          "N": 2,
+          "mean_mm": 0.043262838108200974,
+          "RMS_mm": 0.05403803419510764,
+          "P95_mm": 0.07240444311858303,
+          "max_mm": 0.0756423992308477
+        },
+        "normalized_MAE": 0.024163699898790643,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.3923704204021412,
+        "held_peak_arc_fraction_abs_error": 0.058611404866176386
+      },
+      "B": {
+        "held": {
+          "N": 12,
+          "mean_mm": 0.9643062720467311,
+          "RMS_mm": 1.0597996417115467,
+          "P95_mm": 1.498951378165051,
+          "max_mm": 1.5824823575086988
+        },
+        "near_root": {
+          "N": 2,
+          "mean_mm": 1.5065451035599282,
+          "RMS_mm": 1.5084576943347383,
+          "P95_mm": 1.5748886321138218,
+          "max_mm": 1.5824823575086988
+        },
+        "near_tip": {
+          "N": 2,
+          "mean_mm": 1.1513993664757254,
+          "RMS_mm": 1.1776463773458505,
+          "P95_mm": 1.3739205925500795,
+          "max_mm": 1.3986451732250078
+        },
+        "normalized_MAE": 0.09196080424929418,
+        "observed_train_MAE_mm": 0.6772624476959793,
+        "held_peak_width_abs_error_mm": 0.11329638596425617,
+        "held_peak_arc_fraction_abs_error": 0.05814414395605094
+      }
+    },
+    {
+      "source": "Akari-Kira",
+      "owner": 43,
+      "source_rings": 29,
+      "held_count": 23,
+      "observed_count": 6,
+      "observed_root_class": "point",
+      "selected_family": "point-mid",
+      "held_near_root_count": 4,
+      "held_near_tip_count": 4,
+      "actual_max_held_width_mm": 17.46152196104276,
+      "actual_held_peak_arc_fraction": 0.5287217152837899,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 23,
+          "mean_mm": 0.15729936284719404,
+          "RMS_mm": 0.2234272860986549,
+          "P95_mm": 0.5181537296420895,
+          "max_mm": 0.7062152309574508
+        },
+        "near_root": {
+          "N": 4,
+          "mean_mm": 0.15077557928924645,
+          "RMS_mm": 0.15301857856915654,
+          "P95_mm": 0.17261921003660952,
+          "max_mm": 0.17296417963441435
+        },
+        "near_tip": {
+          "N": 4,
+          "mean_mm": 0.3964508008235734,
+          "RMS_mm": 0.46802357987307036,
+          "P95_mm": 0.6820039924776996,
+          "max_mm": 0.7062152309574508
+        },
+        "normalized_MAE": 0.00900834206766937,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.09052726372490838,
+        "held_peak_arc_fraction_abs_error": 0.0
+      },
+      "B": {
+        "held": {
+          "N": 23,
+          "mean_mm": 1.069797049726215,
+          "RMS_mm": 1.207632404211329,
+          "P95_mm": 1.7491051687112331,
+          "max_mm": 1.843169023734573
+        },
+        "near_root": {
+          "N": 4,
+          "mean_mm": 0.8119099517977603,
+          "RMS_mm": 0.8442606008251413,
+          "P95_mm": 1.0684675505531285,
+          "max_mm": 1.1069524593485145
+        },
+        "near_tip": {
+          "N": 4,
+          "mean_mm": 0.993145639409748,
+          "RMS_mm": 1.1648903502439916,
+          "P95_mm": 1.6251270800275976,
+          "max_mm": 1.668319445080904
+        },
+        "normalized_MAE": 0.06126596823077439,
+        "observed_train_MAE_mm": 0.8516568952196115,
+        "held_peak_width_abs_error_mm": 0.8012550549525557,
+        "held_peak_arc_fraction_abs_error": 0.10916763507952687
+      }
+    },
+    {
+      "source": "Akari-Kira",
+      "owner": 23,
+      "source_rings": 72,
+      "held_count": 66,
+      "observed_count": 6,
+      "observed_root_class": "point",
+      "selected_family": "point-late",
+      "held_near_root_count": 13,
+      "held_near_tip_count": 13,
+      "actual_max_held_width_mm": 31.993338997385518,
+      "actual_held_peak_arc_fraction": 0.20834574671201286,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 66,
+          "mean_mm": 0.7178566919568742,
+          "RMS_mm": 1.4112028333351199,
+          "P95_mm": 4.240764724656043,
+          "max_mm": 4.800568518941219
+        },
+        "near_root": {
+          "N": 13,
+          "mean_mm": 2.458518929972838,
+          "RMS_mm": 3.076943811101534,
+          "P95_mm": 4.790065939539545,
+          "max_mm": 4.800568518941219
+        },
+        "near_tip": {
+          "N": 13,
+          "mean_mm": 0.1063796422233643,
+          "RMS_mm": 0.11187548283459381,
+          "P95_mm": 0.13604908797001228,
+          "max_mm": 0.1373572690528171
+        },
+        "normalized_MAE": 0.022437692171346578,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 0.672620111399489,
+        "held_peak_arc_fraction_abs_error": 0.02822856705877355
+      },
+      "B": {
+        "held": {
+          "N": 66,
+          "mean_mm": 6.878124156623312,
+          "RMS_mm": 7.9036595723201195,
+          "P95_mm": 13.45645641265191,
+          "max_mm": 13.980845143607688
+        },
+        "near_root": {
+          "N": 13,
+          "mean_mm": 11.979607589792426,
+          "RMS_mm": 12.18150192522416,
+          "P95_mm": 13.955383099207934,
+          "max_mm": 13.980845143607688
+        },
+        "near_tip": {
+          "N": 13,
+          "mean_mm": 5.723876757245517,
+          "RMS_mm": 6.402453118152986,
+          "P95_mm": 8.971077867880055,
+          "max_mm": 9.18906509457041
+        },
+        "normalized_MAE": 0.21498613061879504,
+        "observed_train_MAE_mm": 4.974638395100817,
+        "held_peak_width_abs_error_mm": 2.8560164750189934,
+        "held_peak_arc_fraction_abs_error": 0.5796028814141414
+      }
+    },
+    {
+      "source": "Akari-Kira",
+      "owner": 8,
+      "source_rings": 74,
+      "held_count": 68,
+      "observed_count": 6,
+      "observed_root_class": "flared",
+      "selected_family": "flared-mid",
+      "held_near_root_count": 13,
+      "held_near_tip_count": 13,
+      "actual_max_held_width_mm": 39.741873265024324,
+      "actual_held_peak_arc_fraction": 0.20550626506711495,
+      "source_observed_width_replay_abs_mm": 0.0,
+      "A": {
+        "held": {
+          "N": 68,
+          "mean_mm": 0.38415600200360583,
+          "RMS_mm": 0.5420832221545491,
+          "P95_mm": 1.329028216963561,
+          "max_mm": 1.544562590593337
+        },
+        "near_root": {
+          "N": 13,
+          "mean_mm": 0.4138817058657483,
+          "RMS_mm": 0.4872582801166261,
+          "P95_mm": 0.8241525517273098,
+          "max_mm": 1.0243925983202828
+        },
+        "near_tip": {
+          "N": 13,
+          "mean_mm": 0.10267007183949581,
+          "RMS_mm": 0.10832953269366198,
+          "P95_mm": 0.13791528273482284,
+          "max_mm": 0.14241419340715922
+        },
+        "normalized_MAE": 0.009666278170679247,
+        "observed_train_MAE_mm": 0.0,
+        "held_peak_width_abs_error_mm": 1.0519123568889768,
+        "held_peak_arc_fraction_abs_error": 0.027387664662271965
+      },
+      "B": {
+        "held": {
+          "N": 68,
+          "mean_mm": 6.247000803852917,
+          "RMS_mm": 7.144073094797575,
+          "P95_mm": 12.79122116863116,
+          "max_mm": 13.159374454484912
+        },
+        "near_root": {
+          "N": 13,
+          "mean_mm": 10.052066039740343,
+          "RMS_mm": 10.70941708461885,
+          "P95_mm": 13.103526149445097,
+          "max_mm": 13.159374454484912
+        },
+        "near_tip": {
+          "N": 13,
+          "mean_mm": 4.741775114812564,
+          "RMS_mm": 5.015826897160252,
+          "P95_mm": 6.313209889438521,
+          "max_mm": 6.525457464158869
+        },
+        "normalized_MAE": 0.15718938969469065,
+        "observed_train_MAE_mm": 4.674808567935641,
+        "held_peak_width_abs_error_mm": 0.9330851522910777,
+        "held_peak_arc_fraction_abs_error": 0.5205348772544227
+      }
+    }
+  ],
+  "primary_gates": {
+    "B_pooled_MAE_relative15_abs020mm": false,
+    "B_piece_macro_normalized_relative15": false,
+    "B_near_tip_MAE_noninferior": false,
+    "B_worst_max_le110pct": false,
+    "B_each_source_macro_le105pct": false
+  },
+  "scope_pass": false,
+  "actual_eval_seconds": 0.6754421660443768
+}

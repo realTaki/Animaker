@@ -1,0 +1,11 @@
+# Q3/e37 — Adaptive asymmetric native width-function qualification
+
+**STOP before A/B, source qualification4/6.** Separate actual fresh source cohort, not a retune of e36. Intended comparison same six native sparse measured widths and exact shared known native centroid arc: strong PCHIP six editable widths vs adaptive positive beta bump with two observed endpoints and fitted p/q/amplitude (five continuous values, bounded deterministic 145 objective calls). No actual candidate or hidden widths evaluated.
+
+Actual private sources: Miry-imagine-anime by akanq / miry <33 ([native source](https://hub.vroid.com/en/characters/2559283927530836058/models/1855567513615907649), permitted noncommercial private research, attribution required), Miku39s by mother pecker ([native source](https://hub.vroid.com/en/characters/6808218335561003361/models/8053247685101788409), attribution required, character IP rights separate). Raw, original/derived source geometry, native width arrays, private profile curves and renderings stay private; only original code and scalar results archived.
+
+The actual source topology-only scout had 70/70 Miry and 83/86 Miku compatible native cyclic charts. After exclusions for earlier target studies, select four per asset using predetermined native centerline arc length ranks, before measuring six observed actual widths. Native actual eight selected charts, 23–46 native rows, 48 sparse original observed widths and 252 original hidden rows. One real narrow Miry owner41 has max observed 3.646 mm, below the frozen 4 mm eligibility floor; seven observed point-root, one intermediate, no flared-root piece. Thus actual chart/evidence count/observed variation meets4 gates but intended root-class diversity and size fail2. Those labels describe the actual higher-end width relative to observed max, not certified scalp attachment or semantic artist hair lock.
+
+No held truth read, no candidate or alternate roster, no relaxed gate. This is a source-scope limitation, not a result whether variable asymmetric beta approximates native width. The previous e36 result remains independent. A subsequent narrowly posed two-point taper test requires a separate prospective scope and new targets, not replacing this STOP.
+
+[Exact qualification protocol](protocol.md) · [Scalar source result](result.json) · [Executed reader](experiment.ipynb)
