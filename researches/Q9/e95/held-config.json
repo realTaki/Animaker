@@ -1,0 +1,12 @@
+{
+ "resolution":512,"cameraTarget":[0,0.6982561803808531,0.037882000207901],"cameraSpanM":0.56,
+ "thresholds":{"knownHardAnchorMaxMm":0.001,"unknownRawRMSMm":2.0,"unknownRawP95Mm":4.0,"unknownRawMaxMm":10.0,"heldLocalWorldRMSMm":2.0,"heldLocalWorldP95Mm":4.0,"heldLocalWorldMaxMm":10.0,"directVsStockMaxMm":0.05,"rawPhysicalDuplicateMaxM":1e-8,"degenerateTwiceAreaM2":1e-12,"localAreaRatioMin":0.25,"localAreaRatioMax":4.0,"newSourceFacingReversedCount":0,"newStrictPairCount":0,"newDegenerateCount":0,"seamP95MaxDeg":20,"seamMaxDeg":45,"seamPerEdgeIncreaseMaxDeg":10,"minLocalVisibleMaskIoU":0.98,"maxLocalDepthMAEMm":2,"maxLocalDepthP95AbsMm":4,"minStockMaskIoU":0.985,"maxStockCommonRGBMAE255":3,"minimumBUnknownRMSGain":0.10,"BSeamP95NoninferiorityDeg":1.0,"BHeldLocalWorldNoninferiorityRatio":1.10,"BLocalDepthNoninferiorityRatio":1.10},
+ "cases":[
+ {"id":"REST-OBLIQUE","yaw":35,"pitch":15,"turns":{}},
+ {"id":"REST-LOW","yaw":-135,"pitch":-30,"turns":{}},
+ {"id":"FLEX-L","yaw":55,"pitch":8,"turns":{"UpperLeg_L":[["x",30]],"LowerLeg_L":[["x",25]]}},
+ {"id":"ABDUCT-L","yaw":-28,"pitch":-10,"turns":{"UpperLeg_L":[["z",-25]]}},
+ {"id":"BILATERAL","yaw":135,"pitch":-12,"turns":{"UpperLeg_L":[["z",-20]],"UpperLeg_R":[["z",20]]}},
+ {"id":"COMBINED","yaw":-70,"pitch":7,"turns":{"UpperLeg_L":[["x",35],["z",-12]],"UpperLeg_R":[["x",-15]],"LowerLeg_L":[["x",25]]}}
+ ]
+}

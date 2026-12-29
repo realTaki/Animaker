@@ -1,0 +1,110 @@
+{
+  "fineResolution": 512,
+  "cases": [
+    {
+      "id": "REST-OBLIQUE",
+      "yaw": 35,
+      "pitch": 15,
+      "turns": {}
+    },
+    {
+      "id": "REST-LOW",
+      "yaw": -135,
+      "pitch": -30,
+      "turns": {}
+    },
+    {
+      "id": "FLEX-L",
+      "yaw": 55,
+      "pitch": 8,
+      "turns": {
+        "UpperLeg_L": [
+          [
+            "x",
+            30
+          ]
+        ],
+        "LowerLeg_L": [
+          [
+            "x",
+            25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "ABDUCT-L",
+      "yaw": -28,
+      "pitch": -10,
+      "turns": {
+        "UpperLeg_L": [
+          [
+            "z",
+            -25
+          ]
+        ]
+      }
+    },
+    {
+      "id": "BILATERAL",
+      "yaw": 135,
+      "pitch": -12,
+      "turns": {
+        "UpperLeg_L": [
+          [
+            "z",
+            -20
+          ]
+        ],
+        "UpperLeg_R": [
+          [
+            "z",
+            20
+          ]
+        ]
+      }
+    },
+    {
+      "id": "COMBINED",
+      "yaw": -70,
+      "pitch": 7,
+      "turns": {
+        "UpperLeg_L": [
+          [
+            "x",
+            35
+          ],
+          [
+            "z",
+            -12
+          ]
+        ],
+        "UpperLeg_R": [
+          [
+            "x",
+            -15
+          ]
+        ],
+        "LowerLeg_L": [
+          [
+            "x",
+            25
+          ]
+        ]
+      }
+    }
+  ],
+  "camera": {
+    "target": [
+      0,
+      0.6982561803808531,
+      0.037882000207901
+    ],
+    "spanM": 0.56
+  },
+  "assets": {
+    "source": "ANIMAKE_LOCAL_PATHS/e95/p009",
+    "A": "ANIMAKE_LOCAL_PATHS/e95/p005",
+    "B": "ANIMAKE_LOCAL_PATHS/e95/p006"
+  }
+}

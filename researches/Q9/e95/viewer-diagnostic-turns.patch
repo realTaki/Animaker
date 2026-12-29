@@ -1,0 +1,23 @@
+--- viewer-template.mjs	2026-12-29 10:27:32.369875411 +0000
++++ viewer.mjs	2026-12-29 10:27:32.405340014 +0000
+@@ -8,7 +8,7 @@
+ const attrRecord=async a=>({sha256:await hash(bytes(a.array)),type:a.array.constructor.name,normalized:a.normalized,count:a.count,itemSize:a.itemSize,byteLength:a.array.byteLength});
+ (async()=>{
+  window.FRAME_DATA=[];window.WEIGHT_DATA={};const records=[],roles={};for(const [arm,b]of Object.entries(cfg.assets)){
+-  const g=await load(b),rest=new Map(),meshes=[];scene.add(g.scene);g.scene.traverse(o=>{rest.set(o,[o.position.clone(),o.quaternion.clone(),o.scale.clone(),o.morphTargetInfluences?.slice()]);if(o.isMesh)meshes.push(o)});
++  const g=await load(b),rest=new Map(),meshes=[];scene.add(g.scene);g.scene.traverse(o=>{rest.set(o,[o.position.clone(),o.quaternion.clone(),o.scale.clone(),o.morphTargetInfluences?.slice(),o.matrixAutoUpdate]);if(o.isMesh)meshes.push(o)});
+   if(meshes.length!==1||!meshes[0].isSkinnedMesh)throw Error('one native skinned source owner required');
+   const o=meshes[0],id=g.parser.associations.get(o)?.nodes,s=o.skeleton,geom=o.geometry,mat=o.material;
+   if(id!==60||Array.isArray(mat)||mat.transparent||mat.alphaTest!==0)throw Error('unqualified native actual opaque owner');
+@@ -18,9 +18,9 @@
+   window.WEIGHT_DATA[arm]=await encode(bytes(sw.array));
+   roles[arm]={actualMeshCount:1,actualV:geom.attributes.position.count,actualT:geom.index.count/3,actualNode:id,actualMorphNames:Object.keys(o.morphTargetDictionary??{}),actualClipNames:g.animations.map(a=>a.name),actualJointCount:s.bones.length,actualAttributes:attrs,actualIndex:await attrRecord(geom.index),actualMorphAttributes:morphs};
+   for(const c of cfg.cases){
+-   for(const[n,[p,q,t,m]]of rest){n.position.copy(p);n.quaternion.copy(q);n.scale.copy(t);if(m)n.morphTargetInfluences.splice(0,m.length,...m)}
++   for(const[n,[p,q,t,m,auto]]of rest){n.position.copy(p);n.quaternion.copy(q);n.scale.copy(t);n.updateMatrix();n.matrixAutoUpdate=auto;if(m)n.morphTargetInfluences.splice(0,m.length,...m)}
+    let mixer=null;if(c.clip){mixer=new T.AnimationMixer(g.scene);const an=g.animations.find(x=>x.name===c.clip);if(!an)throw Error('actual native clip missing');mixer.clipAction(an).setLoop(T.LoopOnce,1).play();mixer.setTime(c.time)}
+-   for(const [name,w]of Object.entries(c.morphs)){const i=o.morphTargetDictionary[name];if(i===undefined)throw Error('missing native morph');o.morphTargetInfluences[i]=w}
++   for(const[name,seq]of Object.entries(c.turns)){const node=g.scene.getObjectByName(name);if(!node||!node.isBone)throw Error('missing actual source bone');node.updateMatrix();for(const [axis,deg]of seq){const rr=new T.Matrix4();const fn=axis==='x'?'makeRotationX':axis==='y'?'makeRotationY':'makeRotationZ';rr[fn](deg*Math.PI/180);node.matrix.multiply(rr)}node.matrixAutoUpdate=false}
+    scene.updateMatrixWorld(true);s.update();
+    const t=new T.Vector3(...cfg.camera.target),yaw=c.yaw*Math.PI/180,p=c.pitch*Math.PI/180,d=new T.Vector3(Math.sin(yaw)*Math.cos(p),Math.sin(p),Math.cos(yaw)*Math.cos(p)),r=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),u=new T.Vector3().crossVectors(d,r),span=cfg.camera.spanM/2,cam=new T.OrthographicCamera(-span,span,span,-span,.001,20);
+    cam.up.copy(u);cam.position.copy(t).addScaledVector(d,3);cam.lookAt(t);cam.updateMatrixWorld(true);light.position.copy(t).add(new T.Vector3(-.8,1.5,2));light.target.position.copy(t);light.target.updateMatrixWorld(true);

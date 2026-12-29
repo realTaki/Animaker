@@ -219,3 +219,35 @@ gave both absolute 1/2 and relative B7/8 reject; mean .496→.532 mm and actual
 Slim boundary 23.92/24.78° fail despite analytic C1 and no new strict contacts.
 Prefer source-verified local boundaries over assuming an analytic smooth
 function alone guarantees a seamless whole body.
+
+### Compare local geometry with matched physical lineage
+
+When tessellation changes, supplement raw strict triangle-pair totals with the
+original physical/source parent correspondence where it is genuinely known.
+In [Q9/e92](../../../../researches/Q9/e92/experiment.ipynb), exact planar midpoint
+subdivision of selected actual positive hair-contact cases raised raw counts
+by 43.5–49.7% while preserving every sampled original parent label and
+strict/inclusive parent-interval coverage and length. Prefer same-topology
+comparisons or explicitly retain the parent denominator in such a qualified
+diagnostic; parent interval sums are not global unique contact length, contact
+severity, or a substitute for independent true native pose and surface checks.
+
+For local body profiles, treat sparse visible supports as observations of
+particular controls rather than authoritative whole surfaces. The real native
+hand and forefoot comparisons
+([Q9/e93](../../../../researches/Q9/e93/experiment.ipynb),
+[Q9/e96](../../../../researches/Q9/e96/experiment.ipynb)) show that extra local
+digit/station controls can improve measured support without necessarily
+passing true source surfaces, held masks, contact, or boundary-angle gates.
+Use the known neutral chart and preserve measured and unmodeled axes
+explicitly; add independent section/depth evidence and check geometric
+transition facets rather than relying on an analytic smooth fade alone.
+Similarly, sparse biharmonic initialization and a bounded nonelliptic calf
+profile improved local same-index error in
+[Q9/e95](../../../../researches/Q9/e95/experiment.ipynb) and
+[Q9/e97](../../../../researches/Q9/e97/experiment.ipynb), but neither met
+absolute native geometry/visibility/seam criteria. Use these only as trial
+initializers for qualified known charts. Distinguish omitted-but-visible
+coordinates from genuinely occluded points:
+[Q9/e94](../../../../researches/Q9/e94/experiment.ipynb) stopped because all
+742 actual interior vertices were visible under the locked source views.

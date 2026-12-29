@@ -1,0 +1,10 @@
+--- export.py	2026-12-29 10:44:12.260326222 +0000
++++ export-recovered.py	2026-12-29 10:45:45.450874407 +0000
+@@ -1,6 +1,6 @@
+ """Actual standard source GLB geometry-only export after isolated geometry A/B freeze."""
+ from pathlib import Path
+-import sys,copy,time
++import sys,copy,time,struct
+ from source import *
+ D=Path(__file__).resolve().parent
+ def ilock(name):

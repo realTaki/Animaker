@@ -1,0 +1,12 @@
+"""Separate prospective sparse interpolation packet, exact previously frozen source 96 anchors. No new observation or fit."""
+from pathlib import Path
+import sys,json,numpy as np,hashlib
+D=Path(__file__).resolve().parent;sys.path.insert(0,str(D.parent));from source import *
+D=Path(__file__).resolve().parent
+Q=J(D.parent/'qualification.json');p=D.parent/'private-source/source-lineage-and-observation.npz';assert S(D.parent/'qualification.json')=='cb282313e30dd63e14cf126de7c43a28f8da5f8578e75a7ade7d6368cf265ec1'and S(p)==Q['actualPrivateQualificationSourceEvidenceSHA256']and not Q['qualified'] and Q['actualNeverVisibleVertices']==0
+z=np.load(p);F=z['localF'];rim=z['localRim'];anchor=z['anchorLocal'];N=len(z['localToPhysical']);unknown=np.setdiff1d(np.arange(N),np.r_[rim,anchor]);assert N==826 and len(F)==1570 and len(rim)==84 and len(anchor)==96 and len(unknown)==646 and not len(np.intersect1d(rim,anchor))
+E=np.unique(np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),axis=1),axis=0)
+o=D/'fit-input';o.mkdir(exist_ok=False);f=o/'chart-and-anchors.npz';np.savez_compressed(f,localF=F.astype('<i4'),localE=E.astype('<i4'),localVertexCount=np.asarray(N,'<i4'),rimLocal=rim.astype('<i4'),rimRawBindP=z['sourceLocalRawP'][rim].astype('<f8'),anchorLocal=anchor.astype('<i4'),anchorObservedRawBindP=z['anchorBind'].astype('<f8'),rimLengths=np.asarray([40,22,22],'<i4'))
+assert set(np.load(f).files)=={'localF','localE','localVertexCount','rimLocal','rimRawBindP','anchorLocal','anchorObservedRawBindP','rimLengths'}
+dump(D/'input-receipt.json',{'scope':'New sparse interpolation scope from unchanged original source-only STOP; 646 unprovided but potentially observable vertices, ZERO truly never visible; no hidden/candidate claim.','originalSourceQualificationSHA256':S(D.parent/'qualification.json'),'originalSTOPManifestSHA256':S(D.parent/'original-stop-handoff/SHA256SUMS'),'exactPrivateSourceObservationSHA256':S(p),'actualSanitizedInputSHA256':S(f),'actualFixedRimPositionsCount':84,'actualOriginalVisibleAnchorsRetained':96,'actualUnprovidedInteriorCount':646,'actualNeverVisibleSourceCount':0,'actualOriginalAnchorLocalIDSHA256':digest(anchor.astype('<i8')),'actualOriginalAnchorRawXYZSHA256':digest(z['anchorBind'].astype('<f8')),'actualOriginalLocalFSHA256':digest(F.astype('<i8')),'actualSourceUnprovidedLocalIDsSHA256':digest(unknown.astype('<i8'))})
+print(S(f),S(D/'input-receipt.json'))

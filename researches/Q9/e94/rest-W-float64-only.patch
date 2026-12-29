@@ -1,0 +1,11 @@
+--- source-first.py	2026-12-29 10:22:37.529294630 +0000
++++ source.py	2026-12-29 10:22:37.536391566 +0000
+@@ -16,7 +16,7 @@
+   h,p=line.split(maxsplit=1);assert S(D/p)==h
+ def source():
+  p,z=s61.source('PC');d=z['d'];W=z['W'];j=z['j'];F=z['F'];raw=p.array(z['pr']['attributes']['POSITION']);nr=p.array(z['pr']['attributes']['NORMAL']);X=raw[z['first']];P=z['rest'][z['first']];assert np.array_equal(raw,X[z['inv']])
+- M0=p.world();skin=d['skins'][0];M=np.array([M0[i]for i in skin['joints']])@p.array(skin['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1);W0=W[z['first']];j0=j[z['first']].astype(int)
++ M0=p.world();skin=d['skins'][0];M=np.array([M0[i]for i in skin['joints']])@p.array(skin['inverseBindMatrices']).reshape(-1,4,4).transpose(0,2,1);W0=W[z['first']].astype(float);j0=j[z['first']].astype(int)
+  L=np.einsum('vj,vjab->vab',W0/W0.sum(1,keepdims=True),M[j0]);assert np.isfinite(L).all()and np.all(abs(np.linalg.det(L[:,:3,:3]))>.99)
+  assert np.max(np.linalg.norm(np.einsum('vab,vb->va',L[:,:3,:3],X)+L[:,:3,3]-P,axis=1))<1e-9
+  joints={d['nodes'][j]['name']:M0[j][:3,3]for j in skin['joints']}

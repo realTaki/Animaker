@@ -1,0 +1,81 @@
+{
+  "scope": "Only convert NumPy scalar literal wrappers already produced by original complete diagnostic to ordinary JSON numeric representation, preserve original stdout and failure traceback. Evaluate original frozen exact seven gate expression from original source AST over same rows; independent saved-record equality reconciliation; no new subdivision, strict predicate, candidate geometry or geometric metric computation.",
+  "original_first_run_log_sha256": "e5c1fc74c88b84b332257e3bf8e646ca9f155c02e062211c688fd28dae70eabc",
+  "original_lock_sha256": "57289837510e2b885343d8a9394ab6e54c9ac2e725ae493c8ed348e0920ac4fa",
+  "completed_run_private_manifest_sha256": "c268eee176c0532100da2bbb2612e199001199607b9b9d36e8509758aa44f89a",
+  "literal_conversions": [
+    {
+      "block": "Willow-rest",
+      "type": "float64",
+      "literal": "1.3530843112619095e-13"
+    },
+    {
+      "block": "Willow-rest",
+      "type": "int64",
+      "literal": "0"
+    },
+    {
+      "block": "Willow-rest",
+      "type": "int64",
+      "literal": "0"
+    },
+    {
+      "block": "Willow-1.375s",
+      "type": "float64",
+      "literal": "2.1076890233118206e-13"
+    },
+    {
+      "block": "Willow-1.375s",
+      "type": "int64",
+      "literal": "0"
+    },
+    {
+      "block": "Willow-1.375s",
+      "type": "int64",
+      "literal": "0"
+    },
+    {
+      "block": "Akane-rest",
+      "type": "float64",
+      "literal": "2.220446049250313e-13"
+    },
+    {
+      "block": "Akane-rest",
+      "type": "int64",
+      "literal": "0"
+    },
+    {
+      "block": "Akane-rest",
+      "type": "int64",
+      "literal": "0"
+    }
+  ],
+  "original_gate_expression": "{'exact_same_original_planar_surface_and_four_children':len(rows)==3 and samegood,'all_child_strict_segments_qualified_and_source_lineage_proven':all(x['actual_child_all_segments_qualified']and x['actual_unproven_strict_child_intervals']==0 and x['actual_max_child_source_line_residual_m']<=LINE_TOL_M and x['actual_max_child_interval_extension_m']<=LINE_TOL_M for x in rows),'all_original_strict_parent_identities_preserved':all(x['actual_original_parent_labels_covered']==x['actual_source_parent_strict_pairs'] for x in rows),'no_new_strict_parent_labels':all(x['actual_novel_parent_labels']==0 for x in rows),'inclusive_parent_union_same_and_all_novel_inside_original_surface':all(x['actual_original_parent_inclusive_union_coverage_fraction']>=1-1e-8 and x['actual_max_original_parent_inclusive_missing_mm']<=1e-4 and x['novel_parent_all_proven_on_original'] for x in rows),'strict_child_union_parent_geometry_preservation':all(x['actual_original_parent_strict_union_coverage_fraction']>=.999 and x['actual_max_original_parent_strict_missing_mm']<=1e-4 for x in rows),'practical_raw_count_sensitivity_and_length_more_stable':all(x['raw_count_relative_change_fraction']>=.20 and abs(x['raw_length_relative_change_fraction'])<abs(x['raw_count_relative_change_fraction'])for x in rows)}",
+  "checks": [
+    {
+      "block": "Willow-rest",
+      "exact_recorded_original_parent_ids": 271,
+      "exact_recorded_child_pair_ids": 389,
+      "exact_mapped_parent_ids": 271,
+      "exact_recorded_parent_interval_scalars_reconciled": 6,
+      "source_vertices_and_parent_index_arrays_equal": true
+    },
+    {
+      "block": "Willow-1.375s",
+      "exact_recorded_original_parent_ids": 271,
+      "exact_recorded_child_pair_ids": 389,
+      "exact_mapped_parent_ids": 271,
+      "exact_recorded_parent_interval_scalars_reconciled": 6,
+      "source_vertices_and_parent_index_arrays_equal": true
+    },
+    {
+      "block": "Akane-rest",
+      "exact_recorded_original_parent_ids": 728,
+      "exact_recorded_child_pair_ids": 1090,
+      "exact_mapped_parent_ids": 728,
+      "exact_recorded_parent_interval_scalars_reconciled": 6,
+      "source_vertices_and_parent_index_arrays_equal": true
+    }
+  ],
+  "actual_result_sha256": "8e08016fca4b041d8c274d3ce42521162255bb3a295a257625dc48a01da197c2"
+}
