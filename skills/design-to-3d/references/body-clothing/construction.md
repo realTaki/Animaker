@@ -53,3 +53,8 @@ For a reusable compatible body base, estimate and qualify the semantic regional 
 ### For tight layers, fit the source direction and share physical interfaces
 
 For tight stocking-like clothing with a qualified known body, estimate thickness from visible garment/body correspondences and consider offset along true source normals rather than radial inflation. Protect each cut/stitch interface, compatible native weights, local bend and original context. [Q9/e27](../../../../researches/Q9/e27/experiment.ipynb) on actual Sick uses the same observed1.000508mm magnitude and body topology: true unseen RMS .31251→.022874mm, rim p95 .715→.107mm and all4 comparative gates. B still7/8 absolute reject, 70 novel original neighboring-garment,14 skin and1 self occurrences; the native garment weights differ slightly and free cut rims are not shared seam topology. Inspect true posed pair identities separately from excellent mask or rest thickness, without suppressing hidden skin.
+
+
+### Increase calibrated local observation resolution when a parameter is ambiguous
+
+Use the same world-space hand/forearm stations and native shape dictionary in the whole view and independently measured local view. A closer observation can resolve small silhouette changes that disappear at coarse pixel spacing, without changing the function family or inventing detail. [Q9/e30](../../../../researches/Q9/e30/experiment.ipynb) on three genuine native Siroino local endpoints compares 2.539 vs .586mm/pixel and the same78 physical section scalars. Both exact6/6; sampled correct-branch zero-residual strengths narrow4→2/1/1, conditional noninferiority only. It is useful to request local detail observation if needed, not proof of continuous uniqueness or robust new-subject fit.

@@ -3794,6 +3794,38 @@
             },
             "evidence": "researches/Q3/e31/experiment.ipynb"
           }
+        },
+        {
+          "id": "e32",
+          "title": {
+            "en": "Hidden root-band source support",
+            "zh": "隐藏根带源支撑资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Strict visible qualification5/28 bins <10; STOP before estimator/held.",
+            "zh": "严格可见资格5/28区<10，估计/留出前停止。"
+          },
+          "link": "researches/Q3/e32/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do scalp-only or known layered support rays reconstruct qualified actual visible points near a hidden hair root?",
+              "zh": "仅头皮还是已知层支撑射线，能否恢复隐藏发根附近合格可见点？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane seven native leaves, strict direct ray and same-owner pixel validation across12 real calibrated views; proposed scalp-only A vs known hair+scalp B plus independent triangulation C not run.",
+              "zh": "真实CC0 Akane七原生叶片，12实际标定视角严格射线及同归属像素验证；计划仅头皮A对已知发层+头皮B及独立三角定位C未运行。"
+            },
+            "criteria": {
+              "en": "Every marker≥2 strict views separated≥35°, rank3 condition≤4, reprojection≤1.5px; ≥10/28 eligible bins across≥4 leaves before any fit/held.",
+              "zh": "每标记≥2严格可见视角、相距≥35°、秩3条件数≤4、重投影≤1.5px；≥10/28合格区且≥4叶片才拟合/留出。"
+            },
+            "conclusion": {
+              "en": "Actual only5 bins/4 leaves (42 observations), all25–45mm band; no5–25mm near support, common occluded junction excluded. Source qualification4/5 STOP: no A/B/C, held or geometry verdict.",
+              "zh": "实际仅5区/4叶（42观测），全25–45毫米外带；5–25毫米无支撑、排除遮挡连接点；源资格4/5停止，无A/B/C、留出或几何结论。"
+            },
+            "evidence": "researches/Q3/e32/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5387,6 +5419,70 @@
             },
             "evidence": "researches/Q9/e27/experiment.ipynb"
           }
+        },
+        {
+          "id": "e28",
+          "title": {
+            "en": "Shared native seam station sampling",
+            "zh": "原生接缝共享采样点"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Two same-budget boundary paths, B7/7 and exact paired zero gaps.",
+            "zh": "两条同预算边界，B7/7、配对间隙精确零。"
+          },
+          "link": "researches/Q9/e28/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do shared physical seam station rosters maintain coincident native edges under source motion with comparable approximation?",
+              "zh": "共享物理接缝站点能否在源运动中保持吻合边界且近似代价可比？"
+            },
+            "comparison": {
+              "en": "Actual Akane CC0 native UV side paths49→25/25→13; A independent side optimization, B joint shared roster, same endpoint/retained P/J/W/UV. Rest+4 source diagnostic joint states after freeze. Original path61 STOP, separately qualified alternative.",
+              "zh": "真实CC0 Akane原生UV边界49→25/25→13；A独立边优化、B共享采样，同端点/保留P/J/W/UV；冻结后静态+4关节诊断。原path61停止，另一独立合格。"
+            },
+            "criteria": {
+              "en": "Same K, attrs and endpoints, B gap≤1e−6mm, A gap>.25mm each; mean/side RMS≤A+.25/.5mm, side cost≤1.25A or excess≤.5mm²/station; UV≤A+1 texel, W L1≤A+.05; qualified source pose.",
+              "zh": "同K/属性/端点，B间隙≤1e−6毫米，A每条>.25毫米；均/单边RMS≤A+.25/.5毫米，边代价≤1.25A或增量≤.5平方毫米/站；UV≤A+1纹素、权重L1≤A+.05；源姿态资格。"
+            },
+            "conclusion": {
+              "en": "7/7 boundary scope; A .509/.419mm already rest and persists; B exactly zero by shared construction, dense seam shape cost ~.010mm. No pose-created gap, full surface or contact assertion.",
+              "zh": "边界7/7；A静态已.509/.419毫米并保持，B共享构造精确零、稠密边误差变化约.010毫米。非姿态造成的裂缝、非整表面/接触论断。"
+            },
+            "evidence": "researches/Q9/e28/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e30",
+          "title": {
+            "en": "Native hand observation resolution",
+            "zh": "原生手部观测分辨率"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Both actual endpoints exact; local close-up reduces sampled ambiguity.",
+            "zh": "两组真实端点精确；局部近景减少离散采样歧义。"
+          },
+          "link": "researches/Q9/e30/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does calibrated local hand/forearm observation improve identifiable native shape strength?",
+              "zh": "标定手/前臂局部观测能否改善原生形状强度可识别性？"
+            },
+            "comparison": {
+              "en": "Actual Siroino three native stored local keys, same four-key bank and78 measurements; A whole 2.539mm/px vs B independently rendered close-up .586mm/px at same camera directions.",
+              "zh": "真实Siroino三个原生存储局部键，同四键库/78测量；A整体2.539毫米/px对B独立近景.586毫米/px，同相机方向。"
+            },
+            "criteria": {
+              "en": "True local/moved RMS≤.75/1mm, held mean/min IoU≥.98/.97 depth≤1mm, posed RMS≤1mm, no novel source-relative strict/degenerate IDs, exact native attrs/return; B comparative conditional noninferiority.",
+              "zh": "真实局部/移动RMS≤.75/1毫米、留出均/最小IoU≥.98/.97及深度≤1毫米，姿态RMS≤1毫米、无新增源相对严格/退化对、原生属性/回读精确；B条件非劣。"
+            },
+            "conclusion": {
+              "en": "Both6/6, B6/6 relative only; actual native target P exact all3. Sampled zero-residual strengths4→2/1/1, not continuous identifiability or new accuracy robustness. Original native overlaps remain.",
+              "zh": "各6/6、B仅相对6/6；三真实原生目标P精确。采样零残差强度4→2/1/1，非连续可识别/新准确性/鲁棒性。原重叠保留。"
+            },
+            "evidence": "researches/Q9/e30/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5470,31 +5566,31 @@
         {
           "id": "e3",
           "title": {
-            "en": "Ink outline shell",
-            "zh": "描边壳"
+            "en": "Shell and selective native outlines",
+            "zh": "描边壳与选择性原生描边"
           },
-          "status": "negative",
+          "status": "mixed",
           "summary": {
-            "en": "Split-corner tears 420/110→0; neighboring contacts still interrupt ink.",
-            "zh": "分裂角点裂缝420/110→0；邻近部件仍会遮断描边。"
+            "en": "Original shell fails; separate selective visible-owner native outline passes9/9 technical.",
+            "zh": "原描边壳失败；另真实可见归属选择性描边技术9/9。"
           },
           "link": "researches/Q10/e3/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Does a shared-corner, widened ink shell produce a continuous anime outline on complete real character heads, without drawing unwanted lines?",
-              "zh": "共享角点的扩张描边壳能否在真实完整角色头部生成连续动漫轮廓，同时不增加多余线条？"
+              "en": "Can shell/screen outlines preserve continuous real character contours without undesirable eye/mouth ink?",
+              "zh": "壳体/屏幕描边能否保持真实角色连续轮廓且减少眼口假线？"
             },
             "comparison": {
-              "en": "Willow and Manju exported heads with hair/eyes/lashes: own-normal offset, shared-corner outlineShell, thinner tips and image-space depth/normal outlines. Sixteen views, three distances, actual GLB readback and Willow head turn.",
-              "zh": "带头发、眼睛和睫毛的 Willow/Manju 导出头部：各自法线偏移、共享角点 outlineShell、细发梢和图像空间深度/法线描边。16 个角度、3 种距离、实际 GLB 回读及 Willow 转头。"
+              "en": "Original Willow/Manju own vs shared corner shell and screen lines, 16 views. Separate actual opaque Willow/Pilot19 cases generic depth/normal A vs visible-owner selective B, same geometry and width.",
+              "zh": "原Willow/Manju各自/共享角点壳及屏幕线、16视角。另真实不透明Willow/Pilot19样本通用深度法线A对可见归属选择B，同几何线宽。"
             },
             "criteria": {
-              "en": "Registered failure if shared-corner arm leaves any visible break near a split corner or more false ink around eyes, lips or lock tips than own-normal offset. Measure 2-pixel target width, gaps, false ink, triangles and render cost.",
-              "zh": "预设失败条件：共享角点方案在分离角点附近仍有可见断线，或在眼、嘴、发梢产生比各自法线法更多的假描边。测量 2 像素目标线宽、断线、假描边、三角面和渲染成本。"
+              "en": "Original no split-corner break or excess optical ink. New exact source alignment/exterior≥99.5%, strong depth≥95% relative, pooled false≥40%, optical-zone≥50%, owner overlap≥20% reductions, width diff≤.25px, no unsupported blink increase, outside ink RGBA exact.",
+              "zh": "原无分裂角断线或多余眼口线。新源精确、外轮廓≥99.5%、强深度相对≥95%、汇总假线降≥40%、眼口区≥50%、归属重叠≥20%、线宽差≤.25px、眨眼异常不增、墨外RGBA精确。"
             },
             "conclusion": {
-              "en": "Reject despite useful corner fix: actual tears 420/110→0, but 79 visible breaks near split corners remain, mostly neighboring-part occlusion; small false-ink regression also fails. Image-space eliminates gaps by construction but has 5–11% false ink on large heads.",
-              "zh": "整体不通过但角点修复有效：真实撕裂 420/110→0，仍有 79 处靠近分离角点的可见断线，多为相邻部件遮挡；少量假描边退步也失败。图像空间法可消除断线，但大头部上 5–11% 是假描边。"
+              "en": "Original tears420/110→0 but79 breaks remain, reject. New B9/9, false17649→7257 and optical333→3, exterior/strong depth100%, width1px, blink unsupported0→0. Actual opaque visible components only; combined Face mouth unsupported, no art preference.",
+              "zh": "原撕裂420/110→0但79断线仍失败。新B9/9，假线17649→7257、眼口333→3，外轮廓/强深度100%、线宽1px、眨眼异常0→0。仅不透明可见部件，组合Face嘴不适用，非艺术评分。"
             },
             "evidence": "researches/Q10/e3/experiment.ipynb"
           }
@@ -5657,6 +5753,38 @@
               "zh": "源资格6/6；色素误报.991→.013，原生着色均.440°、留出RGB .161/255，但实际面几何召回.00425、平衡.496；物理分类5/7失败，无模型拟合。"
             },
             "evidence": "researches/Q10/e8/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e9",
+          "title": {
+            "en": "Native directional cast shadows",
+            "zh": "原生方向光投影阴影"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "False shadow−91.23%, boundary p95 5.831>5px, strict6/7 reject.",
+            "zh": "假阴影降91.23%，边界p95 5.831>5px，严格6/7失败。"
+          },
+          "link": "researches/Q10/e9/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can receiver-aware bias reduce actual false directional shadows at fixed map resolution while preserving true hair shadows?",
+              "zh": "接收体感知偏移能否在固定阴影图分辨率减假影且保留真实头发投影？"
+            },
+            "comparison": {
+              "en": "Actual opaque Willow/Pilot same256² maps, 14 native pose/light/view cases; A fixed half-texel bias vs B same bias plus bounded receiver-plane slope correction; actual triangle-ray visibility evaluator.",
+              "zh": "真实不透明Willow/Pilot同256²图，14原生姿态/光线/视角；A半纹素固定偏移对B相同偏移加有界接收面斜率修正；实际三角射线可见性评估。"
+            },
+            "criteria": {
+              "en": "Qualified actual aligned source and independent rays; false reduction≥30% pooled no role worsens, true hair/all recall noninferiority, recall/precision≥.90, boundary p95≤5 fine px, exact native RGB outside shadow and ambient inside.",
+              "zh": "合格实际源对齐及独立射线；汇总假影降≥30%且角色不退、真实头发/整体召回非劣、召回/精确≥.90、边界p95≤5细像素，影外原RGB及影内环境色精确。"
+            },
+            "conclusion": {
+              "en": "B6/7 reject: false31101→2727 (−91.23%), precision .5791→.9400, true hair recall .96173→.95987; boundary86.331→5.831px still>5. Same actual source, proxy not full lighting/art.",
+              "zh": "B6/7失败：假31101→2727（降91.23%），精确.5791→.9400、头发真召回.96173→.95987；边界86.331→5.831仍>5。相同实际源，仅代理非完整光照/艺术。"
+            },
+            "evidence": "researches/Q10/e9/experiment.ipynb"
           }
         }
       ]
@@ -8013,6 +8141,198 @@
       "caption": {
         "en": "Unseen RMS .31251→.022874mm, strict physical gate fails.",
         "zh": "未见RMS .31251→.022874毫米，严格物理门槛失败。"
+      }
+    },
+    {
+      "id": "q9-native-seam-station-gap",
+      "qid": "Q9/e28",
+      "title": {
+        "en": "Actual paired boundary gap tradeoff",
+        "zh": "实际配对边界间隙权衡"
+      },
+      "caption": {
+        "en": "Same retained budget, exact paired gap vs independent roster.",
+        "zh": "相同保留预算，精确配对间隙对独立采样。"
+      }
+    },
+    {
+      "id": "q9-native-seam-station-overlays",
+      "qid": "Q9/e28",
+      "title": {
+        "en": "Actual native paired-boundary overlays",
+        "zh": "实际原生配对边界叠图"
+      },
+      "caption": {
+        "en": "True native poses; lines include occluded portions, not surface crack.",
+        "zh": "真实原生姿态；曲线含遮挡部分，非表面裂缝。"
+      }
+    },
+    {
+      "id": "q10-native-selective-outline-compact",
+      "qid": "Q10/e3",
+      "title": {
+        "en": "Actual selective native outline comparison",
+        "zh": "实际原生选择性描边对比"
+      },
+      "caption": {
+        "en": "Owner-aware optical protection, strong/exterior edges kept.",
+        "zh": "归属感知保护眼口，保持强边和外轮廓。"
+      }
+    },
+    {
+      "id": "q10-native-selective-outline-board",
+      "qid": "Q10/e3",
+      "title": {
+        "en": "Actual held native outline views",
+        "zh": "实际留出原生描边视图"
+      },
+      "caption": {
+        "en": "Same real geometry and actual sampled blink/pose.",
+        "zh": "相同真实几何及实际采样眨眼/姿态。"
+      }
+    },
+    {
+      "id": "q10-native-selective-outline-metrics",
+      "qid": "Q10/e3",
+      "title": {
+        "en": "Actual selective outline technical gates",
+        "zh": "实际选择性描边技术门槛"
+      },
+      "caption": {
+        "en": "9/9; pooled false optical zone333→3, no aesthetic score.",
+        "zh": "9/9，汇总眼口区域假线333→3，无审美评分。"
+      }
+    },
+    {
+      "id": "q9-native-hand-resolution",
+      "qid": "Q9/e30",
+      "title": {
+        "en": "Actual whole vs local source observation",
+        "zh": "实际整体与局部源观测"
+      },
+      "caption": {
+        "en": "Same physical stations, independently rendered higher resolution.",
+        "zh": "相同物理截面，独立渲染更高分辨率。"
+      }
+    },
+    {
+      "id": "q9-native-hand-held",
+      "qid": "Q9/e30",
+      "title": {
+        "en": "Actual held native hand shape",
+        "zh": "实际留出原生手部形状"
+      },
+      "caption": {
+        "en": "Both exact known native endpoints, not superiority.",
+        "zh": "两组已知原生端点均精确，非优越性。"
+      }
+    },
+    {
+      "id": "q9-native-hand-fingers",
+      "qid": "Q9/e30",
+      "title": {
+        "en": "Actual native finger stress readback",
+        "zh": "实际原生手指应力回读"
+      },
+      "caption": {
+        "en": "Actual authored shape states/native poses match; source contacts remain.",
+        "zh": "实际作者形状/原生姿态一致；源接触保留。"
+      }
+    },
+    {
+      "id": "q9-native-hand-neutral",
+      "qid": "Q9/e30",
+      "title": {
+        "en": "Actual neutral source resolution scout",
+        "zh": "实际中性源分辨率资格"
+      },
+      "caption": {
+        "en": "Local crop4.33× pixels/mm preserves finer measurements.",
+        "zh": "局部观测每毫米像素4.33倍，保留更细测量。"
+      }
+    },
+    {
+      "id": "q10-native-shadow-compact",
+      "qid": "Q10/e9",
+      "title": {
+        "en": "Actual native cast-shadow comparison",
+        "zh": "实际原生投影阴影对比"
+      },
+      "caption": {
+        "en": "Same source/caster/map, false self-shadow reduced.",
+        "zh": "同源/遮挡体/深度图，减轻假自阴影。"
+      }
+    },
+    {
+      "id": "q10-native-shadow-all",
+      "qid": "Q10/e9",
+      "title": {
+        "en": "Actual held native directional light views",
+        "zh": "实际留出原生方向光视图"
+      },
+      "caption": {
+        "en": "Real source pose/light/view roster, unchanged geometry.",
+        "zh": "真实姿态/光照/视角，几何不变。"
+      }
+    },
+    {
+      "id": "q10-native-shadow-errors",
+      "qid": "Q10/e9",
+      "title": {
+        "en": "Actual native shadow boundary witnesses",
+        "zh": "实际原生阴影边界见证"
+      },
+      "caption": {
+        "en": "Better false shadow but5.831px boundary fails5px gate.",
+        "zh": "假阴影改善但边界5.831px超过5px门槛。"
+      }
+    },
+    {
+      "id": "q10-native-shadow-metrics",
+      "qid": "Q10/e9",
+      "title": {
+        "en": "Actual shadow technical comparison",
+        "zh": "实际阴影技术对比"
+      },
+      "caption": {
+        "en": "False shadow−91.23%, 6/7 strict; no art acceptance.",
+        "zh": "假阴影降91.23%，严格6/7；非艺术验收。"
+      }
+    },
+    {
+      "id": "q3-native-support-scout",
+      "qid": "Q3/e32",
+      "title": {
+        "en": "Actual hidden root-band junction scout",
+        "zh": "实际隐藏根带连接点观察"
+      },
+      "caption": {
+        "en": "Preliminary near-depth proxy, not strict visibility; junction excluded.",
+        "zh": "初步近深度代理，非严格可见；排除连接点。"
+      }
+    },
+    {
+      "id": "q3-native-support-markers",
+      "qid": "Q3/e32",
+      "title": {
+        "en": "Actual strict visible marker qualification",
+        "zh": "实际严格可见标记资格"
+      },
+      "caption": {
+        "en": "Only accepted native visible marks, not hidden root.",
+        "zh": "仅合格原生可见标记，非隐藏根部。"
+      }
+    },
+    {
+      "id": "q3-native-support-availability",
+      "qid": "Q3/e32",
+      "title": {
+        "en": "Actual root-band coverage denominator",
+        "zh": "实际根带覆盖分母"
+      },
+      "caption": {
+        "en": "Five of28 qualified bins (<10), STOP before fit.",
+        "zh": "28中5个合格（<10），拟合前停止。"
       }
     }
   ],

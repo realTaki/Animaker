@@ -1,0 +1,68 @@
+case01 rest source {'localSelf': 26, 'localVsContext': 0} new A/B 0 0
+case01 FingerCurlHalf source {'localSelf': 26, 'localVsContext': 0} new A/B 0 0
+case01 FingerCurlFull source {'localSelf': 53, 'localVsContext': 0} new A/B 0 0
+case02 rest source {'localSelf': 19, 'localVsContext': 0} new A/B 0 0
+case02 FingerCurlHalf source {'localSelf': 19, 'localVsContext': 0} new A/B 0 0
+case02 FingerCurlFull source {'localSelf': 42, 'localVsContext': 0} new A/B 0 0
+case03 rest source {'localSelf': 19, 'localVsContext': 0} new A/B 0 0
+case03 FingerCurlHalf source {'localSelf': 19, 'localVsContext': 0} new A/B 0 0
+case03 FingerCurlFull source {'localSelf': 42, 'localVsContext': 0} new A/B 0 0
+{
+  "aggregate": {
+    "A": {
+      "actualQualifiedCases": 3,
+      "meanTrueLocalRMSMM": 0.0,
+      "maxTrueLocalRMSMM": 0.0,
+      "maxMovedLocalRMSMM": 0.0,
+      "heldMeanLocalMaskIoU": 1.0,
+      "heldMinLocalMaskIoU": 1.0,
+      "heldMeanCommonLocalDepthMM": 0.0,
+      "maxNativePoseLocalRMSMM": 0.0,
+      "novelStrictPairOccurrences": 0,
+      "novelDegenerateOccurrences": 0,
+      "maxNativeRestReadbackMM": 0.00011877820782943092,
+      "allOutsideNativeSupportExact": true,
+      "gates": {
+        "trueLocalAndMovedRMS": true,
+        "heldMaskIoU": true,
+        "heldCommonLocalDepth": true,
+        "nativeLocalPoseRMS": true,
+        "noNovelStrictOrDegenerate": true,
+        "nativePreservationReadback": true
+      }
+    },
+    "B": {
+      "actualQualifiedCases": 3,
+      "meanTrueLocalRMSMM": 0.0,
+      "maxTrueLocalRMSMM": 0.0,
+      "maxMovedLocalRMSMM": 0.0,
+      "heldMeanLocalMaskIoU": 1.0,
+      "heldMinLocalMaskIoU": 1.0,
+      "heldMeanCommonLocalDepthMM": 0.0,
+      "maxNativePoseLocalRMSMM": 0.0,
+      "novelStrictPairOccurrences": 0,
+      "novelDegenerateOccurrences": 0,
+      "maxNativeRestReadbackMM": 0.00011877820782943092,
+      "allOutsideNativeSupportExact": true,
+      "gates": {
+        "trueLocalAndMovedRMS": true,
+        "heldMaskIoU": true,
+        "heldCommonLocalDepth": true,
+        "nativeLocalPoseRMS": true,
+        "noNovelStrictOrDegenerate": true,
+        "nativePreservationReadback": true
+      }
+    }
+  },
+  "relative": {
+    "RMSGainOrNoninferiority": true,
+    "heldDepthNoninferiority": true,
+    "heldIoUNoninferiority": true,
+    "nativePoseNoninferiority": true,
+    "physicalNoninferiority": true,
+    "BAllAbsolute": true
+  },
+  "actualPhysicalComputed": 9,
+  "actualHeldComputed": 15,
+  "numericSec": 15.675874576088972
+}

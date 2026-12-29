@@ -1,0 +1,30 @@
+--- original-gbuffer-viewer.mjs	2026-12-29 05:52:50.704323625 +0000
++++ gbuffer-viewer.mjs	2026-12-29 05:52:58.226622831 +0000
+@@ -27,20 +27,20 @@
+   }
+   for(const c of cfg.cases.filter(x=>x.role===role)){
+    const tm=performance.now(),p=pose(c);const t=new T.Vector3(...r.actualFixedHeadCameraTargetM),yaw=c.yaw*Math.PI/180,pitch=c.pitch*Math.PI/180,d=new T.Vector3(Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),Math.cos(yaw)*Math.cos(pitch)),right=new T.Vector3(Math.cos(yaw),0,-Math.sin(yaw)),up=new T.Vector3().crossVectors(d,right),span=r.actualHeadSkinHeightM*cfg.outputResolution/c.headPx,s=span/2;
+-   const camera=new T.OrthographicCamera(-s,s,s,-s,.1,6);camera.up.copy(up);camera.position.copy(t).addScaledVector(d,3);camera.lookAt(t);camera.updateMatrixWorld(true);light.position.copy(t).add(new T.Vector3(-.8,1.5,2));light.target.position.copy(t);light.target.updateMatrixWorld(true);
++   const camera=new T.OrthographicCamera(-s,s,s,-s,.1,6);camera.up.copy(up);camera.position.copy(t).addScaledVector(d,3);camera.lookAt(t);camera.updateMatrixWorld(true);light.position.copy(t).add(new T.Vector3(...c.lightDir));light.target.position.copy(t);light.target.updateMatrixWorld(true);
+    const frames={},timings={};
+-   for(const mode of ['color','owner','depth','normal']){
+-    const t0=performance.now();for(let a of parts)a.o.material=mode==='color'?a.m:a[mode];
+-    if(mode==='color'){scene.background=rbg;renderer.setRenderTarget(null)}else{scene.background=new T.Color(mode==='depth'?0xffffff:0x000000);renderer.setRenderTarget(rt)}
++   for(const mode of ['color','ambient','owner','depth','normal']){
++    const t0=performance.now();const ordinary=mode==='color'||mode==='ambient';light.intensity=mode==='ambient'?0:2;for(let a of parts)a.o.material=ordinary?a.m:a[mode];
++    if(ordinary){scene.background=rbg;renderer.setRenderTarget(null)}else{scene.background=new T.Color(mode==='depth'?0xffffff:0x000000);renderer.setRenderTarget(rt)}
+     renderer.render(scene,camera);gl.finish();const x=new Uint8Array(S*S*4);
+-    if(mode==='color')gl.readPixels(0,0,S,S,gl.RGBA,gl.UNSIGNED_BYTE,x);else renderer.readRenderTargetPixels(rt,0,0,S,S,x);
++    if(ordinary)gl.readPixels(0,0,S,S,gl.RGBA,gl.UNSIGNED_BYTE,x);else renderer.readRenderTargetPixels(rt,0,0,S,S,x);
+     timings[mode]=performance.now()-t0;frames[mode]=await encode(x);await pause()
+    }
+-   for(let a of parts)a.o.material=a.m;renderer.setRenderTarget(null);scene.background=rbg;p.mix?.stopAllAction();
++   light.intensity=2;for(let a of parts)a.o.material=a.m;renderer.setRenderTarget(null);scene.background=rbg;p.mix?.stopAllAction();
+    window.FRAME_DATA.push({id:c.id,frames});rec.push({id:c.id,role,sourceCase:c,actualCamera:{target:t.toArray(),position:camera.position.toArray(),right:right.toArray(),up:up.toArray(),towardCamera:d.toArray(),spanM:span,near:camera.near,far:camera.far,fineResolution:S},actualNativeMorphRowsApplied:p.appliedMorph,actualActiveMorphMeshes:p.activeMorphMeshes,actualGBufferHashes:Object.fromEntries(Object.entries(frames).map(([k,v])=>[k,v.sha256])),actualRenderReadMs:timings,actualCaseWallMs:performance.now()-tm})
+    window.PROGRESS=c.id;await pause()
+   }
+   scene.remove(g.scene);for(let a of parts){a.o.geometry.dispose();a.owner.dispose();a.depth.dispose();a.normal.dispose();for(let m of Object.values(a.m))if(m?.isTexture)m.dispose();a.m.dispose()}
+  }
+- window.RECEIPT={backend:'Three r'+T.REVISION+' actual ordinary native color + depth/flat-normal/owner passes, all OPAQUE, no default skinned cull',roleData,records:rec};document.title='READY';
++ window.RECEIPT={backend:'Three r'+T.REVISION+' actual ordinary native direct+ambient RGB and ambient-only plus depth/flat-normal/owner passes, all OPAQUE, no default skinned cull',roleData,records:rec};document.title='READY';
+ })().catch(e=>{window.RECEIPT={error:String(e),stack:e.stack,progress:window.PROGRESS};document.title='FAILED';console.error(e)})

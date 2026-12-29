@@ -65,3 +65,8 @@ Inputs (SHA-256 starts): Willow `7782b5e7c4d2c4e8`, Manju `bb2fb4fe3984f241`. Al
 - **False ink.** Visible ink more than 4 pixels from any depth jump above 0.5% of head height, reported in total and within 4% of head height of eye parts, lips and lock tips.
 - **Head turn.** Willow's head bone is turned 30° sideways and 10° down, and all measures are repeated at the middle distance. Manju's file has no skeleton, so this part cannot be done on that head.
 - **Draw time** is that of our own CPU rasterizer. No graphics card is measured.
+
+
+## Actual selective visible-owner outline continuation
+
+The original enlarged-shell study remains rejected. On fixed real opaque native Willow/Pilot, the [new actual native continuation](native-selective-outline-followup/outcome.md) compares generic A depth/normal edges with B equally dilated screen-space lines protecting actual visible optical/mouth/detail owners and retaining every strong physical depth/exterior edge. All9 locked technical gates pass over19 actual held static/clip/morph frames: false ink17649→7257, near optical/mouth zone333→3, exterior26346 and strong depth79008 pixels both100% retained, width1px unchanged. Willow unsupported blink toggles0→0 (stability, not improvement); both roles improve false ink, pooled−58.88%. Pilot combined Face mouth pigment has no independent owner. Actual geometry/texture unchanged; no alpha blend/mask, preference or whole-role art claim. [Single current reader](experiment.ipynb) preserves its original cells, [frozen protocol](native-selective-outline-followup/protocol.md), [portable source](native-selective-outline-followup/PORTABLE.md). Optional exact helper replay19/19 remains archived research source, not an activated default.

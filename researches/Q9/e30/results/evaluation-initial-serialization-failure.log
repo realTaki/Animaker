@@ -1,0 +1,34 @@
+${ANIMAKE_HISTORICAL_HAND_STUDY}/evaluate.py:154: SyntaxWarning: invalid decimal literal
+  q['gates']={'trueLocalAndMovedRMS':q['maxTrueLocalRMSMM']<=.75 and q['maxMovedLocalRMSMM']<=1,'heldMaskIoU':q['heldMeanLocalMaskIoU']>=.98and q['heldMinLocalMaskIoU']>=.97,'heldCommonLocalDepth':q['heldMeanCommonLocalDepthMM']<=1,'nativeLocalPoseRMS':q['maxNativePoseLocalRMSMM']<=1,'noNovelStrictOrDegenerate':q['novelStrictPairOccurrences']==0 and q['novelDegenerateOccurrences']==0,'nativePreservationReadback':q['maxNativeRestReadbackMM']<.01and q['allOutsideNativeSupportExact']};agg[n]=q
+${ANIMAKE_HISTORICAL_HAND_STUDY}/evaluate.py:154: SyntaxWarning: invalid decimal literal
+  q['gates']={'trueLocalAndMovedRMS':q['maxTrueLocalRMSMM']<=.75 and q['maxMovedLocalRMSMM']<=1,'heldMaskIoU':q['heldMeanLocalMaskIoU']>=.98and q['heldMinLocalMaskIoU']>=.97,'heldCommonLocalDepth':q['heldMeanCommonLocalDepthMM']<=1,'nativeLocalPoseRMS':q['maxNativePoseLocalRMSMM']<=1,'noNovelStrictOrDegenerate':q['novelStrictPairOccurrences']==0 and q['novelDegenerateOccurrences']==0,'nativePreservationReadback':q['maxNativeRestReadbackMM']<.01and q['allOutsideNativeSupportExact']};agg[n]=q
+case01 rest source {'localSelf': np.int64(26), 'localVsContext': 0} new A/B 0 0
+case01 FingerCurlHalf source {'localSelf': np.int64(26), 'localVsContext': 0} new A/B 0 0
+case01 FingerCurlFull source {'localSelf': np.int64(53), 'localVsContext': 0} new A/B 0 0
+case02 rest source {'localSelf': np.int64(19), 'localVsContext': 0} new A/B 0 0
+case02 FingerCurlHalf source {'localSelf': np.int64(19), 'localVsContext': 0} new A/B 0 0
+case02 FingerCurlFull source {'localSelf': np.int64(42), 'localVsContext': 0} new A/B 0 0
+case03 rest source {'localSelf': np.int64(19), 'localVsContext': 0} new A/B 0 0
+case03 FingerCurlHalf source {'localSelf': np.int64(19), 'localVsContext': 0} new A/B 0 0
+case03 FingerCurlFull source {'localSelf': np.int64(42), 'localVsContext': 0} new A/B 0 0
+Traceback (most recent call last):
+  File "${ANIMAKE_HISTORICAL_HAND_STUDY}/evaluate.py", line 159, in <module>
+    (D/'results/evaluation.json').write_text(json.dumps(out,indent=2))
+                                             ~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+when serializing dict item 'localSelf'
+when serializing dict item 'actualAuthorSourcePairs'
+when serializing dict item 'rest'
+when serializing dict item 'actualNativeStress'
+when serializing list item 0
+when serializing dict item 'actualCases'
