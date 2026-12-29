@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "${ANIMAKE_Q9_E51_ORIGINAL_STUDY}/qualify.py", line 6, in <module>
+    require(S(v['path'])==v['sha'],'source hash');t=time.monotonic();data=v['path'].read_bytes();g,rows,order,pad,all_idx=analyze(data);d=g.doc
+                                                                                                                          ~~~~~~~^^^^^^
+  File "${ANIMAKE_Q9_E51_ORIGINAL_STUDY}/source.py", line 23, in analyze
+    for i,a in enumerate(A):require(i in role_by_accessor,'Unreferenced accessor')
+                            ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_Q9_E51_ORIGINAL_STUDY}/source.py", line 14, in require
+    if not ok:raise ValueError(s)
+              ^^^^^^^^^^^^^^^^^^^
+ValueError: Unreferenced accessor

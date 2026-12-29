@@ -6347,6 +6347,166 @@
             },
             "evidence": "researches/Q9/e46/experiment.ipynb"
           }
+        },
+        {
+          "id": "e47",
+          "title": {
+            "en": "Actual pose-aware native endpoint QEM",
+            "zh": "实际姿态感知原生端点QEM"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Both5/5 local, B3/4 relative; small mean gain.",
+            "zh": "均局部5/5，B相对3/4；平均改善小。"
+          },
+          "link": "researches/Q9/e47/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does actual training-pose quadric cost improve native held surface preservation under matched endpoint simplification guards?",
+              "zh": "实际训练姿态二次误差能否在同端点减面约束下改善真实留出表面？"
+            },
+            "comparison": {
+              "en": "Actual Willow bare leg3168→1800T; same115 locks/rims, W L1 and rest+3 pose legality. A bind QEM vs B mean bind+3 source poses, nine real held.",
+              "zh": "真实Willow裸腿3168→1800面；同115保护/边界、W L1及静止+3姿态合法性；A绑定QEM/B绑定+3源姿态均值，9真实留出。"
+            },
+            "criteria": {
+              "en": "Exact1800T/topology/attributes; bind RMS≤1mm, native RMS≤1.5/max≤4, IoU≥.98, zero unsupported/new self, live P≤.05mm. B held mean≤.9A and gain≥.05mm plus non-inferiority.",
+              "zh": "精确1800面/拓扑/属性；绑定RMS≤1mm，原生RMS≤1.5/max≤4、IoU≥.98，零未支持/新自碰、实物P≤.05mm；B留出均值≤.9A且改善≥.05mm及不劣。"
+            },
+            "conclusion": {
+              "en": "Both5/5, B mean .047292→.045778mm (gain .001514), sampled max .772→.329mm, inherited1130 identities exact, self0. Comparative3/4 reject; selected geometry not file-size.",
+              "zh": "均5/5，B均值 .047292→.045778mm（改善.001514），采样max .772→.329mm，继承1130对精确，自碰0。相对3/4拒绝；局部几何非文件缩小。"
+            },
+            "evidence": "researches/Q9/e47/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e48",
+          "title": {
+            "en": "Hidden native body parameters from clothed source",
+            "zh": "穿衣源中隐藏原生形体参数"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "B exact point4/4 vs A2/4; robust ambiguity gate fails.",
+            "zh": "B单点4/4精确对A2/4；稳健歧义门失败。"
+          },
+          "link": "researches/Q9/e48/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does an actual fitted-garment cue add hidden-body information beyond visible native skin observations when the author dictionary is known?",
+              "zh": "已知作者字典时，实际贴合衣物线索是否比可见原生皮肤提供更多隐藏身体信息？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane known body+garment native7-branch dictionary, 4 true author endpoints. Same assembled RGB/147 requests; A skin-only cue vs B adds visible garment mask. Source hidden P evaluator only.",
+              "zh": "真实CC0 Akane已知身体衣物7支字典、4真实作者端点。同穿衣RGB/147提案；A仅皮肤线索，B加可见衣物掩膜。隐藏P仅评估。"
+            },
+            "criteria": {
+              "en": "Correct native family/control, true moved/hidden RMS≤1mm, union≤.5mm, garment p95≤2mm, held skin/garment/full IoU≥.98, no novel strict. Ambiguity reduction≥25% in≥half cases separately.",
+              "zh": "原生族/控制正确、真移动/隐藏RMS≤1mm、联合≤.5mm，衣物p95≤2mm，留出皮肤/衣物/全IoU≥.98，无新严格对。歧义候选缩减≥25%且≥半数例独立门。"
+            },
+            "conclusion": {
+              "en": "B exact4/4 vs A2/4, mean hidden RMS .42408→0, no new contacts. Ambiguity reduction only1/4; worst hidden bound5.868→4.015mm. Mixed known-source benefit.",
+              "zh": "B4/4精确对A2/4，隐藏RMS .42408→0，无新增接触；歧义缩减仅1/4；最坏隐藏界5.868→4.015mm。已知源混合机制。"
+            },
+            "evidence": "researches/Q9/e48/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e49",
+          "title": {
+            "en": "Outfit-specific hidden body display qualification",
+            "zh": "特定衣装隐藏身体显示资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Conservative eligible210 faces <500; source-only STOP.",
+            "zh": "保守合格210面<500；仅源停止。"
+          },
+          "link": "researches/Q9/e49/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does the real assembled reference supply enough persistently hidden native body triangles for a useful reversible display-only index reduction?",
+              "zh": "真实装配参照是否有足够持续隐藏的原生身体三角供可逆仅显示索引减面？"
+            },
+            "comparison": {
+              "en": "Actual full-context Willow 24712T selected skin vs opaque garment context53776T; 26 finite directions×7 stations and four actual dev poses, two native adjacency rings and protected region. No candidate.",
+              "zh": "真实Willow全上下文选定皮肤24712面、衣料53776面；26有限方向×7点、4真实开发姿态、两邻接环及保护域。无候选。"
+            },
+            "criteria": {
+              "en": "All seven face stations actual garment ray hit ≥2mm closer; all dev poses and directions, protected boundary/halo; matched min(15% selected, eligible A/B)≥500T.",
+              "zh": "面7点真实衣物射线至少前2mm；所有开发姿态/方向，保护边界/邻环；匹配min(选定15%,A/B合格)≥500面。"
+            },
+            "conclusion": {
+              "en": "Intersection523 before halo; A588/B210, min210 <500, .0643% full role. STOP; 24/24 independent exact ray witnesses, no candidate or held removal.",
+              "zh": "邻环前交集523，A588/B210，最小210<500，全角色.0643%。停止；24/24独立精确射线验证，无候选或留出删除。"
+            },
+            "evidence": "researches/Q9/e49/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e50",
+          "title": {
+            "en": "Native inverse skin conditioning qualification",
+            "zh": "原生逆蒙皮条件资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Real source input benign, no new inverse trial warranted.",
+            "zh": "真实源输入良性，无新逆变换试验。"
+          },
+          "link": "researches/Q9/e50/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does actual native mixed skin transform conditioning supply a genuine inverse stability problem beyond the existing guarded known-W method?",
+              "zh": "真实原生混合蒙皮条件是否超出现有带保护已知W逆变换，提供真实稳定性问题？"
+            },
+            "comparison": {
+              "en": "Actual Pilot original Legs60,837V/101,749T,15471 mixed support rows; source-only true native8 clips×5 phases, known original W/joint matrices. No inverse recovery/held.",
+              "zh": "真实Pilot原腿60837点/101749面，15471混合权重行；仅源8原生片段×5阶段，已知W/关节矩阵，无逆恢复/留出。"
+            },
+            "criteria": {
+              "en": "Look for actual severe weighted-affine conditioning (κ>10 or σmin<.1) to qualify a useful new comparison; diagnostic threshold, not an inverse method superiority gate.",
+              "zh": "寻找实际严重加权仿射条件（κ>10或σmin<.1）以资格化有效新对比；诊断阈值，非逆方法优胜门。"
+            },
+            "conclusion": {
+              "en": "40 actual states worst κ1.576/min σ.6345, no severe support. STOP before candidate or method comparison, existing known-W guarded inverse sufficient for this benign sample only.",
+              "zh": "40真实状态最坏κ1.576/最小σ.6345，无严重支撑；候选/方法比较前停止；现有已知W保护逆仅覆盖此良性样本。"
+            },
+            "evidence": "researches/Q9/e50/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e51",
+          "title": {
+            "en": "Lossless native index width compaction",
+            "zh": "无损原生索引位宽压缩"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "7/7 technical; exact native and stock, no geometry changes.",
+            "zh": "7/7技术通过；原生/实物精确，不改几何。"
+          },
+          "link": "researches/Q9/e51/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can qualified standard native UInt32 index data be narrowed to UInt16 without changing any ordered triangles or other resources?",
+              "zh": "合格标准原生UInt32索引可否缩到UInt16且不改有序三角/其他资源？"
+            },
+            "comparison": {
+              "en": "Actual Pilot/Willow source; A original vs B7 dedicated unsigned streams actual max≤65534, preserve all original accessor/view IDs, unused/non-index bytes, native P/I/rig/attributes.",
+              "zh": "真实Pilot/Willow；A原始，B7专用无符号流实际max≤65534；保留全原生accessor/view ID、未使用/非索引字节、P/I/骨骼/属性。"
+            },
+            "criteria": {
+              "en": "Exact original ordered indices, unselected payloads/native world and actual RGBA all14 pairs, source-qualified schema; full-file reduction≥95% theoretical selected-byte savings, loaded byte saving exact, identical strict validator diagnostics.",
+              "zh": "原始有序I、未选载荷/原生世界坐标及14对实际RGBA精确，源schema合格；全文件减量≥理论选定字节95%，加载减量精确，严格验证诊断相同。"
+            },
+            "conclusion": {
+              "en": "7/7, Pilot1,646,580B/7.122%, Willow110,300B/.631% file saved. Selected streams half bytes, all14 native pairs exact. Official still invalid9/35 errors. No GPU/file-geometry simplification/default.",
+              "zh": "7/7，Pilot省1,646,580B/7.122%、Willow110,300B/.631%；选定流减半，14原生对精确；官方仍9/35错误无效。无GPU/几何简化/默认。"
+            },
+            "evidence": "researches/Q9/e51/experiment.ipynb"
+          }
         }
       ]
     },
@@ -10165,6 +10325,126 @@
       "caption": {
         "en": "Two qualified actual endpoints; tear source abstains.",
         "zh": "两个实际合格端点；泪滴源弃权。"
+      }
+    },
+    {
+      "id": "q9-native-posed-qem-stock",
+      "qid": "Q9/e47",
+      "title": {
+        "en": "Actual native posed QEM mesh comparison",
+        "zh": "实际原生姿态QEM网格对比"
+      },
+      "caption": {
+        "en": "Same external guards, same triangle budget, original/A/B native.",
+        "zh": "同外部约束、同面数预算，原始/A/B实际原生。"
+      }
+    },
+    {
+      "id": "q9-native-posed-qem-surface",
+      "qid": "Q9/e47",
+      "title": {
+        "en": "Actual held native simplification residual",
+        "zh": "实际留出原生减面残差"
+      },
+      "caption": {
+        "en": "Both absolute pass; B does not reach meaningful RMS advantage.",
+        "zh": "均绝对通过；B未达到有效RMS改善。"
+      }
+    },
+    {
+      "id": "q9-native-clothed-body-neutral",
+      "qid": "Q9/e48",
+      "title": {
+        "en": "Actual fitted-clothing cue qualification",
+        "zh": "实际贴合服装线索资格"
+      },
+      "caption": {
+        "en": "Known original coherent native body/garment dictionary.",
+        "zh": "已知原生身体/衣物一致字典。"
+      }
+    },
+    {
+      "id": "q9-native-clothed-body-train",
+      "qid": "Q9/e48",
+      "title": {
+        "en": "Actual clothed source inverse observations",
+        "zh": "实际穿衣源反演观测"
+      },
+      "caption": {
+        "en": "Same actual assembled native RGB, add garment cue only.",
+        "zh": "同真实穿衣原生RGB，仅增加衣物线索。"
+      }
+    },
+    {
+      "id": "q9-native-clothed-body-held",
+      "qid": "Q9/e48",
+      "title": {
+        "en": "Actual held hidden-body shape comparison",
+        "zh": "实际留出隐藏身体形状对比"
+      },
+      "caption": {
+        "en": "Known native B exact point, ambiguity criterion remains.",
+        "zh": "已知原生B单点精确，仍有歧义门。"
+      }
+    },
+    {
+      "id": "q9-native-clothed-body-held-difference",
+      "qid": "Q9/e48",
+      "title": {
+        "en": "Actual native body and garment differences",
+        "zh": "实际原生身体及衣物差异"
+      },
+      "caption": {
+        "en": "Exact point recovery in source-known dictionary, not arbitrary hidden body.",
+        "zh": "已知源字典单点恢复精确，非任意隐藏身体。"
+      }
+    },
+    {
+      "id": "q9-native-outfit-hidden-body-coverage",
+      "qid": "Q9/e49",
+      "title": {
+        "en": "Actual hidden-body source coverage",
+        "zh": "实际隐藏身体源覆盖"
+      },
+      "caption": {
+        "en": "210 conservatively eligible faces <500, source-only STOP.",
+        "zh": "保守合格210面<500，仅源停止。"
+      }
+    },
+    {
+      "id": "q9-native-unpose-conditioning",
+      "qid": "Q9/e50",
+      "title": {
+        "en": "Actual native inverse skin conditioning",
+        "zh": "实际原生反蒙皮条件"
+      },
+      "caption": {
+        "en": "40 actual source input phases benign, no instability scope.",
+        "zh": "40真实输入姿态条件良性，无失稳域。"
+      }
+    },
+    {
+      "id": "q9-native-index-width-compact",
+      "qid": "Q9/e51",
+      "title": {
+        "en": "Actual lossless native index width",
+        "zh": "实际无损原生索引位宽"
+      },
+      "caption": {
+        "en": "Real source/B stock and geometry exact, narrower stored streams.",
+        "zh": "真实源/B实物与几何精确，存储流更窄。"
+      }
+    },
+    {
+      "id": "q9-native-index-width-all",
+      "qid": "Q9/e51",
+      "title": {
+        "en": "Actual native index width all cases",
+        "zh": "实际原生索引位宽全部例"
+      },
+      "caption": {
+        "en": "Same native pose pixel output, unchanged strict validator.",
+        "zh": "同原生姿态像素，严格验证器结果不变。"
       }
     }
   ],

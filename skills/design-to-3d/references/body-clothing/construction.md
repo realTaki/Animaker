@@ -68,3 +68,10 @@ For footwear or cuffs, inspect true outer/inner/closing-edge ownership and direc
 ### Reuse a body function only where it explains the observed region
 
 A compatible authored shape family is a useful measured initializer. Compare the same observation budget and actual hidden corresponding geometry before adding a local function. [Q9/e45](../../../../researches/Q9/e45/experiment.ipynb) with withheld actual Siroino Highheels uses the same33 proposals; extra front/rear corrections stay zero, B true RMS3.505mm and heel P95 12.591mm remain despite near-matching visible silhouettes. Four truly new held views plus one repeated training side; strict4/7. Use source-specific regional observation/support and test local correspondence, not silhouette or a native import alone as shape acceptance.
+
+
+### Separate garment-visible information and reversible display hiding
+
+If an actual fitted-clothing and body dictionary are both known, inspect visible native skin and garment cues under fixed calibrated observations; qualify hidden body support and ambiguity separately from the best fit. [Q9/e48](../../../../researches/Q9/e48/experiment.ipynb) on actual Akane author body/garment controls identifies all4 exact native endpoints with additional garment contour vs2/4 using visible skin only, true hidden RMS .42408→0mm. Yet reduction of the broad plausible candidate set qualifies only1/4 rather than≥2/4, with remaining worst hidden RMS mean4.015mm. This supports an observation cue in the matching native fitted-garment basis, not arbitrary clothed body reconstruction.
+
+For optional outfit-specific display indices, retain the original full reusable body/collision geometry. Qualify actual coverage over intended native poses/camera directions and protect seam/boundary/adjacent faces. [Q9/e49](../../../../researches/Q9/e49/experiment.ipynb) finds real Willow source 523 all-pose supported faces before two-edge-ring guard, only210 after vs minimum500 of selected24712T (just .0643% of full role). Stop before an unhelpful candidate; source-only sampled evidence is not a continuous occlusion or general body removal proof.

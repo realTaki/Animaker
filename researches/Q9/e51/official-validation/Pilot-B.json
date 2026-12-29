@@ -1,0 +1,2463 @@
+{
+  "diagnostics": [
+    {
+      "code": "TL105",
+      "message": "skins[0] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "message": "skins[1] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "message": "skins[2] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "message": "skins[3] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "message": "skins[4] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "message": "skins[5] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "message": "skins[6] has 158 joints, exceeding SECURITY_3D_MAX_BONES_PER_SKIN (128).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "hint": "Simplify geometry/textures or pass --limits-profile web|studio (or --max-*).",
+      "message": "GLB has 179170 vertices, exceeding active limit (100000, profile: strict).",
+      "severity": "error"
+    },
+    {
+      "code": "TL105",
+      "hint": "Simplify geometry/textures or pass --limits-profile web|studio (or --max-*).",
+      "message": "GLB has 933816 indices, exceeding active limit (300000, profile: strict).",
+      "severity": "error"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Neutral_nose_ink' has low luminance contrast (2.10:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Neutral_nose_ink",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Neutral_brow_1' has low luminance contrast (1.39:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Neutral_brow_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Neutral_brow_2' has low luminance contrast (1.39:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Neutral_brow_2",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Globe_rear' has low luminance contrast (2.18:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Globe_rear",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Scleral_rim_wall' has low luminance contrast (2.18:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Scleral_rim_wall",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Scleral_rim_wall_1' has low luminance contrast (2.18:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Scleral_rim_wall_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Lower_waterline' has low luminance contrast (1.81:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Lower_waterline",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Tapered_lower_lash' has low luminance contrast (1.22:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Tapered_lower_lash",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Tapered_lower_lash_1' has low luminance contrast (1.22:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Tapered_lower_lash_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Tapered_lower_lash_2' has low luminance contrast (1.22:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Tapered_lower_lash_2",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Physical_tapered_upper_lash' has low luminance contrast (1.04:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Physical_tapered_upper_lash",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Fine_raised_lid_crease' has low luminance contrast (1.81:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Fine_raised_lid_crease",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Globe_rear_1' has low luminance contrast (2.18:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Globe_rear_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Scleral_rim_wall_2' has low luminance contrast (2.18:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Scleral_rim_wall_2",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Scleral_rim_wall_3' has low luminance contrast (2.18:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Scleral_rim_wall_3",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Lower_waterline_1' has low luminance contrast (1.81:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Lower_waterline_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Tapered_lower_lash_3' has low luminance contrast (1.22:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Tapered_lower_lash_3",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Tapered_lower_lash_4' has low luminance contrast (1.22:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Tapered_lower_lash_4",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Tapered_lower_lash_5' has low luminance contrast (1.22:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Tapered_lower_lash_5",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Physical_tapered_upper_lash_1' has low luminance contrast (1.04:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Physical_tapered_upper_lash_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Fine_raised_lid_crease_1' has low luminance contrast (1.81:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Fine_raised_lid_crease_1",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Legs' has low luminance contrast (1.62:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Legs",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Temporal_roots' has low luminance contrast (1.41:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Temporal_roots",
+      "severity": "warning"
+    },
+    {
+      "code": "TL601",
+      "hint": "Use a brighter material color (e.g. >= 0x94a3b8 or 0x38bdf8), reduce metalness (<= 0.55), or add emissive/rim lighting so the mesh is clearly distinguishable.",
+      "message": "Mesh 'Pistol' has low luminance contrast (1.89:1 < 3.0:1 WCAG AA non-text minimum) against the dark viewport background.",
+      "node": "Pistol",
+      "severity": "warning"
+    },
+    {
+      "code": "TL305",
+      "hint": "Add a THREE.DirectionalLight and THREE.AmbientLight so PBR materials are visible.",
+      "message": "Scene contains metallic or dark PBR material (on mesh 'Mesh_0') with 0 lights in scene.",
+      "node": "Mesh_0",
+      "severity": "warning"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Upper_eyelid_skin' and 'Scleral_rim_wall_1' have 96% volumetric AABB overlap.",
+      "node": "Upper_eyelid_skin",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Upper_eyelid_skin' and 'Physical_tapered_upper_lash' have 100% volumetric AABB overlap.",
+      "node": "Upper_eyelid_skin",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin' and 'Sclera_and_fixed_iris' have 93% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin' and 'Globe_rear' have 84% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin' and 'Scleral_rim_wall' have 95% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin' and 'Lower_waterline' have 98% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Sclera_and_fixed_iris' and 'Globe_rear' have 98% volumetric AABB overlap.",
+      "node": "Sclera_and_fixed_iris",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Sclera_and_fixed_iris' and 'Scleral_rim_wall' have 98% volumetric AABB overlap.",
+      "node": "Sclera_and_fixed_iris",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Sclera_and_fixed_iris' and 'Lower_waterline' have 93% volumetric AABB overlap.",
+      "node": "Sclera_and_fixed_iris",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Globe_rear' and 'Scleral_rim_wall' have 90% volumetric AABB overlap.",
+      "node": "Globe_rear",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Globe_rear' and 'Lower_waterline' have 83% volumetric AABB overlap.",
+      "node": "Globe_rear",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Scleral_rim_wall' and 'Lower_waterline' have 98% volumetric AABB overlap.",
+      "node": "Scleral_rim_wall",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Upper_eyelid_skin_1' and 'Scleral_rim_wall_3' have 96% volumetric AABB overlap.",
+      "node": "Upper_eyelid_skin_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Upper_eyelid_skin_1' and 'Physical_tapered_upper_lash_1' have 100% volumetric AABB overlap.",
+      "node": "Upper_eyelid_skin_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin_1' and 'Sclera_and_fixed_iris_1' have 93% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin_1' and 'Globe_rear_1' have 84% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin_1' and 'Scleral_rim_wall_2' have 95% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Lower_eyelid_skin_1' and 'Lower_waterline_1' have 98% volumetric AABB overlap.",
+      "node": "Lower_eyelid_skin_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Sclera_and_fixed_iris_1' and 'Globe_rear_1' have 98% volumetric AABB overlap.",
+      "node": "Sclera_and_fixed_iris_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Sclera_and_fixed_iris_1' and 'Scleral_rim_wall_2' have 98% volumetric AABB overlap.",
+      "node": "Sclera_and_fixed_iris_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Sclera_and_fixed_iris_1' and 'Lower_waterline_1' have 93% volumetric AABB overlap.",
+      "node": "Sclera_and_fixed_iris_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Globe_rear_1' and 'Scleral_rim_wall_2' have 90% volumetric AABB overlap.",
+      "node": "Globe_rear_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Globe_rear_1' and 'Lower_waterline_1' have 83% volumetric AABB overlap.",
+      "node": "Globe_rear_1",
+      "severity": "info"
+    },
+    {
+      "code": "TL306",
+      "hint": "Separate overlapping sibling meshes or use THREE.CSG boolean operations if intentional.",
+      "message": "Sibling meshes 'Scleral_rim_wall_2' and 'Lower_waterline_1' have 98% volumetric AABB overlap.",
+      "node": "Scleral_rim_wall_2",
+      "severity": "info"
+    }
+  ],
+  "executionTimeMs": 183.7,
+  "input": "${ANIMAKE_Q9_E51_ORIGINAL_STUDY}/candidates/Pilot.glb",
+  "nodes": [
+    {
+      "inFrustum": false,
+      "index": 0,
+      "interactivityEvents": [],
+      "name": "Node_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 1,
+      "interactivityEvents": [],
+      "name": "Pilot",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 2,
+      "interactivityEvents": [],
+      "name": "root",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 3,
+      "interactivityEvents": [],
+      "name": "pelvis",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 4,
+      "interactivityEvents": [],
+      "name": "spine_01",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 5,
+      "interactivityEvents": [],
+      "name": "spine_02",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 6,
+      "interactivityEvents": [],
+      "name": "spine_03",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 7,
+      "interactivityEvents": [],
+      "name": "neck_01",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 8,
+      "interactivityEvents": [],
+      "name": "Head",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 9,
+      "interactivityEvents": [],
+      "name": "hair0_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 10,
+      "interactivityEvents": [],
+      "name": "hair0_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 11,
+      "interactivityEvents": [],
+      "name": "hair0_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 12,
+      "interactivityEvents": [],
+      "name": "hair0_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 13,
+      "interactivityEvents": [],
+      "name": "hair0_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 14,
+      "interactivityEvents": [],
+      "name": "hair1_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 15,
+      "interactivityEvents": [],
+      "name": "hair1_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 16,
+      "interactivityEvents": [],
+      "name": "hair1_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 17,
+      "interactivityEvents": [],
+      "name": "hair1_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 18,
+      "interactivityEvents": [],
+      "name": "hair1_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 19,
+      "interactivityEvents": [],
+      "name": "hair2_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 20,
+      "interactivityEvents": [],
+      "name": "hair2_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 21,
+      "interactivityEvents": [],
+      "name": "hair2_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 22,
+      "interactivityEvents": [],
+      "name": "hair2_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 23,
+      "interactivityEvents": [],
+      "name": "hair2_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 24,
+      "interactivityEvents": [],
+      "name": "hair3_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 25,
+      "interactivityEvents": [],
+      "name": "hair3_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 26,
+      "interactivityEvents": [],
+      "name": "hair3_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 27,
+      "interactivityEvents": [],
+      "name": "hair3_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 28,
+      "interactivityEvents": [],
+      "name": "hair3_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 29,
+      "interactivityEvents": [],
+      "name": "hair4_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 30,
+      "interactivityEvents": [],
+      "name": "hair4_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 31,
+      "interactivityEvents": [],
+      "name": "hair4_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 32,
+      "interactivityEvents": [],
+      "name": "hair4_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 33,
+      "interactivityEvents": [],
+      "name": "hair4_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 34,
+      "interactivityEvents": [],
+      "name": "hair5_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 35,
+      "interactivityEvents": [],
+      "name": "hair5_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 36,
+      "interactivityEvents": [],
+      "name": "hair5_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 37,
+      "interactivityEvents": [],
+      "name": "hair5_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 38,
+      "interactivityEvents": [],
+      "name": "hair5_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 39,
+      "interactivityEvents": [],
+      "name": "hair6_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 40,
+      "interactivityEvents": [],
+      "name": "hair6_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 41,
+      "interactivityEvents": [],
+      "name": "hair6_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 42,
+      "interactivityEvents": [],
+      "name": "hair6_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 43,
+      "interactivityEvents": [],
+      "name": "hair6_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 44,
+      "interactivityEvents": [],
+      "name": "hair7_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 45,
+      "interactivityEvents": [],
+      "name": "hair7_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 46,
+      "interactivityEvents": [],
+      "name": "hair7_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 47,
+      "interactivityEvents": [],
+      "name": "hair7_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 48,
+      "interactivityEvents": [],
+      "name": "hair7_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 49,
+      "interactivityEvents": [],
+      "name": "hair8_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 50,
+      "interactivityEvents": [],
+      "name": "hair8_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 51,
+      "interactivityEvents": [],
+      "name": "hair8_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 52,
+      "interactivityEvents": [],
+      "name": "hair8_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 53,
+      "interactivityEvents": [],
+      "name": "hair8_4",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 54,
+      "interactivityEvents": [],
+      "name": "Fixed_globe_and_lids",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 55,
+      "interactivityEvents": [],
+      "meshIndex": 0,
+      "name": "Neutral_nose_ink",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.0020000000949949026,
+          1.503000020980835,
+          0.11299999803304672
+        ],
+        "min": [
+          0.0,
+          1.5,
+          0.11100000143051147
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 56,
+      "interactivityEvents": [],
+      "meshIndex": 1,
+      "name": "Neutral_brow_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5579999685287476,
+          0.08799999952316284
+        ],
+        "min": [
+          0.017000000923871994,
+          1.5509999990463257,
+          0.06800000369548798
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 57,
+      "interactivityEvents": [],
+      "meshIndex": 2,
+      "name": "Neutral_brow_2",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.017999999225139618,
+          1.5570000410079956,
+          0.08699999749660492
+        ],
+        "min": [
+          -0.05900000035762787,
+          1.5509999990463257,
+          0.0689999982714653
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 58,
+      "interactivityEvents": [],
+      "name": "EyeL",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 59,
+      "interactivityEvents": [],
+      "meshIndex": 3,
+      "name": "Upper_eyelid_skin",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5460000038146973,
+          0.07999999821186066
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5329999923706055,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 60,
+      "interactivityEvents": [],
+      "meshIndex": 4,
+      "name": "Lower_eyelid_skin",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5390000343322754,
+          0.07999999821186066
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5180000066757202,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 61,
+      "interactivityEvents": [],
+      "meshIndex": 5,
+      "name": "Sclera_and_fixed_iris",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5449999570846558,
+          0.07999999821186066
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5190000534057617,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 62,
+      "interactivityEvents": [],
+      "meshIndex": 6,
+      "name": "Globe_rear",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5449999570846558,
+          0.07800000160932541
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5190000534057617,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 63,
+      "interactivityEvents": [],
+      "meshIndex": 7,
+      "name": "Scleral_rim_wall",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5390000343322754,
+          0.07999999821186066
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5190000534057617,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 64,
+      "interactivityEvents": [],
+      "meshIndex": 8,
+      "name": "Scleral_rim_wall_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.061000000685453415,
+          1.5449999570846558,
+          0.07999999821186066
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5329999923706055,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 65,
+      "interactivityEvents": [],
+      "meshIndex": 9,
+      "name": "Lower_waterline",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.06199999898672104,
+          1.5390000343322754,
+          0.07999999821186066
+        ],
+        "min": [
+          0.024000000208616257,
+          1.5180000066757202,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 66,
+      "interactivityEvents": [],
+      "meshIndex": 10,
+      "name": "Tapered_lower_lash",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.052000001072883606,
+          1.5199999809265137,
+          0.06800000369548798
+        ],
+        "min": [
+          0.050999999046325684,
+          1.5180000066757202,
+          0.06800000369548798
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 67,
+      "interactivityEvents": [],
+      "meshIndex": 11,
+      "name": "Tapered_lower_lash_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.05700000002980232,
+          1.5219999551773071,
+          0.06499999761581421
+        ],
+        "min": [
+          0.0560000017285347,
+          1.5199999809265137,
+          0.06400000303983688
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 68,
+      "interactivityEvents": [],
+      "meshIndex": 12,
+      "name": "Tapered_lower_lash_2",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.05999999865889549,
+          1.5269999504089355,
+          0.06300000101327896
+        ],
+        "min": [
+          0.057999998331069946,
+          1.524999976158142,
+          0.06199999898672104
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 69,
+      "interactivityEvents": [],
+      "meshIndex": 13,
+      "name": "Physical_tapered_upper_lash",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.06599999964237213,
+          1.5460000038146973,
+          0.0820000022649765
+        ],
+        "min": [
+          0.019999999552965164,
+          1.527999997138977,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 70,
+      "interactivityEvents": [],
+      "meshIndex": 14,
+      "name": "Fine_raised_lid_crease",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          0.0560000017285347,
+          1.5520000457763672,
+          0.08100000023841858
+        ],
+        "min": [
+          0.02800000086426735,
+          1.5460000038146973,
+          0.06800000369548798
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 71,
+      "interactivityEvents": [],
+      "name": "EyeR",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 72,
+      "interactivityEvents": [],
+      "meshIndex": 15,
+      "name": "Upper_eyelid_skin_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5460000038146973,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.061000000685453415,
+          1.5329999923706055,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 73,
+      "interactivityEvents": [],
+      "meshIndex": 16,
+      "name": "Lower_eyelid_skin_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5390000343322754,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.061000000685453415,
+          1.5180000066757202,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 74,
+      "interactivityEvents": [],
+      "meshIndex": 17,
+      "name": "Sclera_and_fixed_iris_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5449999570846558,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.061000000685453415,
+          1.5190000534057617,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 75,
+      "interactivityEvents": [],
+      "meshIndex": 18,
+      "name": "Globe_rear_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5449999570846558,
+          0.07800000160932541
+        ],
+        "min": [
+          -0.061000000685453415,
+          1.5190000534057617,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 76,
+      "interactivityEvents": [],
+      "meshIndex": 19,
+      "name": "Scleral_rim_wall_2",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5390000343322754,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.061000000685453415,
+          1.5190000534057617,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 77,
+      "interactivityEvents": [],
+      "meshIndex": 20,
+      "name": "Scleral_rim_wall_3",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5449999570846558,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.061000000685453415,
+          1.5329999923706055,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 78,
+      "interactivityEvents": [],
+      "meshIndex": 21,
+      "name": "Lower_waterline_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.024000000208616257,
+          1.5390000343322754,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.06199999898672104,
+          1.5180000066757202,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 79,
+      "interactivityEvents": [],
+      "meshIndex": 22,
+      "name": "Tapered_lower_lash_3",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.050999999046325684,
+          1.5199999809265137,
+          0.06800000369548798
+        ],
+        "min": [
+          -0.052000001072883606,
+          1.5180000066757202,
+          0.06800000369548798
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 80,
+      "interactivityEvents": [],
+      "meshIndex": 23,
+      "name": "Tapered_lower_lash_4",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.0560000017285347,
+          1.5219999551773071,
+          0.06499999761581421
+        ],
+        "min": [
+          -0.05700000002980232,
+          1.5199999809265137,
+          0.06400000303983688
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 81,
+      "interactivityEvents": [],
+      "meshIndex": 24,
+      "name": "Tapered_lower_lash_5",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.057999998331069946,
+          1.5269999504089355,
+          0.06300000101327896
+        ],
+        "min": [
+          -0.05999999865889549,
+          1.524999976158142,
+          0.06199999898672104
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 82,
+      "interactivityEvents": [],
+      "meshIndex": 25,
+      "name": "Physical_tapered_upper_lash_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.019999999552965164,
+          1.5460000038146973,
+          0.0820000022649765
+        ],
+        "min": [
+          -0.06599999964237213,
+          1.527999997138977,
+          0.061000000685453415
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 83,
+      "interactivityEvents": [],
+      "meshIndex": 26,
+      "name": "Fine_raised_lid_crease_1",
+      "screenCoveragePct": 0.0,
+      "worldBounds": {
+        "max": [
+          -0.02800000086426735,
+          1.5520000457763672,
+          0.08100000023841858
+        ],
+        "min": [
+          -0.0560000017285347,
+          1.5460000038146973,
+          0.06800000369548798
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 84,
+      "interactivityEvents": [],
+      "name": "clavicle_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 85,
+      "interactivityEvents": [],
+      "name": "upperarm_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 86,
+      "interactivityEvents": [],
+      "name": "lowerarm_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 87,
+      "interactivityEvents": [],
+      "name": "hand_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 88,
+      "interactivityEvents": [],
+      "name": "index_01_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 89,
+      "interactivityEvents": [],
+      "name": "index_02_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 90,
+      "interactivityEvents": [],
+      "name": "index_03_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 91,
+      "interactivityEvents": [],
+      "name": "index_04_leaf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 92,
+      "interactivityEvents": [],
+      "name": "middle_01_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 93,
+      "interactivityEvents": [],
+      "name": "middle_02_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 94,
+      "interactivityEvents": [],
+      "name": "middle_03_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 95,
+      "interactivityEvents": [],
+      "name": "middle_04_leaf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 96,
+      "interactivityEvents": [],
+      "name": "pinky_01_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 97,
+      "interactivityEvents": [],
+      "name": "pinky_02_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 98,
+      "interactivityEvents": [],
+      "name": "pinky_03_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 99,
+      "interactivityEvents": [],
+      "name": "pinky_04_leaf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 100,
+      "interactivityEvents": [],
+      "name": "ring_01_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 101,
+      "interactivityEvents": [],
+      "name": "ring_02_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 102,
+      "interactivityEvents": [],
+      "name": "ring_03_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 103,
+      "interactivityEvents": [],
+      "name": "ring_04_leaf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 104,
+      "interactivityEvents": [],
+      "name": "thumb_01_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 105,
+      "interactivityEvents": [],
+      "name": "thumb_02_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 106,
+      "interactivityEvents": [],
+      "name": "thumb_03_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 107,
+      "interactivityEvents": [],
+      "name": "thumb_04_leaf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 108,
+      "interactivityEvents": [],
+      "name": "clavicle_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 109,
+      "interactivityEvents": [],
+      "name": "upperarm_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 110,
+      "interactivityEvents": [],
+      "name": "lowerarm_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 111,
+      "interactivityEvents": [],
+      "name": "hand_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 112,
+      "interactivityEvents": [],
+      "name": "index_01_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 113,
+      "interactivityEvents": [],
+      "name": "index_02_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 114,
+      "interactivityEvents": [],
+      "name": "index_03_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 115,
+      "interactivityEvents": [],
+      "name": "index_04_leaf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 116,
+      "interactivityEvents": [],
+      "name": "middle_01_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 117,
+      "interactivityEvents": [],
+      "name": "middle_02_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 118,
+      "interactivityEvents": [],
+      "name": "middle_03_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 119,
+      "interactivityEvents": [],
+      "name": "middle_04_leaf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 120,
+      "interactivityEvents": [],
+      "name": "pinky_01_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 121,
+      "interactivityEvents": [],
+      "name": "pinky_02_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 122,
+      "interactivityEvents": [],
+      "name": "pinky_03_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 123,
+      "interactivityEvents": [],
+      "name": "pinky_04_leaf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 124,
+      "interactivityEvents": [],
+      "name": "ring_01_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 125,
+      "interactivityEvents": [],
+      "name": "ring_02_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 126,
+      "interactivityEvents": [],
+      "name": "ring_03_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 127,
+      "interactivityEvents": [],
+      "name": "ring_04_leaf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 128,
+      "interactivityEvents": [],
+      "name": "thumb_01_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 129,
+      "interactivityEvents": [],
+      "name": "thumb_02_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 130,
+      "interactivityEvents": [],
+      "name": "thumb_03_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 131,
+      "interactivityEvents": [],
+      "name": "thumb_04_leaf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 132,
+      "interactivityEvents": [],
+      "name": "thigh_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 133,
+      "interactivityEvents": [],
+      "name": "calf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 134,
+      "interactivityEvents": [],
+      "name": "foot_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 135,
+      "interactivityEvents": [],
+      "name": "ball_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 136,
+      "interactivityEvents": [],
+      "name": "ball_leaf_l",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 137,
+      "interactivityEvents": [],
+      "name": "knee_l_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 138,
+      "interactivityEvents": [],
+      "name": "knee_l_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 139,
+      "interactivityEvents": [],
+      "name": "thigh_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 140,
+      "interactivityEvents": [],
+      "name": "calf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 141,
+      "interactivityEvents": [],
+      "name": "foot_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 142,
+      "interactivityEvents": [],
+      "name": "ball_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 143,
+      "interactivityEvents": [],
+      "name": "ball_leaf_r",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 144,
+      "interactivityEvents": [],
+      "name": "knee_r_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 145,
+      "interactivityEvents": [],
+      "name": "knee_r_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 146,
+      "interactivityEvents": [],
+      "name": "coat0_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 147,
+      "interactivityEvents": [],
+      "name": "coat0_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 148,
+      "interactivityEvents": [],
+      "name": "coat0_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 149,
+      "interactivityEvents": [],
+      "name": "coat0_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 150,
+      "interactivityEvents": [],
+      "name": "coat1_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 151,
+      "interactivityEvents": [],
+      "name": "coat1_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 152,
+      "interactivityEvents": [],
+      "name": "coat1_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 153,
+      "interactivityEvents": [],
+      "name": "coat1_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 154,
+      "interactivityEvents": [],
+      "name": "coat2_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 155,
+      "interactivityEvents": [],
+      "name": "coat2_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 156,
+      "interactivityEvents": [],
+      "name": "coat2_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 157,
+      "interactivityEvents": [],
+      "name": "coat2_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 158,
+      "interactivityEvents": [],
+      "name": "coat3_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 159,
+      "interactivityEvents": [],
+      "name": "coat3_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 160,
+      "interactivityEvents": [],
+      "name": "coat3_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 161,
+      "interactivityEvents": [],
+      "name": "coat3_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 162,
+      "interactivityEvents": [],
+      "name": "coat4_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 163,
+      "interactivityEvents": [],
+      "name": "coat4_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 164,
+      "interactivityEvents": [],
+      "name": "coat4_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 165,
+      "interactivityEvents": [],
+      "name": "coat4_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 166,
+      "interactivityEvents": [],
+      "name": "coat5_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 167,
+      "interactivityEvents": [],
+      "name": "coat5_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 168,
+      "interactivityEvents": [],
+      "name": "coat5_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 169,
+      "interactivityEvents": [],
+      "name": "coat5_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 170,
+      "interactivityEvents": [],
+      "name": "coat6_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 171,
+      "interactivityEvents": [],
+      "name": "coat6_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 172,
+      "interactivityEvents": [],
+      "name": "coat6_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 173,
+      "interactivityEvents": [],
+      "name": "coat6_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 174,
+      "interactivityEvents": [],
+      "name": "coat7_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 175,
+      "interactivityEvents": [],
+      "name": "coat7_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 176,
+      "interactivityEvents": [],
+      "name": "coat7_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 177,
+      "interactivityEvents": [],
+      "name": "coat7_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 178,
+      "interactivityEvents": [],
+      "name": "coat8_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 179,
+      "interactivityEvents": [],
+      "name": "coat8_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 180,
+      "interactivityEvents": [],
+      "name": "coat8_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 181,
+      "interactivityEvents": [],
+      "name": "coat8_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 182,
+      "interactivityEvents": [],
+      "name": "coat9_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 183,
+      "interactivityEvents": [],
+      "name": "coat9_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 184,
+      "interactivityEvents": [],
+      "name": "coat9_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 185,
+      "interactivityEvents": [],
+      "name": "coat9_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 186,
+      "interactivityEvents": [],
+      "name": "coat10_0",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 187,
+      "interactivityEvents": [],
+      "name": "coat10_1",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 188,
+      "interactivityEvents": [],
+      "name": "coat10_2",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": false,
+      "index": 189,
+      "interactivityEvents": [],
+      "name": "coat10_3",
+      "screenCoveragePct": 0.0,
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 190,
+      "interactivityEvents": [],
+      "meshIndex": 27,
+      "name": "Torso",
+      "screenCoveragePct": 3.5999999046325684,
+      "worldBounds": {
+        "max": [
+          0.4059999883174896,
+          1.4830000400543213,
+          0.13199999928474426
+        ],
+        "min": [
+          -0.4059999883174896,
+          0.8130000233650208,
+          -0.08399999886751175
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 191,
+      "interactivityEvents": [],
+      "meshIndex": 28,
+      "name": "Legs",
+      "screenCoveragePct": 2.0999999046325684,
+      "worldBounds": {
+        "max": [
+          0.1889999955892563,
+          1.0329999923706055,
+          0.14100000262260437
+        ],
+        "min": [
+          -0.15600000321865082,
+          0.014999999664723873,
+          -0.08399999886751175
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 192,
+      "interactivityEvents": [],
+      "meshIndex": 29,
+      "name": "Coat",
+      "screenCoveragePct": 5.5,
+      "worldBounds": {
+        "max": [
+          0.40400001406669617,
+          1.3509999513626099,
+          0.07999999821186066
+        ],
+        "min": [
+          -0.40400001406669617,
+          0.2370000034570694,
+          -0.2150000035762787
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 193,
+      "interactivityEvents": [],
+      "meshIndex": 30,
+      "name": "Hair",
+      "screenCoveragePct": 1.2999999523162842,
+      "worldBounds": {
+        "max": [
+          0.13899999856948853,
+          1.690999984741211,
+          0.12800000607967377
+        ],
+        "min": [
+          -0.1550000011920929,
+          1.034000039100647,
+          -0.20900000631809235
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 194,
+      "interactivityEvents": [],
+      "meshIndex": 31,
+      "name": "Temporal_roots",
+      "screenCoveragePct": 0.10000000149011612,
+      "worldBounds": {
+        "max": [
+          0.08100000023841858,
+          1.5750000476837158,
+          0.052000001072883606
+        ],
+        "min": [
+          -0.08100000023841858,
+          1.4700000286102295,
+          -0.052000001072883606
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 195,
+      "interactivityEvents": [],
+      "meshIndex": 32,
+      "name": "Pistol",
+      "screenCoveragePct": 0.10000000149011612,
+      "worldBounds": {
+        "max": [
+          0.21400000154972076,
+          0.9269999861717224,
+          0.07900000363588333
+        ],
+        "min": [
+          0.1289999932050705,
+          0.6949999928474426,
+          -0.06800000369548798
+        ]
+      },
+      "xrTraits": []
+    },
+    {
+      "inFrustum": true,
+      "index": 196,
+      "interactivityEvents": [],
+      "meshIndex": 33,
+      "name": "Face",
+      "screenCoveragePct": 0.30000001192092896,
+      "worldBounds": {
+        "max": [
+          0.09099999815225601,
+          1.6799999475479126,
+          0.11299999803304672
+        ],
+        "min": [
+          -0.09099999815225601,
+          1.4429999589920044,
+          -0.10000000149011612
+        ]
+      },
+      "xrTraits": []
+    }
+  ],
+  "summary": {
+    "camera": {
+      "fov": 45.0,
+      "occludedOrOffscreenMeshes": [],
+      "position": [
+        0.0,
+        2.0,
+        5.0
+      ],
+      "target": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "visibleMeshCount": 34
+    },
+    "hasInteractivity": false,
+    "indexCount": 628569,
+    "lightCount": 0,
+    "materialCount": 20,
+    "meshCount": 34,
+    "nodeCount": 197,
+    "vertexCount": 179170,
+    "worldBounds": {
+      "center": [
+        0.0,
+        0.8529999852180481,
+        -0.03700000047683716
+      ],
+      "max": [
+        0.4059999883174896,
+        1.690999984741211,
+        0.14100000262260437
+      ],
+      "min": [
+        -0.4059999883174896,
+        0.014999999664723873,
+        -0.2150000035762787
+      ],
+      "size": [
+        0.8130000233650208,
+        1.6759999990463257,
+        0.35600000619888306
+      ]
+    }
+  },
+  "valid": false
+}

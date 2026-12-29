@@ -1,0 +1,17 @@
+--- initial-before-source-exec/source.py	2026-12-29 07:23:55.721896431 +0000
++++ source.py	2026-12-29 07:23:55.759224792 +0000
+@@ -13,12 +13,12 @@
+ def source():
+  assert S(SRC)==SH
+  g=PosedGLB(SRC);d=g.doc;c=cfg();raw=list(g.surfaces())
+- assert len(raw)==215 and all(len(d['meshes'][m]['primitives'])==1 for n,m,k,f in raw)
++ assert len(raw)==215 and all(len(d['meshes'][d['nodes'][n]['mesh']]['primitives'])==1 and m==0 for n,m,k,f in raw)
+  assert len({k for n,m,k,f in raw})==len(raw)
+  modes={n:d['materials'][f['material']].get('alphaMode','OPAQUE')for n,m,k,f in raw}
+  assert set(modes.values())=={'OPAQUE'}
+  by={n:(m,k,f)for n,m,k,f in raw};body=by[c['selectedBodyNode']]
+- assert body[1]==c['sourceBodyName'] and sum(n.get('mesh')==body[0]for n in d['nodes'])==1
++ assert body[1]==c['sourceBodyName'] and sum(n.get('mesh')==d['nodes'][c['selectedBodyNode']]['mesh']for n in d['nodes'])==1
+  p=g.parts();assert len(p)==len(raw) and [x.name for x in p]==[k for n,m,k,f in raw]
+  z={n:x for (n,m,k,f),x in zip(raw,p)};assert sum(len(x.triangles)for x in p)==326632 and sum(len(x.points)for x in p)==183038
+  assert len(z[c['selectedBodyNode']].triangles)==c['sourceBodyT']

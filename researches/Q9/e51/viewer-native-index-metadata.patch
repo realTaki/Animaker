@@ -1,0 +1,11 @@
+--- viewer-origin.mjs	2026-12-29 07:29:37.907517925 +0000
++++ viewer.mjs	2026-12-29 07:29:37.931840858 +0000
+@@ -17,7 +17,7 @@
+     }
+   });
+   parts.sort((a,b)=>a.id-b.id);if(new Set(parts.map(p=>p.id)).size!==parts.length)throw Error('native primitive cardinality not qualified');
+-  const meta={actualNativeMeshCount:parts.length,actualNativeV:parts.reduce((a,z)=>a+z.m.geometry.attributes.position.count,0),actualNativeT:parts.reduce((a,z)=>a+z.m.geometry.index.count/3,0),actualUniqueLoadedSkeletons:skeletons.size,actualUniqueSkeletonBoneMatrixBytes:[...skeletons].reduce((a,z)=>a+z.boneMatrices.byteLength,0),actualLoadedBoneCounts:[...skeletons].map(s=>s.bones.length),actualUniqueSkeletonInverseMatrixObjects:[...skeletons].reduce((a,z)=>a+z.boneInverses.length,0),actualMorphMeshes:parts.filter(z=>z.m.morphTargetInfluences?.length).length,actualNativeNodes:parts.map(z=>[z.id,z.name,z.m.geometry.attributes.position.count,z.m.geometry.index.count/3,z.m.morphTargetInfluences?.length??0]),actualAnimationNames:g.animations.map(a=>a.name)};
++  const meta={actualNativeMeshCount:parts.length,actualNativeV:parts.reduce((a,z)=>a+z.m.geometry.attributes.position.count,0),actualNativeT:parts.reduce((a,z)=>a+z.m.geometry.index.count/3,0),actualUniqueLoadedSkeletons:skeletons.size,actualUniqueSkeletonBoneMatrixBytes:[...skeletons].reduce((a,z)=>a+z.boneMatrices.byteLength,0),actualLoadedBoneCounts:[...skeletons].map(s=>s.bones.length),actualUniqueSkeletonInverseMatrixObjects:[...skeletons].reduce((a,z)=>a+z.boneInverses.length,0),actualMorphMeshes:parts.filter(z=>z.m.morphTargetInfluences?.length).length,actualNativeNodes:parts.map(z=>[z.id,z.name,z.m.geometry.attributes.position.count,z.m.geometry.index.count/3,z.m.morphTargetInfluences?.length??0]),actualNativeIndexArrays:parts.map(z=>[z.id,z.m.geometry.index.array.constructor.name,z.m.geometry.index.count,z.m.geometry.index.array.byteLength]),actualNativeTotalIndexBytes:parts.reduce((v,z)=>v+z.m.geometry.index.array.byteLength,0),actualAnimationNames:g.animations.map(a=>a.name)};
+   function apply(c){
+     for(const[o,[p,q,s,m]]of rest){o.position.copy(p);o.quaternion.copy(q);o.scale.copy(s);if(m)o.morphTargetInfluences.splice(0,m.length,...m)}
+     let mixer=null;

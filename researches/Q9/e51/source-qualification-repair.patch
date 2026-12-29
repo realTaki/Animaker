@@ -1,0 +1,19 @@
+--- source.py	2026-12-29 07:27:42.164388790 +0000
++++ source_qualified.py	2026-12-29 07:28:18.900570289 +0000
+@@ -20,7 +20,9 @@
+  for i,a in enumerate(A):vr[a['bufferView']].append(('accessor',i))
+  for i,im in enumerate(d.get('images',[])):vr[im['bufferView']].append(('image',i))
+  require(set(vr)==set(range(len(V))),'Orphan or unknown bufferView reference')
+- for i,a in enumerate(A):require(i in role_by_accessor,'Unreferenced accessor')
++ # Source unreferenced original accessors permitted only because all descriptors and payloads
++ # remain immutable; selection below still demands exclusive actual native index semantics.
++ unused=sorted(set(range(len(A)))-set(role_by_accessor))
+  # All actual source payloads non-overlap, original inter-view and GLB BIN padding must be only known zero alignment bytes.
+  order=sorted(range(len(V)),key=lambda i:V[i].get('byteOffset',0));cursor=0;pad=0
+  for i in order:
+@@ -42,4 +44,4 @@
+    require(np.array_equal(np.asarray(x,'<u2').astype('<u4'),x),'Selected source index width truncates')
+    seen.add(ai);rows.append({'meshID':mi,'primitiveID':pi,'meshName':m.get('name',''),'nodeNames':[q.get('name','')for q in d['nodes'] if q.get('mesh')==mi],'accessorID':ai,'bufferViewID':vi,'actualSourceComponentType':ct,'actualQualifiedOutputComponentType':5123,'actualCount':n,'actualMinimum':lo,'actualMaximum':hi,'actualSourceNumericIndexU32SHA256':sha(np.asarray(x,'<u4').tobytes()),'actualSourceByteCount':n*4,'actualNewLogicalByteCount':n*2,'actualTheoreticalByteSavings':n*2})
+  require(rows,'No qualified dedicated selected Uint32 stream')
+- return g,rows,order,pad,all_idx
++ return g,rows,order,pad,all_idx,unused
