@@ -1,0 +1,11 @@
+--- diagnose.py	2026-12-29 07:57:13.371220528 +0000
++++ diagnose-report.py	2026-12-29 07:57:19.617810698 +0000
+@@ -7,7 +7,7 @@
+  moved=p._at_time(ca['clip'],ca['time'])if ca['clip']else{}
+  world=p.world(moved=moved);M={j:world[j]@z['ib'][i].T for i,j in enumerate(z['boneNodes'])};v=native(p,z,ca);r=[]
+  for a,x in zip(bad,q['actualDifferentGroupRows']):
+-    S=[pair_norm(sg[i])for i in a];allj=sorted(set().union(*S));w=np.array([[s.get(j,0)for j in allj]for s in S]);var=np.ptp(w,axis=0)>0
++    ss=[pair_norm(sg[i])for i in a];allj=sorted(set().union(*ss));w=np.array([[s.get(j,0)for j in allj]for s in ss]);var=np.ptp(w,axis=0)>0
+     pos=np.r_[z['P'][a[0]].astype(float),1.]
+     y=np.asarray([(M[j]@pos)[:3]for j in allj]);pred=w@y;error=float(np.max(np.linalg.norm(pred-v[list(a)],axis=1))*1000);maxerr=max(error,maxerr)
+     spread=max([float(np.linalg.norm(y[i]-y[j])*1000)for i,j in combinations(np.flatnonzero(var),2)]or[0.])

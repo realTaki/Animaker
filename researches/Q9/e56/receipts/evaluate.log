@@ -1,0 +1,65 @@
+obs01 C02_jacket_OFF.anim [('A', True, 2, 73.81915116276708, 1958.0), ('B', True, 1, 0.0, 4064.6274509803925)]
+obs02 C04_sandal_OFF.anim [('A', True, 3, 73.81915116276708, 1958.0), ('B', True, 1, 0.0, 4064.6274509803925)]
+obs03 C03_legcover_OFF.anim [('A', True, 3, 73.81915116276708, 1958.0), ('B', True, 1, 0.0, 4064.6274509803925)]
+{
+  "aggregate": {
+    "A": {
+      "correct": 3,
+      "absolutePass": 3,
+      "exactCountMean": 1.0,
+      "nearCountMean": 2.6666666666666665,
+      "meanWorstNearNativeActiveRMSMM": 73.81915116276708,
+      "meanWorstNearNotWinnerFaceObservedRMSMM": 75.90657872497438,
+      "meanRunnerUpMargin": 1958.0,
+      "requests": 24,
+      "oldPhysicalOccur": {
+        "self": 2284,
+        "body": 2711,
+        "degenerate": 767
+      },
+      "newPhysicalOccur": {
+        "self": 0,
+        "body": 0,
+        "degenerate": 0
+      },
+      "meanHeldRGBLoss": 0.0,
+      "meanHeldIoU": 1.0
+    },
+    "B": {
+      "correct": 3,
+      "absolutePass": 3,
+      "exactCountMean": 1.0,
+      "nearCountMean": 1.0,
+      "meanWorstNearNativeActiveRMSMM": 0.0,
+      "meanWorstNearNotWinnerFaceObservedRMSMM": 0.0,
+      "meanRunnerUpMargin": 4064.627450980393,
+      "requests": 24,
+      "oldPhysicalOccur": {
+        "self": 2284,
+        "body": 2711,
+        "degenerate": 767
+      },
+      "newPhysicalOccur": {
+        "self": 0,
+        "body": 0,
+        "degenerate": 0
+      },
+      "meanHeldRGBLoss": 0.0,
+      "meanHeldIoU": 1.0
+    }
+  },
+  "nearReductions": [
+    0.5,
+    0.6666666666666667,
+    0.6666666666666667
+  ],
+  "worstGain": 1.0,
+  "gates": {
+    "exactNoninferiority": true,
+    "noCaseHarm": true,
+    "nearCountGain25PercentAtLeastTwo": true,
+    "meanWorstNativeActiveGain25Percent": true,
+    "trueStateRetained": true
+  }
+}
+result SHA 7bbeec31ff6f2fe461716fd16b291ab98a1fe2e92956a12b7a57c00afc411f02

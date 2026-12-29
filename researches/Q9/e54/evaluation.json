@@ -1,0 +1,1628 @@
+{
+  "scope": "Actual native Pilot Run_Loop original A vs B four right-leg channel new near-seam samples, exact original source keys, not perfect-motion ground truth. Real source-derived diagnostics only.",
+  "gates_pre_live": {
+    "G1_original_native_key_and_unrelated_context": true,
+    "G2_true_affected_seam_RMS_reduction70pct": true,
+    "G3_full_knot_velocity_jump_and_speed_nonregression": true,
+    "G4_actual_near_seam_design_deviation_and_facet_guard": true,
+    "G5_actual_all_owner_source_relative_held_contact": false
+  },
+  "source_and_candidate_original_key_local_max": 1.1102230246251565e-16,
+  "native_world_regression": [
+    {
+      "label": "bind",
+      "time": 0.0,
+      "actual_native_world_max_difference_mm": 0.0
+    },
+    {
+      "label": "start",
+      "time": 0,
+      "actual_native_world_max_difference_mm": 4.673333453687127e-13
+    },
+    {
+      "label": "first_key",
+      "time": 0.0110526317730546,
+      "actual_native_world_max_difference_mm": 0.0
+    },
+    {
+      "label": "mid_original",
+      "time": 0.3205263018608093,
+      "actual_native_world_max_difference_mm": 0.0
+    },
+    {
+      "label": "mid_interior",
+      "time": 0.3149999976158142,
+      "actual_native_world_max_difference_mm": 0.0
+    },
+    {
+      "label": "penultimate",
+      "time": 0.6189473867416382,
+      "actual_native_world_max_difference_mm": 2.7755575615628914e-14
+    },
+    {
+      "label": "end",
+      "time": 0.6299999952316284,
+      "actual_native_world_max_difference_mm": 0.0
+    },
+    {
+      "label": "unrelated_idle",
+      "time": 0.41,
+      "actual_native_world_max_difference_mm": 0.0
+    }
+  ],
+  "knot_rows": [
+    {
+      "label": "seam",
+      "t": 0.0,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 1350.3337143157767,
+            "p95": 1668.1417988607036,
+            "max": 1860.538003763457
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1967.9279890275159,
+            "p95": 2790.929856688965,
+            "max": 5562.452987787754
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 133.31528446695359,
+            "p95": 158.08039395747912,
+            "max": 178.96488655087938
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1541.9967437523596,
+            "p95": 2444.2897739299665,
+            "max": 5492.685061558205
+          }
+        }
+      }
+    },
+    {
+      "label": "out_added_0",
+      "t": 0.001381578971631825,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.17590188067557147,
+            "p95": 0.30513745568107,
+            "max": 0.8384916580016665
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1963.5825638691633,
+            "p95": 2792.032758033789,
+            "max": 5450.018409273636
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 410.8622836268493,
+            "p95": 499.2465995467196,
+            "max": 571.6868228686346
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1770.373732742304,
+            "p95": 2636.7595218631755,
+            "max": 5493.926498754608
+          }
+        }
+      }
+    },
+    {
+      "label": "out_added_1",
+      "t": 0.004144737031310797,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.17610387063596983,
+            "p95": 0.3043376269756448,
+            "max": 0.8385159220432206
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1973.4619880867635,
+            "p95": 2777.5809551615885,
+            "max": 5470.29158805441
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 527.7308725526349,
+            "p95": 641.9328034658012,
+            "max": 739.0731513222009
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 2152.753079860722,
+            "p95": 2890.7222254145267,
+            "max": 5489.444897276098
+          }
+        }
+      }
+    },
+    {
+      "label": "out_added_2",
+      "t": 0.006907894741743803,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.1762709121602477,
+            "p95": 0.30321536824960715,
+            "max": 0.8383840739130184
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1983.1162039989813,
+            "p95": 2768.2098984503855,
+            "max": 5488.567549812947
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 88.8650983691885,
+            "p95": 108.47553150712143,
+            "max": 124.71237189073425
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 2228.608173429735,
+            "p95": 2945.771956154214,
+            "max": 5469.560462483071
+          }
+        }
+      }
+    },
+    {
+      "label": "out_added_3",
+      "t": 0.009671052917838097,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.17640295595437666,
+            "p95": 0.30189424441273643,
+            "max": 0.8380974006081111
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1992.5366251145274,
+            "p95": 2785.0695021754914,
+            "max": 5504.800052890108
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 205.15447051637878,
+            "p95": 251.06075588247413,
+            "max": 289.25137157353726
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 2237.1261328069245,
+            "p95": 2960.527824217347,
+            "max": 5491.123600371528
+          }
+        }
+      }
+    },
+    {
+      "label": "out_original_neighbor",
+      "t": 0.0110526317730546,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 1079.0691940058853,
+            "p95": 1206.8135037409832,
+            "max": 1536.9218956889724
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 2949.0270407536377,
+            "p95": 3521.4871449781454,
+            "max": 5512.052621988217
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 968.6082675558283,
+            "p95": 1077.4947384089637,
+            "max": 1374.185530951249
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 2948.7870338496587,
+            "p95": 3521.4871449781454,
+            "max": 5496.949225204987
+          }
+        }
+      }
+    },
+    {
+      "label": "in_original_neighbor",
+      "t": 0.6189473867416382,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 511.0856754237484,
+            "p95": 764.0544309306733,
+            "max": 960.5853812120276
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1621.7449700418597,
+            "p95": 2570.431459489069,
+            "max": 5579.380158243878
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 582.68297641077,
+            "p95": 803.6041295349175,
+            "max": 922.7208288905001
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1623.108975017378,
+            "p95": 2570.431459489069,
+            "max": 5579.380158243878
+          }
+        }
+      }
+    },
+    {
+      "label": "in_added_0",
+      "t": 0.620328962802887,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.22407889542640144,
+            "p95": 0.3836667692554537,
+            "max": 1.2971414147318163
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1273.456003358727,
+            "p95": 1929.415514228309,
+            "max": 5279.793511100803
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 205.76426416908288,
+            "p95": 251.55527884936717,
+            "max": 277.7125899199141
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1298.0559854446221,
+            "p95": 1875.233576242624,
+            "max": 5276.065974290432
+          }
+        }
+      }
+    },
+    {
+      "label": "in_added_1",
+      "t": 0.6230921149253845,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.2246274103378348,
+            "p95": 0.3855941069575176,
+            "max": 1.2989236707288117
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1290.823099693887,
+            "p95": 1991.6020908790726,
+            "max": 5363.7128836338725
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 89.05486940647312,
+            "p95": 108.60587489625581,
+            "max": 119.8254537028788
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1313.0082615493766,
+            "p95": 1906.2354778197175,
+            "max": 5374.536062965439
+          }
+        }
+      }
+    },
+    {
+      "label": "in_added_2",
+      "t": 0.6258552670478821,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.225164917013349,
+            "p95": 0.38747407569250225,
+            "max": 1.3006371719817342
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1308.0692129447875,
+            "p95": 2058.8392900098142,
+            "max": 5445.321754310793
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 528.279631480544,
+            "p95": 642.3677665662344,
+            "max": 719.2728305054787
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1370.2051795838076,
+            "p95": 2187.525907476721,
+            "max": 5467.6766530980585
+          }
+        }
+      }
+    },
+    {
+      "label": "in_added_3",
+      "t": 0.6286184191703796,
+      "arms": {
+        "A": {
+          "velocity_jump_mm_s": {
+            "RMS": 0.22568944737034963,
+            "p95": 0.389299995393116,
+            "max": 1.3022763586521546
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1325.1236240476464,
+            "p95": 2120.3414412817233,
+            "max": 5524.345542410382
+          }
+        },
+        "B": {
+          "velocity_jump_mm_s": {
+            "RMS": 411.0143093992737,
+            "p95": 499.39624810596086,
+            "max": 566.5627519329505
+          },
+          "one_sided_max_speed_mm_s": {
+            "RMS": 1535.226655019308,
+            "p95": 2425.6310028297326,
+            "max": 5498.392881536421
+          }
+        }
+      }
+    }
+  ],
+  "velocity_metrics": {
+    "A": {
+      "seam_affected_raw_velocity_jump_mm_s": {
+        "RMS": 1350.3337143157767,
+        "p95": 1668.1417988607036,
+        "max": 1860.538003763457
+      },
+      "maximum_per_vertex_jump_over_all_seam_neighbor_added_knots_mm_s": {
+        "RMS": 1350.6700684965797,
+        "p95": 1668.1417988607036,
+        "max": 1860.538003763457
+      },
+      "pooled_knot_squared_jump_RMS2_sum": 3249000.3595409747,
+      "all_knot_one_sided_speed_mm_s": {
+        "RMS": 2962.9102752597673,
+        "p95": 3579.042878684941,
+        "max": 5579.380158243878
+      }
+    },
+    "B": {
+      "seam_affected_raw_velocity_jump_mm_s": {
+        "RMS": 133.31528446695359,
+        "p95": 158.08039395747912,
+        "max": 178.96488655087938
+      },
+      "maximum_per_vertex_jump_over_all_seam_neighbor_added_knots_mm_s": {
+        "RMS": 979.4591394426961,
+        "p95": 1077.4947384089637,
+        "max": 1374.185530951249
+      },
+      "pooled_knot_squared_jump_RMS2_sum": 2291069.2782244077,
+      "all_knot_one_sided_speed_mm_s": {
+        "RMS": 2963.0545890667427,
+        "p95": 3579.042878684941,
+        "max": 5579.380158243878
+      }
+    }
+  },
+  "actual_deviation_rows": [
+    {
+      "label": "out_0.0625",
+      "t": 0.0006907894858159125,
+      "side": "out",
+      "fraction": 0.0625,
+      "actual_affected_delta_mm": {
+        "RMS": 0.48181665654234984,
+        "p95": 0.5856005420767242,
+        "max": 0.6688992838440638
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.1327213432005801,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9919089384665192,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_0.25",
+      "t": 0.00276315794326365,
+      "side": "out",
+      "fraction": 0.25,
+      "actual_affected_delta_mm": {
+        "RMS": 1.3572208308748879,
+        "p95": 1.6510010156007648,
+        "max": 1.8930319662967354
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.3745572075377651,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9777768397574049,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_0.5",
+      "t": 0.0055263158865273,
+      "side": "out",
+      "fraction": 0.5,
+      "actual_affected_delta_mm": {
+        "RMS": 1.4141450485097264,
+        "p95": 1.7243269634652683,
+        "max": 1.9818910959307035
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.39158195781931376,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9775298111526339,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_0.75",
+      "t": 0.00828947382979095,
+      "side": "out",
+      "fraction": 0.75,
+      "actual_affected_delta_mm": {
+        "RMS": 0.6235088220696624,
+        "p95": 0.7622377035908796,
+        "max": 0.8769831782472112
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.17334962934442605,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9903584711513966,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_0.9375",
+      "t": 0.010361842287238687,
+      "side": "out",
+      "fraction": 0.9375,
+      "actual_affected_delta_mm": {
+        "RMS": 0.08464990031441032,
+        "p95": 0.10366076210901207,
+        "max": 0.11935595280304882
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.023603542448340287,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9987170858363743,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_0.0625",
+      "t": 0.629309207201004,
+      "side": "in",
+      "fraction": 0.0625,
+      "actual_affected_delta_mm": {
+        "RMS": 0.4819013485660819,
+        "p95": 0.5856636619574349,
+        "max": 0.665925727056569
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.13271908198525598,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9918729295592631,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_0.25",
+      "t": 0.6272368431091309,
+      "side": "in",
+      "fraction": 0.25,
+      "actual_affected_delta_mm": {
+        "RMS": 1.3581591063782448,
+        "p95": 1.6521155310563742,
+        "max": 1.8593122644530735
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.37455663978799564,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9773842556565882,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_0.5",
+      "t": 0.6244736909866333,
+      "side": "in",
+      "fraction": 0.5,
+      "actual_affected_delta_mm": {
+        "RMS": 1.4162853427539766,
+        "p95": 1.7257965088894767,
+        "max": 1.9105132865996806
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.391582868700635,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9767449578686932,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_0.75",
+      "t": 0.6217105388641357,
+      "side": "in",
+      "fraction": 0.75,
+      "actual_affected_delta_mm": {
+        "RMS": 0.6250888580206866,
+        "p95": 0.763469374292198,
+        "max": 0.8426845071433654
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.17334743657468568,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9898581579740914,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_0.9375",
+      "t": 0.6196381747722626,
+      "side": "in",
+      "fraction": 0.9375,
+      "actual_affected_delta_mm": {
+        "RMS": 0.08493996626680536,
+        "p95": 0.10387834915687547,
+        "max": 0.11473078772231676
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.023602125676875908,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9986345360715286,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_added_0",
+      "t": 0.001381578971631825,
+      "actual_affected_delta_mm": {
+        "RMS": 0.9631771914236646,
+        "p95": 1.1709050823743221,
+        "max": 1.3395395476017724
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.26544268640115404,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9839699103616769,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_added_1",
+      "t": 0.004144737031310797,
+      "actual_affected_delta_mm": {
+        "RMS": 1.750187406769448,
+        "p95": 2.131288670837746,
+        "max": 2.447929998022718
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.48367173786863277,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9717983030009757,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_added_2",
+      "t": 0.006907894741743803,
+      "actual_affected_delta_mm": {
+        "RMS": 1.0794429636195815,
+        "p95": 1.3178670234679943,
+        "max": 1.5157006606449206
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.29949217776998716,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9830835549097032,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "out_added_3",
+      "t": 0.009671052917838097,
+      "actual_affected_delta_mm": {
+        "RMS": 0.1694518589580207,
+        "p95": 0.2074160680825657,
+        "max": 0.2387150946751305
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.0472070809188931,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9974141549674611,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_added_0",
+      "t": 0.620328962802887,
+      "actual_affected_delta_mm": {
+        "RMS": 0.16998178221486213,
+        "p95": 0.20781839103851799,
+        "max": 0.22946906741226555
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.04720425135374762,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9972584456971453,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_added_1",
+      "t": 0.6230921149253845,
+      "actual_affected_delta_mm": {
+        "RMS": 1.0815983161811655,
+        "p95": 1.319516026716902,
+        "max": 1.4559970374978028
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.2994906217957173,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9823486333084765,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_added_2",
+      "t": 0.6258552670478821,
+      "actual_affected_delta_mm": {
+        "RMS": 1.7520644015001898,
+        "p95": 2.1323657436621235,
+        "max": 2.3823010894950114
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.4836751156055604,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9710559020099278,
+      "orientation_nonpositive_count": 0
+    },
+    {
+      "label": "in_added_3",
+      "t": 0.6286184191703796,
+      "actual_affected_delta_mm": {
+        "RMS": 0.9635080832530849,
+        "p95": 1.171269926034853,
+        "max": 1.3276399005534438
+      },
+      "unaffected_all_context_max_mm": 0.0,
+      "target_angle_delta_deg": 0.2654381639704764,
+      "source_low_double_area": 40,
+      "new_low_double_area": 0,
+      "min_double_area_ratio_nondegenerate_source": 0.9838275900705349,
+      "orientation_nonpositive_count": 0
+    }
+  ],
+  "actual_all_owner_contact_rows": [
+    {
+      "label": "out_0.0625",
+      "t": 0.0006907894858159125,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 122,
+          "B": 122,
+          "novel_exact_ids": 0,
+          "lost": 0,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11732,
+          "B": 11740,
+          "novel_exact_ids": 10,
+          "lost": 2,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "out_0.25",
+      "t": 0.00276315794326365,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 124,
+          "B": 124,
+          "novel_exact_ids": 7,
+          "lost": 7,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11738,
+          "B": 11749,
+          "novel_exact_ids": 13,
+          "lost": 2,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "out_0.5",
+      "t": 0.0055263158865273,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 124,
+          "B": 126,
+          "novel_exact_ids": 10,
+          "lost": 8,
+          "count_nonincrease": false
+        },
+        "Legs_self_or_complement": {
+          "A": 11738,
+          "B": 11742,
+          "novel_exact_ids": 6,
+          "lost": 2,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "out_0.75",
+      "t": 0.00828947382979095,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 124,
+          "B": 124,
+          "novel_exact_ids": 1,
+          "lost": 1,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11735,
+          "B": 11737,
+          "novel_exact_ids": 2,
+          "lost": 0,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "out_0.9375",
+      "t": 0.010361842287238687,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 124,
+          "B": 124,
+          "novel_exact_ids": 0,
+          "lost": 0,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11723,
+          "B": 11725,
+          "novel_exact_ids": 2,
+          "lost": 0,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "in_0.0625",
+      "t": 0.629309207201004,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 122,
+          "B": 122,
+          "novel_exact_ids": 4,
+          "lost": 4,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11727,
+          "B": 11729,
+          "novel_exact_ids": 3,
+          "lost": 1,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "in_0.25",
+      "t": 0.6272368431091309,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 120,
+          "B": 120,
+          "novel_exact_ids": 4,
+          "lost": 4,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11683,
+          "B": 11701,
+          "novel_exact_ids": 21,
+          "lost": 3,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "in_0.5",
+      "t": 0.6244736909866333,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 120,
+          "B": 120,
+          "novel_exact_ids": 1,
+          "lost": 1,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11656,
+          "B": 11664,
+          "novel_exact_ids": 9,
+          "lost": 1,
+          "count_nonincrease": false
+        }
+      }
+    },
+    {
+      "label": "in_0.75",
+      "t": 0.6217105388641357,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 120,
+          "B": 120,
+          "novel_exact_ids": 2,
+          "lost": 2,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11654,
+          "B": 11654,
+          "novel_exact_ids": 2,
+          "lost": 2,
+          "count_nonincrease": true
+        }
+      }
+    },
+    {
+      "label": "in_0.9375",
+      "t": 0.6196381747722626,
+      "actual_all_34_owner_context": true,
+      "A_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "B_bbox_disjoint": [
+        "Neutral_nose_ink/0",
+        "Neutral_brow_1/0",
+        "Neutral_brow_2/0",
+        "Upper_eyelid_skin/0",
+        "Lower_eyelid_skin/0",
+        "Sclera_and_fixed_iris/0",
+        "Globe_rear/0",
+        "Scleral_rim_wall/0",
+        "Scleral_rim_wall_1/0",
+        "Lower_waterline/0",
+        "Tapered_lower_lash/0",
+        "Tapered_lower_lash_1/0",
+        "Tapered_lower_lash_2/0",
+        "Physical_tapered_upper_lash/0",
+        "Fine_raised_lid_crease/0",
+        "Upper_eyelid_skin_1/0",
+        "Lower_eyelid_skin_1/0",
+        "Sclera_and_fixed_iris_1/0",
+        "Globe_rear_1/0",
+        "Scleral_rim_wall_2/0",
+        "Scleral_rim_wall_3/0",
+        "Lower_waterline_1/0",
+        "Tapered_lower_lash_3/0",
+        "Tapered_lower_lash_4/0",
+        "Tapered_lower_lash_5/0",
+        "Physical_tapered_upper_lash_1/0",
+        "Fine_raised_lid_crease_1/0",
+        "Torso/0",
+        "Hair/0",
+        "Temporal_roots/0",
+        "Pistol/0",
+        "Face/0"
+      ],
+      "A_weld_world_max_mm": 0.0,
+      "B_weld_world_max_mm": 0.0,
+      "owners": {
+        "Coat/0": {
+          "A": 120,
+          "B": 120,
+          "novel_exact_ids": 1,
+          "lost": 1,
+          "count_nonincrease": true
+        },
+        "Legs_self_or_complement": {
+          "A": 11649,
+          "B": 11649,
+          "novel_exact_ids": 0,
+          "lost": 0,
+          "count_nonincrease": true
+        }
+      }
+    }
+  ],
+  "elapsed_s": 87.98143455001991
+}

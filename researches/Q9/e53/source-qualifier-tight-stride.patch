@@ -1,0 +1,27 @@
+--- source.py	2026-12-29 07:41:15.338152768 +0000
++++ source_qualified.py	2026-12-29 07:42:45.367936071 +0000
+@@ -4,7 +4,7 @@
+ import numpy as np
+ D=Path(__file__).parent;R=Path('${ANIMAKE_HISTORICAL_REPO_ROOT}');sys.path.insert(0,str(R/'base/qa'))
+ from posed_glb import PosedGLB
+-from native_skin_palette import NativeGLB
++from native_skin_palette import NativeGLB,TYPE,WIDTH
+ S=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+ dh=lambda a:hashlib.sha256(np.ascontiguousarray(a).tobytes()).hexdigest()
+ SOURCE={'Willow':{'path':R/'dist/willow/willow-wardrobe.glb','sha':'3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751'},'Pilot':{'path':R/'dist/pilot/anime-pilot.glb','sha':'debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede'}}
+@@ -19,7 +19,7 @@
+     if N.get('children')or uses[N['mesh']]!=1 or len(m['primitives'])!=1 or pr.get('mode',4)!=4:ex['not exclusive single-owner leaf triangle mesh']+=1;continue
+     if mt.get('alphaMode','OPAQUE')!='OPAQUE':ex['nonopaque']+=1;continue
+     at={l:[A[i]['type'],A[i]['componentType'],A[i].get('normalized',False),d['bufferViews'][A[i]['bufferView']].get('byteStride',None)]for l,i in pr['attributes'].items()}
+-    if any(x[3]is not None for x in at.values()):ex['interleaved source attribute']+=1;continue
++    if any(A[i].get('byteOffset',0)!=0 or d['bufferViews'][A[i]['bufferView']].get('byteStride',WIDTH[A[i]['type']]*np.dtype(TYPE[A[i]['componentType']]).itemsize)!=WIDTH[A[i]['type']]*np.dtype(TYPE[A[i]['componentType']]).itemsize for i in pr['attributes'].values()):ex['actual interleaved/nonzero-offset source attribute']+=1;continue
+     sk=d['skins'][N['skin']];ib=g.array(sk['inverseBindMatrices']);sk_sig=[sk['joints'],sk.get('skeleton'),dh(ib)]
+     sm={k:v for k,v in mt.items()if k!='name'}
+     trs={k:v for k,v in N.items()if k in ('translation','rotation','scale','matrix')}
+@@ -35,5 +35,5 @@
+  return {'actualSourceSHA256':v['sha'],'actualNativeSourceOwners':n0,'actualNativeSourceV':sum(x['actualV']for x in allrows),'actualNativeSourceT':sum(x['actualT']for x in allrows),'actualSourceMeshNodesAllNonsharedTriangleScope':True,'actualAllNativeSourceOwnerRows':allrows,'actualOriginalSourceKnownSkinnedMaterialLayoutValidated':True,'actualDisqualifiedSourceOwnersByReason':dict(ex),'actualEligibleSingletonOwners':single,'actualStructuralMultiGroups':multi,'actualStructuralSourceGroupedOwnerCount':sum(len(x['sourceOwners'])for x in multi),'actualStructuralPotentialDrawSavings':req,'actualStructuralPotentialDrawCount':n0-req,'actualStructuralPotentialDrawReductionFraction':req/n0}
+ if __name__=='__main__':
+  r={'scope':'Exact native source-only structural qualification. Existing original materials compared every known shader field except label name only, actual unchanged owner extras and exact parent/TRS/morph/direct node animation exclusion, exact ordered skin joints/bind and original attribute layout. Original source full owner ranges retained. No merging, runtime render candidate or held observations.','roles':{a:grouping(a)for a in ('Willow','Pilot')}}
+- (D/'structural-qualification.json').write_text(json.dumps(r,indent=2)+'\n')
++ (D/'structural-qualification-repaired.json').write_text(json.dumps(r,indent=2)+'\n')
+  for role,v in r['roles'].items():print(role,v['actualNativeSourceOwners'],len(v['actualStructuralMultiGroups']),v['actualStructuralPotentialDrawSavings'],v['actualDisqualifiedSourceOwnersByReason'])
