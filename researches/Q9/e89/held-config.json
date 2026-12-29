@@ -1,0 +1,14 @@
+{
+ "rank":10,"normalEquivalenceM":0.02,"controlWeightClamp":[0.25,4.0],"sourceActivePMm":0.1,"sourceActiveNDelta":0.01,"fineResolution":512,
+ "camera":{"target":[0,0.59,0.03],"spanM":1.4},
+ "thresholds":{"activePhysicalPRMSMm":1.0,"activePhysicalPP95Mm":2.0,"inactiveCandidatePMaxMm":0.2,"activeCornerNormalP95Deg":2.0,"activeCornerNormalMaxDeg":10.0,"worldRMSMm":0.4,"worldP95Mm":1.0,"worldMaxMm":3.0,"poseNormalP95Deg":2.0,"poseNormalMaxDeg":10.0,"duplicatePoseMaxM":1e-8,"sourceVsStockDirectMaxMm":0.05,"minimumMaskIoU":0.99,"maximumCommonRGBMAE255":1.0,"twiceAreaDegenerateM2":1e-12,"newStrictPairs":0,"newDegenerateFaces":0,"minimumRelativeActiveRMSGain":0.10,"macroAbsoluteActiveRMSNoninferiorityRatio":1.10,"worstKeyRelativeActiveRMSNoninferiorityRatio":1.10},
+ "cases":[
+ {"id":"REST","clip":null,"time":0,"morphs":{},"yaw":-12,"pitch":3},
+ {"id":"HAND","clip":"Finger_L_curl","time":0.71,"morphs":{"Hand_M":1.0},"yaw":25,"pitch":12},
+ {"id":"KNEE","clip":"Knee_L_60","time":1.07,"morphs":{"Knee_Slim":1.0},"yaw":72,"pitch":-7},
+ {"id":"UPPER","clip":"Elbow_L_60","time":0.88,"morphs":{"Chest_L":0.65,"UpperArm_L":0.55,"LowerArm_M":0.45},"yaw":-35,"pitch":9},
+ {"id":"ALL","clip":"Combined_L","time":1.12,"morphs":{"All_L":1.0},"yaw":38,"pitch":5},
+ {"id":"MIX","clip":"Combined_L","time":0.43,"morphs":{"UpperLeg_M":0.45,"Highheels":0.6},"yaw":-53,"pitch":8},
+ {"id":"KEEP","clip":null,"time":0,"morphs":{"Highheels":0.4},"yaw":87,"pitch":4}
+ ]
+}

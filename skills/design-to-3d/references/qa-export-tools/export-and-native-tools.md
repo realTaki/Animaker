@@ -132,3 +132,90 @@ On original qualified opaque exclusive triangle streams, preserve each original 
 ### Evaluate expression-active source regions and adjacent contact after head LOD
 
 When simplifying a source head with actual expression morph support, protect all true aperture/rim interfaces and compare real expression-active source area, full/active held errors, source face lineage and originally adjacent neck/clothing contacts. [Q9/e76](../../../../researches/Q9/e76/experiment.ipynb) untextured Willow original24384→18000T, exact four rims and protected original faces, true held active RMS.019493→.015362mm but absolute gain below.05mm, unsupported new proper occurrences20 both and unresolved possible inherited6454→6674. Initial unused-UV qualification STOP and narrow untextured-source requalification preserved. Local appearance and locked rim exactness do not certify changed neighboring facets or textured UV quality. Both absolute4/5 reject; expression-aware sampling is an option requiring actual meaningful benefit and physical acceptance.
+
+### Preserve source-native function identity and test the real output
+
+For a source-known articulated task, use its measured anatomy and explicit
+reachable target trajectory to transport the intended movement. Verify actual
+target body, clothing and facet/contact evidence separately. [Q9/e81](../../../../researches/Q9/e81/experiment.ipynb)
+improved the engineered wrist task from 18.416 to .005601 mm with analytic
+reach, yet remained a strict physical reject (A3/6, B4/6, B1/2). Do not infer
+target authored motion or general safe contact from the task-space gain.
+
+When original native sparse index/position/normal payloads are exactly
+identical, consider shared serialized storage with independent semantic
+controls and copy-on-write edit custody. [Q9/e82](../../../../researches/Q9/e82/experiment.ipynb)
+retained 717 independently named native functions and actual source poses
+exactly, scoped 8/8 on both CC0 sources, with diagnostic serialized bank
+savings 11.21% / 7.44%. Treat this as source-known payload identity, not a
+general exporter/runtime or model simplification. For compound source
+functions, inspect actual overlap: where two known unilateral contributions
+are byte-identical on the same support, evaluate applying the shared value once
+against a genuine independent combined author target. [Q9/e84](../../../../researches/Q9/e84/experiment.ipynb)
+passed the two matched native garment cases (baseline 0/2, equal-once 2/2; B8/8
+relative), shared RMS 6.764→0 mm, and identical inherited contacts. Preserve
+separate isolated and assembled visibility evidence; this is not a universal
+union rule.
+
+### Qualify the observable geometry and preserve sampled identities
+
+For a solid-containment check, establish actual positive inside support in
+strict-zero crossing cases as well as outside controls. [Q9/e83](../../../../researches/Q9/e83/experiment.ipynb)
+qualified 25 genuine closed source components and 29 eligible pair-state rows
+across four source-only dev states. The 384 strict-zero reference points were
+all outside, while already-crossing pairs included 73 confidently inside
+points. Source qualification stopped (3/4); no containment comparison or held
+candidate was attempted.
+
+Actual motion tracks from a source-known rigid material region help locate a
+functional hinge line. Check direction separately from perpendicular location
+and distal point prediction, and retain the axial gauge ambiguity.
+[Q9/e85](../../../../researches/Q9/e85/experiment.ipynb) had B absolute 5/5 and
+relative 2/3 strict reject: line distance 16.821→.0453 mm, held distal RMS
+11.826→.8928 mm, but angular error .297→.970° worsened. The material membership
+was known, not automatically inferred.
+
+Use the original exact contact predicate for sampled motion. Where both
+original faces are unchanged, an exact incremental computation can reuse prior
+decisions; recompute all changed-face incidences and compare the actual pair
+and degenerate identities against the full same-state reference.
+[Q9/e87](../../../../researches/Q9/e87/experiment.ipynb) reproduced 25/25 actual
+sampled state identities and six canonical witnesses, including 4,982 gained
+and 4,982 lost occurrences in Sick; recorded matched algorithm totals 79.74→19.49 seconds (excluding decode/report).
+This is exact sampled-state reuse, not a swept or continuous contact guarantee.
+
+For an explicitly disjoint set of source-native animation channels with
+compatible clocks and loop endpoints, verify a standard precomposed clip
+against separate runtime layers on the actual body and clothing.
+[Q9/e88](../../../../researches/Q9/e88/experiment.ipynb) passed 5/5 scoped
+portability gates; additional 28,004 bytes, independent CPU A/B maximum
+.00009613 mm and direct stock A/B maximum .00011290 mm, identical 269,488
+sampled proper pair occurrences. This measured body/clothing subset is
+distinct from full-role author motion or arbitrary layered blends.
+
+### Choose compact representations and local shape by independent fidelity
+
+Retain the authoritative source F32 UV values. For a qualified active textured
+native copy, test normalized precision with the actual texture transforms,
+visible-owner color and mapped normals, alongside exact source UV
+nondegeneracy and orientation. [Q9/e86](../../../../researches/Q9/e86/experiment.ipynb)
+passed U16 7/7 while U8 3/7 rejected with 12,456 new source-nondegenerate
+collapses and 30 reversals; both used a four-byte vertex stride. Keep the
+optional lower precision explicit and source-specific.
+
+A compact function basis should retain the local intended response and
+inactive control isolation, rather than optimizing normalized shape error
+alone. [Q9/e89](../../../../researches/Q9/e89/experiment.ipynb) CC0 native
+rank10 weighted representation reduced macro normalized active error by 11.1% but increased
+inactive leakage 5.16→8.17 mm, novel contacts 25→26, and only saved about
+5.21/5.59% whole-file-plus-map. Both variants 3/7, relative B2/4 strict reject;
+preserve original editable controls.
+
+For local neck profile reconstruction, measure actual registered source
+support and compare the held native surface and the real mesh boundary
+separately. [Q9/e90](../../../../researches/Q9/e90/experiment.ipynb) same
+front/profile station measurements, two-axis versus radial local ellipse
+gave both absolute 1/2 and relative B7/8 reject; mean .496→.532 mm and actual
+Slim boundary 23.92/24.78° fail despite analytic C1 and no new strict contacts.
+Prefer source-verified local boundaries over assuming an analytic smooth
+function alone guarantees a seamless whole body.

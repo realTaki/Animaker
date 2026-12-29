@@ -1,0 +1,18 @@
+{
+ "qualityOrder":["Pilot-F32","Pilot-U16","Pilot-U8","PC-F32","PC-U16","PC-U8","Mobile-F32","Mobile-U16","Mobile-U8"],
+ "thresholds":{"minOwnerPixels":20,"maxEffectiveAxisTexelError":0.05,"maxNewCollapsedFaces":0,"maxNewFlippedFaces":0,"maxActiveColorMAE255":0.2,"maxActiveColorP95Abs255":1,"maxMappedNormalRMSDeg":0.5,"maxMappedNormalP95Deg":1},
+ "cases":[
+ {"role":"Pilot","id":"P-H1","clip":null,"time":0,"morphs":{},"anchor":"Head","offset":[0,0.12,0],"span":0.45,"yaw":-7,"pitch":-4},
+ {"role":"Pilot","id":"P-H2","clip":"Idle_Look","time":0.47,"morphs":{},"anchor":"Head","offset":[0,0.12,0],"span":0.52,"yaw":32,"pitch":9},
+ {"role":"Pilot","id":"P-H3","clip":"Guard","time":0.38,"morphs":{"Lips_part":0.65},"anchor":"Head","offset":[0,0.12,0],"span":0.56,"yaw":-28,"pitch":3},
+ {"role":"Pilot","id":"P-H4","clip":"Shot","time":0.81,"morphs":{},"anchor":"Head","offset":[0,0.12,0],"span":0.58,"yaw":132,"pitch":13},
+ {"role":"PC","id":"PC-H1","clip":"Elbow_L_60","time":0.37,"morphs":{},"target":[0,0.82,0.02],"span":0.94,"yaw":-25,"pitch":14},
+ {"role":"PC","id":"PC-H2","clip":"Knee_L_60","time":1.13,"morphs":{},"target":[0,0.43,0.03],"span":1.04,"yaw":69,"pitch":-5},
+ {"role":"PC","id":"PC-H3","clip":"Finger_L_curl","time":0.43,"morphs":{},"target":[0,0.59,0.03],"span":1.4,"yaw":108,"pitch":17},
+ {"role":"PC","id":"PC-H4","clip":"Combined_L","time":1.63,"morphs":{"Highheels":0.37},"target":[0,0.59,0.03],"span":1.4,"yaw":-18,"pitch":-7},
+ {"role":"Mobile","id":"M-H1","clip":"Elbow_L_60","time":0.37,"morphs":{},"target":[0,0.82,0.02],"span":0.94,"yaw":-25,"pitch":14},
+ {"role":"Mobile","id":"M-H2","clip":"Knee_L_60","time":1.13,"morphs":{},"target":[0,0.43,0.03],"span":1.04,"yaw":69,"pitch":-5},
+ {"role":"Mobile","id":"M-H3","clip":"Finger_L_curl","time":0.43,"morphs":{},"target":[0,0.59,0.03],"span":1.4,"yaw":108,"pitch":17},
+ {"role":"Mobile","id":"M-H4","clip":"Combined_L","time":1.63,"morphs":{"Highheels":0.37},"target":[0,0.59,0.03],"span":1.4,"yaw":-18,"pitch":-7}
+ ]
+}

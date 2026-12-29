@@ -1,0 +1,104 @@
+{
+  "scope": "Native known source W membership marked oracle for real material correspondence groups; fit no source joint transforms or true pivot. Known lateral prior. Actual author rest point and motion axis evaluator only after freeze. Same held observed parent rigid pose and distal rotation only, independent 32 distal probe material points, no trajectory forecast/rig or geometry edit, no 3D detector/capture/causal ground truth. Axial origin not identified.",
+  "experiment": "Q9/e85",
+  "absolute_gates": {
+    "G1_actual_source_custody_and_qualified_observed_material": true,
+    "G2_B_near_hinge_rank2_and_LOO_stability": true,
+    "G3_B_true_native_author_line_accuracy": true,
+    "G4_B_new_held_actual_distal_probe_accuracy": true,
+    "G5_actual_native_source_stock_readback": true
+  },
+  "absolute_pass_count": 5,
+  "comparative_gates": {
+    "C1_axis_50pct_and_1deg_gain": false,
+    "C2_perpendicular_line_50pct_and_3mm_gain": true,
+    "C3_held_probe_50pct_and_2mm_gain_and_each_noninferior": true
+  },
+  "comparative_pass_count": 2,
+  "strict_verdict": "reject",
+  "actual_line_metrics": {
+    "A": {
+      "true_authored_rest_axis_error_deg": 0.2973786077026089,
+      "true_authored_rest_pivot_perpendicular_line_distance_mm": 16.820879459702343,
+      "representative_3D_error_mm_DESCRIPTIVE_axial_gauge_not_identified": 17.08166188469563
+    },
+    "B": {
+      "true_authored_rest_axis_error_deg": 0.9700936658479091,
+      "true_authored_rest_pivot_perpendicular_line_distance_mm": 0.045267463215003044,
+      "representative_3D_error_mm_DESCRIPTIVE_axial_gauge_not_identified": 2.82145527090656
+    }
+  },
+  "actual_held_aggregate": {
+    "A": {
+      "held_probe_error_mm": {
+        "RMS": 11.825526069510596,
+        "max": 16.063140506919765
+      }
+    },
+    "B": {
+      "held_probe_error_mm": {
+        "RMS": 0.8928476590944813,
+        "max": 2.4426536156413534
+      }
+    }
+  },
+  "B_conditioning": {
+    "effective_rank": 2,
+    "singular_values": [
+      1.0029147256741786,
+      1.002889825585183,
+      0.007067507598843135
+    ],
+    "axial_null_ratio": 0.0070471425858959795,
+    "retained_condition": 1.000024828339425,
+    "actual_stacked_translation_residual_RMS_mm": 0.008512129208266987
+  },
+  "B_loo_diagnostic": [
+    {
+      "left_out_dev_index": 0,
+      "axis_angle_difference_from_full_deg": 0.6123554078527564,
+      "full_B_representative_to_LOO_line_mm": 0.03090720170413167,
+      "singular_values": [
+        0.5516616119759334,
+        0.5516615121628403,
+        0.00033185251734372054
+      ],
+      "axial_null_ratio": 0.0006015509692576919
+    },
+    {
+      "left_out_dev_index": 1,
+      "axis_angle_difference_from_full_deg": 0.10809461156954697,
+      "full_B_representative_to_LOO_line_mm": 0.00409024774273505,
+      "singular_values": [
+        0.9285003225253058,
+        0.9284849882266505,
+        0.00533625030829852
+      ],
+      "axial_null_ratio": 0.005747266111959906
+    },
+    {
+      "left_out_dev_index": 2,
+      "axis_angle_difference_from_full_deg": 0.11023510969367079,
+      "full_B_representative_to_LOO_line_mm": 0.007853081607333182,
+      "singular_values": [
+        0.9193652787888881,
+        0.9193487694508112,
+        0.005509623566852181
+      ],
+      "axial_null_ratio": 0.005992963443181034
+    }
+  ],
+  "actual_native_source_stock_max_mm": 6.757909188755507e-05,
+  "actual_native_source_stock_raw_rows": 1440,
+  "source_observation_cost": {
+    "A_rest_real_positions": 96,
+    "B_rest_real_positions": 96,
+    "B_additional_actual_dev_positions": 288,
+    "same_actual_held_pose_marker_count": 96,
+    "same_independent_distal_probe_count": 32,
+    "held_poses": 5
+  },
+  "source_sha256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+  "fit_elapsed_s": 0.005535091971978545,
+  "evaluate_elapsed_s": 0.3193868240341544
+}

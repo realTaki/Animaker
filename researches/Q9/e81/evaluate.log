@@ -1,0 +1,150 @@
+mid_21_22 [('A', [23.557657577754792, 21.33002307588344], 1352), ('B', [0.017375829816583446, 0.007654618166211297], 1327)] {'comparison': 1352, 'candidate': 1327, 'novel': 323, 'lost': 348} 6.325733880046755
+mid_43_44 [('A', [22.685746424918605, 20.69750302967167], 1551), ('B', [2.9553572967331038e-05, 0.0007219301406442517], 1597)] {'comparison': 1551, 'candidate': 1597, 'novel': 405, 'lost': 359} 9.232852557091974
+mid_66_67 [('A', [23.149356574270332, 20.944698992473448], 1614), ('B', [0.0012153316577049246, 0.005553722025439185], 1633)] {'comparison': 1614, 'candidate': 1633, 'novel': 424, 'lost': 405} 12.148486213060096
+mid_101_102 [('A', [23.00611762587065, 10.56582393959069], 1203), ('B', [6.352938551171277e-06, 0.0003153664308730235], 1224)] {'comparison': 1203, 'candidate': 1224, 'novel': 177, 'lost': 156} 15.103723076055758
+mid_131_132 [('A', [23.96091401935683, 9.997802288869662], 1202), ('B', [0.006313218585767562, 4.685472777702581e-05], 1192)] {'comparison': 1202, 'candidate': 1192, 'novel': 133, 'lost': 143} 18.06366959004663
+mid_155_156 [('A', [16.559517923746302, 7.5469531847475375], 1243), ('B', [0.0024173257475176863, 0.00015649263401373617], 1209)] {'comparison': 1243, 'candidate': 1209, 'novel': 126, 'lost': 160} 21.035252648987807
+fractional_source_hold [('A', [11.308647000910124, 6.830963136976896], 1187), ('B', [4.1226962144791915e-06, 4.594268393456248e-06], 1184)] {'comparison': 1187, 'candidate': 1184, 'novel': 113, 'lost': 116} 24.02703779307194
+{
+  "arms": {
+    "A": {
+      "held_wrist_error_mm": {
+        "RMS": 18.416330464278577,
+        "mean": 17.29583748536007,
+        "max": 23.96091401935683
+      },
+      "held_native_wrist_orientation_error_deg": {
+        "RMS": 0.0009401282147132704,
+        "mean": 0.0005136035565583217,
+        "max": 0.0028263977998078537
+      },
+      "held_elbow_plane_error_deg": {
+        "RMS": 0.000913761277113685,
+        "mean": 0.0004767114551771177,
+        "max": 0.0027825342395908915
+      },
+      "held_shoulder_error_mm": {
+        "RMS": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "held_native_segment_length_error_mm": {
+        "RMS": 5.297504187654221e-14,
+        "mean": 4.55984456542475e-14,
+        "max": 8.326672684688674e-14
+      },
+      "source_key_task_audit": {
+        "wrist_mm": {
+          "RMS": 18.424805353610658,
+          "mean": 17.4023152256908,
+          "max": 24.190515575094054
+        },
+        "wrist_orientation_degree": {
+          "RMS": 2.819365198668135e-06,
+          "mean": 2.5331873704472134e-06,
+          "max": 7.0219686364956735e-06
+        },
+        "elbow_plane_degree": {
+          "RMS": 1.1205360254225028e-06,
+          "mean": 6.037930573585663e-07,
+          "max": 3.818191820832846e-06
+        },
+        "shoulder_mm": {
+          "RMS": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "target_native_segment_length_max_error_mm": {
+          "RMS": 5.975263860265432e-14,
+          "mean": 5.3452358534494145e-14,
+          "max": 1.1102230246251565e-13
+        }
+      },
+      "physical_pairs_vs_original_nonarm_Step_descriptive": {
+        "comparison": 6125,
+        "candidate": 9352,
+        "novel": 7721,
+        "lost": 4494
+      },
+      "gates_pre_stock": {
+        "G1_exact_native_custody_and_protected_context": true,
+        "G2_engineered_target_wrist_reach": false,
+        "G3_actual_wrist_orientation_and_pose_anchors": true,
+        "G4_actual_source_context_shape_nonregression": false,
+        "G5_no_new_proper_crossing_vs_actual_unchanged_target_Step_context": false
+      }
+    },
+    "B": {
+      "held_wrist_error_mm": {
+        "RMS": 0.005600905344175941,
+        "mean": 0.0029868081006184694,
+        "max": 0.017375829816583446
+      },
+      "held_native_wrist_orientation_error_deg": {
+        "RMS": 0.0022630449706923217,
+        "mean": 0.0009619453304025761,
+        "max": 0.008072213114449488
+      },
+      "held_elbow_plane_error_deg": {
+        "RMS": 0.0009763420407869756,
+        "mean": 0.0004923604760431775,
+        "max": 0.0030779277668972808
+      },
+      "held_shoulder_error_mm": {
+        "RMS": 0.0,
+        "mean": 0.0,
+        "max": 0.0
+      },
+      "held_native_segment_length_error_mm": {
+        "RMS": 5.031125333981677e-14,
+        "mean": 4.7580986769649564e-14,
+        "max": 8.326672684688674e-14
+      },
+      "source_key_task_audit": {
+        "wrist_mm": {
+          "RMS": 7.681300926157279e-06,
+          "mean": 6.580977153803505e-06,
+          "max": 2.398554724412058e-05
+        },
+        "wrist_orientation_degree": {
+          "RMS": 2.955861955013328e-06,
+          "mean": 2.6665428261095823e-06,
+          "max": 7.005988694934846e-06
+        },
+        "elbow_plane_degree": {
+          "RMS": 1.1079554307888544e-06,
+          "mean": 5.62369294594016e-07,
+          "max": 4.182619578303747e-06
+        },
+        "shoulder_mm": {
+          "RMS": 0.0,
+          "mean": 0.0,
+          "max": 0.0
+        },
+        "target_native_segment_length_max_error_mm": {
+          "RMS": 6.299414455368549e-14,
+          "mean": 5.665492495168209e-14,
+          "max": 1.1102230246251565e-13
+        }
+      },
+      "physical_pairs_vs_original_nonarm_Step_descriptive": {
+        "comparison": 6125,
+        "candidate": 9366,
+        "novel": 7707,
+        "lost": 4466
+      },
+      "gates_pre_stock": {
+        "G1_exact_native_custody_and_protected_context": true,
+        "G2_engineered_target_wrist_reach": true,
+        "G3_actual_wrist_orientation_and_pose_anchors": true,
+        "G4_actual_source_context_shape_nonregression": false,
+        "G5_no_new_proper_crossing_vs_actual_unchanged_target_Step_context": false
+      }
+    }
+  },
+  "comparative": {
+    "C1_held_wrist_error_gain_ge_70pct_and_5mm": true,
+    "C2_no_B_novel_proper_pairs_vs_actual_A_and_count_nonincrease": false
+  },
+  "elapsed_s": 24.027480274089612
+}

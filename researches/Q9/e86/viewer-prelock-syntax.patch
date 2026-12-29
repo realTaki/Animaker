@@ -1,0 +1,11 @@
+--- viewer-prelock-syntax.mjs	2026-12-29 09:57:21.839588042 +0000
++++ viewer.mjs	2026-12-29 09:57:21.841997847 +0000
+@@ -2,7 +2,7 @@
+ const cfg=window.CFG,S=cfg.fineResolution;const renderer=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,alpha:false});renderer.setPixelRatio(1);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.NoToneMapping;renderer.setSize(S,S,false);document.body.appendChild(renderer.domElement);
+ const gl=renderer.getContext(),scene=new T.Scene(),bg=new T.Color(0xf7f4ee),black=new T.Color(0);scene.background=bg;scene.add(new T.HemisphereLight(0xffffff,0xa4a4b1,1.55));const light=new T.DirectionalLight(0xfff8ee,2);scene.add(light);scene.add(light.target);
+ const pause=()=>new Promise(x=>setTimeout(x,0)),hash=async a=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength)))].map(v=>v.toString(16).padStart(2,'0')).join('');const bytes=a=>new Uint8Array(a.buffer,a.byteOffset,a.byteLength);
+-async function encode(a){const b=new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new CompressionStream('gzip')).arrayBuffer());let q=[];for(let i=0;i<b.length;i+=16384)q.push(String.fromCharCode(...b.subarray(i,i+16384)));return {sha256:await hash(a),gzipBase64:btoa(q.join('')),uncompressedBytes:a.length}}
++async function encode(a){const b=new Uint8Array(await new Response(new Blob([a]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let q=[];for(let i=0;i<b.length;i+=16384)q.push(String.fromCharCode(...b.subarray(i,i+16384)));return {sha256:await hash(a),gzipBase64:btoa(q.join('')),uncompressedBytes:a.length}}
+ const load=b=>new Promise((y,n)=>new GLTFLoader().parse(Uint8Array.from(atob(b),v=>v.charCodeAt(0)).buffer,'',y,n));
+ function idcolor(id){return new T.Color().setRGB((id&255)/255,((id>>8)&255)/255,((id>>16)&255)/255,T.SRGBColorSpace)}
+ (async()=>{

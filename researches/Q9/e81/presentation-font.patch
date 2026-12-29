@@ -1,0 +1,11 @@
+--- finalize.py	2026-12-29 09:45:36.451419316 +0000
++++ presentation-font-adapter.py	2026-12-29 09:47:10.482626237 +0000
+@@ -16,7 +16,7 @@
+ cmp=e['comparative'];BvsA={k:sum(r['B_vs_A_actual_contacts'][k]for r in e['rows'])for k in ['comparison','candidate','novel','lost']}
+ result={'experiment':'Q9/e81','scope':e['scope'],'source_sha256':br['source_sha256'],'target_sha256':br['target_sha256'],'candidate_sha256':{a:br['arms'][a]['candidate_sha256']for a in 'AB'},'arms':arms,'comparative':cmp,'comparative_pass_count':sum(cmp.values()),'B_vs_A_actual_proper_pairs':BvsA,'native_stock':native,'source_qualification_min_circle_mm':q['actual_input_source_key_min_target_circle_radius_mm'],'source_qualification_max_reach_fraction':q['actual_input_source_key_max_source_reach_fraction'],'source_key_count':q['source_exact_key_count'],'source_qualification_actual_original_Step_context_dev_inherited':json.loads((D/'source-contact-qualification.json').read_text())['actual_full_source_context_total_proper'],'absolute_full_result':'B scoped pass'if arms['B']['scope_all_pass']and all(cmp.values())else 'strict reject','actual_build_s':br['elapsed_s'],'actual_cpu_evaluation_s':e['elapsed_s']}
+ (D/'RESULT.json').write_text(json.dumps(result,indent=2)+'\n')
+-font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',17);bold=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf',21)
++font=ImageFont.truetype('ANIMAKE_LOCAL_PATHS/e81/p002',17);bold=ImageFont.truetype('ANIMAKE_LOCAL_PATHS/e81/p001',21)
+ im=Image.open(D/'private-stock.png').convert('RGB');out=Image.new('RGB',(im.width+80,im.height+110),'white');d=ImageDraw.Draw(out);d.text((8,5),'Actual Manju native context and engineered Pilot wrist trajectory',font=bold,fill='black')
+ for i,txt in enumerate(['Original Step (different arm motion)','A: source segment direction','B: exact normalized wrist reach']):d.text((80+i*350+4,46),txt,font=font,fill='black')
+ out.paste(im,(80,82))

@@ -1,0 +1,11 @@
+--- boards-first.py	2026-12-29 10:02:47.289707468 +0000
++++ boards.py	2026-12-29 10:02:47.295672041 +0000
+@@ -1,7 +1,7 @@
+ """Descriptive post-result actual stock frames/crops only; changes scaled for legibility; no scoring."""
+ from source import *
+ from PIL import Image,ImageDraw,ImageFont
+-F='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';B='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
++F='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf';B='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+ font=lambda n,b=False:ImageFont.truetype(B if b else F,n)
+ r=J(D/'result.json');a=J(D/'candidate-receipt.json');q=J(D/'raw-qualification.json');rr=J(D/'held-render/receipt.json');HDS=D/'held-render'
+ for x,v in rr['actualFrameNPZSHA256'].items():assert S(HDS/f'{x}.npz')==v

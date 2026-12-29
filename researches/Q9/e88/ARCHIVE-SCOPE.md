@@ -1,0 +1,7 @@
+# Source-safe archive scope: Q9/e88
+
+The original author manifest (48 entries, SHA256 `9f17ff7db776ba955ae14f62180133bceca25d4f38b625660818c3465ecd2b47`) is retained verbatim as `AUTHOR-MANIFEST.sha256`. It describes the immutable original local handoff. This public-safe subset has its own manifest, `ARCHIVE-FILES.sha256`, and explicitly records any projection, path-only portability edit, or omitted generated duplicate in `ARCHIVE-LINEAGE.json`. Original native assets and private original arrays are retained in authorized local custody, not redistributed here.
+
+`experiment.ipynb` is the sole current reader. It reports actual saved measured evidence. An exact original reader is retained wherever source-safe; e83/e86 readers were executed again on the aggregate projection only, with original scalar stdout and actual stored images byte exact. No source acquisition, fitter, candidate, held render or scientific evaluator was rerun for this archive.
+
+Path placeholders `ANIMAKE_LOCAL_PATHS/e88/pNNN` refer to legitimate source/dependency/scratch locations. Restore them in an authorized environment using the original local custody mapping or configure equivalent verified inputs before optional native replay. The archived reader uses included saved evidence; no claim that the original native trial can rerun without those assets. Generated dependency bundle omission, when applicable, has exact pinned source/hash/rebuild evidence. Hash-identical generated log aliases are recorded; semantic distinct recovery and source evidence remain.
