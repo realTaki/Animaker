@@ -1,0 +1,825 @@
+{
+  "scope": "fresh six actual held observed partial states, both true pixel-constrained; B candidate-only exact proper count search; actual source true held elbow/shape/contact evaluator-only; no continuous or synthetic model/detector claim",
+  "native_source_custody": {
+    "A": {
+      "source_original_document_equal": true,
+      "source_original_binary_prefix_equal": true,
+      "actual_rest_delta_mm": 0.0,
+      "common_50_nonarm_original_sampler_references_exact": true
+    },
+    "B": {
+      "source_original_document_equal": true,
+      "source_original_binary_prefix_equal": true,
+      "actual_rest_delta_mm": 0.0,
+      "common_50_nonarm_original_sampler_references_exact": true
+    }
+  },
+  "qualified_B_state_count": 6,
+  "aggregate": {
+    "A": {
+      "elbow_RMS_mm": 0.21862930583346796,
+      "affected_RMS_mm": 0.1514106423813901,
+      "max_affected_mm": 0.6026561070741093,
+      "novel_pair_occurrences": 83,
+      "lost_pair_occurrences": 90
+    },
+    "B": {
+      "elbow_RMS_mm": 0.684071857737418,
+      "affected_RMS_mm": 0.4678472825883859,
+      "max_affected_mm": 1.4528721812609904,
+      "novel_pair_occurrences": 248,
+      "lost_pair_occurrences": 291
+    }
+  },
+  "gates_pre_live": {
+    "G1_exact_original_native_custody_and_wrist_nonarm": true,
+    "G2_qualified_one_visible_observation_and_projection": true,
+    "G3_B_candidate_only_proxy_improves_and_native_replay_exact": true,
+    "G4_B_original_source_shape_noninferiority": false,
+    "G5_B_zero_novel_source_relative_proper_all_context": false,
+    "G6_B_source_relative_novel_pair_gain": false
+  },
+  "rows": [
+    {
+      "phase": 0.08,
+      "time": 0.2879999876022339,
+      "qualified_marker": true,
+      "observation_pixel": [
+        290.5,
+        386.5
+      ],
+      "B_azimuth_delta_deg": 0.23171018556918688,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 0.44086418280706624,
+          "actual_wrist_world_error_mm": 2.5332415207412747e-05,
+          "actual_wrist_orientation_error_deg": 5.882763510619572e-06,
+          "all_other_node_world_matrix_max_abs": 8.582606847440388e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.31090192584949905,
+            "max": 0.6026561070741093
+          },
+          "unaffected_native_world_max_mm": 3.942398568160414e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5050,
+              "candidate": 5046,
+              "novel": 12,
+              "lost": 16
+            },
+            "Coat/0 x Hair/0": {
+              "source": 42,
+              "candidate": 42,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 38,
+              "candidate": 34,
+              "novel": 4,
+              "lost": 8
+            },
+            "Torso/0 self": {
+              "source": 723,
+              "candidate": 721,
+              "novel": 0,
+              "lost": 2
+            },
+            "Torso/0 x Coat/0": {
+              "source": 448,
+              "candidate": 448,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            290.5544898871284,
+            386.37868520368517
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 6291,
+          "candidate_only_preselection_total_proper": 6291,
+          "candidate_count_exact_replay": true
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 1.0628255009421972,
+          "actual_wrist_world_error_mm": 1.4817470675913521e-05,
+          "actual_wrist_orientation_error_deg": 4.105714009367496e-06,
+          "all_other_node_world_matrix_max_abs": 5.5402184118147346e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.7495171770229835,
+            "max": 1.4528721812609904
+          },
+          "unaffected_native_world_max_mm": 2.4312498490753914e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5050,
+              "candidate": 5044,
+              "novel": 29,
+              "lost": 35
+            },
+            "Coat/0 x Hair/0": {
+              "source": 42,
+              "candidate": 42,
+              "novel": 1,
+              "lost": 1
+            },
+            "Legs/0 x Coat/0": {
+              "source": 38,
+              "candidate": 28,
+              "novel": 8,
+              "lost": 18
+            },
+            "Torso/0 self": {
+              "source": 723,
+              "candidate": 721,
+              "novel": 0,
+              "lost": 2
+            },
+            "Torso/0 x Coat/0": {
+              "source": 448,
+              "candidate": 448,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            290.0200509535043,
+            386.1376291302952
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 6283,
+          "candidate_only_preselection_total_proper": 6283,
+          "candidate_count_exact_replay": true
+        }
+      }
+    },
+    {
+      "phase": 0.16,
+      "time": 0.5759999752044678,
+      "qualified_marker": true,
+      "observation_pixel": [
+        285.5,
+        368.5
+      ],
+      "B_azimuth_delta_deg": 0.04230016115868991,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 0.01832040291357574,
+          "actual_wrist_world_error_mm": 1.0009678195666254e-05,
+          "actual_wrist_orientation_error_deg": 2.3865914969227024e-06,
+          "all_other_node_world_matrix_max_abs": 4.087136541708336e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.012132282455779766,
+            "max": 0.02449853736589656
+          },
+          "unaffected_native_world_max_mm": 1.2140616950127163e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5967,
+              "candidate": 5967,
+              "novel": 0,
+              "lost": 0
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 860,
+              "candidate": 860,
+              "novel": 1,
+              "lost": 1
+            },
+            "Torso/0 x Coat/0": {
+              "source": 1058,
+              "candidate": 1058,
+              "novel": 1,
+              "lost": 1
+            },
+            "Torso/0 x Hair/0": {
+              "source": 201,
+              "candidate": 201,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            285.80693940087923,
+            368.14581284900464
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 8086,
+          "candidate_only_preselection_total_proper": 8086,
+          "candidate_count_exact_replay": true
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.13384733494419276,
+          "actual_wrist_world_error_mm": 7.80168821100406e-06,
+          "actual_wrist_orientation_error_deg": 2.722810095210192e-06,
+          "all_other_node_world_matrix_max_abs": 4.4144110172839035e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.08862958989343249,
+            "max": 0.17897679671266967
+          },
+          "unaffected_native_world_max_mm": 8.51901469243938e-06,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5967,
+              "candidate": 5967,
+              "novel": 6,
+              "lost": 6
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 860,
+              "candidate": 858,
+              "novel": 3,
+              "lost": 5
+            },
+            "Torso/0 x Coat/0": {
+              "source": 1058,
+              "candidate": 1058,
+              "novel": 3,
+              "lost": 3
+            },
+            "Torso/0 x Hair/0": {
+              "source": 201,
+              "candidate": 201,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            285.72917265247025,
+            368.0783677223652
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 8084,
+          "candidate_only_preselection_total_proper": 8084,
+          "candidate_count_exact_replay": true
+        }
+      }
+    },
+    {
+      "phase": 0.3,
+      "time": 1.0799999237060547,
+      "qualified_marker": true,
+      "observation_pixel": [
+        284.5,
+        366.5
+      ],
+      "B_azimuth_delta_deg": 0.24166353528484094,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 0.20742581209173722,
+          "actual_wrist_world_error_mm": 6.991234240290557e-06,
+          "actual_wrist_orientation_error_deg": 1.4626662256283462e-06,
+          "all_other_node_world_matrix_max_abs": 2.3686986178050873e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.13729534646122216,
+            "max": 0.2768447933769719
+          },
+          "unaffected_native_world_max_mm": 9.372606217202416e-06,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5996,
+              "candidate": 5994,
+              "novel": 22,
+              "lost": 24
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 842,
+              "candidate": 842,
+              "novel": 1,
+              "lost": 1
+            },
+            "Torso/0 x Coat/0": {
+              "source": 940,
+              "candidate": 940,
+              "novel": 2,
+              "lost": 2
+            },
+            "Torso/0 x Hair/0": {
+              "source": 221,
+              "candidate": 221,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            284.5799624625366,
+            366.4085966668823
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 7997,
+          "candidate_only_preselection_total_proper": 7997,
+          "candidate_count_exact_replay": true
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.8700814977093523,
+          "actual_wrist_world_error_mm": 8.725857165420843e-06,
+          "actual_wrist_orientation_error_deg": 7.714779032606143e-07,
+          "all_other_node_world_matrix_max_abs": 1.2997473763931566e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.5759057797961231,
+            "max": 1.1612727300356496
+          },
+          "unaffected_native_world_max_mm": 9.51647246679148e-06,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5996,
+              "candidate": 5994,
+              "novel": 63,
+              "lost": 65
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 842,
+              "candidate": 842,
+              "novel": 13,
+              "lost": 13
+            },
+            "Torso/0 x Coat/0": {
+              "source": 940,
+              "candidate": 936,
+              "novel": 20,
+              "lost": 24
+            },
+            "Torso/0 x Hair/0": {
+              "source": 221,
+              "candidate": 221,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            284.1328617398129,
+            366.0156606992854
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 7993,
+          "candidate_only_preselection_total_proper": 7993,
+          "candidate_count_exact_replay": true
+        }
+      }
+    },
+    {
+      "phase": 0.4,
+      "time": 1.4399999380111694,
+      "qualified_marker": true,
+      "observation_pixel": [
+        277.5,
+        348.5
+      ],
+      "B_azimuth_delta_deg": 0.2411715693369389,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 0.1833945461272334,
+          "actual_wrist_world_error_mm": 2.260586018724754e-05,
+          "actual_wrist_orientation_error_deg": 3.7761167602064596e-06,
+          "all_other_node_world_matrix_max_abs": 5.990008694611859e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.12262441330710831,
+            "max": 0.2458427328408072
+          },
+          "unaffected_native_world_max_mm": 2.937297105938604e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5901,
+              "candidate": 5901,
+              "novel": 10,
+              "lost": 10
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 737,
+              "candidate": 736,
+              "novel": 0,
+              "lost": 1
+            },
+            "Torso/0 x Coat/0": {
+              "source": 915,
+              "candidate": 919,
+              "novel": 11,
+              "lost": 7
+            },
+            "Torso/0 x Hair/0": {
+              "source": 282,
+              "candidate": 284,
+              "novel": 2,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            277.544404084814,
+            348.4520111537585
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 7840,
+          "candidate_only_preselection_total_proper": 7840,
+          "candidate_count_exact_replay": true
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.84110616026902,
+          "actual_wrist_world_error_mm": 1.1973182557948454e-05,
+          "actual_wrist_orientation_error_deg": 3.2688384847448323e-06,
+          "all_other_node_world_matrix_max_abs": 4.683485982370783e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.5624049382946165,
+            "max": 1.1275243813453946
+          },
+          "unaffected_native_world_max_mm": 1.7606287073762118e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5901,
+              "candidate": 5897,
+              "novel": 43,
+              "lost": 47
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 737,
+              "candidate": 736,
+              "novel": 0,
+              "lost": 1
+            },
+            "Torso/0 x Coat/0": {
+              "source": 915,
+              "candidate": 907,
+              "novel": 22,
+              "lost": 30
+            },
+            "Torso/0 x Hair/0": {
+              "source": 282,
+              "candidate": 286,
+              "novel": 5,
+              "lost": 1
+            }
+          },
+          "actual_native_marker_xy": [
+            277.07707804149624,
+            348.01761480952024
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 7826,
+          "candidate_only_preselection_total_proper": 7826,
+          "candidate_count_exact_replay": true
+        }
+      }
+    },
+    {
+      "phase": 0.54,
+      "time": 1.944000005722046,
+      "qualified_marker": true,
+      "observation_pixel": [
+        275.5,
+        349.5
+      ],
+      "B_azimuth_delta_deg": 0.07184607055233193,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 0.12394798239356465,
+          "actual_wrist_world_error_mm": 1.861562899096162e-05,
+          "actual_wrist_orientation_error_deg": 4.338614977348389e-06,
+          "all_other_node_world_matrix_max_abs": 6.453292195063298e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.08258951269052879,
+            "max": 0.1652077852001053
+          },
+          "unaffected_native_world_max_mm": 2.963867957618795e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5874,
+              "candidate": 5874,
+              "novel": 9,
+              "lost": 9
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 746,
+              "candidate": 746,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 939,
+              "candidate": 939,
+              "novel": 5,
+              "lost": 5
+            },
+            "Torso/0 x Hair/0": {
+              "source": 90,
+              "candidate": 90,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            275.28291737001166,
+            349.73528471519796
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 7649,
+          "candidate_only_preselection_total_proper": 7649,
+          "candidate_count_exact_replay": true
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.07421495390336277,
+          "actual_wrist_world_error_mm": 1.2005170200508043e-05,
+          "actual_wrist_orientation_error_deg": 4.4592925073173255e-06,
+          "all_other_node_world_matrix_max_abs": 6.939109629955365e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.04945085383125761,
+            "max": 0.09892217724511976
+          },
+          "unaffected_native_world_max_mm": 1.932042787927895e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5874,
+              "candidate": 5874,
+              "novel": 2,
+              "lost": 2
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 746,
+              "candidate": 746,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 939,
+              "candidate": 937,
+              "novel": 2,
+              "lost": 4
+            },
+            "Torso/0 x Hair/0": {
+              "source": 90,
+              "candidate": 90,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            275.1424343759422,
+            349.60550366947115
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 7647,
+          "candidate_only_preselection_total_proper": 7647,
+          "candidate_count_exact_replay": true
+        }
+      }
+    },
+    {
+      "phase": 0.68,
+      "time": 2.447999954223633,
+      "qualified_marker": true,
+      "observation_pixel": [
+        288.5,
+        382.5
+      ],
+      "B_azimuth_delta_deg": 0.16405734873244027,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 0.008581722421536745,
+          "actual_wrist_world_error_mm": 1.1162881897415105e-05,
+          "actual_wrist_orientation_error_deg": 3.75897407535784e-06,
+          "all_other_node_world_matrix_max_abs": 6.216967805144913e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.006009116264345742,
+            "max": 0.011830702352269065
+          },
+          "unaffected_native_world_max_mm": 1.8995950750419027e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5017,
+              "candidate": 5017,
+              "novel": 2,
+              "lost": 2
+            },
+            "Coat/0 x Hair/0": {
+              "source": 252,
+              "candidate": 252,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 726,
+              "candidate": 726,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 485,
+              "candidate": 485,
+              "novel": 1,
+              "lost": 1
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            288.4000758860131,
+            382.7059683646465
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 6480,
+          "candidate_only_preselection_total_proper": 6480,
+          "candidate_count_exact_replay": true
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.4361231934714268,
+          "actual_wrist_world_error_mm": 9.260395643747998e-06,
+          "actual_wrist_orientation_error_deg": 2.40139437854528e-06,
+          "all_other_node_world_matrix_max_abs": 4.026961693270881e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.30535734366386125,
+            "max": 0.6013225249675072
+          },
+          "unaffected_native_world_max_mm": 1.447587770771854e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5017,
+              "candidate": 5013,
+              "novel": 20,
+              "lost": 24
+            },
+            "Coat/0 x Hair/0": {
+              "source": 252,
+              "candidate": 252,
+              "novel": 3,
+              "lost": 3
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 726,
+              "candidate": 726,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 485,
+              "candidate": 483,
+              "novel": 5,
+              "lost": 7
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          },
+          "actual_native_marker_xy": [
+            288.0200575821224,
+            382.52115402786006
+          ],
+          "actual_native_still_inside_observed_pixel": true,
+          "actual_native_total_candidate_proper": 6474,
+          "candidate_only_preselection_total_proper": 6474,
+          "candidate_count_exact_replay": true
+        }
+      }
+    }
+  ],
+  "elapsed_s": 61.63074574293569
+}

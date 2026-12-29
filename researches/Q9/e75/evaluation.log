@@ -1,0 +1,162 @@
+{
+  "scope": "original actual native source pivot evaluator only, two actual measured source material rigid transforms per probe; no mesh/rig edit/no automatic detector or image-only claim",
+  "rest": {
+    "A": {
+      "actual_rest_true_pivot_error_mm": 1.1088408867622062,
+      "actual_same_material_full_precision_vs_rounded_mm": 0.023719531542894787
+    },
+    "B": {
+      "actual_rest_true_pivot_error_mm": 0.18754047022370685,
+      "actual_same_material_full_precision_vs_rounded_mm": 0.18754047022730458
+    }
+  },
+  "actual_A_line_true_source_pivot_distance_mm": 0.02153710076002867,
+  "actual_shared_prior_true_pivot_error_mm": 67.57287867826538,
+  "actual_estimated_conditioning": {
+    "A": {
+      "rank": 2,
+      "singular_values": [
+        0.7062229999345188,
+        0.7062229999345186,
+        7.395986334678552e-16
+      ],
+      "condition_of_qualified_subspace": 1.0000000000000002,
+      "unique_pivot_qualified": false,
+      "null_axis": [
+        0.9901860378250648,
+        -0.13902587258941906,
+        -0.014262441833364097
+      ],
+      "equation_residual_RMS_mm": 0.005380303929534098,
+      "native_rigid_fit_max_mm": 0.0625084491045378,
+      "total_actual_posed_material_observations": 18
+    },
+    "B": {
+      "rank": 3,
+      "singular_values": [
+        1.1281969392322986,
+        1.121439232843006,
+        0.13189106692023414
+      ],
+      "condition_of_qualified_subspace": 8.55400570771496,
+      "unique_pivot_qualified": true,
+      "null_axis": null,
+      "equation_residual_RMS_mm": 0.01700865324881478,
+      "native_rigid_fit_max_mm": 0.0460284101449797,
+      "total_actual_posed_material_observations": 18
+    }
+  },
+  "held": [
+    {
+      "clip": "Walk_Loop",
+      "phase": 0.67,
+      "time": 0.6231000047922135,
+      "actual_source_held_rigid_max_mm": 0.07246107729994625,
+      "arms": {
+        "A": {
+          "actual_held_two_group_probes_gap_mm": 0.05305647385562345,
+          "actual_source_world_joint_probe_center_error_mm": 1.1254325171689517
+        },
+        "B": {
+          "actual_held_two_group_probes_gap_mm": 0.028130631943989026,
+          "actual_source_world_joint_probe_center_error_mm": 0.20523339003258906
+        }
+      }
+    },
+    {
+      "clip": "Run_Loop",
+      "phase": 0.12,
+      "time": 0.07559999942779541,
+      "actual_source_held_rigid_max_mm": 0.06044241060757785,
+      "arms": {
+        "A": {
+          "actual_held_two_group_probes_gap_mm": 0.1272960067489721,
+          "actual_source_world_joint_probe_center_error_mm": 1.1105744491765048
+        },
+        "B": {
+          "actual_held_two_group_probes_gap_mm": 0.14274480565332437,
+          "actual_source_world_joint_probe_center_error_mm": 0.17385663706857174
+        }
+      }
+    },
+    {
+      "clip": "Jump_Land",
+      "phase": 0.36,
+      "time": 0.4560001230239868,
+      "actual_source_held_rigid_max_mm": 0.06330742123979069,
+      "arms": {
+        "A": {
+          "actual_held_two_group_probes_gap_mm": 0.04378731107970971,
+          "actual_source_world_joint_probe_center_error_mm": 1.0989696008160863
+        },
+        "B": {
+          "actual_held_two_group_probes_gap_mm": 0.09295037335863698,
+          "actual_source_world_joint_probe_center_error_mm": 0.18437432195843967
+        }
+      }
+    },
+    {
+      "clip": "Stroll_Loop",
+      "phase": 0.35,
+      "time": 0.4340000033378601,
+      "actual_source_held_rigid_max_mm": 0.07663393938097239,
+      "arms": {
+        "A": {
+          "actual_held_two_group_probes_gap_mm": 0.08394143615275555,
+          "actual_source_world_joint_probe_center_error_mm": 1.1071630501537073
+        },
+        "B": {
+          "actual_held_two_group_probes_gap_mm": 0.04987716559749993,
+          "actual_source_world_joint_probe_center_error_mm": 0.18873161345223033
+        }
+      }
+    },
+    {
+      "clip": "Jump_Start",
+      "phase": 0.37,
+      "time": 0.49333321571350097,
+      "actual_source_held_rigid_max_mm": 0.0751429394974591,
+      "arms": {
+        "A": {
+          "actual_held_two_group_probes_gap_mm": 0.03789667164085959,
+          "actual_source_world_joint_probe_center_error_mm": 1.132249014020992
+        },
+        "B": {
+          "actual_held_two_group_probes_gap_mm": 0.05115673041962912,
+          "actual_source_world_joint_probe_center_error_mm": 0.20506416406089065
+        }
+      }
+    }
+  ],
+  "held_aggregate": {
+    "A": {
+      "world_center_error_mm": {
+        "RMS": 1.1149444820940617,
+        "max": 1.132249014020992
+      },
+      "two_group_held_gap_mm": {
+        "RMS": 0.076705819581907,
+        "max": 0.1272960067489721
+      }
+    },
+    "B": {
+      "world_center_error_mm": {
+        "RMS": 0.19183935911745026,
+        "max": 0.20523339003258906
+      },
+      "two_group_held_gap_mm": {
+        "RMS": 0.08356066851976542,
+        "max": 0.14274480565332437
+      }
+    }
+  },
+  "gates_pre_live": {
+    "G1_equal_actual_native_material_observation_and_custody": true,
+    "G2_A_ambiguity_B_unique_qualified": true,
+    "G3_true_source_line_and_unique_rest_center_accuracy": true,
+    "G4_true_source_B_point_gain_vs_A_conditional_prior_representative": false,
+    "G5_actual_new_held_world_probe_center_and_gap": true,
+    "G6_true_same_material_measurement_precision_stability": true
+  },
+  "elapsed_s": 0.44398557592649013
+}

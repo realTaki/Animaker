@@ -92,3 +92,8 @@ When source-native OFF support contains an entire known semantic connected compo
 ### Qualify a native accessory's actual attachment coordinates
 
 For rigid accessories moving with measured semantic hair/clothing controls, examine true support, rigid frame and original source attachment identity before predicting the pose. [Q9/e62](../../../../researches/Q9/e62/experiment.ipynb) actual Akane pin source rigid representation floor near zero, but a reasonable nearest-neutral-host correspondence gives translation vs proper Kabsch both0/2; held native RMS10.563→10.523mm and local visibility still poor. Prefer verified semantic attachment correspondence and actual local held silhouette/owner/clearance; a correct transform family cannot compensate for incorrect host anchors.
+
+
+### Give loose outer garments their own measured shape function
+
+A stable local body or fitted-inner host frame can be useful for an attached garment, while a loose outer garment needs explicit outer silhouette, open-edge/collar, local curvature and independently measured deformation controls. [Q9/e73](../../../../researches/Q9/e73/experiment.ipynb) on genuine CC0 Akane outer jacket three original author torso expansion functions: body-only vs smooth known inner/body host gives only2.46% active true geometry gain (20.350→19.850mm), both0/3 absolute and inner novel130→132; actual visible mask IoU stays high despite local RGB/collar error. Qualify layer-specific source observations and true transition/contact constraints before accepting an outer transfer; maintain distinct fitted-inner e6 scope.

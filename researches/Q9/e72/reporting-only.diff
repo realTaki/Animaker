@@ -1,0 +1,11 @@
+--- evaluate.py	2026-12-29 09:04:53.595715718 +0000
++++ evaluate-reporting.py	2026-12-29 09:08:55.437578998 +0000
+@@ -29,7 +29,7 @@
+     for a in 'TAB':
+       for n in dom:expected[a+'_'+n.split('/')[0]].append(p[a][n].points.astype('<f4'))
+     center=ref[arm[1]][:3,3];roster.append({'phase':z['phase'],'time':tm,'label':f"{z['phase']:.2f}",'center':center.tolist()})
+-    print(z['phase'],z['qualified_marker'],[(a,r['arms'][a]['actual_elbow_world_error_mm'],r['arms'][a]['affected_world_error_mm']['RMS'],sum(x['novel']for x in r['arms'][a]['actual_source_relative_proper_by_owner'].values()))for a in 'AB'],time.monotonic()-t0,flush=True)
++    print(z['phase'],z['qualified'],[(a,r['arms'][a]['actual_elbow_world_error_mm'],r['arms'][a]['affected_world_error_mm']['RMS'],sum(x['novel']for x in r['arms'][a]['actual_source_relative_proper_by_owner'].values()))for a in 'AB'],time.monotonic()-t0,flush=True)
+     (D/'partial-held.json').write_text(json.dumps(rows,indent=2)+'\n')
+     if time.monotonic()-t0>100:raise RuntimeError('held CPU cap')
+  ag={a:{'elbow_RMS_mm':float(np.sqrt(np.mean([r['arms'][a]['actual_elbow_world_error_mm']**2 for r in rows]))),'affected_RMS_mm':float(np.sqrt(np.mean([r['arms'][a]['affected_world_error_mm']['RMS']**2 for r in rows]))),'max_affected_mm':max(r['arms'][a]['affected_world_error_mm']['max']for r in rows),'novel_pair_occurrences':sum(sum(x['novel']for x in r['arms'][a]['actual_source_relative_proper_by_owner'].values())for r in rows),'lost_pair_occurrences':sum(sum(x['lost']for x in r['arms'][a]['actual_source_relative_proper_by_owner'].values())for r in rows)}for a in 'AB'}

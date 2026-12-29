@@ -163,3 +163,12 @@ When actual artist revisions preserve some exact old rest vertices and introduce
 ### Add an independently qualified material cue to native IK ambiguity
 
 With known rest segment lengths and actual source endpoint/orientation controls, identify the remaining semantic elbow-circle azimuth and qualify visible material observations under source-calibrated camera/skin weights/sensitivity. [Q9/e70](../../../../researches/Q9/e70/experiment.ipynb) true Pilot native Idle_Glove states, fixed single-pole A vs B one known actual material pixel per source state with oracle shoulder/wrist/clavicle/roll, true elbow RMS17.1334→.182924mm; affected native geometry11.8809→.147489mm. Strong conditional cue, but novel actual source contact4324→73, not zero (5/6). Test independent physical contacts, owner visibility and cue conditioning; no automatic landmark or unconstrained full-motion reconstruction claim.
+
+
+### Preserve source-relative identities when refining ambiguous observed controls
+
+A source-pixel uncertainty interval may allow many native control sets. [Q9/e72](../../../../researches/Q9/e72/experiment.ipynb) real Pilot six new native Idle_Glove states, same actual material pixel and known remaining source controls; count-only selection lowers total44343→44307 but original-source novel83→248 and source RMS.1514→.4678mm. Both fit the pixel, yet physical quality worsens (4/7). Use qualified observation and independent source-relative contact/shape validation; minimize new local witness defects with appropriate physical evidence rather than global count alone. Keep the e70 observation benefit as a separate mechanism.
+
+### Use diverse genuine rigid material motions to resolve pivot identifiability
+
+When neutral/posed homologous 3D markers and rigid segment groups are known, solve the functional common-pivot equation from multiple independent source rotation axes at matched observation budget; retain the conditional ambiguity line when rank deficient and qualify conditioning. [Q9/e75](../../../../researches/Q9/e75/experiment.ipynb) same18 actual Pilot material 3D observations, one native pose rank2 vs three rank3, B true rest center.18754mm and five held center RMS.19184mm. A strong conditional prior point1.10884mm limits absolute gain to .9213mm (<3mm), strict6/7 reject. Separate identifiability from expected magnitude of accuracy gain, source-known material/rig groups from actual RGB tracking, and inferred pivot from accepted rig.

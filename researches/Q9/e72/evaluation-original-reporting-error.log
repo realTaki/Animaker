@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "${ANIMAKE_Q9_E72_ORIGINAL_STUDY}/evaluate.py", line 46, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "${ANIMAKE_Q9_E72_ORIGINAL_STUDY}/evaluate.py", line 32, in main
+    print(z['phase'],z['qualified_marker'],[(a,r['arms'][a]['actual_elbow_world_error_mm'],r['arms'][a]['affected_world_error_mm']['RMS'],sum(x['novel']for x in r['arms'][a]['actual_source_relative_proper_by_owner'].values()))for a in 'AB'],time.monotonic()-t0,flush=True)
+                     ~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'qualified_marker'

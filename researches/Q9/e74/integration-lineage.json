@@ -1,0 +1,76 @@
+{
+  "scope": "Actual source-safe author handoff. Verified entire author manifest, original notebook/figures retained (path-only reversible substitutions when necessary), no scientific rerun. Generated viewer dependency bundle omitted only when independently rebuilt byte exact; not claiming all historical private or generated files distributed.",
+  "authorManifestSHA256": "b5074c34baf684a46d13c626cd57738e5a5409d73d7d6d7f1dc0ce2f32708624",
+  "authorVerifiedPayloadCount": 48,
+  "authorOriginalNotebookSHA256": "70f7710e23cf0343ceb6616065a32e3571dd7f498660df3b67e4941c504a942c",
+  "currentNotebookSHA256": "70f7710e23cf0343ceb6616065a32e3571dd7f498660df3b67e4941c504a942c",
+  "sourceTemplateFiles": {
+    "assay-dependencies.sha256": {
+      "originalSHA256": "9b47ec44280d121d4737f9f4128690b7fe9818a24d2f796bf4acdf955c822990",
+      "archivePathTemplateSHA256": "09780b9d614c5f2fcc2210fa1c181ba2cdb567235b391e6132f48bc2cd64208d",
+      "inverseExact": true
+    },
+    "capture.py": {
+      "originalSHA256": "e08308c74876bcb97be92777e633d3ea3bbf7f95b82d8fcd2b3e446c9ff6eae1",
+      "archivePathTemplateSHA256": "cc668badc0c212b7b2fde0b328819f975af90feb793da377ffadd7c588feeb09",
+      "inverseExact": true
+    },
+    "qualify.py": {
+      "originalSHA256": "fc6413346135d7f064ff7568b7b7fbec105222122cc386200c5a28db7c489045",
+      "archivePathTemplateSHA256": "87a777a9393b0dbd4b32c1130d785f2ba1ef718e7583f7cea954a94a99f78393",
+      "inverseExact": true
+    },
+    "render-config.json": {
+      "originalSHA256": "7aa67d5c33c92501611747e17a03cfe599e1a06eba7785f0aea51342775e6411",
+      "archivePathTemplateSHA256": "04bac70e0f7cb2ac1d46c11178c48f4428009582a21465031ec3278a9e64b6c0",
+      "inverseExact": true
+    },
+    "source-dependencies.sha256": {
+      "originalSHA256": "d7ef29fbe3eab19150be3c3cda50c5d129d4300830bba4a7b590add9d4535c7d",
+      "archivePathTemplateSHA256": "fd65de5057ab53fe6ecb16df318f1dea6888c57b8b703bb1bb9ea4eb437daae0",
+      "inverseExact": true
+    },
+    "source.py": {
+      "originalSHA256": "098135085c1d7d6877166c4969097a6337828574fc9fe18490ea02efe17687f0",
+      "archivePathTemplateSHA256": "71b011521b38c7ca6667d9b3a1225587cbacb0c4b515d8372df61dfb43438caf",
+      "inverseExact": true
+    }
+  },
+  "aliasesUsed": [
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}",
+    "${ANIMAKE_CHROMIUM_CAPTURE_ROOT}",
+    "${ANIMAKE_SIROINO_ORIGINAL_BUDGET_STUDY}",
+    "${ANIMAKE_Q9_E68_ORIGINAL_STUDY}",
+    "${ANIMAKE_Q9_E74_ORIGINAL_STUDY}",
+    "${ANIMAKE_Q9_E61_ORIGINAL_STUDY}"
+  ],
+  "actualOriginalFigureSHA256": {
+    "actual-cache-comparison-board.jpg": "14c3ea056517d20e79479fe73728ac0fa5357db25342052c8231bb630dfb698b",
+    "actual-native-all-poses.jpg": "be58fffa8a1d2e21ec79d9c598b105803271219bba03d0e58d40b6469124498f",
+    "actual-order-pixel-witness.jpg": "4911e3ebc9a17b7cb354b5df397c1678588446c243d6ffc9476f980883a681b8"
+  },
+  "historicalPresentationFirstBoardsRetained": [],
+  "omittedGeneratedDependencies": {
+    "viewer.bundle.js": {
+      "originalSHA256": "0c91ea32a641b7cbff94c91c8a4e940cfb657197072c2a57ff2e28d9d1939f94",
+      "originalBytes": 1364355,
+      "independentlyRebuiltSHA256": "0c91ea32a641b7cbff94c91c8a4e940cfb657197072c2a57ff2e28d9d1939f94",
+      "allBytesExact": true,
+      "sourceSHA256": "ae90f5ae32ae7e60711d0ddff0069d31271171713e9c5fa6bbdbe3e9c64c151e",
+      "historicalAuthorRunReceiptSHA256": "951c6a1747f69330a32c9716137b6954ce54ba8c440696a6c5e8ed16d681ac2a",
+      "independentRebuildLogSHA256": "9a9ddbc97b9d169393e841b7d302141e7ac38428e35f3fcff562774743746578",
+      "rebuildCommand": "esbuild viewer.mjs --bundle --format=iife --platform=browser --outfile=NEW_PRIVATE_OUTPUT.js",
+      "esbuildVersion": "0.28.2",
+      "threeVersion": "0.179.1",
+      "scope": "Generated third-party dependency bundle omitted from repo; exact original source and complete historical author manifest retained. Historical cwd/path dependency comments need same original local source custody.",
+      "sourceSafeRebuildLogSHA256": "5092c3ee8b62fff8abaa6b6a2faa80d1b9c9830594877d3508f6bd4a6a3ce88c",
+      "firstMinifiedRebuild": {
+        "bundleSHA256": "6ed5bc342d471b4cf9c41ef97b06825c2e0b3650f20a6aed209d0e495ba44a3a",
+        "sourceSafeLogSHA256": "e709fbf850e91b4e5054d7120ccfcd0f7879a7ece93677e4fa5ed0a37870bcd1",
+        "originalLogSHA256": "745f45e68c5a1b374f8f2a44b1fe4ab82a038fa41729be7646329dd52db16565",
+        "byteParity": false,
+        "scope": "Initial independent build added minify flag not used by original; not used. Actual exact nonminified rebuild matches every original byte."
+      }
+    }
+  }
+}

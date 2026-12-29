@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "${ANIMAKE_Q9_E75_ORIGINAL_STUDY}/finalize.py", line 41, in <module>
+    t=np.asarray(v['true']);A0=np.asarray(v['A'])-t;B0=np.asarray(v['B'])-t;axis=np.asarray(v['Aaxis']);perp=B0-axis*(B0@axis);perp=perp/np.linalg.norm(perp)if np.linalg.norm(perp)>1e-12 else np.cross(axis,[0,0,1])/np.linalg.norm(np.cross(axis,[0,0,1]))
+                 ~^^^^^^^^
+KeyError: 'true'

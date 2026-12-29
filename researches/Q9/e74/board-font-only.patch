@@ -1,0 +1,28 @@
+--- boards-font-first.py	2026-12-29 09:13:14.193397973 +0000
++++ boards.py	2026-12-29 09:13:14.197335702 +0000
+@@ -2,14 +2,14 @@
+ from source import *
+ from PIL import Image,ImageDraw,ImageFont
+ R0=J(D/'result.json')
+-FONT='/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';BOLD='/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
++FONT='/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf';BOLD='/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
+ def f(n,b=False):return ImageFont.truetype(BOLD if b else FONT,n)
+ def panel(id):
+  with np.load(D/'held-render'/f'{id}.npz')as z:return z['color'][:,:,:3]
+ BG='#f4f6f8';INK='#142b3b';MUTED='#405a68';A='#7795aa';B='#157b75';FAIL='#ae493c'
+ W,H0=1340,1145;im=Image.new('RGB',(W,H0),BG);d=ImageDraw.Draw(im)
+ d.text((30,22),'Native triangle order | exact faces, different cache locality',font=f(34,True),fill=INK)
+-d.text((32,68),f'Actual opaque original/B standard native renders • strict {R0["passed"]}/{R0["total"]} • CPU cache simulation, not GPU speed',font=f(20),fill=MUTED)
++d.text((32,68),f'Actual opaque original/B standard native renders | strict {R0["passed"]}/{R0["total"]} | CPU cache simulation, not GPU speed',font=f(20),fill=MUTED)
+ d.text((34,120),'Source A',font=f(20,True),fill=INK);d.text((280,120),'Ordered B',font=f(20,True),fill=INK)
+ d.text((535,120),'Modeled misses / triangle (ACMR)',font=f(20,True),fill=INK)
+ d.text((1040,120),'Measured role result',font=f(20,True),fill=INK)
+@@ -25,7 +25,7 @@
+   d.text((540,yy),k,font=f(15,True if k=='LRU16' else False),fill=INK)
+   d.rectangle((629,yy,629+int(w*a),yy+11),fill=A)
+   d.rectangle((629,yy+14,629+int(w*b),yy+25),fill=B)
+-  d.text((924,yy+2),f'{a:.3f}→{b:.3f}',font=f(15),fill=INK)
++  d.text((924,yy+2),f'{a:.3f}->{b:.3f}',font=f(15),fill=INK)
+  gain=r['actualLRU16ReductionFraction']*100
+  d.text((1045,y+14),f'{gain:.2f}% fewer LRU16',font=f(18,True),fill=B if gain>=20 else FAIL)
+  d.text((1045,y+43),'20% locked target',font=f(16),fill=MUTED)
