@@ -1,0 +1,26 @@
+# Optional native storage implementation parity
+
+These are two independent, explicit representation changes on the exact original Pilot and Willow native sources, not new research candidates or modeling. Keep the unchanged original scientific evidence in [Q9/e41](../../researches/Q9/e41/experiment.ipynb) and [Q9/e51](../../researches/Q9/e51/experiment.ipynb).
+
+The actual fresh engineering replay on 2026-12-29 produced the four previous B byte hashes, with locally authorized private source models and the actual source-format readers and stock renderer. The [aggregate receipt](actual-replay.json) was then produced by `tools/qa/replay-native-storage-helpers.py`: that invocation generated four bytes-identical outputs again and independently checked the supplied fresh captures against the frozen historical records and raw payload hashes. It does **not** itself say it recaptured pixels. No original models, candidates, images, viewer dependency bundle, private per-vertex arrays or capture payloads are part of this optional helper archive.
+
+## Reproduce the verification
+
+Use the exact original source/script directories for e41/e51 and a separate private readback directory for each. The original source paths and original dependency inputs are local user-supplied arguments, not distributed models. The script locks the source, study scripts, original comparison receipts and original manifest digests. Supply the repository and optional isolated module tree.
+
+```sh
+python tools/qa/replay-native-storage-helpers.py \
+  --repo "$REPO" --pilot "$PILOT_ORIGINAL" --willow "$WILLOW_ORIGINAL" \
+  --index-study "$ORIGINAL_E51" --index-readback "$FRESH_E51_READBACK" \
+  --sparse-study "$ORIGINAL_E41" --sparse-readback "$FRESH_E41_READBACK" \
+  --output "$NEW_PRIVATE_OUTPUT"
+python -m unittest discover -s base/qa -p test_native_storage.py
+```
+
+To generate *fresh* readbacks, create separate private e51 and e41 directories from the exact source-locked author tools. Verify their digests in the replay adapter before use. Do not edit the frozen originals.
+
+1. **e51:** Generate the two native B files using `write_native_index_width` at `candidates/Pilot.glb` and `candidates/Willow.glb`. Copy original `candidate-freeze.sha256`, `candidate-receipt.json`, `qualification.json`, `prereg.sha256`, `source_qualified.py`, `independent.py`, `validate.py`, `capture.py` and the exact historical viewer bundle (supplied/rebuilt locally from the original locked dependencies). Copy the source config, adapting only its A/B file paths to the exact original inputs and fresh candidates; adapt only the repository/original input paths in `source_qualified.py` and the validator executable path if needed. Run `python independent.py`, `python validate.py`, then `python capture.py config.json held-render` as in the original. For a different local browser installation, adapt only the executable/temp directory in the exact capture script. Keep the exact strict validator binary SHA in the verifier. This fresh readback completed 14 actual posed native cases (same P/I, exact source ordered physical face IDs), 28 stock color buffer payloads and unchanged official diagnostics, including retained source V/I quota errors. The replay checked each actual frame NPZ byte/hash and decoded array against the original locally; no NPZ is distributed.
+2. **e41:** Generate `private-Pilot-B.glb` and `private-Willow-B.glb` from the actual original bytes using `compact_native_sparse_morph`; copy the original `common.py`, `evaluate_native.py`, `stock_build.py`, `stock_cdp.py`, `stock-bundle.js`, and `actual-source-expression-roster.json`. Adapt only the input repository/source path literals in `common.py` if needed. Run `python evaluate_native.py` (23 actual CPU P/I/N states), then `python stock_build.py "$NEW_BROWSER_DIRECTORY"`, which creates a private local page. Start the same installed Chromium headless SwiftShader context as the original e41, on this file page with an isolated new profile under the same browser directory, DevTools port 0 and restricted local file access. Run `python stock_cdp.py "$NEW_BROWSER_DIRECTORY"` to collect the actual native ordinary and normal records and close the private browser. Actual implementation replay used the identical historical renderer and case roster; the only operational reader change was the websocket timeout 45→180 seconds, preserving the original source and no measurement/renderer change. See the [execution receipt](execution.json). The fresh capture finished all 92 actual A/B paired records and saved 16 representative exact native ordinary/normal panels.
+3. Run the verifier command above with the supplied corresponding native readbacks. Every semantic/numeric readback is exact except explicitly identified runtime/path fields (actual timing is descriptive). The common dense source guard remains unchanged. Keep all original and newly produced models/captures privately; share only source-safe aggregate receipts.
+
+Use each API on the qualified original **independently**. Composition/other exporter schemas, sparse inputs, unrelated runtime behavior and deployment remain separate qualifications. The 32 small data-structure regression tests are API guards, not synthetic scientific modeling.
