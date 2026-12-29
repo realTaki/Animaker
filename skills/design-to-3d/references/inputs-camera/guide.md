@@ -11,6 +11,7 @@
 
 - Establish explicit conventions upfront: units, handedness, forward/up axes, rest transform, and projection (orthographic vs. perspective).
 - Estimate shared scale, origin, and camera angles from stable visible features across views. Keep pixel aspect ratio and relative feature proportions fixed, and compare baseline vs. candidate under identical camera registration so shape changes stay distinct from camera shifts.
+- For a regional crop, carry the crop offset through the original camera projection; a separately zoomed close-up gets its own calibrated gauge. Compare the previous bind and representative pose alongside the new bind at the same framing. Keep translation-only probes separate from official residuals, and preserve previously inspected source angles as regression evidence. See the [three-role matched review observations](../research/three-role-retrospective.md#1-use-one-camera-gauge-and-measure-the-feature-that-is-changing).
 - Before fitting, set aside whole contiguous angle ranges with guard bands on either side. These reserved views give an honest check of how well the shared shape generalizes. Previously inspected angles remain useful as regression checks. [Q1/e1](../../../../researches/Q1/e1/experiment.ipynb) shows why independent source evidence matters before accepting a camera correction; [Q1/e4](../../../../researches/Q1/e4/experiment.ipynb) tests confidence weighting and boundary support on genuine generated views.
 
 ## 1. Setup and reference hygiene
