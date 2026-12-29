@@ -44,9 +44,35 @@ function topology(m){
  return {euler:m.P.length-edges.size+m.F.length,closed:[...edges.values()].every(v=>v.length===2&&v[0]!==v[1])};
 }
 check(()=>assert.deepEqual(topology(m),{euler:2,closed:true}));
+// Optional matched-cell tessellation diagnostic (analytic API correctness).
+const mm=closedPairedSheet(g,{matchedDiagonals:true});
+check(()=>assert.deepEqual(closedPairedSheet(g,{matchedDiagonals:false}),m));
+check(()=>assert.deepEqual(mm.P,m.P));
+check(()=>assert.deepEqual(mm.rings,m.rings));
+check(()=>assert.deepEqual(mm.railIndices,m.railIndices));
+check(()=>assert.equal(mm.F.length,m.F.length));
+check(()=>assert.deepEqual(topology(mm),{euler:2,closed:true}));
+check(()=>assert.deepEqual(mm.F.slice(-16),m.F.slice(-16)));
+check(()=>assert.notDeepEqual(mm.F,m.F));
+// Same physical diagonal, indexed by physical u in both rings. Orientation
+// may globally reverse to give outward signed volume, so check face sets.
+const faceKey=f=>f.slice().sort((a,b)=>a-b).join(',');
+const faces=new Set(mm.F.map(faceKey)),qn=g.frontU.length,W=2*qn-2,backIndex=(r,k)=>k===0?r[0]:k===qn-1?r[qn-1]:r[W-k];
+for(let i=0;i<mm.rings.length-1;i++)for(let k=0;k<qn-1;k++){
+ const a=mm.rings[i],b=mm.rings[i+1],f0=a[k],f1=a[k+1],f2=b[k],f3=b[k+1],b0=backIndex(a,k),b1=backIndex(a,k+1),b2=backIndex(b,k),b3=backIndex(b,k+1);
+ check(()=>assert.ok([[f0,f1,f2],[f1,f3,f2],[b0,b2,b1],[b1,b2,b3]].every(f=>faces.has(faceKey(f)))));
+}
+const equalN=pairedSheetGrid(t,{...options,left:'a',right:'b',frontU:[0,.12,.5,.88,1],backU:[0,.2,.5,.8,1]});
+const unequalN=pairedSheetGrid(t,{...options,left:'a',right:'b',frontU:[0,.2,.5,.8,1],backU:[0,.5,1]});
+check(()=>assert.throws(()=>closedPairedSheet(equalN,{matchedDiagonals:true}),/exactly equal/));
+check(()=>assert.throws(()=>closedPairedSheet(unequalN,{matchedDiagonals:true}),/exactly equal/));
+check(()=>assert.deepEqual(topology(closedPairedSheet(equalN)),{euler:2,closed:true}));
+check(()=>assert.deepEqual(topology(closedPairedSheet(unequalN)),{euler:2,closed:true}));
+check(()=>assert.throws(()=>closedPairedSheet(g,{matchedDiagonals:'true'}),/must be boolean/));
 const apex=namedRailTable({a:[[0,[-1,0,0],'authored'],[1,[0,1,0],'authored']],b:[[0,[1,0,0],'authored'],[1,[0,1,0],'authored']]});
 const ap=pairedSheetGrid(apex,{left:'a',right:'b',stations:T,frontHeight:[[0,.1],[1,0]],backDepth:[[0,.05],[1,0]],outwardHint:[0,0,1]});
 const am=closedPairedSheet(ap);
+check(()=>assert.throws(()=>closedPairedSheet(ap,{matchedDiagonals:true}),/regular finite rings/));
 check(()=>assert.equal(am.rings.at(-1).length,1));
 check(()=>assert.equal(am.railIndices.left.at(-1),am.railIndices.right.at(-1)));
 check(()=>assert.deepEqual(topology(am),{euler:2,closed:true}));

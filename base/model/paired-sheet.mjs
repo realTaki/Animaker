@@ -171,13 +171,21 @@ export function pairedSheetGrid(table,{
  * are shared once, no repeated collapsed rings; true zero-width end is one
  * point. Finite end caps use explicit 3D centers or per-ring average.
  * Outputs original P/F array data, outward signed volume and station/rail index
- * mapping. Checks finite/nonzero faces; caller must test nonmanifold and strict
+ * mapping. Optional matchedDiagonals uses the same physical across-u cell
+ * diagonal on front/back, opposite winding, only for equal u rosters and
+ * regular finite end-capped rings. No automatic resampling or shape guarantee.
+ * Checks finite/nonzero faces; caller must test nonmanifold and strict
  * self/contact with actual context, attributes/native export separately.
  */
-export function closedPairedSheet(grid,{capCenters={}}={}){
+export function closedPairedSheet(grid,{capCenters={},matchedDiagonals=false}={}){
   if(grid?.status!=='qualified')fail('Qualified paired grid required before mesh');
+  if(typeof matchedDiagonals!=='boolean')fail('matchedDiagonals must be boolean');
   const t=grid.stations,front=grid.front,back=grid.back,W=grid.frontU.length+grid.backU.length-2;
   if(t.length<2||front.length!==t.length||back.length!==t.length||W<4)fail('Invalid paired grid');
+  if(matchedDiagonals){
+    roster(grid.frontU,'matched across',3);
+    if(!eq(grid.frontU,grid.backU))fail('Matched diagonals require exactly equal front/back u rosters');
+  }
   const P=[],F=[],rings=[],rails={left:[],right:[]};
   for(let i=0;i<t.length;i++){
     const a=front[i],b=back[i];
@@ -185,6 +193,7 @@ export function closedPairedSheet(grid,{capCenters={}}={}){
        !eq(a[0],b[0])||!eq(a.at(-1),b.at(-1)))fail('Front/back physical side boundaries disagree');
     const id=P.length,w=len(sub(a.at(-1),a[0]));
     if(w===0){
+      if(matchedDiagonals)fail('Matched diagonals require regular finite rings, not a collapsed endpoint');
       if((i!==0&&i!==t.length-1)||![...a,...b].every(p=>eq(p,a[0])))fail('Invalid collapsed sheet station');
       P.push(a[0].slice());rings.push([id]);rails.left.push(id);rails.right.push(id);
     }else{
@@ -200,6 +209,18 @@ export function closedPairedSheet(grid,{capCenters={}}={}){
   }
   for(let i=0;i<rings.length-1;i++){
     const a=rings[i],b=rings[i+1];
+    if(matchedDiagonals){
+      // Ring order is front increasing u, back decreasing u. Index both
+      // surfaces by the same physical across-u coordinate before choosing
+      // the diagonal. Front and back face winding remains opposite.
+      const n=grid.frontU.length,backIndex=(r,k)=>k===0?r[0]:k===n-1?r[n-1]:r[W-k];
+      for(let k=0;k<n-1;k++){
+        const f0=a[k],f1=a[k+1],f2=b[k],f3=b[k+1];
+        const b0=backIndex(a,k),b1=backIndex(a,k+1),b2=backIndex(b,k),b3=backIndex(b,k+1);
+        F.push([f0,f1,f2],[f1,f3,f2],[b0,b2,b1],[b1,b2,b3]);
+      }
+      continue;
+    }
     for(let j=0;j<W;j++){
       const k=(j+1)%W;
       if(a.length===1&&b.length===1)fail('Adjacent collapsed endpoints');

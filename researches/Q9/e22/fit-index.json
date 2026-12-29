@@ -1,0 +1,62 @@
+{
+  "actual_no_native_geometry_read": true,
+  "actual_observed_input_sha256": "b3ff63e0c1bae70f3537cf0515ee25ac428fac47070507cb3d50c3b4d3060ac7",
+  "admission_sha256": "51c313bbb4b3bbf6b7a16ab505b69f58571a9e5e30110ddf460b3af10af3efcb",
+  "arms": {
+    "A": {
+      "actual_fit_wall_seconds": 0.0002614000113680959,
+      "basis": "same cubic Bernstein tensor",
+      "coefficient_sha256": "2c3f2bf6630312e93490a137d89d6304c946629ce8a3a658f441af1a35ddddd5",
+      "coefficients_vectors": 16,
+      "mesh_sha256": "185ac0f5dca155a02b81c7a163c5ef2c6b0f3d66350ab1a3e7f57c76eb70118c",
+      "objective": "uniform observed point residual",
+      "observed_LS_solves": 1,
+      "observed_fit_rank": 16,
+      "observed_seam_finite_increment_RMS_mm": 7.839936822444301,
+      "observed_seam_position_RMS_mm": 0.7280753631231445,
+      "shared_unweighted_patch_RMS_mm": 0.9582869664304082,
+      "topology": {
+        "Euler": 1,
+        "boundary_cycles": 1,
+        "boundary_edges": 24,
+        "degenerate_triangles": 0,
+        "distinct_vertices": 49,
+        "finiteness": true,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_crossings": 0,
+        "triangles": 72,
+        "vertices": 49
+      },
+      "valid": true
+    },
+    "B": {
+      "actual_fit_wall_seconds": 0.00023896107450127602,
+      "basis": "same cubic Bernstein tensor",
+      "coefficient_sha256": "65256e3ebe79f3d93d97777321a8d05cb41eab0f65318e711d6ed7d58b6b3be6",
+      "coefficients_vectors": 16,
+      "mesh_sha256": "f05fc8053e7654adb48752f9f3efb9fa049e85a0c20180a4a53cf74bd1687470",
+      "objective": "point+weighted seam-position4+derivative2 bundle",
+      "observed_LS_solves": 1,
+      "observed_fit_rank": 16,
+      "observed_seam_finite_increment_RMS_mm": 2.7680026364390495,
+      "observed_seam_position_RMS_mm": 1.2456629488813202,
+      "shared_unweighted_patch_RMS_mm": 2.367000137214487,
+      "topology": {
+        "Euler": 1,
+        "boundary_cycles": 1,
+        "boundary_edges": 24,
+        "degenerate_triangles": 0,
+        "distinct_vertices": 49,
+        "finiteness": true,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_crossings": 0,
+        "triangles": 72,
+        "vertices": 49
+      },
+      "valid": true
+    }
+  },
+  "same_72T_16_coefficient_geometry": true,
+  "schema": "Q9-e22-seam-objective-fits",
+  "status": "fit"
+}

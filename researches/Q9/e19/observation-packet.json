@@ -1,0 +1,70 @@
+{
+  "source_sha": "0f3c04fd75dedd1685e6710afc5fcc9523c42528750325708332d44f1af488f3",
+  "scope": "Native shoulder exterior patch, known exact rim/rig and native visible depth oracle; candidate C additionally gets exterior-facing true native visible facet normal from actual training raster; no hidden interior truth released.",
+  "span_m": 0.19,
+  "res": 768,
+  "train_views": [
+    [
+      25,
+      10
+    ],
+    [
+      45,
+      -10
+    ],
+    [
+      65,
+      10
+    ]
+  ],
+  "held_views": [
+    [
+      15,
+      -14
+    ],
+    [
+      35,
+      18
+    ],
+    [
+      55,
+      -19
+    ],
+    [
+      75,
+      15
+    ],
+    [
+      95,
+      0
+    ]
+  ],
+  "captures": {
+    "0": {
+      "valid_patch_px": 141733,
+      "candidate_exterior_faces_visible": 37,
+      "depth_sha": "ba6403ebfd1ec460ca9c21f8d9a940e1b4e51498a3890dff79dbd9b050d08f2d",
+      "actual_patch_image_sha": "c162bf5f66b42d82d134c644d71000f1815e332ce4fb4cf3fa5fb4159f02dfdc",
+      "actual_context_image_sha": "7b41c48d0950d8f88aadd3813466de54a3cd9be86ec811549119989cde4ffb88"
+    },
+    "1": {
+      "valid_patch_px": 118672,
+      "candidate_exterior_faces_visible": 37,
+      "depth_sha": "886b7b5a7d1da26326d988c7c7ee9be1d2fb82e4244db1fd0225ca8e60ea89b4",
+      "actual_patch_image_sha": "c3312f57c624936bc8f3570234f67453b6a3f1e32d58d4615e577027ec89b135",
+      "actual_context_image_sha": "14ddae8006343194fd88808c6f97d04000fea79dfebbb223f277629ac6b87aac"
+    },
+    "2": {
+      "valid_patch_px": 102533,
+      "candidate_exterior_faces_visible": 42,
+      "depth_sha": "787eab59a1bc2bb62fc7e2c4bc079f37e11e3bff424a0c60095f3768aa418b9b",
+      "actual_patch_image_sha": "55aaeefa00bf1e4509c743cfefb97106f1d54c00d7e6b2b856271c3d435ff315",
+      "actual_context_image_sha": "586352c2c4f83f9b55344ed719f629d0c8153805418b8f368ad6aca40409200c"
+    }
+  },
+  "rim_rig_sha": "e6ef8a9d68c4ebb927e2970a181f3f716a30c02736de18aa76803b500bff4be6",
+  "tangent_sha": "08e47f26347c1d7aa8814b9342c44c12f33e296f9447107d74af460128c2a927",
+  "rim_count": 57,
+  "qualified_tangent_edges": 40,
+  "tangent_rule": ">=4 visible exterior pixels in any fixed train view with cosine >=.20; local chart outward normal z>=.25. No hidden/unqualified exterior normals released."
+}

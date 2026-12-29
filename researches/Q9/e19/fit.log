@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "<SHOULDER_ORIGINAL_WORK>/fit.py", line 69, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "<SHOULDER_ORIGINAL_WORK>/fit.py", line 23, in main
+    assert all(not m.intersects(poly[i],poly[(i+1)%n],poly[j],poly[(j+1)%n])for i in range(n)for j in range(i+2,n)if (j+1)%n!=i),'not a simple projected boundary'
+           ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: not a simple projected boundary

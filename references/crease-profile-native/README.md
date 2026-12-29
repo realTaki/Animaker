@@ -1,0 +1,5 @@
+# Actual explicit-crease function parity
+
+The [optional crease profile API](../../base/model/crease-profile.md) represents an explicitly observed material-row slope break. The original source-safe helper packet verifies 19 analytic assertions and 250 combined assertions including actual candidate coefficient evaluations from the original [Q9/e20 hem](../../researches/Q9/e20/experiment.ipynb) and [Q9/e21 wrapped strap](../../researches/Q9/e21/experiment.ipynb): 77 and152 vertex evaluations with maximum coordinate discrepancy 1.11e−16 and5.55e−16 in the normalized original coordinate system. This is numerical parity of the function, not new fitting or physical surface acceptance; both locked comparative experiments reject and remain unchanged.
+
+The [actual replay receipt](actual-helper-replay.json), [analytic unit receipt](unit-test.json), [source path mapping](archive-lineage.json) and original [author manifest](author-handoff.sha256) preserve the source-safe exact original content. Use the API documentation for replay commands with independently acquired authorized source data.

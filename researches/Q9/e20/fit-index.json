@@ -1,0 +1,78 @@
+{
+  "actual_no_native_geometry_read": true,
+  "actual_observation_input_sha256": "9a2019ea54e0352f5be6580c53fe0b95a48a9651d4b0848ad946611395da96c5",
+  "admission_sha256": "8c067633fda0bd55ffad61fe181c0b5a1a6a4692b819e1974935a1f01c26761a",
+  "arms": {
+    "A": {
+      "actual_fit_wall_seconds": 0.00024096004199236631,
+      "actual_train_raster_and_QA_wall_seconds": 0.08756364102009684,
+      "basis": "smooth quartic",
+      "coefficient_sha256": "5ebb5d8996e4a65b7b44b83a301c6debf8e1f141cd6bddcbd70dbe2ea9b1b3c6",
+      "coefficients_vectors": 20,
+      "mesh_sha256": "ad08470fea98d3ad756d4de650b1a107ad018afb8860da34593c8f1410f576b4",
+      "observed_LS_solves": 1,
+      "observed_fit_RMS_mm": 3.1854844666451645,
+      "observed_fit_max_mm": 4.390374733696289,
+      "observed_fit_rank": 20,
+      "topology": {
+        "Euler": 1,
+        "boundary_cycles": 1,
+        "boundary_edges": 32,
+        "degenerate_triangles": 0,
+        "distinct_vertices": 77,
+        "finiteness": true,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_crossings": 14,
+        "triangles": 120,
+        "vertices": 77
+      },
+      "train_mask_iou_each": [
+        0.9788810167014969,
+        0.8018310127789433,
+        0.9788810167014969,
+        0.8018310127789433,
+        0.9494070366626396,
+        0.9727982914629348
+      ],
+      "train_mask_iou_mean": 0.9139382311810759,
+      "valid": false
+    },
+    "B": {
+      "actual_fit_wall_seconds": 0.00021672004368156195,
+      "actual_train_raster_and_QA_wall_seconds": 0.08136014698538929,
+      "basis": "explicit two-hinge fold",
+      "coefficient_sha256": "ea3cea5eee62c0feb97cfe70449e9701999d3c4d51731fbb33f11d7a4526ba9e",
+      "coefficients_vectors": 20,
+      "mesh_sha256": "fb66ac49a02358c470b6c5999405dbf7f7aef956661c5c3ba839b34296e1c51a",
+      "observed_LS_solves": 1,
+      "observed_fit_RMS_mm": 3.1854844666451636,
+      "observed_fit_max_mm": 4.390374733696256,
+      "observed_fit_rank": 20,
+      "topology": {
+        "Euler": 1,
+        "boundary_cycles": 1,
+        "boundary_edges": 32,
+        "degenerate_triangles": 0,
+        "distinct_vertices": 77,
+        "finiteness": true,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_crossings": 0,
+        "triangles": 120,
+        "vertices": 77
+      },
+      "train_mask_iou_each": [
+        0.9795713897568266,
+        0.7987862696757064,
+        0.9795713897568266,
+        0.7987862696757064,
+        0.9503474446799074,
+        0.9736272995365819
+      ],
+      "train_mask_iou_mean": 0.9134483438469259,
+      "valid": true
+    }
+  },
+  "same_120T_indexed_topology": true,
+  "schema": "Q9-e20-paired-representation-fit",
+  "status": "fit"
+}

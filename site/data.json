@@ -4811,6 +4811,134 @@
             },
             "evidence": "researches/Q9/e18/experiment.ipynb"
           }
+        },
+        {
+          "id": "e19",
+          "title": {
+            "en": "Native shoulder chart qualification",
+            "zh": "原生肩部接口观测资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Rechart removes3 projected crossings but tangents38/57<40; no fit/held.",
+            "zh": "重建参数图消除3投影穿插，但切向38/57不足40；无拟合/留出。"
+          },
+          "link": "researches/Q9/e19/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does an observed exterior tangent improve a physically joined shoulder patch over exact rim and position fit?",
+              "zh": "观测外侧切向能否比仅精确边界及位置拟合改善物理连接的肩部？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino native shoulder219T,57 rim edges; intended A position vs C tangent constraints. Original45° chart and one approved prospective 40°/+5° rechart only.",
+              "zh": "真实CC0 Siroino肩部219面/57边；拟议A位置对C切向约束。只实际检查原45°及一次批准40°/+5°重建参数图。"
+            },
+            "criteria": {
+              "en": "Prefit zero proper projected boundary crossings and ≥70% usable observed exterior tangents (40/57). Solve and held only if both qualify.",
+              "zh": "拟合前投影边界严格穿插0且可用外部观测切向≥70%（40/57）；两者达标才能求解留出。"
+            },
+            "conclusion": {
+              "en": "Original3 crossings,40/57 tangents; rechart0 crossings,38/57, insufficient. No optimizer, native candidate or held acquisition. Qualification STOP, no A/C hypothesis verdict.",
+              "zh": "原3穿插、40/57切向；修复0穿插但38/57不足。无优化器、原生候选或留出；资格停止，非A/C假设检验结果。"
+            },
+            "evidence": "researches/Q9/e19/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e20",
+          "title": {
+            "en": "Native folded hem: smooth vs crease",
+            "zh": "原生折叠衣摆：平滑与折痕"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Unseen RMS−55.8%, turn error−91.3%, strict14→0; both-valid primary3/4 rejects.",
+            "zh": "未观测RMS降55.8%、转角误差降91.3%、严格穿插14→0；双方有效门槛不满足，主检验3/4失败。"
+          },
+          "link": "researches/Q9/e20/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does explicit piecewise crease representation preserve the observed shape of a real fold better than smooth global profile?",
+              "zh": "显式分段折痕函数能否比全局平滑型更好保留真实衣褶形态？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane 60 original quads/120T, shared30 visible calibrated marks,20 coefficients and one LS; smooth A vs crease B,11 held cameras and47 unseen grid nodes.",
+              "zh": "真实CC0 Akane 60原四边形/120面，同30可见标定标记、20系数及一次最小二乘；A平滑对B折痕，11留出视角、47未观测点。"
+            },
+            "criteria": {
+              "en": "Both valid strict0, B unseen RMS and native crease-turn error each lower≥10%, held mean IoU no worse−.02; source geometry evaluator only.",
+              "zh": "两组有效严格穿插0、B未观测RMS/原生折痕转角误差均降≥10%、留出平均IoU降不超.02；真几何仅评估用。"
+            },
+            "conclusion": {
+              "en": "A/B unseen10.619/4.698mm, turn71.13/6.20°, held IoU .9551/.9562, strict14/0. B physically valid and localized useful, 3/4 primary reject because A invalid. Source-assisted grid, no full cloth.",
+              "zh": "A/B未观测10.619/4.698毫米、转角71.13/6.20°、IoU .9551/.9562、严格14/0。B局部有效，A无效导致主检验3/4失败。源辅助网格，非整衣。"
+            },
+            "evidence": "researches/Q9/e20/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e21",
+          "title": {
+            "en": "Native wrapped trim and crease transfer",
+            "zh": "原生包裹衣饰与折痕迁移"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Unseen RMS−31.3%, but held silhouette and seam crossings worsen; 2/4 reject.",
+            "zh": "未观测RMS降31.3%，但留出轮廓及接缝穿插恶化；2/4失败。"
+          },
+          "link": "researches/Q9/e21/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does the same explicit crease family improve a distinct real curved native garment trim?",
+              "zh": "同显式折痕函数能否改善不同的真实弯曲原生衣饰？"
+            },
+            "comparison": {
+              "en": "Actual Akane wrapped strap252T, fixed48T omitted native seam context,60 qualified observed marks, same36 coefficients/one LS; A smooth vs B crease and11 held views.",
+              "zh": "真实Akane包裹鞋带片252面、固定48面原生接缝上下文、60合格观测标记、同36系数一次最小二乘；A平滑对B折痕，11留出。"
+            },
+            "criteria": {
+              "en": "Both standalone valid, unseen node RMS and crease turn error each lower≥10%, held mean IoU no worse−.02; separate seam diagnostic without snapping context.",
+              "zh": "两组独立有效、未观测点RMS及折痕转角误差均降≥10%、留出均IoU降不超.02；独立接缝诊断不移动原上下文。"
+            },
+            "conclusion": {
+              "en": "Unseen7.286→5.009mm, turn both2.167° (observed row levels make metric nondiscriminating), IoU.6761→.6498, attached strict49→54. Both standalone valid but primary2/4 reject; not whole garment.",
+              "zh": "未观测7.286→5.009毫米、转角两者2.167°（行已观测、指标无区分）、IoU .6761→.6498、拼接严格49→54。独立有效但主检验2/4失败；非整衣。"
+            },
+            "evidence": "researches/Q9/e21/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e22",
+          "title": {
+            "en": "Native V-neck interface objective",
+            "zh": "原生V领接口目标函数"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Held seam gap/angle worsen despite no strict intersections; 3/5 reject.",
+            "zh": "无严格穿插但留出接缝距离/角度恶化；3/5失败。"
+          },
+          "link": "researches/Q9/e22/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does emphasizing observed seam position and finite exterior increment recover an intended native garment boundary?",
+              "zh": "强调观测接缝位置和外侧有限差分能否恢复真实衣片边界？"
+            },
+            "comparison": {
+              "en": "Actual disjoint Akane V-neck flank72T and24T immutable native adjacent context,25 patch/5 exterior visible marks, same16 vector coefficients and one LS; A uniform vs B weighted bundle.",
+              "zh": "真实独立Akane V领侧片72面、24原生固定上下文、25片内/5外侧可见标记，同16向量系数一次最小二乘；A均匀对B加权包。"
+            },
+            "criteria": {
+              "en": "Both physically valid; held seam gap RMS and native turn error each lower≥20%, attached held IoU≥A−.02, attached strict count no worse than A. No exact C1 assumption.",
+              "zh": "两组物理有效；留出接缝距离RMS和转角误差均降≥20%、拼接IoU≥A−.02、严格穿插不增；不假设精确C1。"
+            },
+            "conclusion": {
+              "en": "Gap.890→1.150mm, angle1.540→7.213°, true RMS.730→2.077mm; B flattens actual bend. Both strict0 and attached IoU .9868→.9682 within tolerance; primary3/5 reject.",
+              "zh": "距离.890→1.150毫米、角度1.540→7.213°、真RMS .730→2.077毫米；B把真实弯折过度抹平。均严格0、拼接IoU .9868→.9682在容差内；主检验3/5失败。"
+            },
+            "evidence": "researches/Q9/e22/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6281,6 +6409,66 @@
       "caption": {
         "en": "Scalar-only native held shape and context metrics; significant shape improvement but strict assembly reject.",
         "zh": "仅标量原生留出形状和上下文指标；形状显著改善但严格组装失败。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-qualification",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual native shoulder observation admission",
+        "zh": "真实原生肩部观测资格"
+      },
+      "caption": {
+        "en": "Both actual chart diagnostics; chart crossings corrected but tangent coverage insufficient; no fit.",
+        "zh": "两真实参数图诊断；投影穿插消除但切向覆盖不足，无拟合。"
+      }
+    },
+    {
+      "id": "q9-native-folded-hem",
+      "qid": "Q9/e20",
+      "title": {
+        "en": "Actual native hem fold comparison",
+        "zh": "真实原生衣摆折痕对照"
+      },
+      "caption": {
+        "en": "Same observation and coefficient budget; explicit slope break improves local shape but original comparative gate rejects.",
+        "zh": "同观测及系数预算；显式斜率折痕改善局部，但原比较门槛失败。"
+      }
+    },
+    {
+      "id": "q9-native-wrapped-strap",
+      "qid": "Q9/e21",
+      "title": {
+        "en": "Actual wrapped native trim comparison",
+        "zh": "真实原生包裹衣饰对照"
+      },
+      "caption": {
+        "en": "Fitted patch and omitted fixed seam context; lower unseen-grid error does not ensure held contour or clearance.",
+        "zh": "拟合衣片与固定原接缝上下文；未观测网格误差降低不保证留出轮廓或间隙。"
+      }
+    },
+    {
+      "id": "q9-native-vneck-comparison",
+      "qid": "Q9/e22",
+      "title": {
+        "en": "Actual native V-neck seam experiment",
+        "zh": "真实原生V领接缝实验"
+      },
+      "caption": {
+        "en": "Source and matched uniform/weighted fits; observed derivative accuracy improves while withheld native turn and gap worsen.",
+        "zh": "原生源与同预算均匀/加权拟合；可见差分变好同时留出原生转角/距离恶化。"
+      }
+    },
+    {
+      "id": "q9-native-vneck-context",
+      "qid": "Q9/e22",
+      "title": {
+        "en": "Actual native garment target context",
+        "zh": "真实原生服装目标上下文"
+      },
+      "caption": {
+        "en": "Target and actual adjacent original cloth selected from complete native garment; only that local patch is fitted.",
+        "zh": "从完整原生服装选出的目标及真实相邻衣片；仅拟合该局部。"
       }
     }
   ],
