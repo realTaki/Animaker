@@ -1,0 +1,964 @@
+{
+  "question": "Q10/e8 controlled actual native unknown albedo vs geometric face relief",
+  "source_sha256": "68e1b0b1393af9010762dcea2aaa037a92cc4bb6e1c501b8929e45aa99db4409",
+  "source_actual_target_masses": [
+    3,
+    4
+  ],
+  "same_7_input_light_images_A_B": true,
+  "source_ordinary_material_unlit": true,
+  "qualification": {
+    "qualification_gates": {
+      "each_source_target>=500": true,
+      "each_target_B_coverage>=.70": true,
+      "aggregate_B_coverage>=.70": true,
+      "known_lights_rank3": true,
+      "native_authored_transport<=.01deg": true,
+      "actual_source_P<=.0001mm": true
+    },
+    "passed": true,
+    "aggregate_B_coverage": 0.968332129963899,
+    "actual_per_mass_views": [
+      {
+        "3": {
+          "original_visible_px": 25522,
+          "valid_B_px": 25461,
+          "coverage": 0.9976099051798448
+        },
+        "4": {
+          "original_visible_px": 10358,
+          "valid_B_px": 9429,
+          "coverage": 0.9103108708244835
+        }
+      },
+      {
+        "3": {
+          "original_visible_px": 23104,
+          "valid_B_px": 23073,
+          "coverage": 0.9986582409972299
+        },
+        "4": {
+          "original_visible_px": 10266,
+          "valid_B_px": 9094,
+          "coverage": 0.8858367426456263
+        }
+      }
+    ],
+    "known_light_condition": 2.4073094709423817,
+    "actual_source_P_max_mm": 0.0,
+    "actual_authored_normal_transport_delta_deg": 1.7075472925031877e-06,
+    "capture_seconds": 2.2607709009898826,
+    "inference_seconds": 0.6238894730340689
+  },
+  "views": [
+    {
+      "index": 0,
+      "yaw_pitch": [
+        22.5,
+        8
+      ],
+      "original_target_visible_px": 36383,
+      "B_valid_pixels": 35194,
+      "B_pixel_coverage": 0.967319902152104,
+      "source_class_ambiguity": {
+        "3": {
+          "eligible_actual_adjacent_depth_pairs": 42896,
+          "geometric_non_class_pairs": 38962,
+          "shading_non_class_pairs": 39678,
+          "all_original_visible_same_mass_pairs": 47670,
+          "excluded_nonadjacent_or_discontinuous": 4774
+        },
+        "4": {
+          "eligible_actual_adjacent_depth_pairs": 15649,
+          "geometric_non_class_pairs": 14170,
+          "shading_non_class_pairs": 15267,
+          "all_original_visible_same_mass_pairs": 20084,
+          "excluded_nonadjacent_or_discontinuous": 4435
+        }
+      },
+      "classification": {
+        "geom-all": {
+          "true_geometry_or_shade_only_pairs": 1374,
+          "true_pigment_only_pairs": 4039,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9816786333250804,
+          "A_geometry_or_shade_recall": 0.12081513828238719,
+          "A_pigment_FPR": 0.9935627630601634,
+          "B_conservative_geometry_or_shade_recall": 0.010917030567685589,
+          "B_conservative_pigment_FPR": 0.018321366674919536,
+          "A_balanced_accuracy": 0.06362618761111188,
+          "B_conservative_balanced_accuracy": 0.496297831946383,
+          "common_valid_pair": {
+            "shape_count": 1374,
+            "pigment_count": 3965,
+            "A_shape_recall": 0.12081513828238719,
+            "A_pigment_FPR": 0.9934426229508196,
+            "B_shape_recall": 0.010917030567685589,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.008806404657933042,
+            "B_AUC": 0.8464045845103902
+          }
+        },
+        "geom-3": {
+          "true_geometry_or_shade_only_pairs": 723,
+          "true_pigment_only_pairs": 3211,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9984428526938648,
+          "A_geometry_or_shade_recall": 0.1507607192254495,
+          "A_pigment_FPR": 0.9928371223917782,
+          "B_conservative_geometry_or_shade_recall": 0.013831258644536652,
+          "B_conservative_pigment_FPR": 0.0015571473061351605,
+          "A_balanced_accuracy": 0.0789617984168356,
+          "B_conservative_balanced_accuracy": 0.5061370556692008,
+          "common_valid_pair": {
+            "shape_count": 723,
+            "pigment_count": 3206,
+            "A_shape_recall": 0.1507607192254495,
+            "A_pigment_FPR": 0.9928259513412352,
+            "B_shape_recall": 0.013831258644536652,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.012274055647735186,
+            "B_AUC": 0.9378318143108229
+          }
+        },
+        "shade-all": {
+          "true_geometry_or_shade_only_pairs": 42,
+          "true_pigment_only_pairs": 3558,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9949409780775716,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9921304103428893,
+          "B_conservative_geometry_or_shade_recall": 1.0,
+          "B_conservative_pigment_FPR": 0.00505902192242833,
+          "A_balanced_accuracy": 0.5039347948285553,
+          "B_conservative_balanced_accuracy": 0.9974704890387859,
+          "common_valid_pair": {
+            "shape_count": 42,
+            "pigment_count": 3540,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.992090395480226,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.46539884315308044,
+            "B_AUC": 1.0
+          }
+        },
+        "shade-3": {
+          "true_geometry_or_shade_only_pairs": 31,
+          "true_pigment_only_pairs": 3187,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9981173517414497,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9921556322560402,
+          "B_conservative_geometry_or_shade_recall": 1.0,
+          "B_conservative_pigment_FPR": 0.0018826482585503608,
+          "A_balanced_accuracy": 0.5039221838719798,
+          "B_conservative_balanced_accuracy": 0.9990586758707248,
+          "common_valid_pair": {
+            "shape_count": 31,
+            "pigment_count": 3181,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.9921408362150267,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.40976665889201,
+            "B_AUC": 1.0
+          }
+        },
+        "geom-4": {
+          "true_geometry_or_shade_only_pairs": 651,
+          "true_pigment_only_pairs": 828,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9166666666666666,
+          "A_geometry_or_shade_recall": 0.08755760368663594,
+          "A_pigment_FPR": 0.9963768115942029,
+          "B_conservative_geometry_or_shade_recall": 0.007680491551459293,
+          "B_conservative_pigment_FPR": 0.08333333333333333,
+          "A_balanced_accuracy": 0.04559039604621651,
+          "B_conservative_balanced_accuracy": 0.4621735791090629,
+          "common_valid_pair": {
+            "shape_count": 651,
+            "pigment_count": 759,
+            "A_shape_recall": 0.08755760368663594,
+            "A_pigment_FPR": 0.9960474308300395,
+            "B_shape_recall": 0.007680491551459293,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.004877466308041343,
+            "B_AUC": 0.4529820343284579
+          }
+        },
+        "shade-4": {
+          "true_geometry_or_shade_only_pairs": 11,
+          "true_pigment_only_pairs": 371,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.967654986522911,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9919137466307277,
+          "B_conservative_geometry_or_shade_recall": 1.0,
+          "B_conservative_pigment_FPR": 0.03234501347708895,
+          "A_balanced_accuracy": 0.5040431266846361,
+          "B_conservative_balanced_accuracy": 0.9838274932614556,
+          "common_valid_pair": {
+            "shape_count": 11,
+            "pigment_count": 359,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.9916434540389972,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.675360850848316,
+            "B_AUC": 1.0
+          }
+        }
+      },
+      "actual_native_shading_normal_error_deg": {
+        "n": 35194,
+        "mean": 0.4539057889262056,
+        "p95": 1.0788240176767125,
+        "median": 0.36067308816123533
+      },
+      "actual_geo_face_normal_error_deg": {
+        "n": 35194,
+        "mean": 9.881611673044628,
+        "p95": 27.109789979294302,
+        "median": 6.201807179806261
+      },
+      "actual_intrinsic_albedo_linear_MAE": {
+        "n": 35194,
+        "mean": 0.00017753941203015812,
+        "p95": 0.00042813695789838,
+        "median": 0.00014411193727933432
+      },
+      "withheld_lit_RGB_MAE": {
+        "n": 70388,
+        "mean": 0.1591417097611335,
+        "p95": 0.6666666666666666,
+        "median": 0.0
+      }
+    },
+    {
+      "index": 1,
+      "yaw_pitch": [
+        337.5,
+        -8
+      ],
+      "original_target_visible_px": 33319,
+      "B_valid_pixels": 32229,
+      "B_pixel_coverage": 0.967285932951169,
+      "source_class_ambiguity": {
+        "3": {
+          "eligible_actual_adjacent_depth_pairs": 39009,
+          "geometric_non_class_pairs": 35385,
+          "shading_non_class_pairs": 36043,
+          "all_original_visible_same_mass_pairs": 43788,
+          "excluded_nonadjacent_or_discontinuous": 4779
+        },
+        "4": {
+          "eligible_actual_adjacent_depth_pairs": 13308,
+          "geometric_non_class_pairs": 12259,
+          "shading_non_class_pairs": 13170,
+          "all_original_visible_same_mass_pairs": 18343,
+          "excluded_nonadjacent_or_discontinuous": 5035
+        }
+      },
+      "classification": {
+        "geom-all": {
+          "true_geometry_or_shade_only_pairs": 1359,
+          "true_pigment_only_pairs": 3314,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9984912492456246,
+          "A_geometry_or_shade_recall": 0.07431935246504782,
+          "A_pigment_FPR": 0.992154496077248,
+          "B_conservative_geometry_or_shade_recall": 0.0007358351729212656,
+          "B_conservative_pigment_FPR": 0.0015087507543753772,
+          "A_balanced_accuracy": 0.0410824281938999,
+          "B_conservative_balanced_accuracy": 0.4996135422092729,
+          "common_valid_pair": {
+            "shape_count": 1359,
+            "pigment_count": 3309,
+            "A_shape_recall": 0.07431935246504782,
+            "A_pigment_FPR": 0.9921426412813539,
+            "B_shape_recall": 0.0007358351729212656,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.0031917323169957466,
+            "B_AUC": 0.8777306122775733
+          }
+        },
+        "geom-3": {
+          "true_geometry_or_shade_only_pairs": 634,
+          "true_pigment_only_pairs": 2990,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9986622073578595,
+          "A_geometry_or_shade_recall": 0.10410094637223975,
+          "A_pigment_FPR": 0.9926421404682274,
+          "B_conservative_geometry_or_shade_recall": 0.0015772870662460567,
+          "B_conservative_pigment_FPR": 0.0013377926421404682,
+          "A_balanced_accuracy": 0.05572940295200618,
+          "B_conservative_balanced_accuracy": 0.5001197472120528,
+          "common_valid_pair": {
+            "shape_count": 634,
+            "pigment_count": 2986,
+            "A_shape_recall": 0.10410094637223975,
+            "A_pigment_FPR": 0.9926322839919625,
+            "B_shape_recall": 0.0015772870662460567,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.005242657110680547,
+            "B_AUC": 0.9385534175257405
+          }
+        },
+        "shade-all": {
+          "true_geometry_or_shade_only_pairs": 1,
+          "true_pigment_only_pairs": 3103,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9983886561392201,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9925878182404125,
+          "B_conservative_geometry_or_shade_recall": 1.0,
+          "B_conservative_pigment_FPR": 0.0016113438607798904,
+          "A_balanced_accuracy": 0.5037060908797937,
+          "B_conservative_balanced_accuracy": 0.9991943280696101,
+          "common_valid_pair": {
+            "shape_count": 1,
+            "pigment_count": 3098,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.9925758553905746,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.26533247256294384,
+            "B_AUC": 1.0
+          }
+        },
+        "shade-3": {
+          "true_geometry_or_shade_only_pairs": 1,
+          "true_pigment_only_pairs": 2965,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9983136593591906,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9935919055649242,
+          "B_conservative_geometry_or_shade_recall": 1.0,
+          "B_conservative_pigment_FPR": 0.0016863406408094434,
+          "A_balanced_accuracy": 0.5032040472175379,
+          "B_conservative_balanced_accuracy": 0.9991568296795953,
+          "common_valid_pair": {
+            "shape_count": 1,
+            "pigment_count": 2960,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.9935810810810811,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.25472972972972974,
+            "B_AUC": 1.0
+          }
+        },
+        "geom-4": {
+          "true_geometry_or_shade_only_pairs": 725,
+          "true_pigment_only_pairs": 324,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9969135802469136,
+          "A_geometry_or_shade_recall": 0.04827586206896552,
+          "A_pigment_FPR": 0.9876543209876543,
+          "B_conservative_geometry_or_shade_recall": 0.0,
+          "B_conservative_pigment_FPR": 0.0030864197530864196,
+          "A_balanced_accuracy": 0.030310770540655674,
+          "B_conservative_balanced_accuracy": 0.4984567901234568,
+          "common_valid_pair": {
+            "shape_count": 725,
+            "pigment_count": 323,
+            "A_shape_recall": 0.04827586206896552,
+            "A_pigment_FPR": 0.9876160990712074,
+            "B_shape_recall": 0.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.0017935304793423722,
+            "B_AUC": 0.4546621116686239
+          }
+        },
+        "shade-4": {
+          "true_geometry_or_shade_only_pairs": 0,
+          "true_pigment_only_pairs": 138,
+          "B_shape_coverage": null,
+          "B_pigment_coverage": 1.0,
+          "A_geometry_or_shade_recall": null,
+          "A_pigment_FPR": 0.9710144927536232,
+          "B_conservative_geometry_or_shade_recall": null,
+          "B_conservative_pigment_FPR": 0.0,
+          "A_balanced_accuracy": null,
+          "B_conservative_balanced_accuracy": null,
+          "common_valid_pair": {
+            "shape_count": 0,
+            "pigment_count": 138,
+            "A_shape_recall": null,
+            "A_pigment_FPR": 0.9710144927536232,
+            "B_shape_recall": null,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": null,
+            "B_AUC": null
+          }
+        }
+      },
+      "actual_native_shading_normal_error_deg": {
+        "n": 32229,
+        "mean": 0.43759234087359744,
+        "p95": 1.021355976118322,
+        "median": 0.35549183461232803
+      },
+      "actual_geo_face_normal_error_deg": {
+        "n": 32229,
+        "mean": 9.948323188701144,
+        "p95": 27.199001716405416,
+        "median": 6.223695962289657
+      },
+      "actual_intrinsic_albedo_linear_MAE": {
+        "n": 32229,
+        "mean": 0.0001823363532576893,
+        "p95": 0.00043336550306191516,
+        "median": 0.00014969528825082545
+      },
+      "withheld_lit_RGB_MAE": {
+        "n": 64458,
+        "mean": 0.1678147010456421,
+        "p95": 0.6666666666666666,
+        "median": 0.0
+      }
+    },
+    {
+      "index": 2,
+      "yaw_pitch": [
+        67.5,
+        12
+      ],
+      "original_target_visible_px": 22788,
+      "B_valid_pixels": 22407,
+      "B_pixel_coverage": 0.9832806740389679,
+      "source_class_ambiguity": {
+        "3": {
+          "eligible_actual_adjacent_depth_pairs": 17841,
+          "geometric_non_class_pairs": 16715,
+          "shading_non_class_pairs": 17212,
+          "all_original_visible_same_mass_pairs": 23462,
+          "excluded_nonadjacent_or_discontinuous": 5621
+        },
+        "4": {
+          "eligible_actual_adjacent_depth_pairs": 17033,
+          "geometric_non_class_pairs": 15654,
+          "shading_non_class_pairs": 16674,
+          "all_original_visible_same_mass_pairs": 18906,
+          "excluded_nonadjacent_or_discontinuous": 1873
+        }
+      },
+      "classification": {
+        "geom-all": {
+          "true_geometry_or_shade_only_pairs": 902,
+          "true_pigment_only_pairs": 1603,
+          "B_shape_coverage": 0.9977827050997783,
+          "B_pigment_coverage": 0.98378041172801,
+          "A_geometry_or_shade_recall": 0.28824833702882485,
+          "A_pigment_FPR": 0.9794135995009358,
+          "B_conservative_geometry_or_shade_recall": 0.0033259423503325942,
+          "B_conservative_pigment_FPR": 0.01684341859014348,
+          "A_balanced_accuracy": 0.15441736876394457,
+          "B_conservative_balanced_accuracy": 0.4932412618800946,
+          "common_valid_pair": {
+            "shape_count": 900,
+            "pigment_count": 1577,
+            "A_shape_recall": 0.28888888888888886,
+            "A_pigment_FPR": 0.9790741915028536,
+            "B_shape_recall": 0.0033333333333333335,
+            "B_pigment_FPR": 0.0006341154090044388,
+            "A_AUC": 0.03557457901782569,
+            "B_AUC": 0.6214538857183118
+          }
+        },
+        "geom-3": {
+          "true_geometry_or_shade_only_pairs": 539,
+          "true_pigment_only_pairs": 587,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9557069846678024,
+          "A_geometry_or_shade_recall": 0.46938775510204084,
+          "A_pigment_FPR": 0.9574105621805792,
+          "B_conservative_geometry_or_shade_recall": 0.0037105751391465678,
+          "B_conservative_pigment_FPR": 0.044293015332197615,
+          "A_balanced_accuracy": 0.25598859646073086,
+          "B_conservative_balanced_accuracy": 0.4797087799034745,
+          "common_valid_pair": {
+            "shape_count": 539,
+            "pigment_count": 561,
+            "A_shape_recall": 0.46938775510204084,
+            "A_pigment_FPR": 0.9554367201426025,
+            "B_shape_recall": 0.0037105751391465678,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.12360481382635699,
+            "B_AUC": 0.9498080223825067
+          }
+        },
+        "shade-all": {
+          "true_geometry_or_shade_only_pairs": 76,
+          "true_pigment_only_pairs": 912,
+          "B_shape_coverage": 0.8289473684210527,
+          "B_pigment_coverage": 0.9692982456140351,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9627192982456141,
+          "B_conservative_geometry_or_shade_recall": 0.8289473684210527,
+          "B_conservative_pigment_FPR": 0.03070175438596491,
+          "A_balanced_accuracy": 0.518640350877193,
+          "B_conservative_balanced_accuracy": 0.8991228070175439,
+          "common_valid_pair": {
+            "shape_count": 63,
+            "pigment_count": 884,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.9615384615384616,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.7293148028442146,
+            "B_AUC": 1.0
+          }
+        },
+        "shade-3": {
+          "true_geometry_or_shade_only_pairs": 45,
+          "true_pigment_only_pairs": 584,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.952054794520548,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.9554794520547946,
+          "B_conservative_geometry_or_shade_recall": 1.0,
+          "B_conservative_pigment_FPR": 0.04794520547945205,
+          "A_balanced_accuracy": 0.5222602739726028,
+          "B_conservative_balanced_accuracy": 0.976027397260274,
+          "common_valid_pair": {
+            "shape_count": 45,
+            "pigment_count": 556,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.9532374100719424,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.8123501199040767,
+            "B_AUC": 1.0
+          }
+        },
+        "geom-4": {
+          "true_geometry_or_shade_only_pairs": 363,
+          "true_pigment_only_pairs": 1016,
+          "B_shape_coverage": 0.9944903581267218,
+          "B_pigment_coverage": 1.0,
+          "A_geometry_or_shade_recall": 0.01928374655647383,
+          "A_pigment_FPR": 0.9921259842519685,
+          "B_conservative_geometry_or_shade_recall": 0.0027548209366391185,
+          "B_conservative_pigment_FPR": 0.000984251968503937,
+          "A_balanced_accuracy": 0.013578881152252698,
+          "B_conservative_balanced_accuracy": 0.5008852844840676,
+          "common_valid_pair": {
+            "shape_count": 361,
+            "pigment_count": 1016,
+            "A_shape_recall": 0.019390581717451522,
+            "A_pigment_FPR": 0.9921259842519685,
+            "B_shape_recall": 0.002770083102493075,
+            "B_pigment_FPR": 0.000984251968503937,
+            "A_AUC": 0.0010660457609003862,
+            "B_AUC": 0.2998969398215805
+          }
+        },
+        "shade-4": {
+          "true_geometry_or_shade_only_pairs": 31,
+          "true_pigment_only_pairs": 328,
+          "B_shape_coverage": 0.5806451612903226,
+          "B_pigment_coverage": 1.0,
+          "A_geometry_or_shade_recall": 1.0,
+          "A_pigment_FPR": 0.975609756097561,
+          "B_conservative_geometry_or_shade_recall": 0.5806451612903226,
+          "B_conservative_pigment_FPR": 0.0,
+          "A_balanced_accuracy": 0.5121951219512195,
+          "B_conservative_balanced_accuracy": 0.7903225806451613,
+          "common_valid_pair": {
+            "shape_count": 18,
+            "pigment_count": 328,
+            "A_shape_recall": 1.0,
+            "A_pigment_FPR": 0.975609756097561,
+            "B_shape_recall": 1.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.5496273712737128,
+            "B_AUC": 1.0
+          }
+        }
+      },
+      "actual_native_shading_normal_error_deg": {
+        "n": 22407,
+        "mean": 0.44011587392796375,
+        "p95": 1.0427886838109641,
+        "median": 0.35645500805912117
+      },
+      "actual_geo_face_normal_error_deg": {
+        "n": 22407,
+        "mean": 14.532469655210463,
+        "p95": 45.100170442377305,
+        "median": 10.175983148899402
+      },
+      "actual_intrinsic_albedo_linear_MAE": {
+        "n": 22407,
+        "mean": 0.00019063398142053092,
+        "p95": 0.000476023207547851,
+        "median": 0.00015012899210518384
+      },
+      "withheld_lit_RGB_MAE": {
+        "n": 44814,
+        "mean": 0.15206557474598711,
+        "p95": 0.6666666666666666,
+        "median": 0.0
+      }
+    },
+    {
+      "index": 3,
+      "yaw_pitch": [
+        292.5,
+        -12
+      ],
+      "original_target_visible_px": 19337,
+      "B_valid_pixels": 19019,
+      "B_pixel_coverage": 0.9835548430470084,
+      "source_class_ambiguity": {
+        "3": {
+          "eligible_actual_adjacent_depth_pairs": 14393,
+          "geometric_non_class_pairs": 13153,
+          "shading_non_class_pairs": 13559,
+          "all_original_visible_same_mass_pairs": 18668,
+          "excluded_nonadjacent_or_discontinuous": 4275
+        },
+        "4": {
+          "eligible_actual_adjacent_depth_pairs": 15468,
+          "geometric_non_class_pairs": 14296,
+          "shading_non_class_pairs": 15023,
+          "all_original_visible_same_mass_pairs": 17862,
+          "excluded_nonadjacent_or_discontinuous": 2394
+        }
+      },
+      "classification": {
+        "geom-all": {
+          "true_geometry_or_shade_only_pairs": 836,
+          "true_pigment_only_pairs": 1576,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9790609137055838,
+          "A_geometry_or_shade_recall": 0.2236842105263158,
+          "A_pigment_FPR": 0.993020304568528,
+          "B_conservative_geometry_or_shade_recall": 0.0,
+          "B_conservative_pigment_FPR": 0.020939086294416244,
+          "A_balanced_accuracy": 0.11533195297889387,
+          "B_conservative_balanced_accuracy": 0.4895304568527919,
+          "common_valid_pair": {
+            "shape_count": 836,
+            "pigment_count": 1543,
+            "A_shape_recall": 0.2236842105263158,
+            "A_pigment_FPR": 0.9928710304601426,
+            "B_shape_recall": 0.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.028684101994809093,
+            "B_AUC": 0.8397737738265418
+          }
+        },
+        "geom-3": {
+          "true_geometry_or_shade_only_pairs": 414,
+          "true_pigment_only_pairs": 826,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 0.9600484261501211,
+          "A_geometry_or_shade_recall": 0.4492753623188406,
+          "A_pigment_FPR": 0.9903147699757869,
+          "B_conservative_geometry_or_shade_recall": 0.0,
+          "B_conservative_pigment_FPR": 0.039951573849878935,
+          "A_balanced_accuracy": 0.22948029617152682,
+          "B_conservative_balanced_accuracy": 0.48002421307506055,
+          "common_valid_pair": {
+            "shape_count": 414,
+            "pigment_count": 793,
+            "A_shape_recall": 0.4492753623188406,
+            "A_pigment_FPR": 0.9899117276166457,
+            "B_shape_recall": 0.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 0.05949704844929364,
+            "B_AUC": 0.9603383470097654
+          }
+        },
+        "shade-all": {
+          "true_geometry_or_shade_only_pairs": 0,
+          "true_pigment_only_pairs": 1279,
+          "B_shape_coverage": null,
+          "B_pigment_coverage": 0.9749804534792806,
+          "A_geometry_or_shade_recall": null,
+          "A_pigment_FPR": 0.9913995308835027,
+          "B_conservative_geometry_or_shade_recall": null,
+          "B_conservative_pigment_FPR": 0.02501954652071931,
+          "A_balanced_accuracy": null,
+          "B_conservative_balanced_accuracy": null,
+          "common_valid_pair": {
+            "shape_count": 0,
+            "pigment_count": 1247,
+            "A_shape_recall": null,
+            "A_pigment_FPR": 0.9911788291900562,
+            "B_shape_recall": null,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": null,
+            "B_AUC": null
+          }
+        },
+        "shade-3": {
+          "true_geometry_or_shade_only_pairs": 0,
+          "true_pigment_only_pairs": 834,
+          "B_shape_coverage": null,
+          "B_pigment_coverage": 0.9616306954436451,
+          "A_geometry_or_shade_recall": null,
+          "A_pigment_FPR": 0.9904076738609112,
+          "B_conservative_geometry_or_shade_recall": null,
+          "B_conservative_pigment_FPR": 0.03836930455635491,
+          "A_balanced_accuracy": null,
+          "B_conservative_balanced_accuracy": null,
+          "common_valid_pair": {
+            "shape_count": 0,
+            "pigment_count": 802,
+            "A_shape_recall": null,
+            "A_pigment_FPR": 0.9900249376558603,
+            "B_shape_recall": null,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": null,
+            "B_AUC": null
+          }
+        },
+        "geom-4": {
+          "true_geometry_or_shade_only_pairs": 422,
+          "true_pigment_only_pairs": 750,
+          "B_shape_coverage": 1.0,
+          "B_pigment_coverage": 1.0,
+          "A_geometry_or_shade_recall": 0.002369668246445498,
+          "A_pigment_FPR": 0.996,
+          "B_conservative_geometry_or_shade_recall": 0.0,
+          "B_conservative_pigment_FPR": 0.0,
+          "A_balanced_accuracy": 0.0031848341232227906,
+          "B_conservative_balanced_accuracy": 0.5,
+          "common_valid_pair": {
+            "shape_count": 422,
+            "pigment_count": 750,
+            "A_shape_recall": 0.002369668246445498,
+            "A_pigment_FPR": 0.996,
+            "B_shape_recall": 0.0,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": 5.3712480252764616e-05,
+            "B_AUC": 0.6480347551342812
+          }
+        },
+        "shade-4": {
+          "true_geometry_or_shade_only_pairs": 0,
+          "true_pigment_only_pairs": 445,
+          "B_shape_coverage": null,
+          "B_pigment_coverage": 1.0,
+          "A_geometry_or_shade_recall": null,
+          "A_pigment_FPR": 0.9932584269662922,
+          "B_conservative_geometry_or_shade_recall": null,
+          "B_conservative_pigment_FPR": 0.0,
+          "A_balanced_accuracy": null,
+          "B_conservative_balanced_accuracy": null,
+          "common_valid_pair": {
+            "shape_count": 0,
+            "pigment_count": 445,
+            "A_shape_recall": null,
+            "A_pigment_FPR": 0.9932584269662922,
+            "B_shape_recall": null,
+            "B_pigment_FPR": 0.0,
+            "A_AUC": null,
+            "B_AUC": null
+          }
+        }
+      },
+      "actual_native_shading_normal_error_deg": {
+        "n": 19019,
+        "mean": 0.4194901779481101,
+        "p95": 0.9560706356370465,
+        "median": 0.3545204634023941
+      },
+      "actual_geo_face_normal_error_deg": {
+        "n": 19019,
+        "mean": 14.151176101936155,
+        "p95": 40.97691910197669,
+        "median": 10.087442477135024
+      },
+      "actual_intrinsic_albedo_linear_MAE": {
+        "n": 19019,
+        "mean": 0.00019068389671236853,
+        "p95": 0.0004696795486433463,
+        "median": 0.00015207733684877907
+      },
+      "withheld_lit_RGB_MAE": {
+        "n": 38038,
+        "mean": 0.16089173983910826,
+        "p95": 0.6666666666666666,
+        "median": 0.0
+      }
+    }
+  ],
+  "aggregate": {
+    "geom-all": {
+      "true_geometry_or_shade_only_pairs": 4471,
+      "true_pigment_only_pairs": 10532,
+      "B_shape_coverage": 0.9995526727801387,
+      "B_pigment_coverage": 0.9868970755791873,
+      "A_geometry_or_shade_recall": 0.1596958174904943,
+      "A_pigment_FPR": 0.9908849221420433,
+      "B_conservative_geometry_or_shade_recall": 0.004249608588682621,
+      "B_conservative_pigment_FPR": 0.01319787314849981,
+      "A_balanced_accuracy": 0.08440544767422553,
+      "B_conservative_balanced_accuracy": 0.49552586772009144,
+      "common_valid_pair": {
+        "shape_count": 4469,
+        "pigment_count": 10394,
+        "A_shape_recall": 0.15976728574625196,
+        "A_pigment_FPR": 0.9907639022512988,
+        "B_shape_recall": 0.004251510405012307,
+        "B_pigment_FPR": 9.620935154897056e-05,
+        "A_AUC": 0.014383513338181188,
+        "B_AUC": 0.819761047746318
+      }
+    },
+    "geom-3": {
+      "true_geometry_or_shade_only_pairs": 2310,
+      "true_pigment_only_pairs": 7614,
+      "B_shape_coverage": 1.0,
+      "B_pigment_coverage": 0.9910690832676649,
+      "A_geometry_or_shade_recall": 0.2658008658008658,
+      "A_pigment_FPR": 0.9897557131599685,
+      "B_conservative_geometry_or_shade_recall": 0.005627705627705628,
+      "B_conservative_pigment_FPR": 0.008930916732335172,
+      "A_balanced_accuracy": 0.13802257632044862,
+      "B_conservative_balanced_accuracy": 0.49834839444768525,
+      "common_valid_pair": {
+        "shape_count": 2310,
+        "pigment_count": 7546,
+        "A_shape_recall": 0.2658008658008658,
+        "A_pigment_FPR": 0.9896633978266631,
+        "B_shape_recall": 0.005627705627705628,
+        "B_pigment_FPR": 0.0,
+        "A_AUC": 0.02684381392968724,
+        "B_AUC": 0.9422747408965273
+      }
+    },
+    "shade-all": {
+      "true_geometry_or_shade_only_pairs": 119,
+      "true_pigment_only_pairs": 8852,
+      "B_shape_coverage": 0.8907563025210085,
+      "B_pigment_coverage": 0.9906235878897425,
+      "A_geometry_or_shade_recall": 1.0,
+      "A_pigment_FPR": 0.9891549932218707,
+      "B_conservative_geometry_or_shade_recall": 0.8907563025210085,
+      "B_conservative_pigment_FPR": 0.00937641211025757,
+      "A_balanced_accuracy": 0.5054225033890647,
+      "B_conservative_balanced_accuracy": 0.9406899452053754,
+      "common_valid_pair": {
+        "shape_count": 106,
+        "pigment_count": 8769,
+        "A_shape_recall": 1.0,
+        "A_pigment_FPR": 0.9890523434827232,
+        "B_shape_recall": 1.0,
+        "B_pigment_FPR": 0.0,
+        "A_AUC": 0.5044840637150166,
+        "B_AUC": 1.0
+      }
+    },
+    "shade-3": {
+      "true_geometry_or_shade_only_pairs": 77,
+      "true_pigment_only_pairs": 7570,
+      "B_shape_coverage": 1.0,
+      "B_pigment_coverage": 0.9906208718626156,
+      "A_geometry_or_shade_recall": 1.0,
+      "A_pigment_FPR": 0.9896961690885072,
+      "B_conservative_geometry_or_shade_recall": 1.0,
+      "B_conservative_pigment_FPR": 0.009379128137384412,
+      "A_balanced_accuracy": 0.5051519154557464,
+      "B_conservative_balanced_accuracy": 0.9953104359313077,
+      "common_valid_pair": {
+        "shape_count": 77,
+        "pigment_count": 7499,
+        "A_shape_recall": 1.0,
+        "A_pigment_FPR": 0.9895986131484198,
+        "B_shape_recall": 1.0,
+        "B_pigment_FPR": 0.0,
+        "A_AUC": 0.4939394516671487,
+        "B_AUC": 1.0
+      }
+    },
+    "geom-4": {
+      "true_geometry_or_shade_only_pairs": 2161,
+      "true_pigment_only_pairs": 2918,
+      "B_shape_coverage": 0.999074502545118,
+      "B_pigment_coverage": 0.976010966415353,
+      "A_geometry_or_shade_recall": 0.04627487274409996,
+      "A_pigment_FPR": 0.9938313913639479,
+      "B_conservative_geometry_or_shade_recall": 0.002776492364645997,
+      "B_conservative_pigment_FPR": 0.02433173406442769,
+      "A_balanced_accuracy": 0.026221740690076045,
+      "B_conservative_balanced_accuracy": 0.4892223791501092,
+      "common_valid_pair": {
+        "shape_count": 2159,
+        "pigment_count": 2848,
+        "A_shape_recall": 0.04631773969430292,
+        "A_pigment_FPR": 0.9936797752808989,
+        "B_shape_recall": 0.002779064381658175,
+        "B_pigment_FPR": 0.00035112359550561797,
+        "A_AUC": 0.0022057847734333934,
+        "B_AUC": 0.4368913478202039
+      }
+    },
+    "shade-4": {
+      "true_geometry_or_shade_only_pairs": 42,
+      "true_pigment_only_pairs": 1282,
+      "B_shape_coverage": 0.6904761904761905,
+      "B_pigment_coverage": 0.9906396255850234,
+      "A_geometry_or_shade_recall": 1.0,
+      "A_pigment_FPR": 0.9859594383775351,
+      "B_conservative_geometry_or_shade_recall": 0.6904761904761905,
+      "B_conservative_pigment_FPR": 0.0093603744149766,
+      "A_balanced_accuracy": 0.5070202808112325,
+      "B_conservative_balanced_accuracy": 0.8405579080306069,
+      "common_valid_pair": {
+        "shape_count": 29,
+        "pigment_count": 1270,
+        "A_shape_recall": 1.0,
+        "A_pigment_FPR": 0.9858267716535433,
+        "B_shape_recall": 1.0,
+        "B_pigment_FPR": 0.0,
+        "A_AUC": 0.5867770838989954,
+        "B_AUC": 1.0
+      }
+    }
+  },
+  "actual_B_pixel_coverage": 0.9733695797973656,
+  "actual_shading_normal_error_deg": {
+    "n": 108849,
+    "mean": 0.4402234652682436,
+    "p95": 1.0284227656055644,
+    "median": 0.3570302581836434
+  },
+  "actual_B_vs_geometric_normal_error_deg": {
+    "n": 108849,
+    "mean": 11.604775561712154,
+    "p95": 29.205387035779566,
+    "median": 7.0320627932289685
+  },
+  "actual_albedo_linear_MAE": {
+    "n": 108849,
+    "mean": 0.0001839520165494752,
+    "p95": 0.0004461197745694438,
+    "median": 0.00014825534480081745
+  },
+  "actual_withheld_light_RGB_MAE": {
+    "n": 217698,
+    "mean": 0.16055881695437407,
+    "p95": 0.6666666666666666,
+    "median": 0.0
+  },
+  "gates": {
+    "truth_denominators": true,
+    "geometry_recall": false,
+    "pigment_false_positives": true,
+    "balanced_accuracy": false,
+    "both_classes_and_masses_valid_pair_coverage": true,
+    "authored_shading_normal_accuracy": true,
+    "withheld_light_accuracy_and_coverage": true
+  },
+  "passed": false,
+  "capture_seconds_held": 3.6915406819898635,
+  "image_only_inference_seconds_held": 1.0547472860198468,
+  "evaluation_seconds": 1.324993991991505,
+  "geometry_fit_executed": false
+}

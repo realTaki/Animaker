@@ -1,0 +1,131 @@
+{
+  "question": "Q3/e30 actual two-lobe visible profile admission; no candidate fit",
+  "repo_source_pin_observed": "75db06859ddbbb81b413855f53854458b715915b",
+  "source_sha256": "68e1b0b1393af9010762dcea2aaa037a92cc4bb6e1c501b8929e45aa99db4409",
+  "source_creator": "minto_akayama / \u5c71\u91ce\u91cd\u5de5\u8d64\u5c71\u6d3e\u95a5\u72ec\u7acb\u652f\u90e8; https://booth.pm/ja/items/8861598; CC0 source data, third-party dependencies excluded",
+  "native_source": {
+    "T": 1330,
+    "V": 666,
+    "edge_connected_components": 1,
+    "Euler": 1,
+    "section_count": 15,
+    "two_closed_loops": 15,
+    "median_actual_valley_mm": 14.539383042578606,
+    "source_only_cropped_capture_edge_components": 2,
+    "source_only_cropped_face_counts": [
+      509,
+      510
+    ]
+  },
+  "actual_train_camera_yaw": [
+    0,
+    45,
+    315
+  ],
+  "original_marker_admission": {
+    "paired_crests_rows": 25,
+    "all4_extents_rows": 0,
+    "N": 25,
+    "row_section_qualified": 25,
+    "gates": {
+      "paired_crests": true,
+      "all4_extents": false
+    },
+    "marker_counts": {
+      "L-crest": 25,
+      "R-crest": 25,
+      "L-inner": 1,
+      "R-inner": 1,
+      "L-outer": 1,
+      "R-outer": 1
+    }
+  },
+  "original_marker_max_crest_reprojection_px": 0.3723286502182718,
+  "visible_owner_admission": {
+    "num_cropped_components": 2,
+    "face_counts": [
+      509,
+      510
+    ],
+    "crop_face_qualifies": true,
+    "prior_camera_exact": true,
+    "six_prior_masks_pixel_exact": true,
+    "unique_visible_owner_complete": true,
+    "visible_owner_pixels": [
+      {
+        "1": 28652,
+        "2": 28754
+      },
+      {
+        "1": 19766,
+        "2": 27668
+      },
+      {
+        "1": 27303,
+        "2": 19765
+      }
+    ],
+    "N": 25,
+    "paired_support_rows": 5,
+    "per_owner_independent_support_rows": {
+      "L": 5,
+      "R": 5
+    },
+    "visible_owner_interface_rows_per_view": [
+      22,
+      22,
+      22
+    ],
+    "observed_gap_rows_per_view": [
+      1,
+      1,
+      1
+    ],
+    "common_gap_rows_in_two_or_more_views": 1,
+    "gates": {
+      "exact_visible_only_coverage": true,
+      "independent_visible_support": false,
+      "visible_owner_interface": true,
+      "actual_distal_gap_support": false
+    },
+    "passed": false
+  },
+  "visible_support_failure_diagnosis": {
+    "L": {
+      "0": {
+        "eligible_rows": 5,
+        "unknown_context_fail_edges": 20
+      },
+      "1": {
+        "eligible_rows": 23,
+        "unknown_context_fail_edges": 2
+      },
+      "2": {
+        "eligible_rows": 0,
+        "unknown_context_fail_edges": 25
+      }
+    },
+    "R": {
+      "0": {
+        "eligible_rows": 5,
+        "unknown_context_fail_edges": 20
+      },
+      "1": {
+        "eligible_rows": 0,
+        "unknown_context_fail_edges": 25
+      },
+      "2": {
+        "eligible_rows": 23,
+        "unknown_context_fail_edges": 2
+      }
+    }
+  },
+  "outcome": "Both STOP before candidate or held; actual source-only qualification negative, no reconstruction result/representation ranking.",
+  "private_evidence_manifest_sha256": {
+    "source_scout": "a22cf7d1ab333d9a11901732136ef2d6f60631965f2cd75e7ff468cdb34a045d",
+    "original_marker": "3e232d1ec25bcbe6f0e570968ba4a119ce560b26503e48b37a2fe02b4e73fd7c",
+    "visible_owner": "b4aa4d83cf5c3274a15b4bf258ab22381798cba615f05983bb7869de1d4e486a"
+  },
+  "fit_executed": false,
+  "held_render_executed": false
+}

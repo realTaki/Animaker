@@ -1,0 +1,64 @@
+case01 {'A': {'yawMAE': 0.0, 'earRMS': 0.0, 'earHeldIoU': 1.0, 'novel': 0}, 'B': {'yawMAE': 0.0, 'earRMS': 0.0, 'earHeldIoU': 1.0, 'novel': 0}}
+case02 {'A': {'yawMAE': 0.0, 'earRMS': 0.0, 'earHeldIoU': 1.0, 'novel': 0}, 'B': {'yawMAE': 0.0, 'earRMS': 0.0, 'earHeldIoU': 1.0, 'novel': 0}}
+{
+  "aggregate": {
+    "A": {
+      "qualifiedCases": 2,
+      "actualMeanCameraMAEDeg": 0.0,
+      "actualMaxCameraErrorDeg": 0.0,
+      "actualMeanEarRMSMM": 0.0,
+      "actualMaxEarRMSMM": 0.0,
+      "actualMaxEarP95MM": 0.0,
+      "heldMeanWholeRGBForegroundIoU": 1.0,
+      "heldMeanActualVisibleEarIoU": 1.0,
+      "heldMeanCommonVisibleDepthMAEMM": 0.0,
+      "actualNovelStrictPairOccurrences": 0,
+      "actualNovelDegenerateOccurrences": 0,
+      "nonEarAllPExact": true,
+      "gates": {
+        "allCasesQualified": true,
+        "yawMeanAndMax": true,
+        "eachEarRMS": true,
+        "eachEarP95": true,
+        "wholeAndEarHeldIoU": true,
+        "heldCommonDepth": true,
+        "noNovelStrictOrDegenerate": true,
+        "nonEarPExact": true
+      }
+    },
+    "B": {
+      "qualifiedCases": 2,
+      "actualMeanCameraMAEDeg": 0.0,
+      "actualMaxCameraErrorDeg": 0.0,
+      "actualMeanEarRMSMM": 0.0,
+      "actualMaxEarRMSMM": 0.0,
+      "actualMaxEarP95MM": 0.0,
+      "heldMeanWholeRGBForegroundIoU": 1.0,
+      "heldMeanActualVisibleEarIoU": 1.0,
+      "heldMeanCommonVisibleDepthMAEMM": 0.0,
+      "actualNovelStrictPairOccurrences": 0,
+      "actualNovelDegenerateOccurrences": 0,
+      "nonEarAllPExact": true,
+      "gates": {
+        "allCasesQualified": true,
+        "yawMeanAndMax": true,
+        "eachEarRMS": true,
+        "eachEarP95": true,
+        "wholeAndEarHeldIoU": true,
+        "heldCommonDepth": true,
+        "noNovelStrictOrDegenerate": true,
+        "nonEarPExact": true
+      }
+    }
+  },
+  "relative": {
+    "yawGainOrNoninferiority": true,
+    "earGainOrNoninferiority": true,
+    "wholeHeldIoUNoninferior": true,
+    "earHeldIoUNoninferior": true,
+    "heldDepthNoninferior": true,
+    "physicalNoninferior": true,
+    "BAllAbsolute": true
+  },
+  "actualNumericEvaluatorSec": 9.95760290499311
+}

@@ -2036,6 +2036,38 @@
             },
             "evidence": "researches/Q1/e6/experiment.ipynb"
           }
+        },
+        {
+          "id": "e7",
+          "title": {
+            "en": "Stable native RGB camera cue",
+            "zh": "稳定原生RGB相机特征"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Both cue arms recover exact known-source yaw and native ears; no B superiority.",
+            "zh": "两特征组精确恢复已知源偏航和耳，B无优势。"
+          },
+          "link": "researches/Q1/e7/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can stable visible pigment be a useful camera cue when real native ear shape changes?",
+              "zh": "真实原生耳形变化时，稳定可见色素能作相机特征吗？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane two native ear endpoints, same known neutral/basis; A whole RGB silhouette, B optical red mask; same yaw bank and subsequent ear solve.",
+              "zh": "真实CC0 Akane两原生耳端点，同已知中性/函数库；A整体RGB轮廓，B光学红掩膜；同偏航库及耳拟合。"
+            },
+            "criteria": {
+              "en": "Training yaw mean≤1°,max≤2°; ear RMS≤1mm/p95≤2mm; held whole/ear IoU≥.99/.97, depth≤1mm, no novel native pairs, non-ear exact; B conditional noninferiority if A already near exact.",
+              "zh": "训练偏航均≤1°/最大≤2°，耳RMS≤1/p95≤2毫米；留出全/耳IoU≥.99/.97、深度≤1毫米、无新原生对、非耳精确；A近精确时B条件非劣。"
+            },
+            "conclusion": {
+              "en": "Both all six source yaws and both native ear shapes exact, model7/7 and comparison7/7 conditional noninferiority; 10 actual held RGBs equal. Known true gauge/search lattice, no broader superiority.",
+              "zh": "两组六源偏航和两原生耳形精确，模型7/7及比较7/7条件非劣；10实际留出RGB一致。已知标定/搜索格点，非普遍优势。"
+            },
+            "evidence": "researches/Q1/e7/experiment.ipynb"
+          }
         }
       ]
     },
@@ -3665,6 +3697,70 @@
               "zh": "训练Y11.774→1.891px；留出7.224→6.285px（13%<15%），真实体积超56–58%、最差IoU.548。两组4/6、B比较4/6；严格接触零。限制源仅标量。"
             },
             "evidence": "researches/Q3/e29/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e30",
+          "title": {
+            "en": "Visible lobe owner qualification",
+            "zh": "可见双叶归属资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Two actual native qualifications STOP; no generated geometry or held fit.",
+            "zh": "两真实原生资格停止；无生成几何或留出拟合。"
+          },
+          "link": "researches/Q3/e30/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do visible two-lobe crest labels and owner pixels suffice to identify a full bifurcated cross section?",
+              "zh": "可见双叶脊线标签和归属像素是否足够辨识完整分叉截面？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane double-tip 1330T native mass; initial true crest/extents observation, separately frozen visible-owner-only support in three known views.",
+              "zh": "真实CC0 Akane双尖原生1330面；初始脊线/边界观测，另冻结三已知视角仅可见归属支撑。"
+            },
+            "criteria": {
+              "en": "Initial ≥70% paired crests and ≥60% all-four extent rows. Visible-only exact owner coverage, ≥75% independent support each/≥70% common, ≥10/25 interface rows in two views and≥4 common lower gap rows.",
+              "zh": "原成对脊线≥70%、四完整边界行≥60%；后可见归属覆盖精确、独立每叶≥75%/公共≥70%、两视角接口≥10/25行、公共下部间隙≥4行。"
+            },
+            "conclusion": {
+              "en": "25/25 paired crest rows, zero complete extents. Visible owner labels all visible pixels, support5/25 and one common gap row, not enough. Both STOP before fit/held, no representation verdict.",
+              "zh": "脊线25/25、完整边界0行。可见归属覆盖所有可见像素，支撑5/25及公共间隙1行，不足。两次拟合/留出前停止，非表示方法胜负。"
+            },
+            "evidence": "researches/Q3/e30/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e31",
+          "title": {
+            "en": "Iterative grouped mathematical hair controls",
+            "zh": "迭代分组数学头发控制"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "36 vs256 controls, matched12 updates; true RMS improves, physical/context and held gates reject.",
+            "zh": "36对256控制，同12修正；真实RMS改善，环境物理与留出失败。"
+          },
+          "link": "researches/Q3/e31/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a compact semantic section basis improve repeated real observation-driven corrections versus direct vertex revision?",
+              "zh": "紧凑语义截面函数能否比直接顶点修正更好地重复实际观测驱动修正？"
+            },
+            "comparison": {
+              "en": "Two actual private native580T leaves, same256T initial,3 observed views and12 fixed proposals; direct256 vertex numbers vs36 grouped cross-section parameters, same guard.",
+              "zh": "两真实私有原生580面发片，同256初始、3观测视角与12固定建议；直接256顶点数对36分组截面数，同保护。"
+            },
+            "criteria": {
+              "en": "Observed RMS gain≥10%, held IoU noninferior .01 mean/.025 per source, true RMS noninferior .5/1mm, no new context category/no higher contacts, iteration≤2×; absolute held IoU≥.9, RMS≤3% length, no new source contacts, self0.",
+              "zh": "观测RMS降≥10%，留出IoU非劣均.01/每源.025，真实RMS非劣.5/1毫米、无新环境类别且接触不增、耗时≤2×；绝对留出IoU≥.9、RMS≤长度3%、无新源接触、自穿插0。"
+            },
+            "conclusion": {
+              "en": "Final true RMS2.934→2.202 and1.940→1.739mm, B6/7 comparison, B3/5 each source; extra context contacts and held IoU fail. Earlier held peaks not used; restricted scalar only.",
+              "zh": "最终真实RMS2.934→2.202及1.940→1.739毫米，B比较6/7、每源绝对3/5；新增环境接触及留出IoU失败。早期留出峰未用于选择；限制源仅标量。"
+            },
+            "evidence": "researches/Q3/e31/experiment.ipynb"
           }
         }
       ]
@@ -5465,6 +5561,38 @@
               "zh": "7/7，121,065像素；RGB255误差 .354/.340/.289（C绝对改善.065/.051），B8377不合格直接样本、C0。原生4种加载一致，常规外观几乎相同；仅已知归属/深度及固有色，非普适RGB、凹槽、几何或美术。"
             },
             "evidence": "researches/Q10/e7/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e8",
+          "title": {
+            "en": "Controlled native pigment and relief evidence",
+            "zh": "实际受控色素与曲面起伏"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Shading normals recovered, pigment false edges rejected; geometric crease recall fails5/7.",
+            "zh": "着色法线恢复、排除色素假边；几何褶皱召回失败5/7。"
+          },
+          "link": "researches/Q10/e8/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can known-light observations separate real native geometric edges from painted pigment?",
+              "zh": "已知光照能否从绘制色素分离真实原生几何边？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane opaque native hair, same seven known Lambert light images, A luminance-edge vs B unknown-albedo calibrated normal solve; four held views and two withheld lights.",
+              "zh": "真实CC0 Akane不透明原生头发，同7已知Lambert照明图；A亮度边对B未知反照率标定法线求解；4留出视角2留出光。"
+            },
+            "criteria": {
+              "en": "Geometry recall≥.65 and ≥A-.05; pigment FPR≤.25 and≤A-.20; balanced≥.75; class/mass coverage≥.75; shading normal mean≤6°, held RGB MAE≤4/255.",
+              "zh": "几何召回≥.65且≥A-.05；色素误报≤.25且≤A-.20；平衡≥.75；各类/片覆盖≥.75；着色法线均≤6°、留出RGB MAE≤4/255。"
+            },
+            "conclusion": {
+              "en": "Source6/6; pigment FPR .991→.013, authored shading mean .440°, withheld RGB .161/255, but actual face geometry recall .00425 and balanced .496. 5/7 physical classification reject, no mesh fit.",
+              "zh": "源资格6/6；色素误报.991→.013，原生着色均.440°、留出RGB .161/255，但实际面几何召回.00425、平衡.496；物理分类5/7失败，无模型拟合。"
+            },
+            "evidence": "researches/Q10/e8/experiment.ipynb"
           }
         }
       ]
@@ -7509,6 +7637,126 @@
       "caption": {
         "en": "Observed branch-matching improves alignment but held and volume gates fail. Restricted source, scalar only.",
         "zh": "观测分支匹配改善对齐，但留出与体积失败；限制源仅标量。"
+      }
+    },
+    {
+      "id": "q1-native-ear-observations",
+      "qid": "Q1/e7",
+      "title": {
+        "en": "Actual source RGB cue observations",
+        "zh": "实际源RGB特征观测"
+      },
+      "caption": {
+        "en": "Actual stable optical pigment and changed native ear contours, fixed gauge.",
+        "zh": "真实稳定视域色素及变化的原生耳轮廓，固定标定。"
+      }
+    },
+    {
+      "id": "q1-native-ear-camera-shape",
+      "qid": "Q1/e7",
+      "title": {
+        "en": "Actual camera and ear-shape recovery",
+        "zh": "实际相机与耳形恢复"
+      },
+      "caption": {
+        "en": "Both source-calibrated cue arms recover six actual yaws and exact native ear endpoints.",
+        "zh": "两种源标定特征均恢复六实际偏航和精确原生耳端点。"
+      }
+    },
+    {
+      "id": "q1-native-ear-held",
+      "qid": "Q1/e7",
+      "title": {
+        "en": "Actual independent known-camera held views",
+        "zh": "实际独立已知相机留出视角"
+      },
+      "caption": {
+        "en": "All10 actual source/A/B held RGBs exact; fixed true held cameras, not unknown yaw recovery there.",
+        "zh": "10真实源/A/B留出RGB精确；留出相机已知固定，非该处未知偏航推断。"
+      }
+    },
+    {
+      "id": "q10-native-relief-source",
+      "qid": "Q10/e8",
+      "title": {
+        "en": "Actual controlled-light native source",
+        "zh": "实际受控光原生源"
+      },
+      "caption": {
+        "en": "True opaque native source under controlled known Lambert lights; native shader is unlit.",
+        "zh": "真实不透明原生源受控已知Lambert照明；原生着色器不受光。"
+      }
+    },
+    {
+      "id": "q10-native-relief-held",
+      "qid": "Q10/e8",
+      "title": {
+        "en": "Actual held pigment versus face-normal edges",
+        "zh": "实际留出色素与面法线边缘"
+      },
+      "caption": {
+        "en": "Native shading solve accurate, physical abrupt geometric crease recall fails.",
+        "zh": "原生着色法线准确；真实几何突变褶皱召回失败。"
+      }
+    },
+    {
+      "id": "q10-native-relief-scalar",
+      "qid": "Q10/e8",
+      "title": {
+        "en": "Actual pigment rejection and shading metric",
+        "zh": "实际色素排除与着色指标"
+      },
+      "caption": {
+        "en": "Pigment FPR drops, geometric recall nearly zero at locked threshold; 5/7 primary reject.",
+        "zh": "色素误报降低，但固定门槛几何召回近零；主要指标5/7失败。"
+      }
+    },
+    {
+      "id": "q3-native-lobe-source",
+      "qid": "Q3/e30",
+      "title": {
+        "en": "Actual native double-tip source qualification",
+        "zh": "实际原生双尖片资格"
+      },
+      "caption": {
+        "en": "Real CC0 Akane1330T source, no constructed candidate.",
+        "zh": "真实CC0 Akane1330面源，没有构建候选。"
+      }
+    },
+    {
+      "id": "q3-native-lobe-marker",
+      "qid": "Q3/e30",
+      "title": {
+        "en": "Actual observed crest support",
+        "zh": "实际观测脊线支撑"
+      },
+      "caption": {
+        "en": "25 crest rows each; zero full four-extents qualification.",
+        "zh": "每25脊线行；完整四边界合格行零。"
+      }
+    },
+    {
+      "id": "q3-native-lobe-owner",
+      "qid": "Q3/e30",
+      "title": {
+        "en": "Actual visible-only owner support",
+        "zh": "实际只可见归属支撑"
+      },
+      "caption": {
+        "en": "Actual visible owner labels cover pixels; 5/25 independent support and one common gap, both qualifications STOP.",
+        "zh": "实际可见归属标签覆盖像素；独立支撑5/25及1公共间隙，两资格停止。"
+      }
+    },
+    {
+      "id": "q3-native-iterative-controls-scalar",
+      "qid": "Q3/e31",
+      "title": {
+        "en": "Actual iterative grouped control scalar trajectory",
+        "zh": "实际迭代分组控制标量轨迹"
+      },
+      "caption": {
+        "en": "Matched12 fixed rounds, actual held shape peaks earlier, context contacts reject. Restricted source, scalar only.",
+        "zh": "匹配12固定轮，实际留出形状较早达峰，环境接触失败；限制源仅标量。"
       }
     }
   ],
