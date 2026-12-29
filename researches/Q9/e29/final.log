@@ -1,0 +1,87 @@
+{
+  "id": "Q9/e29",
+  "source_qualification_clean_start": "STOP (none at five inspected times; t=.60 inherited hand30; source-relative cleanup separately approved)",
+  "primary_source_relative_strict_gates": {
+    "G1_native_exact": true,
+    "G2_anchor_strain_area": false,
+    "G3_no_new_nonbonded": false,
+    "G4_owned_trim": false,
+    "G5_reduction": false,
+    "G6_motion_design": false,
+    "G7_settle_seams": true,
+    "G8_stock_live": true
+  },
+  "passing": 3,
+  "total": 8,
+  "verdict": "REJECT one fixed B physical and actual source-design/visual quality; native playback and exact original attributes preservation pass; no continuous collision or production claim",
+  "source_sha256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "candidate_sha256": "99ace04ef89e7021cfbdb005dcc96b8b239de257cc111b0802730214da1599c1",
+  "source_native_bytes": 17491472,
+  "candidate_native_bytes": 39314912,
+  "native_clip_tracks": [
+    200,
+    208
+  ],
+  "native_mesh_owners": 215,
+  "stock_three_rev": "179",
+  "stock_actual_readback_samples": 79475,
+  "stock_actual_readback_max_mm": 0.00013922166851757097,
+  "sampled_native_frames": 11,
+  "source_driver_seconds": 17.950964570976794,
+  "solver_seconds": 62.120797239011154,
+  "native_export_seconds": 5.495609516976401,
+  "actual_geometry_evaluation_seconds": 84.68002039892599,
+  "fresh_held_nonbonded_A_B": [
+    1366,
+    10139
+  ],
+  "fresh_held_nonbonded_new_B": 9300,
+  "fresh_held_owned_A_B": [
+    14259,
+    17403
+  ],
+  "fresh_held_owned_new_B": 6277,
+  "fresh_held_exact_named_nonbonded_manifest": "0e3f0eb16aee38d37173c918577839ff86382a4448181c2c692a1c62f9b38111",
+  "hard_mm_max": 0.0,
+  "soft_mm_rms_max": [
+    8.368220475794647,
+    58.962528417892464
+  ],
+  "edge_strain_p95_max": [
+    0.2005011394971875,
+    0.9986832966061969
+  ],
+  "min_shell_actual_area_ratio": 0.008157596942156068,
+  "owned_bary_attachment_offset_change_mm_p95_max": [
+    6.2409835983835205e-06,
+    2.1976493051571733e-05
+  ],
+  "motion_RMS_A_B_m": [
+    0.19050434412791467,
+    0.30612166632087595
+  ],
+  "motion_ratio": 1.6069012374611769,
+  "held_lower_mask_mean_min": [
+    0.5324001586853929,
+    0.0
+  ],
+  "held_qualified_masks": 36,
+  "last_0_30s_velocity_RMS_m_s": 0.043894613490310784,
+  "native_halfway_max_mm": [
+    4.502196269460117,
+    0.017006322494149045
+  ],
+  "diagnosis": {
+    "first_held_source_nonbonded_102_to_47_but_new44": true,
+    "peak_motion_frame41_actual_min_area_ratio": 0.008157596942156068,
+    "peak_self_frame66_open_mantle_pairs": 1379,
+    "peak_frame66_all_nonbonded": 5005,
+    "actual_visual": "At 1.367s B extends almost horizontally with folded pinched hem, unlike smoother source A. Lower hem penetrates boots during settling. At .600s A/B same; after 2.733s silhouette improves but source-relative strict overlaps/folds persist.",
+    "mechanism": "Exact material-owned attachment transport preserved offset, but local midsurface stretch/bend and nearest point constraints were insufficient for thin closed shell and carried thickness/trim. Multiple capped projection attempts, loose soft anchors, fold self crossings and boot contacts. Not evidence that cloth simulation as a family is impossible or that original motion is physically correct."
+  },
+  "figures": {
+    "actual-stock-board.jpg": "319d59b69f5710f4adacbf7af2260162e98ab111b730d61f3365db12bdb4a4dd",
+    "actual-native-geometry-board.jpg": "b2f10397a6b7dd0d6d85862c57c7047dea4c3e060d2b5437795633ff22963fac",
+    "actual-source-cloth-anchor-board.png": "f8dfedc77973bfcf561bfac31cc12bb830398c8396cee9517239346b2f685188"
+  }
+}

@@ -1,0 +1,142 @@
+{
+  "protocolSHA": "7b34a7a88381a8f4e8db738c406e3503dd650b70baaf9c8f4284c76caa6f5219",
+  "sourceNeutralQualificationSHA": "c2dd0daf8c13d3c369289617d4006a3b79d3a99e4f36b35d51d9131c17a00da2",
+  "sourceSHA": [
+    "a1e886307bcaa2753e0e2377eb06c7eeedf47a01a2d4198b25a098695e69c27c",
+    "27893f3d507d2bf41296ec36dff0401b69ce6458df63398bd6f84caa475f82cb"
+  ],
+  "source_native_prequalification": {
+    "A": {
+      "sourceNativeKey": "Fcl_MTH_A",
+      "sourceNativeDeltaSHA": "19a7ef08354f46fb1512857b22ef8c84d603fa0587b49024b62b74d72442983c",
+      "sourceMappedActiveV": 1406,
+      "sourceOtherActiveV": 30,
+      "sourceCoincidentGroupMaxDeviationMM": 0.0
+    },
+    "I": {
+      "sourceNativeKey": "Fcl_MTH_I",
+      "sourceNativeDeltaSHA": "a90b41809c367f4832f2cff6787a23a47fc7980786552fdcb36f069e56154b12",
+      "sourceMappedActiveV": 1307,
+      "sourceOtherActiveV": 30,
+      "sourceCoincidentGroupMaxDeviationMM": 0.0
+    },
+    "O": {
+      "sourceNativeKey": "Fcl_MTH_O",
+      "sourceNativeDeltaSHA": "3ed69ac7720100a8536ec5a3eba8831bca69de62bdc2a78536f72382231c1ddd",
+      "sourceMappedActiveV": 1430,
+      "sourceOtherActiveV": 30,
+      "sourceCoincidentGroupMaxDeviationMM": 0.0
+    }
+  },
+  "neutral_mapping": {
+    "0": {
+      "V": 1053,
+      "T": 1696,
+      "twinGroups": 166,
+      "minTwinMarginMM": 35.97928978394302,
+      "affine": [
+        [
+          1.134879480556051,
+          1.4059973272756877e-06,
+          -6.810711951391082e-07
+        ],
+        [
+          -1.2623236135202479e-05,
+          1.1487841913133583,
+          -0.0007446709710242638
+        ],
+        [
+          1.2732575616113642e-05,
+          -0.005531864920031063,
+          1.1424483282816884
+        ]
+      ],
+      "singular": [
+        1.1500779697848196,
+        1.1411595564721568,
+        1.134879475040603
+      ],
+      "neutralCenteredResidualP95MM": 0.12610242977540567
+    },
+    "3": {
+      "V": 2266,
+      "T": 4232,
+      "twinGroups": 0,
+      "minTwinMarginMM": null,
+      "affine": [
+        [
+          1.1007088832942566,
+          6.861380685795523e-07,
+          -3.475718665976302e-07
+        ],
+        [
+          4.987093528328427e-06,
+          1.1507742591063512,
+          0.0009730432500468511
+        ],
+        [
+          5.602406895575289e-06,
+          -0.033459267890499106,
+          1.1692833454655578
+        ]
+      ],
+      "singular": [
+        1.178851074055083,
+        1.1414620242716482,
+        1.1007088829433604
+      ],
+      "neutralCenteredResidualP95MM": 9.966294257121792
+    }
+  },
+  "paired_rest_group_count": 3102,
+  "paired_group_size_gt1": 204,
+  "shared_skin_oral_group_count": 32,
+  "local_transform_guard": {
+    "eligible": 3102,
+    "fallback": 0,
+    "singular_min": 0.5812911775480865,
+    "singular_max": 1.8808532370911337
+  },
+  "local_map_creation_seconds": 0.4307217610767111,
+  "three_evaluation_prepare_seconds": {
+    "A": 0.0750220010522753,
+    "I": 0.07460587902460247,
+    "O": 0.07522760098800063
+  },
+  "mappedV": 3319,
+  "supportV": 1430,
+  "supportOneRingV": 1506,
+  "neutral_map_private_sha": "8c13573a74ca256123a57edb8683f372c0b952b5c663d954c09ebb650195b309",
+  "arms": {
+    "A": {
+      "BIN_original_prefix_preserved": true,
+      "originalBINBytes": 18151556,
+      "originalRootTargets": 57,
+      "addedTargets": 3,
+      "sha256": "71b084aeae7b7b745d725c8f959ac5e0d4b2a790aff6e4d18c9a7537d30db31f",
+      "exportSec": 0.0438236539484933,
+      "nativeReadbackExact": true,
+      "newTargetNonzeroRows": {
+        "A": 1406,
+        "I": 1307,
+        "O": 1430
+      }
+    },
+    "B": {
+      "BIN_original_prefix_preserved": true,
+      "originalBINBytes": 18151556,
+      "originalRootTargets": 57,
+      "addedTargets": 3,
+      "sha256": "31bdb6d202b4d618349e9a8baa5657e5316a63ebb267a1d8e3281c1a795b50d0",
+      "exportSec": 0.04967574600595981,
+      "nativeReadbackExact": true,
+      "newTargetNonzeroRows": {
+        "A": 1406,
+        "I": 1307,
+        "O": 1430
+      }
+    }
+  },
+  "candidateTotalPreExportSeconds": 1.3621405529556796,
+  "actualSourceOnlyCandidateSec": 1.4667242169380188
+}

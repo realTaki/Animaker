@@ -4097,6 +4097,38 @@
             },
             "evidence": "researches/Q4/e8/experiment.ipynb"
           }
+        },
+        {
+          "id": "e9",
+          "title": {
+            "en": "Compatible avatar native oral transfer",
+            "zh": "兼容角色原生口腔表情移植"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both4/6 and B3/5 relative reject, exact seam but new native contact.",
+            "zh": "两组4/6、B相对3/5失败；接缝精确但新增原生接触。"
+          },
+          "link": "researches/Q4/e9/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does local differential transport improve actual donor oral functions across compatible source avatars without target motion fitting?",
+              "zh": "不拟合目标动作时，局部微分传输能否改善兼容源角色真实口腔函数移植？"
+            },
+            "comparison": {
+              "en": "Real Akari→Kimi creator VRoid shared template, exact directed skin/oral correspondence, same3 actual donor functions; A global affine vs B local two-ring differential; target author truth held until freeze.",
+              "zh": "真实创作者VRoid Akari→Kimi同模板，精确有向皮肤/口腔对应，同3实际捐赠函数；A全局仿射对B局部两环微分；目标作者真值冻结后才读。"
+            },
+            "criteria": {
+              "en": "Exact native attrs/readback; worst endpoint RMS≤1mm,p95≤2mm; held oral IoU≥.95/depth≤1mm, novel strict/degenerate0 and seam≤.01mm; outside target change≤.01mm. B conditional RMS noninferiority≤A+.10mm, no physical rise.",
+              "zh": "原生属性/回读精确；最差端点RMS≤1/p95≤2毫米，留出口腔IoU≥.95/深度≤1毫米，无新增严格/退化且接缝≤.01毫米；目标外域变化≤.01毫米；B条件RMS非劣≤A+.10毫米、物理不增。"
+            },
+            "conclusion": {
+              "en": "Both4/6; B3/5 relative, RMS.0880→.1324mm, IoU.9780→.9886 nine eligible, exact32 seams, new strict occurrences804→853, outside target.1795mm fails. Restricted scalar only; no general/new identity transfer.",
+              "zh": "两组4/6、B相对3/5，RMS .0880→.1324毫米、IoU .9780→.9886九合格、32接缝精确，新增严格804→853、目标外域.1795毫米失败。限制源仅标量，非通用身份移植。"
+            },
+            "evidence": "researches/Q4/e9/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5453,6 +5485,38 @@
           }
         },
         {
+          "id": "e29",
+          "title": {
+            "en": "Native cloth motion cleanup",
+            "zh": "原生布料运动修正"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Clean start STOP; separate actual source-relative B3/8 strict reject.",
+            "zh": "干净起点停止；另实际源相对B严格3/8失败。"
+          },
+          "link": "researches/Q9/e29/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a fixed native midsurface dynamics correction improve actual moving shell/trim contact while preserving design?",
+              "zh": "固定原生中面动力修正能否改善实际动态壳/装饰接触同时保持设计？"
+            },
+            "comparison": {
+              "en": "Actual Willow mantle clip, no clean start across5 initial times. Separate approved matched A original, B CPU612 mid-grid, fixed actual initial .60s, XPBD-style distance/bending and native attached trim,133 native keys.",
+              "zh": "真实Willow披肩动作，5起始时间无干净起点。另批准配对A原动作对B CPU612中面点，固定.60秒起点，XPBD式距离/弯曲及原生附着装饰，133键。"
+            },
+            "criteria": {
+              "en": "Original attrs/key readback and exact hard anchors; soft RMS≤5mm/max≤10, strain p95≤5%/max≤20%, area≥.25; no novel native pairs, trim attachment p95≤3mm/max10 and no increase, contact≥20% reduction; amplitude .65–1.60, mask≥.90/.80, settle≤.08m/s.",
+              "zh": "原属性/键回读、硬锚精确；软锚RMS≤5/最大10毫米、应变p95≤5%/最大20%、面积≥.25；无新原生对、装饰附着p95≤3/最大10毫米且接触不增、接触降≥20%；幅度.65–1.60、掩膜≥.90/.80、静止≤.08米/秒。"
+            },
+            "conclusion": {
+              "en": "Initial STOP remains. Separate B3/8 reject: selected self/nonbonded1366→10139, owned14259→17403, true strain/shape fail, material attachment and stock native readback precise. Actual authored baseline not physical truth.",
+              "zh": "原停止保留；另B3/8失败：所测自/非绑定1366→10139，附着14259→17403；真实应变/形状失败，材质附着及标准回读精确。作者动作非物理真值。"
+            },
+            "evidence": "researches/Q9/e29/experiment.ipynb"
+          }
+        },
+        {
           "id": "e30",
           "title": {
             "en": "Native hand observation resolution",
@@ -5482,6 +5546,70 @@
               "zh": "各6/6、B仅相对6/6；三真实原生目标P精确。采样零残差强度4→2/1/1，非连续可识别/新准确性/鲁棒性。原重叠保留。"
             },
             "evidence": "researches/Q9/e30/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e31",
+          "title": {
+            "en": "Native thick boot toe portal qualification",
+            "zh": "原生厚靴鞋头接口资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "0/150 authored loop candidates qualify, STOP no geometry comparison.",
+            "zh": "0/150作者环合格，停止且无几何对比。"
+          },
+          "link": "researches/Q9/e31/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a real thick boot supply a simple native toe interface for a matched cap-function comparison?",
+              "zh": "真实厚靴能否提供简单原生鞋头界面以比较帽面函数？"
+            },
+            "comparison": {
+              "en": "Actual Willow native original578T centroid district; one approved source-only search150 native-authored loops, no fit or held.",
+              "zh": "真实Willow原生578面区域；一次批准源资格150作者环搜索，无拟合/留出。"
+            },
+            "criteria": {
+              "en": "Exact native boundary P/J/W, simple monotonic XY no crossings; entire toe-local Z45–90mm,Y≤130mm; separating300–1000T actual disk, ≥95% local.",
+              "zh": "原生边界P/J/W精确、XY简单单调零穿插；全部鞋头Z45–90毫米、Y≤130毫米；分离300–1000面真实盘，≥95%局部。"
+            },
+            "conclusion": {
+              "en": "Original 40 reversed steps/4 crossings, mixes270 outer,268 inner,40 rim. All150 actual loops valid edge paths,60 simple XY, zero local/separating/qualified. Source STOP only; no cap-family verdict.",
+              "zh": "原40反步/4穿插，混270外/268内/40边；150真实环边路径有效，60简单XY，零局部/分离/合格。仅源资格停止，无帽面函数结论。"
+            },
+            "evidence": "researches/Q9/e31/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e32",
+          "title": {
+            "en": "Native concealed cuff return qualification",
+            "zh": "原生遮挡袖口回折资格"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "5/7 source gates STOP, no A/B or hidden floor inference.",
+            "zh": "源资格5/7停止，无A/B或隐藏底部推断。"
+          },
+          "link": "researches/Q9/e32/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can actual visible rim/wall/transition/floor observations support a matched inner cuff return fit?",
+              "zh": "实际可见边/壁/过渡/底观测能否支撑匹配内袖口回折拟合？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane160T inner native disk and exact32 rim, nine calibrated views with real hand context. Proposed A tapered vs B rounded return unexecuted.",
+              "zh": "真实CC0 Akane160面内原生盘与精确32边界、九标定视角含真实手。计划A锥形对B圆滑回折未执行。"
+            },
+            "criteria": {
+              "en": "Strict qualified multiview markers with own owner and reprojection≤1.5px; rim/wall each≥8 in≥3 quadrants, transition≥4 in≥2, floor≥3, exact rim/native chart before fit.",
+              "zh": "严格同归属多视角标记重投影≤1.5px；边/壁各≥8且≥3象限，过渡≥4且≥2，底≥3，拟合前原生图/边精确。"
+            },
+            "conclusion": {
+              "en": "Actual rim32/32,wall30/32,transition3/24 one sector,floor0/9;5/7 source qualification STOP. No observed deep cavity, no A/B, no pose or held comparison.",
+              "zh": "实际边32/32、壁30/32、过渡3/24仅一象限、底0/9；资格5/7停止。无深腔观测、无A/B、无姿态/留出比较。"
+            },
+            "evidence": "researches/Q9/e32/experiment.ipynb"
           }
         }
       ]
@@ -8333,6 +8461,102 @@
       "caption": {
         "en": "Five of28 qualified bins (<10), STOP before fit.",
         "zh": "28中5个合格（<10），拟合前停止。"
+      }
+    },
+    {
+      "id": "q9-native-cloth-anchors",
+      "qid": "Q9/e29",
+      "title": {
+        "en": "Actual native mantle anchor qualification",
+        "zh": "实际原生披肩锚点资格"
+      },
+      "caption": {
+        "en": "Actual source shell/trim and material anchors; clean-start fails.",
+        "zh": "实际源壳/装饰及材质锚点；干净起点失败。"
+      }
+    },
+    {
+      "id": "q9-native-cloth-physics",
+      "qid": "Q9/e29",
+      "title": {
+        "en": "Actual source-relative cloth geometry",
+        "zh": "实际源相对布料几何"
+      },
+      "caption": {
+        "en": "Same native role, true new self/context contact and structural failure.",
+        "zh": "同原生角色，实际新增自/环境接触及结构失败。"
+      }
+    },
+    {
+      "id": "q9-native-cloth-stock",
+      "qid": "Q9/e29",
+      "title": {
+        "en": "Actual ordinary native cloth playback",
+        "zh": "实际普通原生布料播放"
+      },
+      "caption": {
+        "en": "Actual frozen cache, correct native readback but severe local fold/flare.",
+        "zh": "实际冻结缓存，原生回读准确但局部褶皱/外翻严重。"
+      }
+    },
+    {
+      "id": "q9-native-boot-shell-qualification",
+      "qid": "Q9/e31",
+      "title": {
+        "en": "Actual native thick boot topology",
+        "zh": "实际原生厚靴拓扑"
+      },
+      "caption": {
+        "en": "Original mixed shell and failed authored loop qualification; no model fit.",
+        "zh": "原混合壳及作者环资格失败；未拟合模型。"
+      }
+    },
+    {
+      "id": "q9-native-cuff-scout",
+      "qid": "Q9/e32",
+      "title": {
+        "en": "Actual native recessed cuff scout",
+        "zh": "实际原生凹陷袖口观察"
+      },
+      "caption": {
+        "en": "Source context/isolate only, not hidden fitting input.",
+        "zh": "仅源环境/隔离观察，非隐藏拟合输入。"
+      }
+    },
+    {
+      "id": "q9-native-cuff-visible-markers",
+      "qid": "Q9/e32",
+      "title": {
+        "en": "Actual strict visible cavity markers",
+        "zh": "实际严格可见凹腔标记"
+      },
+      "caption": {
+        "en": "True visible rim/wall but hidden deep floor absent.",
+        "zh": "真实可见边界/壁，隐藏深底缺失。"
+      }
+    },
+    {
+      "id": "q9-native-cuff-qualification",
+      "qid": "Q9/e32",
+      "title": {
+        "en": "Actual cuff observation coverage",
+        "zh": "实际袖口观测覆盖"
+      },
+      "caption": {
+        "en": "32/32 rim,30/32 wall,3/24 transition,0/9 floor; STOP.",
+        "zh": "边32/32、壁30/32、过渡3/24、底0/9；停止。"
+      }
+    },
+    {
+      "id": "q4-native-cross-avatar-oral-scalar",
+      "qid": "Q4/e9",
+      "title": {
+        "en": "Actual cross-avatar oral scalar metrics",
+        "zh": "实际跨角色口腔标量指标"
+      },
+      "caption": {
+        "en": "Same source lineage, both4/6, new strict contact occurrences; restricted source scalar only.",
+        "zh": "同源拓扑谱系，两组4/6且新增严格接触；限制源仅标量。"
       }
     }
   ],
