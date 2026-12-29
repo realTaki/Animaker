@@ -1,0 +1,15 @@
+# Q3/e54 — Exact prospective matched actual minor chord proxy
+Source qualification7beffee62bde008eaa6aeb89c27eba04684afbf712fe72bb679670807a05217d / actual result1163c07ffa7d1774f926a53cb5234eff9aa8da254248bc81a0ad4f32c9e0c650: fixed genuine original Miry-romance20/24 and Akari39/42 eligible, same 6 observed width ranks each source, exactly 12 actual native charts. 72 actual original six minor/major ratio observations, 490 actual true remaining minor chord values (212+278); same explicit known actual dense major-pair widths from observed-fixed physical rail pair and original ordinal row gauge. Source exact geometry/UV categorical lineage known to separate custodian, not predictor; no held complementary chord values calculated before both candidate outputs seal. No active morph/source W. Source data actual VRoid related template families, not broad geometry source or image inference.
+
+A six editable ratio control values PCHIP on same actual ordinal observed rows; B one robust constant median of six ratios, both multiply same known dense major width. B is intentionally approximate at the six measured anchors, quantify rather than silently replacing actual observation. Both positive finite, no fit to withheld minor lengths or retuning. Compare original actual withheld minor chord mm (RMS/MAE/P95/worst), ratio error descriptive, source-wise gates and measured anchor residual, control count and actual CPU. Source true complementary opposite chord is a width/depth proxy defined by original distinct physical rails; not material thickness, unknown image, full volume/surface/contact/animation or art. True hidden ratio >1 means observed native major identity did not extend correctly; report and gate even if absolute error small. Actual width/depth geometry and source model never modified.
+
+Strict eight gates:
+1) exact original matched source and known major widths/observed original minor lengths readback <=1e-8mm, fixed12 charts/72 observed/490 true hidden values, finite positive predictions.
+2) A actual anchor max<=1e-6mm, A72 vs B12 ratio control values (83.33% fewer), B constant actual predicted ratio range<=1e-12.
+3) No actual held identity swap: true complementary minor length may not exceed known original major width by >1e-6mm.
+4) B native owner macro true held RMS <=min(A+.05mm,.15mm).
+5) Each actual source B owner macro true held RMS <=min(A+.05mm,.20mm).
+6) B pooled true held minor P95 <=min(A+.10mm,.25mm).
+7) B worst actual withheld minor absolute error <=.50mm.
+8) B six measured anchor owner macro RMS<=.10mm and worst<=.35mm.
+These practical absolute noninferiority margins intentionally do not force a relative % gate where source actual errors near zero. Report both relative and absolute real results even if strict fails; no adjustment. Both consume the same six observed ratios and known dense major oracle; B has fewer parameter values but still same input acquisition. No native raw source/derived geometry/coordinates/public source image; scalar/code only.

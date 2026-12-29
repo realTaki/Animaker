@@ -1,0 +1,794 @@
+{
+  "scope": "Separate Miry-only observed donor-qualified source chart W and original actual diagnostic pose/opaque source geometry comparison; no captured motion, source file update, stock style or physics guarantee",
+  "prediction_freeze_sha256": "76a9156665d3c08c81f16a6a33992467e75eff7be5d4d1f62fc52f25b75f8a74",
+  "actual_source_sha256": "efdfc7e11e26dbfb5ca21c6d2ffef9037a120b0f463b21b3f9cd7b7411579b23",
+  "actual_chart_rows": [
+    {
+      "actual_rows": 37,
+      "actual_T": 292,
+      "held_points": 124,
+      "actual_held_source_W_raw_reads": 186,
+      "actual_held_duplicate_W_L1_max": 0.0,
+      "actual_true_full_section_mean_longitudinal_variation_L1": 3.973871842011307,
+      "actual_true_held_section_mean_longitudinal_variation_L1": 3.973871842011307,
+      "actual_source_held_positive_joint_count": 3,
+      "actual_observed_donor_joint_count": 3,
+      "arms": {
+        "A": {
+          "held_W_L1": {
+            "mean": 0.21044284016119963,
+            "RMS": 0.33982773994465615,
+            "p95": 0.8026174320084913,
+            "max": 0.9208501060829436,
+            "count": 124
+          }
+        },
+        "B": {
+          "held_W_L1": {
+            "mean": 0.20944889472707434,
+            "RMS": 0.3380741826087944,
+            "p95": 0.7749218229368106,
+            "max": 0.917586846440755,
+            "count": 124
+          }
+        }
+      },
+      "poses": [
+        {
+          "pose": "Xplus12",
+          "actual_native_source_duplicate_pose_max_mm": 0.0,
+          "actual_true_source_LBS_max_readback_delta_mm": 0.0,
+          "actual_source_held_motion_mm": {
+            "mean": 0.5702235635343363,
+            "RMS": 1.4698451028628932,
+            "p95": 4.622917040869751,
+            "max": 5.196577389979166,
+            "count": 124
+          },
+          "arms": {
+            "A": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.2590978582750684,
+                "RMS": 0.4498097150912925,
+                "p95": 0.9727321596106434,
+                "max": 1.0733243247039168,
+                "count": 124
+              },
+              "raw_strict_incident_pairs": 239,
+              "novel_vs_actual_source_raw_pair_ids": 0,
+              "lost_vs_actual_source_raw_pair_ids": 0
+            },
+            "B": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.2587843697349919,
+                "RMS": 0.4503070291863564,
+                "p95": 1.0309587478879227,
+                "max": 1.2135144568388807,
+                "count": 124
+              },
+              "raw_strict_incident_pairs": 239,
+              "novel_vs_actual_source_raw_pair_ids": 0,
+              "lost_vs_actual_source_raw_pair_ids": 0
+            }
+          },
+          "views": [
+            {
+              "camera_yaw_pitch": [
+                15,
+                5
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                135,
+                -10
+              ],
+              "actual_native_source_visible_pixels": 4528,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 4532,
+                  "union": 4606,
+                  "intersection": 4454,
+                  "IoU": 0.9669995657837603
+                },
+                "B": {
+                  "actual_visible_pixels": 4512,
+                  "union": 4600,
+                  "intersection": 4440,
+                  "IoU": 0.9652173913043478
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                255,
+                10
+              ],
+              "actual_native_source_visible_pixels": 1646,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 1626,
+                  "union": 1652,
+                  "intersection": 1620,
+                  "IoU": 0.9806295399515739
+                },
+                "B": {
+                  "actual_visible_pixels": 1624,
+                  "union": 1652,
+                  "intersection": 1618,
+                  "IoU": 0.9794188861985472
+                }
+              }
+            }
+          ],
+          "actual_source_raw_strict_incident_pairs": 239
+        },
+        {
+          "pose": "Zminus12",
+          "actual_native_source_duplicate_pose_max_mm": 0.0,
+          "actual_true_source_LBS_max_readback_delta_mm": 0.0,
+          "actual_source_held_motion_mm": {
+            "mean": 0.7324632898694333,
+            "RMS": 1.7666515635307893,
+            "p95": 5.2086088700914415,
+            "max": 5.472418857933672,
+            "count": 124
+          },
+          "arms": {
+            "A": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.2507746701141375,
+                "RMS": 0.44501765659110554,
+                "p95": 1.0538830478311776,
+                "max": 1.4208381129120748,
+                "count": 124
+              },
+              "raw_strict_incident_pairs": 239,
+              "novel_vs_actual_source_raw_pair_ids": 0,
+              "lost_vs_actual_source_raw_pair_ids": 0
+            },
+            "B": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.24787002687721468,
+                "RMS": 0.4384510559216722,
+                "p95": 1.0193799343230157,
+                "max": 1.4163154508700282,
+                "count": 124
+              },
+              "raw_strict_incident_pairs": 239,
+              "novel_vs_actual_source_raw_pair_ids": 0,
+              "lost_vs_actual_source_raw_pair_ids": 0
+            }
+          },
+          "views": [
+            {
+              "camera_yaw_pitch": [
+                15,
+                5
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                135,
+                -10
+              ],
+              "actual_native_source_visible_pixels": 4591,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 4592,
+                  "union": 4643,
+                  "intersection": 4540,
+                  "IoU": 0.9778160671979323
+                },
+                "B": {
+                  "actual_visible_pixels": 4583,
+                  "union": 4641,
+                  "intersection": 4533,
+                  "IoU": 0.9767291531997414
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                255,
+                10
+              ],
+              "actual_native_source_visible_pixels": 1663,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 1653,
+                  "union": 1663,
+                  "intersection": 1653,
+                  "IoU": 0.9939867708959711
+                },
+                "B": {
+                  "actual_visible_pixels": 1654,
+                  "union": 1663,
+                  "intersection": 1654,
+                  "IoU": 0.994588093806374
+                }
+              }
+            }
+          ],
+          "actual_source_raw_strict_incident_pairs": 239
+        }
+      ],
+      "actual_held_mean_unobserved_joint_mass": 0.0,
+      "chart_label": "Chart 1"
+    },
+    {
+      "actual_rows": 82,
+      "actual_T": 652,
+      "held_points": 304,
+      "actual_held_source_W_raw_reads": 456,
+      "actual_held_duplicate_W_L1_max": 0.0,
+      "actual_true_full_section_mean_longitudinal_variation_L1": 5.986781075294289,
+      "actual_true_held_section_mean_longitudinal_variation_L1": 5.986781075294289,
+      "actual_source_held_positive_joint_count": 4,
+      "actual_observed_donor_joint_count": 4,
+      "arms": {
+        "A": {
+          "held_W_L1": {
+            "mean": 0.20812965334724515,
+            "RMS": 0.30403262831344546,
+            "p95": 0.6877853101491975,
+            "max": 0.8284628724177484,
+            "count": 304
+          }
+        },
+        "B": {
+          "held_W_L1": {
+            "mean": 0.20235067416168082,
+            "RMS": 0.2997280852721557,
+            "p95": 0.6829806678218788,
+            "max": 0.9380749822107161,
+            "count": 304
+          }
+        }
+      },
+      "poses": [
+        {
+          "pose": "Xplus12",
+          "actual_native_source_duplicate_pose_max_mm": 0.0,
+          "actual_true_source_LBS_max_readback_delta_mm": 0.0,
+          "actual_source_held_motion_mm": {
+            "mean": 10.93010862017286,
+            "RMS": 17.006034599504137,
+            "p95": 36.21551331830107,
+            "max": 38.270007110590406,
+            "count": 304
+          },
+          "arms": {
+            "A": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.24787827233891263,
+                "RMS": 0.4943620609993343,
+                "p95": 1.3095518127733408,
+                "max": 1.5780408347810575,
+                "count": 304
+              },
+              "raw_strict_incident_pairs": 2154,
+              "novel_vs_actual_source_raw_pair_ids": 103,
+              "lost_vs_actual_source_raw_pair_ids": 91
+            },
+            "B": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.2449591683340448,
+                "RMS": 0.4909941913031023,
+                "p95": 1.270979992540611,
+                "max": 1.600376447244352,
+                "count": 304
+              },
+              "raw_strict_incident_pairs": 2150,
+              "novel_vs_actual_source_raw_pair_ids": 98,
+              "lost_vs_actual_source_raw_pair_ids": 90
+            }
+          },
+          "views": [
+            {
+              "camera_yaw_pitch": [
+                15,
+                5
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                135,
+                -10
+              ],
+              "actual_native_source_visible_pixels": 823,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 823,
+                  "union": 823,
+                  "intersection": 823,
+                  "IoU": 1.0
+                },
+                "B": {
+                  "actual_visible_pixels": 823,
+                  "union": 823,
+                  "intersection": 823,
+                  "IoU": 1.0
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                255,
+                10
+              ],
+              "actual_native_source_visible_pixels": 5614,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 5587,
+                  "union": 5637,
+                  "intersection": 5564,
+                  "IoU": 0.987049849210573
+                },
+                "B": {
+                  "actual_visible_pixels": 5582,
+                  "union": 5637,
+                  "intersection": 5559,
+                  "IoU": 0.9861628525811602
+                }
+              }
+            }
+          ],
+          "actual_source_raw_strict_incident_pairs": 2142
+        },
+        {
+          "pose": "Zminus12",
+          "actual_native_source_duplicate_pose_max_mm": 0.0,
+          "actual_true_source_LBS_max_readback_delta_mm": 0.0,
+          "actual_source_held_motion_mm": {
+            "mean": 10.486780761479338,
+            "RMS": 16.259182268245695,
+            "p95": 34.1530599098598,
+            "max": 35.9862541683764,
+            "count": 304
+          },
+          "arms": {
+            "A": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.24133578143368642,
+                "RMS": 0.4879260163755456,
+                "p95": 1.2946252880142275,
+                "max": 1.5405350599755574,
+                "count": 304
+              },
+              "raw_strict_incident_pairs": 2107,
+              "novel_vs_actual_source_raw_pair_ids": 183,
+              "lost_vs_actual_source_raw_pair_ids": 170
+            },
+            "B": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.2394994320360186,
+                "RMS": 0.4855003788421563,
+                "p95": 1.2751629278127568,
+                "max": 1.6059036732290528,
+                "count": 304
+              },
+              "raw_strict_incident_pairs": 2107,
+              "novel_vs_actual_source_raw_pair_ids": 182,
+              "lost_vs_actual_source_raw_pair_ids": 169
+            }
+          },
+          "views": [
+            {
+              "camera_yaw_pitch": [
+                15,
+                5
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                135,
+                -10
+              ],
+              "actual_native_source_visible_pixels": 1064,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 1064,
+                  "union": 1064,
+                  "intersection": 1064,
+                  "IoU": 1.0
+                },
+                "B": {
+                  "actual_visible_pixels": 1064,
+                  "union": 1064,
+                  "intersection": 1064,
+                  "IoU": 1.0
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                255,
+                10
+              ],
+              "actual_native_source_visible_pixels": 5629,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 5573,
+                  "union": 5630,
+                  "intersection": 5572,
+                  "IoU": 0.9896980461811723
+                },
+                "B": {
+                  "actual_visible_pixels": 5568,
+                  "union": 5629,
+                  "intersection": 5568,
+                  "IoU": 0.9891632616805827
+                }
+              }
+            }
+          ],
+          "actual_source_raw_strict_incident_pairs": 2094
+        }
+      ],
+      "actual_held_mean_unobserved_joint_mass": 0.0,
+      "chart_label": "Chart 2"
+    },
+    {
+      "actual_rows": 36,
+      "actual_T": 284,
+      "held_points": 120,
+      "actual_held_source_W_raw_reads": 180,
+      "actual_held_duplicate_W_L1_max": 0.0,
+      "actual_true_full_section_mean_longitudinal_variation_L1": 7.882712231698224,
+      "actual_true_held_section_mean_longitudinal_variation_L1": 7.882712231698224,
+      "actual_source_held_positive_joint_count": 5,
+      "actual_observed_donor_joint_count": 5,
+      "arms": {
+        "A": {
+          "held_W_L1": {
+            "mean": 0.47267809560441554,
+            "RMS": 0.6658138705679346,
+            "p95": 1.3958933921841938,
+            "max": 1.5130235374748757,
+            "count": 120
+          }
+        },
+        "B": {
+          "held_W_L1": {
+            "mean": 0.4730418600116657,
+            "RMS": 0.674125565868257,
+            "p95": 1.3300916801239833,
+            "max": 1.8270224670556743,
+            "count": 120
+          }
+        }
+      },
+      "poses": [
+        {
+          "pose": "Xplus12",
+          "actual_native_source_duplicate_pose_max_mm": 0.0,
+          "actual_true_source_LBS_max_readback_delta_mm": 0.0,
+          "actual_source_held_motion_mm": {
+            "mean": 1.5129745081963886,
+            "RMS": 3.6180825610748917,
+            "p95": 10.056950835352087,
+            "max": 12.051046454474687,
+            "count": 120
+          },
+          "arms": {
+            "A": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.7138931956048911,
+                "RMS": 1.3152811697006432,
+                "p95": 3.239739814023932,
+                "max": 3.7130235953605126,
+                "count": 120
+              },
+              "raw_strict_incident_pairs": 1290,
+              "novel_vs_actual_source_raw_pair_ids": 42,
+              "lost_vs_actual_source_raw_pair_ids": 16
+            },
+            "B": {
+              "held_actual_native_position_error_mm": {
+                "mean": 0.717932329346559,
+                "RMS": 1.3583636255779479,
+                "p95": 3.373151837700631,
+                "max": 4.277207610973155,
+                "count": 120
+              },
+              "raw_strict_incident_pairs": 1272,
+              "novel_vs_actual_source_raw_pair_ids": 29,
+              "lost_vs_actual_source_raw_pair_ids": 21
+            }
+          },
+          "views": [
+            {
+              "camera_yaw_pitch": [
+                15,
+                5
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                135,
+                -10
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                255,
+                10
+              ],
+              "actual_native_source_visible_pixels": 253,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 227,
+                  "union": 259,
+                  "intersection": 221,
+                  "IoU": 0.8532818532818532
+                },
+                "B": {
+                  "actual_visible_pixels": 228,
+                  "union": 264,
+                  "intersection": 217,
+                  "IoU": 0.821969696969697
+                }
+              }
+            }
+          ],
+          "actual_source_raw_strict_incident_pairs": 1264
+        },
+        {
+          "pose": "Zminus12",
+          "actual_native_source_duplicate_pose_max_mm": 0.0,
+          "actual_true_source_LBS_max_readback_delta_mm": 0.0,
+          "actual_source_held_motion_mm": {
+            "mean": 2.9782210654836754,
+            "RMS": 6.73597383655275,
+            "p95": 17.7674234298079,
+            "max": 20.33153484772869,
+            "count": 120
+          },
+          "arms": {
+            "A": {
+              "held_actual_native_position_error_mm": {
+                "mean": 1.2921016566726462,
+                "RMS": 2.319342389874437,
+                "p95": 5.568748078823041,
+                "max": 6.951340988754911,
+                "count": 120
+              },
+              "raw_strict_incident_pairs": 1262,
+              "novel_vs_actual_source_raw_pair_ids": 37,
+              "lost_vs_actual_source_raw_pair_ids": 35
+            },
+            "B": {
+              "held_actual_native_position_error_mm": {
+                "mean": 1.2890267043270145,
+                "RMS": 2.3964951243741544,
+                "p95": 5.57033542544607,
+                "max": 8.66654240306269,
+                "count": 120
+              },
+              "raw_strict_incident_pairs": 1270,
+              "novel_vs_actual_source_raw_pair_ids": 41,
+              "lost_vs_actual_source_raw_pair_ids": 31
+            }
+          },
+          "views": [
+            {
+              "camera_yaw_pitch": [
+                15,
+                5
+              ],
+              "actual_native_source_visible_pixels": 69,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 71,
+                  "union": 80,
+                  "intersection": 60,
+                  "IoU": 0.75
+                },
+                "B": {
+                  "actual_visible_pixels": 50,
+                  "union": 72,
+                  "intersection": 47,
+                  "IoU": 0.6527777777777778
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                135,
+                -10
+              ],
+              "actual_native_source_visible_pixels": 0,
+              "qualified": false,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                },
+                "B": {
+                  "actual_visible_pixels": 0,
+                  "union": 0,
+                  "intersection": 0,
+                  "IoU": null
+                }
+              }
+            },
+            {
+              "camera_yaw_pitch": [
+                255,
+                10
+              ],
+              "actual_native_source_visible_pixels": 330,
+              "qualified": true,
+              "arms": {
+                "A": {
+                  "actual_visible_pixels": 321,
+                  "union": 339,
+                  "intersection": 312,
+                  "IoU": 0.9203539823008849
+                },
+                "B": {
+                  "actual_visible_pixels": 310,
+                  "union": 337,
+                  "intersection": 303,
+                  "IoU": 0.8991097922848664
+                }
+              }
+            }
+          ],
+          "actual_source_raw_strict_incident_pairs": 1260
+        }
+      ],
+      "actual_held_mean_unobserved_joint_mass": 0.0,
+      "chart_label": "Chart 3"
+    }
+  ],
+  "equal_owner_macro": {
+    "A": {
+      "held_W_L1_equal_owner_mean": 0.2970835297042868,
+      "actual_held_P_RMS_equal_pose_owner_mm": 0.9186231681053929,
+      "opaque_visible_IoU_mean": 0.9472559704367018,
+      "qualified_visibility_views": 11,
+      "novel_strict_raw_pair_occurrences": 365,
+      "actual_strict_pair_occurrences": 7291,
+      "actual_prediction_total_CPU_seconds": 0.01058524000000001
+    },
+    "B": {
+      "held_W_L1_equal_owner_mean": 0.29494714296680696,
+      "actual_held_P_RMS_equal_pose_owner_mm": 0.9366852342008981,
+      "opaque_visible_IoU_mean": 0.9331942641639177,
+      "qualified_visibility_views": 11,
+      "novel_strict_raw_pair_occurrences": 350,
+      "actual_strict_pair_occurrences": 7277,
+      "actual_prediction_total_CPU_seconds": 0.015402760000000015
+    }
+  },
+  "true_actual_held_motion_macro_RMS_mm": 7.809294988628526,
+  "true_actual_source_longitudinal_variation_macro_L1": 5.947788383001273,
+  "actual_source_strict_incident_pair_occurrences": 7238,
+  "candidate_scoring_and_IBMs_relation": "Actual native original source rig and unchanged geometry; native donor and other scene positions unchanged in actual evaluation; local W estimates only",
+  "evaluation_CPU_seconds": 26.282326519999998,
+  "private_point_arrays_sha256": "37d3fec26f776af94de48d70165f5772a7809bd22c887693878fef81f0d29c2a",
+  "private_exact_contact_ids_sha256": "a34a341ab1716730ea1ee8ea9b21e650b1922188462b00aa889176409302dc87",
+  "private_visible_masks_sha256": "3fd5755e61102700987abc87ce215893be9483b1fd34d91a2d595921b40b63db",
+  "gates_prelocked": [
+    true,
+    true,
+    false,
+    false,
+    true,
+    false,
+    false
+  ],
+  "strict_pass": false,
+  "exact_private_result_sha256": "6f259898777b9209639114903e1e726c9d471568726570cb58d67070829f1543",
+  "public_scope": "Scalar-only original held metrics, source geometry/label/sample hashes; generated source owner ordinals omitted. Original actual arrays privately retained."
+}

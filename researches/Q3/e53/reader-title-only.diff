@@ -1,0 +1,13 @@
+--- make_reader-original.py	2026-12-29 10:07:56.630778660 +0000
++++ make_reader.py	2026-12-29 10:07:56.655679436 +0000
+@@ -16,8 +16,8 @@
+ colors=['#b78059','#238574'];x=np.arange(2);arms=('A','B')
+ for j,a in enumerate(arms):
+  v=ag[a];b=axs[0].bar(x+(j-.5)*.33,[v['macro_native_RMS_mm'],v['macro_all_frame_RMS_mm']],.31,color=colors[j],label=('PCHIP','Vector spline')[j]);axs[0].bar_label(b,fmt='%.2f',padding=2)
+-axs[0].set_xticks(x,['Native','All frames']);axs[0].set_ylim(0,4.5);axs[0].set_ylabel('Actual held RMS (mm)');axs[0].set_title('True held guide accuracy\n8.32% gain < locked 10%');axs[0].legend(frameon=False,fontsize=8)
+-b=axs[1].bar(x,[ag[a]['macro_frame_reexpression_RMS_mm']for a in arms],.55,color=colors);axs[1].bar_label(b,labels=['1.711','~0'],padding=3);axs[1].set_ylim(0,2);axs[1].set_xticks(x,['PCHIP','Vector']);axs[1].set_ylabel('Self mismatch RMS (mm)');axs[1].set_title('Same geometry, rotated axes\n(not true accuracy)')
++axs[0].set_xticks(x,['Native','All frames']);axs[0].set_ylim(0,4.5);axs[0].set_ylabel('Actual held RMS (mm)');axs[0].set_title('True held guide accuracy' + chr(10) + '8.32% gain < locked 10%');axs[0].legend(frameon=False,fontsize=8)
++b=axs[1].bar(x,[ag[a]['macro_frame_reexpression_RMS_mm']for a in arms],.55,color=colors);axs[1].bar_label(b,labels=['1.711','~0'],padding=3);axs[1].set_ylim(0,2);axs[1].set_xticks(x,['PCHIP','Vector']);axs[1].set_ylabel('Self mismatch RMS (mm)');axs[1].set_title('Same geometry, rotated axes' + chr(10) + '(not true accuracy)')
+ b=axs[2].bar(x,[ag[a]['macro_sampled_arc_error_pct']for a in arms],.55,color=colors);axs[2].bar_label(b,fmt='%.3f%%',padding=3);axs[2].set_ylim(0,2.3);axs[2].set_xticks(x,['PCHIP','Vector']);axs[2].set_ylabel('Absolute sampled arc error (%)');axs[2].set_title('Actual arc tradeoff')
+ for ax in axs:ax.spines[['top','right']].set_visible(False);ax.grid(axis='y',alpha=.17)
+ fig.suptitle('Q3/e53 | Rotation invariance ≠ held accuracy',fontsize=14,fontweight='bold')
