@@ -1,0 +1,174 @@
+{
+  "cv2": "4.11.0",
+  "elapsedSeconds": 0.8614757698960602,
+  "externalBridgeSHA": "a395bc63ed32189453a5fd61dfcd572fdc738da97a63d8bf91dd0c60592fec3c",
+  "implementationSHA": "a5baf693e7647a944427b0b3dd3e36c27514ef6a3ec0c22de4636a00881f83a3",
+  "pairReplay": [
+    {
+      "backwardFloat16Exact": true,
+      "backwardMaxAbsDeltaPx": 0.0,
+      "forwardFloat16Exact": true,
+      "forwardMaxAbsDeltaPx": 0.0,
+      "start": 48,
+      "wallSeconds": 0.2662484759930521
+    },
+    {
+      "backwardFloat16Exact": true,
+      "backwardMaxAbsDeltaPx": 0.0,
+      "forwardFloat16Exact": true,
+      "forwardMaxAbsDeltaPx": 0.0,
+      "start": 96,
+      "wallSeconds": 0.26300226897001266
+    }
+  ],
+  "rayTrackReplay": [
+    {
+      "actualAngle": {
+        "count": 4054,
+        "max": 35.66814318111305,
+        "mean": 32.1992676957562,
+        "p95": 35.61374522529992
+      },
+      "actualCondition": {
+        "count": 4054,
+        "max": 78.82940280900674,
+        "mean": 31.618614219933043,
+        "p95": 75.71880550199309
+      },
+      "actualRays": {
+        "count": 4054,
+        "max": 7.0,
+        "mean": 6.465712876171683,
+        "p95": 7.0
+      },
+      "initial": 9527,
+      "matchingAccepted": 4054,
+      "maxUsedError": 1.8494216263603596,
+      "maximumNominalSigmaM": 0.007164628003614855,
+      "meanReproj": {
+        "count": 4054,
+        "max": 0.6993611750620662,
+        "mean": 0.3084252683531617,
+        "p95": 0.62061393328918
+      },
+      "meanReprojDeltaPx": {
+        "count": 4054,
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "newAccepted": 4054,
+      "newOnly": 0,
+      "positionDeltaM": {
+        "count": 4054,
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "priorAccepted": 4054,
+      "priorOnly": 0,
+      "reasonCounts": {
+        "accepted": 4054,
+        "insufficient_visible_views": 4628,
+        "mean_reprojection": 845
+      },
+      "start": 48,
+      "wallSeconds": 0.1366968669462949
+    },
+    {
+      "actualAngle": {
+        "count": 4920,
+        "max": 35.17685001920739,
+        "mean": 30.19539813989234,
+        "p95": 35.13686174796501
+      },
+      "actualCondition": {
+        "count": 4920,
+        "max": 82.94362792029317,
+        "mean": 37.03455402981094,
+        "p95": 80.76260213557936
+      },
+      "actualRays": {
+        "count": 4920,
+        "max": 7.0,
+        "mean": 6.2388211382113825,
+        "p95": 7.0
+      },
+      "initial": 9022,
+      "matchingAccepted": 4920,
+      "maxUsedError": 2.2407765991926345,
+      "maximumNominalSigmaM": 0.0075125138822610266,
+      "meanReproj": {
+        "count": 4920,
+        "max": 0.6981926094653609,
+        "mean": 0.2859044427328509,
+        "p95": 0.5808664073415263
+      },
+      "meanReprojDeltaPx": {
+        "count": 4920,
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "newAccepted": 4920,
+      "newOnly": 0,
+      "positionDeltaM": {
+        "count": 4920,
+        "max": 0.0,
+        "mean": 0.0,
+        "p95": 0.0
+      },
+      "priorAccepted": 4920,
+      "priorOnly": 0,
+      "reasonCounts": {
+        "accepted": 4920,
+        "insufficient_visible_views": 3321,
+        "mean_reprojection": 781
+      },
+      "start": 96,
+      "wallSeconds": 0.13746250804979354
+    }
+  ],
+  "scope": "Bounded reusable CPU operator replay from exact existing actual private Miku source-qualified e24 non-held observations; no complete trial rerun, no shape or geometry truth, no new native image capture.",
+  "sourceInputSHA": {
+    "cam.npy": "19a657aae596950db2169a0cb13171c965fa598a1c8cea461eb7e641e70b065b",
+    "cloud.npz": "624b7ea91316bf13a3dbae404c5346bbe3bdbe3e219a048b8c561e7f8e7d2d43",
+    "flow.npy": "d0d59ebac22ca0ce868c65baaf25eaf6353f84a1fae8351a25442e2c102d8a14",
+    "frames.npy": "a6a0a6a7dd414991ff098137b0c14cbdd5dd4438f8028aa3bb24c578954c56b1",
+    "hair.npz": "90e4af7770910a500cb39e6b68d06055b4756829ccadb3a2b4903de2f8891ade",
+    "masks.npy": "5682724e54327dd50775aba3a7b6ca0bd0e34f37f6ba9bf29f1f354ba94f7067"
+  },
+  "sourceLicense": "Original source native model retained private; no asset, image, true source mesh or derived coordinates in this receipt. Upstream source MIT-0 exact pin.",
+  "upstreamCommit": "ee88a21d40c3ab304bf0fdc4224425c26cc5086f",
+  "visibleDepthLiftReplay": {
+    "all60RawCountsExact": true,
+    "allSupportedDepthsExactTolerance": 1e-11,
+    "approvedObservedFrames": 31,
+    "depthMaxAbsDifferenceM": 0.0,
+    "foregroundDepthSpreadM": {
+      "count": 33,
+      "max": 0.0189952552318573,
+      "mean": 0.007752909127509955,
+      "p95": 0.014726555347442624
+    },
+    "foregroundSourceDiversity": {
+      "count": 33,
+      "max": 11.0,
+      "mean": 5.363636363636363,
+      "p95": 11.0
+    },
+    "frame": 48,
+    "maxBackprojectPixelDifference": 5.684341886080802e-14,
+    "queryCounts": [
+      30,
+      30
+    ],
+    "scope": "Observed ray-cloud depth support, no truth/hidden geometry; no smoothing of missing.",
+    "sourceCloudWindowPoints": 32730,
+    "supportedCounts": [
+      16,
+      17
+    ],
+    "unsupportedXYZAllMissing": true
+  }
+}

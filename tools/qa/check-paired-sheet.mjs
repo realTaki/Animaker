@@ -1,0 +1,63 @@
+/** Analytic API fixtures only. Real prior observed controls have separate native replay. */
+import assert from 'node:assert/strict';
+import {namedRailTable,commonRailStations,sampleNamedRail,pairedSheetGrid,closedPairedSheet,selectCommonSheetRows} from '../../base/model/paired-sheet.mjs';
+const T=[0,.5,1];
+const raw={
+ a:[[0,[-1,0,0],'observed'],[.5,[-1,.5,0],'observed'],[1,[-1,1,0],'observed']],
+ b:[[0,[0,0,0],'authored'],[.5,[0,.5,0],'authored'],[1,[0,1,0],'authored']],
+ c:[[0,[1,0,0],'observed'],[.25,[1,.25,0],'observed'],[1,[1,1,0],'observed']],
+ inferred:[[0,[0,0,0],'inferred'],[1,[0,1,0],'inferred']]
+};
+const t=namedRailTable(raw);let tests=0;
+const check=(f)=>{f();tests++};
+const options={stations:T,frontHeight:.15,backDepth:.07,sectionDirection:[0,0,1],maxDepthToWidth:.5,maxHeightSlope:1};
+check(()=>assert.deepEqual(commonRailStations(t,['b','c']),[0,.25,.5,1]));
+check(()=>assert.deepEqual(sampleNamedRail(t,'a',.25).point,[-1,.25,0]));
+check(()=>assert.equal(sampleNamedRail(t,'a',.25).interpolated,true));
+check(()=>assert.equal(sampleNamedRail(t,'a',.5).interpolated,false));
+check(()=>assert.equal(sampleNamedRail(t,'inferred',.5).qualified,false));
+check(()=>assert.equal(sampleNamedRail(t,'inferred',.5,{allowInferred:true}).qualified,true));
+check(()=>assert.throws(()=>sampleNamedRail(t,'bad',.5)));
+check(()=>assert.throws(()=>namedRailTable({a:[[0,[0,0,0],'unknown'],[1,[1,1,1],'authored']]})));
+check(()=>assert.throws(()=>namedRailTable({a:[[0,[0,0,0],'observed'],[0,[1,1,1],'authored']]})));
+check(()=>assert.throws(()=>namedRailTable({a:[[0,[NaN,0,0],'observed'],[1,[1,1,1],'authored']]})));
+const g=pairedSheetGrid(t,{...options,left:'a',right:'b'}),h=pairedSheetGrid(t,{...options,left:'b',right:'c'});
+check(()=>assert.deepEqual(g.front.map(r=>r.at(-1)),h.front.map(r=>r[0])));
+check(()=>assert.deepEqual(g.back.map(r=>r.at(-1)),h.back.map(r=>r[0])));
+check(()=>assert.equal(g.front[1][2][2],.15));
+check(()=>assert.equal(g.back[1][2][2],-.07));
+check(()=>assert.throws(()=>pairedSheetGrid(t,{...options,left:'a',right:'b',maxDepthToWidth:.1})));
+check(()=>assert.throws(()=>pairedSheetGrid(t,{...options,left:'a',right:'b',frontHeight:[[0,0],[.5,.5],[1,0]],maxDepthToWidth:1,maxHeightSlope:.1})));
+check(()=>assert.throws(()=>pairedSheetGrid(t,{...options,left:'a',right:'b',frontProfile:[[0,.1],[1,0]]})));
+check(()=>assert.throws(()=>pairedSheetGrid(t,{...options,left:'a',right:'b',sectionDirection:[1,0,0]})));
+const missing=namedRailTable({...raw,b:[[0,[0,0,0],'authored'],[.5,null,'unknown'],[1,[0,1,0],'authored']]});
+const abstain=pairedSheetGrid(missing,{...options,left:'a',right:'b'});
+check(()=>assert.equal(abstain.status,'unqualified'));
+check(()=>assert.equal(abstain.missing.length,1));
+check(()=>assert.throws(()=>closedPairedSheet(abstain)));
+const m=closedPairedSheet(g);
+check(()=>assert.equal(m.P.length,26));
+check(()=>assert.equal(m.F.length,48));
+check(()=>assert.ok(m.signedVolume>0));
+function topology(m){
+ const edges=new Map();for(const f of m.F)for(let j=0;j<3;j++){const a=f[j],b=f[(j+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(',');const v=edges.get(key)??[];v.push(a<b);edges.set(key,v);}
+ return {euler:m.P.length-edges.size+m.F.length,closed:[...edges.values()].every(v=>v.length===2&&v[0]!==v[1])};
+}
+check(()=>assert.deepEqual(topology(m),{euler:2,closed:true}));
+const apex=namedRailTable({a:[[0,[-1,0,0],'authored'],[1,[0,1,0],'authored']],b:[[0,[1,0,0],'authored'],[1,[0,1,0],'authored']]});
+const ap=pairedSheetGrid(apex,{left:'a',right:'b',stations:T,frontHeight:[[0,.1],[1,0]],backDepth:[[0,.05],[1,0]],outwardHint:[0,0,1]});
+const am=closedPairedSheet(ap);
+check(()=>assert.equal(am.rings.at(-1).length,1));
+check(()=>assert.equal(am.railIndices.left.at(-1),am.railIndices.right.at(-1)));
+check(()=>assert.deepEqual(topology(am),{euler:2,closed:true}));
+check(()=>assert.throws(()=>pairedSheetGrid(apex,{left:'a',right:'b',frontHeight:.1,backDepth:0,sectionDirection:[0,0,1]})));
+check(()=>assert.throws(()=>closedPairedSheet(pairedSheetGrid(t,{left:'a',right:'b',sectionDirection:[0,0,1]}))));
+const sd=selectCommonSheetRows([g,h],{tolerance:1e-12});
+check(()=>assert.deepEqual(sd.indices,[0,2]));
+check(()=>assert.ok(sd.maxOriginalSampleDeviation<1e-12));
+check(()=>assert.deepEqual(selectCommonSheetRows([g,h],{tolerance:1e-12,required:[1]}).indices,[0,1,2]));
+const bump=pairedSheetGrid(t,{...options,left:'a',right:'b',frontHeight:[[0,0],[.5,.16],[1,0]],maxHeightSlope:1});
+check(()=>assert.deepEqual(selectCommonSheetRows([bump,h],{tolerance:.02}).indices,[0,1,2]));
+check(()=>assert.throws(()=>selectCommonSheetRows([g,pairedSheetGrid(t,{...options,left:'b',right:'c',stations:[0,.25,1]})],{tolerance:.1})));
+check(()=>assert.throws(()=>selectCommonSheetRows([g],{tolerance:.1,required:[9]})));
+console.log(JSON.stringify({analyticAPIAssertions:tests,scope:'analytic implementation diagnostics only; not a source or shape result'}));
