@@ -17,7 +17,7 @@ Read only the relevant guide and its linked references. For revisions, return to
 | 2. Head and face | Coherent broad form; true eye/mouth openings and ear roots; an editable feature topology | [Head from a film](references/head-face/head-from-film.md) (tool and steps), [base carrier](references/head-face/base-carrier.md), [initializers](references/head-face/initializers.md), [apertures](references/head-face/apertures.md), [ears](references/head-face/ears.md), [eyes & expression](references/head-face/eyes-and-expression.md) |
 | 3. Hair | Individually editable fringe, side and rear groups, real layering and taper | [Layered locks](references/hair/layered-locks.md) |
 | 4. Body and clothing | Connected head–neck–body proportions, limbs, garment panels and attachments | [Construction](references/body-clothing/construction.md) |
-| 5. Rig, expression and retopology | Native motion and editable feature support; transferable topology and attributes | [Deformation](references/rig-expression-retopo/deformation.md) |
+| 5. Rig, expression and retopology | Native motion and editable feature support; transferable topology and attributes | [Deformation](references/rig-expression-retopo/deformation.md) · [Mesh budget](references/rig-expression-retopo/mesh-budget.md) |
 | 6. Materials and rendering | Part-aware UVs, stable pigment and deliberate light/ink | [Appearance](references/materials-render/appearance.md) |
 | 7. QA, export and tools | Matched clay/wire/color, signed overlays, geometry/contact and loader evidence | [Steps a tool measures](references/qa-export-tools/measured-steps.md), [checkpoints](references/qa-export-tools/checkpoints.md), [native tools and export](references/qa-export-tools/export-and-native-tools.md) |
 

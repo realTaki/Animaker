@@ -22,7 +22,7 @@
 
 - [e12 — Native source complexity census](e12/experiment.ipynb): mixed/observational. 18 original files, 16 representative characters plus excluded variants/bodies; median 42,554.5 T native total. Game-converted versus correlated VRoid-template pure-hair shares16.63%/53.05% and exact-position masses8–14/60–132. Unknown semantic residuals retained; connectivity is not authored lock count, no quality/fit gate.
 
-- [e13 — Protected native CC0 base compression](e13/experiment.ipynb): mixed; actual Siroino PC16,704→13,000T preserves semantic feature faces and source-face contact identities in six sampled states (mean mask IoU99.749%, rest RMS0.462mm). Same trajectory12,126T over-compresses broad surfaces; native author Mobile3,500T has distinct density. Akane saves8T with exact sampled masks/expressions, negligible; Sick no suitable patch. Use role-specific density and native motion checks.
+- [e13 — Protected native CC0 base compression](e13/experiment.ipynb): mixed; actual Siroino PC16,704→13,000T preserves semantic feature faces and source-face contact identities in six sampled states (mean mask IoU99.749%, rest RMS0.462mm). Same trajectory12,126T over-compresses broad surfaces; native author Mobile3,500T has distinct density. Akane saves8T with exact sampled masks/expressions, negligible; Sick no suitable patch. Use role-specific density and native motion checks. [Matched allocation follow-up](e13/allocation/README.md): same12,126T, only source anatomical lock mask differs; reallocate736 triangles, RMS2.363→.605mm (−74.4%), all7 numeric + author visual and independent actual source-face/pose readback. Original A/13k results unchanged; preserve the disclosed minor extremity errors.
 
 ## Candidate Three.js agent tools
 

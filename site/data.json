@@ -4052,26 +4052,26 @@
           },
           "status": "mixed",
           "summary": {
-            "en": "PC 16.7k→13k T, preserved actual feature/pose; 12.1k visibly over-compressed. Author Mobile3.5k, Akane saves 8T only; Sick no candidate.",
-            "zh": "PC 16.7k→13k 三角面，保留实际特征与姿势；12.1k过度简化。原作者Mobile3.5k，Akane仅省8面；Sick无候选。"
+            "en": "Same 12,126T: selective native locks cut sampled RMS 74.4% vs blanket locks. Original 13k preserves detail; Akane8T negligible, Sick no candidate.",
+            "zh": "同为12,126面：选择性保护比整段锁定降低采样RMS 74.4%。原13k保留细节；Akane仅省8面，Sick无候选。"
           },
           "link": "researches/Q9/e13/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Which real semantic regions can lose triangles while retaining native skin, expressions and deforming features?",
-              "zh": "真实原生素体的哪些语义区域可以减面，同时保留蒙皮、表情与变形部位？"
+              "en": "Which anatomical features deserve protected triangles, and can better allocation improve geometry at exactly the same budget?",
+              "zh": "哪些解剖/变形部位值得保面？在完全相同面数下，重新分配密度能否改善真实形状？"
             },
             "comparison": {
-              "en": "One guarded Siroino PC 16,704→13,000→12,126T trajectory and independently authored Mobile3,500T context. Strict affine native Akane head vs original and Sick feasibility; separate Akane PC/Quest/Fallback profiles.",
-              "zh": "Siroino PC 16,704→13,000→12,126 三角面的同一保护式减面轨迹，另以原作者Mobile3,500面作独立参考。Akane头部严格仿射减面对照及Sick可行性；PC/Quest/Fallback是独立原生版。"
+              "en": "Real Siroino PC16,704→13,000→12,126T first trajectory; matched 12,126T blanket-locked A vs selective anatomical locks C with exact same endpoint QEM and guards. Author Mobile3,500T distinct. Akane affine head attempt vs original; Sick feasibility, authored Quest/Fallback context.",
+              "zh": "真实Siroino PC16,704→13,000→12,126面原轨迹；再以相同12,126面、同端点QEM及约束，对比整段锁定A和选择性解剖保护C。原作者Mobile3,500面独立参考。Akane仿射头模对照、Sick可行性及原生Quest/Fallback。"
             },
             "criteria": {
-              "en": "Lock native deform/curved feature faces, rim, UV/normal seams, weight and relative morph rows; guard link/orientation/area and retain exact source-face contact identities over six pose states and four cameras. Head affine scalar bounds and all 267 individual morph peaks × four patches, nine sampled contact states, fixed clay/wire. No invented visual numeric threshold.",
-              "zh": "锁定原生变形/高曲率特征面、接缝、UV/法线、权重与形变；检验连通、朝向、面积和6个姿势×4视角中原面碰撞身份；头部严格仿射误差门槛、267个形变峰×4局部补片、9个接触状态与固定白模/线框。视觉判断未设虚构数值门槛。"
+              "en": "Preserve genuine joint/tip/cavity, boundary, seam, UV/N/skin/morph and exact source-face identities across six sampled states. Matched7 numerical gates include exact budget, >=10% RMS reduction, no worse mean IoU/contour and no novel source pair; independent native readback plus actual visual review. Earlier first trajectory had descriptive visual judgement.",
+              "zh": "保护真实关节/末端/孔洞、边界、接缝、UV/法线/蒙皮/形变及6样本姿势的原面身份。等预算7数值门槛含RMS至少降10%、平均IoU/轮廓不退及无新接触；独立原生读回和实图审查。原轨迹视觉判断为描述性。"
             },
             "conclusion": {
-              "en": "13k saves 3,704 T (torso2,768; legs852), retains hands/toes and all sampled source pair IDs; mean IoU99.749%, RMS0.462mm. 12.1k RMS2.409mm and visibly facets. Author Mobile1.189mm RMS, different detail. Akane 6,754→6,746T identical 12 masks; negligible, Sick no patch. Source weight NaNs repaired in copies; not whole-body or swept safety.",
-              "zh": "13k省3,704面（躯干2,768、腿852），手/脚趾和采样原面接触身份保持；平均IoU99.749%、RMS0.462毫米。12.1k RMS2.409毫米且明显棱角化。原生Mobile RMS1.189毫米、细节不同。Akane 6,754→6,746面，12张掩码完全相同；节省无实际意义，Sick无补片。明确修复源NaN权重；非整体或连续碰撞验收。"
+              "en": "At same12,126T, reallocate736 triangles; RMS2.363→.605mm (−74.4%), IoU.98281→.99658; 7/7+author visual and independent native identity check, hands / feet RMS .053/.153mm. Original13k rest RMS.462mm; 12.1k blanket lock visibly facets. Akane6,754→6,746T negligible, Sick no patch. Mobile distinct; known source states not unseen/swept proof.",
+              "zh": "等12,126面重新分配736面，RMS 2.363→.605毫米（降74.4%）、IoU .98281→.99658；7/7数值及作者视觉，独立原生身份核查通过，手脚RMS .053/.153毫米。原13k静态RMS .462毫米，整段锁定12.1k明显棱角。Akane6,754→6,746面意义小，Sick无补片。Mobile独立；已知姿势非独立留出或连续碰撞证明。"
             },
             "evidence": "researches/Q9/e13/experiment.ipynb"
           }
@@ -5119,12 +5119,12 @@
       "id": "q9-cc0-protected-budget",
       "qid": "Q9/e13",
       "title": {
-        "en": "Semantic density, not global decimation",
-        "zh": "按语义分配密度，而非整体减面"
+        "en": "Same 12,126T, better allocation",
+        "zh": "同样12,126面，更合理的密度分配"
       },
       "caption": {
-        "en": "Actual native fixed body/wire/pose and disjoint region counts. Protected 13k retains detailed hands/toes, 12.1k visibly facets; Mobile3.5k is the author’s distinct layout.",
-        "zh": "实际原生固定身体/线框/姿势及互斥部件面数。13k保护手脚细节，12.1k明显棱角化；3.5k Mobile为原作者不同网格布局。"
+        "en": "Actual native source, blanket-locked A vs same-budget selectively protected C, and separately authored Mobile. C reallocates736 triangles from hands/feet to forming body regions; 74.4% lower sampled RMS.",
+        "zh": "实际原模、整段锁定A、等面数选择性保护C，及独立原生Mobile。C从手脚重配736面至身体曲面，采样RMS下降74.4%。"
       }
     }
   ],
