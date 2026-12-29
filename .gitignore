@@ -20,8 +20,31 @@ reference-media/
 *.blend
 *.glb
 *.vrm
+*.[fF][bB][xX]
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.tar.bz2
+*.tar.xz
+*.tar.zst
+*.tgz
+*.7z
+*.rar
+*.whl
+*.so
+*.dll
+*.dylib
+*.pyd
 .env
 .env.*
+
+# Exact already-authorized model/measurement files (no wildcard raw-source exception).
+!/tasks/manju/studies/marker-head-joined/camera-track.npz
+!/tasks/pilot/exports/presentation-20261229.glb
+!/tasks/manju/exports/presentation-20261229.glb
+!/tasks/willow/exports/presentation-20261229.glb
 
 # Authorized role reference footage only; all other videos remain ignored.
 !/tasks/pilot/inputs/**/*.mp4
