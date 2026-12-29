@@ -1,0 +1,3 @@
+# Source/phase lineage
+
+See the [single current reader](../experiment.ipynb), [current lineage](../archive-lineage.json), actual prior and new exact author manifests, [phase result](result.json), [positive method](METHOD.md) and exact original phase source/technical boards. The phase reader uses compact linked previews; original full-resolution files/hash are preserved once. Restore external path placeholders in a fresh private working copy using the exact original skirt run, historical repository, raster build, phase-study and capture roots. Verify original source/dependency identities; a relocated replay has separate path receipts. No raw native source/candidate arrays or texture are bundled. Original numerical results and source locks unchanged, no model rerun.

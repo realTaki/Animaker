@@ -1,0 +1,10 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {pathToFileURL} from 'node:url';
+if(!process.env.ANIMAKE_REPO)throw Error('Set ANIMAKE_REPO');
+const {transportFrames}=await import(pathToFileURL(path.join(process.env.ANIMAKE_REPO,'base/model/curve-math.mjs')).href);
+const {brushRing}=await import(pathToFileURL(path.join(process.env.ANIMAKE_REPO,'base/model/brush-math.mjs')).href);
+const q=JSON.parse(fs.readFileSync(0,'utf8'));
+if(q.op==='frames')process.stdout.write(JSON.stringify(transportFrames(q.tangents,q.seed)));
+else if(q.op==='rings')process.stdout.write(JSON.stringify(q.rows.map(r=>brushRing(r.center,r.frame,r.section,1,1))));
+else throw Error('unexpected');

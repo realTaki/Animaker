@@ -1,0 +1,704 @@
+{
+  "scope": "Independent readback of actual native held pose/morph, actual source/target correspondence in training disclosed. Pose diagnostics not captured motion. True source different native triangle topology; same-Mobile exact pair IDs, source full strict counts contextual not cross-topology IDs. Local common depth only where same actual source/A/B present and either A/B actual affected triangle visible; 2px erosion, >=100 qualified pixels. Whole fixed hip crop silhouettes. Actual sample nearest true native source semantic patch; no synthetic.",
+  "actualCandidateFreezeSHA256": "d6f81193cc0979fa44c0500529c2f20f3560227b7b91e8a00add6360a21a0146",
+  "actualPhysicalRoster": {
+    "sourceT": 16704,
+    "targetT": 3500,
+    "targetPhysicalV": 1790,
+    "actualAffectedFaces": 123,
+    "actualQualifiedEditableRows": 45,
+    "allOtherAccessorArraysExact": 228
+  },
+  "states": {
+    "rest": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834315188013e-08,
+          "minTriangleQuality": 0.0649489002825692
+        },
+        "actualFullStrictPairs": 38
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.2589066604532624,
+        "actualTrueTargetToSourceLocalP95mm": 2.361417548472304,
+        "views": [
+          {
+            "IoU": 0.9920846207160114,
+            "contourPx": 0.6535456541241147,
+            "commonLocalPixels": 39347,
+            "actualLocalCommonDepthRMSmm": 2.305056211878312
+          },
+          {
+            "IoU": 0.9836079319163208,
+            "contourPx": 1.3536214275280996,
+            "commonLocalPixels": 54614,
+            "actualLocalCommonDepthRMSmm": 2.4382675221555026
+          },
+          {
+            "IoU": 0.9944891549395284,
+            "contourPx": 0.4513555538202676,
+            "commonLocalPixels": 49013,
+            "actualLocalCommonDepthRMSmm": 1.9762597652070952
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.2589066605182684,
+        "actualTrueTargetToSourceLocalP95mm": 2.3614175547432916,
+        "newExactMobilePairsVsA": [],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "actualAllRestMaxM": 5.227644104975378e-11,
+        "views": [
+          {
+            "IoU": 0.9920846207160114,
+            "contourPx": 0.6535456541241147,
+            "commonLocalPixels": 39347,
+            "actualLocalCommonDepthRMSmm": 2.305056213252398
+          },
+          {
+            "IoU": 0.9836079319163208,
+            "contourPx": 1.3536214275280996,
+            "commonLocalPixels": 54614,
+            "actualLocalCommonDepthRMSmm": 2.4382675190309735
+          },
+          {
+            "IoU": 0.9944891549395284,
+            "contourPx": 0.4513555538202676,
+            "commonLocalPixels": 49013,
+            "actualLocalCommonDepthRMSmm": 1.976259764534032
+          }
+        ]
+      }
+    },
+    "H1": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834315188013e-08,
+          "minTriangleQuality": 0.0649489002825692
+        },
+        "actualFullStrictPairs": 83
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 19,
+        "actualTrueTargetToSourceLocalRMSmm": 1.9516708489925916,
+        "actualTrueTargetToSourceLocalP95mm": 4.318245836170718,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.48245659758025333,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 1.552564858780635,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 1.149613415298649,
+        "views": [
+          {
+            "IoU": 0.9900625805842951,
+            "contourPx": 0.7368763624183193,
+            "commonLocalPixels": 44762,
+            "actualLocalCommonDepthRMSmm": 3.5573148672607346
+          },
+          {
+            "IoU": 0.9829314334910392,
+            "contourPx": 1.3265451187101982,
+            "commonLocalPixels": 43277,
+            "actualLocalCommonDepthRMSmm": 2.891595218268574
+          },
+          {
+            "IoU": 0.9924172706737753,
+            "contourPx": 0.6321269348476917,
+            "commonLocalPixels": 21999,
+            "actualLocalCommonDepthRMSmm": 7.101145655017565
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 21,
+        "actualTrueTargetToSourceLocalRMSmm": 1.9603549717806232,
+        "actualTrueTargetToSourceLocalP95mm": 4.347538170694599,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.45855632525156875,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 1.4888275067639687,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 1.1015628099035564,
+        "newExactMobilePairsVsA": [
+          [
+            1148,
+            2905
+          ],
+          [
+            2905,
+            2908
+          ]
+        ],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "views": [
+          {
+            "IoU": 0.9902383797723128,
+            "contourPx": 0.7252092427947747,
+            "commonLocalPixels": 44762,
+            "actualLocalCommonDepthRMSmm": 3.623054150752228
+          },
+          {
+            "IoU": 0.9829314334910392,
+            "contourPx": 1.3266344194601745,
+            "commonLocalPixels": 43277,
+            "actualLocalCommonDepthRMSmm": 3.3047600762590323
+          },
+          {
+            "IoU": 0.9922574953225537,
+            "contourPx": 0.6446501512337364,
+            "commonLocalPixels": 21999,
+            "actualLocalCommonDepthRMSmm": 6.9402523899966395
+          }
+        ]
+      }
+    },
+    "H2": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834315188013e-08,
+          "minTriangleQuality": 0.04545169686589855
+        },
+        "actualFullStrictPairs": 41
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.2657433949110992,
+        "actualTrueTargetToSourceLocalP95mm": 2.414472483380943,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.27001229802476767,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 0.868910503979907,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.6433941657379371,
+        "views": [
+          {
+            "IoU": 0.9945735327118056,
+            "contourPx": 0.48652942032324126,
+            "commonLocalPixels": 26129,
+            "actualLocalCommonDepthRMSmm": 4.113681870106824
+          },
+          {
+            "IoU": 0.987697864655264,
+            "contourPx": 1.0295889748338327,
+            "commonLocalPixels": 55377,
+            "actualLocalCommonDepthRMSmm": 2.996024650484367
+          },
+          {
+            "IoU": 0.9948079843921783,
+            "contourPx": 0.4287440045054613,
+            "commonLocalPixels": 55922,
+            "actualLocalCommonDepthRMSmm": 1.968624773478841
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.249710867149896,
+        "actualTrueTargetToSourceLocalP95mm": 2.335726341790625,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.25663624028937365,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 0.8332391713962661,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.6165020991768808,
+        "newExactMobilePairsVsA": [],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "views": [
+          {
+            "IoU": 0.9945939329647687,
+            "contourPx": 0.48449450300907504,
+            "commonLocalPixels": 26129,
+            "actualLocalCommonDepthRMSmm": 4.158920638067848
+          },
+          {
+            "IoU": 0.987826296333017,
+            "contourPx": 1.0214935593686747,
+            "commonLocalPixels": 55377,
+            "actualLocalCommonDepthRMSmm": 3.0812919069671074
+          },
+          {
+            "IoU": 0.9948715667458915,
+            "contourPx": 0.42451369699900887,
+            "commonLocalPixels": 55922,
+            "actualLocalCommonDepthRMSmm": 1.9666181487154806
+          }
+        ]
+      }
+    },
+    "H3": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834224284219e-08,
+          "minTriangleQuality": 0.0649489002825692
+        },
+        "actualFullStrictPairs": 38
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.2730928282842175,
+        "actualTrueTargetToSourceLocalP95mm": 2.6365661418044444,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.2228733947474948,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 0.9973084784445773,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.7225983501447089,
+        "views": [
+          {
+            "IoU": 0.9945323239800202,
+            "contourPx": 0.4253697318248011,
+            "commonLocalPixels": 34293,
+            "actualLocalCommonDepthRMSmm": 2.265076718428762
+          },
+          {
+            "IoU": 0.9833543424157213,
+            "contourPx": 1.3845285451950995,
+            "commonLocalPixels": 45175,
+            "actualLocalCommonDepthRMSmm": 2.425598366537531
+          },
+          {
+            "IoU": 0.9949842255742877,
+            "contourPx": 0.40576029671626224,
+            "commonLocalPixels": 43223,
+            "actualLocalCommonDepthRMSmm": 2.324074890212728
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.233595669607235,
+        "actualTrueTargetToSourceLocalP95mm": 2.444518889004814,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.24482441098371627,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 0.9615169543759605,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.7015888560139573,
+        "newExactMobilePairsVsA": [],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "views": [
+          {
+            "IoU": 0.9947251216083403,
+            "contourPx": 0.4100469135862277,
+            "commonLocalPixels": 34293,
+            "actualLocalCommonDepthRMSmm": 2.186368120803467
+          },
+          {
+            "IoU": 0.9834109053298425,
+            "contourPx": 1.3795604426999666,
+            "commonLocalPixels": 45175,
+            "actualLocalCommonDepthRMSmm": 2.3688935906340025
+          },
+          {
+            "IoU": 0.9950520063097703,
+            "contourPx": 0.40286811739841755,
+            "commonLocalPixels": 43223,
+            "actualLocalCommonDepthRMSmm": 2.2203959864807477
+          }
+        ]
+      }
+    },
+    "H4": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834315188013e-08,
+          "minTriangleQuality": 0.0649489002825692
+        },
+        "actualFullStrictPairs": 99
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 35,
+        "actualTrueTargetToSourceLocalRMSmm": 1.7889343741054125,
+        "actualTrueTargetToSourceLocalP95mm": 3.5680618423030483,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.3955535955056229,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 1.2802036605720108,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.947466110069221,
+        "views": [
+          {
+            "IoU": 0.9950896080877043,
+            "contourPx": 0.4054759318479383,
+            "commonLocalPixels": 46524,
+            "actualLocalCommonDepthRMSmm": 3.0407765409493277
+          },
+          {
+            "IoU": 0.985595380451885,
+            "contourPx": 1.1426049450918403,
+            "commonLocalPixels": 49324,
+            "actualLocalCommonDepthRMSmm": 2.5692699290216288
+          },
+          {
+            "IoU": 0.9916221826809015,
+            "contourPx": 0.7339037539917692,
+            "commonLocalPixels": 34797,
+            "actualLocalCommonDepthRMSmm": 2.8928443581018026
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 35,
+        "actualTrueTargetToSourceLocalRMSmm": 1.8053228472048246,
+        "actualTrueTargetToSourceLocalP95mm": 3.5954089334829273,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.348248015074636,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 1.2364685715506571,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.9083312194447427,
+        "newExactMobilePairsVsA": [],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "views": [
+          {
+            "IoU": 0.9950830433926344,
+            "contourPx": 0.405734150921229,
+            "commonLocalPixels": 46524,
+            "actualLocalCommonDepthRMSmm": 3.106619483437504
+          },
+          {
+            "IoU": 0.9855639121404746,
+            "contourPx": 1.1452463226462064,
+            "commonLocalPixels": 49324,
+            "actualLocalCommonDepthRMSmm": 3.0669911893779407
+          },
+          {
+            "IoU": 0.9914515973576317,
+            "contourPx": 0.7489139666593482,
+            "commonLocalPixels": 34797,
+            "actualLocalCommonDepthRMSmm": 2.8508113007960945
+          }
+        ]
+      }
+    },
+    "H5": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834315188013e-08,
+          "minTriangleQuality": 0.0649489002825692
+        },
+        "actualFullStrictPairs": 88
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.5808624896385515,
+        "actualTrueTargetToSourceLocalP95mm": 3.435828082970772,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.343622328443866,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 1.105790561285819,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.8187945621564638,
+        "views": [
+          {
+            "IoU": 0.9911751280620784,
+            "contourPx": 0.6289557605490235,
+            "commonLocalPixels": 46529,
+            "actualLocalCommonDepthRMSmm": 2.7383974134861817
+          },
+          {
+            "IoU": 0.986094409516815,
+            "contourPx": 1.0909942896362048,
+            "commonLocalPixels": 47949,
+            "actualLocalCommonDepthRMSmm": 2.520842516438529
+          },
+          {
+            "IoU": 0.9942264477095938,
+            "contourPx": 0.535377192112727,
+            "commonLocalPixels": 30950,
+            "actualLocalCommonDepthRMSmm": 3.07091123246167
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 1.1410437090836193e-06,
+          "minTriangleQuality": 0.050580869214512006
+        },
+        "actualFullStrictPairs": 10,
+        "actualTrueTargetToSourceLocalRMSmm": 1.6049294167698498,
+        "actualTrueTargetToSourceLocalP95mm": 3.3937244916110614,
+        "actualHeldDisplacement": {
+          "vertices": {
+            "RMSmm": 0.32659972516016145,
+            "n": 54
+          },
+          "dense": {
+            "RMSmm": 1.0603946081091256,
+            "n": 572
+          }
+        },
+        "equalGroupHeldDisplacementRMSmm": 0.7845712540558694,
+        "newExactMobilePairsVsA": [],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "views": [
+          {
+            "IoU": 0.9912700022823523,
+            "contourPx": 0.6220645933626391,
+            "commonLocalPixels": 46529,
+            "actualLocalCommonDepthRMSmm": 2.7915199111211986
+          },
+          {
+            "IoU": 0.9860217743953126,
+            "contourPx": 1.096762601700483,
+            "commonLocalPixels": 47949,
+            "actualLocalCommonDepthRMSmm": 2.7468542173131643
+          },
+          {
+            "IoU": 0.99417117254159,
+            "contourPx": 0.5406015697784905,
+            "commonLocalPixels": 30950,
+            "actualLocalCommonDepthRMSmm": 3.0143108337353572
+          }
+        ]
+      }
+    },
+    "H5_morph": {
+      "source": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 6.637834315188013e-08,
+          "minTriangleQuality": 0.04796990068951145
+        },
+        "actualFullStrictPairs": 88
+      },
+      "A": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 2.14820409068502e-06,
+          "minTriangleQuality": 0.05692656099336307
+        },
+        "actualFullStrictPairs": 8,
+        "actualTrueTargetToSourceLocalRMSmm": 1.6002951335023972,
+        "actualTrueTargetToSourceLocalP95mm": 3.1584848705545023,
+        "views": [
+          {
+            "IoU": 0.9907183212267958,
+            "contourPx": 0.653294464959074,
+            "commonLocalPixels": 46562,
+            "actualLocalCommonDepthRMSmm": 2.8041815408410993
+          },
+          {
+            "IoU": 0.9858960021240476,
+            "contourPx": 1.1089253079688675,
+            "commonLocalPixels": 47942,
+            "actualLocalCommonDepthRMSmm": 2.5488224531601436
+          },
+          {
+            "IoU": 0.9942443166935495,
+            "contourPx": 0.5334446925507028,
+            "commonLocalPixels": 30978,
+            "actualLocalCommonDepthRMSmm": 3.2910567085999927
+          }
+        ]
+      },
+      "B": {
+        "actualTopology": {
+          "finite": true,
+          "degenerate": 0,
+          "minDoubleAreaM2": 2.14820409068502e-06,
+          "minTriangleQuality": 0.05692656099336307
+        },
+        "actualFullStrictPairs": 8,
+        "actualTrueTargetToSourceLocalRMSmm": 1.6121580450932709,
+        "actualTrueTargetToSourceLocalP95mm": 3.1832800033377087,
+        "newExactMobilePairsVsA": [],
+        "removedExactMobilePairsVsA": [],
+        "actualProtectedPosedMaxM": 0.0,
+        "views": [
+          {
+            "IoU": 0.9908001185454225,
+            "contourPx": 0.647442056090308,
+            "commonLocalPixels": 46562,
+            "actualLocalCommonDepthRMSmm": 2.85626419371054
+          },
+          {
+            "IoU": 0.9858235914104803,
+            "contourPx": 1.114673542367067,
+            "commonLocalPixels": 47942,
+            "actualLocalCommonDepthRMSmm": 2.8694761586925694
+          },
+          {
+            "IoU": 0.9941892124763053,
+            "contourPx": 0.5385490955461365,
+            "commonLocalPixels": 30978,
+            "actualLocalCommonDepthRMSmm": 3.236444748339173
+          }
+        ]
+      }
+    }
+  },
+  "aggregate": {
+    "A": {
+      "heldDisplacementEqualGroupRMSmm": 0.8747379033194791,
+      "heldSparseTrackRMSmm": 0.3549316867348457,
+      "heldDenseTrackRMSmm": 1.1850553981814833,
+      "actualHeldMeanLocalSurfaceRMSmm": 1.5720607871863745,
+      "heldMeanLocalCommonDepthRMSmm": 3.0984119333503375,
+      "heldActualMeanCropContourPx": 0.759558750840294,
+      "heldActualMeanCropIoU": 0.9906109809991576,
+      "actualAllHeldMinimumCommonLocalPx": 21999
+    },
+    "B": {
+      "heldDisplacementEqualGroupRMSmm": 0.8398047442404533,
+      "heldSparseTrackRMSmm": 0.3358628041179101,
+      "heldDenseTrackRMSmm": 1.1391840034461511,
+      "actualHeldMeanLocalSurfaceRMSmm": 1.5707827545024857,
+      "heldMeanLocalCommonDepthRMSmm": 3.161844129630521,
+      "heldActualMeanCropContourPx": 0.7585862834412301,
+      "heldActualMeanCropIoU": 0.9906312426658354,
+      "actualAllHeldMinimumCommonLocalPx": 21999
+    }
+  },
+  "gates": {
+    "actualOnlyWeightAndNativeAttributesExact": true,
+    "actualAllRestAndProtectedPosedExact": true,
+    "actualAllFinitePositiveArea": true,
+    "actualSameTopologyNoNewStrictPairsOrCount": false,
+    "heldDisplacementRelative10Pct": false,
+    "heldDisplacementAbsolutePoint2mm": false,
+    "heldDenseSparseNoninferiorityPoint1mm": true,
+    "allNativeMotionLocalSurfaceNoninferiorityPoint1mm": true,
+    "heldCommonDepthNoninferiorityPoint1mm": true,
+    "heldCropContourIoUNoninferior": true
+  },
+  "passed": 7,
+  "total": 10,
+  "strictPass": false,
+  "actualEvalWallSeconds": 29.71745772100985
+}

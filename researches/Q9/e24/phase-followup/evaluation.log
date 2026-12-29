@@ -1,0 +1,186 @@
+rest {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0} {'A': [6.036523493159322, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}], 'B': [4.37501559059993, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}]}
+left_forward33 {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0} {'A': [6.001339008995257, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}], 'B': [4.346133094147042, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}]}
+right_back24 {'self': 3, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0} {'A': [6.025416933969233, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}], 'B': [4.365356228630683, {'self': 5, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}]}
+asym_abduct {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0} {'A': [6.021721454961372, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}], 'B': [4.363179716910506, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}]}
+mixed_walk_fresh {'self': 2, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0} {'A': [5.998428817418448, {'self': 0, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}], 'B': [4.341857711633007, {'self': 5, 'Panties': 0, 'Cloth': 0, 'Socks': 0, 'SiroinoSotai_PC': 0}]}
+{
+  "summary": {
+    "A": {
+      "mean_unseen_RMS_mm": 6.016685941700726,
+      "max_unseen_RMS_mm": 6.036523493159322,
+      "max_unseen_p95_mm": 10.444725150350353,
+      "mean_iou": 0.9859549321917216,
+      "min_iou": 0.9800196431107114,
+      "mean_contour_px": 1.3379555995012562,
+      "min_area_ratio": 0.08112998206227146,
+      "max_near_zero": 0,
+      "max_opposite": 104,
+      "max_first_band_turn_delta_p95_deg": 12.463625021948607,
+      "new_pair_occurrence": {
+        "self": 0,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      },
+      "max_rim_mm": 0.0,
+      "native_CPU_mm_max": 0.00012306590784632606,
+      "return_mm_max": 2.4528001642332907e-08,
+      "qual_views": 40,
+      "gates": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": true,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8_native_numeric": true
+      }
+    },
+    "B": {
+      "mean_unseen_RMS_mm": 4.358308468384234,
+      "max_unseen_RMS_mm": 4.37501559059993,
+      "max_unseen_p95_mm": 7.147987858901885,
+      "mean_iou": 0.9917609986560618,
+      "min_iou": 0.9867839001163057,
+      "mean_contour_px": 0.7991022054695562,
+      "min_area_ratio": 0.34099698295500513,
+      "max_near_zero": 0,
+      "max_opposite": 8,
+      "max_first_band_turn_delta_p95_deg": 6.40331318109214,
+      "new_pair_occurrence": {
+        "self": 10,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      },
+      "max_rim_mm": 0.0,
+      "native_CPU_mm_max": 0.00012306590784632606,
+      "return_mm_max": 2.4528001642332907e-08,
+      "qual_views": 40,
+      "gates": {
+        "G1": true,
+        "G2": false,
+        "G3": true,
+        "G4": true,
+        "G5": false,
+        "G6": true,
+        "G7": false,
+        "G8_native_numeric": true
+      }
+    }
+  },
+  "compare": {
+    "A_target_new": 0,
+    "B_target_new": 0,
+    "reduction": null,
+    "gates": {
+      "novel_target_contact_gain": null,
+      "not_worse_other_contacts": false,
+      "held_shape": true
+    }
+  }
+}
+{
+  "actual_source_rest_fixed_fold_edges": 289,
+  "per_pose": [
+    {
+      "pose": "rest",
+      "A": {
+        "fold_turn_delta_p95_deg": 132.12554435286341,
+        "mean_deg": 54.14559228789433
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.68009456042304,
+        "mean_deg": 27.429043630160326
+      }
+    },
+    {
+      "pose": "left_forward33",
+      "A": {
+        "fold_turn_delta_p95_deg": 131.69067492483734,
+        "mean_deg": 53.16060353036955
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.68009456042304,
+        "mean_deg": 27.548540239678488
+      }
+    },
+    {
+      "pose": "right_back24",
+      "A": {
+        "fold_turn_delta_p95_deg": 132.12554435286341,
+        "mean_deg": 54.38038990062709
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.64965225634226,
+        "mean_deg": 27.140505950478516
+      }
+    },
+    {
+      "pose": "asym_abduct",
+      "A": {
+        "fold_turn_delta_p95_deg": 132.21417351396008,
+        "mean_deg": 54.447607444907554
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.8058872591808,
+        "mean_deg": 27.709096150322072
+      }
+    },
+    {
+      "pose": "mixed_walk_fresh",
+      "A": {
+        "fold_turn_delta_p95_deg": 129.68039890144908,
+        "mean_deg": 53.29645690984989
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.34129605746627,
+        "mean_deg": 27.064352018792015
+      }
+    }
+  ],
+  "fresh_summary": {
+    "A": {
+      "mean_unseen_RMS_mm": 6.011726553836077,
+      "opposite_face_occurrences": 413,
+      "fold_turn_error_p95_deg": 132.34202076654384,
+      "mean_IoU": 0.9861186043670934,
+      "fresh_new_contact_occurs": {
+        "self": 0,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      }
+    },
+    "B": {
+      "mean_unseen_RMS_mm": 4.35413168783031,
+      "opposite_face_occurrences": 30,
+      "fold_turn_error_p95_deg": 78.01083010623499,
+      "mean_IoU": 0.9917524314091722,
+      "fresh_new_contact_occurs": {
+        "self": 10,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      }
+    }
+  },
+  "relative_effect": {
+    "RMS_gain": 0.27572692323273706,
+    "opposing_occurrence_reduction": 0.927360774818402,
+    "fold_angle_p95_gain": 0.41053620267859636,
+    "IoU_change": 0.005633827042078821
+  },
+  "relative_gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": false
+  },
+  "scope": "Fresh 4 actual native held peaks only for relative fold gain; absolute previous evaluation includes new angles at historically exposed rest. Prior evaluation contact-comparison shadow not applicable; its eight absolute gates still exact."
+}

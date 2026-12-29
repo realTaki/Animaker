@@ -1,0 +1,558 @@
+{
+  "source_sha256": "cfe44a45f37cbd96566819e8d950da501fbcaf60145893d743b4bc34964acf76",
+  "candidate_freeze_sha256": "6aef36bcbda595b7645f32d8da269af23430cc833fb00ffee16df660f14e417b",
+  "source_physical": {
+    "native_topology": {
+      "V": 121,
+      "T": 238,
+      "Euler": 2,
+      "boundary": 0,
+      "nonmanifold": 0,
+      "bad_winding": 0,
+      "degenerate": 0,
+      "signed_volume_mm3": 3933.8573855201294
+    },
+    "self_strict": 0,
+    "external_strict": 0,
+    "external_families": {}
+  },
+  "actual_held_source_path_qualification": [
+    {
+      "yaw": 157.5,
+      "pitch": 0,
+      "actual_source_path_qualified": true,
+      "largest_8connected_fraction": 1.0,
+      "skeleton_pixels": 568,
+      "skeleton_endpoints": 2,
+      "principal_path_pixels": 550,
+      "principal_path_fraction": 0.9683098591549296,
+      "root_y_minus_tip_y_px": 69.0,
+      "minimum_Y_turn_index": 70,
+      "curve_arc_px": 568.2447307586419
+    },
+    {
+      "yaw": 135,
+      "pitch": 0,
+      "actual_source_path_qualified": false,
+      "largest_8connected_fraction": 1.0,
+      "skeleton_pixels": 569,
+      "skeleton_endpoints": 4,
+      "principal_path_pixels": 379,
+      "principal_path_fraction": 0.6660808435852372,
+      "root_y_minus_tip_y_px": 126.0,
+      "minimum_Y_turn_index": 70,
+      "curve_arc_px": 396.6088583157607
+    },
+    {
+      "yaw": 112.5,
+      "pitch": 0,
+      "actual_source_path_qualified": true,
+      "largest_8connected_fraction": 0.999786469269369,
+      "skeleton_pixels": 734,
+      "skeleton_endpoints": 2,
+      "principal_path_pixels": 665,
+      "principal_path_fraction": 0.9059945504087193,
+      "root_y_minus_tip_y_px": 115.0,
+      "minimum_Y_turn_index": 67,
+      "curve_arc_px": 716.1248674720244
+    },
+    {
+      "yaw": 225,
+      "pitch": 0,
+      "actual_source_path_qualified": true,
+      "largest_8connected_fraction": 0.9998224431818182,
+      "skeleton_pixels": 942,
+      "skeleton_endpoints": 2,
+      "principal_path_pixels": 819,
+      "principal_path_fraction": 0.8694267515923567,
+      "root_y_minus_tip_y_px": 126.0,
+      "minimum_Y_turn_index": 61,
+      "curve_arc_px": 915.8445690943172
+    },
+    {
+      "yaw": 135,
+      "pitch": 20,
+      "actual_source_path_qualified": false,
+      "largest_8connected_fraction": 0.9998327619366167,
+      "skeleton_pixels": 545,
+      "skeleton_endpoints": 4,
+      "principal_path_pixels": 429,
+      "principal_path_fraction": 0.7871559633027523,
+      "root_y_minus_tip_y_px": 79.0,
+      "minimum_Y_turn_index": 62,
+      "curve_arc_px": 447.6184694848233
+    },
+    {
+      "yaw": 112.5,
+      "pitch": -20,
+      "actual_source_path_qualified": true,
+      "largest_8connected_fraction": 0.9998632759092152,
+      "skeleton_pixels": 705,
+      "skeleton_endpoints": 2,
+      "principal_path_pixels": 636,
+      "principal_path_fraction": 0.902127659574468,
+      "root_y_minus_tip_y_px": 144.0,
+      "minimum_Y_turn_index": 71,
+      "curve_arc_px": 682.7158751998246
+    }
+  ],
+  "arms": {
+    "A": {
+      "aggregate": {
+        "mean_isolated_IoU": 0.8122473582270476,
+        "worst_isolated_IoU": 0.5474006116207951,
+        "mean_context_visible_IoU": 0.8126546631396568,
+        "mean_source_gap_preserved": 0.9191025884014149,
+        "actual_held_centerline_paths": 4,
+        "mean_actual_held_centerline_RMS_px": 7.224292380781988,
+        "mean_root_projection_error_px": 1.987998801295874,
+        "mean_tip_projection_error_px": 22.4538693998589,
+        "mean_guide_in_actual_source_mask": 0.9622395833333334
+      },
+      "held": [
+        {
+          "yaw": 157.5,
+          "pitch": 0,
+          "isolated_IoU": 0.8462240634764596,
+          "visible_context_IoU": 0.8462618955648418,
+          "source_gap_pixels": 2879,
+          "source_gap_preserved": 0.91524835012157,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 9.88322952633974,
+          "held_root_error_px": 0.5000045886386085,
+          "held_tip_error_px": 61.06397096172588,
+          "projected_guide_inside_actual_source_mask_fraction": 0.96875
+        },
+        {
+          "yaw": 135,
+          "pitch": 0,
+          "isolated_IoU": 0.8612312944071766,
+          "visible_context_IoU": 0.8615096445082098,
+          "source_gap_pixels": 3645,
+          "source_gap_preserved": 0.90480109739369,
+          "source_held_path_qualified": false,
+          "held_observation_centerline_RMS_px": null,
+          "held_root_error_px": null,
+          "held_tip_error_px": null,
+          "projected_guide_inside_actual_source_mask_fraction": 0.953125
+        },
+        {
+          "yaw": 112.5,
+          "pitch": 0,
+          "isolated_IoU": 0.8883180930853797,
+          "visible_context_IoU": 0.8892022978225723,
+          "source_gap_pixels": 22139,
+          "source_gap_preserved": 0.9817516599665749,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 4.4309213302874815,
+          "held_root_error_px": 0.5016805089681982,
+          "held_tip_error_px": 16.836786963384228,
+          "projected_guide_inside_actual_source_mask_fraction": 0.953125
+        },
+        {
+          "yaw": 225,
+          "pitch": 0,
+          "isolated_IoU": 0.5474006116207951,
+          "visible_context_IoU": 0.5481796854635502,
+          "source_gap_pixels": 59741,
+          "source_gap_preserved": 0.843658459014747,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 8.433514693878077,
+          "held_root_error_px": 6.5923296479270554,
+          "held_tip_error_px": 2.351391321076035,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9921875
+        },
+        {
+          "yaw": 135,
+          "pitch": 20,
+          "isolated_IoU": 0.8590712956731721,
+          "visible_context_IoU": 0.8594363182304674,
+          "source_gap_pixels": 4266,
+          "source_gap_preserved": 0.8818565400843882,
+          "source_held_path_qualified": false,
+          "held_observation_centerline_RMS_px": null,
+          "held_root_error_px": null,
+          "held_tip_error_px": null,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9453125
+        },
+        {
+          "yaw": 112.5,
+          "pitch": -20,
+          "isolated_IoU": 0.8712387910993026,
+          "visible_context_IoU": 0.8713381372482996,
+          "source_gap_pixels": 16141,
+          "source_gap_preserved": 0.98729942382752,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 6.149503972622655,
+          "held_root_error_px": 0.35798045964963393,
+          "held_tip_error_px": 9.563328353249464,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9609375
+        }
+      ],
+      "actual_native_surface": {
+        "source_to_candidate_RMS_mm": 1.345015213133124,
+        "candidate_to_source_RMS_mm": 1.5985091086399963,
+        "bidirectional_RMS_mm": 1.4772097505033905,
+        "source_to_candidate_p95_mm": 3.06599051628162,
+        "mean_geometric_normal_angle_deg": 41.908474616281005,
+        "samples_per_direction": 500
+      },
+      "physical": {
+        "native_topology": {
+          "V": 122,
+          "T": 240,
+          "Euler": 2,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "signed_volume_mm3": 6201.011747226748
+        },
+        "self_strict": 0,
+        "external_strict": 0,
+        "external_families": {},
+        "new_source_families": []
+      },
+      "build": {
+        "arm": "A",
+        "native_candidate_sha256": "08609c242d8814c95a79f5c5dc3412163d26069c31424c5280cc042e03c6204c",
+        "T": 240,
+        "V": 122,
+        "known_section_samples": 125,
+        "unknown_interpolated_indices": [
+          62,
+          63,
+          114
+        ],
+        "min_actual_qualified_support_determinant": 0.2463248261334698,
+        "section_centroid_shift_max_mm": 4.3633113122215486,
+        "max_support_radius_mm": 9.253228089530552,
+        "source_curvilinear_guide_arc_mm": 154.1027903058961,
+        "wall_seconds": 0.34640972793567926,
+        "same_source_operator_no_search": true
+      },
+      "actual_native_GLTF_readback_exact": true,
+      "absolute": {
+        "criteria": {
+          "native_closed_positive_self_zero": true,
+          "actual_held_isolated_shape": false,
+          "actual_source_negative_space": true,
+          "actual_held_centerline_observation": false,
+          "actual_native_RMS": true,
+          "source_relative_external_no_new": true
+        },
+        "passed": 4,
+        "total": 6,
+        "all_pass": false
+      }
+    },
+    "B": {
+      "aggregate": {
+        "mean_isolated_IoU": 0.8189881827588287,
+        "worst_isolated_IoU": 0.5481771968046478,
+        "mean_context_visible_IoU": 0.8193551107354048,
+        "mean_source_gap_preserved": 0.9133874724595347,
+        "actual_held_centerline_paths": 4,
+        "mean_actual_held_centerline_RMS_px": 6.285378360674528,
+        "mean_root_projection_error_px": 1.987998801295874,
+        "mean_tip_projection_error_px": 22.4538693998589,
+        "mean_guide_in_actual_source_mask": 0.984375
+      },
+      "held": [
+        {
+          "yaw": 157.5,
+          "pitch": 0,
+          "isolated_IoU": 0.8565905221339387,
+          "visible_context_IoU": 0.8566309515362237,
+          "source_gap_pixels": 2879,
+          "source_gap_preserved": 0.9253212921153178,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 8.273494063509775,
+          "held_root_error_px": 0.5000045886386085,
+          "held_tip_error_px": 61.06397096172588,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9921875
+        },
+        {
+          "yaw": 135,
+          "pitch": 0,
+          "isolated_IoU": 0.8684827418963705,
+          "visible_context_IoU": 0.8686901477032949,
+          "source_gap_pixels": 3645,
+          "source_gap_preserved": 0.8853223593964334,
+          "source_held_path_qualified": false,
+          "held_observation_centerline_RMS_px": null,
+          "held_root_error_px": null,
+          "held_tip_error_px": null,
+          "projected_guide_inside_actual_source_mask_fraction": 1.0
+        },
+        {
+          "yaw": 112.5,
+          "pitch": 0,
+          "isolated_IoU": 0.8938302106924714,
+          "visible_context_IoU": 0.8946787979046044,
+          "source_gap_pixels": 22139,
+          "source_gap_preserved": 0.9800352319436288,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 3.9321204750282623,
+          "held_root_error_px": 0.5016805089681982,
+          "held_tip_error_px": 16.836786963384228,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9609375
+        },
+        {
+          "yaw": 225,
+          "pitch": 0,
+          "isolated_IoU": 0.5481771968046478,
+          "visible_context_IoU": 0.5489006823351024,
+          "source_gap_pixels": 59741,
+          "source_gap_preserved": 0.8445456219346847,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 7.719281205614147,
+          "held_root_error_px": 6.5923296479270554,
+          "held_tip_error_px": 2.351391321076035,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9921875
+        },
+        {
+          "yaw": 135,
+          "pitch": 20,
+          "isolated_IoU": 0.8606652061342362,
+          "visible_context_IoU": 0.8610346615611663,
+          "source_gap_pixels": 4266,
+          "source_gap_preserved": 0.8572433192686357,
+          "source_held_path_qualified": false,
+          "held_observation_centerline_RMS_px": null,
+          "held_root_error_px": null,
+          "held_tip_error_px": null,
+          "projected_guide_inside_actual_source_mask_fraction": 0.9921875
+        },
+        {
+          "yaw": 112.5,
+          "pitch": -20,
+          "isolated_IoU": 0.886183218891308,
+          "visible_context_IoU": 0.8861954233720377,
+          "source_gap_pixels": 16141,
+          "source_gap_preserved": 0.9878570100985069,
+          "source_held_path_qualified": true,
+          "held_observation_centerline_RMS_px": 5.216617698545931,
+          "held_root_error_px": 0.35798045964963393,
+          "held_tip_error_px": 9.563328353249464,
+          "projected_guide_inside_actual_source_mask_fraction": 0.96875
+        }
+      ],
+      "actual_native_surface": {
+        "source_to_candidate_RMS_mm": 1.3349489302698307,
+        "candidate_to_source_RMS_mm": 1.6525576734317498,
+        "bidirectional_RMS_mm": 1.5021710139738955,
+        "source_to_candidate_p95_mm": 3.0331927677692536,
+        "mean_geometric_normal_angle_deg": 41.34230757028819,
+        "samples_per_direction": 500
+      },
+      "physical": {
+        "native_topology": {
+          "V": 122,
+          "T": 240,
+          "Euler": 2,
+          "boundary": 0,
+          "nonmanifold": 0,
+          "bad_winding": 0,
+          "degenerate": 0,
+          "signed_volume_mm3": 6140.930705557274
+        },
+        "self_strict": 0,
+        "external_strict": 0,
+        "external_families": {},
+        "new_source_families": []
+      },
+      "build": {
+        "arm": "B",
+        "native_candidate_sha256": "a77f13918a87d9fa6e4dcd243edd22dd512519dfea1e05a23a58dc53d2d3a193",
+        "T": 240,
+        "V": 122,
+        "known_section_samples": 125,
+        "unknown_interpolated_indices": [
+          62,
+          63,
+          115
+        ],
+        "min_actual_qualified_support_determinant": 0.31630679089898417,
+        "section_centroid_shift_max_mm": 1.3535238724920806,
+        "max_support_radius_mm": 8.107397781655163,
+        "source_curvilinear_guide_arc_mm": 154.92412160642232,
+        "wall_seconds": 0.3333994990680367,
+        "same_source_operator_no_search": true
+      },
+      "actual_native_GLTF_readback_exact": true,
+      "absolute": {
+        "criteria": {
+          "native_closed_positive_self_zero": true,
+          "actual_held_isolated_shape": false,
+          "actual_source_negative_space": true,
+          "actual_held_centerline_observation": false,
+          "actual_native_RMS": true,
+          "source_relative_external_no_new": true
+        },
+        "passed": 4,
+        "total": 6,
+        "all_pass": false
+      }
+    }
+  },
+  "comparison": {
+    "criteria": {
+      "held_centerline_observation_gain15pct": false,
+      "held_surface_no_regression_over2pp": true,
+      "actual_native_RMS_noninferiority": true,
+      "actual_gap_noninferiority": true,
+      "actual_contact_noninferiority": true,
+      "B_all_absolute": false
+    },
+    "passed": 4,
+    "total": 6,
+    "all_pass": false
+  },
+  "evaluation_wall_seconds": 3.505220770952292,
+  "source_attribution": {
+    "name": "Carlotta",
+    "VRM_author": "WuWa",
+    "catalog_uploader": "The Creator, credit Esmond / Wuthering Waves",
+    "catalog": "https://hub.vroid.com/en/characters/2256999427334811203/models/7518466217104597621",
+    "scope": "Private noncommercial actual reference; modification permitted; underlying game rights separate; not CC0. No source/derived screenshots, meshes, raw observed data or coordinates published."
+  },
+  "source_actual_qualification": {
+    "source_sha256": "cfe44a45f37cbd96566819e8d950da501fbcaf60145893d743b4bc34964acf76",
+    "source_scope": "Actual Carlotta native independent material19 h2 crown ahoge; private noncommercial research, code/scalar attribution only. Not complete braid/whole hair. Original private mask images already generated once; JSON serializer only corrected/readback.",
+    "source_native_T": 238,
+    "source_V": 121,
+    "boundary_edges": 0,
+    "nonmanifold_edges": 0,
+    "Euler": 2,
+    "source_strict_self_pairs": 0,
+    "source_train": [
+      {
+        "yaw": 180,
+        "actual_isolated_pixels": 27340,
+        "connected_islands": 2,
+        "holes": 0,
+        "multi_run_Y_rows": 247,
+        "valid_Y_rows": 358,
+        "actual_context_visible_fraction": 1.0
+      },
+      {
+        "yaw": 90,
+        "actual_isolated_pixels": 25856,
+        "connected_islands": 5,
+        "holes": 0,
+        "multi_run_Y_rows": 262,
+        "valid_Y_rows": 358,
+        "actual_context_visible_fraction": 0.9894415222772277
+      }
+    ]
+  },
+  "source_observed_centerline": {
+    "source_path_qualification": [
+      {
+        "largest_8connected_fraction": 0.9999634235552304,
+        "skeleton_pixels": 780,
+        "skeleton_endpoints": 2,
+        "principal_path_pixels": 697,
+        "principal_path_fraction": 0.8935897435897436,
+        "root_y_minus_tip_y_px": 132.0,
+        "minimum_Y_turn_index": 64,
+        "curve_arc_px": 754.536117443064
+      },
+      {
+        "largest_8connected_fraction": 0.9999226485148515,
+        "skeleton_pixels": 851,
+        "skeleton_endpoints": 2,
+        "principal_path_pixels": 750,
+        "principal_path_fraction": 0.881316098707403,
+        "root_y_minus_tip_y_px": 129.0,
+        "minimum_Y_turn_index": 63,
+        "curve_arc_px": 835.7361748396789
+      }
+    ],
+    "equal_arc_epipolar_RMS_px": 11.773972332746073,
+    "DTW_epipolar_RMS_px": 1.8907915712981884,
+    "A_max_error_px": 20.71901405369627,
+    "B_max_error_px": 8.371829382121959,
+    "DTW_max_normalized_arc_shift": 0.023622047244094488,
+    "DTW_paired_steps": 118,
+    "true_source_material_correspondence_known": false,
+    "source_observation_only": "Two actual source image masks and actual skeleton path; y monotone branch direction considered; matching is a conditional image-centerline parameterization, not recovered true native material identity."
+  },
+  "source_actual_support_admission": {
+    "two_view_support": {
+      "A": {
+        "rank_qualified_samples": 125,
+        "total": 128,
+        "rank_fraction": 0.9765625,
+        "unqualified_contiguous_runs": [
+          [
+            62,
+            63
+          ],
+          [
+            114,
+            114
+          ]
+        ],
+        "max_unqualified_run": 2,
+        "min_rank_sine": 0.020900100255662503,
+        "normal_compatibility_both_fraction": 1.0,
+        "positive_actual_source_width_both": 128,
+        "median_normal_disagreement_degrees": [
+          1.2296858013238405,
+          1.34527748146865
+        ],
+        "full_two_view_section_admission": true
+      },
+      "B": {
+        "rank_qualified_samples": 125,
+        "total": 128,
+        "rank_fraction": 0.9765625,
+        "unqualified_contiguous_runs": [
+          [
+            62,
+            63
+          ],
+          [
+            115,
+            115
+          ]
+        ],
+        "max_unqualified_run": 2,
+        "min_rank_sine": 0.07927405336146998,
+        "normal_compatibility_both_fraction": 0.9921875,
+        "positive_actual_source_width_both": 128,
+        "median_normal_disagreement_degrees": [
+          0.8782289506696286,
+          1.0400930119543528
+        ],
+        "full_two_view_section_admission": true
+      }
+    },
+    "DTW_ambiguity_corridor": {
+      "near_opt_threshold_normalized_total_cost": 1,
+      "actual_best_cost": 46.05883234493754,
+      "source_indices_with_cells": 128,
+      "median_partner_spread_samples": 0.0,
+      "max_partner_spread_samples": 2,
+      "within_five_samples_fraction": 1.0
+    },
+    "scope": "No source true target 3D interior input, no held. Two projection directions only constrain transverse support, not unique twist/camber."
+  },
+  "evidence": {
+    "actual_private_result_sha256": "9084362366fc9858e276d79c8b46032a878fa78ca313a286be1a5e728d535b99",
+    "actual_prereg_sha256": "70de803be1b8e53c5b0631a0ce3a44af0246100e16f5639ebbc4f610e792e768",
+    "actual_source_lock_sha256": "fa0ac09b21dbfcbd25ee43efc91b34e7f321269807983ed89b1d7d4a71d3845d",
+    "actual_source_support_prereg_sha256": "b99c0b52746aa679f6480ab3654236bdb8638dd32ef6aae2ee8202f95507f7f1",
+    "native_stock_GLTFLoader_sha256": "b26fb06e6db841dcaf43a25972d3484afd5d9483ccecba0d43ac78d81f739df8",
+    "candidate_GLTF_sha256": {
+      "A": "732dd42efe11d45a392fcd52987e5d15c92a2d837501b5563ed6613035b70fba",
+      "B": "15b35eb3305405713070a6ba313edefb18c44c635e333685c28f17b98cd40851"
+    },
+    "source_scan_start_utc": "2026-12-29T05:08:24Z",
+    "build_start_utc": "2026-12-29T05:12:32Z",
+    "prereg_utc": "2026-12-29T05:13:12Z",
+    "candidate_freeze_utc": "2026-12-29T05:13:17Z"
+  }
+}

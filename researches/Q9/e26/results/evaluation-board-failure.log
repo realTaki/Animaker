@@ -1,0 +1,34 @@
+case01 rest original pairs 38 novel A/B 0 0 rms 0.1142 0.0987
+case01 Combined_L_half original pairs 38 novel A/B 0 0 rms 0.1142 0.0986
+case01 Combined_L_full original pairs 61 novel A/B 0 0 rms 0.1141 0.0986
+case01 oracle floor Slim 0.09851967769389296 rest A/B [0.11416650982595737, 0.09866444845491436]
+case02 rest original pairs 52 novel A/B 0 14 rms 0.0238 0.1026
+case02 Combined_L_half original pairs 52 novel A/B 0 14 rms 0.0238 0.1025
+case02 Combined_L_full original pairs 113 novel A/B 0 15 rms 0.0238 0.1023
+case02 oracle floor Medium 0.00020211066104756673 rest A/B [0.023821722067626876, 0.10258740903174295]
+case03 rest original pairs 47 novel A/B 0 0 rms 0.0045 0.1321
+case03 Combined_L_half original pairs 47 novel A/B 0 0 rms 0.0045 0.1321
+case03 Combined_L_full original pairs 101 novel A/B 0 0 rms 0.0045 0.1321
+case03 oracle floor Large 0.00023551472071031232 rest A/B [0.0045462050679376444, 0.13207004040328513]
+Traceback (most recent call last):
+  File "${ANIMAKE_BODY_STUDY_ROOT}/evaluate.py", line 133, in <module>
+    drawboard(board,'actual-body-comparison.jpg',['Exact author','Dense A','Sparse B','B actual wire + source contour'],'Actual native body morphology · observed vs held (same calibrated camera)')
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_BODY_STUDY_ROOT}/evaluate.py", line 71, in drawboard
+    out=Image.new('RGB',(WID,HEIGHT),(244,247,250));d=ImageDraw.Draw(out);d.text((10,10),title,fill=(23,32,45),font=font(19))
+                                                                                                                    ~~~~^^^^
+  File "${ANIMAKE_BODY_STUDY_ROOT}/evaluate.py", line 68, in font
+    def font(sz):return ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',sz)
+                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_PYTHON_ENV}/lib/python3.14/site-packages/PIL/ImageFont.py", line 891, in truetype
+    return freetype(font)
+  File "${ANIMAKE_HISTORICAL_PYTHON_ENV}/lib/python3.14/site-packages/PIL/ImageFont.py", line 888, in freetype
+    return FreeTypeFont(font, size, index, encoding, layout_engine)
+  File "${ANIMAKE_HISTORICAL_PYTHON_ENV}/lib/python3.14/site-packages/PIL/ImageFont.py", line 302, in __init__
+    self.font = core.getfont(
+                ~~~~~~~~~~~~^
+        font, size, index, encoding, layout_engine=layout_engine
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+OSError: cannot open resource

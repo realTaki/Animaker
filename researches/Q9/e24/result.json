@@ -1,0 +1,211 @@
+{
+  "scope": "Actual native CC0 Sick full pleated skirt, oracle actual visible 2D material mark correspondence and known original topology/skin/two rims. One matched periodic smooth section A and pose-aware real body radial clearance B; both identical, no geometry result from clearance contrast.",
+  "verdict": "Both strict rejected 4/8 + actual visual reject. No demonstrated added pose-clearance utility on this already-clear sample. Shape/crease observation and representation limitation, not proof against collision-aware fit.",
+  "summary": {
+    "A": {
+      "mean_unseen_RMS_mm": 6.994831462566279,
+      "max_unseen_RMS_mm": 7.029862366809941,
+      "max_unseen_p95_mm": 12.802081233083264,
+      "mean_iou": 0.9799513917909906,
+      "min_iou": 0.9672891355432228,
+      "mean_contour_px": 1.93918788542885,
+      "min_area_ratio": 0.06304731846241932,
+      "max_near_zero": 0,
+      "max_opposite": 108,
+      "max_first_band_turn_delta_p95_deg": 12.988299887578767,
+      "new_pair_occurrence": {
+        "self": 0,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      },
+      "max_rim_mm": 0.0,
+      "native_CPU_mm_max": 0.00012306590784632606,
+      "return_mm_max": 2.4528001642332907e-08,
+      "qual_views": 40,
+      "gates": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": true,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8_native_numeric": true
+      }
+    },
+    "B": {
+      "mean_unseen_RMS_mm": 6.994831462566279,
+      "max_unseen_RMS_mm": 7.029862366809941,
+      "max_unseen_p95_mm": 12.802081233083264,
+      "mean_iou": 0.9799513917909906,
+      "min_iou": 0.9672891355432228,
+      "mean_contour_px": 1.93918788542885,
+      "min_area_ratio": 0.06304731846241932,
+      "max_near_zero": 0,
+      "max_opposite": 108,
+      "max_first_band_turn_delta_p95_deg": 12.988299887578767,
+      "new_pair_occurrence": {
+        "self": 0,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      },
+      "max_rim_mm": 0.0,
+      "native_CPU_mm_max": 0.00012306590784632606,
+      "return_mm_max": 2.4528001642332907e-08,
+      "qual_views": 40,
+      "gates": {
+        "G1": true,
+        "G2": true,
+        "G3": false,
+        "G4": true,
+        "G5": false,
+        "G6": false,
+        "G7": false,
+        "G8_native_numeric": true
+      }
+    }
+  },
+  "gates": {
+    "A": {
+      "G1": true,
+      "G2": true,
+      "G3": false,
+      "G4": true,
+      "G5": false,
+      "G6": false,
+      "G7": false,
+      "G8_native_and_stock_static": true
+    },
+    "B": {
+      "G1": true,
+      "G2": true,
+      "G3": false,
+      "G4": true,
+      "G5": false,
+      "G6": false,
+      "G7": false,
+      "G8_native_and_stock_static": true
+    }
+  },
+  "passed": {
+    "A": 4,
+    "B": 4
+  },
+  "comparative": {
+    "A_target_new": 0,
+    "B_target_new": 0,
+    "reduction": null,
+    "gates": {
+      "novel_target_contact_gain": null,
+      "not_worse_other_contacts": true,
+      "held_shape": true
+    }
+  },
+  "fit": {
+    "A": {
+      "marker_RMS_mm": 5.406847897398338,
+      "max_marker_mm": 11.593833420667222,
+      "objective": 3800.2591775615083
+    },
+    "B_solver": {
+      "success": true,
+      "status": 0,
+      "message": "Optimization terminated successfully",
+      "iterations": 1,
+      "max_constraint_shortfall_mm": 0.0
+    },
+    "development_constraint_support": {
+      "rest": {
+        "samples": 1934,
+        "ray_hits": 1748,
+        "near_lt8mm": 590,
+        "violations_lt1mm": 0,
+        "immutable_near": 37,
+        "immutable_violations": 0,
+        "row_count": 553,
+        "min_gap_mm": 1.4767517198935807,
+        "min_mutable_gap_mm": 1.654379720186866
+      },
+      "left_forward25": {
+        "samples": 1934,
+        "ray_hits": 1715,
+        "near_lt8mm": 586,
+        "violations_lt1mm": 0,
+        "immutable_near": 36,
+        "immutable_violations": 0,
+        "row_count": 550,
+        "min_gap_mm": 1.4767517198935807,
+        "min_mutable_gap_mm": 1.654379720186866
+      },
+      "adduct15": {
+        "samples": 1934,
+        "ray_hits": 1919,
+        "near_lt8mm": 589,
+        "violations_lt1mm": 0,
+        "immutable_near": 37,
+        "immutable_violations": 0,
+        "row_count": 552,
+        "min_gap_mm": 1.4767517198935807,
+        "min_mutable_gap_mm": 1.654379720186866
+      }
+    },
+    "constraint_rows": 1655,
+    "constraint_violating_at_A": 0,
+    "seconds": {
+      "A_least_squares": 0.0038525279378518462,
+      "construct_actual_native_clearance": 1.8116890880046412,
+      "B_solver": 0.015318073914386332
+    },
+    "B_qualified": true,
+    "B_max_scalar_change_mm": 0.0,
+    "B_max_P_change_mm": 0.0,
+    "B": {
+      "marker_RMS_mm": 5.406847897398338,
+      "max_marker_mm": 11.593833420667222,
+      "objective": 3800.2591775615083
+    }
+  },
+  "actual_fold_diagnosis": {
+    "rest_source_relative_opposite": 108,
+    "on_actual_source_ge45deg_fold": 101,
+    "rest_area_ratio_lt025": 17,
+    "rest_normal_angle_p95_deg": 114.93082015689487,
+    "source_y_mm_range": [
+      600.0200510025024,
+      736.0175649325053
+    ]
+  },
+  "source_qualification": {
+    "actual_markers": 106,
+    "actual_2d_observations": 580,
+    "actual_held_views": 40,
+    "source_faces": 1259,
+    "source_used_vertices": 675,
+    "native_union_joints": 77
+  },
+  "artifact_sha256": {
+    "source-qualification.sha256": "b47846cfe2051e470701ae71de49e61e4c2b41b415b169876c4c85c676d62b39",
+    "prefit.sha256": "dc3dab77cdfe1e1ca748bb7bb190df3fcbbc59985bf49f82c14437bba518289b",
+    "fit-freeze.sha256": "eaee9242ceb967e74f86e797d27c0d590e05d5294a2cfe89b77a9f427ae203d1",
+    "candidate-freeze.sha256": "80d19fb526f234ad1ee3d6b4345da6efa66b5765d502114a9ba951ebd86af957",
+    "evaluation.json": "f9aa5c0cdfd91e16226fbb4809716213b90f53ea6b85a2b5482de65f5c1718e2",
+    "fit-receipt.json": "0621591babafaf2f1ff7f9a2b48fd293d6b349a3ffd85aa8ce56a3d90a1d41fe",
+    "stock-native-receipt.json": "cc79d536a6adb0a89715dc58a3b6e628a96ccc1099051e97e288e8c5d986b3da",
+    "failure-diagnosis.json": "e9cb0fa599223c53aec588d65e39924ea3f33770531589d7e5955b76c69e4c49",
+    "actual-stock-comparison.jpg": "0f83f804323e90b4091ed7892218e353830e8985dd77e237a1add3ecee7b838f",
+    "actual-fold-failure.png": "22081dfbd3427200a0c0eb4c8bf3458875bfa4c3c673333e493cb6aec653af60",
+    "actual-visible-chart-qualification.png": "b0f05e1dea28ff5d4cf10a8f132ce1a080a777a167949556dae3d3097703950f"
+  },
+  "candidate_sha256": {
+    "source": "7b74a777ba85bec67d9d16a4587cc6c73a5b3ddf4f72946e63e0d2456f49f981",
+    "A": "702d5155f0d2b2a57ae6905a54038aaefea5cf417eb9e4b8483e36cf6a2c4b2c",
+    "B": "702d5155f0d2b2a57ae6905a54038aaefea5cf417eb9e4b8483e36cf6a2c4b2c"
+  },
+  "stock_static_position_reader_exact": true,
+  "stock_native_skin1_scope": "Native full8 PosedGLB readback separately verified; stock screenshots static exact full8 native CPU model states, not Three.js native >4-weight skin consumer.",
+  "visual_review": "Source native vertical folds remain sharp/channelled through motion; A=B visibly melts and distorts them, despite very similar envelope. Actual stock screenshot examined, not a human preference rating. No whole art claim."
+}

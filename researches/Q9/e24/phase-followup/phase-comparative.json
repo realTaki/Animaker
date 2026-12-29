@@ -1,0 +1,101 @@
+{
+  "actual_source_rest_fixed_fold_edges": 289,
+  "per_pose": [
+    {
+      "pose": "rest",
+      "A": {
+        "fold_turn_delta_p95_deg": 132.12554435286341,
+        "mean_deg": 54.14559228789433
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.68009456042304,
+        "mean_deg": 27.429043630160326
+      }
+    },
+    {
+      "pose": "left_forward33",
+      "A": {
+        "fold_turn_delta_p95_deg": 131.69067492483734,
+        "mean_deg": 53.16060353036955
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.68009456042304,
+        "mean_deg": 27.548540239678488
+      }
+    },
+    {
+      "pose": "right_back24",
+      "A": {
+        "fold_turn_delta_p95_deg": 132.12554435286341,
+        "mean_deg": 54.38038990062709
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.64965225634226,
+        "mean_deg": 27.140505950478516
+      }
+    },
+    {
+      "pose": "asym_abduct",
+      "A": {
+        "fold_turn_delta_p95_deg": 132.21417351396008,
+        "mean_deg": 54.447607444907554
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.8058872591808,
+        "mean_deg": 27.709096150322072
+      }
+    },
+    {
+      "pose": "mixed_walk_fresh",
+      "A": {
+        "fold_turn_delta_p95_deg": 129.68039890144908,
+        "mean_deg": 53.29645690984989
+      },
+      "B": {
+        "fold_turn_delta_p95_deg": 77.34129605746627,
+        "mean_deg": 27.064352018792015
+      }
+    }
+  ],
+  "fresh_summary": {
+    "A": {
+      "mean_unseen_RMS_mm": 6.011726553836077,
+      "opposite_face_occurrences": 413,
+      "fold_turn_error_p95_deg": 132.34202076654384,
+      "mean_IoU": 0.9861186043670934,
+      "fresh_new_contact_occurs": {
+        "self": 0,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      }
+    },
+    "B": {
+      "mean_unseen_RMS_mm": 4.35413168783031,
+      "opposite_face_occurrences": 30,
+      "fold_turn_error_p95_deg": 78.01083010623499,
+      "mean_IoU": 0.9917524314091722,
+      "fresh_new_contact_occurs": {
+        "self": 10,
+        "Panties": 0,
+        "Cloth": 0,
+        "Socks": 0,
+        "SiroinoSotai_PC": 0
+      }
+    }
+  },
+  "relative_effect": {
+    "RMS_gain": 0.27572692323273706,
+    "opposing_occurrence_reduction": 0.927360774818402,
+    "fold_angle_p95_gain": 0.41053620267859636,
+    "IoU_change": 0.005633827042078821
+  },
+  "relative_gates": {
+    "G1": true,
+    "G2": true,
+    "G3": true,
+    "G4": false
+  },
+  "scope": "Fresh 4 actual native held peaks only for relative fold gain; absolute previous evaluation includes new angles at historically exposed rest. Prior evaluation contact-comparison shadow not applicable; its eight absolute gates still exact."
+}

@@ -3634,6 +3634,38 @@
             },
             "evidence": "researches/Q3/e28/experiment.ipynb"
           }
+        },
+        {
+          "id": "e29",
+          "title": {
+            "en": "Actual returning curl correspondence",
+            "zh": "实际回折卷发对应"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Observed alignment improves; held gain below threshold, volume excess and shape reject.",
+            "zh": "观察对齐改善；留出改善低于门槛、体积超量及形状失败。"
+          },
+          "link": "researches/Q3/e29/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can branch-aware two-view matching handle a genuinely returning native curl?",
+              "zh": "分支感知双视角对应能否处理真实回折原生卷发？"
+            },
+            "comparison": {
+              "en": "Actual private Carlotta source with two observed isolated masks; same240T RMF sweep, A equal projected arc vs B branch-constrained epipolar DTW.",
+              "zh": "真实私有Carlotta源、两可见隔离掩膜；同240面RMF扫掠，A投影等弧对B分支约束对极DTW。"
+            },
+            "criteria": {
+              "en": "Exact closed240T, zero self; held mean/min IoU≥.80/.70, negative-space≥.90, ≥4/6 qualified path views RMS≤5px, root/tip≤10px, native RMS≤2mm, no new context category. B path gain≥15% plus comparative noninferiority. Volume is diagnostic.",
+              "zh": "封闭240面、自穿插0；留出均/最小IoU≥.80/.70、负空间≥.90、≥4/6合格路径视角RMS≤5px、根/尖≤10px、原生RMS≤2毫米、无新环境类别。B路径改善≥15%及比较非劣。体积为诊断。"
+            },
+            "conclusion": {
+              "en": "Training Y11.774→1.891px; held7.224→6.285px (13%<15%), true volume+56–58%, worst IoU.548. Both4/6 and B4/6 comparison; strict contact zero. Restricted source scalar only.",
+              "zh": "训练Y11.774→1.891px；留出7.224→6.285px（13%<15%），真实体积超56–58%、最差IoU.548。两组4/6、B比较4/6；严格接触零。限制源仅标量。"
+            },
+            "evidence": "researches/Q3/e29/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5098,6 +5130,102 @@
               "zh": "B特征RMS降16.9%、尖端降68.7%、最差片降41.8%，宏误差略增；留出轮廓近精确。两组绝对6/7、B比较4/6，新增真实接触对失败，非整体美术结论。"
             },
             "evidence": "researches/Q9/e23/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e24",
+          "title": {
+            "en": "Actual periodic skirt chart and phase",
+            "zh": "实际周期裙片及相位图"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Original clearance A=B4/8; phase improves shape, B5/8 but new strict self pairs.",
+            "zh": "原间隙A=B4/8；相位改善形状，B5/8但新增严格自穿插。"
+          },
+          "link": "researches/Q9/e24/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can actual clearance or rail phase recover a native pleated skirt with moving physical validity?",
+              "zh": "实际间隙或导线相位能否恢复原生裙褶及动态物理正确？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick1259T: original harmonic vs pose clearance (same A/B). Later same205 marks/72 vectors harmonic vs actual observed phase chart.",
+              "zh": "真实CC0 Sick1259面：原调和对姿态间隙（A/B相同）；后同205标记/72向量，调和对实测相位图。"
+            },
+            "criteria": {
+              "en": "Exact native attrs/rim, no novel strict pairs; unseen RMS≤5mm/p95≤10, held owner mean/min≥.95/.90, area≥.25/no opposite facet, seam p95≤10°, mark RMS≤3mm; phase relative held gains.",
+              "zh": "原生属性/边界精确、无新严格对；未见RMS≤5/p95≤10毫米、留出均/最小≥.95/.90、面积≥.25/无反向面、接缝p95≤10°、标记RMS≤3毫米；相位相对改善。"
+            },
+            "conclusion": {
+              "en": "Original A=B4/8 (all clearance already valid), mask98% but pleat missing. Phase B5/8,3/4 comparison, RMS6.012→4.354mm, opposing occurrences413→30, but10 new strict self occurrences. No full motion.",
+              "zh": "原A=B4/8（间隙已合格），98%掩膜但褶皱缺失。相位B5/8、比较3/4，RMS6.012→4.354毫米、反向发生413→30，但新增10严格自穿插；非完整动作。"
+            },
+            "evidence": "researches/Q9/e24/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e25",
+          "title": {
+            "en": "Native Mobile hip weight reuse",
+            "zh": "原生移动端髋部权重复用"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Actual held .875→.840mm; improvement too small and two novel native pairs, 7/10 reject.",
+            "zh": "实际留出.875→.840毫米；改善过小且两新增原生对，7/10失败。"
+          },
+          "link": "researches/Q9/e25/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does related native source motion improve the authored Mobile hip weights?",
+              "zh": "相关原生运动能否改善作者原生Mobile髋部权重？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino PC16,704T donor, Mobile authored3,500T, same60 bind; A original weights, B adjusts45 existing eligible rows, same geometry/attrs.",
+              "zh": "真实CC0 Siroino PC16704面源、作者Mobile3500面、同60绑定；A原权重、B调整45合格点，同几何属性。"
+            },
+            "criteria": {
+              "en": "Held RMS improvement≥10% and≥.2mm, dense/sparse group noninferiority≤.1mm, depth≤A+.1mm, contour≤A+.3px, IoU≥A-.005, zero novel native strict IDs.",
+              "zh": "留出RMS改善≥10%且≥.2毫米、稠密/稀疏组非劣≤.1毫米、深度≤A+.1毫米、轮廓≤A+.3px、IoU≥A-.005、无新增原生对。"
+            },
+            "conclusion": {
+              "en": "A .8747 B .8398mm (<.2mm,~4%); two new H1 source-relative contacts, 7/10 reject. Strong authored incumbent remains.",
+              "zh": "A .8747 B .8398毫米（<.2毫米、约4%），H1两新增源相对接触，7/10失败；原作者权重更优。"
+            },
+            "evidence": "researches/Q9/e25/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e26",
+          "title": {
+            "en": "Sparse native body parameter inversion",
+            "zh": "稀疏原生体型参数反演"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Dense A7/7; sparse B6/7, 89% fewer observations but 43 novel native contacts.",
+            "zh": "稠密A7/7；稀疏B6/7，观测少89%但新增43原生接触发生。"
+          },
+          "link": "researches/Q9/e26/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "How much can sparse sectional measurements recover from a known local body shape basis without losing physical detail?",
+              "zh": "已知局部身体函数下稀疏截面观测能恢复多少而不损失物理细节？"
+            },
+            "comparison": {
+              "en": "Actual Siroino PC three original global size endpoints withheld from known28 local keys/8 regions, A474 dense vs B52 sparse endpoints, actual native held/pose.",
+              "zh": "真实Siroino PC三个原全局体型端点不入28局部键/8区函数库，A474稠密对B52稀疏测量，实际原生留出/姿态。"
+            },
+            "criteria": {
+              "en": "Rest RMS≤3mm, moved RMS≤4mm, held mean/min IoU≥.985/.97, depth≤3mm, max flex RMS≤4mm, no novel strict pairs, native exact attrs; B≥60% fewer measurements/noninferiority.",
+              "zh": "静态RMS≤3毫米、运动点≤4毫米、留出均/最小IoU≥.985/.97、深度≤3毫米、弯曲RMS≤4毫米、无新严格对、原生属性精确；B少≥60%测量及非劣。"
+            },
+            "conclusion": {
+              "en": "A7/7, B6/7 and5/7 comparison; sub-mm geometry, sparse 89.03% fewer, still43 new source-relative pairs mainly fingers. Known source only; tiny physical differences matter.",
+              "zh": "A7/7、B6/7及比较5/7；亚毫米几何、稀疏少89.03%，仍43新增源相对对主要在手指。仅已知源；细微物理差异重要。"
+            },
+            "evidence": "researches/Q9/e26/experiment.ipynb"
           }
         }
       ]
@@ -7189,6 +7317,198 @@
       "caption": {
         "en": "Feature RMS−16.9%, tip−68.7% but native source-relative new contacts.",
         "zh": "特征RMS降16.9%、尖端降68.7%，仍新增源相对原生接触。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-qualification",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual native skirt qualification",
+        "zh": "实际原生裙片资格"
+      },
+      "caption": {
+        "en": "True native material chart and physical boundary.",
+        "zh": "实际原生材质参数图与物理边界。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-visible-chart",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual visible original chart observations",
+        "zh": "实际原参数图可见观测"
+      },
+      "caption": {
+        "en": "Calibrated source-assisted visible material observations.",
+        "zh": "标定源辅助可见材质观测。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-fold-failure",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual initial fold failure",
+        "zh": "实际初始褶皱失败"
+      },
+      "caption": {
+        "en": "Original A=B, visible silhouette but opposing native facets.",
+        "zh": "原A=B，轮廓接近但原生面反向。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-held",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual original native comparison",
+        "zh": "实际原始原生对比"
+      },
+      "caption": {
+        "en": "Both exact same native candidate; clearance inactive, no shape gain.",
+        "zh": "两组原生候选字节相同；间隙约束不活跃，无形状改进。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-phase-source",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual observed rail-phase support",
+        "zh": "实际观测导线相位支撑"
+      },
+      "caption": {
+        "en": "Qualified actual longitudinal rails with same control budget.",
+        "zh": "合格实际纵向导线，同控制预算。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-phase-stock",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual phase-corrected native comparison",
+        "zh": "实际相位修正原生对比"
+      },
+      "caption": {
+        "en": "Improved visible pleat direction, physical output still rejects.",
+        "zh": "褶皱方向可见提升，物理结果仍失败。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-phase-held",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual held phase guide view",
+        "zh": "实际留出相位导线视图"
+      },
+      "caption": {
+        "en": "Fresh held unseen RMS6.012→4.354mm, comparable geometry/normal guard.",
+        "zh": "新留出未观测RMS6.012→4.354毫米，几何/法线门槛。"
+      }
+    },
+    {
+      "id": "q9-native-skirt-phase-contact",
+      "qid": "Q9/e24",
+      "title": {
+        "en": "Actual novel self-contact witness",
+        "zh": "实际新增自穿插见证"
+      },
+      "caption": {
+        "en": "10 novel occurrences, six exact source-relative physical pair IDs; no full acceptance.",
+        "zh": "10新增发生、6精确源相对物理对；非整体通过。"
+      }
+    },
+    {
+      "id": "q9-native-hip-compact",
+      "qid": "Q9/e25",
+      "title": {
+        "en": "Actual authored Mobile vs local weight adjustment",
+        "zh": "实际原作Mobile与局部权重调整"
+      },
+      "caption": {
+        "en": "Matched native target with strong original weights; small held difference.",
+        "zh": "匹配原生目标，原权重强，留出差距小。"
+      }
+    },
+    {
+      "id": "q9-native-hip-contacts",
+      "qid": "Q9/e25",
+      "title": {
+        "en": "Actual two new native contact witnesses",
+        "zh": "实际两新增原生接触见证"
+      },
+      "caption": {
+        "en": "Two novel source-relative H1 strict pair IDs disqualify adjustment.",
+        "zh": "两H1新增源相对严格对使调整失败。"
+      }
+    },
+    {
+      "id": "q9-native-hip-stock",
+      "qid": "Q9/e25",
+      "title": {
+        "en": "Actual held native hip motion",
+        "zh": "实际留出原生髋部运动"
+      },
+      "caption": {
+        "en": "Same geometry, attributes and rig; actual controlled joint diagnostic.",
+        "zh": "同几何、属性与骨架；实际关节诊断。"
+      }
+    },
+    {
+      "id": "q9-native-body-sparse-metrics",
+      "qid": "Q9/e26",
+      "title": {
+        "en": "Actual sparse native body measurements",
+        "zh": "实际稀疏原生身体测量"
+      },
+      "caption": {
+        "en": "52 vs474 measured endpoints; global native author keys withheld.",
+        "zh": "52对474观测端点；全局作者体型键不入拟合。"
+      }
+    },
+    {
+      "id": "q9-native-body-parametric-fit",
+      "qid": "Q9/e26",
+      "title": {
+        "en": "Actual native body shape comparison",
+        "zh": "实际原生身体形状对比"
+      },
+      "caption": {
+        "en": "Dense/sparse near-identical shape under fixed known source families.",
+        "zh": "固定已知源函数下稀密观测形状近似。"
+      }
+    },
+    {
+      "id": "q9-native-body-parametric-motion",
+      "qid": "Q9/e26",
+      "title": {
+        "en": "Actual native pose comparison",
+        "zh": "实际原生姿态对比"
+      },
+      "caption": {
+        "en": "Actual source-relative body diagnostic native motion, not captured action.",
+        "zh": "实际源相对原生身体诊断动作，非动捕。"
+      }
+    },
+    {
+      "id": "q9-native-body-hand-contact",
+      "qid": "Q9/e26",
+      "title": {
+        "en": "Actual novel sparse hand contact",
+        "zh": "实际稀疏观测新增手部接触"
+      },
+      "caption": {
+        "en": "Small hand changes invisible in broad silhouette; source-relative strict pairs fail.",
+        "zh": "手部微差在大轮廓不可见；源相对严格对失败。"
+      }
+    },
+    {
+      "id": "q3-native-c-return-scalar",
+      "qid": "Q3/e29",
+      "title": {
+        "en": "Actual returning curl scalar comparison",
+        "zh": "实际回折卷发标量对比"
+      },
+      "caption": {
+        "en": "Observed branch-matching improves alignment but held and volume gates fail. Restricted source, scalar only.",
+        "zh": "观测分支匹配改善对齐，但留出与体积失败；限制源仅标量。"
       }
     }
   ],

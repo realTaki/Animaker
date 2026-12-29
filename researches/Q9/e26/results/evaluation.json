@@ -1,0 +1,1923 @@
+{
+  "protocolSHA": "134c44af8ac912fed9bde362336e7d3a58d31475880cdf37b4379e978e31afc0",
+  "candidateFreezeSHA": "2ba16745721762ac9a44ff3345fd77af80a78bfae595b9ce93a5c555deade7c8",
+  "authorTargetLockSHA": "86166dc013e05001433ebcbc660becabd4de0c5f742c84c5151610201ee7d890",
+  "actualNativeGLBSourceSHA": "00bef6f5b2e095a557ebab89c50f56a558ca7c3236210f55f67135c081292029",
+  "actualNativeSourceReadback": {
+    "originalV": 8421,
+    "rawAttributeV": 9807,
+    "physicalUsedV": 8421,
+    "triangles": 16704,
+    "all98NativeShapePNExact": true,
+    "all4UVExact": true,
+    "sourceNormalPositionIndexExact": true,
+    "jointCount": 60,
+    "inverseBindExact": true,
+    "sourceCommonNaNWeightRepair": [
+      [
+        55,
+        801
+      ],
+      [
+        57,
+        73
+      ],
+      [
+        59,
+        69
+      ]
+    ],
+    "repairedSourceWeightMaxReadbackError": 1.0823085905276031e-07,
+    "sourceNativeEncoderWeightSlotsByteExact": true,
+    "actualOriginalClip": "Combined_L"
+  },
+  "actualCases": [
+    {
+      "case": "case01",
+      "actualAuthorTarget": {
+        "actualAuthorGlobalKey": "All_Slim",
+        "actualStoredStrength": 1.0,
+        "targetPSHA": "acbf2c233150543a395aa3a9647136cbb358e07fe5455dd095096da10b2d0ad8",
+        "sourceDeltaSHA": "dc8fd89ebafea6e361549539ce4390a32e4dd531e4913e42990962fffd07f9ee",
+        "actualTargetMovedV": 6778
+      },
+      "oracleRepresentationFloor": {
+        "branches": [
+          {
+            "class": "Slim",
+            "oracleW": [
+              1.0,
+              0.9985818024893788,
+              0.9990716653288199,
+              1.0,
+              0.9999999778503467,
+              0.9999998717955354,
+              1.0,
+              0.9985842499490555
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 0.09851967769389296,
+              "meanMM": 0.013576189567088679,
+              "p95MM": 0.012565935034186446,
+              "maxMM": 1.8363475669194584
+            },
+            "activeGroupCount": 8
+          },
+          {
+            "class": "Medium",
+            "oracleW": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 6.220916647228872,
+              "meanMM": 4.92678316888388,
+              "p95MM": 10.437706889098152,
+              "maxMM": 18.176711597006047
+            },
+            "activeGroupCount": 7
+          },
+          {
+            "class": "Large",
+            "oracleW": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 6.220916647228872,
+              "meanMM": 4.92678316888388,
+              "p95MM": 10.437706889098152,
+              "maxMM": 18.176711597006047
+            },
+            "activeGroupCount": 7
+          }
+        ],
+        "best": {
+          "class": "Slim",
+          "oracleW": [
+            1.0,
+            0.9985818024893788,
+            0.9990716653288199,
+            1.0,
+            0.9999999778503467,
+            0.9999998717955354,
+            1.0,
+            0.9985842499490555
+          ],
+          "trueRMS": {
+            "N": 8421,
+            "rmsMM": 0.09851967769389296,
+            "meanMM": 0.013576189567088679,
+            "p95MM": 0.012565935034186446,
+            "maxMM": 1.8363475669194584
+          },
+          "activeGroupCount": 8
+        },
+        "scope": "Oracle after freeze, true target P only to explain representation loss, not a fit candidate."
+      },
+      "arms": {
+        "seed": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 6.220916647228872,
+            "meanMM": 4.92678316888388,
+            "p95MM": 10.437706889098152,
+            "maxMM": 18.176711597006047
+          },
+          "trueMovedTargetGeometry": {
+            "N": 6778,
+            "rmsMM": 6.934025489417497,
+            "meanMM": 6.12104303880923,
+            "p95MM": 11.091810994033743,
+            "maxMM": 18.176711597006047
+          },
+          "heldMeanIoU": 0.8823649267218953,
+          "heldMinIoU": 0.8696462433793238,
+          "heldMeanDepthMAEMM": 8.501126090384755,
+          "heldMeanContourPx": 1.8731278896331787
+        },
+        "A": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.11416650982595737,
+            "meanMM": 0.017365134348263287,
+            "p95MM": 0.002861224669990471,
+            "maxMM": 1.8363475669194584
+          },
+          "trueMovedTargetGeometry": {
+            "N": 6778,
+            "rmsMM": 0.12725347874528808,
+            "meanMM": 0.02155680541483301,
+            "p95MM": 0.003231083861703218,
+            "maxMM": 1.8363475669194584
+          },
+          "heldMeanIoU": 0.9994581839149589,
+          "heldMinIoU": 0.9994363445062378,
+          "heldMeanDepthMAEMM": 0.033633346365252545,
+          "heldMeanContourPx": 0.006743927858769894
+        },
+        "B": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.09866444845491436,
+            "meanMM": 0.010484863555236854,
+            "p95MM": 0.0006556510925292969,
+            "maxMM": 1.8363475669194584
+          },
+          "trueMovedTargetGeometry": {
+            "N": 6778,
+            "rmsMM": 0.10997439630900123,
+            "meanMM": 0.013008349929462079,
+            "p95MM": 0.0013296206489727147,
+            "maxMM": 1.8363475669194584
+          },
+          "heldMeanIoU": 0.9997798088859243,
+          "heldMinIoU": 0.9997744615268954,
+          "heldMeanDepthMAEMM": 0.014973834781768128,
+          "heldMeanContourPx": 0.002880873391404748
+        }
+      },
+      "views": {
+        "0": {
+          "angle": 0,
+          "held": false,
+          "metrics": {
+            "seed": {
+              "IoU": 0.850105021959137,
+              "symmetricContourPx": 1.959415316581726,
+              "actualCommonDepthMAEMM": 6.461477065825206,
+              "sourcePixels": 26714,
+              "candidatePixels": 31420,
+              "commonPixels": 26712
+            },
+            "A": {
+              "IoU": 0.9992518889803247,
+              "symmetricContourPx": 0.007554515264928341,
+              "actualCommonDepthMAEMM": 0.02471156097163964,
+              "sourcePixels": 26714,
+              "candidatePixels": 26734,
+              "commonPixels": 26714
+            },
+            "B": {
+              "IoU": 1.0,
+              "symmetricContourPx": 0.0,
+              "actualCommonDepthMAEMM": 0.005987290948188028,
+              "sourcePixels": 26714,
+              "candidatePixels": 26714,
+              "commonPixels": 26714
+            }
+          },
+          "actualRGBSHA": {
+            "target": "7cb138273e3c27d78cb4fb7fd95c9ec5e0a26cd322adb887929fc2f177653e4e",
+            "seed": "9d7e752797700c5177b6cef705f82047a97fb752d8b28ed1291e7c46eef289d8",
+            "A": "cb5bdf8acbe6243f0cbf29fc052916f2406cd8dec6bfed02afdbbf6ada95120c",
+            "B": "68edc7f43945ce5d4558ce83e6e2a06c9a7cac06061d4f2432ac6cf824109de3"
+          }
+        },
+        "90": {
+          "angle": 90,
+          "held": false,
+          "metrics": {
+            "seed": {
+              "IoU": 0.8939181435675124,
+              "symmetricContourPx": 1.5278856754302979,
+              "actualCommonDepthMAEMM": 11.37026456382334,
+              "sourcePixels": 14028,
+              "candidatePixels": 15680,
+              "commonPixels": 14022
+            },
+            "A": {
+              "IoU": 0.9995012113438791,
+              "symmetricContourPx": 0.007041484117507935,
+              "actualCommonDepthMAEMM": 0.030800494447138265,
+              "sourcePixels": 14028,
+              "candidatePixels": 14033,
+              "commonPixels": 14027
+            },
+            "B": {
+              "IoU": 0.9999287140005703,
+              "symmetricContourPx": 0.0008795074536465108,
+              "actualCommonDepthMAEMM": 0.005447147175542018,
+              "sourcePixels": 14028,
+              "candidatePixels": 14027,
+              "commonPixels": 14027
+            }
+          },
+          "actualRGBSHA": {
+            "target": "9bea4c535d4a3d4ff5dc237263b9d8d69f828188a726bb20ed7b9a3231e442e3",
+            "seed": "bb147b700274a7762d8319c80059e0980ffe6ec49df924d5222dd4f4282f9f99",
+            "A": "5072ef4dc2077599c89338117fe66819446dbeb803f04a06ed5c6ee492dc1e75",
+            "B": "2682d0a4c383b3e91eda78d1ddc9e47baa6774f59cf7ee92cc5b481a9cb8c040"
+          }
+        },
+        "-35": {
+          "angle": -35,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.8696462433793238,
+              "symmetricContourPx": 1.9520814418792725,
+              "actualCommonDepthMAEMM": 7.422953711492431,
+              "sourcePixels": 26600,
+              "candidatePixels": 30585,
+              "commonPixels": 26599
+            },
+            "A": {
+              "IoU": 0.9994363445062378,
+              "symmetricContourPx": 0.006273525767028332,
+              "actualCommonDepthMAEMM": 0.025694018885688508,
+              "sourcePixels": 26600,
+              "candidatePixels": 26609,
+              "commonPixels": 26597
+            },
+            "B": {
+              "IoU": 0.9997744615268954,
+              "symmetricContourPx": 0.002509410260245204,
+              "actualCommonDepthMAEMM": 0.008158336503518599,
+              "sourcePixels": 26600,
+              "candidatePixels": 26600,
+              "commonPixels": 26597
+            }
+          },
+          "actualRGBSHA": {
+            "target": "54fb1304481edae6e86363cc91fc319af77e4aa998dc7728ee0e964816b84abb",
+            "seed": "75c1ab85e88af523615dbd19b7d189baf63fe4d6a397090a964ac9ff1aac2ce9",
+            "A": "9b40f6b294a84270ca684216f7d95cb1383c58f068c77adaa311599df3161358",
+            "B": "d56c88281e331fcba9383540784d74d5c6b4c0f663351a6c720970d616599260"
+          }
+        },
+        "35": {
+          "angle": 35,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.8696462433793238,
+              "symmetricContourPx": 1.9520814418792725,
+              "actualCommonDepthMAEMM": 7.422954155483195,
+              "sourcePixels": 26600,
+              "candidatePixels": 30585,
+              "commonPixels": 26599
+            },
+            "A": {
+              "IoU": 0.9994363445062378,
+              "symmetricContourPx": 0.006273525767028332,
+              "actualCommonDepthMAEMM": 0.0256967661919575,
+              "sourcePixels": 26600,
+              "candidatePixels": 26609,
+              "commonPixels": 26597
+            },
+            "B": {
+              "IoU": 0.9997744615268954,
+              "symmetricContourPx": 0.002509410260245204,
+              "actualCommonDepthMAEMM": 0.008161815012579477,
+              "sourcePixels": 26600,
+              "candidatePixels": 26600,
+              "commonPixels": 26597
+            }
+          },
+          "actualRGBSHA": {
+            "target": "8158aede9a2f86ca3b825d60709783d2b289a4692988e0063b8c284bd7753018",
+            "seed": "7a8fb2837d82b4a66efe02d39917aee9cf45cd525d59d263d243eaacadd46edd",
+            "A": "d4adab9cacbc20b228f0cf6358e84a034180ba27a509cee496ed036c196bda50",
+            "B": "f44c4ad9c4938604f3f25e888a13bca024b1d79158ddf2e4d994b45f368b267f"
+          }
+        },
+        "-60": {
+          "angle": -60,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9014429517357523,
+              "symmetricContourPx": 1.754697561264038,
+              "actualCommonDepthMAEMM": 9.865901932156993,
+              "sourcePixels": 23561,
+              "candidatePixels": 26118,
+              "commonPixels": 23552
+            },
+            "A": {
+              "IoU": 0.9994909430280405,
+              "symmetricContourPx": 0.0074495309963822365,
+              "actualCommonDepthMAEMM": 0.04874940090912844,
+              "sourcePixels": 23561,
+              "candidatePixels": 23573,
+              "commonPixels": 23561
+            },
+            "B": {
+              "IoU": 0.9997878299244675,
+              "symmetricContourPx": 0.003438068088144064,
+              "actualCommonDepthMAEMM": 0.025164269987587664,
+              "sourcePixels": 23561,
+              "candidatePixels": 23566,
+              "commonPixels": 23561
+            }
+          },
+          "actualRGBSHA": {
+            "target": "c64527381e70095e76e8f0bd680dcf104ea58b7156f99cbe495abe872b1e853d",
+            "seed": "4cdfc8d85ab6621d7c6d519a84647ebf4fc66dc253819f2a3afe2bfec9bd8094",
+            "A": "53fd7faaa46d932258201fffe48c3213ddbf2242e6d594c931cfc613bca15e14",
+            "B": "d636a8c54332d5853de10d68e14237be0bf5177bd88d19f53a783955dbe7fbb6"
+          }
+        },
+        "60": {
+          "angle": 60,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9014429517357523,
+              "symmetricContourPx": 1.754697561264038,
+              "actualCommonDepthMAEMM": 9.865902180048169,
+              "sourcePixels": 23561,
+              "candidatePixels": 26118,
+              "commonPixels": 23552
+            },
+            "A": {
+              "IoU": 0.9994909430280405,
+              "symmetricContourPx": 0.0074495309963822365,
+              "actualCommonDepthMAEMM": 0.048749340039349554,
+              "sourcePixels": 23561,
+              "candidatePixels": 23573,
+              "commonPixels": 23561
+            },
+            "B": {
+              "IoU": 0.9997878299244675,
+              "symmetricContourPx": 0.003438068088144064,
+              "actualCommonDepthMAEMM": 0.025164853026598204,
+              "sourcePixels": 23561,
+              "candidatePixels": 23566,
+              "commonPixels": 23561
+            }
+          },
+          "actualRGBSHA": {
+            "target": "cce980969afaf7d30ce8a356c1cce550fe250400d262630aead9dfebdb9860d8",
+            "seed": "ee96973aa25e1eb676210073bda1495457fb368caf3ae4c1dfdbf3285327ddc2",
+            "A": "649da8683a4c0652c704d129500b32877c0d598fe8c7430a9ee892841e7838b9",
+            "B": "15445ef44b305891294e2aff1865d0e11297192e57e6e84ff077ae0f94ccaa59"
+          }
+        },
+        "145": {
+          "angle": 145,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.8696462433793238,
+              "symmetricContourPx": 1.9520814418792725,
+              "actualCommonDepthMAEMM": 7.927918472742991,
+              "sourcePixels": 26600,
+              "candidatePixels": 30585,
+              "commonPixels": 26599
+            },
+            "A": {
+              "IoU": 0.9994363445062378,
+              "symmetricContourPx": 0.006273525767028332,
+              "actualCommonDepthMAEMM": 0.019277205800138725,
+              "sourcePixels": 26600,
+              "candidatePixels": 26609,
+              "commonPixels": 26597
+            },
+            "B": {
+              "IoU": 0.9997744615268954,
+              "symmetricContourPx": 0.002509410260245204,
+              "actualCommonDepthMAEMM": 0.008219899378556704,
+              "sourcePixels": 26600,
+              "candidatePixels": 26600,
+              "commonPixels": 26597
+            }
+          },
+          "actualRGBSHA": {
+            "target": "ee09e11e8275257b567185ceb68909d72d9da86bf667e76012c3637505b10227",
+            "seed": "12a81f3e843f1c29243aa7d3aced2126a569a5b2f4f3e0d62f367ae98da6f2db",
+            "A": "c06947f5684b52fe153a1d33c08aac85a115b9e4975e0a28c37ea301a89741c8",
+            "B": "5fc94dd162c730738bb4ca937db6962de27c94abdd60c48a329c38969a6a5e35"
+          }
+        }
+      },
+      "actualNativeStates": {
+        "rest": {
+          "source": {
+            "strictPairs": 38,
+            "degenerate": 0,
+            "actualNativeRestVsAuthorDoubleGeometry": {
+              "N": 8421,
+              "rmsMM": 4.08516000589167e-05,
+              "meanMM": 3.6152447356718e-05,
+              "p95MM": 6.854535152075081e-05,
+              "maxMM": 0.00011845351888580578
+            }
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.11416650889094791,
+                "meanMM": 0.0173651342121169,
+                "p95MM": 0.0028612247044903,
+                "maxMM": 1.8363475487190042
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0,
+              "actualNativeRestVsFrozenDoubleGeometry": {
+                "N": 8421,
+                "rmsMM": 4.085139361039737e-05,
+                "meanMM": 3.6152317715559396e-05,
+                "p95MM": 6.854535152075081e-05,
+                "maxMM": 0.00011845355899635504
+              }
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.09866444757468157,
+                "meanMM": 0.010484863482587701,
+                "p95MM": 0.0006556510675388735,
+                "maxMM": 1.8363475487190042
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0,
+              "actualNativeRestVsFrozenDoubleGeometry": {
+                "N": 8421,
+                "rmsMM": 4.0851349943397934e-05,
+                "meanMM": 3.6152217566865344e-05,
+                "p95MM": 6.854535152075081e-05,
+                "maxMM": 0.00011845351888580578
+              }
+            }
+          }
+        },
+        "Combined_L_half": {
+          "source": {
+            "strictPairs": 38,
+            "degenerate": 0
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.11415282578935049,
+                "meanMM": 0.01736242367717958,
+                "p95MM": 0.0028612247044903,
+                "maxMM": 1.83634754821853
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.0986485885192231,
+                "meanMM": 0.010482448155791971,
+                "p95MM": 0.0006555790688556722,
+                "maxMM": 1.83634754821853
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            }
+          }
+        },
+        "Combined_L_full": {
+          "source": {
+            "strictPairs": 61,
+            "degenerate": 0
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.11411543449417252,
+                "meanMM": 0.01735482607496763,
+                "p95MM": 0.0028612247044903,
+                "maxMM": 1.8363475468042898
+              },
+              "strictPairs": 61,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.09860524776435838,
+                "meanMM": 0.01047568876035046,
+                "p95MM": 0.0006545911156972059,
+                "maxMM": 1.8363475468042898
+              },
+              "strictPairs": 61,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "case02",
+      "actualAuthorTarget": {
+        "actualAuthorGlobalKey": "All_M",
+        "actualStoredStrength": 1.0,
+        "targetPSHA": "971ec3fa805b6b9edbc9988a620971aada1625b13496ba626128c6960a0f2aba",
+        "sourceDeltaSHA": "3e8111bd52f85a4c2a09f8bd0ec8085f255b891d42f556047e502fa000c307c3",
+        "actualTargetMovedV": 4487
+      },
+      "oracleRepresentationFloor": {
+        "branches": [
+          {
+            "class": "Slim",
+            "oracleW": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 0.8509490806756816,
+              "meanMM": 0.4756607585932484,
+              "p95MM": 2.0065510865469305,
+              "maxMM": 4.691203526340853
+            },
+            "activeGroupCount": 8
+          },
+          {
+            "class": "Medium",
+            "oracleW": [
+              1.0,
+              1.0,
+              0.9999974827168661,
+              0.9999998210010188,
+              1.0,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 0.00020211066104756673,
+              "meanMM": 8.47055096645574e-05,
+              "p95MM": 0.000512738541784443,
+              "maxMM": 0.0009448007801515731
+            },
+            "activeGroupCount": 7
+          },
+          {
+            "class": "Large",
+            "oracleW": [
+              0.0,
+              0.46306827581865234,
+              0.9064762883102864,
+              0.03354656247703668,
+              0.03249621852897904,
+              0.0,
+              0.12370482152671763,
+              0.36222371971500816
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 0.74564449607623,
+              "meanMM": 0.45420460209981894,
+              "p95MM": 1.7531223467423371,
+              "maxMM": 4.053635615044578
+            },
+            "activeGroupCount": 7
+          }
+        ],
+        "best": {
+          "class": "Medium",
+          "oracleW": [
+            1.0,
+            1.0,
+            0.9999974827168661,
+            0.9999998210010188,
+            1.0,
+            0.0,
+            1.0,
+            1.0
+          ],
+          "trueRMS": {
+            "N": 8421,
+            "rmsMM": 0.00020211066104756673,
+            "meanMM": 8.47055096645574e-05,
+            "p95MM": 0.000512738541784443,
+            "maxMM": 0.0009448007801515731
+          },
+          "activeGroupCount": 7
+        },
+        "scope": "Oracle after freeze, true target P only to explain representation loss, not a fit candidate."
+      },
+      "arms": {
+        "seed": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.8509490806756816,
+            "meanMM": 0.4756607585932484,
+            "p95MM": 2.0065510865469305,
+            "maxMM": 4.691203526340853
+          },
+          "trueMovedTargetGeometry": {
+            "N": 4487,
+            "rmsMM": 1.165755229240973,
+            "meanMM": 0.8926895700861099,
+            "p95MM": 2.4195919514923423,
+            "maxMM": 4.691203526340853
+          },
+          "heldMeanIoU": 0.9811955086594766,
+          "heldMinIoU": 0.9785314349704047,
+          "heldMeanDepthMAEMM": 1.2641291528211671,
+          "heldMeanContourPx": 0.3104668498039246
+        },
+        "A": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.023821722067626876,
+            "meanMM": 0.0033353061380304557,
+            "p95MM": 0.00881490218417646,
+            "maxMM": 0.28685631187584665
+          },
+          "trueMovedTargetGeometry": {
+            "N": 4487,
+            "rmsMM": 0.0326344912126775,
+            "meanMM": 0.006251008199752698,
+            "p95MM": 0.01379702191307369,
+            "maxMM": 0.28685631187584665
+          },
+          "heldMeanIoU": 0.9998162418669558,
+          "heldMinIoU": 0.999744024573641,
+          "heldMeanDepthMAEMM": 0.011265892261750574,
+          "heldMeanContourPx": 0.0025529340375214813
+        },
+        "B": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.10258740903174295,
+            "meanMM": 0.056317534267892676,
+            "p95MM": 0.24688340290837146,
+            "maxMM": 0.5864005421060137
+          },
+          "trueMovedTargetGeometry": {
+            "N": 4487,
+            "rmsMM": 0.14053932214340017,
+            "meanMM": 0.10568562123303947,
+            "p95MM": 0.2921551689714106,
+            "maxMM": 0.5864005421060137
+          },
+          "heldMeanIoU": 0.9978697577355436,
+          "heldMinIoU": 0.997696294874256,
+          "heldMeanDepthMAEMM": 0.15995070581886928,
+          "heldMeanContourPx": 0.030750958248972893
+        }
+      },
+      "views": {
+        "0": {
+          "angle": 0,
+          "held": false,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9756551981120358,
+              "symmetricContourPx": 0.31325751543045044,
+              "actualCommonDepthMAEMM": 1.005632670996532,
+              "sourcePixels": 32204,
+              "candidatePixels": 31420,
+              "commonPixels": 31420
+            },
+            "A": {
+              "IoU": 0.9997515836542045,
+              "symmetricContourPx": 0.0027677365578711033,
+              "actualCommonDepthMAEMM": 0.014127309887080261,
+              "sourcePixels": 32204,
+              "candidatePixels": 32196,
+              "commonPixels": 32196
+            },
+            "B": {
+              "IoU": 0.9968326915911067,
+              "symmetricContourPx": 0.03993658348917961,
+              "actualCommonDepthMAEMM": 0.13391121561764024,
+              "sourcePixels": 32204,
+              "candidatePixels": 32102,
+              "commonPixels": 32102
+            }
+          },
+          "actualRGBSHA": {
+            "target": "a2c5d3d0765d9c12c1a69b6809a61ed4bcc9088723e191d9842df07420a3d08f",
+            "seed": "9d7e752797700c5177b6cef705f82047a97fb752d8b28ed1291e7c46eef289d8",
+            "A": "982385f98c218b4a06a20020b21e9c5b7a34c79497a1f246f525e99b0a8f73bf",
+            "B": "9c594a88d0ba4fbb66939829665ca0ac2c7711ebc421530ddfc2b7c1009cec34"
+          }
+        },
+        "90": {
+          "angle": 90,
+          "held": false,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9869696588190859,
+              "symmetricContourPx": 0.17850357294082642,
+              "actualCommonDepthMAEMM": 1.963092334137303,
+              "sourcePixels": 15885,
+              "candidatePixels": 15680,
+              "commonPixels": 15679
+            },
+            "A": {
+              "IoU": 0.9994964119350371,
+              "symmetricContourPx": 0.007310175336897373,
+              "actualCommonDepthMAEMM": 0.016629845692855198,
+              "sourcePixels": 15885,
+              "candidatePixels": 15879,
+              "commonPixels": 15878
+            },
+            "B": {
+              "IoU": 0.9986151328213522,
+              "symmetricContourPx": 0.01935320533812046,
+              "actualCommonDepthMAEMM": 0.22744160678132264,
+              "sourcePixels": 15885,
+              "candidatePixels": 15865,
+              "commonPixels": 15864
+            }
+          },
+          "actualRGBSHA": {
+            "target": "3435962b9c193033a0cd41d8c10954c5f8a24bb2b5fcc4ba29dfe92ee6973033",
+            "seed": "bb147b700274a7762d8319c80059e0980ffe6ec49df924d5222dd4f4282f9f99",
+            "A": "6027d4d3bdb664be59ad153993ba046f8e64dac9c440129c09b4a3179a38732c",
+            "B": "dc9be46f62142c110a414883d3bab0b302a634f11852be4b37f992484e7ce1b5"
+          }
+        },
+        "-35": {
+          "angle": -35,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9785314349704047,
+              "symmetricContourPx": 0.3180443346500397,
+              "actualCommonDepthMAEMM": 1.1015097697491867,
+              "sourcePixels": 31254,
+              "candidatePixels": 30585,
+              "commonPixels": 30584
+            },
+            "A": {
+              "IoU": 0.9997440327638062,
+              "symmetricContourPx": 0.003448275849223137,
+              "actualCommonDepthMAEMM": 0.010471342705428618,
+              "sourcePixels": 31254,
+              "candidatePixels": 31246,
+              "commonPixels": 31246
+            },
+            "B": {
+              "IoU": 0.997696294874256,
+              "symmetricContourPx": 0.031034482643008232,
+              "actualCommonDepthMAEMM": 0.1428772590194201,
+              "sourcePixels": 31254,
+              "candidatePixels": 31182,
+              "commonPixels": 31182
+            }
+          },
+          "actualRGBSHA": {
+            "target": "f99c8faf7f2b337eb5e84694aaa912a54006790218ccd1884e2a3ccfe4379eae",
+            "seed": "75c1ab85e88af523615dbd19b7d189baf63fe4d6a397090a964ac9ff1aac2ce9",
+            "A": "a7e6fd0ac7054d35dbced4d493c4d47efbebe3efa4ebed915b05a08c1840fd41",
+            "B": "ab45e18c8cd70a91d37a4c7fd5362b1d58bf1fc23a1f8aedb3840bb953b07e9a"
+          }
+        },
+        "35": {
+          "angle": 35,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.978562743968772,
+              "symmetricContourPx": 0.3176153302192688,
+              "actualCommonDepthMAEMM": 1.1015123445672939,
+              "sourcePixels": 31253,
+              "candidatePixels": 30585,
+              "commonPixels": 30584
+            },
+            "A": {
+              "IoU": 0.999744024573641,
+              "symmetricContourPx": 0.003448275849223137,
+              "actualCommonDepthMAEMM": 0.010472086586793583,
+              "sourcePixels": 31253,
+              "candidatePixels": 31245,
+              "commonPixels": 31245
+            },
+            "B": {
+              "IoU": 0.9977282180910633,
+              "symmetricContourPx": 0.030603447929024696,
+              "actualCommonDepthMAEMM": 0.14287687863533668,
+              "sourcePixels": 31253,
+              "candidatePixels": 31182,
+              "commonPixels": 31182
+            }
+          },
+          "actualRGBSHA": {
+            "target": "7c6992e6e4624e5977a170bbd51cc4d6ccefbe6ab48c7d17db9a33c4cee340da",
+            "seed": "7a8fb2837d82b4a66efe02d39917aee9cf45cd525d59d263d243eaacadd46edd",
+            "A": "c4b65593607301c4a0cdb47a698051e4c173d48ea1781890f0448f27674987a6",
+            "B": "ce69f4381b80adb774b1a2d33b8f3aed29519ceb3815dcc2c4a28bfd31cb0a8a"
+          }
+        },
+        "-60": {
+          "angle": -60,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9851759646939007,
+              "symmetricContourPx": 0.29931512475013733,
+              "actualCommonDepthMAEMM": 1.3526140539054607,
+              "sourcePixels": 26511,
+              "candidatePixels": 26118,
+              "commonPixels": 26118
+            },
+            "A": {
+              "IoU": 0.9999245596167629,
+              "symmetricContourPx": 0.0012099213199689984,
+              "actualCommonDepthMAEMM": 0.012478160913197292,
+              "sourcePixels": 26511,
+              "candidatePixels": 26509,
+              "commonPixels": 26509
+            },
+            "B": {
+              "IoU": 0.9981139904190713,
+              "symmetricContourPx": 0.03054118901491165,
+              "actualCommonDepthMAEMM": 0.16680272720087855,
+              "sourcePixels": 26511,
+              "candidatePixels": 26461,
+              "commonPixels": 26461
+            }
+          },
+          "actualRGBSHA": {
+            "target": "a60b3260d157fb29d0079aa93fefdf5ea7966c15dc2e5a55b9a37596489e051c",
+            "seed": "4cdfc8d85ab6621d7c6d519a84647ebf4fc66dc253819f2a3afe2bfec9bd8094",
+            "A": "1fba4dd3eca15b2dca95f15a26aca9bcf18b1a82f8cbf8fae32f72970f328cb4",
+            "B": "3e0aa4557018f0b642986dfb21b126d261c5fe3ec02afc091572c3e1ed4a3e51"
+          }
+        },
+        "60": {
+          "angle": 60,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9851759646939007,
+              "symmetricContourPx": 0.29931512475013733,
+              "actualCommonDepthMAEMM": 1.352619358027907,
+              "sourcePixels": 26511,
+              "candidatePixels": 26118,
+              "commonPixels": 26118
+            },
+            "A": {
+              "IoU": 0.9999245596167629,
+              "symmetricContourPx": 0.0012099213199689984,
+              "actualCommonDepthMAEMM": 0.012477367500935579,
+              "sourcePixels": 26511,
+              "candidatePixels": 26509,
+              "commonPixels": 26509
+            },
+            "B": {
+              "IoU": 0.9981139904190713,
+              "symmetricContourPx": 0.03054118901491165,
+              "actualCommonDepthMAEMM": 0.16680379495642314,
+              "sourcePixels": 26511,
+              "candidatePixels": 26461,
+              "commonPixels": 26461
+            }
+          },
+          "actualRGBSHA": {
+            "target": "9f8570e7d2543ab728bc3dc3474c8aca16e07e02cc2999e4020d96d8e7e9c737",
+            "seed": "ee96973aa25e1eb676210073bda1495457fb368caf3ae4c1dfdbf3285327ddc2",
+            "A": "c7fc29f4a0b994a9f568f806c8fd3c098edf74ed02ee35f010690523438e421b",
+            "B": "a1fd3fefbff1dfa486ce4fe2076f4015c39e40ceb619993e8f42af9ef8cd8b11"
+          }
+        },
+        "145": {
+          "angle": 145,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9785314349704047,
+              "symmetricContourPx": 0.3180443346500397,
+              "actualCommonDepthMAEMM": 1.4123902378559876,
+              "sourcePixels": 31254,
+              "candidatePixels": 30585,
+              "commonPixels": 30584
+            },
+            "A": {
+              "IoU": 0.9997440327638062,
+              "symmetricContourPx": 0.003448275849223137,
+              "actualCommonDepthMAEMM": 0.01043050360239779,
+              "sourcePixels": 31254,
+              "candidatePixels": 31246,
+              "commonPixels": 31246
+            },
+            "B": {
+              "IoU": 0.997696294874256,
+              "symmetricContourPx": 0.031034482643008232,
+              "actualCommonDepthMAEMM": 0.18039286928228793,
+              "sourcePixels": 31254,
+              "candidatePixels": 31182,
+              "commonPixels": 31182
+            }
+          },
+          "actualRGBSHA": {
+            "target": "5d7d3fe58b370b6396a9fb1ffc5ab59fb7de2787fec079ebfb26632d908d3bf1",
+            "seed": "12a81f3e843f1c29243aa7d3aced2126a569a5b2f4f3e0d62f367ae98da6f2db",
+            "A": "1117c6ab48a488b29ab3714b6ff153da980242ca86c8d505b2ec983fb54be581",
+            "B": "67a41e80dd83f7cd5606f8718b9042d2ad46fa160eec118d4892c8fa0ac001d3"
+          }
+        }
+      },
+      "actualNativeStates": {
+        "rest": {
+          "source": {
+            "strictPairs": 52,
+            "degenerate": 0,
+            "actualNativeRestVsAuthorDoubleGeometry": {
+              "N": 8421,
+              "rmsMM": 4.089233346219301e-05,
+              "meanMM": 3.620761948612293e-05,
+              "p95MM": 6.862200484849378e-05,
+              "maxMM": 0.00011885513094649535
+            }
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.023821721958228233,
+                "meanMM": 0.003335306129077652,
+                "p95MM": 0.008814902234550783,
+                "maxMM": 0.2868563118758536
+              },
+              "strictPairs": 52,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0,
+              "actualNativeRestVsFrozenDoubleGeometry": {
+                "N": 8421,
+                "rmsMM": 4.089232900636263e-05,
+                "meanMM": 3.620761124651993e-05,
+                "p95MM": 6.862200474271263e-05,
+                "maxMM": 0.00011885497329347843
+              }
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.10258740894112774,
+                "meanMM": 0.05631753410434059,
+                "p95MM": 0.2468834021002544,
+                "maxMM": 0.5864005727917996
+              },
+              "strictPairs": 48,
+              "newStrictPairIDs": [
+                [
+                  214,
+                  709
+                ],
+                [
+                  214,
+                  10354
+                ],
+                [
+                  646,
+                  10349
+                ],
+                [
+                  712,
+                  714
+                ],
+                [
+                  714,
+                  715
+                ],
+                [
+                  714,
+                  10357
+                ],
+                [
+                  5116,
+                  5611
+                ],
+                [
+                  5116,
+                  13804
+                ],
+                [
+                  5614,
+                  5616
+                ],
+                [
+                  5616,
+                  5617
+                ],
+                [
+                  5616,
+                  13807
+                ],
+                [
+                  10349,
+                  10354
+                ],
+                [
+                  13758,
+                  13799
+                ],
+                [
+                  13799,
+                  13804
+                ]
+              ],
+              "removedStrictPairCount": 18,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0,
+              "actualNativeRestVsFrozenDoubleGeometry": {
+                "N": 8421,
+                "rmsMM": 4.0892239411497315e-05,
+                "meanMM": 3.620748384410426e-05,
+                "p95MM": 6.861242077511732e-05,
+                "maxMM": 0.00011884551379044777
+              }
+            }
+          }
+        },
+        "Combined_L_half": {
+          "source": {
+            "strictPairs": 52,
+            "degenerate": 0
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.02382169489862851,
+                "meanMM": 0.0033349855638795823,
+                "p95MM": 0.008814902234550783,
+                "maxMM": 0.2868563118758536
+              },
+              "strictPairs": 52,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.10250458752209728,
+                "meanMM": 0.05627835056420307,
+                "p95MM": 0.2452369574783535,
+                "maxMM": 0.5864005727917996
+              },
+              "strictPairs": 48,
+              "newStrictPairIDs": [
+                [
+                  214,
+                  709
+                ],
+                [
+                  214,
+                  10354
+                ],
+                [
+                  646,
+                  10349
+                ],
+                [
+                  712,
+                  714
+                ],
+                [
+                  714,
+                  715
+                ],
+                [
+                  714,
+                  10357
+                ],
+                [
+                  5116,
+                  5611
+                ],
+                [
+                  5116,
+                  13804
+                ],
+                [
+                  5614,
+                  5616
+                ],
+                [
+                  5616,
+                  5617
+                ],
+                [
+                  5616,
+                  13807
+                ],
+                [
+                  10349,
+                  10354
+                ],
+                [
+                  13758,
+                  13799
+                ],
+                [
+                  13799,
+                  13804
+                ]
+              ],
+              "removedStrictPairCount": 18,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            }
+          }
+        },
+        "Combined_L_full": {
+          "source": {
+            "strictPairs": 113,
+            "degenerate": 0
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.02382162089038948,
+                "meanMM": 0.00333407073830136,
+                "p95MM": 0.008814902234550783,
+                "maxMM": 0.2868563118758536
+              },
+              "strictPairs": 113,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 0,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.10227730515396923,
+                "meanMM": 0.05616606501229493,
+                "p95MM": 0.24302802117528305,
+                "maxMM": 0.5864005727917996
+              },
+              "strictPairs": 103,
+              "newStrictPairIDs": [
+                [
+                  214,
+                  709
+                ],
+                [
+                  214,
+                  10354
+                ],
+                [
+                  646,
+                  10349
+                ],
+                [
+                  712,
+                  714
+                ],
+                [
+                  714,
+                  715
+                ],
+                [
+                  714,
+                  10357
+                ],
+                [
+                  1076,
+                  10534
+                ],
+                [
+                  5116,
+                  5611
+                ],
+                [
+                  5116,
+                  13804
+                ],
+                [
+                  5614,
+                  5616
+                ],
+                [
+                  5616,
+                  5617
+                ],
+                [
+                  5616,
+                  13807
+                ],
+                [
+                  10349,
+                  10354
+                ],
+                [
+                  13758,
+                  13799
+                ],
+                [
+                  13799,
+                  13804
+                ]
+              ],
+              "removedStrictPairCount": 25,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "case": "case03",
+      "actualAuthorTarget": {
+        "actualAuthorGlobalKey": "All_L",
+        "actualStoredStrength": 1.0,
+        "targetPSHA": "e2f95bc0c6f9c0dd5cbbfae66101ede2eb7e10c8182f7b32eeb8f2ea61373eb1",
+        "sourceDeltaSHA": "d17d72f19890d4cc7863624cb904cd742e0802d111d8a187b6883dbd53bcee0b",
+        "actualTargetMovedV": 5317
+      },
+      "oracleRepresentationFloor": {
+        "branches": [
+          {
+            "class": "Slim",
+            "oracleW": [
+              0.0024958824936524614,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 5.804820494255568,
+              "meanMM": 2.7048888248800913,
+              "p95MM": 13.461744059718214,
+              "maxMM": 29.955746828231472
+            },
+            "activeGroupCount": 8
+          },
+          {
+            "class": "Medium",
+            "oracleW": [
+              0.021662925402961393,
+              0.612053733757122,
+              0.028992836435617897,
+              1.0,
+              0.9374650834117202,
+              0.0,
+              1.0,
+              1.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 5.618490204841527,
+              "meanMM": 2.588969350475615,
+              "p95MM": 13.082354732313874,
+              "maxMM": 29.955746828231472
+            },
+            "activeGroupCount": 7
+          },
+          {
+            "class": "Large",
+            "oracleW": [
+              0.0,
+              1.0,
+              1.0,
+              0.9999859015771247,
+              1.0,
+              0.9999995123384228,
+              1.0,
+              1.0
+            ],
+            "trueRMS": {
+              "N": 8421,
+              "rmsMM": 0.00023551472071031232,
+              "meanMM": 0.00011165477923720524,
+              "p95MM": 0.00048152889704872746,
+              "maxMM": 0.0010746413309635397
+            },
+            "activeGroupCount": 7
+          }
+        ],
+        "best": {
+          "class": "Large",
+          "oracleW": [
+            0.0,
+            1.0,
+            1.0,
+            0.9999859015771247,
+            1.0,
+            0.9999995123384228,
+            1.0,
+            1.0
+          ],
+          "trueRMS": {
+            "N": 8421,
+            "rmsMM": 0.00023551472071031232,
+            "meanMM": 0.00011165477923720524,
+            "p95MM": 0.00048152889704872746,
+            "maxMM": 0.0010746413309635397
+          },
+          "activeGroupCount": 7
+        },
+        "scope": "Oracle after freeze, true target P only to explain representation loss, not a fit candidate."
+      },
+      "arms": {
+        "seed": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 5.804820525365774,
+            "meanMM": 2.7048585529781,
+            "p95MM": 13.461744059718214,
+            "maxMM": 29.955746828231472
+          },
+          "trueMovedTargetGeometry": {
+            "N": 5317,
+            "rmsMM": 7.305287296536155,
+            "meanMM": 4.283916641947437,
+            "p95MM": 18.41786711775424,
+            "maxMM": 29.955746828231472
+          },
+          "heldMeanIoU": 0.9366466892366277,
+          "heldMinIoU": 0.9324406356007856,
+          "heldMeanDepthMAEMM": 5.75586458821207,
+          "heldMeanContourPx": 1.1193837642669677
+        },
+        "A": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.0045462050679376444,
+            "meanMM": 0.002228149549219598,
+            "p95MM": 0.01207845089992438,
+            "maxMM": 0.017719069368260166
+          },
+          "trueMovedTargetGeometry": {
+            "N": 5317,
+            "rmsMM": 0.005721308835013951,
+            "meanMM": 0.0035240092383640453,
+            "p95MM": 0.01209656630444537,
+            "maxMM": 0.017719069368260166
+          },
+          "heldMeanIoU": 0.9999815656875999,
+          "heldMinIoU": 0.9999692761459997,
+          "heldMeanDepthMAEMM": 0.00395034463593597,
+          "heldMeanContourPx": 0.00025940336636267605
+        },
+        "B": {
+          "trueRestGeometry": {
+            "N": 8421,
+            "rmsMM": 0.13207004040328513,
+            "meanMM": 0.02605498103056905,
+            "p95MM": 0.06359289681806203,
+            "maxMM": 1.4761531164034178
+          },
+          "trueMovedTargetGeometry": {
+            "N": 5317,
+            "rmsMM": 0.16620833987533914,
+            "meanMM": 0.04126062654829154,
+            "p95MM": 0.23341170611626735,
+            "maxMM": 1.4761531164034178
+          },
+          "heldMeanIoU": 0.9978455292403308,
+          "heldMinIoU": 0.9974806439719799,
+          "heldMeanDepthMAEMM": 0.0894114597245396,
+          "heldMeanContourPx": 0.031772828102111815
+        }
+      },
+      "views": {
+        "0": {
+          "angle": 0,
+          "held": false,
+          "metrics": {
+            "seed": {
+              "IoU": 0.924924924924925,
+              "symmetricContourPx": 1.0415217876434326,
+              "actualCommonDepthMAEMM": 3.9896850598415856,
+              "sourcePixels": 33962,
+              "candidatePixels": 31420,
+              "commonPixels": 31416
+            },
+            "A": {
+              "IoU": 1.0,
+              "symmetricContourPx": 0.0,
+              "actualCommonDepthMAEMM": 0.0026069756191668798,
+              "sourcePixels": 33962,
+              "candidatePixels": 33962,
+              "commonPixels": 33962
+            },
+            "B": {
+              "IoU": 0.9973499793887286,
+              "symmetricContourPx": 0.03515625,
+              "actualCommonDepthMAEMM": 0.09539729963166345,
+              "sourcePixels": 33962,
+              "candidatePixels": 33872,
+              "commonPixels": 33872
+            }
+          },
+          "actualRGBSHA": {
+            "target": "9a9bdd79685e23baf2aff3b5bbfd0b317df8fdeb66c22e7a199e0157d28e7721",
+            "seed": "9d7e752797700c5177b6cef705f82047a97fb752d8b28ed1291e7c46eef289d8",
+            "A": "79888af4d2322bfe85dc150573f0371bc665b98415592e4505dedc46ac93257b",
+            "B": "94622ec220aa44fc916553c3dbf60f1817271c24dc08459dbcadd2630fe937c3"
+          }
+        },
+        "90": {
+          "angle": 90,
+          "held": false,
+          "metrics": {
+            "seed": {
+              "IoU": 0.8940525745566517,
+              "symmetricContourPx": 1.7062313556671143,
+              "actualCommonDepthMAEMM": 6.86647508584548,
+              "sourcePixels": 17536,
+              "candidatePixels": 15680,
+              "commonPixels": 15679
+            },
+            "A": {
+              "IoU": 1.0,
+              "symmetricContourPx": 0.0,
+              "actualCommonDepthMAEMM": 0.005227629032294084,
+              "sourcePixels": 17536,
+              "candidatePixels": 17536,
+              "commonPixels": 17536
+            },
+            "B": {
+              "IoU": 0.9988024635036497,
+              "symmetricContourPx": 0.018332652747631073,
+              "actualCommonDepthMAEMM": 0.10249171943080579,
+              "sourcePixels": 17536,
+              "candidatePixels": 17515,
+              "commonPixels": 17515
+            }
+          },
+          "actualRGBSHA": {
+            "target": "c60ad163656c9d527008e9113c738e2fdcb23bdb4b5741791c15ac92984bc6f4",
+            "seed": "bb147b700274a7762d8319c80059e0980ffe6ec49df924d5222dd4f4282f9f99",
+            "A": "031993d064b4617ba8d8531d79d87697e4fb9f12abe036b954ece205fb43b983",
+            "B": "4aa50eccc878de86cf2bee9cd0aff4fc436d2000e6820f66239a03f02778d742"
+          }
+        },
+        "-35": {
+          "angle": -35,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.939450724993856,
+              "symmetricContourPx": 1.0663294792175293,
+              "actualCommonDepthMAEMM": 4.524628634138913,
+              "sourcePixels": 32548,
+              "candidatePixels": 30585,
+              "commonPixels": 30581
+            },
+            "A": {
+              "IoU": 0.9999692761459997,
+              "symmetricContourPx": 0.0004323389439377934,
+              "actualCommonDepthMAEMM": 0.004854059911659835,
+              "sourcePixels": 32548,
+              "candidatePixels": 32547,
+              "commonPixels": 32547
+            },
+            "B": {
+              "IoU": 0.9974806439719799,
+              "symmetricContourPx": 0.035451795905828476,
+              "actualCommonDepthMAEMM": 0.098466865661331,
+              "sourcePixels": 32548,
+              "candidatePixels": 32466,
+              "commonPixels": 32466
+            }
+          },
+          "actualRGBSHA": {
+            "target": "c77497863218670c948cd5189dcdbd5fba9013a10db31c5541e0bffd20d4d0c5",
+            "seed": "75c1ab85e88af523615dbd19b7d189baf63fe4d6a397090a964ac9ff1aac2ce9",
+            "A": "aa6b219b17bd4df6bdd04f63280aa1ac11e6fbd939e89096a5d33859bb909543",
+            "B": "7d0bc648d375316793799a3b92ec7161f3ab351b3dd5fd2b36fef7fe3ded76b5"
+          }
+        },
+        "35": {
+          "angle": 35,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.939450724993856,
+              "symmetricContourPx": 1.0663294792175293,
+              "actualCommonDepthMAEMM": 4.5246276104143135,
+              "sourcePixels": 32548,
+              "candidatePixels": 30585,
+              "commonPixels": 30581
+            },
+            "A": {
+              "IoU": 0.9999692761459997,
+              "symmetricContourPx": 0.0004323389439377934,
+              "actualCommonDepthMAEMM": 0.004853196825201171,
+              "sourcePixels": 32548,
+              "candidatePixels": 32547,
+              "commonPixels": 32547
+            },
+            "B": {
+              "IoU": 0.9974806439719799,
+              "symmetricContourPx": 0.035451795905828476,
+              "actualCommonDepthMAEMM": 0.09846604618291249,
+              "sourcePixels": 32548,
+              "candidatePixels": 32466,
+              "commonPixels": 32466
+            }
+          },
+          "actualRGBSHA": {
+            "target": "33c6e727aa281a4aa5a6109612312d3dc5176091e0af97f5e55f7be776ff91ed",
+            "seed": "7a8fb2837d82b4a66efe02d39917aee9cf45cd525d59d263d243eaacadd46edd",
+            "A": "087139596cc90995909f66ff4447ab1c19a36f959b56b0ffec77521d6ed4c8dd",
+            "B": "b8a97dbfa2cc4f296e839e6bcdb694a2abafda5273830a005af90b4173b9dec1"
+          }
+        },
+        "-60": {
+          "angle": -60,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9324406356007856,
+              "symmetricContourPx": 1.1989651918411255,
+              "actualCommonDepthMAEMM": 5.567707515281123,
+              "sourcePixels": 28000,
+              "candidatePixels": 26118,
+              "commonPixels": 26113
+            },
+            "A": {
+              "IoU": 1.0,
+              "symmetricContourPx": 0.0,
+              "actualCommonDepthMAEMM": 0.003145291338339703,
+              "sourcePixels": 28000,
+              "candidatePixels": 28000,
+              "commonPixels": 28000
+            },
+            "B": {
+              "IoU": 0.9983928571428572,
+              "symmetricContourPx": 0.026254376396536827,
+              "actualCommonDepthMAEMM": 0.1075762202533068,
+              "sourcePixels": 28000,
+              "candidatePixels": 27955,
+              "commonPixels": 27955
+            }
+          },
+          "actualRGBSHA": {
+            "target": "d3404a2e66566b31b1a319cbfd3c9a89bf80a41ddf16ebc7516167361f46a1c5",
+            "seed": "4cdfc8d85ab6621d7c6d519a84647ebf4fc66dc253819f2a3afe2bfec9bd8094",
+            "A": "951e0365603ee9cff0eac130a53fff63efee3788d5f6655440f0759060d73c73",
+            "B": "265f0191336d8c5cd8de12329df1cdd78f6ab471dee60ce563beb05c5a8181c2"
+          }
+        },
+        "60": {
+          "angle": 60,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.9324406356007856,
+              "symmetricContourPx": 1.1989651918411255,
+              "actualCommonDepthMAEMM": 5.567704436163269,
+              "sourcePixels": 28000,
+              "candidatePixels": 26118,
+              "commonPixels": 26113
+            },
+            "A": {
+              "IoU": 1.0,
+              "symmetricContourPx": 0.0,
+              "actualCommonDepthMAEMM": 0.003143790017616282,
+              "sourcePixels": 28000,
+              "candidatePixels": 28000,
+              "commonPixels": 28000
+            },
+            "B": {
+              "IoU": 0.9983928571428572,
+              "symmetricContourPx": 0.026254376396536827,
+              "actualCommonDepthMAEMM": 0.10757595237855998,
+              "sourcePixels": 28000,
+              "candidatePixels": 27955,
+              "commonPixels": 27955
+            }
+          },
+          "actualRGBSHA": {
+            "target": "822c78e4c36fa816ed5152e26e36328f8881596067be36a03636d16d47684d52",
+            "seed": "ee96973aa25e1eb676210073bda1495457fb368caf3ae4c1dfdbf3285327ddc2",
+            "A": "8902ad65e78a7e92119309f4f65567206e97132ea2bf6ae3e23a250d0d4d0029",
+            "B": "118dfd90bad95de00caa948e6988d73da74fc5b76a75858a585240718d47b255"
+          }
+        },
+        "145": {
+          "angle": 145,
+          "held": true,
+          "metrics": {
+            "seed": {
+              "IoU": 0.939450724993856,
+              "symmetricContourPx": 1.0663294792175293,
+              "actualCommonDepthMAEMM": 8.594654745062728,
+              "sourcePixels": 32548,
+              "candidatePixels": 30585,
+              "commonPixels": 30581
+            },
+            "A": {
+              "IoU": 0.9999692761459997,
+              "symmetricContourPx": 0.0004323389439377934,
+              "actualCommonDepthMAEMM": 0.003755385086862859,
+              "sourcePixels": 32548,
+              "candidatePixels": 32547,
+              "commonPixels": 32547
+            },
+            "B": {
+              "IoU": 0.9974806439719799,
+              "symmetricContourPx": 0.035451795905828476,
+              "actualCommonDepthMAEMM": 0.03497221414658766,
+              "sourcePixels": 32548,
+              "candidatePixels": 32466,
+              "commonPixels": 32466
+            }
+          },
+          "actualRGBSHA": {
+            "target": "330687b98ad84ec60ae5ddd6c8e8932893e96bd57a671585275356a052d3d7cb",
+            "seed": "12a81f3e843f1c29243aa7d3aced2126a569a5b2f4f3e0d62f367ae98da6f2db",
+            "A": "4535eb6afbb90be2ebbc1ae2a000374493e8ecbe89feb73b6fe34bb1ef558710",
+            "B": "20dfa45c5b925d248b04278b6399046b8136d8fa1f34a9ff1faaaa316e86fcf4"
+          }
+        }
+      },
+      "actualNativeStates": {
+        "rest": {
+          "source": {
+            "strictPairs": 47,
+            "degenerate": 0,
+            "actualNativeRestVsAuthorDoubleGeometry": {
+              "N": 8421,
+              "rmsMM": 4.09454503626274e-05,
+              "meanMM": 3.628758871516709e-05,
+              "p95MM": 6.854534095827123e-05,
+              "maxMM": 0.00011873667860171892
+            }
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.004546204995688693,
+                "meanMM": 0.0022281497957109,
+                "p95MM": 0.012078450956107612,
+                "maxMM": 0.01771906944077636
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 9,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0,
+              "actualNativeRestVsFrozenDoubleGeometry": {
+                "N": 8421,
+                "rmsMM": 4.094546177912497e-05,
+                "meanMM": 3.628764148072314e-05,
+                "p95MM": 6.854535152075081e-05,
+                "maxMM": 0.00011873668699117452
+              }
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.13207004152539403,
+                "meanMM": 0.026054981518529818,
+                "p95MM": 0.06359289312419651,
+                "maxMM": 1.4761531312723468
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 9,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0,
+              "actualNativeRestVsFrozenDoubleGeometry": {
+                "N": 8421,
+                "rmsMM": 4.094571023911145e-05,
+                "meanMM": 3.6288338083105005e-05,
+                "p95MM": 6.854535152075081e-05,
+                "maxMM": 0.00011873668497167111
+              }
+            }
+          }
+        },
+        "Combined_L_half": {
+          "source": {
+            "strictPairs": 47,
+            "degenerate": 0
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.00454620170662091,
+                "meanMM": 0.0022281005623346482,
+                "p95MM": 0.012078450956107612,
+                "maxMM": 0.01771906944077636
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 9,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.13206846516855825,
+                "meanMM": 0.02605231180095648,
+                "p95MM": 0.06359289312419651,
+                "maxMM": 1.4761531312723468
+              },
+              "strictPairs": 38,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 9,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            }
+          }
+        },
+        "Combined_L_full": {
+          "source": {
+            "strictPairs": 101,
+            "degenerate": 0
+          },
+          "arms": {
+            "A": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.004546192720537783,
+                "meanMM": 0.002227961827641993,
+                "p95MM": 0.012078450956107612,
+                "maxMM": 0.01771906944077636
+              },
+              "strictPairs": 92,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 9,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            },
+            "B": {
+              "nativePoseGeometryVsActualAuthor": {
+                "N": 8421,
+                "rmsMM": 0.1320641583811607,
+                "meanMM": 0.02604469598950367,
+                "p95MM": 0.06356571236222104,
+                "maxMM": 1.4761531312723468
+              },
+              "strictPairs": 92,
+              "newStrictPairIDs": [],
+              "removedStrictPairCount": 9,
+              "newDegenerateFaceIDs": [],
+              "allDegenerate": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "aggregate": {
+    "A": {
+      "meanRestRMSMM": 0.04751147898717397,
+      "maxRestRMSMM": 0.11416650982595737,
+      "maxMovedRMSMM": 0.12725347874528808,
+      "heldMeanIoU": 0.9997519971565049,
+      "heldMinIoU": 0.9994363445062378,
+      "heldMeanDepthMM": 0.016283194420979696,
+      "heldMeanContourPx": 0.003185421754218017,
+      "maxNativePoseRMSMM": 0.11416650889094791,
+      "totalNovelStrictPairOccurrences": 0,
+      "maxNovelStrictPairIDs": 0,
+      "totalNovelDegenerateOccurrences": 0,
+      "maxActualNativeRestVsFrozenMM": 0.00011885513094649535,
+      "actualScalarCountPerCase": [
+        474,
+        474,
+        474
+      ],
+      "gates": {
+        "allRestRMSMax3mm": true,
+        "allMovedRMSMax4mm": true,
+        "heldIoU": true,
+        "heldDepth": true,
+        "nativePose": true,
+        "noNovelStrictOrDegenerate": true,
+        "nativeExactReadback": true
+      }
+    },
+    "B": {
+      "meanRestRMSMM": 0.11110729929664748,
+      "maxRestRMSMM": 0.13207004040328513,
+      "maxMovedRMSMM": 0.16620833987533914,
+      "heldMeanIoU": 0.9984983652872662,
+      "heldMinIoU": 0.9974806439719799,
+      "heldMeanDepthMM": 0.08811200010839233,
+      "heldMeanContourPx": 0.021801553247496486,
+      "maxNativePoseRMSMM": 0.13207004152539403,
+      "totalNovelStrictPairOccurrences": 43,
+      "maxNovelStrictPairIDs": 15,
+      "totalNovelDegenerateOccurrences": 0,
+      "maxActualNativeRestVsFrozenMM": 0.00011885513094649535,
+      "actualScalarCountPerCase": [
+        52,
+        52,
+        52
+      ],
+      "gates": {
+        "allRestRMSMax3mm": true,
+        "allMovedRMSMax4mm": true,
+        "heldIoU": true,
+        "heldDepth": true,
+        "nativePose": true,
+        "noNovelStrictOrDegenerate": false,
+        "nativeExactReadback": true
+      }
+    }
+  },
+  "relativeGates": {
+    "observationCountReduction60Percent": true,
+    "meanRestRMSNoninferior": true,
+    "heldDepthNoninferior": true,
+    "heldIoUNoninferior": true,
+    "nativePoseNoninferior": true,
+    "novelPairNoninferior": false,
+    "BAllAbsolute": false
+  },
+  "boards": {
+    "actual-body-comparison.jpg": "a52378d9ff2debc96faf2edde08dffcafd4f4245c2172c470b5881fa263e17b5",
+    "actual-native-pose-comparison.jpg": "7e2df4dba5cf62651695053245f98b64dd36cbee18b699cc4dddfb3c842bcdec",
+    "actual-sparse-measurement-board.jpg": "c8b0c1d2ba9b5f58c5f0c090c45bb4bce7e2370fe7e1983e7db53b842f23601d"
+  },
+  "actualWallEvaluatorSec": 95.35148538602516,
+  "scope": "Actual source native headless body 3 authored stored global key targets omitted from regional fit prior. Exact calibrated ordinary source RGB mask only, sparse vs dense. Oracle representation floor read after freeze. Same original private standard GLB actually posed with local parameter overrides, no new export or continuous animation/whole role."
+}
