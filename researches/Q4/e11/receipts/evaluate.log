@@ -1,0 +1,78 @@
+blink source active/extra 2845 1218 qual [-65, -35, 0, 35, 65] source contacts {'strict': 4374, 'degenerate': 0} [('A', 5.453517880872638, 5.410532477066967, 1.0, 0.0, {'strict': 92, 'degenerate': 0}, False), ('B', 5.453517880872638, 5.410532477066967, 1.0, 0.0, {'strict': 92, 'degenerate': 0}, False)]
+up source active/extra 2210 50 qual [-65, -35, 0, 35, 65] source contacts {'strict': 580, 'degenerate': 0} [('A', 0.06286966578152704, 0.0, 1.0, 0.0, {'strict': 9, 'degenerate': 0}, False), ('B', 3.589639653539072, 3.891694768692818, 0.0019496357301235349, 0.30143543025799735, {'strict': 84, 'degenerate': 0}, False)]
+down source active/extra 2244 50 qual [-65, -35, 0, 35, 65] source contacts {'strict': 602, 'degenerate': 0} [('A', 0.05883589039994994, 0.0, 0.999734395750332, 6.249511756893992e-06, {'strict': 4, 'degenerate': 0}, False), ('B', 5.081256644828178, 5.529958897372391, 0.02533723804401485, 0.3113882177303662, {'strict': 18, 'degenerate': 0}, False)]
+evaluationSHA b9a10f52540c7d9913b08842367bb0d867f0e5b6aed271fbb872f5402f05b46d
+{
+  "all": {
+    "A": {
+      "absolutePass": 0,
+      "meanNativeActiveUnionRMSMM": 1.8584078123513714,
+      "meanNativeOpticActiveRMSMM": 1.8035108256889891,
+      "meanLocalCueIoU": 0.9999114652501108,
+      "meanLocalUnionRGBL1": 2.0831705856313307e-06,
+      "novelPhysicalOccurrences": {
+        "strict": 105,
+        "degenerate": 0
+      }
+    },
+    "B": {
+      "absolutePass": 0,
+      "meanNativeActiveUnionRMSMM": 4.70813805974663,
+      "meanNativeOpticActiveRMSMM": 4.944062047710726,
+      "meanLocalCueIoU": 0.34242895792471284,
+      "meanLocalUnionRGBL1": 0.20427454932945452,
+      "novelPhysicalOccurrences": {
+        "strict": 194,
+        "degenerate": 0
+      }
+    }
+  },
+  "gaze": {
+    "A": {
+      "absolutePass": 0,
+      "meanNativeActiveUnionRMSMM": 0.060852778090738496,
+      "meanNativeOpticActiveRMSMM": 0.0,
+      "meanLocalCueIoU": 0.999867197875166,
+      "meanLocalUnionRGBL1": 3.124755878446996e-06,
+      "novelPhysicalOccurrences": {
+        "strict": 13,
+        "degenerate": 0
+      }
+    },
+    "B": {
+      "absolutePass": 0,
+      "meanNativeActiveUnionRMSMM": 4.335448149183625,
+      "meanNativeOpticActiveRMSMM": 4.710826833032605,
+      "meanLocalCueIoU": 0.013643436887069193,
+      "meanLocalUnionRGBL1": 0.30641182399418176,
+      "novelPhysicalOccurrences": {
+        "strict": 102,
+        "degenerate": 0
+      }
+    }
+  },
+  "relative": {
+    "A_vs_B": {
+      "meanNativeRMSGain": 0.9859639013092113,
+      "gates": {
+        "relativeMeanNativeRMSGain20Percent": true,
+        "noGazeCaseRMSHarm10HundredthMM": true,
+        "heldGazeCueIoUNoninferiority": true,
+        "absoluteGazePassCountNoninferior": true,
+        "novelGazePairOccurrencesNonincreasing": true
+      },
+      "pass": true
+    },
+    "B_vs_A": {
+      "meanNativeRMSGain": -70.24486810970195,
+      "gates": {
+        "relativeMeanNativeRMSGain20Percent": false,
+        "noGazeCaseRMSHarm10HundredthMM": false,
+        "heldGazeCueIoUNoninferiority": false,
+        "absoluteGazePassCountNoninferior": true,
+        "novelGazePairOccurrencesNonincreasing": false
+      },
+      "pass": false
+    }
+  }
+}

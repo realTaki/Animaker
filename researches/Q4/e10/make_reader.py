@@ -1,0 +1,19 @@
+"""Execute source-safe reader only, no source mesh/solver/render."""
+from pathlib import Path
+import nbformat as nb
+from nbclient import NotebookClient
+D=Path(__file__).resolve().parent
+m=lambda s:nb.v4.new_markdown_cell(s)
+c=lambda s:nb.v4.new_code_cell(s)
+n=nb.v4.new_notebook(cells=[
+ m('# Q4/e10 — authentic native animal-ear gesture inverse\n**Both A6/B2 strict 2/6; B compact noninferiority 1/4 fails.** Real original creator CC0 Akane PC v1.0, native source-compatible direct relative local rig mapping. Read actual evidence, not a fit/run. [Locked protocol](protocol.md) · [source and scope](README.md).'),
+ c("import json\nfrom pathlib import Path\nfrom IPython.display import display, Image\nr=json.loads(Path('results/evaluation-aggregate.json').read_text())\nq=json.loads(Path('receipts/source-rig-qualification.json').read_text())\nprint('native ear V/T:',q['actualNativeEarV'],q['actualNativeEarT'],'source bones:',q['actualNativeRigBones'])\nprint('raw weight max residual:',q['actualSourceRawWeightSumResidualMax'])\nprint('source developmental neutral mapping and actual render:',q['actualNativeRestLBSMaxMM'],q['developmentPoseActualSourceRMSMM'])\ndisplay(Image(filename='observations/actual-source-ear-dev-board.jpg'))"),
+ m('Source original native positive weight proportions normalized equally in both references and estimators. Fixed native host/texture, actual neutral/development rig mapping only; no Unity or PhysBone parity. Six other actual author gestures observed at 0°/90°, five fresh held angles after candidate freeze. Same 273-proposal budget/arm/case, identical 105 shared planar proposals.'),
+ c("print('gesture                  A/B RMS mm     A/B max angle deg    A/B held loss     A/B novel host pairs   A/B true pass')\nfor c in r['caseResults'].values():\n a,b=c['A'],c['B'];print(f\"{c['actualAuthorClip']:22s} {a['native']['rmsMM']:7.3f}/{b['native']['rmsMM']:7.3f}  {a['native']['maxGeodesicDeg']:6.2f}/{b['native']['maxGeodesicDeg']:6.2f}    {a['meanHeldLoss']:.6f}/{b['meanHeldLoss']:.6f}       {a['physical']['host']['new']}/{b['physical']['host']['new']}        {a['pass']}/{b['pass']}\")\ndisplay(Image(filename='observations/actual-train-comparison.jpg'))"),
+ c("print('Actual held angles:',r['actualHeldViews'])\nfor arm,a in r['qualifiedAggregate'].items():print(arm,a)\nprint('B noninferiority criterion:',r['BNoninferiority'],'absolute:',r['absoluteAllCase'])\ndisplay(Image(filename='observations/actual-held-comparison.jpg'))"),
+ c("for c in r['caseResults'].values():\n print(c['actualAuthorClip'],'source native self/host',c['sourceOriginalPhysical']['self'],c['sourceOriginalPhysical']['host'],'B true-Y diagnostic RMS mm',round(c['BOnTrueSourceYDiagnosticOnly']['rmsMM'],5),'held support',c['nativeHeldSupportViews'])\nprint('Mean B true-Y diagnostic (not best possible function):',r['BTrueYRepresentationRMSMeanMM'])"),
+ m('Near-Y source gestures reconstruct to ~.011–.023 mm; even a visually identical smile fails two new contact IDs. Stronger authored gestures reveal out-of-family axis needs; A has residual bounded solver limitations too. Original authored source contains contacts, so this is not collision-free animation. No post-held tuning.'),
+ c("for p in ['acquisition-serialization-recovery.json','evaluation-serialization-recovery.json']:\n x=json.loads(Path('receipts',p).read_text());print(p,x)\nprint('Frozen actual private evaluation digest:',r['privateOriginalEvaluationSHA'])\nprint('Original source-safe source code + source-replay adapter are archived for authorized private verification; this notebook loads only scalars and original images.')")
+ ],metadata={'kernelspec':{'display_name':'Python 3','language':'python','name':'python3'},'language_info':{'name':'python','version':'3.14'}})
+NotebookClient(n,timeout=90,kernel_name='python3',resources={'metadata':{'path':str(D)}}).execute()
+nb.write(n,D/'experiment.ipynb')

@@ -2100,6 +2100,38 @@
             },
             "evidence": "researches/Q1/e8/experiment.ipynb"
           }
+        },
+        {
+          "id": "e9",
+          "title": {
+            "en": "Actual native camera chirality and accessory placement",
+            "zh": "实际原生相机手性与附件摆放"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both8/8 exact; independent anchor adds no ambiguity gain.",
+            "zh": "均8/8精确；独立锚无额外歧义收益。"
+          },
+          "link": "researches/Q1/e9/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does an independent known native source anchor help distinguish accessory side and camera sign beyond actual local source RGB/contour?",
+              "zh": "独立已知原生源锚能否比实际局部源RGB/轮廓更好区分附件侧和相机符号？"
+            },
+            "comparison": {
+              "en": "True CC0 Akane asymmetric native ring, known camera yaw magnitude and8 signed actual source views. A local RGB/contour, B adds visible red pin5/8 and falls back3. Five fresh held views, original source native known template.",
+              "zh": "真实CC0 Akane非对称原生环，已知相机方位幅度及8实际符号视图。A局部RGB/轮廓，B加5/8可见红夹、3回退。5新留出，原源原生已知模板。"
+            },
+            "criteria": {
+              "en": "Correct joint sign and side, ring RMS≤.1mm and exact IUV, held loss≤.01/IoU≥.98, no new strict/degenerate IDs; B practical near-set/margin improvement with no harm.",
+              "zh": "联合符号/侧正确，环RMS≤.1mm且IUV精确，留出损≤.01/IoU≥.98，无新严格/退化ID；B实用近集合/差距改善且无损。"
+            },
+            "conclusion": {
+              "en": "Both8/8 and five held exact, all near sets1, paired nearest joint rival margin .057846 unchanged. Anchor improves wrong-yaw score but nearest rival other side same yaw. B2/3 reject incremental gain.",
+              "zh": "均8/8及5留出精确，近集合全1，配对最近联合对手差距.057846不变；锚改善错方位评分但最近对手同方位异侧。B2/3拒绝额外收益。"
+            },
+            "evidence": "researches/Q1/e9/experiment.ipynb"
+          }
         }
       ]
     },
@@ -4416,6 +4448,102 @@
               "zh": "两组4/6、B相对3/5，RMS .0880→.1324毫米、IoU .9780→.9886九合格、32接缝精确，新增严格804→853、目标外域.1795毫米失败。限制源仅标量，非通用身份移植。"
             },
             "evidence": "researches/Q4/e9/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e10",
+          "title": {
+            "en": "Actual native ear articulation function family",
+            "zh": "实际原生耳部动作函数族"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "A/B both2/6; compact Y-only beyond qualified family fails.",
+            "zh": "A/B均2/6；超资格族的仅Y失败。"
+          },
+          "link": "researches/Q4/e10/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can two source-qualified native ear swivel controls match general original multi-axis root gestures?",
+              "zh": "两个源合格原生耳旋转控制能否匹配普遍原作者多轴根动作？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane original six authored ear-only static rotation gestures, same original native skin/head context and observations. A free6 Euler vs B2 Y-only, matched bounded evaluations.",
+              "zh": "真实CC0 Akane原六个作者仅耳静态旋转手势，同原生皮肤/头上下文及观测。A自由6 Euler，B2仅Y，同有界评估。"
+            },
+            "criteria": {
+              "en": "Per-case native RMS≤2mm/rotation≤2.5°, held RGB≤.035/IoU≥.99, ≥3 eligible held, no new self/host or degenerate source IDs; B noninferiority.",
+              "zh": "每例原生RMS≤2mm/旋转≤2.5°，留出RGB≤.035/IoU≥.99，≥3合格留出，零新严格自/承载及退化ID；B非劣。"
+            },
+            "conclusion": {
+              "en": "Both2/6; B1/4 relative, RMS7.284→12.826mm, held loss.05296→.12813, novel host1887→2738. Near-Y gestures close but smile new2 IDs. No runtime or general one-axis claim.",
+              "zh": "均2/6；B相对1/4，RMS7.284→12.826mm、留出损.05296→.12813、新承载1887→2738。近Y手势接近但smile新2 ID。非运行时/通用单轴。"
+            },
+            "evidence": "researches/Q4/e10/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e11",
+          "title": {
+            "en": "Actual native creator versus standard eye morph contract",
+            "zh": "实际原生创作者与标准眼morph契约"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both0/3; standard gaze matches source better, blink hides errors.",
+            "zh": "均0/3；标准凝视更近源、blink隐藏误差。"
+          },
+          "link": "researches/Q4/e11/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Which known native unilateral morph fields compose more directly into genuine independently authored bilateral VRC native gaze/blink targets?",
+              "zh": "哪组已知原生单侧morph场更适合合成真实独立创作双侧VRC凝视/blink目标？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick source, A ARKit native source morph sum vs B creator-custom native sum, same two actual unilateral fields each, original independent bilateral native vrc_blink/lookup/down withheld prior to freeze. Native morph only.",
+              "zh": "真实CC0 Sick源，A ARKit原生morph和/B创作者自定义和，各同两个实际单侧场，冻结前留出独立双侧vrc_blink/lookup/down。仅原生morph。"
+            },
+            "criteria": {
+              "en": "Native active/optical geometry, held actual local RGB/cue and same source-relative strict/degenerate limits, same outside native geometry; gaze-only comparison separate.",
+              "zh": "原生活跃/光学几何，留出实际局部RGB/线索及同源相对严格/退化门，外部原生几何同；凝视子比较独立。"
+            },
+            "conclusion": {
+              "en": "Both0/3. Gaze A .06085 vs B4.33545mm, IoU .999867→.013643, A5/5 relative. Blink both actual images exact yet source iris movement −7.710mm missing, RMS5.454mm and novel92 each. Not SDK equivalence.",
+              "zh": "均0/3。凝视A .06085 vs B4.33545mm，IoU .999867→.013643，A相对5/5。Blink两实际图精确却缺源虹膜−7.710mm移动，RMS5.454mm及各新92。非SDK等价。"
+            },
+            "evidence": "researches/Q4/e11/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e12",
+          "title": {
+            "en": "Actual authored eye-bone and lid co-function",
+            "zh": "实际作者眼骨骼与眼睑协同函数"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Expected aperture effect; both0/2 physical reject.",
+            "zh": "预期开口效果；均0/2物理拒绝。"
+          },
+          "link": "researches/Q4/e12/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does the original author-indicated eyelid field change visible aperture with the same actual rigid eye-bone rotation, and preserve physical source contacts?",
+              "zh": "原作者指示的眼睑场能否在同实际刚性眼骨旋转下改变可视开口并保留物理接触？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick original authored eye rotations ±5°, A rigid bone-only; B same eye rotation plus original full native vrc_lookup/down lid shape. Direct known-source input ablation, fixed five native views, no fitting.",
+              "zh": "真实CC0 Sick原作者眼旋转±5°，A仅刚性骨骼；B同眼旋转加原全vrc_lookup/down眼睑形状。直接已知源输入消融，固定5原生视图，无拟合。"
+            },
+            "criteria": {
+              "en": "Same actual rigid optical P/source IUV etc, no new source-relative selected proper/degenerate IDs; report aperture and B relative visibility/physical noninferiority.",
+              "zh": "同实际刚性光学P/源IUV等，零源相对选定新严格/退化ID；报告开口及B相对可见/物理非劣。"
+            },
+            "conclusion": {
+              "en": "Both0/2; B5/7 relative, Up more lid opening and Down more cover, mean visibility +.283pp/worst−2.20. Novel eye/non-eye18→26 and total18→66. Source-relative physical fail; no SDK dose/runtime inference.",
+              "zh": "均0/2；B相对5/7，Up更开/Down更盖，可见均+.283百分点/最坏−2.20；新眼/非眼18→26，总18→66。源相对物理失败；非SDK剂量/运行时推断。"
+            },
+            "evidence": "researches/Q4/e12/experiment.ipynb"
           }
         }
       ]
@@ -11289,6 +11417,138 @@
       "caption": {
         "en": "Real shared-vertex strict counterexample, audit pass not exclusion safety.",
         "zh": "真实共享顶点严格反例，审计通过非排除安全。"
+      }
+    },
+    {
+      "id": "q1-native-handedness-source",
+      "qid": "Q1/e9",
+      "title": {
+        "en": "Actual native asymmetric accessory source",
+        "zh": "实际原生非对称附件源"
+      },
+      "caption": {
+        "en": "Known genuine source sign and localized independent anchor.",
+        "zh": "已知真实源符号及局部独立锚。"
+      }
+    },
+    {
+      "id": "q1-native-handedness-decision",
+      "qid": "Q1/e9",
+      "title": {
+        "en": "Actual signed camera and attachment decision",
+        "zh": "实际符号相机及连接判断"
+      },
+      "caption": {
+        "en": "Both exact; qualified independent marker gives no incremental ambiguity reduction.",
+        "zh": "均精确；合格独立标记无额外歧义减少。"
+      }
+    },
+    {
+      "id": "q1-native-handedness-held",
+      "qid": "Q1/e9",
+      "title": {
+        "en": "Actual native held placement and rendering",
+        "zh": "实际原生留出摆放与渲染"
+      },
+      "caption": {
+        "en": "Both exact source ring and shared true held views.",
+        "zh": "均精确源环及共用真实留出视图。"
+      }
+    },
+    {
+      "id": "q4-native-ear-rig-source",
+      "qid": "Q4/e10",
+      "title": {
+        "en": "Actual native ear-axis qualification",
+        "zh": "实际原生耳轴资格"
+      },
+      "caption": {
+        "en": "Genuine authored static source clip rotations.",
+        "zh": "真实作者静态源片段旋转。"
+      }
+    },
+    {
+      "id": "q4-native-ear-rig-train",
+      "qid": "Q4/e10",
+      "title": {
+        "en": "Actual native ear control fitting observations",
+        "zh": "实际原生耳控制拟合观测"
+      },
+      "caption": {
+        "en": "Same observed gesture images, full vs Y-only root controls.",
+        "zh": "同观测手势图、全轴与仅Y根控制。"
+      }
+    },
+    {
+      "id": "q4-native-ear-rig-held",
+      "qid": "Q4/e10",
+      "title": {
+        "en": "Actual held native ear articulation",
+        "zh": "实际留出原生耳部动作"
+      },
+      "caption": {
+        "en": "Near-Y benefit does not generalize to complex tilt/roll.",
+        "zh": "近Y收益不能泛化复杂倾斜/roll。"
+      }
+    },
+    {
+      "id": "q4-native-eye-control-source",
+      "qid": "Q4/e11",
+      "title": {
+        "en": "Actual native unilateral eye-morph source contracts",
+        "zh": "实际原生单侧眼morph源契约"
+      },
+      "caption": {
+        "en": "Native source fields differ despite similar labels.",
+        "zh": "尽管标签相似，原生源场不同。"
+      }
+    },
+    {
+      "id": "q4-native-eye-control-full",
+      "qid": "Q4/e11",
+      "title": {
+        "en": "Actual source and native morph sum held views",
+        "zh": "实际源与原生morph和留出视图"
+      },
+      "caption": {
+        "en": "Both blink same visible image; gaze source contracts differ.",
+        "zh": "两blink可视图同一，凝视源契约不同。"
+      }
+    },
+    {
+      "id": "q4-native-eye-control-local",
+      "qid": "Q4/e11",
+      "title": {
+        "en": "Actual local native eyes and eyelids",
+        "zh": "实际局部原生眼和眼睑"
+      },
+      "caption": {
+        "en": "Strong gaze appearance benefit does not clear physical contacts.",
+        "zh": "凝视外观强收益不清除物理接触。"
+      }
+    },
+    {
+      "id": "q4-native-eye-rig-full",
+      "qid": "Q4/e12",
+      "title": {
+        "en": "Actual authored eye-bone/eyelid co-function",
+        "zh": "实际作者眼骨骼/眼睑协同"
+      },
+      "caption": {
+        "en": "Same optical bone geometry, original indicated full eyelid field.",
+        "zh": "同光学骨骼几何，原作者指示全眼睑场。"
+      }
+    },
+    {
+      "id": "q4-native-eye-rig-local",
+      "qid": "Q4/e12",
+      "title": {
+        "en": "Actual local rigid iris and lid aperture",
+        "zh": "实际局部刚性虹膜和眼睑开口"
+      },
+      "caption": {
+        "en": "Expected visible aperture change, native collision gate fails.",
+        "zh": "符合预期可视开口变化，原生交叉门失败。"
       }
     }
   ],

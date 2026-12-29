@@ -1,0 +1,959 @@
+{
+  "protocolSHA": "7f4fe2517efd2b43d397e8e7ba047f4267fa641dc3d95b441a112cf24fc86f43",
+  "candidateFreezeSHA": "02816d161c0b6b47bdc54325123207ee0d1ba4120ba0371878fe1ab2197099d9",
+  "actualPrivateSourceLockSHA": "c214ad7dfbc02cf24f967d543b2c883f834bcf9de3cc696033fa54a4ea54dbac",
+  "actualPhysicalSource": {
+    "actualSourceRingSelfStrict": 0,
+    "actualSourceRingVsContextStrict": 0,
+    "actualSourceRingDegenerates": 0,
+    "actualOriginalLegContextTriangles": 36812
+  },
+  "actualSelectedSidePhysical": {
+    "-1": {
+      "nativeRingRMSMM": 0.0,
+      "nativeRingMaxMM": 0.0,
+      "actualRingPSameSourceExact": true,
+      "actualSameSourceRestoredIUV": true,
+      "actualUnorderedTriangleIdentityExact": true,
+      "actualOutsideAccessoryExact": true,
+      "actualRingSelfStrict": 0,
+      "actualRingVsContextStrict": 0,
+      "actualRingDegenerates": 0,
+      "newSelfPairIDs": [],
+      "newCrossPairIDs": [],
+      "newDegenerateIDs": [],
+      "removedSelfPairs": 0,
+      "removedCrossPairs": 0
+    }
+  },
+  "actualSharedHeldBySide": {
+    "-1": {
+      "-20": {
+        "actualSourceRGBSHA": "3232366d309253e58db01b3e1a14cacf221241ecf8fc98bcb618a068fe1ede40",
+        "actualCandidateRGBSHA": "3232366d309253e58db01b3e1a14cacf221241ecf8fc98bcb618a068fe1ede40",
+        "actualSourceRingVisiblePixels": 5952,
+        "actualPredictedRingVisiblePixels": 5952,
+        "actualRGBExact": true,
+        "localLoss": 0.0,
+        "normalizedRGBMAE": 0.0,
+        "foregroundIoU": 1.0
+      },
+      "20": {
+        "actualSourceRGBSHA": "0e7b5e2667dfa741a6c2130b14042e8c027d8820c06cf46b39c38614f0f2dc5e",
+        "actualCandidateRGBSHA": "0e7b5e2667dfa741a6c2130b14042e8c027d8820c06cf46b39c38614f0f2dc5e",
+        "actualSourceRingVisiblePixels": 3914,
+        "actualPredictedRingVisiblePixels": 3914,
+        "actualRGBExact": true,
+        "localLoss": 0.0,
+        "normalizedRGBMAE": 0.0,
+        "foregroundIoU": 1.0
+      },
+      "-85": {
+        "actualSourceRGBSHA": "83034f2a93e99e52088453577b968ebb5b6f7162b1feb0c4997619992d61ca2e",
+        "actualCandidateRGBSHA": "83034f2a93e99e52088453577b968ebb5b6f7162b1feb0c4997619992d61ca2e",
+        "actualSourceRingVisiblePixels": 5334,
+        "actualPredictedRingVisiblePixels": 5334,
+        "actualRGBExact": true,
+        "localLoss": 0.0,
+        "normalizedRGBMAE": 0.0,
+        "foregroundIoU": 1.0
+      },
+      "85": {
+        "actualSourceRGBSHA": "d62f70b0a5d1a0df60f22bb879183b0b7e77ec75a9f37d4b410088102a2c22be",
+        "actualCandidateRGBSHA": "d62f70b0a5d1a0df60f22bb879183b0b7e77ec75a9f37d4b410088102a2c22be",
+        "actualSourceRingVisiblePixels": 582,
+        "actualPredictedRingVisiblePixels": 582,
+        "actualRGBExact": true,
+        "localLoss": 0.0,
+        "normalizedRGBMAE": 0.0,
+        "foregroundIoU": 1.0
+      },
+      "160": {
+        "actualSourceRGBSHA": "8f7c0925435fda94d345fb37e13f4cdc472022e3c861c0ceb972ad8f25e16eee",
+        "actualCandidateRGBSHA": "8f7c0925435fda94d345fb37e13f4cdc472022e3c861c0ceb972ad8f25e16eee",
+        "actualSourceRingVisiblePixels": 5631,
+        "actualPredictedRingVisiblePixels": 5631,
+        "actualRGBExact": true,
+        "localLoss": 0.0,
+        "normalizedRGBMAE": 0.0,
+        "foregroundIoU": 1.0
+      }
+    }
+  },
+  "actualCases": {
+    "s1": {
+      "localQualified": true,
+      "anchorQualified": true,
+      "BAnchorFallback": false,
+      "actualSourceTruth": {
+        "trueSignedYaw": 60,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 1036,
+          "actualVisibleRingBBoxXYXY": [
+            96,
+            168,
+            168,
+            213
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 509,
+          "actualSourcePinOwnerPixels": 509,
+          "precision": 1.0,
+          "recall": 1.0,
+          "anchorQualified": true
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 60,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              60
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              60
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.046432339878005234,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 60,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              60
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              60
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.046432339878005234,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s2": {
+      "localQualified": true,
+      "anchorQualified": false,
+      "BAnchorFallback": true,
+      "actualSourceTruth": {
+        "trueSignedYaw": -150,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 6356,
+          "actualVisibleRingBBoxXYXY": [
+            187,
+            167,
+            324,
+            220
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 4,
+          "actualSourcePinOwnerPixels": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "anchorQualified": false
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -150,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -150
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -150
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.08087248998586072,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -150,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -150
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -150
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.08087248998586072,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s3": {
+      "localQualified": true,
+      "anchorQualified": true,
+      "BAnchorFallback": false,
+      "actualSourceTruth": {
+        "trueSignedYaw": -25,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 6019,
+          "actualVisibleRingBBoxXYXY": [
+            61,
+            168,
+            189,
+            220
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 1126,
+          "actualSourcePinOwnerPixels": 1126,
+          "precision": 1.0,
+          "recall": 1.0,
+          "anchorQualified": true
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -25,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -25
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -25
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.06298533968931283,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -25,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -25
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -25
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.06298533968931283,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s4": {
+      "localQualified": true,
+      "anchorQualified": false,
+      "BAnchorFallback": true,
+      "actualSourceTruth": {
+        "trueSignedYaw": 105,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 1810,
+          "actualVisibleRingBBoxXYXY": [
+            234,
+            167,
+            276,
+            216
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 0,
+          "actualSourcePinOwnerPixels": 0,
+          "precision": null,
+          "recall": null,
+          "anchorQualified": false
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 105,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              105
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              105
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.06522789681257901,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 105,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              105
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              105
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.06522789681257901,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s5": {
+      "localQualified": true,
+      "anchorQualified": true,
+      "BAnchorFallback": false,
+      "actualSourceTruth": {
+        "trueSignedYaw": 25,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 3685,
+          "actualVisibleRingBBoxXYXY": [
+            57,
+            167,
+            192,
+            220
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 1362,
+          "actualSourcePinOwnerPixels": 1362,
+          "precision": 1.0,
+          "recall": 1.0,
+          "anchorQualified": true
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 25,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              25
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              25
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.05132123074333607,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 25,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              25
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              25
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.05132123074333607,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s6": {
+      "localQualified": true,
+      "anchorQualified": true,
+      "BAnchorFallback": false,
+      "actualSourceTruth": {
+        "trueSignedYaw": -105,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 5512,
+          "actualVisibleRingBBoxXYXY": [
+            141,
+            168,
+            283,
+            220
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 226,
+          "actualSourcePinOwnerPixels": 226,
+          "precision": 1.0,
+          "recall": 1.0,
+          "anchorQualified": true
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -105,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -105
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -105
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.061558702554501,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -105,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -105
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -105
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.061558702554501,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s7": {
+      "localQualified": true,
+      "anchorQualified": true,
+      "BAnchorFallback": false,
+      "actualSourceTruth": {
+        "trueSignedYaw": -60,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 6234,
+          "actualVisibleRingBBoxXYXY": [
+            96,
+            168,
+            222,
+            220
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 756,
+          "actualSourcePinOwnerPixels": 756,
+          "precision": 1.0,
+          "recall": 1.0,
+          "anchorQualified": true
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -60,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -60
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -60
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.06693301183480592,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": -60,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              -60
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              -60
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.06693301183480592,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    },
+    "s8": {
+      "localQualified": true,
+      "anchorQualified": false,
+      "BAnchorFallback": true,
+      "actualSourceTruth": {
+        "trueSignedYaw": 150,
+        "actualNativeRingSide": -1,
+        "actualSourceLegQualification": {
+          "actualSourceVisibleRingPixels": 5710,
+          "actualVisibleRingBBoxXYXY": [
+            192,
+            167,
+            320,
+            217
+          ],
+          "localQualified": true
+        },
+        "actualSourceHeadAnchorQualification": {
+          "actualRGBPinPixels": 0,
+          "actualSourcePinOwnerPixels": 0,
+          "precision": null,
+          "recall": null,
+          "anchorQualified": false
+        }
+      },
+      "arms": {
+        "A": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 150,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              150
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              150
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.07735535399089176,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        },
+        "B": {
+          "decidedSide": -1,
+          "decidedSignedYaw": 150,
+          "actualCorrectSide": true,
+          "actualCorrectSignedYaw": true,
+          "exactTieHypotheses": [
+            [
+              -1,
+              150
+            ]
+          ],
+          "nearHypotheses": [
+            [
+              -1,
+              150
+            ]
+          ],
+          "nearSideAmbiguous": false,
+          "nearYawAmbiguous": false,
+          "nearInconsistent": false,
+          "runnerUpMargin": 0.07735535399089176,
+          "bestLoss": 0.0,
+          "nativeRingRMSMM": 0.0,
+          "nativeRingMaxMM": 0.0,
+          "heldMeanLocalLoss": 0.0,
+          "heldMeanForegroundIoU": 1.0,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "nativeOutsideExact": true,
+          "actualSameSourceRestoredIUV": true,
+          "gates": {
+            "correctCameraAndSide": true,
+            "nativePlacement": true,
+            "heldLocal": true,
+            "sourceRelativePhysicalAndOutsideExact": true
+          },
+          "pass": true
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "A": {
+      "allLocalCases": 8,
+      "allLocalCasesPassing": 8,
+      "anchorEligibleCases": 5,
+      "anchorEligiblePassing": 5,
+      "anchorEligibleCorrectJoint": 5,
+      "anchorEligibleExactOrNearAmbiguous": 0,
+      "anchorEligibleMeanNearCount": 1.0,
+      "anchorEligibleMeanMargin": 0.05784612493999221
+    },
+    "B": {
+      "allLocalCases": 8,
+      "allLocalCasesPassing": 8,
+      "anchorEligibleCases": 5,
+      "anchorEligiblePassing": 5,
+      "anchorEligibleCorrectJoint": 5,
+      "anchorEligibleExactOrNearAmbiguous": 0,
+      "anchorEligibleMeanNearCount": 1.0,
+      "anchorEligibleMeanMargin": 0.05784612493999221
+    }
+  },
+  "gates": {
+    "BAnchorEligiblePassCountNoninferior": true,
+    "BNoPerCaseHarm": true,
+    "BIncrementalTrueResolution": false
+  },
+  "incrementalBenefitActualCases": [],
+  "actualUniqueHeldViews": [
+    -20,
+    20,
+    -85,
+    85,
+    160
+  ],
+  "actualHeldOriginalRingSharedAcrossCases": true,
+  "actualEvaluationSeconds": 15.29029661603272,
+  "actualBoardSHA": {
+    "train": "681c86132aeec7fd9c7de4d65f7f52f1095acfbe3b4361b475611ce8aa39c731",
+    "held": "06e713c99379b283a713a765e9968378099d09ce3a96cfe4f5be64acc9dc1e7b"
+  },
+  "scope": "One original naturally asymmetric native source, known exact local candidate template, sign and side retrieval from genuine original camera views. No reflected target or arbitrary mirror correction; no animation/export/engine."
+}

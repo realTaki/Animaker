@@ -49,3 +49,8 @@ Qualify a well-supported ordinary visible RGB feature whose source geometry/pigm
 ### Separate camera-family error, shape residual and local identifiability
 
 When calibrated image observations are consistent with a genuine native source, compare plausible projection families under the same known physical/head gauge. [Q1/e8](../../../../researches/Q1/e8/experiment.ipynb) shows actual perspective B improves joint held silhouette .88472→.98769 and red optical cue .64503→.93415, but true underlying shape is already nearly exact, one B blink adds4 new strict IDs and another fitted distance differs21.86%. Evaluate actual shape with a shared calibrated camera and joint appearance independently; local full rank and a narrow sampled basin are not global identifiability. Preserve camera gauge and qualify visible detail before committing editable geometry.
+
+
+### Distinguish camera chirality and native semantic attachment side
+
+When a known asymmetric part and camera sign could both vary, jointly evaluate local RGB/contour and independent semantic side landmarks under qualified observations, separating wrong-yaw candidates from opposite-side candidates at the same yaw. [Q1/e9](../../../../researches/Q1/e9/experiment.ipynb) actual CC0 Akane eight signed source views with known magnitude: local A already identifies all8 unique, independent known hairpin anchor B available5/8 with3 local fallbacks; both exact source placement and five fresh held images. Wrong-yaw margin improves but same-yaw opposite-side nearest rival stays at paired margin .057846, no further ambiguity. Choose an independent qualified marker when actual local sign support is weak; sample-visible cue confidence is not arbitrary image mirror correction or global camera identifiability.
