@@ -1,0 +1,11 @@
+# Q3/e33 — Native visible longitudinal twist qualification
+
+**STOP before fitting (4/6 gates).** The actual native Kimi hair has a genuine thin twisting closed triangular section with consistent longitudinal rails. Its upper half, however, is obscured by the remaining real groom. The observation gate fails even with oracle UV marker identity and known calibrated camera projections. This is a visibility/identifiability failure, not a comparison of RMF versus variable phase and not rejection of mathematical twist modeling.
+
+Actual source **Kimi**, creator [Toriss](https://hub.vroid.com/en/characters/7972506988434619525/models/6927143458482212705), native private research reference. Selected independent physical owner64: 236T/120V, 40 actual UV V stations and three distinct physical rail vertices per row, all 3×39 longitudinal edges, closed valid position-welded topology. The full unchanged native scene contains 52,872T; no hidden mesh removed. The source's prior geometry-only inventory established a strong relative twist range (~109°), not image-based recovery.
+
+The locked 16 known cameras ×27 training rows ×3 rails =1,296 potential pixel observations. 192 strictly visible source marker observations, 938 hidden by exact source ray, 166 rejected by target-owned raster pixel guard. 33/81 individual marker tracks qualify; only 8/27 complete usable three-rail stations (threshold12) and their four longitudinal bins contain 0/0/4/4 (threshold2 each). Five partially supported stations; remaining 9 designated held rows and 7 separate held camera views never acquired. No candidate fit, reconstruction, or held scoring.
+
+Actual raw/derived native source images, coordinates, source geometry and marker positions remain private. The public plot is aggregate measurement only. Source chart identity is oracle; no automatic labels, no hidden depth, no native authored motion claims. The proposed comparison of constant RMF frame phase versus varying smooth longitudinal phase was not executed; future studies must qualify visibility/source from new inputs, not relax this STOP or silently substitute isolated source observations.
+
+[Exact prospective protocol](protocol.md) · [qualification result](result.json) · [reader notebook](experiment.ipynb)
