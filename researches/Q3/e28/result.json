@@ -1,0 +1,447 @@
+{
+  "experiment": "Q3/e28",
+  "status": "negative comparative; both physical-context gates rejected",
+  "source": {
+    "attribution": "akanq / miry <33; https://hub.vroid.com/en/characters/2559283927530836058/models/1855567513615907649",
+    "original_sha256": "efdfc7e11e26dbfb5ca21c6d2ffef9037a120b0f463b21b3f9cd7b7411579b23",
+    "scope": "private personal noncommercial; creator credited; only original method code and scalar measurements shared",
+    "native_hair_triangles": 20688,
+    "native_exact_position_masses": 70,
+    "member_count": 4,
+    "group_triangles": 2008,
+    "member_face_counts": [
+      644,
+      548,
+      532,
+      284
+    ],
+    "single_closed_horizontal_sections": [
+      18,
+      19,
+      19,
+      18
+    ],
+    "section_count_per_member": 19,
+    "strict_self_pairs": 0,
+    "strict_group_pairs": 2312,
+    "strict_context_pairs": 2540
+  },
+  "observation": {
+    "train_views": [
+      [
+        180,
+        0
+      ],
+      [
+        90,
+        0
+      ]
+    ],
+    "holdout_views": [
+      [
+        135,
+        0
+      ],
+      [
+        225,
+        0
+      ],
+      [
+        45,
+        0
+      ],
+      [
+        315,
+        0
+      ],
+      [
+        135,
+        22
+      ],
+      [
+        225,
+        -18
+      ]
+    ],
+    "mask_size_px": 512,
+    "oracle_group_member_isolation": true,
+    "common_mask_rows": 397,
+    "phase_min_radius_mm": 4.0,
+    "relative_phase_qualified_fraction": [
+      0.7002518891687658,
+      1.0,
+      0.654911838790932,
+      0.9193954659949622
+    ],
+    "observed_phase_turns": [
+      0.0643694453372969,
+      -0.22298175143663668,
+      0.2524425344043458,
+      0.15695019226785764
+    ],
+    "independent_native_source_truth_used_for_fit": false
+  },
+  "matched": {
+    "member_triangles": 480,
+    "triangle_total": 1920,
+    "same_shell_count": 4,
+    "samples_per_surface_direction_per_member": 500,
+    "smoothing_proposals_px": [
+      0,
+      1,
+      2,
+      4,
+      6
+    ],
+    "training_objective": "0.40 isolated-owner mask + 0.35 visible group owner + 0.25 group union",
+    "different_parameterization_and_compute_not_exact_DOF_match": true
+  },
+  "arms": {
+    "A": {
+      "family": "ordinary independent single sweep per member",
+      "selected_sigma_px": 2,
+      "train_objective": 0.9172125213268758,
+      "proposal_objectives": [
+        {
+          "sigma_px": 0,
+          "objective": 0.9125619545918944
+        },
+        {
+          "sigma_px": 1,
+          "objective": 0.9152474086218501
+        },
+        {
+          "sigma_px": 2,
+          "objective": 0.9172125213268758
+        },
+        {
+          "sigma_px": 4,
+          "objective": 0.9157908404954693
+        },
+        {
+          "sigma_px": 6,
+          "objective": 0.9098169741924431
+        }
+      ],
+      "five_proposal_wall_seconds": 1.9391592179890722,
+      "held": {
+        "mean_union_IoU": 0.8192629788578101,
+        "worst_union_IoU": 0.7893431962282556,
+        "mean_macro_visible_owner_IoU": 0.6037964827989634,
+        "mean_source_overlap_owner_accuracy": 0.8288309420869818,
+        "mean_gap_preservation": 0.9579470953772974,
+        "mean_full_context_visible_group_IoU": 0.6768501413350223,
+        "mean_full_context_macro_owner_IoU": 0.4843447058234509
+      },
+      "source_to_candidate_mean_member_RMS_mm": 1.9072014541102158,
+      "bidirectional_mean_member_RMS_mm": 2.0788354224720473,
+      "phase": {
+        "qualified_member_station_count": 102,
+        "total_member_station_count": 128,
+        "qualified_fraction": 0.796875,
+        "mean_wrapped_error_deg": 2.791110084475349
+      },
+      "native_exact_mesh_readback": true,
+      "physical": {
+        "strict_self_pairs": 0,
+        "strict_internal_pairs": 1126,
+        "strict_context_pairs": 1855,
+        "new_context_categories": 3,
+        "new_context_other_hair_families": 2,
+        "new_context_body_families": 1,
+        "raw_pairs_in_new_context_categories": 95
+      },
+      "gates": {
+        "criteria": {
+          "native_closed_same_budget_zero_self": true,
+          "unclipped_held_all": true,
+          "held_union": true,
+          "held_visible_macro": true,
+          "held_overlap_owner_accuracy": true,
+          "held_gap_preserved": true,
+          "source_member_RMS": true,
+          "phase": true,
+          "internal_source_relative_context": false
+        },
+        "passed": 8,
+        "total": 9,
+        "all_pass": false
+      },
+      "candidate_glb_sha256": "41c8189bdb7c1936f408ce1dda027e1b77210db2bdd38d43fdf189328310eee9",
+      "held_per_view_scalar": [
+        {
+          "yaw": 135,
+          "pitch": 0,
+          "union_IoU": 0.8302128750961785,
+          "macro_visible_owner_IoU": 0.5829064854404045,
+          "source_overlap_owner_accuracy": 0.9021871202916161,
+          "source_overlap_pixels": 13168,
+          "source_gap_pixels": 23067,
+          "gap_preservation": 0.9651883643299952,
+          "full_context_visible_group_IoU": 0.787317239034342,
+          "full_context_macro_visible_owner_IoU": 0.49256563866061503,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 225,
+          "pitch": 0,
+          "union_IoU": 0.8230580276245318,
+          "macro_visible_owner_IoU": 0.6185115226720946,
+          "source_overlap_owner_accuracy": 0.743418647166362,
+          "source_overlap_pixels": 10940,
+          "source_gap_pixels": 13313,
+          "gap_preservation": 0.9640201306993165,
+          "full_context_visible_group_IoU": 0.8498147385755455,
+          "full_context_macro_visible_owner_IoU": 0.6681174433643089,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 45,
+          "pitch": 0,
+          "union_IoU": 0.8230580276245318,
+          "macro_visible_owner_IoU": 0.6753599909743181,
+          "source_overlap_owner_accuracy": 0.8245886654478977,
+          "source_overlap_pixels": 10940,
+          "source_gap_pixels": 13313,
+          "gap_preservation": 0.9640201306993165,
+          "full_context_visible_group_IoU": 0.8137815126050421,
+          "full_context_macro_visible_owner_IoU": 0.5911409928144153,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 315,
+          "pitch": 0,
+          "union_IoU": 0.8302128750961785,
+          "macro_visible_owner_IoU": 0.587276462487064,
+          "source_overlap_owner_accuracy": 0.8282958687727825,
+          "source_overlap_pixels": 13168,
+          "source_gap_pixels": 23067,
+          "gap_preservation": 0.9651883643299952,
+          "full_context_visible_group_IoU": 0.0,
+          "full_context_macro_visible_owner_IoU": 0.0,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 135,
+          "pitch": 22,
+          "union_IoU": 0.7893431962282556,
+          "macro_visible_owner_IoU": 0.5489448889932091,
+          "source_overlap_owner_accuracy": 0.8953252032520326,
+          "source_overlap_pixels": 13776,
+          "source_gap_pixels": 24217,
+          "gap_preservation": 0.9428087706982698,
+          "full_context_visible_group_IoU": 0.7571942446043165,
+          "full_context_macro_visible_owner_IoU": 0.4525310091490548,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 225,
+          "pitch": -18,
+          "union_IoU": 0.8196928714771835,
+          "macro_visible_owner_IoU": 0.6097795462266902,
+          "source_overlap_owner_accuracy": 0.7791701475912002,
+          "source_overlap_pixels": 10773,
+          "source_gap_pixels": 13279,
+          "gap_preservation": 0.9464568115068905,
+          "full_context_visible_group_IoU": 0.8529931131908882,
+          "full_context_macro_visible_owner_IoU": 0.7017131509523116,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        }
+      ]
+    },
+    "B": {
+      "family": "shared drift with segmented observed polar-relative curves and Cartesian fallback",
+      "selected_sigma_px": 4,
+      "train_objective": 0.835249928535785,
+      "proposal_objectives": [
+        {
+          "sigma_px": 0,
+          "objective": 0.8330996866693492
+        },
+        {
+          "sigma_px": 1,
+          "objective": 0.8338536842534
+        },
+        {
+          "sigma_px": 2,
+          "objective": 0.8351494267206263
+        },
+        {
+          "sigma_px": 4,
+          "objective": 0.835249928535785
+        },
+        {
+          "sigma_px": 6,
+          "objective": 0.833292154265894
+        }
+      ],
+      "five_proposal_wall_seconds": 1.6764658309984952,
+      "held": {
+        "mean_union_IoU": 0.8148572571842486,
+        "worst_union_IoU": 0.7794064056363121,
+        "mean_macro_visible_owner_IoU": 0.5819256032363708,
+        "mean_source_overlap_owner_accuracy": 0.8126045174210829,
+        "mean_gap_preservation": 0.9570217562017317,
+        "mean_full_context_visible_group_IoU": 0.6725808504817753,
+        "mean_full_context_macro_owner_IoU": 0.4642293753625378
+      },
+      "source_to_candidate_mean_member_RMS_mm": 2.1425428628859535,
+      "bidirectional_mean_member_RMS_mm": 2.5290167836179736,
+      "phase": {
+        "qualified_member_station_count": 101,
+        "total_member_station_count": 128,
+        "qualified_fraction": 0.7890625,
+        "mean_wrapped_error_deg": 3.7959199260981027
+      },
+      "native_exact_mesh_readback": true,
+      "physical": {
+        "strict_self_pairs": 0,
+        "strict_internal_pairs": 1104,
+        "strict_context_pairs": 1807,
+        "new_context_categories": 2,
+        "new_context_other_hair_families": 1,
+        "new_context_body_families": 1,
+        "raw_pairs_in_new_context_categories": 84
+      },
+      "gates": {
+        "criteria": {
+          "native_closed_same_budget_zero_self": true,
+          "unclipped_held_all": true,
+          "held_union": true,
+          "held_visible_macro": true,
+          "held_overlap_owner_accuracy": true,
+          "held_gap_preserved": true,
+          "source_member_RMS": true,
+          "phase": true,
+          "internal_source_relative_context": false
+        },
+        "passed": 8,
+        "total": 9,
+        "all_pass": false
+      },
+      "candidate_glb_sha256": "804602d9dca8c282265793df558164c59f874602e5cd8a25b8141cfe231d53f8",
+      "held_per_view_scalar": [
+        {
+          "yaw": 135,
+          "pitch": 0,
+          "union_IoU": 0.8224932827227364,
+          "macro_visible_owner_IoU": 0.5543668746966415,
+          "source_overlap_owner_accuracy": 0.8765947752126367,
+          "source_overlap_pixels": 13168,
+          "source_gap_pixels": 23067,
+          "gap_preservation": 0.9594225516972298,
+          "full_context_visible_group_IoU": 0.7847292867638748,
+          "full_context_macro_visible_owner_IoU": 0.47408972172046315,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 225,
+          "pitch": 0,
+          "union_IoU": 0.8254173572092647,
+          "macro_visible_owner_IoU": 0.5974360152819893,
+          "source_overlap_owner_accuracy": 0.7271480804387569,
+          "source_overlap_pixels": 10940,
+          "source_gap_pixels": 13313,
+          "gap_preservation": 0.9677007436340419,
+          "full_context_visible_group_IoU": 0.8409165571616294,
+          "full_context_macro_visible_owner_IoU": 0.6082599184149351,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 45,
+          "pitch": 0,
+          "union_IoU": 0.8254173572092647,
+          "macro_visible_owner_IoU": 0.6613791143508894,
+          "source_overlap_owner_accuracy": 0.8229433272394882,
+          "source_overlap_pixels": 10940,
+          "source_gap_pixels": 13313,
+          "gap_preservation": 0.9677007436340419,
+          "full_context_visible_group_IoU": 0.8257149290700293,
+          "full_context_macro_visible_owner_IoU": 0.5847152210273692,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 315,
+          "pitch": 0,
+          "union_IoU": 0.8224932827227364,
+          "macro_visible_owner_IoU": 0.5631227657765625,
+          "source_overlap_owner_accuracy": 0.8125,
+          "source_overlap_pixels": 13168,
+          "source_gap_pixels": 23067,
+          "gap_preservation": 0.9594225516972298,
+          "full_context_visible_group_IoU": 0.0,
+          "full_context_macro_visible_owner_IoU": 0.0,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 135,
+          "pitch": 22,
+          "union_IoU": 0.7794064056363121,
+          "macro_visible_owner_IoU": 0.5250048190660042,
+          "source_overlap_owner_accuracy": 0.8693379790940766,
+          "source_overlap_pixels": 13776,
+          "source_gap_pixels": 24217,
+          "gap_preservation": 0.9365321881323038,
+          "full_context_visible_group_IoU": 0.7491208137207164,
+          "full_context_macro_visible_owner_IoU": 0.4754142398932263,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        },
+        {
+          "yaw": 225,
+          "pitch": -18,
+          "union_IoU": 0.813915857605178,
+          "macro_visible_owner_IoU": 0.5902440302461384,
+          "source_overlap_owner_accuracy": 0.767102942541539,
+          "source_overlap_pixels": 10773,
+          "source_gap_pixels": 13279,
+          "gap_preservation": 0.9513517584155433,
+          "full_context_visible_group_IoU": 0.8350035161744023,
+          "full_context_macro_visible_owner_IoU": 0.6428971511192334,
+          "source_clipped_border": false,
+          "candidate_clipped_border": false
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "criteria": {
+      "visible_macro_gain_0p03": false,
+      "phase_gain_10pct": false,
+      "no_union_regression_over_0p01": true,
+      "no_corresponding_RMS_regression_over_0p5mm": true,
+      "no_physical_regression_vs_A": true,
+      "B_absolute_all": false
+    },
+    "count": 3,
+    "total": 6,
+    "all_pass": false,
+    "actual_equal_topology_A_B_face_ID_pairs_common": 807,
+    "A_only_actual_pairs": 319,
+    "B_only_actual_pairs": 297
+  },
+  "evidence": {
+    "historical_source_packet_sha256": "008c16b4602294a3bbfe4ce8d7606b10f57a396ec7acece4d87b0c7a23eaea23",
+    "historical_protocol_sha256": "d1c2660963258d39bf1effdf5f5f1039a8b93cf6e0c713ff5751557b77182495",
+    "historical_prereg_manifest_sha256": "d86c30be9cfd8662b65ec2101dbc6f82a07e5910cd8a006ed9e1bc61b6296754",
+    "historical_candidate_freeze_manifest_sha256": "a517f7ad1be60a7623dcf6a09849adbaaa25fcf8b8efb68eb7d0741f80a05184",
+    "historical_private_evaluator_sha256": "749390778977207dd75897ec568c02769a6213ba89f3c95ae2d08ae177bce646",
+    "historical_full_result_sha256": "add2f5c59b8b25e706eb9d1768918e47839f49ba9b645959ad27d1e2ae287e39",
+    "historical_native_loader_receipt_sha256": "061d4997c84d17a660d0114a67eaf8e3578cad35c8074f85a266507f2ba09edf",
+    "toolkit_at_original_run": "2bfeff9",
+    "start_source_utc": "2026-12-29T04:10:42Z",
+    "prereg_utc": "2026-12-29T04:17:48Z",
+    "candidate_freeze_utc": "2026-12-29T04:17:57Z",
+    "private_evaluation_seconds": 19.169150444911793
+  }
+}

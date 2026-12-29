@@ -1,0 +1,8 @@
+from pathlib import Path
+import subprocess,tempfile,json,base64,shutil
+D=Path(__file__).resolve().parent;cfg=json.load(open(D/'train/packet.json'));config={'span':cfg['span_m'],'center':cfg['center_m'],'views':[[180,0],[90,0],[135,0],[225,0]],'assets':{a:base64.b64encode((D/f'candidate-private/{a}.glb').read_bytes()).decode()for a in ['A','B']}}
+parent=Path.home()/'snap/chromium/common'
+with tempfile.TemporaryDirectory(dir=parent if parent.is_dir()else Path.home(),prefix='animake-miry-stock-')as tm:
+ t=Path(tm);subprocess.run([str(D/'node_modules/.bin/esbuild'),str(D/'stock.mjs'),'--bundle','--minify',f'--outfile={t}/tiles.js','--log-level=error'],check=True);(t/'page.html').write_text('<body><script>window.createImageBitmap=undefined;window.CFG='+json.dumps(config,separators=(',',':'))+'</script><script src="tiles.js"></script>');browser=next(v for name in ('google-chrome','chromium','chromium-browser')if(v:=shutil.which(name)));cmd=[browser,f'--user-data-dir={t}/profile','--headless','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl','--enable-logging=stderr','--window-size=1280,660','--hide-scrollbars','--virtual-time-budget=22000',f'--screenshot={t}/page.png',(t/'page.html').as_uri()];log=D/'stock.log'
+ with log.open('w')as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True,timeout=120)
+ line=next(x for x in log.read_text().splitlines()if 'NATIVE_RECEIPT' in x);r=json.loads(line.split('NATIVE_RECEIPT ',1)[1].split('", source:',1)[0]);assert set(r)=={'A','B'} and all(v['totalT']==1920 for v in r.values());(D/'stock-native-receipt.json').write_text(json.dumps(r,indent=2));shutil.copyfile(t/'page.png',D/'private-stock.png')
