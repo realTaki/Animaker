@@ -1,0 +1,33 @@
+r1 EYE_DOWN {'A': {'family': 'EYE_DOWN', 'parameters': [1.0, 0.9481077762481436, None], 'RMS': 0.0, 'joint': (0.8853499307285683, 0.6596493460405898), 'shape': (1.0, 1.0), 'novel': 0, 'gates': {'familyAndStrength': True, 'activeRMS': True, 'jointHeld': False, 'shapeOnlyHeld': True, 'physical': True, 'outsideExact': True}, 'camera': None}, 'B': {'family': 'EYE_DOWN', 'parameters': [0.9995562482163223, 1.0300383102560227, 0.5889750146941], 'RMS': 0.005257505871208311, 'joint': (0.9999175388313845, 0.9975288328574692), 'shape': (0.999996176712355, 0.9988072515012473), 'novel': 0, 'gates': {'familyAndStrength': True, 'activeRMS': True, 'jointHeld': True, 'shapeOnlyHeld': True, 'physical': True, 'outsideExact': True}, 'camera': True}}
+r2 EYE_BIG {'A': {'family': 'EYE_BIG', 'parameters': [1.0, 0.9447281253244728, None], 'RMS': 0.0, 'joint': (0.9170960242908597, 0.7114194067110684), 'shape': (1.0, 1.0), 'novel': 0, 'gates': {'familyAndStrength': True, 'activeRMS': True, 'jointHeld': False, 'shapeOnlyHeld': True, 'physical': True, 'outsideExact': True}, 'camera': None}, 'B': {'family': 'EYE_BIG', 'parameters': [0.9811925253670779, 0.9995722699606266, 0.8036639369094862], 'RMS': 0.05415651409889605, 'joint': (0.9987574461130851, 0.9902185947655807), 'shape': (0.9998778108185304, 0.9897147028850604), 'novel': 4, 'gates': {'familyAndStrength': True, 'activeRMS': True, 'jointHeld': True, 'shapeOnlyHeld': True, 'physical': False, 'outsideExact': True}, 'camera': True}}
+r3 EYE_UP {'A': {'family': 'EYE_UP', 'parameters': [0.9923200011671724, 0.8512550807877778, None], 'RMS': 0.07025232834251954, 'joint': (0.8517260044044377, 0.5640350419033636), 'shape': (0.9999275245684066, 0.9696993772104824), 'novel': 1, 'gates': {'familyAndStrength': True, 'activeRMS': True, 'jointHeld': False, 'shapeOnlyHeld': True, 'physical': False, 'outsideExact': True}, 'camera': None}, 'B': {'family': 'EYE_UP', 'parameters': [1.0, 0.9955870587726895, 0.3203707761393596], 'RMS': 0.0, 'joint': (0.964407684181176, 0.8146918682486228), 'shape': (1.0, 1.0), 'novel': 0, 'gates': {'familyAndStrength': True, 'activeRMS': True, 'jointHeld': False, 'shapeOnlyHeld': True, 'physical': True, 'outsideExact': True}, 'camera': False}}
+FINAL f35adcfe90145a18dc1e725be81b0108213ed95abca3166e84605cdb5b6e1b47 {
+  "A": {
+    "passingCases": 0,
+    "cases": 3,
+    "actualActiveMeanRMSMM": 0.023417442780839848,
+    "novelStrictPairOccurrences": 1,
+    "novelDegenerateOccurrences": 0,
+    "heldMean_joint_silhouetteIoU": 0.8847239864746218,
+    "heldMean_joint_redIoU": 0.6450345982183405,
+    "heldMean_shapeOnly_silhouetteIoU": 0.9999758415228022,
+    "heldMean_shapeOnly_redIoU": 0.9898997924034941,
+    "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.005183968260820753,
+    "relativeRatioError": 0.08268494851319186,
+    "fitSeconds": 48.07111028931104
+  },
+  "B": {
+    "passingCases": 1,
+    "cases": 3,
+    "actualActiveMeanRMSMM": 0.01980467332336812,
+    "novelStrictPairOccurrences": 4,
+    "novelDegenerateOccurrences": 0,
+    "heldMean_joint_silhouetteIoU": 0.9876942230418818,
+    "heldMean_joint_redIoU": 0.9341464319572242,
+    "heldMean_shapeOnly_silhouetteIoU": 0.9999579958436285,
+    "heldMean_shapeOnly_redIoU": 0.996173984795436,
+    "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.00542405122600965,
+    "relativeRatioError": 0.012511592450304828,
+    "fitSeconds": 52.790713743966386
+  }
+} {'meanActiveShapeGain': True, 'jointHeldSilhouetteNoninferior': True, 'jointHeldRedNoninferior': True, 'noGreaterNovelPairs': False, 'BAbsoluteAllQualified': False}

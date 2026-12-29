@@ -1,0 +1,1464 @@
+{
+  "protocolSHA": "203b69b54c61efc08736b4ed4919cd37173e861e865620aa08071e721675e3ca",
+  "candidateFreezeSHA": "ba1a328ded146a7266ab0420a9b7e7e70b1f2b06e8073415c8a7f99b49851a68",
+  "sourceTargetLockSHA": "786e1c22f0b87449114d4293a895316530b8684c00d41576e2c08982d40fd845",
+  "actualSelectedTriangles": 3884,
+  "actualActiveUnionCount": 1522,
+  "actualExactSupportCount": 1524,
+  "actualCases": {
+    "r1": {
+      "actualSourceTruth": {
+        "authorKey": "EYE_DOWN",
+        "strength": 1,
+        "distanceM": 0.59,
+        "ratio": 1.03,
+        "targetPSHA": "02b65fe200639db78e69d8e7502b134ca23f4a385ce2fcc8e0a5abe809579aa8"
+      },
+      "arms": {
+        "A": {
+          "family": "EYE_DOWN",
+          "actualFamilyCorrect": true,
+          "strength": 1.0,
+          "actualStrengthError": 0.0,
+          "ratio": 0.9481077762481436,
+          "relativeRatioError": 0.07950701335131694,
+          "distanceM": null,
+          "relativeDistanceError": null,
+          "impliedCropFactor": null,
+          "sourceTrueCropFactor": 1.0228848821081828,
+          "nativeActiveUnion": {
+            "RMSMM": 0.0,
+            "P95MM": 0.0,
+            "maxMM": 0.0,
+            "N": 1522
+          },
+          "nativeAllP": {
+            "RMSMM": 0.0,
+            "P95MM": 0.0,
+            "maxMM": 0.0,
+            "N": 4077
+          },
+          "nonSupportExactP": true,
+          "trainLoss": 0.18281372581978164,
+          "actualUniqueRenderProposals": 723,
+          "actualRequestedProposals": 768,
+          "fitSeconds": 46.62726440106053,
+          "observability": {
+            "observedFeatureJacobianSingularValues": [
+              0.6277508851416763,
+              0.10252265887961237
+            ],
+            "sampledRank": 2,
+            "columns": 2,
+            "condition": 6.123045305319434,
+            "nearOptimalSampleCountUnique": 105,
+            "nearOptimalFamilies": [
+              "EYE_DOWN"
+            ],
+            "nearOptimalStrengthRange": [
+              0.9921875,
+              1.0
+            ],
+            "nearOptimalRatioRange": [
+              0.9450503909494727,
+              0.9530735423509031
+            ],
+            "nearOptimalRhoRange": [
+              0.0,
+              0.0
+            ]
+          },
+          "heldMean_joint_silhouetteIoU": 0.8853499307285683,
+          "heldMean_joint_redIoU": 0.6596493460405898,
+          "heldMean_shapeOnly_silhouetteIoU": 1.0,
+          "heldMean_shapeOnly_redIoU": 1.0,
+          "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.0,
+          "novelStrictPairOccurrences": 0,
+          "novelDegenerateOccurrences": 0,
+          "commonGates": {
+            "familyAndStrength": true,
+            "activeRMS": true,
+            "jointHeld": false,
+            "shapeOnlyHeld": true,
+            "physical": true,
+            "outsideExact": true
+          },
+          "cameraGate": null,
+          "pass": false
+        },
+        "B": {
+          "family": "EYE_DOWN",
+          "actualFamilyCorrect": true,
+          "strength": 0.9995562482163223,
+          "actualStrengthError": 0.00044375178367772605,
+          "ratio": 1.0300383102560227,
+          "relativeRatioError": 3.71944233228394e-05,
+          "distanceM": 0.5889750146941,
+          "relativeDistanceError": 0.001737263230338959,
+          "impliedCropFactor": 1.0210698837081298,
+          "sourceTrueCropFactor": 1.0228848821081828,
+          "nativeActiveUnion": {
+            "RMSMM": 0.005257505871208311,
+            "P95MM": 0.008019063072239981,
+            "maxMM": 0.008042094775514975,
+            "N": 1522
+          },
+          "nativeAllP": {
+            "RMSMM": 0.003212304727389216,
+            "P95MM": 0.005615158597649459,
+            "maxMM": 0.008042094775514975,
+            "N": 4077
+          },
+          "nonSupportExactP": true,
+          "trainLoss": 0.0001014733040247684,
+          "actualUniqueRenderProposals": 712,
+          "actualRequestedProposals": 768,
+          "fitSeconds": 56.59948581689969,
+          "observability": {
+            "observedFeatureJacobianSingularValues": [
+              0.5483985915010018,
+              0.17611953682244907,
+              0.0695776601310004
+            ],
+            "sampledRank": 3,
+            "columns": 3,
+            "condition": 7.881819975958953,
+            "nearOptimalSampleCountUnique": 81,
+            "nearOptimalFamilies": [
+              "EYE_DOWN"
+            ],
+            "nearOptimalStrengthRange": [
+              0.99609375,
+              1.0
+            ],
+            "nearOptimalRatioRange": [
+              1.02968149385415,
+              1.03161508760415
+            ],
+            "nearOptimalRhoRange": [
+              0.5051785670220852,
+              0.5129910670220852
+            ]
+          },
+          "heldMean_joint_silhouetteIoU": 0.9999175388313845,
+          "heldMean_joint_redIoU": 0.9975288328574692,
+          "heldMean_shapeOnly_silhouetteIoU": 0.999996176712355,
+          "heldMean_shapeOnly_redIoU": 0.9988072515012473,
+          "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.0013814330827345918,
+          "novelStrictPairOccurrences": 0,
+          "novelDegenerateOccurrences": 0,
+          "commonGates": {
+            "familyAndStrength": true,
+            "activeRMS": true,
+            "jointHeld": true,
+            "shapeOnlyHeld": true,
+            "physical": true,
+            "outsideExact": true
+          },
+          "cameraGate": true,
+          "pass": true
+        }
+      },
+      "held": {
+        "-75": {
+          "actualSourceRGBSHA": "6215cf76aa11cb93c5d35d0ab7d2f0b3519b9f8bc618067faa48be0f13e5469c",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8724846066526779,
+                "redIoU": 0.6770833333333334,
+                "sourceRGBForegroundPixels": 50767,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 58103,
+                "candidateRGBRedPixels": 180
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 50767,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 50767,
+                "candidateRGBRedPixels": 142,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 50767
+              },
+              "jointRGBSHA": "2f4e2fd4978374db0a7f147a85a0f7d6ce884dfdd5a63c4a2e6f9c95dc87a4f6",
+              "shapeOnlyRGBSHA": "6215cf76aa11cb93c5d35d0ab7d2f0b3519b9f8bc618067faa48be0f13e5469c"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9999409088223128,
+                "redIoU": 0.993006993006993,
+                "sourceRGBForegroundPixels": 50767,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 50768,
+                "candidateRGBRedPixels": 143
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 50767,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 50767,
+                "candidateRGBRedPixels": 142,
+                "commonTrueCameraDepthMAEMM": 0.0008617511904094839,
+                "commonActualDepthPixels": 50767
+              },
+              "jointRGBSHA": "48a427894f3d9dd6d218216e2342c17afcdc81a6c93f8f8a01eb7fa6a651ba31",
+              "shapeOnlyRGBSHA": "250e0809857aff1350f228a172b5f4d53010602d67d12a19ebbc090e0a6e536b"
+            }
+          }
+        },
+        "-55": {
+          "actualSourceRGBSHA": "f7637b2000e6b924e9ba771a2bdd5e37a0879dc986a18763688d44b8c636e68c",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8730723012217104,
+                "redIoU": 0.7403598971722365,
+                "sourceRGBForegroundPixels": 52311,
+                "sourceRGBRedPixels": 336,
+                "candidateRGBForegroundPixels": 59916,
+                "candidateRGBRedPixels": 341
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 52311,
+                "sourceRGBRedPixels": 336,
+                "candidateRGBForegroundPixels": 52311,
+                "candidateRGBRedPixels": 336,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 52311
+              },
+              "jointRGBSHA": "b9fe0b1bbde92eda155ed15b180fc76fb60c34b7a2375fd5fb6f3c4b56ac2a9d",
+              "shapeOnlyRGBSHA": "f7637b2000e6b924e9ba771a2bdd5e37a0879dc986a18763688d44b8c636e68c"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9998088648483343,
+                "redIoU": 0.9970238095238095,
+                "sourceRGBForegroundPixels": 52311,
+                "sourceRGBRedPixels": 336,
+                "candidateRGBForegroundPixels": 52317,
+                "candidateRGBRedPixels": 335
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9999808835617747,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 52311,
+                "sourceRGBRedPixels": 336,
+                "candidateRGBForegroundPixels": 52310,
+                "candidateRGBRedPixels": 336,
+                "commonTrueCameraDepthMAEMM": 0.0019202500688367235,
+                "commonActualDepthPixels": 52310
+              },
+              "jointRGBSHA": "fd2234fc7e3118edd25e833078ebc25b805957dfb667da481cbf91ffddfe1c02",
+              "shapeOnlyRGBSHA": "7eda78694e2821ff5cdba6da32d64a2342bcbdf32c73ce52271a877fccb4510d"
+            }
+          }
+        },
+        "-30": {
+          "actualSourceRGBSHA": "bee4732560aa9773da1bcaf5d8f33707aa87f2732be26199459ba5f5ff0e5c9e",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.9043798684640142,
+                "redIoU": 0.6096207215541165,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 839,
+                "candidateRGBForegroundPixels": 64226,
+                "candidateRGBRedPixels": 901
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 839,
+                "candidateRGBForegroundPixels": 58258,
+                "candidateRGBRedPixels": 839,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 58258
+              },
+              "jointRGBSHA": "b92b90a8117357df5ba7645243359a42346ca3e5d2aba377a6b47f9b6cc9ed3f",
+              "shapeOnlyRGBSHA": "bee4732560aa9773da1bcaf5d8f33707aa87f2732be26199459ba5f5ff0e5c9e"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9999485075779682,
+                "redIoU": 0.99880810488677,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 839,
+                "candidateRGBForegroundPixels": 58261,
+                "candidateRGBRedPixels": 838
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 0.9976162097735399,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 839,
+                "candidateRGBForegroundPixels": 58258,
+                "candidateRGBRedPixels": 837,
+                "commonTrueCameraDepthMAEMM": 0.0016316742326673848,
+                "commonActualDepthPixels": 58258
+              },
+              "jointRGBSHA": "0ac612ca53740624a4c05a28f6a950e503e7283395731aa661fb922a0946b045",
+              "shapeOnlyRGBSHA": "b0d68dbe3054b0408fee16144ff892ac91ee870343bd3af9a11a7436487294d9"
+            }
+          }
+        },
+        "30": {
+          "actualSourceRGBSHA": "62d7c4a12479c15871e25a81a6a82b7cefc3ceae4901e67787485cbb40b9ab3d",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.9043798684640142,
+                "redIoU": 0.607970342910102,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 837,
+                "candidateRGBForegroundPixels": 64226,
+                "candidateRGBRedPixels": 898
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 837,
+                "candidateRGBForegroundPixels": 58258,
+                "candidateRGBRedPixels": 837,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 58258
+              },
+              "jointRGBSHA": "f69a20d6146d10aec30c5aabbfaf2f1a3bbe222caedab3206c5f53a9e93259b6",
+              "shapeOnlyRGBSHA": "62d7c4a12479c15871e25a81a6a82b7cefc3ceae4901e67787485cbb40b9ab3d"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9999485075779682,
+                "redIoU": 0.998805256869773,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 837,
+                "candidateRGBForegroundPixels": 58261,
+                "candidateRGBRedPixels": 836
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 0.9964200477326969,
+                "sourceRGBForegroundPixels": 58258,
+                "sourceRGBRedPixels": 837,
+                "candidateRGBForegroundPixels": 58258,
+                "candidateRGBRedPixels": 836,
+                "commonTrueCameraDepthMAEMM": 0.0016316697512724534,
+                "commonActualDepthPixels": 58258
+              },
+              "jointRGBSHA": "da253d0924e356fd5bab344493bfcb634dc8e2c92ba5bacc7f4f4c4f0137f5af",
+              "shapeOnlyRGBSHA": "e6d8a4b072b942d896bc34c2274abde70993b408b1bc5539d7589e961ac5f45d"
+            }
+          }
+        },
+        "75": {
+          "actualSourceRGBSHA": "e6fb5ec8e768f796872a557621541a5600de4b5082c12681445b67214cff7c2f",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8724330088404252,
+                "redIoU": 0.6632124352331606,
+                "sourceRGBForegroundPixels": 50764,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 58103,
+                "candidateRGBRedPixels": 179
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 50764,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 50764,
+                "candidateRGBRedPixels": 142,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 50764
+              },
+              "jointRGBSHA": "754fa50e58489d16f29ef9bf0e3c84a9f5848d292964f14490cf6a9d7758d460",
+              "shapeOnlyRGBSHA": "e6fb5ec8e768f796872a557621541a5600de4b5082c12681445b67214cff7c2f"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9999409053303392,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 50764,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 50765,
+                "candidateRGBRedPixels": 142
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 50764,
+                "sourceRGBRedPixels": 142,
+                "candidateRGBForegroundPixels": 50764,
+                "candidateRGBRedPixels": 142,
+                "commonTrueCameraDepthMAEMM": 0.0008618201704869138,
+                "commonActualDepthPixels": 50764
+              },
+              "jointRGBSHA": "afb14aa0dcbe013dab428785172ce51271e82f8af6354fad66c6f1d31bf434b0",
+              "shapeOnlyRGBSHA": "9b38801eff27fdb141b3d92927307822e2a419fdc34a08ff840920c7ea399b44"
+            }
+          }
+        }
+      },
+      "actualNativeStress": {
+        "identity": {
+          "sourceStrictPairs": 376,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 376,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 376,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        },
+        "nativeBlink": {
+          "sourceStrictPairs": 428,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 428,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 428,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        },
+        "nativeMouthA": {
+          "sourceStrictPairs": 180,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 180,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 180,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        }
+      }
+    },
+    "r2": {
+      "actualSourceTruth": {
+        "authorKey": "EYE_BIG",
+        "strength": 1,
+        "distanceM": 0.81,
+        "ratio": 1.0,
+        "targetPSHA": "fb7aa0a15f411a93bd318989a48326951b4e23e70e812e89a3430bd0054472bf"
+      },
+      "arms": {
+        "A": {
+          "family": "EYE_BIG",
+          "actualFamilyCorrect": true,
+          "strength": 1.0,
+          "actualStrengthError": 0.0,
+          "ratio": 0.9447281253244728,
+          "relativeRatioError": 0.05527187467552719,
+          "distanceM": null,
+          "relativeDistanceError": null,
+          "impliedCropFactor": null,
+          "sourceTrueCropFactor": 1.4464285714285714,
+          "nativeActiveUnion": {
+            "RMSMM": 0.0,
+            "P95MM": 0.0,
+            "maxMM": 0.0,
+            "N": 1522
+          },
+          "nativeAllP": {
+            "RMSMM": 0.0,
+            "P95MM": 0.0,
+            "maxMM": 0.0,
+            "N": 4077
+          },
+          "nonSupportExactP": true,
+          "trainLoss": 0.17861454961292408,
+          "actualUniqueRenderProposals": 719,
+          "actualRequestedProposals": 768,
+          "fitSeconds": 47.81652110896539,
+          "observability": {
+            "observedFeatureJacobianSingularValues": [
+              0.7184517254026744,
+              0.037821990540708915
+            ],
+            "sampledRank": 2,
+            "columns": 2,
+            "condition": 18.995608510593428,
+            "nearOptimalSampleCountUnique": 108,
+            "nearOptimalFamilies": [
+              "EYE_BIG"
+            ],
+            "nearOptimalStrengthRange": [
+              0.96875,
+              1.0
+            ],
+            "nearOptimalRatioRange": [
+              0.9424722659494728,
+              0.9476285159494727
+            ],
+            "nearOptimalRhoRange": [
+              0.0,
+              0.0
+            ]
+          },
+          "heldMean_joint_silhouetteIoU": 0.9170960242908597,
+          "heldMean_joint_redIoU": 0.7114194067110684,
+          "heldMean_shapeOnly_silhouetteIoU": 1.0,
+          "heldMean_shapeOnly_redIoU": 1.0,
+          "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.0,
+          "novelStrictPairOccurrences": 0,
+          "novelDegenerateOccurrences": 0,
+          "commonGates": {
+            "familyAndStrength": true,
+            "activeRMS": true,
+            "jointHeld": false,
+            "shapeOnlyHeld": true,
+            "physical": true,
+            "outsideExact": true
+          },
+          "cameraGate": null,
+          "pass": false
+        },
+        "B": {
+          "family": "EYE_BIG",
+          "actualFamilyCorrect": true,
+          "strength": 0.9811925253670779,
+          "actualStrengthError": 0.018807474632922094,
+          "ratio": 0.9995722699606266,
+          "relativeRatioError": 0.00042773003937335297,
+          "distanceM": 0.8036639369094862,
+          "relativeDistanceError": 0.00782230011174545,
+          "impliedCropFactor": 1.435728277165175,
+          "sourceTrueCropFactor": 1.4464285714285714,
+          "nativeActiveUnion": {
+            "RMSMM": 0.05415651409889605,
+            "P95MM": 0.10587246048872957,
+            "maxMM": 0.1278061606441189,
+            "N": 1522
+          },
+          "nativeAllP": {
+            "RMSMM": 0.0330893070821854,
+            "P95MM": 0.08455070666176481,
+            "maxMM": 0.1278061606441189,
+            "N": 4077
+          },
+          "nonSupportExactP": true,
+          "trainLoss": 0.004546325273189045,
+          "actualUniqueRenderProposals": 700,
+          "actualRequestedProposals": 768,
+          "fitSeconds": 50.78263036196586,
+          "observability": {
+            "observedFeatureJacobianSingularValues": [
+              0.56131417881879,
+              0.18727812313858772,
+              0.06631043996413717
+            ],
+            "sampledRank": 3,
+            "columns": 3,
+            "condition": 8.464944270048077,
+            "nearOptimalSampleCountUnique": 35,
+            "nearOptimalFamilies": [
+              "EYE_BIG"
+            ],
+            "nearOptimalStrengthRange": [
+              0.953125,
+              1.0
+            ],
+            "nearOptimalRatioRange": [
+              0.9988463156856596,
+              1.0007799094356598
+            ],
+            "nearOptimalRhoRange": [
+              0.36528160236775875,
+              0.37700035236775875
+            ]
+          },
+          "heldMean_joint_silhouetteIoU": 0.9987574461130851,
+          "heldMean_joint_redIoU": 0.9902185947655807,
+          "heldMean_shapeOnly_silhouetteIoU": 0.9998778108185304,
+          "heldMean_shapeOnly_redIoU": 0.9897147028850604,
+          "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.014890720595294357,
+          "novelStrictPairOccurrences": 4,
+          "novelDegenerateOccurrences": 0,
+          "commonGates": {
+            "familyAndStrength": true,
+            "activeRMS": true,
+            "jointHeld": true,
+            "shapeOnlyHeld": true,
+            "physical": false,
+            "outsideExact": true
+          },
+          "cameraGate": true,
+          "pass": false
+        }
+      },
+      "held": {
+        "-75": {
+          "actualSourceRGBSHA": "a501a5f78da268aeab160860368b541a2f87d7244e7e7f8585e9fc46cdf392ee",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.9072987721691678,
+                "redIoU": 0.7226277372262774,
+                "sourceRGBForegroundPixels": 53230,
+                "sourceRGBRedPixels": 225,
+                "candidateRGBForegroundPixels": 58614,
+                "candidateRGBRedPixels": 247
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 53230,
+                "sourceRGBRedPixels": 225,
+                "candidateRGBForegroundPixels": 53230,
+                "candidateRGBRedPixels": 225,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 53230
+              },
+              "jointRGBSHA": "2b4f128e291b167ee90af40af432513bbe12dca7eb22b9f1f38d3ac09ba420fb",
+              "shapeOnlyRGBSHA": "a501a5f78da268aeab160860368b541a2f87d7244e7e7f8585e9fc46cdf392ee"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9989114931311464,
+                "redIoU": 0.9780701754385965,
+                "sourceRGBForegroundPixels": 53230,
+                "sourceRGBRedPixels": 225,
+                "candidateRGBForegroundPixels": 53280,
+                "candidateRGBRedPixels": 226
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9999248544054105,
+                "redIoU": 0.9823008849557522,
+                "sourceRGBForegroundPixels": 53230,
+                "sourceRGBRedPixels": 225,
+                "candidateRGBForegroundPixels": 53226,
+                "candidateRGBRedPixels": 223,
+                "commonTrueCameraDepthMAEMM": 0.009271531925355658,
+                "commonActualDepthPixels": 53226
+              },
+              "jointRGBSHA": "64ab8ed39a6e324bc92cdb71574706b6905ec864301a300c7a5c0c228bce66b8",
+              "shapeOnlyRGBSHA": "3e8cecb17deb9af4c0f23ab3e591d4bf25fca593e872722a0e2d3d95dabdab6f"
+            }
+          }
+        },
+        "-55": {
+          "actualSourceRGBSHA": "e0b0acf0d417793ae67f87c32d6cc962468c9b78fc4319195f431257bbf45b7a",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.9041757300112055,
+                "redIoU": 0.6328571428571429,
+                "sourceRGBForegroundPixels": 54869,
+                "sourceRGBRedPixels": 554,
+                "candidateRGBForegroundPixels": 60684,
+                "candidateRGBRedPixels": 589
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 54869,
+                "sourceRGBRedPixels": 554,
+                "candidateRGBForegroundPixels": 54869,
+                "candidateRGBRedPixels": 554,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 54869
+              },
+              "jointRGBSHA": "84ca26787b8ddf1e0f8aa33f8334e3a4a57cb60b86cb5659b1a71955c9d8e536",
+              "shapeOnlyRGBSHA": "e0b0acf0d417793ae67f87c32d6cc962468c9b78fc4319195f431257bbf45b7a"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9987620608046605,
+                "redIoU": 0.9981949458483754,
+                "sourceRGBForegroundPixels": 54869,
+                "sourceRGBRedPixels": 554,
+                "candidateRGBForegroundPixels": 54923,
+                "candidateRGBRedPixels": 553
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9998359729537626,
+                "redIoU": 0.990990990990991,
+                "sourceRGBForegroundPixels": 54869,
+                "sourceRGBRedPixels": 554,
+                "candidateRGBForegroundPixels": 54860,
+                "candidateRGBRedPixels": 551,
+                "commonTrueCameraDepthMAEMM": 0.018123381271175985,
+                "commonActualDepthPixels": 54860
+              },
+              "jointRGBSHA": "9e24622ceca8183effabc40ea698113434e3a4d5f4365fad956f3273580316ac",
+              "shapeOnlyRGBSHA": "db261986a5ea5b51065b6de59f0984ab8fe34370aed828d4f0c8166a434c999b"
+            }
+          }
+        },
+        "-30": {
+          "actualSourceRGBSHA": "c6e461d96c19f2f78760f6003d7ba930a435ff060e34c2fee142ec7c7879b5b3",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.933386738969682,
+                "redIoU": 0.7455830388692579,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1202,
+                "candidateRGBForegroundPixels": 64817,
+                "candidateRGBRedPixels": 1268
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1202,
+                "candidateRGBForegroundPixels": 60683,
+                "candidateRGBRedPixels": 1202,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 60683
+              },
+              "jointRGBSHA": "3f77dc4886d5ca8a3dcf5397dffacfebf314da8ad85c8a4f667c52e84b587e57",
+              "shapeOnlyRGBSHA": "c6e461d96c19f2f78760f6003d7ba930a435ff060e34c2fee142ec7c7879b5b3"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9986011223935619,
+                "redIoU": 0.9950124688279302,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1202,
+                "candidateRGBForegroundPixels": 60758,
+                "candidateRGBRedPixels": 1198
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9998516882817263,
+                "redIoU": 0.9900497512437811,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1202,
+                "candidateRGBForegroundPixels": 60674,
+                "candidateRGBRedPixels": 1198,
+                "commonTrueCameraDepthMAEMM": 0.01889327250409155,
+                "commonActualDepthPixels": 60674
+              },
+              "jointRGBSHA": "8d2a658834b67c674da5662dcb6a8f8ee5a52a62f29c05ba53f12077fa0f0bd5",
+              "shapeOnlyRGBSHA": "dd7af02a7859f110125967c0ae5ef1974d297fee2c68c92929655711afd536e5"
+            }
+          }
+        },
+        "30": {
+          "actualSourceRGBSHA": "d751f1b487bd304fe5fff2748bc734fc724c84897600047b0690977e8f5ced9c",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.933386738969682,
+                "redIoU": 0.7443502824858758,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1207,
+                "candidateRGBForegroundPixels": 64817,
+                "candidateRGBRedPixels": 1263
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1207,
+                "candidateRGBForegroundPixels": 60683,
+                "candidateRGBRedPixels": 1207,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 60683
+              },
+              "jointRGBSHA": "68018ec326d05b9f177fa64c0e4d35a1c1d46ceaed19025870e3cecb3f1d6747",
+              "shapeOnlyRGBSHA": "d751f1b487bd304fe5fff2748bc734fc724c84897600047b0690977e8f5ced9c"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9986011223935619,
+                "redIoU": 0.9975144987572494,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1207,
+                "candidateRGBForegroundPixels": 60758,
+                "candidateRGBRedPixels": 1204
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9998516882817263,
+                "redIoU": 0.9942004971002486,
+                "sourceRGBForegroundPixels": 60683,
+                "sourceRGBRedPixels": 1207,
+                "candidateRGBForegroundPixels": 60674,
+                "candidateRGBRedPixels": 1200,
+                "commonTrueCameraDepthMAEMM": 0.018893285769948073,
+                "commonActualDepthPixels": 60674
+              },
+              "jointRGBSHA": "7d6b9bff3413e8caaa16976162f54be03b4900045febc1e4bf88334a575e4fff",
+              "shapeOnlyRGBSHA": "e7d0dc9e8a99ff64727c452f4817eb5471525ea383101469e1ff2f23b4b5360d"
+            }
+          }
+        },
+        "75": {
+          "actualSourceRGBSHA": "f56648105ccd4499488a9f308a0194c5b9dd4e7258b255ebc2940907ce612e2f",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.9072321413345611,
+                "redIoU": 0.7116788321167883,
+                "sourceRGBForegroundPixels": 53227,
+                "sourceRGBRedPixels": 222,
+                "candidateRGBForegroundPixels": 58615,
+                "candidateRGBRedPixels": 247
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 53227,
+                "sourceRGBRedPixels": 222,
+                "candidateRGBForegroundPixels": 53227,
+                "candidateRGBRedPixels": 222,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 53227
+              },
+              "jointRGBSHA": "6a8ea439e286050052f9ccba66b4c379076b423420a2217998b69368d5f78eee",
+              "shapeOnlyRGBSHA": "f56648105ccd4499488a9f308a0194c5b9dd4e7258b255ebc2940907ce612e2f"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9989114318424954,
+                "redIoU": 0.9823008849557522,
+                "sourceRGBForegroundPixels": 53227,
+                "sourceRGBRedPixels": 222,
+                "candidateRGBForegroundPixels": 53277,
+                "candidateRGBRedPixels": 226
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9999248501700265,
+                "redIoU": 0.9910313901345291,
+                "sourceRGBForegroundPixels": 53227,
+                "sourceRGBRedPixels": 222,
+                "candidateRGBForegroundPixels": 53223,
+                "candidateRGBRedPixels": 222,
+                "commonTrueCameraDepthMAEMM": 0.009272131505900519,
+                "commonActualDepthPixels": 53223
+              },
+              "jointRGBSHA": "bd207d1dce0fb198ed84401355364922fda8fe0be887e60d45755c2194785e3e",
+              "shapeOnlyRGBSHA": "25f40f1d4dbf93332796940c7cb3ec8bbd014d2e9278c93ba66808771a901aef"
+            }
+          }
+        }
+      },
+      "actualNativeStress": {
+        "identity": {
+          "sourceStrictPairs": 358,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 358,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 358,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        },
+        "nativeBlink": {
+          "sourceStrictPairs": 398,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 398,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 402,
+              "newStrictPairIDs": [
+                [
+                  542,
+                  3086
+                ],
+                [
+                  542,
+                  3087
+                ],
+                [
+                  1305,
+                  3255
+                ],
+                [
+                  1305,
+                  3274
+                ]
+              ],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        },
+        "nativeMouthA": {
+          "sourceStrictPairs": 162,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 162,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 162,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        }
+      }
+    },
+    "r3": {
+      "actualSourceTruth": {
+        "authorKey": "EYE_UP",
+        "strength": 1,
+        "distanceM": 0.41,
+        "ratio": 0.96,
+        "targetPSHA": "3fd486e9db99c1a4e7a79099a216065337c6d25d4950a0722434468a31ff61b8"
+      },
+      "arms": {
+        "A": {
+          "family": "EYE_UP",
+          "actualFamilyCorrect": true,
+          "strength": 0.9923200011671724,
+          "actualStrengthError": 0.00767999883282755,
+          "ratio": 0.8512550807877778,
+          "relativeRatioError": 0.11327595751273145,
+          "distanceM": null,
+          "relativeDistanceError": null,
+          "impliedCropFactor": null,
+          "sourceTrueCropFactor": 0.7626488095238094,
+          "nativeActiveUnion": {
+            "RMSMM": 0.07025232834251954,
+            "P95MM": 0.10302427633490789,
+            "maxMM": 0.10302519186211749,
+            "N": 1522
+          },
+          "nativeAllP": {
+            "RMSMM": 0.04292375357688563,
+            "P95MM": 0.10302336080769829,
+            "maxMM": 0.10302519186211749,
+            "N": 4077
+          },
+          "nonSupportExactP": true,
+          "trainLoss": 0.2718967621574749,
+          "actualUniqueRenderProposals": 703,
+          "actualRequestedProposals": 768,
+          "fitSeconds": 49.76954535790719,
+          "observability": {
+            "observedFeatureJacobianSingularValues": [
+              0.9055966810965084,
+              0.22013486079710207
+            ],
+            "sampledRank": 2,
+            "columns": 2,
+            "condition": 4.113826759729779,
+            "nearOptimalSampleCountUnique": 99,
+            "nearOptimalFamilies": [
+              "EYE_UP"
+            ],
+            "nearOptimalStrengthRange": [
+              0.96875,
+              1.0
+            ],
+            "nearOptimalRatioRange": [
+              0.85,
+              0.85515625
+            ],
+            "nearOptimalRhoRange": [
+              0.0,
+              0.0
+            ]
+          },
+          "heldMean_joint_silhouetteIoU": 0.8517260044044377,
+          "heldMean_joint_redIoU": 0.5640350419033636,
+          "heldMean_shapeOnly_silhouetteIoU": 0.9999275245684066,
+          "heldMean_shapeOnly_redIoU": 0.9696993772104824,
+          "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.015551904782462258,
+          "novelStrictPairOccurrences": 1,
+          "novelDegenerateOccurrences": 0,
+          "commonGates": {
+            "familyAndStrength": true,
+            "activeRMS": true,
+            "jointHeld": false,
+            "shapeOnlyHeld": true,
+            "physical": false,
+            "outsideExact": true
+          },
+          "cameraGate": null,
+          "pass": false
+        },
+        "B": {
+          "family": "EYE_UP",
+          "actualFamilyCorrect": true,
+          "strength": 1.0,
+          "actualStrengthError": 0.0,
+          "ratio": 0.9955870587726895,
+          "relativeRatioError": 0.03706985288821829,
+          "distanceM": 0.3203707761393596,
+          "relativeDistanceError": 0.21860786307473268,
+          "impliedCropFactor": 0.5746264644928921,
+          "sourceTrueCropFactor": 0.7626488095238094,
+          "nativeActiveUnion": {
+            "RMSMM": 0.0,
+            "P95MM": 0.0,
+            "maxMM": 0.0,
+            "N": 1522
+          },
+          "nativeAllP": {
+            "RMSMM": 0.0,
+            "P95MM": 0.0,
+            "maxMM": 0.0,
+            "N": 4077
+          },
+          "nonSupportExactP": true,
+          "trainLoss": 0.06937022359204492,
+          "actualUniqueRenderProposals": 685,
+          "actualRequestedProposals": 768,
+          "fitSeconds": 50.990025053033605,
+          "observability": {
+            "observedFeatureJacobianSingularValues": [
+              0.6709613602933796,
+              0.19913119905437546,
+              0.0791798168640401
+            ],
+            "sampledRank": 3,
+            "columns": 3,
+            "condition": 8.473893813691049,
+            "nearOptimalSampleCountUnique": 74,
+            "nearOptimalFamilies": [
+              "EYE_UP"
+            ],
+            "nearOptimalStrengthRange": [
+              0.99609375,
+              1.0
+            ],
+            "nearOptimalRatioRange": [
+              0.9949458940513431,
+              0.9988130815513432
+            ],
+            "nearOptimalRhoRange": [
+              0.9350614119321108,
+              0.9506864119321108
+            ]
+          },
+          "heldMean_joint_silhouetteIoU": 0.964407684181176,
+          "heldMean_joint_redIoU": 0.8146918682486228,
+          "heldMean_shapeOnly_silhouetteIoU": 1.0,
+          "heldMean_shapeOnly_redIoU": 1.0,
+          "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.0,
+          "novelStrictPairOccurrences": 0,
+          "novelDegenerateOccurrences": 0,
+          "commonGates": {
+            "familyAndStrength": true,
+            "activeRMS": true,
+            "jointHeld": false,
+            "shapeOnlyHeld": true,
+            "physical": true,
+            "outsideExact": true
+          },
+          "cameraGate": false,
+          "pass": false
+        }
+      },
+      "held": {
+        "-75": {
+          "actualSourceRGBSHA": "0330aa66d7d239310b659e04d15323bd08e84cce018cd653e56a441f3d3e83e3",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8330509180810578,
+                "redIoU": 0.5779816513761468,
+                "sourceRGBForegroundPixels": 60022,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 71954,
+                "candidateRGBRedPixels": 194
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9999666794395482,
+                "redIoU": 0.9673202614379085,
+                "sourceRGBForegroundPixels": 60022,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 60022,
+                "candidateRGBRedPixels": 151,
+                "commonTrueCameraDepthMAEMM": 0.0098598693582692,
+                "commonActualDepthPixels": 60021
+              },
+              "jointRGBSHA": "0ba00f23c10278a4fcfd1ca0aa179f1ca33a9a6d0a669e704a72f8705687d5a5",
+              "shapeOnlyRGBSHA": "14b2fcae9c474b83df59615bb78e0e7e82c8dacf430ed3070084045ad5a8da37"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9604636445391866,
+                "redIoU": 0.7898089171974523,
+                "sourceRGBForegroundPixels": 60022,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 57696,
+                "candidateRGBRedPixels": 131
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 60022,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 60022,
+                "candidateRGBRedPixels": 150,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 60022
+              },
+              "jointRGBSHA": "b76a9917a14b085a003748dbee930be705dc0bf6ebb01cd8e7b30113d62fe124",
+              "shapeOnlyRGBSHA": "0330aa66d7d239310b659e04d15323bd08e84cce018cd653e56a441f3d3e83e3"
+            }
+          }
+        },
+        "-55": {
+          "actualSourceRGBSHA": "dd5739361b7ba8ee35b16b9b3684c59c3c5fc847948493e89a0d06029f60876c",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8425531914893617,
+                "redIoU": 0.5333333333333333,
+                "sourceRGBForegroundPixels": 62694,
+                "sourceRGBRedPixels": 403,
+                "candidateRGBForegroundPixels": 74134,
+                "candidateRGBRedPixels": 540
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9999042970619199,
+                "redIoU": 0.9803439803439803,
+                "sourceRGBForegroundPixels": 62694,
+                "sourceRGBRedPixels": 403,
+                "candidateRGBForegroundPixels": 62688,
+                "candidateRGBRedPixels": 403,
+                "commonTrueCameraDepthMAEMM": 0.01715166524147869,
+                "commonActualDepthPixels": 62688
+              },
+              "jointRGBSHA": "095bd20e3c30553346202c2abb840a92d33fb4815313ba739242cfc61c20b843",
+              "shapeOnlyRGBSHA": "11b1f0ebce953184288b8057876a63dae51867362339fcac284a4405f48a340a"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9589071418407197,
+                "redIoU": 0.8683602771362586,
+                "sourceRGBForegroundPixels": 62694,
+                "sourceRGBRedPixels": 403,
+                "candidateRGBForegroundPixels": 61201,
+                "candidateRGBRedPixels": 406
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 62694,
+                "sourceRGBRedPixels": 403,
+                "candidateRGBForegroundPixels": 62694,
+                "candidateRGBRedPixels": 403,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 62694
+              },
+              "jointRGBSHA": "65f3e8d4623f1c4bbf9c6b234718ed2605db8037f681be9261953a2bc9ad7c71",
+              "shapeOnlyRGBSHA": "dd5739361b7ba8ee35b16b9b3684c59c3c5fc847948493e89a0d06029f60876c"
+            }
+          }
+        },
+        "-30": {
+          "actualSourceRGBSHA": "b70bd60922747edb9ffcb9840ef8d8b3b9304ecbb8cfd7916735ecc663368567",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8750141159642144,
+                "redIoU": 0.5626984126984127,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 956,
+                "candidateRGBForegroundPixels": 79447,
+                "candidateRGBRedPixels": 1013
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9998999842832446,
+                "redIoU": 0.9711042311661506,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 956,
+                "candidateRGBForegroundPixels": 69985,
+                "candidateRGBRedPixels": 954,
+                "commonTrueCameraDepthMAEMM": 0.020443715659990352,
+                "commonActualDepthPixels": 69982
+              },
+              "jointRGBSHA": "735e5ccb7bfc8fa53d3bc95bc04cfe8421cd8c5a113893d0d47176ea342004f3",
+              "shapeOnlyRGBSHA": "7b886b6d5943a85debdcfa0e2835244702b953565fab365ce664baf75790a5cd"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9710863279636514,
+                "redIoU": 0.8131021194605009,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 956,
+                "candidateRGBForegroundPixels": 68402,
+                "candidateRGBRedPixels": 926
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 956,
+                "candidateRGBForegroundPixels": 69986,
+                "candidateRGBRedPixels": 956,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 69986
+              },
+              "jointRGBSHA": "c307695a7afd939afa59f5e48e40fa23d64082e19eded0e6a0f2cb659f1c7f0d",
+              "shapeOnlyRGBSHA": "b70bd60922747edb9ffcb9840ef8d8b3b9304ecbb8cfd7916735ecc663368567"
+            }
+          }
+        },
+        "30": {
+          "actualSourceRGBSHA": "7e120e9e45af5d1c44ce33a299e514bee05fff1d20a1ccc39a58cedb3a38b67b",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8750141159642144,
+                "redIoU": 0.5635930047694754,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 950,
+                "candidateRGBForegroundPixels": 79447,
+                "candidateRGBRedPixels": 1017
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9998999842832446,
+                "redIoU": 0.968944099378882,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 950,
+                "candidateRGBForegroundPixels": 69985,
+                "candidateRGBRedPixels": 952,
+                "commonTrueCameraDepthMAEMM": 0.0204437984147862,
+                "commonActualDepthPixels": 69982
+              },
+              "jointRGBSHA": "06e7324bc464199464843e448557de7ce1dfa1f60ffb0a7bf5c342dc1752bea6",
+              "shapeOnlyRGBSHA": "753419126e1ac5e457f952579a062230ad77b71ae238eae6389eaf2c1af9186e"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.9710863279636514,
+                "redIoU": 0.8123791102514507,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 950,
+                "candidateRGBForegroundPixels": 68402,
+                "candidateRGBRedPixels": 924
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 69986,
+                "sourceRGBRedPixels": 950,
+                "candidateRGBForegroundPixels": 69986,
+                "candidateRGBRedPixels": 950,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 69986
+              },
+              "jointRGBSHA": "fe90e491dab79259800d415b51c0010d03edb528f90dbe4b1e64343bfad6febc",
+              "shapeOnlyRGBSHA": "7e120e9e45af5d1c44ce33a299e514bee05fff1d20a1ccc39a58cedb3a38b67b"
+            }
+          }
+        },
+        "75": {
+          "actualSourceRGBSHA": "3c55d8c04c2b61d9a6d1fd86309c0b76828f42a4b7ae120267df2b38750ce5d5",
+          "arms": {
+            "A": {
+              "joint": {
+                "silhouetteIoU": 0.8329976805233406,
+                "redIoU": 0.5825688073394495,
+                "sourceRGBForegroundPixels": 60019,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 71955,
+                "candidateRGBRedPixels": 195
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 0.9999666777740753,
+                "redIoU": 0.9607843137254902,
+                "sourceRGBForegroundPixels": 60019,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 60019,
+                "candidateRGBRedPixels": 150,
+                "commonTrueCameraDepthMAEMM": 0.009860475237786853,
+                "commonActualDepthPixels": 60018
+              },
+              "jointRGBSHA": "0018f7b818deecfa387f12c333bbae344da2234d85722fe288f28579ef3a1ebd",
+              "shapeOnlyRGBSHA": "3a7fdc23db1fe9998c9f71de0a02699133da659a03426cb582f2c1b0fdd1341a"
+            },
+            "B": {
+              "joint": {
+                "silhouetteIoU": 0.960494978598671,
+                "redIoU": 0.7898089171974523,
+                "sourceRGBForegroundPixels": 60019,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 57695,
+                "candidateRGBRedPixels": 131
+              },
+              "shapeOnly": {
+                "silhouetteIoU": 1.0,
+                "redIoU": 1.0,
+                "sourceRGBForegroundPixels": 60019,
+                "sourceRGBRedPixels": 150,
+                "candidateRGBForegroundPixels": 60019,
+                "candidateRGBRedPixels": 150,
+                "commonTrueCameraDepthMAEMM": 0.0,
+                "commonActualDepthPixels": 60019
+              },
+              "jointRGBSHA": "4852e8d2dc3fc350790f79285ad2f5a00d2305dfea6f68bb355a507c9965a9dc",
+              "shapeOnlyRGBSHA": "3c55d8c04c2b61d9a6d1fd86309c0b76828f42a4b7ae120267df2b38750ce5d5"
+            }
+          }
+        }
+      },
+      "actualNativeStress": {
+        "identity": {
+          "sourceStrictPairs": 402,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 398,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 4,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 402,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        },
+        "nativeBlink": {
+          "sourceStrictPairs": 498,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 498,
+              "newStrictPairIDs": [
+                [
+                  529,
+                  3105
+                ]
+              ],
+              "removedStrictPairs": 1,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 498,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        },
+        "nativeMouthA": {
+          "sourceStrictPairs": 206,
+          "sourceDegenerates": 0,
+          "arms": {
+            "A": {
+              "strictPairs": 202,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 4,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            },
+            "B": {
+              "strictPairs": 206,
+              "newStrictPairIDs": [],
+              "removedStrictPairs": 0,
+              "degenerates": 0,
+              "newDegenerateIDs": []
+            }
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "A": {
+      "passingCases": 0,
+      "cases": 3,
+      "actualActiveMeanRMSMM": 0.023417442780839848,
+      "novelStrictPairOccurrences": 1,
+      "novelDegenerateOccurrences": 0,
+      "heldMean_joint_silhouetteIoU": 0.8847239864746218,
+      "heldMean_joint_redIoU": 0.6450345982183405,
+      "heldMean_shapeOnly_silhouetteIoU": 0.9999758415228022,
+      "heldMean_shapeOnly_redIoU": 0.9898997924034941,
+      "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.005183968260820753,
+      "relativeRatioError": 0.08268494851319186,
+      "fitSeconds": 48.07111028931104
+    },
+    "B": {
+      "passingCases": 1,
+      "cases": 3,
+      "actualActiveMeanRMSMM": 0.01980467332336812,
+      "novelStrictPairOccurrences": 4,
+      "novelDegenerateOccurrences": 0,
+      "heldMean_joint_silhouetteIoU": 0.9876942230418818,
+      "heldMean_joint_redIoU": 0.9341464319572242,
+      "heldMean_shapeOnly_silhouetteIoU": 0.9999579958436285,
+      "heldMean_shapeOnly_redIoU": 0.996173984795436,
+      "heldMean_shapeOnly_commonTrueCameraDepthMAEMM": 0.00542405122600965,
+      "relativeRatioError": 0.012511592450304828,
+      "fitSeconds": 52.790713743966386
+    }
+  },
+  "relativeGates": {
+    "meanActiveShapeGain": true,
+    "jointHeldSilhouetteNoninferior": true,
+    "jointHeldRedNoninferior": true,
+    "noGreaterNovelPairs": false,
+    "BAbsoluteAllQualified": false
+  },
+  "actualEvaluationSeconds": 22.745370403979905,
+  "actualBoardSHA": {
+    "train": "1dd9dbd14ecde41beb4ee3dd3d06e2ebfa38f139404a3803295b5e69238b3202",
+    "held": "2b56deb92d6b85301af1c8de47b115eb6026ed466adb1a92aa1db1ad98f9d566"
+  },
+  "scope": "Camera diagnostic on actual same-source three native author shape endpoints, exact rendered ordinary RGB. No photographic/AI capture, other identity, arbitrary shape, shader/engine or art claim."
+}

@@ -1,0 +1,62 @@
+{
+  "scope": "Actual source-safe author handoff. Verified entire author manifest, original notebook/figures retained (path-only reversible substitutions when necessary), no scientific rerun. Generated viewer dependency bundle omitted only when independently rebuilt byte exact; not claiming all historical private or generated files distributed.",
+  "authorManifestSHA256": "378bd001c82cd0c9319b556f3a5ca752b1b834707cbaf3e64bde190827050992",
+  "authorVerifiedPayloadCount": 56,
+  "authorOriginalNotebookSHA256": "a5aabb9b770ae7517c06d672b3597188f21a389c910e69fa4c052e3a671b1af4",
+  "currentNotebookSHA256": "a5aabb9b770ae7517c06d672b3597188f21a389c910e69fa4c052e3a671b1af4",
+  "sourceTemplateFiles": {
+    "capture.py": {
+      "originalSHA256": "05740b9bad1fc3f7e7f8d31faf62f8b34658b1eaa945c84ec426aec68c743fe4",
+      "archivePathTemplateSHA256": "0cd547c12c0cfa5f703ebd3148f438da3db9145f9b5554a5778ebadabb7cc56e",
+      "inverseExact": true
+    },
+    "dependency-pins.sha256": {
+      "originalSHA256": "e301c1fd84a0272523a2dab7c98405e429e9ec56b791153bdfb8446d05da3c4b",
+      "archivePathTemplateSHA256": "a19ff77b12ee95f29f7b36acfd4e80a03d1dc35c99fc9124071c6eef9d0e73f6",
+      "inverseExact": true
+    },
+    "fit.log": {
+      "originalSHA256": "eeac92ab437827a11e616b5d5d75f1a4940641a8a7a7cc09cff36e1afc47536b",
+      "archivePathTemplateSHA256": "d00cca8574e9977ce2934c334cbe76d5e093c2c61a63e66cea638533d52fb3c7",
+      "inverseExact": true
+    },
+    "render-config.json": {
+      "originalSHA256": "d55d2fb8b775fcadde1a543ad7669757bf7725f1904987014c8b6a85587f1239",
+      "archivePathTemplateSHA256": "e2a9040438e8e3ac4363175fabf1e026ddd77632fc1467024691be5f4c0e558f",
+      "inverseExact": true
+    },
+    "source.py": {
+      "originalSHA256": "32d9df1225b86f5d78f26f023ce2a102981e3803821f6356796a000fe41094a3",
+      "archivePathTemplateSHA256": "35f762bc4c6ed74cefed3627e7dcc618c8368e72fd214d64e04c36ee91a41ada",
+      "inverseExact": true
+    }
+  },
+  "aliasesUsed": [
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}",
+    "${ANIMAKE_CHROMIUM_CAPTURE_ROOT}",
+    "${ANIMAKE_SIROINO_BUDGET_STUDY}",
+    "${ANIMAKE_Q9_E45_ORIGINAL_STUDY}"
+  ],
+  "actualOriginalFigureSHA256": {
+    "actual-highheels-all.jpg": "8bbf653c0ed1702c92020b1016dc1edf6bfaf04ef44e4a44d58de972864e9e8d",
+    "actual-highheels-compact.jpg": "fc3995840b9b0a2a2606f4ab36e1402c47959ec2b0842a822cd9263372b2a088",
+    "actual-highheels-held-masks.png": "ef48e17b37404a32e2787a5eadfedddbe4638937d8e2bca9470fdcd76eaea15d",
+    "actual-highheels-residual.jpg": "a0f2c7cf65d8083671076a93a70fe15bb998b51180198e9561c20021de92872f"
+  },
+  "omittedGeneratedDependencies": {
+    "viewer.bundle.js": {
+      "originalSHA256": "197e2066caad96045067e62e97e7131ecdc6ace4ca8f2a9e768733edef484d92",
+      "originalBytes": 1361798,
+      "independentlyRebuiltSHA256": "197e2066caad96045067e62e97e7131ecdc6ace4ca8f2a9e768733edef484d92",
+      "allBytesExact": true,
+      "sourceSHA256": "e0b072b5f4b624277341af7cc5567daa92b18d229bca409b66eee21b0bb3f948",
+      "historicalAuthorRunReceiptSHA256": "2c463b0d0953c372988de5033908a45888c8581593086cfff4123e05c1688058",
+      "independentRebuildLogSHA256": "286421eacc237d3e92f9d1b11ff1fb0a0595d12124cf24a63f86debcee6e64f1",
+      "rebuildCommand": "esbuild viewer.mjs --bundle --format=iife --platform=browser --outfile=NEW_PRIVATE_OUTPUT.js",
+      "esbuildVersion": "0.28.2",
+      "threeVersion": "0.179.1",
+      "scope": "Generated third-party dependency bundle omitted from repo; exact original source and complete historical author manifest retained. Historical cwd/path dependency comments need same original local source custody.",
+      "sourceSafeRebuildLogSHA256": "bc8020bbb87e0407d76f01cbac40060d321a7aa6260b25ecd78597f23408298b"
+    }
+  }
+}

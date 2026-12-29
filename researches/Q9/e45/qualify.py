@@ -1,0 +1,17 @@
+"""Native source allowed basis only. No withheld target arrays or geometry rendered/read."""
+from source import *
+if __name__=='__main__':
+ c=cfg();p,z=source();P=z['P'];F=z['F'];basis=[];rr={}
+ for n in c['basis']:
+    i=z['names'].index(n);a=z['primitive']['targets'][i];assert set(a)=={'POSITION','NORMAL'};raw=p.array(a['POSITION']);normal=p.array(a['NORMAL']);v,dup=name_pose(p,z,{n:1.});d=v-P;assert np.all(np.isfinite(d))and np.all(np.isfinite(normal))
+    mag=np.linalg.norm(d,axis=1)*1000;support=mag>=.1;assert support.any() and np.all(z['footMask'][support])
+    # Exact local lower-foot domain fixed by source rest anatomy. Numerical drift
+    # (~1e-4mm outside) removed identically on A and B, not hidden target driven.
+    dl=np.where(z['footMask'][:,None],d,0.);basis.append(dl)
+    rr[n]={'actualNativeTargetIndex':i,'actualNativeRawPositionDeltaSHA256':digest(raw.astype('<f4')),'actualNativeRawNormalDeltaSHA256':digest(normal.astype('<f4')),'actualKnownWorldDeltaSHA256':digest(d.astype('<f8')),'actualLocalizedWorldDeltaSHA256':digest(dl.astype('<f8')),'actualKnownSourcePhysicalVerticesGePoint1mm':int(support.sum()),'actualKnownMaxDeltaMm':float(mag.max()),'actualKnownOutsideRestY15cmMaxMm':float(mag[~z['footMask']].max()),'actualKnownOriginalSupportBBoxM':[P[support].min(0).tolist(),P[support].max(0).tolist()],'actualNativeDuplicatePoseMaxM':dup}
+ # target metadata only: no array access
+ target=z['names'].index(c['target']);a=z['primitive']['targets'][target];assert set(a)=={'POSITION','NORMAL'}and all(p.doc['accessors'][v]['count']==len(z['rawP'])for v in a.values())
+ out=D/'allowed';out.mkdir(exist_ok=False);np.savez_compressed(out/'basis.npz',P=P,F=F,allowedBasis=np.stack(basis),leftROI=z['roi'],leftMask=z['leftMask'],wholeFootMask=z['footMask'])
+ node=[(i,x.get('name'))for i,x in enumerate(p.nodes)if x.get('name')in ('Foot_L','Toe_L')];assert len(node)==2
+ q={'scope':'Actual original native source metadata and permitted three native basis functions only. True withheld author Highheels name/accessor count inspected, no Highheels POSITION/NORMAL or target pose read. Sanitized fitter basis includes only allowed locally restricted source pose deltas, neutral original P/F, known rest ROI. Target raw geometry absent. Original native source inherited previously repaired source3 invalid skin rows, no new repair.','sourceSHA256':EXPECTED,'actualOriginalNativeRawRenderV':len(z['rawP']),'actualOriginalPhysicalSourceV':len(P),'actualOriginalT':len(F),'actualOriginalNativeMorphCount':len(z['names']),'actualSourceLeftFootFaces':int(z['roi'].sum()),'actualSourceLeftFootVertices':int(z['leftMask'].sum()),'actualSourceWholeFootVertices':int(z['footMask'].sum()),'actualSourceLeftFootGeometryBBoxM':[P[z['leftMask']].min(0).tolist(),P[z['leftMask']].max(0).tolist()],'actualSourceFootAndToeJointMetadata':node,'actualTrueOriginalSourceLineageIExact':True,'actualPermittedNativeBasis':rr,'actualWithheldTargetMetadataOnly':{'name':c['target'],'nativeTargetIndex':target,'nativeAttributes':list(a),'nativeRawVertexCount':len(z['rawP'])},'actualSanitizedKnownBasisSHA256':S(out/'basis.npz'),'actualNativeSourceOriginalAuthorFBXSHA256':json.load(open(PATHS['originalSourceReceipt']))['source_sha'],'creatorReference':'https://booth.pm/ja/items/8268676','actualOriginalNativeDiagnosticClips':[(x['name'],p.clip_length(x['name']))for x in p.doc['animations']]}
+ (D/'qualification.json').write_text(json.dumps(q,indent=2,allow_nan=False)+'\n');print(json.dumps(q,indent=2))

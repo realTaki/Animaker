@@ -1,0 +1,1596 @@
+{
+  "protocolSHA": "db793e93d6c9ab547acfad5e24cecf08ff1502d42d4231457d68c9bc089748cd",
+  "candidateFreezeSHA": "d35e6cf2b8ab49f4ddf4270eae7345c401d47bcf23b52a04bb5df4433253b67d",
+  "actualPrivateTargetLockSHA": "e646b212f1c50dec3a3f0c91b404a65776f67615f626720653b65408eeba5b56",
+  "actualActiveNativeUnionVertices": 3260,
+  "actualExactNativeSupportVertices": 3260,
+  "actualSelectedPhysicalFaces": 5902,
+  "allActualBodyTriangles": 18234,
+  "actualCases": {
+    "t1": {
+      "sourceQualified": true,
+      "actualSourceTruth": {
+        "sourceActualAuthorKey": "Option_Shadow1",
+        "sourceTrueStrength": 1.0,
+        "sourceActualTargetPSHA": "8817faa820e2bd766399de0070ec676d6d6bcdb28e68b593ca700c0a091925ad",
+        "trainSourceQualification": [
+          {
+            "sourceActualMaterialCuePixels": 18700,
+            "sourceActualRGBChangePixels": 18700,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 19848,
+              "actualVisiblePixels": 19848,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 19848,
+              "actualOpaqueDepthPixels": 26442
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          {
+            "sourceActualMaterialCuePixels": 13872,
+            "sourceActualRGBChangePixels": 13872,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 14790,
+              "actualVisiblePixels": 14785,
+              "actualMultipleLayerPixels": 4,
+              "actualMaximumLayerCount": 3,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 14790,
+              "actualOpaqueDepthPixels": 23012
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          }
+        ]
+      },
+      "arms": {
+        "A": {
+          "family": "Option_Shadow1",
+          "strength": 1.0,
+          "nativeFamilyCorrect": true,
+          "strengthAbsError": 0.0,
+          "actualTrainLoss": 0.12142184774342374,
+          "nativeMovedTrue": {
+            "N": 648,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeUnionActive": {
+            "N": 3260,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeWholeBody": {
+            "N": 10286,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "outsideDictionarySupportExact": true,
+          "candidateEqualLossCount": 1,
+          "candidateNearCount": 1,
+          "candidateNearFamilies": [
+            "Option_Shadow1"
+          ],
+          "candidateNearWeightRange": [
+            1.0,
+            1.0
+          ],
+          "heldMean_joint_normalizedROILoss": 0.11970486382787608,
+          "heldMean_joint_RGBChangeIoU": 0.9561953078319079,
+          "heldMean_joint_observedCueMAE255": 26.684812280144023,
+          "heldMean_joint_headMAE255": 15.359711983857494,
+          "heldMean_trueMaterial_normalizedROILoss": 0.0,
+          "heldMean_trueMaterial_RGBChangeIoU": 1.0,
+          "heldMean_trueMaterial_observedCueMAE255": 0.0,
+          "heldMean_trueMaterial_headMAE255": 0.0,
+          "actualHeldQualifiedYaws": [
+            -65,
+            -45,
+            -25,
+            25,
+            65
+          ],
+          "actualHeldQualified": true,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "gates": {
+            "familyStrength": true,
+            "nativeGeometry": true,
+            "sourceHeldQualification": true,
+            "trueMaterialHeld": true,
+            "jointHeld": false,
+            "sourceRelativePhysical": true,
+            "outsideExact": true
+          },
+          "pass": false
+        },
+        "B": {
+          "family": "Option_Shadow1",
+          "strength": 1.0,
+          "nativeFamilyCorrect": true,
+          "strengthAbsError": 0.0,
+          "actualTrainLoss": 0.0,
+          "nativeMovedTrue": {
+            "N": 648,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeUnionActive": {
+            "N": 3260,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeWholeBody": {
+            "N": 10286,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "outsideDictionarySupportExact": true,
+          "candidateEqualLossCount": 1,
+          "candidateNearCount": 1,
+          "candidateNearFamilies": [
+            "Option_Shadow1"
+          ],
+          "candidateNearWeightRange": [
+            1.0,
+            1.0
+          ],
+          "heldMean_joint_normalizedROILoss": 0.0,
+          "heldMean_joint_RGBChangeIoU": 1.0,
+          "heldMean_joint_observedCueMAE255": 0.0,
+          "heldMean_joint_headMAE255": 0.0,
+          "heldMean_trueMaterial_normalizedROILoss": 0.0,
+          "heldMean_trueMaterial_RGBChangeIoU": 1.0,
+          "heldMean_trueMaterial_observedCueMAE255": 0.0,
+          "heldMean_trueMaterial_headMAE255": 0.0,
+          "actualHeldQualifiedYaws": [
+            -65,
+            -45,
+            -25,
+            25,
+            65
+          ],
+          "actualHeldQualified": true,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "gates": {
+            "familyStrength": true,
+            "nativeGeometry": true,
+            "sourceHeldQualification": true,
+            "trueMaterialHeld": true,
+            "jointHeld": true,
+            "sourceRelativePhysical": true,
+            "outsideExact": true
+          },
+          "pass": true
+        }
+      },
+      "held": {
+        "-65": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 21695,
+            "sourceActualRGBChangePixels": 21695,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 23432,
+              "actualVisiblePixels": 23322,
+              "actualMultipleLayerPixels": 108,
+              "actualMaximumLayerCount": 3,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 23432,
+              "actualOpaqueDepthPixels": 44973
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "d18af439378c701f2fd4a22a8ef2719b146d04e78026c8149b038dd5667ac22b",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.11774181108965447,
+                "sourceCuePixels": 21695,
+                "predictedCuePixels": 20701,
+                "RGBChangeIoU": 0.9541829914726896,
+                "observedCueMAE255": 26.83911807636168,
+                "headMAE255": 12.74017500600083,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 21695,
+                "predictedCuePixels": 21695,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "734fbdcd9fa1beb488542e949d6cb4fd294abd42d2072e25705a6383d9b92506",
+              "actualTrueMaterialRGBSHA": "d18af439378c701f2fd4a22a8ef2719b146d04e78026c8149b038dd5667ac22b",
+              "candidateLayerStats": {
+                "actualActiveFragments": 23432,
+                "actualVisiblePixels": 23322,
+                "actualMultipleLayerPixels": 108,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 23432,
+                "actualOpaqueDepthPixels": 44973
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 21695,
+                "predictedCuePixels": 21695,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 21695,
+                "predictedCuePixels": 21695,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "d18af439378c701f2fd4a22a8ef2719b146d04e78026c8149b038dd5667ac22b",
+              "actualTrueMaterialRGBSHA": "d18af439378c701f2fd4a22a8ef2719b146d04e78026c8149b038dd5667ac22b",
+              "candidateLayerStats": {
+                "actualActiveFragments": 23432,
+                "actualVisiblePixels": 23322,
+                "actualMultipleLayerPixels": 108,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 23432,
+                "actualOpaqueDepthPixels": 44973
+              }
+            }
+          }
+        },
+        "-45": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 31223,
+            "sourceActualRGBChangePixels": 31223,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 33286,
+              "actualVisiblePixels": 33273,
+              "actualMultipleLayerPixels": 13,
+              "actualMaximumLayerCount": 2,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 33286,
+              "actualOpaqueDepthPixels": 51777
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "0073768203746f637500d34c46b4b3a4339624b4306b6cc7cdaf1a6e22a40aba",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.11994049054943114,
+                "sourceCuePixels": 31223,
+                "predictedCuePixels": 29867,
+                "RGBChangeIoU": 0.9565704768920347,
+                "observedCueMAE255": 26.616607415473638,
+                "headMAE255": 15.872870698525208,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 31223,
+                "predictedCuePixels": 31223,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "2ac0456e891f78c3df33a67b096b3e9055bda6f1d480fd706ee92017bd3afa6a",
+              "actualTrueMaterialRGBSHA": "0073768203746f637500d34c46b4b3a4339624b4306b6cc7cdaf1a6e22a40aba",
+              "candidateLayerStats": {
+                "actualActiveFragments": 33286,
+                "actualVisiblePixels": 33273,
+                "actualMultipleLayerPixels": 13,
+                "actualMaximumLayerCount": 2,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 33286,
+                "actualOpaqueDepthPixels": 51777
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 31223,
+                "predictedCuePixels": 31223,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 31223,
+                "predictedCuePixels": 31223,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "0073768203746f637500d34c46b4b3a4339624b4306b6cc7cdaf1a6e22a40aba",
+              "actualTrueMaterialRGBSHA": "0073768203746f637500d34c46b4b3a4339624b4306b6cc7cdaf1a6e22a40aba",
+              "candidateLayerStats": {
+                "actualActiveFragments": 33286,
+                "actualVisiblePixels": 33273,
+                "actualMultipleLayerPixels": 13,
+                "actualMaximumLayerCount": 2,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 33286,
+                "actualOpaqueDepthPixels": 51777
+              }
+            }
+          }
+        },
+        "-25": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 38398,
+            "sourceActualRGBChangePixels": 38398,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 40820,
+              "actualVisiblePixels": 40820,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 40820,
+              "actualOpaqueDepthPixels": 57315
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "47013bad5152aa67d7c4833c5c295a1fdfc14b98b79704c78b0c3cc63430eef9",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.12206859228339677,
+                "sourceCuePixels": 38398,
+                "predictedCuePixels": 36787,
+                "RGBChangeIoU": 0.9580446898275952,
+                "observedCueMAE255": 26.68143306074969,
+                "headMAE255": 17.78423188606594,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 38398,
+                "predictedCuePixels": 38398,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "dc7ac79e32e3b55da050d6b924739472723162f613f257250c29ffea95d169bf",
+              "actualTrueMaterialRGBSHA": "47013bad5152aa67d7c4833c5c295a1fdfc14b98b79704c78b0c3cc63430eef9",
+              "candidateLayerStats": {
+                "actualActiveFragments": 40820,
+                "actualVisiblePixels": 40820,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 40820,
+                "actualOpaqueDepthPixels": 57315
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 38398,
+                "predictedCuePixels": 38398,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 38398,
+                "predictedCuePixels": 38398,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "47013bad5152aa67d7c4833c5c295a1fdfc14b98b79704c78b0c3cc63430eef9",
+              "actualTrueMaterialRGBSHA": "47013bad5152aa67d7c4833c5c295a1fdfc14b98b79704c78b0c3cc63430eef9",
+              "candidateLayerStats": {
+                "actualActiveFragments": 40820,
+                "actualVisiblePixels": 40820,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 40820,
+                "actualOpaqueDepthPixels": 57315
+              }
+            }
+          }
+        },
+        "25": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 38397,
+            "sourceActualRGBChangePixels": 38397,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 40820,
+              "actualVisiblePixels": 40820,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 40820,
+              "actualOpaqueDepthPixels": 57315
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "c6736c8c546ce9e78fb73ec4c67e6f79334e21212bd78f3e2b5c7aeceedf6b59",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.12179485999841816,
+                "sourceCuePixels": 38397,
+                "predictedCuePixels": 36786,
+                "RGBChangeIoU": 0.9580435971560278,
+                "observedCueMAE255": 26.62168051323454,
+                "headMAE255": 17.74403514544835,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 38397,
+                "predictedCuePixels": 38397,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "f6d54b8f9dd3ea75e50291ec88df96793122da4868c0081df1081c44cb352763",
+              "actualTrueMaterialRGBSHA": "c6736c8c546ce9e78fb73ec4c67e6f79334e21212bd78f3e2b5c7aeceedf6b59",
+              "candidateLayerStats": {
+                "actualActiveFragments": 40820,
+                "actualVisiblePixels": 40820,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 40820,
+                "actualOpaqueDepthPixels": 57315
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 38397,
+                "predictedCuePixels": 38397,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 38397,
+                "predictedCuePixels": 38397,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "c6736c8c546ce9e78fb73ec4c67e6f79334e21212bd78f3e2b5c7aeceedf6b59",
+              "actualTrueMaterialRGBSHA": "c6736c8c546ce9e78fb73ec4c67e6f79334e21212bd78f3e2b5c7aeceedf6b59",
+              "candidateLayerStats": {
+                "actualActiveFragments": 40820,
+                "actualVisiblePixels": 40820,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 40820,
+                "actualOpaqueDepthPixels": 57315
+              }
+            }
+          }
+        },
+        "65": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 21694,
+            "sourceActualRGBChangePixels": 21694,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 23432,
+              "actualVisiblePixels": 23322,
+              "actualMultipleLayerPixels": 108,
+              "actualMaximumLayerCount": 3,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 23432,
+              "actualOpaqueDepthPixels": 44973
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "17d39858f20f55365fdbf56067b83f5368a8bb8fe82e9bf0ca9f3a8dd8889ab9",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.11697856521847988,
+                "sourceCuePixels": 21694,
+                "predictedCuePixels": 20699,
+                "RGBChangeIoU": 0.954134783811192,
+                "observedCueMAE255": 26.665222334900587,
+                "headMAE255": 12.657247183247138,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 21694,
+                "predictedCuePixels": 21694,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "7a596446d2b68fa7b998de1caa4c55f8dffbbb6811905e74d21307951da02092",
+              "actualTrueMaterialRGBSHA": "17d39858f20f55365fdbf56067b83f5368a8bb8fe82e9bf0ca9f3a8dd8889ab9",
+              "candidateLayerStats": {
+                "actualActiveFragments": 23432,
+                "actualVisiblePixels": 23322,
+                "actualMultipleLayerPixels": 108,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 23432,
+                "actualOpaqueDepthPixels": 44973
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 21694,
+                "predictedCuePixels": 21694,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 21694,
+                "predictedCuePixels": 21694,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "17d39858f20f55365fdbf56067b83f5368a8bb8fe82e9bf0ca9f3a8dd8889ab9",
+              "actualTrueMaterialRGBSHA": "17d39858f20f55365fdbf56067b83f5368a8bb8fe82e9bf0ca9f3a8dd8889ab9",
+              "candidateLayerStats": {
+                "actualActiveFragments": 23432,
+                "actualVisiblePixels": 23322,
+                "actualMultipleLayerPixels": 108,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 23432,
+                "actualOpaqueDepthPixels": 44973
+              }
+            }
+          }
+        }
+      },
+      "nativeStress": {
+        "nativeIdentity": {
+          "actualSourceStrictPairs": 258,
+          "actualSourceDegenerates": 2,
+          "arms": {
+            "A": {
+              "actualPairs": 258,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            },
+            "B": {
+              "actualPairs": 258,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            }
+          }
+        },
+        "nativeVRCBlink": {
+          "actualSourceStrictPairs": 2693,
+          "actualSourceDegenerates": 2,
+          "arms": {
+            "A": {
+              "actualPairs": 2693,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            },
+            "B": {
+              "actualPairs": 2693,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            }
+          }
+        },
+        "nativeVRCAA": {
+          "actualSourceStrictPairs": 664,
+          "actualSourceDegenerates": 2,
+          "arms": {
+            "A": {
+              "actualPairs": 664,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            },
+            "B": {
+              "actualPairs": 664,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            }
+          }
+        }
+      },
+      "train": {
+        "0": {
+          "A": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.12334752729356235,
+              "sourceCuePixels": 18700,
+              "predictedCuePixels": 17931,
+              "RGBChangeIoU": 0.9588770053475936,
+              "observedCueMAE255": 26.71878787878788,
+              "headMAE255": 18.939326324282074,
+              "actualByteExactRGB": false
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 18700,
+              "predictedCuePixels": 18700,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          },
+          "B": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 18700,
+              "predictedCuePixels": 18700,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 18700,
+              "predictedCuePixels": 18700,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          }
+        },
+        "45": {
+          "A": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.11949616819328511,
+              "sourceCuePixels": 13872,
+              "predictedCuePixels": 13272,
+              "RGBChangeIoU": 0.9567474048442907,
+              "observedCueMAE255": 26.51794982698962,
+              "headMAE255": 15.814292249192325,
+              "actualByteExactRGB": false
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 13872,
+              "predictedCuePixels": 13872,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          },
+          "B": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 13872,
+              "predictedCuePixels": 13872,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 13872,
+              "predictedCuePixels": 13872,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          }
+        }
+      }
+    },
+    "t2": {
+      "sourceQualified": false,
+      "actualPrivateAuthorTargetReceipt": {
+        "sourceActualAuthorKey": "Option_tear",
+        "sourceTrueStrength": 1.0,
+        "sourceActualTargetPSHA": "0f5e8fcfa8a4c07072db11ca1ab0579975e3c811619a3b78f40c55445f74bc00",
+        "trainSourceQualification": [
+          {
+            "sourceActualMaterialCuePixels": 32,
+            "sourceActualRGBChangePixels": 32,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 60,
+              "actualVisiblePixels": 60,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 58,
+              "actualOpaqueDepthPixels": 26442
+            },
+            "actualCropSupport": true,
+            "sourceQualified": false
+          },
+          {
+            "sourceActualMaterialCuePixels": 30,
+            "sourceActualRGBChangePixels": 30,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 56,
+              "actualVisiblePixels": 56,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 54,
+              "actualOpaqueDepthPixels": 23012
+            },
+            "actualCropSupport": true,
+            "sourceQualified": false
+          }
+        ]
+      },
+      "notFittedOrHeld": true
+    },
+    "t3": {
+      "sourceQualified": true,
+      "actualSourceTruth": {
+        "sourceActualAuthorKey": "Option_Cheek2",
+        "sourceTrueStrength": 1.0,
+        "sourceActualTargetPSHA": "76c0dd87667649c4d980f9395111b8b58c8472dd8347e59af016e6200af3cb5d",
+        "trainSourceQualification": [
+          {
+            "sourceActualMaterialCuePixels": 2545,
+            "sourceActualRGBChangePixels": 2545,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 4248,
+              "actualVisiblePixels": 4248,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 4248,
+              "actualOpaqueDepthPixels": 26442
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          {
+            "sourceActualMaterialCuePixels": 1808,
+            "sourceActualRGBChangePixels": 1808,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 3105,
+              "actualVisiblePixels": 3102,
+              "actualMultipleLayerPixels": 3,
+              "actualMaximumLayerCount": 2,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 3105,
+              "actualOpaqueDepthPixels": 23012
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          }
+        ]
+      },
+      "arms": {
+        "A": {
+          "family": "Option_Cheek2",
+          "strength": 1.0,
+          "nativeFamilyCorrect": true,
+          "strengthAbsError": 0.0,
+          "actualTrainLoss": 0.010201955080683722,
+          "nativeMovedTrue": {
+            "N": 839,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeUnionActive": {
+            "N": 3260,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeWholeBody": {
+            "N": 10286,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "outsideDictionarySupportExact": true,
+          "candidateEqualLossCount": 1,
+          "candidateNearCount": 1,
+          "candidateNearFamilies": [
+            "Option_Cheek2"
+          ],
+          "candidateNearWeightRange": [
+            1.0,
+            1.0
+          ],
+          "heldMean_joint_normalizedROILoss": 0.01023770951109322,
+          "heldMean_joint_RGBChangeIoU": 0.6913089757869912,
+          "heldMean_joint_observedCueMAE255": 2.5518951629141537,
+          "heldMean_joint_headMAE255": 0.2348830496584695,
+          "heldMean_trueMaterial_normalizedROILoss": 0.0,
+          "heldMean_trueMaterial_RGBChangeIoU": 1.0,
+          "heldMean_trueMaterial_observedCueMAE255": 0.0,
+          "heldMean_trueMaterial_headMAE255": 0.0,
+          "actualHeldQualifiedYaws": [
+            -65,
+            -45,
+            -25,
+            25,
+            65
+          ],
+          "actualHeldQualified": true,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "gates": {
+            "familyStrength": true,
+            "nativeGeometry": true,
+            "sourceHeldQualification": true,
+            "trueMaterialHeld": true,
+            "jointHeld": false,
+            "sourceRelativePhysical": true,
+            "outsideExact": true
+          },
+          "pass": false
+        },
+        "B": {
+          "family": "Option_Cheek2",
+          "strength": 1.0,
+          "nativeFamilyCorrect": true,
+          "strengthAbsError": 0.0,
+          "actualTrainLoss": 0.0,
+          "nativeMovedTrue": {
+            "N": 839,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeUnionActive": {
+            "N": 3260,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "nativeWholeBody": {
+            "N": 10286,
+            "RMSMM": 0.0,
+            "p95MM": 0.0,
+            "maxMM": 0.0
+          },
+          "outsideDictionarySupportExact": true,
+          "candidateEqualLossCount": 1,
+          "candidateNearCount": 1,
+          "candidateNearFamilies": [
+            "Option_Cheek2"
+          ],
+          "candidateNearWeightRange": [
+            1.0,
+            1.0
+          ],
+          "heldMean_joint_normalizedROILoss": 0.0,
+          "heldMean_joint_RGBChangeIoU": 1.0,
+          "heldMean_joint_observedCueMAE255": 0.0,
+          "heldMean_joint_headMAE255": 0.0,
+          "heldMean_trueMaterial_normalizedROILoss": 0.0,
+          "heldMean_trueMaterial_RGBChangeIoU": 1.0,
+          "heldMean_trueMaterial_observedCueMAE255": 0.0,
+          "heldMean_trueMaterial_headMAE255": 0.0,
+          "actualHeldQualifiedYaws": [
+            -65,
+            -45,
+            -25,
+            25,
+            65
+          ],
+          "actualHeldQualified": true,
+          "newStrictPairOccurrences": 0,
+          "newDegenerateOccurrences": 0,
+          "gates": {
+            "familyStrength": true,
+            "nativeGeometry": true,
+            "sourceHeldQualification": true,
+            "trueMaterialHeld": true,
+            "jointHeld": true,
+            "sourceRelativePhysical": true,
+            "outsideExact": true
+          },
+          "pass": true
+        }
+      },
+      "held": {
+        "-65": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 2620,
+            "sourceActualRGBChangePixels": 2620,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 4790,
+              "actualVisiblePixels": 4780,
+              "actualMultipleLayerPixels": 9,
+              "actualMaximumLayerCount": 3,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 4790,
+              "actualOpaqueDepthPixels": 44973
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "80d86cbf4cf0adcd054e0e0ea6d75239e53adcd159ff921d6ca2f63dd04479fd",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.010241896781248077,
+                "sourceCuePixels": 2620,
+                "predictedCuePixels": 1782,
+                "RGBChangeIoU": 0.6801526717557251,
+                "observedCueMAE255": 2.565267175572519,
+                "headMAE255": 0.1856660145829628,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 2620,
+                "predictedCuePixels": 2620,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "e60ab2012f12bc658949bfbf71a15ebcca9d070a7ccd3e776aae9146639fc23d",
+              "actualTrueMaterialRGBSHA": "80d86cbf4cf0adcd054e0e0ea6d75239e53adcd159ff921d6ca2f63dd04479fd",
+              "candidateLayerStats": {
+                "actualActiveFragments": 4790,
+                "actualVisiblePixels": 4780,
+                "actualMultipleLayerPixels": 9,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 4790,
+                "actualOpaqueDepthPixels": 44973
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 2620,
+                "predictedCuePixels": 2620,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 2620,
+                "predictedCuePixels": 2620,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "80d86cbf4cf0adcd054e0e0ea6d75239e53adcd159ff921d6ca2f63dd04479fd",
+              "actualTrueMaterialRGBSHA": "80d86cbf4cf0adcd054e0e0ea6d75239e53adcd159ff921d6ca2f63dd04479fd",
+              "candidateLayerStats": {
+                "actualActiveFragments": 4790,
+                "actualVisiblePixels": 4780,
+                "actualMultipleLayerPixels": 9,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 4790,
+                "actualOpaqueDepthPixels": 44973
+              }
+            }
+          }
+        },
+        "-45": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 4072,
+            "sourceActualRGBChangePixels": 4072,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 6936,
+              "actualVisiblePixels": 6933,
+              "actualMultipleLayerPixels": 3,
+              "actualMaximumLayerCount": 2,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 6936,
+              "actualOpaqueDepthPixels": 51777
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "7343affa23f4ab3a9a1f72dba76b846cb92cbbf2b244fa41ae9fa360179f6a54",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.010234066031350669,
+                "sourceCuePixels": 4072,
+                "predictedCuePixels": 2845,
+                "RGBChangeIoU": 0.6986738703339882,
+                "observedCueMAE255": 2.548788474132286,
+                "headMAE255": 0.24359345544853855,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 4072,
+                "predictedCuePixels": 4072,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "3de08f68153f9f544076f3ab517faeeb4039775aea48cef92189972616999f93",
+              "actualTrueMaterialRGBSHA": "7343affa23f4ab3a9a1f72dba76b846cb92cbbf2b244fa41ae9fa360179f6a54",
+              "candidateLayerStats": {
+                "actualActiveFragments": 6936,
+                "actualVisiblePixels": 6933,
+                "actualMultipleLayerPixels": 3,
+                "actualMaximumLayerCount": 2,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 6936,
+                "actualOpaqueDepthPixels": 51777
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 4072,
+                "predictedCuePixels": 4072,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 4072,
+                "predictedCuePixels": 4072,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "7343affa23f4ab3a9a1f72dba76b846cb92cbbf2b244fa41ae9fa360179f6a54",
+              "actualTrueMaterialRGBSHA": "7343affa23f4ab3a9a1f72dba76b846cb92cbbf2b244fa41ae9fa360179f6a54",
+              "candidateLayerStats": {
+                "actualActiveFragments": 6936,
+                "actualVisiblePixels": 6933,
+                "actualMultipleLayerPixels": 3,
+                "actualMaximumLayerCount": 2,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 6936,
+                "actualOpaqueDepthPixels": 51777
+              }
+            }
+          }
+        },
+        "-25": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 5214,
+            "sourceActualRGBChangePixels": 5214,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 8661,
+              "actualVisiblePixels": 8661,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 8661,
+              "actualOpaqueDepthPixels": 57315
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "e125528facb65bc1babe66845b77dbad3489d526931a543b8161db8602b36a40",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.010235556126329584,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 3642,
+                "RGBChangeIoU": 0.6985040276179517,
+                "observedCueMAE255": 2.540148318629331,
+                "headMAE255": 0.2796739743388504,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 5214,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "7b2ec2183c4c9bbd4bf8e95db866438dc51765b171411fade9b48e6920be8991",
+              "actualTrueMaterialRGBSHA": "e125528facb65bc1babe66845b77dbad3489d526931a543b8161db8602b36a40",
+              "candidateLayerStats": {
+                "actualActiveFragments": 8661,
+                "actualVisiblePixels": 8661,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 8661,
+                "actualOpaqueDepthPixels": 57315
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 5214,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 5214,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "e125528facb65bc1babe66845b77dbad3489d526931a543b8161db8602b36a40",
+              "actualTrueMaterialRGBSHA": "e125528facb65bc1babe66845b77dbad3489d526931a543b8161db8602b36a40",
+              "candidateLayerStats": {
+                "actualActiveFragments": 8661,
+                "actualVisiblePixels": 8661,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 8661,
+                "actualOpaqueDepthPixels": 57315
+              }
+            }
+          }
+        },
+        "25": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 5214,
+            "sourceActualRGBChangePixels": 5214,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 8661,
+              "actualVisiblePixels": 8661,
+              "actualMultipleLayerPixels": 0,
+              "actualMaximumLayerCount": 1,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 8661,
+              "actualOpaqueDepthPixels": 57315
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "a680a5f0e5508ac6d2ee70546c6ca25896b2abf529c1c6f6a457a9bac7fd2c6a",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.010232069017977456,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 3643,
+                "RGBChangeIoU": 0.6986958189489835,
+                "observedCueMAE255": 2.5392532924178495,
+                "headMAE255": 0.27969722866560853,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 5214,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "c59f3f3b3d560df2fae7f6aea4a4b1e7edbd8aea247bbdd83086b84105a286f3",
+              "actualTrueMaterialRGBSHA": "a680a5f0e5508ac6d2ee70546c6ca25896b2abf529c1c6f6a457a9bac7fd2c6a",
+              "candidateLayerStats": {
+                "actualActiveFragments": 8661,
+                "actualVisiblePixels": 8661,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 8661,
+                "actualOpaqueDepthPixels": 57315
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 5214,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 5214,
+                "predictedCuePixels": 5214,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "a680a5f0e5508ac6d2ee70546c6ca25896b2abf529c1c6f6a457a9bac7fd2c6a",
+              "actualTrueMaterialRGBSHA": "a680a5f0e5508ac6d2ee70546c6ca25896b2abf529c1c6f6a457a9bac7fd2c6a",
+              "candidateLayerStats": {
+                "actualActiveFragments": 8661,
+                "actualVisiblePixels": 8661,
+                "actualMultipleLayerPixels": 0,
+                "actualMaximumLayerCount": 1,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 8661,
+                "actualOpaqueDepthPixels": 57315
+              }
+            }
+          }
+        },
+        "65": {
+          "actualSourceQualification": {
+            "sourceActualMaterialCuePixels": 2623,
+            "sourceActualRGBChangePixels": 2623,
+            "sourceActualLayerStats": {
+              "actualActiveFragments": 4792,
+              "actualVisiblePixels": 4782,
+              "actualMultipleLayerPixels": 9,
+              "actualMaximumLayerCount": 3,
+              "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+              "actualDistinctComponentDepthTieCount": 0,
+              "actualPartialAlphaFragments": 4792,
+              "actualOpaqueDepthPixels": 44973
+            },
+            "actualCropSupport": true,
+            "sourceQualified": true
+          },
+          "actualSourceRGBSHA": "c867e8f6b1048c72a12b09bcf350f6e26cdf1dc18052cffd4b5c986a65a8808c",
+          "arms": {
+            "A": {
+              "joint": {
+                "normalizedROILoss": 0.01024495959856031,
+                "sourceCuePixels": 2623,
+                "predictedCuePixels": 1785,
+                "RGBChangeIoU": 0.6805184902783072,
+                "observedCueMAE255": 2.5660185538187825,
+                "headMAE255": 0.18578457525638745,
+                "actualByteExactRGB": false
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 2623,
+                "predictedCuePixels": 2623,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "eda002a5acb25868dc70f2141ee31a1fcd1033781716e105371792c3fae2297e",
+              "actualTrueMaterialRGBSHA": "c867e8f6b1048c72a12b09bcf350f6e26cdf1dc18052cffd4b5c986a65a8808c",
+              "candidateLayerStats": {
+                "actualActiveFragments": 4792,
+                "actualVisiblePixels": 4782,
+                "actualMultipleLayerPixels": 9,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 4792,
+                "actualOpaqueDepthPixels": 44973
+              }
+            },
+            "B": {
+              "joint": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 2623,
+                "predictedCuePixels": 2623,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "trueMaterial": {
+                "normalizedROILoss": 0.0,
+                "sourceCuePixels": 2623,
+                "predictedCuePixels": 2623,
+                "RGBChangeIoU": 1.0,
+                "observedCueMAE255": 0.0,
+                "headMAE255": 0.0,
+                "actualByteExactRGB": true
+              },
+              "actualJointRGBSHA": "c867e8f6b1048c72a12b09bcf350f6e26cdf1dc18052cffd4b5c986a65a8808c",
+              "actualTrueMaterialRGBSHA": "c867e8f6b1048c72a12b09bcf350f6e26cdf1dc18052cffd4b5c986a65a8808c",
+              "candidateLayerStats": {
+                "actualActiveFragments": 4792,
+                "actualVisiblePixels": 4782,
+                "actualMultipleLayerPixels": 9,
+                "actualMaximumLayerCount": 3,
+                "actualSameComponentDepthDuplicateFragmentsRemoved": 0,
+                "actualDistinctComponentDepthTieCount": 0,
+                "actualPartialAlphaFragments": 4792,
+                "actualOpaqueDepthPixels": 44973
+              }
+            }
+          }
+        }
+      },
+      "nativeStress": {
+        "nativeIdentity": {
+          "actualSourceStrictPairs": 413,
+          "actualSourceDegenerates": 2,
+          "arms": {
+            "A": {
+              "actualPairs": 413,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            },
+            "B": {
+              "actualPairs": 413,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            }
+          }
+        },
+        "nativeVRCBlink": {
+          "actualSourceStrictPairs": 3039,
+          "actualSourceDegenerates": 2,
+          "arms": {
+            "A": {
+              "actualPairs": 3039,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            },
+            "B": {
+              "actualPairs": 3039,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            }
+          }
+        },
+        "nativeVRCAA": {
+          "actualSourceStrictPairs": 571,
+          "actualSourceDegenerates": 2,
+          "arms": {
+            "A": {
+              "actualPairs": 571,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            },
+            "B": {
+              "actualPairs": 571,
+              "newPairIDs": [],
+              "removedPairCount": 0,
+              "actualDegenerates": 2,
+              "newDegenerateIDs": [],
+              "nonDictRowsExact": true
+            }
+          }
+        }
+      },
+      "train": {
+        "0": {
+          "A": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.010195862510191061,
+              "sourceCuePixels": 2545,
+              "predictedCuePixels": 1804,
+              "RGBChangeIoU": 0.7088408644400785,
+              "observedCueMAE255": 2.525867714472822,
+              "headMAE255": 0.2963089025035927,
+              "actualByteExactRGB": false
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 2545,
+              "predictedCuePixels": 2545,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          },
+          "B": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 2545,
+              "predictedCuePixels": 2545,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 2545,
+              "predictedCuePixels": 2545,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          }
+        },
+        "45": {
+          "A": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.010208047651176382,
+              "sourceCuePixels": 1808,
+              "predictedCuePixels": 1275,
+              "RGBChangeIoU": 0.7051991150442478,
+              "observedCueMAE255": 2.542035398230088,
+              "headMAE255": 0.24406701127955632,
+              "actualByteExactRGB": false
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 1808,
+              "predictedCuePixels": 1808,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          },
+          "B": {
+            "ownMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 1808,
+              "predictedCuePixels": 1808,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            },
+            "trueMaterial": {
+              "normalizedROILoss": 0.0,
+              "sourceCuePixels": 1808,
+              "predictedCuePixels": 1808,
+              "RGBChangeIoU": 1.0,
+              "observedCueMAE255": 0.0,
+              "headMAE255": 0.0,
+              "actualByteExactRGB": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "A": {
+      "eligibleCases": 2,
+      "actualPassingCases": 0,
+      "actualMeanMovedRMSMM": 0.0,
+      "actualMeanUnionRMSMM": 0.0,
+      "actualNewStrictPairOccurrences": 0,
+      "actualNewDegenerateOccurrences": 0,
+      "heldMean_joint_normalizedROILoss": 0.06497128666948465,
+      "heldMean_joint_RGBChangeIoU": 0.8237521418094496,
+      "heldMean_trueMaterial_normalizedROILoss": 0.0,
+      "heldMean_trueMaterial_RGBChangeIoU": 1.0
+    },
+    "B": {
+      "eligibleCases": 2,
+      "actualPassingCases": 2,
+      "actualMeanMovedRMSMM": 0.0,
+      "actualMeanUnionRMSMM": 0.0,
+      "actualNewStrictPairOccurrences": 0,
+      "actualNewDegenerateOccurrences": 0,
+      "heldMean_joint_normalizedROILoss": 0.0,
+      "heldMean_joint_RGBChangeIoU": 1.0,
+      "heldMean_trueMaterial_normalizedROILoss": 0.0,
+      "heldMean_trueMaterial_RGBChangeIoU": 1.0
+    }
+  },
+  "relativeGates": {
+    "movedRMSBenefitOrNoninferior": true,
+    "jointLossBenefitOrNoninferior": true,
+    "jointChangeIoUNoninferior": true,
+    "trueMaterialNoninferior": true,
+    "noMoreNewPhysical": true,
+    "BAbsoluteAllEligible": true
+  },
+  "actualEvaluationSeconds": 39.26024197798688,
+  "actualBoardSHA": {
+    "train": "29f2983424216be98f895f27ba66a8c55484069572c01ab3053392893e8a9ed8",
+    "held": "89a76e812efecf53478d6509b2d90d74d9fb1eadc86e4a459c673110dc6e0036"
+  },
+  "claim": "actual authored option retrieval from exact ordinary source-compatible source RGB on two qualified states; known native dictionary, candidate forward differs only quantized support/opacity vs continuous original alpha, no independent game engine or arbitrary character."
+}

@@ -57,3 +57,8 @@ For a known source carrier, preserve the original author normal field and actual
 ### Distinguish continuous skin derivatives from actual faceted deformation
 
 On a mixed-weight native skin triangle, spatial weight gradients are a meaningful term in the derivative of the continuous LBS map, while the actual rendered piecewise planar triangle comes from skinned vertex secants. [Q10/e12](../../../../researches/Q10/e12/experiment.ipynb) on actual PC/Mobile Siroino knees/elbows reduces normal RMS9.294→3.819° and tangent error .1993→.0451 with the gradient term, yet actual reversal count12→5 and worst normal RMS15.684° fail the absolute gate (B3/5). In heavily compressed actual facets, qualify orientation and conditioning against true posed secants before deriving normal/crease adjustments. This is a real source geometry diagnostic, not a native authored shading or renderer replacement.
+
+
+### Model translucent decoration with the source-compatible material function
+
+For an actual skin decoration with partly transparent pigment, retain source alpha and declared compositing/order separately from geometry. Compare a competent dev-calibrated simplified material to the source-supported function on known qualified observations. [Q10/e13](../../../../researches/Q10/e13/experiment.ipynb) on real native Sick author cheek/shadow endpoints finds both exact geometry, but original per-texel alpha B makes actual held declared-compositor loss .064971→0 and cue IoU .823752→1 (A0/2, B2/2). The smaller tear cue abstains before fitting. Do not infer geometry gain from correcting material assumptions; independent native engine/shader and actual visibility require their own checks.

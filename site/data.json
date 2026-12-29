@@ -2068,6 +2068,38 @@
             },
             "evidence": "researches/Q1/e7/experiment.ipynb"
           }
+        },
+        {
+          "id": "e8",
+          "title": {
+            "en": "Native perspective versus orthographic eye inverse",
+            "zh": "原生透视与正交眼形反演"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Joint image fit improves, full strict comparison fails.",
+            "zh": "联合图像拟合改善，严格全比较失败。"
+          },
+          "link": "researches/Q1/e8/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a perspective camera family with an additional inverse-distance parameter improve actual known native eye-shape recovery?",
+              "zh": "加入逆距离参数的透视相机族能否改善真实已知原生眼形恢复？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane three author eye shape endpoints, two exact ordinary source RGB train views/5 new held views each. A orthographic vs B perspective family including parallel limit; same dictionary and bounded proposals.",
+              "zh": "真实CC0 Akane三个作者眼形端点，每例两实际普通RGB训练/5新留出；A正交，B含平行极限透视族；同字典及有界提案。"
+            },
+            "criteria": {
+              "en": "Correct family/strength≤.05, active RMS≤.5mm, joint and calibrated held silhouette≥.98/red≥.90, zero new strict/degenerate IDs. B distance≤15%/framing≤2%.",
+              "zh": "正确族/强度误差≤.05，活跃RMS≤.5mm，联合及同标定留出轮廓≥.98、红色≥.90，无新严格/退化ID；B距离≤15%/框幅≤2%。"
+            },
+            "conclusion": {
+              "en": "Joint silhouette .88472→.98769/red .64503→.93415; true shape RMS .02342→.01980mm noninferior. B adds4 blink IDs and UP distance21.86% wrong; A0/3, B1/3. Mixed mechanism not global identifiability.",
+              "zh": "联合轮廓 .88472→.98769/红色 .64503→.93415；真形RMS .02342→.01980mm不劣。B新增4眨眼ID、UP距离错21.86%；A0/3、B1/3。局部机制非全局可辨。"
+            },
+            "evidence": "researches/Q1/e8/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6219,6 +6251,102 @@
             },
             "evidence": "researches/Q9/e43/experiment.ipynb"
           }
+        },
+        {
+          "id": "e44",
+          "title": {
+            "en": "Native contact verification sampling budget",
+            "zh": "原生接触验证采样预算"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Equal9 real exact calls; proxy improves but event/unique recall unchanged.",
+            "zh": "同9实际精确调用；代理改善但事件/独立对召回不变。"
+          },
+          "link": "researches/Q9/e44/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can cheap actual native proximity guide contact sampling to detect more true hidden crossing events?",
+              "zh": "廉价真实原生邻近代理能否指导采样发现更多实际隐藏碰撞事件？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino native diagnostic two clips, A uniform9 vs B proximity-coverage9 even source times; same dense odd held true crossing labels after freeze, original P/I unchanged.",
+              "zh": "真实CC0 Siroino两诊断片段；A等间隔9对B邻近覆盖9偶数格，冻结后读密集奇数格留出碰撞；原P/I不改。"
+            },
+            "criteria": {
+              "en": "Same exact9 calls and mandatory times, source denominators nonempty; B per-clip non-inferior and +10pp macro unique/event recall, short recall noninferior; wall&CPU ≤1.5A.",
+              "zh": "同精确9调用及必需时间、源分母非空；B各片不劣且独立对/事件宏均增≥10个百分点、短事件不劣，耗时与CPU≤1.5A。"
+            },
+            "conclusion": {
+              "en": "Proxy361→363, both21/23 pairs,21/25 events,0/4 short. Strict3/5. Two clips same actual pair labels, different world geometry; both miss odd-only events.",
+              "zh": "代理361→363，均21/23对、21/25事件、0/4短事件。严格3/5。两片真实碰撞标签相同、世界几何不同，均漏仅奇数事件。"
+            },
+            "evidence": "researches/Q9/e44/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e45",
+          "title": {
+            "en": "Withheld actual native heel shape function",
+            "zh": "留出真实原生脚跟形状函数"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "B extra shape coefficients zero; actual heel geometry strict reject4/7.",
+            "zh": "B附加形控系数零；实际脚跟几何4/7拒绝。"
+          },
+          "link": "researches/Q9/e45/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Do two additional native front/rear foot functions improve approximation of a withheld authentic authored Highheels endpoint?",
+              "zh": "两个额外原生前/后脚形函数能否优化留出的真实Highheels作者端点？"
+            },
+            "comparison": {
+              "en": "Actual CC0 native Siroino 98 original shape functions. A Heels scalar vs B same33 proposals with two extra permitted controls, two actual training masks; held correspondence/real native states evaluator only.",
+              "zh": "真实CC0 Siroino 98原始形控；A Heels标量与B加两控同33提案，两真实训练掩膜；留出对应/实际原生姿态仅评估。"
+            },
+            "criteria": {
+              "en": "Held true RMS≤.8A, RMS≤2mm/P95≤4mm, local P95 and same-pose bounds; mean IoU≥.97 each≥.95, no novel physical IDs, exact original native rig/shape/geometry.",
+              "zh": "留出真实RMS≤.8A、RMS≤2mm/P95≤4mm，局部P95及同姿态边界；平均IoU≥.97各≥.95，无新物理ID，原生骨骼/形控/几何精确。"
+            },
+            "conclusion": {
+              "en": "Both B correction coefficients zero; native RMS3.520→3.505mm, B heel P95 12.591mm, full mean IoU.94913→.94968, 4 new+1 repeated view. Physical exact, 4/7 reject.",
+              "zh": "B两形控系数零；原生RMS3.520→3.505mm，B脚跟P95 12.591mm，全均IoU.94913→.94968，4新+1重复视角。物理精确，4/7拒绝。"
+            },
+            "evidence": "researches/Q9/e45/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e46",
+          "title": {
+            "en": "Actual pose diversity and native weight observability",
+            "zh": "实际姿态多样性与原生权重可观测"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Data-only rank improves; real common visible markers 0→1, STOP.",
+            "zh": "数据秩改善；实际共同可见标记0→1，停止。"
+          },
+          "link": "researches/Q9/e46/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can varying real native pose under a fixed projection measurement budget provide observable weight support?",
+              "zh": "固定投影测量预算时，变化真实原生姿态能否提供可观测权重支撑？"
+            },
+            "comparison": {
+              "en": "Actual Willow knee scout only2 support, then authorized actual Bishop sleeve1664 elbow points/five owners. Same6 scalar slots A one pose/three cameras vs B three actual poses/same cameras. Source qualification only.",
+              "zh": "真实Willow膝仅2支撑，获准改实际Bishop袖1664肘点/5归属；同6标量槽，A一姿态三相机，B三真实姿态同相机；仅源资格。"
+            },
+            "criteria": {
+              "en": "Require B rank4, common-source visible marker count≥40 across all actual complete-scene view/pose observations, common median σmin≥2 pixel/unit weight. No hidden marker admission.",
+              "zh": "B秩4，所有实际完整场景视图/姿态共有可见标记≥40，共有中位σmin≥2像素/权重单位；不纳入遮挡标记。"
+            },
+            "conclusion": {
+              "en": "A rank3/B4 all1664; initial common0, amended1 (<40). STOP before estimating any W or held comparison. Necessary numerical rank is not actual visibility.",
+              "zh": "A秩3/B4覆盖1664点；初始共同0、补采1（<40）。权重/留出对比前停止；数值必要秩不是实际可见性。"
+            },
+            "evidence": "researches/Q9/e46/experiment.ipynb"
+          }
         }
       ]
     },
@@ -6617,6 +6745,38 @@
               "zh": "平均法线9.294→3.819°，切向 .1993→.0451，反向12→5。B最坏15.684°及5反向失败；A2/5 B3/5。连续导数非实际平面割线/作者着色。"
             },
             "evidence": "researches/Q10/e12/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e13",
+          "title": {
+            "en": "Native translucent layer interpretation",
+            "zh": "原生半透明层解释"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "B material-only2/2 eligible cases; true native geometry identical.",
+            "zh": "B仅材质2/2合格例；真原生几何相同。"
+          },
+          "link": "researches/Q10/e13/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does retaining original per-texel alpha improve declared source-compatible observed appearance against a dev-calibrated spatial binary support/constant opacity approximation?",
+              "zh": "保留逐纹理alpha能否优于开发标定空间二值范围/固定不透明度近似的声明源兼容观测外观？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick original authored Shadow1/Cheek2/tear, two qualify. Same native dictionary, RGB/geometry/UV, fixed declared depth-sorted diagnostic compositor; A threshold .10/uniform .15 dev only, B original alpha.",
+              "zh": "真实CC0 Sick作者Shadow1/Cheek2/tear两例合格。同原生字典、RGB/几何/UV、声明深度排序诊断合成；A开发阈.10/固定.15，B源alpha。"
+            },
+            "criteria": {
+              "en": "Both train views material/RGB support≥100px; ≥3 new held qualified; family/strength correct, true RMS≤1/.5mm, true-material loss≤.01/IoU≥.90, own loss≤.015/IoU≥.85, no new strict/degenerate IDs.",
+              "zh": "两训视图材质/RGB支撑≥100像素，≥3合格新留出；族/强度正确，真RMS≤1/.5mm，真材质损≤.01/IoU≥.90，自材质损≤.015/IoU≥.85，无新严格/退化ID。"
+            },
+            "conclusion": {
+              "en": "Both exact actual native P; B joint loss .064971→0/cue IoU .823752→1, A0/2 vs B2/2 and6/6 relative. Tear32/30px abstains; same source-compatible compositor only, not engine or geometry benefit.",
+              "zh": "均精确实际P；B联合损 .064971→0/线索IoU .823752→1，A0/2、B2/2相对6/6。tear 32/30像素弃权；仅声明源兼容合成，非引擎或几何收益。"
+            },
+            "evidence": "researches/Q10/e13/experiment.ipynb"
           }
         }
       ]
@@ -9813,6 +9973,198 @@
       "caption": {
         "en": "Red actual reversed predictor on compressed source facets.",
         "zh": "真实压缩源面红色预测反向残差。"
+      }
+    },
+    {
+      "id": "q9-native-contact-sampling-events",
+      "qid": "Q9/e44",
+      "title": {
+        "en": "Actual native sampled contact events",
+        "zh": "实际原生采样接触事件"
+      },
+      "caption": {
+        "en": "Both exact schedules miss short odd-only events.",
+        "zh": "两个精确采样均漏掉仅奇数格短事件。"
+      }
+    },
+    {
+      "id": "q9-native-contact-sampling-timeline",
+      "qid": "Q9/e44",
+      "title": {
+        "en": "Actual native contact sampling timeline",
+        "zh": "实际原生接触采样时间线"
+      },
+      "caption": {
+        "en": "Different proxy schedules, identical held pair/event recall.",
+        "zh": "不同代理排程，留出对/事件召回相同。"
+      }
+    },
+    {
+      "id": "q9-native-contact-sampling-witness",
+      "qid": "Q9/e44",
+      "title": {
+        "en": "Actual native missed crossing witness",
+        "zh": "实际原生漏检碰撞见证"
+      },
+      "caption": {
+        "en": "True original triangle witness at .90625s.",
+        "zh": ".90625秒真实原生三角碰撞见证。"
+      }
+    },
+    {
+      "id": "q9-native-highheels-compact",
+      "qid": "Q9/e45",
+      "title": {
+        "en": "Actual native heel function comparison",
+        "zh": "实际原生脚跟函数对比"
+      },
+      "caption": {
+        "en": "Actual source and A/B same native geometry connectivity.",
+        "zh": "原生源及A/B同几何连接。"
+      }
+    },
+    {
+      "id": "q9-native-highheels-held-masks",
+      "qid": "Q9/e45",
+      "title": {
+        "en": "Actual native heel projection overlays",
+        "zh": "实际原生脚跟投影叠图"
+      },
+      "caption": {
+        "en": "Four new angles and one repeated training-side view.",
+        "zh": "四新角度及一重复训练侧视角。"
+      }
+    },
+    {
+      "id": "q9-native-highheels-residual",
+      "qid": "Q9/e45",
+      "title": {
+        "en": "Actual corresponding heel residual",
+        "zh": "实际对应脚跟残差"
+      },
+      "caption": {
+        "en": "Heel dominates true held 3D residual despite silhouette.",
+        "zh": "尽管轮廓相似，脚跟主导真实3D留出残差。"
+      }
+    },
+    {
+      "id": "q9-native-weight-visibility-initial",
+      "qid": "Q9/e46",
+      "title": {
+        "en": "Actual pose/camera common-marker qualification",
+        "zh": "实际姿态/相机共标记资格"
+      },
+      "caption": {
+        "en": "Initial full-context actual common markers zero.",
+        "zh": "初始全上下文实际共同标记为零。"
+      }
+    },
+    {
+      "id": "q9-native-weight-visibility-amendment",
+      "qid": "Q9/e46",
+      "title": {
+        "en": "Actual amended source visibility qualification",
+        "zh": "实际补充源可见资格"
+      },
+      "caption": {
+        "en": "One approved acquisition amendment, one common marker, STOP.",
+        "zh": "一次批准补采，仅一共同点，停止。"
+      }
+    },
+    {
+      "id": "q1-native-perspective-qualification",
+      "qid": "Q1/e8",
+      "title": {
+        "en": "Actual native projection family qualification",
+        "zh": "实际原生投影函数族资格"
+      },
+      "caption": {
+        "en": "Real source camera perspective changes optic spacing.",
+        "zh": "真实源相机透视改变光学部位间距。"
+      }
+    },
+    {
+      "id": "q1-native-perspective-train",
+      "qid": "Q1/e8",
+      "title": {
+        "en": "Actual source camera/shape fit",
+        "zh": "实际源相机/形状拟合"
+      },
+      "caption": {
+        "en": "Same real source RGB observations and authored dictionary.",
+        "zh": "同真实RGB与作者原生字典。"
+      }
+    },
+    {
+      "id": "q1-native-perspective-held",
+      "qid": "Q1/e8",
+      "title": {
+        "en": "Actual held camera and geometry comparison",
+        "zh": "实际留出相机与几何对比"
+      },
+      "caption": {
+        "en": "Joint image gain, shape near exact, strict model gate still fails.",
+        "zh": "联合图像改善，形状近精确，整体门仍失败。"
+      }
+    },
+    {
+      "id": "q10-native-alpha-dev-calibration",
+      "qid": "Q10/e13",
+      "title": {
+        "en": "Actual alpha baseline development",
+        "zh": "实际alpha基线开发"
+      },
+      "caption": {
+        "en": "Competent dev-calibrated spatial support and constant opacity.",
+        "zh": "合格开发标定范围及固定不透明度。"
+      }
+    },
+    {
+      "id": "q10-native-alpha-held",
+      "qid": "Q10/e13",
+      "title": {
+        "en": "Actual held alpha and geometry comparison",
+        "zh": "实际留出alpha及几何对比"
+      },
+      "caption": {
+        "en": "Same exact geometry, declared source color only differs.",
+        "zh": "同精确几何，仅声明源颜色差异。"
+      }
+    },
+    {
+      "id": "q10-native-alpha-neutral-development",
+      "qid": "Q10/e13",
+      "title": {
+        "en": "Actual source translucent layer",
+        "zh": "实际源半透明层"
+      },
+      "caption": {
+        "en": "Genuine original native source neutral and author development state.",
+        "zh": "真实原生源中性与作者开发状态。"
+      }
+    },
+    {
+      "id": "q10-native-alpha-strong-binary",
+      "qid": "Q10/e13",
+      "title": {
+        "en": "Actual calibrated binary approximation",
+        "zh": "实际标定二值近似"
+      },
+      "caption": {
+        "en": "Dev-only stronger baseline; not a target retune.",
+        "zh": "仅开发更强基线，无目标调参。"
+      }
+    },
+    {
+      "id": "q10-native-alpha-trained",
+      "qid": "Q10/e13",
+      "title": {
+        "en": "Actual native alpha inference observations",
+        "zh": "实际原生alpha反演观测"
+      },
+      "caption": {
+        "en": "Two qualified actual endpoints; tear source abstains.",
+        "zh": "两个实际合格端点；泪滴源弃权。"
       }
     }
   ],

@@ -1,0 +1,9 @@
+--- fit.py	2026-12-29 07:10:42.677181361 +0000
++++ fit-repaired.py	2026-12-29 07:16:57.122988026 +0000
+@@ -42,5 +42,5 @@
+  assert o['actualTrainingMaskFileSHA256']==S(D/'allowed/training-masks.npz')
+  result={}
+  for a in ('A','B'):
+-   result[a]=fit(a,x,o,r,c);print(a,result[a]['best'],result[a]['actualFitWallSeconds'],flush=True)
++   result[a]=fit(a,x,o,r,cfg);print(a,result[a]['best'],result[a]['actualFitWallSeconds'],flush=True)
+  (D/'fit-result.json').write_text(json.dumps({'scope':'Actual sanitized original neutral+only3 permitted native local basis arrays, two fixed actual observed silhouette masks/section endpoint intervals. No withheld source full P or source loader or held labels. 33 unique actual proposals each, A competent exhaustive scalar, B coarse joint correction plus bounded refinement.','actualAllowedBasisSHA256':S(D/'allowed/basis.npz'),'actualTrainingObservationsSHA256':S(D/'allowed/training-observations.json'),'actualTrainingMasksSHA256':S(D/'allowed/training-masks.npz'),'arms':result},indent=2,allow_nan=False)+'\n')

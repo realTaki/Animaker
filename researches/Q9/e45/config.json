@@ -1,0 +1,28 @@
+{
+ "sourceMesh":"PC-original-copy/0",
+ "target":"Highheels",
+ "basis":["Heels","Heels_01_Slim","Heels_02_Slim"],
+ "sourceFootROI":{"restYUpperM":0.15,"leftXLowerM":0},
+ "bounds":[[0,2],[0,1],[0,1]],
+ "forwardProposalBudgetPerArm":33,
+ "raster":{"resolution":448,"spanM":0.24,"target":[0.056,0.083,0.0375]},
+ "trainingCameras":[
+  {"id":"side","toward":[-1,0,0],"right":[0,0,1],"up":[0,1,0]},
+  {"id":"top","toward":[0,1,0],"right":[0,0,1],"up":[1,0,0]}
+ ],
+ "sourceObservedSectionZStationsM":[-0.035,-0.02,-0.005,0.01,0.025,0.04,0.055,0.07,0.085,0.10,0.115],
+ "heldCameras":[
+  {"id":"front","yaw":0,"pitch":0},
+  {"id":"oblique","yaw":45,"pitch":15},
+  {"id":"back-oblique","yaw":135,"pitch":-10},
+  {"id":"other-side","yaw":270,"pitch":0},
+  {"id":"plantar","yaw":0,"pitch":-90}
+ ],
+ "heldPoseCases":[
+  {"id":"rest","clip":null,"time":0},
+  {"id":"knee","clip":"Knee_L_60","time":0.73},
+  {"id":"combined","clip":"Combined_L","time":0.81},
+  {"id":"toe-flex","clip":null,"time":0,"diagnosticToeWorldXDeg":20}
+ ],
+ "maxFitWallSecondsPerArm":60
+}

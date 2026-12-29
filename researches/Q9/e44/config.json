@@ -1,0 +1,17 @@
+{
+ "sourceMesh":"PC-original-copy/0",
+ "regionRestXMinimumM":0.32,
+ "contactScope":"at least one original region face, other any original full-body face",
+ "clips":["Finger_L_curl","Combined_L"],
+ "clipDurationSeconds":2.0,
+ "denseReferenceIndexCount":65,
+ "candidateEvenIndexStride":2,
+ "uniformScheduleIndices":[0,8,16,24,32,40,48,56,64],
+ "sharedMandatoryScheduleIndices":[0,32,64],
+ "strictCallsPerArmPerClip":9,
+ "proxyRadiusM":0.003,
+ "excludedSourceGraphHops":2,
+ "shortEventMaxDenseSamples":3,
+ "strictOrder":{"Finger_L_curl":["A","B"],"Combined_L":["B","A"]},
+ "gates":{"minimumNovelPairRecallGainMacro":0.10,"minimumNovelEventRecallGainMacro":0.10,"maxTotalTimeRatio":1.5}
+}

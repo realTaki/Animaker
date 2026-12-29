@@ -1,0 +1,156 @@
+{
+  "question": "actual projected marker observability: same pose camera diversity vs articulated pose diversity, same 6 scalar observations per common marker",
+  "status": "qualification STOP \u2014 no fit/candidate/held, method untested",
+  "sourceSHA256": "3a81d9959714a92691ab2fdb69aae35304d35587ec9a7019f0e108cb8414d751",
+  "initial_knee_source_limitation": {
+    "geometry_selected_raw_vertices": 553,
+    "source_author_weights_evaluator_only": [
+      [
+        "thigh_r",
+        437
+      ],
+      [
+        "calf_r",
+        412
+      ]
+    ],
+    "source_helper_support_absent": true,
+    "source_initial_four_static_clip_pairs": true
+  },
+  "sleeve_stages": [
+    {
+      "stage": "initial source-only",
+      "physical_region_count": 1664,
+      "phases": [
+        0.2,
+        0.4,
+        0.6
+      ],
+      "camera_yaws": [
+        -125,
+        -90,
+        -55
+      ],
+      "A_rank_hist": [
+        0,
+        0,
+        0,
+        1664,
+        0
+      ],
+      "B_rank_hist": [
+        0,
+        0,
+        0,
+        0,
+        1664
+      ],
+      "all_source_B_median_smallest_singular_value": 10.225804471803423,
+      "actual_visible_markers_per_view": [
+        247,
+        143,
+        231,
+        0,
+        285
+      ],
+      "common_visible_physical_ids": 0,
+      "common_A_rank_hist": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_B_rank_hist": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "common_B_sigma_quantiles": [],
+      "common_B_condition_quantiles": [],
+      "actual_visibility_elapsed_s": 31.425636259955354,
+      "status": "STOP",
+      "rank_receipt_SHA": "10d051c9cc730cacd952c22146f16d884c5dd29f6757a410cbd1334e0bede7ba",
+      "visibility_receipt_SHA": "ac84bbace56fbf91b85927264976e0b227d17389b4cfd004fed037617509db08",
+      "actual_source_board_SHA": "d5c3900be9d5d76fedc792a775e46b0cfa2a8f1e6a1d4e38ba2cfdd09bfde814"
+    },
+    {
+      "stage": "single authorized prospective acquisition amendment",
+      "physical_region_count": 1664,
+      "phases": [
+        0.34,
+        0.4,
+        0.46
+      ],
+      "camera_yaws": [
+        -105,
+        -90,
+        -75
+      ],
+      "A_rank_hist": [
+        0,
+        0,
+        0,
+        1664,
+        0
+      ],
+      "B_rank_hist": [
+        0,
+        0,
+        0,
+        0,
+        1664
+      ],
+      "all_source_B_median_smallest_singular_value": 5.8505849741794105,
+      "actual_visible_markers_per_view": [
+        169,
+        143,
+        218,
+        180,
+        255
+      ],
+      "common_visible_physical_ids": 1,
+      "common_A_rank_hist": [
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "common_B_rank_hist": [
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "common_B_sigma_quantiles": [
+        9.832820178658592,
+        9.832820178658592,
+        9.832820178658592,
+        9.832820178658592,
+        9.832820178658592
+      ],
+      "common_B_condition_quantiles": [
+        27.517339149857435,
+        27.517339149857435,
+        27.517339149857435,
+        27.517339149857435,
+        27.517339149857435
+      ],
+      "actual_visibility_elapsed_s": 26.72900046198629,
+      "status": "STOP",
+      "rank_receipt_SHA": "6fc0579abc9ce3088393769331526c9077a0263d64c7479f26d61b9d859e8b5d",
+      "visibility_receipt_SHA": "4f9a5541cb8d07e7117cc32652659924ed0b8c8e88e88cabc3920710dcb4dc64",
+      "actual_source_board_SHA": "f6b34e288dde7a35d12779f6358e4467e2b53b9693b7f16d9fa9ba6d2da78cad",
+      "prospective_amendment_prefreeze_sha256": "dc48b360608ed5da2277a35bec9fdabdd440eed73e2c7a296c04cbf9de66a20e",
+      "prelocked_gate": {
+        "common_count_ge40": false,
+        "common_B_rank4_all": true,
+        "common_B_median_sigma_min_ge2": true
+      }
+    }
+  ]
+}
