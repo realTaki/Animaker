@@ -29,3 +29,5 @@ The [G43 root-seating diagnostic](studies/segmented-groom/rear-return-curls/root
 - [Independent full-character practice rebuild · Dec 28 WIP](studies/skills-rebuild-20261228/experiment.ipynb): actual source-grounded new editable GLB, recorded build/review time and physical/matched-view evidence. Rejected for production/art; current role default is unchanged.
 
 - [Historical source-visible rear coat interface · V1/V2](studies/coat-rear-interface/experiment.ipynb): actual V1 rejects 5/7; V2 localized 7/7 preserves rear source rail while adding236T of observed central drape and preserving native owner seam. Existing production and current practical role candidate unchanged; not a complete garment/art pass.
+
+- [Historical actual strict-contact visibility V3/V4c](studies/hair-contact-visibility/experiment.ipynb): measured same eight native views, 96 independent probes, covered/exposed/unknown distinct. V4c improves rest scalp visibility but worsens strict and exposed contact burden. Actual role WIP, no current role/default or art promotion.

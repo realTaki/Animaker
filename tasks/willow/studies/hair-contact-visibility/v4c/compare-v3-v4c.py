@@ -1,0 +1,23 @@
+"""Compare only actual immutable aggregate rest reports and exact board crops."""
+import sys,json,hashlib
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont
+A,B=map(Path,sys.argv[1:]);sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest();x=json.load(open(A/'result.json'));y=json.load(open(B/'result.json'));assert sha(A/'result.json')=='822f7a1f2b9e4b8d9caefdca5f4489efb5ae1e4bb8c782e5a94630d2c3602800';assert sha(B/'result.json')=='437cf8654826db665f8cd611c1d3dd951d25ee0d27e92fce1acf65d61d5affa7'
+a=x['poses'][0];b=y['poses'][0];assert a['pose']==b['pose']=='rest' and x['camera']==y['camera']and x['coverGapM']==y['coverGapM']and x['numericRayToleranceM']==y['numericRayToleranceM']and x['nearScalpPx']==y['nearScalpPx']
+keys=['strictTrianglePairs','exposedAnyView','coveredEverySuppliedView','unknownNoExposedAndNotAllCovered','exposedNearActualScalpAnyView','actualVisibleScalpPixelsSum'];out={k:{'v3':a[k],'v4c':b[k],'delta':b[k]-a[k],'relativeChange':b[k]/a[k]-1}for k in keys};frac={n:{k:z[k]/z['strictTrianglePairs']for k in keys[1:4]}for n,z in [('v3',a),('v4c',b)]}
+viewrows=[]
+for u,v in zip(a['perView'],b['perView'],strict=True):
+ assert u['camera']==v['camera'];viewrows.append({'yaw':u['camera']['yaw_deg'],'v3':{'counts':u['counts'],'scalp':u['actualVisibleScalpPixels'],'nearScalp':u['exposedWitnessesWithin3pxActualScalp']},'v4c':{'counts':v['counts'],'scalp':v['actualVisibleScalpPixels'],'nearScalp':v['exposedWitnessesWithin3pxActualScalp']}})
+xg={(g['a'],g['b']):g for g in a['groups']};yg={(g['a'],g['b']):g for g in b['groups']};allg=[]
+for k in set(xg)|set(yg):
+ old=xg.get(k,{});new=yg.get(k,{});allg.append({'a':k[0],'b':k[1],'v3Strict':old.get('strict_pairs',0),'v4cStrict':new.get('strict_pairs',0),'v3Exposed':old.get('exposedAnyView',0),'v4cExposed':new.get('exposedAnyView',0),'v3ExposedNearScalp':old.get('exposedNearActualScalpAnyView',0),'v4cExposedNearScalp':new.get('exposedNearActualScalpAnyView',0),'ownerNameOnlyNoTriangleCorrespondence':True})
+# Crop existing true analytic overlays, no new render or changed camera. First row of both actual boards is rest.
+imgs=[Image.open(A/'actual-witness-board.jpg').convert('RGB'),Image.open(B/'actual-witness-board.jpg').convert('RGB')];assert sha(A/'actual-witness-board.jpg')==x['actualBoardSHA']and sha(B/'actual-witness-board.jpg')==y['actualBoardSHA']
+W=1168;h=360;rowH=392;header=104;img=Image.new('RGB',(W,header+2*rowH+28),'#f2eee5');d=ImageDraw.Draw(img);font=lambda n:ImageFont.load_default(size=n)
+d.text((8,7),'Willow V3 to V4c | actual rest geometry and witness tradeoff',font=font(24),fill='#253440');d.text((8,40),'Strict contacts 3,178 to 4,071; exposed-any 1,184 to 1,620; visible scalp 1,286 to 374 native pixels across eight views.',font=font(15),fill='#253440');d.text((8,65),'Cyan: exposed exact-ray crossing witness. Yellow: within 3px actual visible scalp. Red: visible native scalp.',font=font(15),fill='#253440');d.text((8,87),'Same fixed native camera; changed geometry/triangulation, no per-face correspondence.',font=font(13),fill='#253440')
+for i,(orig,p) in enumerate(zip(imgs,[a,b])):
+ for j,yaw in enumerate((0,315,270,180)):
+  q=next(q for q in p['perView']if q['camera']['yaw_deg']==yaw);left=8+j*288;top=header+i*rowH;d.text((left+3,top),f"{'V3' if i==0 else 'V4c'} {yaw} deg | exposed {q['counts']['exposed']} | scalp {q['actualVisibleScalpPixels']}",font=font(13),fill='#253440');img.paste(orig.crop((left,116,left+288,116+h)),(left,top+26))
+d.text((8,img.height-23),'Coverage improved; strict intersection count and exposed witness count increased. Both role art and physical refinement remain WIP.',font=font(14),fill='#253440');img.save(B/'actual-rest-comparison.jpg',quality=94,subsampling=0)
+r={'scope':'Same exact existing eight fixed rest cameras and identical visibility helper/thresholds; V3 and V4c independent native triangle IDs and different mesh counts/triangulation. Names only associate owner group aggregates, no per-face correspondence, no fitting, source-depth or artistic verdict. Actual visible scalp proxy improves, strict and exposed crossing counts increase. Covered remains covered only in supplied views and unknown stays unknown.','v3ResultSHA':sha(A/'result.json'),'v4cResultSHA':sha(B/'result.json'),'v3ModelSHA':x['modelSHA'],'v4cModelSHA':y['modelSHA'],'v3BoardSHA':x['actualBoardSHA'],'v4cBoardSHA':y['actualBoardSHA'],'sameEightCameraAndThresholdsExact':True,'metrics':out,'classificationFractionOfStrictPairs':frac,'views':viewrows,'groups':sorted(allg,key=lambda g:(-g['v4cExposed'],g['a'],g['b'])),'actualComparisonBoardSHA':sha(B/'actual-rest-comparison.jpg')}
+(B/'comparison.json').write_text(json.dumps(r,indent=2,sort_keys=True)+'\n');print(json.dumps(out,indent=2));print(frac)

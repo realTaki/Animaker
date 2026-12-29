@@ -1,0 +1,688 @@
+{
+  "aggregate": {
+    "added": {
+      "abstainedViews": [],
+      "mae255": {
+        "A": 0.36298469893774926,
+        "B": 0.3549271882844615,
+        "C": 0.2972455351951792
+      },
+      "scoredPixels": 48733,
+      "views": 2
+    },
+    "all": {
+      "abstainedViews": [
+        "original-2",
+        "original-3"
+      ],
+      "mae255": {
+        "A": 0.3538897837249962,
+        "B": 0.34021393466319744,
+        "C": 0.2887099216674238
+      },
+      "scoredPixels": 121065,
+      "views": 6
+    },
+    "original": {
+      "abstainedViews": [
+        "original-2",
+        "original-3"
+      ],
+      "mae255": {
+        "A": 0.3477621707312577,
+        "B": 0.33030101937362905,
+        "C": 0.28295913288724217
+      },
+      "scoredPixels": 72332,
+      "views": 4
+    }
+  },
+  "candidateFreezeSHA": "efa31d3239f6918ee9a6b1c6b83fb694b4d2aa0c7e767add68363f6fec1da107",
+  "elapsedSeconds": 16.077310192980804,
+  "gates": {
+    "C_direct_geA_and50percent": true,
+    "C_vs_A_aggregate_ge10pct": true,
+    "C_vs_A_no_qualified_view_regress": true,
+    "C_vs_B_aggregate_ge10pct": true,
+    "C_vs_B_no_qualified_view_regress": true,
+    "actualAggregateHeldAndAddedCoverage": true,
+    "actualNativeIdentityAllOtherAtlasBytesAndAllOriginalAttributes": true
+  },
+  "heldBoardSHA": "3ee5400234c630636433361eeee27e6897bc7dc8e59693917280015f43813730",
+  "heldExtensionSHA": "c5c24283cdf68c3932220decd0eb510e8f15438beda4a5ce8af5ac90c9072dad",
+  "heldRows": [
+    {
+      "arms": {
+        "A": {
+          "directHeldFraction": 0.9903373990178995,
+          "lumaGradientAbsError255": {
+            "count": 750,
+            "mean": 3.4225288000000003,
+            "p95": 9.043709999999999
+          },
+          "nearestUVTexelDirect": {
+            "count": 25008,
+            "mean": 0.28130998080614206,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 244,
+            "mean": 2.116120218579235,
+            "p95": 11.899999999999997
+          },
+          "pixelMAE255": {
+            "count": 25252,
+            "mean": 0.2990390200116162,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 750,
+          "trueContrastStillGe12Fraction": 0.62
+        },
+        "B": {
+          "directHeldFraction": 0.9977427530492634,
+          "lumaGradientAbsError255": {
+            "count": 750,
+            "mean": 2.8614311999999997,
+            "p95": 7.969309999999989
+          },
+          "nearestUVTexelDirect": {
+            "count": 25195,
+            "mean": 0.30553681285969436,
+            "p95": 1.6666666666666667
+          },
+          "nearestUVTexelFilled": {
+            "count": 57,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "pixelMAE255": {
+            "count": 25252,
+            "mean": 0.30484714082052905,
+            "p95": 1.6666666666666667
+          },
+          "sameChartTrueContrastNeighborCount": 750,
+          "trueContrastStillGe12Fraction": 0.6773333333333333
+        },
+        "C": {
+          "directHeldFraction": 0.9920006336131791,
+          "lumaGradientAbsError255": {
+            "count": 750,
+            "mean": 3.2388213333333327,
+            "p95": 9.004
+          },
+          "nearestUVTexelDirect": {
+            "count": 25050,
+            "mean": 0.26389886892880904,
+            "p95": 1.6666666666666667
+          },
+          "nearestUVTexelFilled": {
+            "count": 202,
+            "mean": 1.8531353135313533,
+            "p95": 11.96666666666666
+          },
+          "pixelMAE255": {
+            "count": 25252,
+            "mean": 0.2766117535244733,
+            "p95": 1.6666666666666667
+          },
+          "sameChartTrueContrastNeighborCount": 750,
+          "trueContrastStillGe12Fraction": 0.6466666666666666
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 11969,
+        "42": 4157,
+        "44": 11475
+      },
+      "pitch": 9,
+      "privateHeldPacketSHA": "df10489e61f0a17ece95e91b68cff6133c40f1c88bcab20665b8c3c2d32560c3",
+      "rawSelectedPixels": 27601,
+      "roster": "original",
+      "scoredSelectedPixels": 25252,
+      "status": "qualified",
+      "view": "original-0",
+      "yaw": 27
+    },
+    {
+      "arms": {
+        "A": {
+          "directHeldFraction": 0.9950647748303516,
+          "lumaGradientAbsError255": {
+            "count": 82,
+            "mean": 4.594285365853659,
+            "p95": 8.932190000000004
+          },
+          "nearestUVTexelDirect": {
+            "count": 1613,
+            "mean": 0.5255218020252118,
+            "p95": 2.3333333333333335
+          },
+          "nearestUVTexelFilled": {
+            "count": 8,
+            "mean": 6.791666666666667,
+            "p95": 10.95
+          },
+          "pixelMAE255": {
+            "count": 1621,
+            "mean": 0.5564466378778532,
+            "p95": 2.6666666666666665
+          },
+          "sameChartTrueContrastNeighborCount": 82,
+          "trueContrastStillGe12Fraction": 0.34146341463414637
+        },
+        "B": {
+          "directHeldFraction": 1.0,
+          "lumaGradientAbsError255": {
+            "count": 82,
+            "mean": 3.9502780487804876,
+            "p95": 7.791400000000003
+          },
+          "nearestUVTexelDirect": {
+            "count": 1621,
+            "mean": 0.5087394612379189,
+            "p95": 2.3333333333333335
+          },
+          "nearestUVTexelFilled": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          },
+          "pixelMAE255": {
+            "count": 1621,
+            "mean": 0.5087394612379189,
+            "p95": 2.3333333333333335
+          },
+          "sameChartTrueContrastNeighborCount": 82,
+          "trueContrastStillGe12Fraction": 0.4146341463414634
+        },
+        "C": {
+          "directHeldFraction": 1.0,
+          "lumaGradientAbsError255": {
+            "count": 82,
+            "mean": 3.6015609756097566,
+            "p95": 7.708570000000008
+          },
+          "nearestUVTexelDirect": {
+            "count": 1621,
+            "mean": 0.47912811022002877,
+            "p95": 2.3333333333333335
+          },
+          "nearestUVTexelFilled": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          },
+          "pixelMAE255": {
+            "count": 1621,
+            "mean": 0.47912811022002877,
+            "p95": 2.3333333333333335
+          },
+          "sameChartTrueContrastNeighborCount": 82,
+          "trueContrastStillGe12Fraction": 0.5
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 0,
+        "42": 71,
+        "44": 2102
+      },
+      "pitch": -8,
+      "privateHeldPacketSHA": "a7207ddac4f5c1ce0b6cd141affb09932ebbd48ab05fc7b7cfca732925b2cb9b",
+      "rawSelectedPixels": 2173,
+      "roster": "original",
+      "scoredSelectedPixels": 1621,
+      "status": "qualified",
+      "view": "original-1",
+      "yaw": 87
+    },
+    {
+      "arms": {
+        "A": {
+          "pixelMAE255": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "B": {
+          "pixelMAE255": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "C": {
+          "pixelMAE255": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 1,
+        "42": 0,
+        "44": 0
+      },
+      "pitch": 11,
+      "privateHeldPacketSHA": "0434598a6e9d233e4e2648c18e7341ff1d6b660c66120b57e66628c406c207c1",
+      "rawSelectedPixels": 1,
+      "roster": "original",
+      "scoredSelectedPixels": 0,
+      "status": "abstain-insufficient-visible-source-support",
+      "view": "original-2",
+      "yaw": 147
+    },
+    {
+      "arms": {
+        "A": {
+          "pixelMAE255": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "B": {
+          "pixelMAE255": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        },
+        "C": {
+          "pixelMAE255": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          }
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 42,
+        "42": 0,
+        "44": 0
+      },
+      "pitch": -9,
+      "privateHeldPacketSHA": "e413590637063fb71b109e4b67588bec59dbaa5141e520f38aa81288da60f52f",
+      "rawSelectedPixels": 42,
+      "roster": "original",
+      "scoredSelectedPixels": 0,
+      "status": "abstain-insufficient-visible-source-support",
+      "view": "original-3",
+      "yaw": 207
+    },
+    {
+      "arms": {
+        "A": {
+          "directHeldFraction": 0.9875838667386443,
+          "lumaGradientAbsError255": {
+            "count": 303,
+            "mean": 3.6325102310231023,
+            "p95": 10.57157999999999
+          },
+          "nearestUVTexelDirect": {
+            "count": 12806,
+            "mean": 0.250767869227966,
+            "p95": 1.6666666666666667
+          },
+          "nearestUVTexelFilled": {
+            "count": 161,
+            "mean": 1.215320910973085,
+            "p95": 8.666666666666666
+          },
+          "pixelMAE255": {
+            "count": 12967,
+            "mean": 0.2627438883319195,
+            "p95": 1.6666666666666667
+          },
+          "sameChartTrueContrastNeighborCount": 303,
+          "trueContrastStillGe12Fraction": 0.570957095709571
+        },
+        "B": {
+          "directHeldFraction": 0.9977635536361533,
+          "lumaGradientAbsError255": {
+            "count": 303,
+            "mean": 2.4456118811881193,
+            "p95": 6.719200000000004
+          },
+          "nearestUVTexelDirect": {
+            "count": 12938,
+            "mean": 0.17645694852372856,
+            "p95": 1.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 29,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "pixelMAE255": {
+            "count": 12967,
+            "mean": 0.17606231202282718,
+            "p95": 1.0
+          },
+          "sameChartTrueContrastNeighborCount": 303,
+          "trueContrastStillGe12Fraction": 0.7227722772277227
+        },
+        "C": {
+          "directHeldFraction": 0.9963754145137658,
+          "lumaGradientAbsError255": {
+            "count": 303,
+            "mean": 2.5281280528052807,
+            "p95": 6.841560000000005
+          },
+          "nearestUVTexelDirect": {
+            "count": 12920,
+            "mean": 0.17371001031991742,
+            "p95": 1.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 47,
+            "mean": 0.3829787234042553,
+            "p95": 0.3333333333333333
+          },
+          "pixelMAE255": {
+            "count": 12967,
+            "mean": 0.17446852266008583,
+            "p95": 1.0
+          },
+          "sameChartTrueContrastNeighborCount": 303,
+          "trueContrastStillGe12Fraction": 0.7029702970297029
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 12585,
+        "42": 1179,
+        "44": 1427
+      },
+      "pitch": 8,
+      "privateHeldPacketSHA": "61070bc3584998dbe4aaf318ec7c9d08b99ed2a160de5593eee9393f73b1ceae",
+      "rawSelectedPixels": 15191,
+      "roster": "original",
+      "scoredSelectedPixels": 12967,
+      "status": "qualified",
+      "view": "original-4",
+      "yaw": 267
+    },
+    {
+      "arms": {
+        "A": {
+          "directHeldFraction": 0.9868890803890188,
+          "lumaGradientAbsError255": {
+            "count": 854,
+            "mean": 4.688453161592506,
+            "p95": 13.028489999999984
+          },
+          "nearestUVTexelDirect": {
+            "count": 32066,
+            "mean": 0.36493482192976984,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 426,
+            "mean": 3.7370892018779345,
+            "p95": 19.0
+          },
+          "pixelMAE255": {
+            "count": 32492,
+            "mean": 0.40914686692108826,
+            "p95": 2.3333333333333335
+          },
+          "sameChartTrueContrastNeighborCount": 854,
+          "trueContrastStillGe12Fraction": 0.48009367681498827
+        },
+        "B": {
+          "directHeldFraction": 1.0,
+          "lumaGradientAbsError255": {
+            "count": 854,
+            "mean": 3.3519829039812645,
+            "p95": 8.744469999999994
+          },
+          "nearestUVTexelDirect": {
+            "count": 32492,
+            "mean": 0.4027350322130576,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 0,
+            "mean": null,
+            "p95": null
+          },
+          "pixelMAE255": {
+            "count": 32492,
+            "mean": 0.4027350322130576,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 854,
+          "trueContrastStillGe12Fraction": 0.6007025761124122
+        },
+        "C": {
+          "directHeldFraction": 0.9945525052320571,
+          "lumaGradientAbsError255": {
+            "count": 854,
+            "mean": 3.7980988290398128,
+            "p95": 9.81666999999999
+          },
+          "nearestUVTexelDirect": {
+            "count": 32315,
+            "mean": 0.3124555160142349,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 177,
+            "mean": 1.9548022598870056,
+            "p95": 10.666666666666666
+          },
+          "pixelMAE255": {
+            "count": 32492,
+            "mean": 0.3214021913086298,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 854,
+          "trueContrastStillGe12Fraction": 0.5585480093676815
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 20484,
+        "42": 4659,
+        "44": 9462
+      },
+      "pitch": -11,
+      "privateHeldPacketSHA": "6c5a7457bb24e21a546b0d59026fb229c3ed60f6cb99162c8efd838bd94f7a15",
+      "rawSelectedPixels": 34605,
+      "roster": "original",
+      "scoredSelectedPixels": 32492,
+      "status": "qualified",
+      "view": "original-5",
+      "yaw": 327
+    },
+    {
+      "arms": {
+        "A": {
+          "directHeldFraction": 0.9939050667980053,
+          "lumaGradientAbsError255": {
+            "count": 567,
+            "mean": 3.0079559082892415,
+            "p95": 8.399139999999974
+          },
+          "nearestUVTexelDirect": {
+            "count": 16144,
+            "mean": 0.2985835811034027,
+            "p95": 1.6666666666666667
+          },
+          "nearestUVTexelFilled": {
+            "count": 99,
+            "mean": 3.4545454545454546,
+            "p95": 12.033333333333331
+          },
+          "pixelMAE255": {
+            "count": 16243,
+            "mean": 0.31781895791007414,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 567,
+          "trueContrastStillGe12Fraction": 0.6525573192239859
+        },
+        "B": {
+          "directHeldFraction": 0.9987687003632334,
+          "lumaGradientAbsError255": {
+            "count": 567,
+            "mean": 2.5688906525573185,
+            "p95": 6.927799999999996
+          },
+          "nearestUVTexelDirect": {
+            "count": 16223,
+            "mean": 0.32951159875896363,
+            "p95": 1.6666666666666667
+          },
+          "nearestUVTexelFilled": {
+            "count": 20,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "pixelMAE255": {
+            "count": 16243,
+            "mean": 0.3291058712471013,
+            "p95": 1.6666666666666667
+          },
+          "sameChartTrueContrastNeighborCount": 567,
+          "trueContrastStillGe12Fraction": 0.689594356261023
+        },
+        "C": {
+          "directHeldFraction": 0.9955057563258018,
+          "lumaGradientAbsError255": {
+            "count": 567,
+            "mean": 2.9429449735449733,
+            "p95": 8.09827999999998
+          },
+          "nearestUVTexelDirect": {
+            "count": 16170,
+            "mean": 0.29004329004329005,
+            "p95": 1.6666666666666667
+          },
+          "nearestUVTexelFilled": {
+            "count": 73,
+            "mean": 2.8767123287671232,
+            "p95": 13.066666666666658
+          },
+          "pixelMAE255": {
+            "count": 16243,
+            "mean": 0.30166841100781877,
+            "p95": 1.6666666666666667
+          },
+          "sameChartTrueContrastNeighborCount": 567,
+          "trueContrastStillGe12Fraction": 0.6525573192239859
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 5878,
+        "42": 3019,
+        "44": 9682
+      },
+      "pitch": 6,
+      "privateHeldPacketSHA": "18f5ec649d6652864ab9a374895d025a95b234a4ba02086afe0fffa87ff22c0a",
+      "rawSelectedPixels": 18579,
+      "roster": "added",
+      "scoredSelectedPixels": 16243,
+      "status": "qualified",
+      "view": "added-0",
+      "yaw": 42
+    },
+    {
+      "arms": {
+        "A": {
+          "directHeldFraction": 0.9862419205909511,
+          "lumaGradientAbsError255": {
+            "count": 760,
+            "mean": 4.671617368421052,
+            "p95": 13.65461
+          },
+          "nearestUVTexelDirect": {
+            "count": 32043,
+            "mean": 0.3436527998834899,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 447,
+            "mean": 3.3900074571215506,
+            "p95": 18.133333333333326
+          },
+          "pixelMAE255": {
+            "count": 32490,
+            "mean": 0.3855647891658972,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 760,
+          "trueContrastStillGe12Fraction": 0.49605263157894736
+        },
+        "B": {
+          "directHeldFraction": 0.9996922129886119,
+          "lumaGradientAbsError255": {
+            "count": 760,
+            "mean": 3.3938931578947367,
+            "p95": 8.650409999999988
+          },
+          "nearestUVTexelDirect": {
+            "count": 32480,
+            "mean": 0.36794950738916254,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 10,
+            "mean": 0.0,
+            "p95": 0.0
+          },
+          "pixelMAE255": {
+            "count": 32490,
+            "mean": 0.3678362573099415,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 760,
+          "trueContrastStillGe12Fraction": 0.618421052631579
+        },
+        "C": {
+          "directHeldFraction": 0.9945521698984303,
+          "lumaGradientAbsError255": {
+            "count": 760,
+            "mean": 3.7372999999999994,
+            "p95": 9.722810000000004
+          },
+          "nearestUVTexelDirect": {
+            "count": 32313,
+            "mean": 0.2880471224171902,
+            "p95": 2.0
+          },
+          "nearestUVTexelFilled": {
+            "count": 177,
+            "mean": 1.5706214689265536,
+            "p95": 9.46666666666666
+          },
+          "pixelMAE255": {
+            "count": 32490,
+            "mean": 0.29503436954960505,
+            "p95": 2.0
+          },
+          "sameChartTrueContrastNeighborCount": 760,
+          "trueContrastStillGe12Fraction": 0.5631578947368421
+        }
+      },
+      "perChartVisiblePixels": {
+        "38": 21433,
+        "42": 4584,
+        "44": 8688
+      },
+      "pitch": -6,
+      "privateHeldPacketSHA": "860d164cc38cf4f9486e67d566bcf5ca7ac1b1502be4052ba8fab7ce70947eb2",
+      "rawSelectedPixels": 34705,
+      "roster": "added",
+      "scoredSelectedPixels": 32490,
+      "status": "qualified",
+      "view": "added-1",
+      "yaw": 318
+    }
+  ],
+  "numericCount": 7,
+  "primaryAllNumeric": true,
+  "scope": "Native user-role same physical geometry and original texture atlas, six original independent held cameras plus two prefit source-support amendments. Input source-known oracle, no actual unknown image inference/geometric grooves.",
+  "sourceSHA": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+  "trainingPigmentOverlapSHA": "b60bd6383eea8a3b88d820a64f3441f5b0e7902307e4475fa38f0661f0dc2e75"
+}

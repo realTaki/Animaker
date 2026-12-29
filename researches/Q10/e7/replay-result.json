@@ -1,0 +1,48 @@
+{
+  "actualSeconds": {
+    "export-result.json": 3.071455395896919,
+    "fit-result.json": 0.3441215710481629
+  },
+  "artifacts": {
+    "A-actual.glb": {
+      "byteEqual": true,
+      "sha256": "48f9722adc20b1e4137de430d171d7d5092d9ecc8514966c78042adce2a172ca"
+    },
+    "B-actual.glb": {
+      "byteEqual": true,
+      "sha256": "1c3394c74c74c261a332dff822c10d1d558331f647397a6f99e8a8c6184aaa26"
+    },
+    "C-actual.glb": {
+      "byteEqual": true,
+      "sha256": "ac5a8b14d40c67fece591a3ba50147937d3dadbeb89c844157759da87c12ec57"
+    },
+    "estimates-private.npz": {
+      "byteEqual": true,
+      "sha256": "3f9eeeee7d5a2f5df640f57e6492abf95a2512e161393b35c545487e4188f2ce"
+    },
+    "export-result.json": {
+      "equal": true,
+      "exactExcept": [
+        "elapsedSeconds",
+        "fitSHA"
+      ],
+      "historicalSHA": "db8fbe6dc29656566c709d84435cc661e9d92855a8c24e9cd24d70e9a397ba09",
+      "replaySHA": "1c39707eba0fef48ef1598aa5ffbb5bfa3c92aa74e734802cb5caa70ec45a17b"
+    },
+    "fit-result.json": {
+      "equal": true,
+      "exactExcept": [
+        "elapsedSeconds"
+      ],
+      "historicalSHA": "72955ef8904dc3e4bde55b040afdfeb6e8e3dba9ff35392d1b869a4a47c02d0e",
+      "replaySHA": "da0fe7beeaf533feb3e4feb2c4a2d8f55f304719c707bb5b8fb53d3b46265ce1"
+    }
+  },
+  "dependencies": {
+    "base/qa/posed_glb.py": "1c3e2f2ac78c3c2430c27da704a6898df54e47598de89bd44da73562606eff60",
+    "base/qa/render_views.py": "afc66718c770f76dfb06b83b921668bdea77947e6edb730b36ecfe02ded6b386",
+    "researches/Q9/e7/common.py": "44e2ae9d4be0a1389b6afbc5137b1028f351228aebdd194bf894833dba716d54"
+  },
+  "repoHEAD": "09860945e0aeff62bc9b5384dfb91a278fa96e90",
+  "scope": "Fresh isolated replay of exact frozen fitting observations/selection plus material-only native export, all actual estimates and three GLBs byte exact; no held re-evaluation. Temporary replay files removed."
+}

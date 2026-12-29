@@ -5146,6 +5146,38 @@
             },
             "evidence": "researches/Q10/e6/experiment.ipynb"
           }
+        },
+        {
+          "id": "e7",
+          "title": {
+            "en": "Owner/depth-qualified strand pigment",
+            "zh": "表面归属与深度限定的发片着色"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Scoped 7/7: unsafe facing-only8,377→0; tiny held RGB255 gain, fixed native geometry.",
+            "zh": "局部7/7：仅朝向的不安全样本8377→0；留出色差绝对改善很小，原生几何固定。"
+          },
+          "link": "researches/Q10/e7/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does owner/depth qualification improve multiview intrinsic pigment on an already known editable surface?",
+              "zh": "在已知可编辑表面，归属/深度观测资格能否改善多视图固有色转移？"
+            },
+            "comparison": {
+              "en": "Actual source-known Pilot Hair/0, same three overlapping UV1 charts and46,185 texels, fixed P/I/N/UV/J/W. A front-only qualified, B six facing-only views, C same six owner/depth-qualified; eight held views, six score.",
+              "zh": "真实已知源Pilot Hair/0，同三重叠UV1图块及46,185纹素，固定P/I/N/UV/J/W。A单正面带资格，B六视角仅朝向，C同六视角归属/深度限定；8留出中6可评分。"
+            },
+            "criteria": {
+              "en": "C held aggregate gain≥10% vs A and B, qualified per-view nonregression within max(10%,2 RGB levels), direct≥A and50%, scored support≥3,000 &≥50px/view, actual native identity/atlas outside exact.",
+              "zh": "C留出均色差较A/B均降≥10%，合格各视角不退超max(10%,2颜色级)，直接覆盖≥A且≥50%，评分总≥3000及各≥50像素，原生及图块外完全一致。"
+            },
+            "conclusion": {
+              "en": "7/7, 121,065px; MAE RGB255 .354/.340/.289 (absolute C gains .065/.051), B8,377 invalid direct samples vs C0. Native four loader parity; near-identical stock appearance, known owner/depth and intrinsic color only, not general RGB, groove, geometry or art.",
+              "zh": "7/7，121,065像素；RGB255误差 .354/.340/.289（C绝对改善.065/.051），B8377不合格直接样本、C0。原生4种加载一致，常规外观几乎相同；仅已知归属/深度及固有色，非普适RGB、凹槽、几何或美术。"
+            },
+            "evidence": "researches/Q10/e7/experiment.ipynb"
+          }
         }
       ]
     }
@@ -6469,6 +6501,42 @@
       "caption": {
         "en": "Target and actual adjacent original cloth selected from complete native garment; only that local patch is fitted.",
         "zh": "从完整原生服装选出的目标及真实相邻衣片；仅拟合该局部。"
+      }
+    },
+    {
+      "id": "q10-native-view-pigment-held",
+      "qid": "Q10/e7",
+      "title": {
+        "en": "Actual held native pigment comparison",
+        "zh": "真实原生留出着色对照"
+      },
+      "caption": {
+        "en": "Known source intrinsic pigments; selected same chart region only, matched actual held owner/visibility.",
+        "zh": "已知源固有色；仅选定同图块区域，真实留出归属/可见性匹配。"
+      }
+    },
+    {
+      "id": "q10-native-view-pigment-overlap",
+      "qid": "Q10/e7",
+      "title": {
+        "en": "Observed pigment and true depth-edge distinctions",
+        "zh": "观测着色与真实深度边区分"
+      },
+      "caption": {
+        "en": "Actual source neighbor color contrast classes are not automatic groove labels or a geometry reconstruction.",
+        "zh": "真实源相邻像素颜色差类别并非自动凹槽标签或几何重建。"
+      }
+    },
+    {
+      "id": "q10-native-view-pigment-stock",
+      "qid": "Q10/e7",
+      "title": {
+        "en": "Actual fixed native ordinary-loader appearance",
+        "zh": "真实固定原生普通加载外观"
+      },
+      "caption": {
+        "en": "Same native geometry and ordinary stock material view; arms look almost identical despite scoped numeric benefit.",
+        "zh": "同原生几何及常规材质显示；局部数值改善但各组外观几乎相同。"
       }
     }
   ],

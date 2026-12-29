@@ -1,0 +1,14 @@
+# Willow — actual strict-contact visibility diagnostic (V3 and V4c)
+
+[Open the single executed reader notebook](experiment.ipynb).
+
+Three separately stored categories describe strict physical witnesses under explicit known posed triangles and supplied opaque orthographic views: exposed in at least one supplied view, whole-segment covered in all supplied views at the chosen physical margin, and unknown. V3 rest + Idle1s/3s preserve all 3,178 exact original strict face IDs and 56 named owner groups; respectively 1,184/1,017/1,162 exposed, 1,958/2,134/1,974 completely covered in those eight views, 36/27/42 unknown. Exact 96 independent world-ray/continuous-interval probes pass. V3 has 1,547 exposed in at least one tested pose/view, 23 near actually visible scalp. This does not alter the physical strict ledger.
+
+V4c is a separate actual later candidate (changed geometry and triangle counts, 34 rather than 33 locks); same eight cameras at rest only. Scalar V3→V4c: strict hair pairs3,178→4,071, exposed1,184→1,620, covered1,958→2,320, unknown36→131, scalp-near exposed15→46, actual visible scalp1,286→374 pixels. Scalp coverage substantially improves but physical and exposed contacts worsen; no face-level correspondence, source-intended order or whole-art acceptance. Keep distinct geometry and visibility scopes and evaluate the actual native role independently.
+
+- [Original V3 diagnostic](v3/README.md), [actual board](v3/actual-witness-board.jpg), [independent probe receipt](v3/independent-probe-receipt.json).
+- [Original V4c rest extension](v4c/README.md), [actual same-view comparison](v4c/actual-rest-comparison.jpg), [result](v4c/comparison.json).
+
+**Original V4c individual board footer caveat:** the footer reused the V3 3,178 count. The frozen actual V4c result and the correct same-view comparison board report 4,071. Original image bytes stay exact; use the measured receipt for counts.
+
+The original author source-only handoffs and immutable aggregate measurements are preserved. The exact reusable helper is installed once at [base/qa/crossing_witness_visibility.py](../../../../base/qa/crossing_witness_visibility.py) ([API and limitations](../../../../base/qa/crossing_witness_visibility.md)), rather than copied into both variants. Set `PYTHONPATH="$REPO/base/qa${PYTHONPATH:+:$PYTHONPATH}"` (where REPO is the verified checkout) before invoking original replay scripts; supply exact existing private original native GLB and role inputs using the original variant README commands. No raw witness segment coordinates, initial/target model arrays, source geometry/texture/assets or duplicate raw frames included. Exact source hashes, case-specific cameras, actual role images and the original reader execution provenance are retained. This reader does not rerun native geometry or visibility measurement. Role and current independent actual practice work remain unchanged; no new Q/e or production promotion.
