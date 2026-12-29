@@ -1,0 +1,58 @@
+PC REST [('F32', 0.0, 38, 0), ('U8', 0.0, 38, 0), ('U16', 0.0, 38, 0)]
+PC ELBOW [('F32', 0.0, 38, 0), ('U8', 0.1315, 38, 0), ('U16', 0.00037, 38, 0)]
+PC KNEE [('F32', 0.0, 38, 0), ('U8', 0.23263, 38, 0), ('U16', 0.00085, 38, 0)]
+PC FINGERS [('F32', 0.0, 56, 0), ('U8', 0.04248, 54, 0), ('U16', 0.00016, 56, 0)]
+PC COMBINED [('F32', 0.0, 44, 0), ('U8', 0.26963, 44, 0), ('U16', 0.00098, 44, 0)]
+PC HEEL [('F32', 0.0, 38, 0), ('U8', 0.0, 38, 0), ('U16', 0.0, 38, 0)]
+PC COMBINED_HEEL [('F32', 0.0, 38, 0), ('U8', 0.20744, 38, 0), ('U16', 0.00075, 38, 0)]
+Mobile REST [('F32', 0.0, 10, 0), ('U8', 0.0, 10, 0), ('U16', 0.0, 10, 0)]
+Mobile ELBOW [('F32', 0.0, 10, 0), ('U8', 0.1915, 10, 0), ('U16', 0.00047, 10, 0)]
+Mobile KNEE [('F32', 0.0, 10, 0), ('U8', 0.08694, 10, 0), ('U16', 0.00032, 10, 0)]
+Mobile FINGERS [('F32', 0.0, 25, 0), ('U8', 0.03723, 25, 0), ('U16', 0.00012, 25, 0)]
+Mobile COMBINED [('F32', 0.0, 20, 0), ('U8', 0.24892, 20, 0), ('U16', 0.0006, 20, 0)]
+Mobile HEEL [('F32', 0.0, 10, 0), ('U8', 0.0, 10, 0), ('U16', 0.0, 10, 0)]
+Mobile COMBINED_HEEL [('F32', 0.0, 15, 0), ('U8', 0.1915, 15, 0), ('U16', 0.00047, 15, 0)]
+GATES {
+  "U8": {
+    "gates": {
+      "G1 source-layout/metadata/decoded arrays and non-W native sparse/raw payloads exact; exact integer sums and original support": true,
+      "G2 native stock loader retains typed normalized integer bytes and support; F32 normalization parity; non-W arrays and all raw world direct parity <=.05mm": true,
+      "G3 full raw and physical P each state RMS<=.2mm p95<=.4mm max<=1mm": true,
+      "G4 morphed skinned corner normal direct angle each state P95<=1deg max<=5deg": true,
+      "G5 no novel proper strict original physical face pair IDs and no novel degenerate IDs in every state; raw duplicate posed gap<=1e-8m": true,
+      "G6 actual common camera mask IoU>=.995 and common original color RGB MAE<=1/255 per state": true,
+      "G7 exact selected logical weight storage reduction (75% U8 or 50% U16) and smaller full native GLB both roles": true
+    },
+    "passed": 7,
+    "total": 7,
+    "strictPass": true,
+    "macroMaxRawWorldMm": 0.2696326033350468,
+    "macroMaxPhysicalWorldMm": 0.2696326033350468,
+    "maxRawWorldP95Mm": 0.001791112284375279,
+    "newStrictPairOccurrences": 0,
+    "newDegenerateOccurrences": 0,
+    "minActualMaskIoU": 0.9999196109168375,
+    "maxActualCommonColorRGBMAE255": 0.0032822757111597373
+  },
+  "U16": {
+    "gates": {
+      "G1 source-layout/metadata/decoded arrays and non-W native sparse/raw payloads exact; exact integer sums and original support": true,
+      "G2 native stock loader retains typed normalized integer bytes and support; F32 normalization parity; non-W arrays and all raw world direct parity <=.05mm": true,
+      "G3 full raw and physical P each state RMS<=.2mm p95<=.4mm max<=1mm": true,
+      "G4 morphed skinned corner normal direct angle each state P95<=1deg max<=5deg": true,
+      "G5 no novel proper strict original physical face pair IDs and no novel degenerate IDs in every state; raw duplicate posed gap<=1e-8m": true,
+      "G6 actual common camera mask IoU>=.995 and common original color RGB MAE<=1/255 per state": true,
+      "G7 exact selected logical weight storage reduction (75% U8 or 50% U16) and smaller full native GLB both roles": true
+    },
+    "passed": 7,
+    "total": 7,
+    "strictPass": true,
+    "macroMaxRawWorldMm": 0.0009806478350136705,
+    "macroMaxPhysicalWorldMm": 0.0009806478350136705,
+    "maxRawWorldP95Mm": 6.650502749715589e-06,
+    "newStrictPairOccurrences": 0,
+    "newDegenerateOccurrences": 0,
+    "minActualMaskIoU": 1.0,
+    "maxActualCommonColorRGBMAE255": 8.02858175103368e-05
+  }
+}

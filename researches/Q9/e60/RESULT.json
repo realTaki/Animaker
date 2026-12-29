@@ -1,0 +1,632 @@
+{
+  "question": "Does actual pose-aware neutral parent-frame reflection improve known-source bilateral arm additive steering against static actual rest-frame reflection?",
+  "source_SHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+  "controlled_T_SHA256": "8eede1b24c77c6419a82a21e74933a5bae5a2a3b154ac5bb4d03be64bbb279d6",
+  "protocol_prefreeze_SHA256": "fd8483f50fdc989865e8cc6a89f39b6ceb89d583badca40531a83ac53744e7e4",
+  "candidate_preheld_SHA256": "4c85bd082354d0e5addb00d9f849c245dffec12ab80482860f33fd85cb824bfb",
+  "target_preheld_SHA256": "b4fdd35351d8349ba366e7884caa3693a1d1e29b11cd6ccd5f47a648c6c73818",
+  "held_CPU_SHA256": "25f1bd133e935d9eff5f36ada72d2124d89b75ad78f1bec3ece9e299ae395fce",
+  "source_qualification": {
+    "scope": "actual original native Pilot steering source metadata, neutral/Left input frames only and Right qualifying amplitude metadata, no candidate, no target errors or held samples. Exact same original source 53 channels and 121 key times over 4s.",
+    "source_SHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+    "source_native_clip_roster": [
+      {
+        "name": "Helm_Loop",
+        "channels": 53
+      },
+      {
+        "name": "Helm_Left",
+        "channels": 53
+      },
+      {
+        "name": "Helm_Right",
+        "channels": 53
+      }
+    ],
+    "actual_source_time_key_count": 121,
+    "duration_s": 4.0,
+    "channel_pair_metadata": [
+      {
+        "target_node": "clavicle_l",
+        "source_pair": "clavicle_r",
+        "left_author_amplitude_max_deg": 3.1256158829557243,
+        "right_author_amplitude_max_deg_metadata_only": 2.9035419374514886,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          0.0,
+          1.7655625192200624e-31,
+          1.0593375115320372e-30
+        ]
+      },
+      {
+        "target_node": "clavicle_r",
+        "source_pair": "clavicle_l",
+        "left_author_amplitude_max_deg": 2.90363734990128,
+        "right_author_amplitude_max_deg_metadata_only": 3.125569402194379,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          0.0,
+          1.7655625192200624e-31,
+          1.0593375115320372e-30
+        ]
+      },
+      {
+        "target_node": "upperarm_l",
+        "source_pair": "upperarm_r",
+        "left_author_amplitude_max_deg": 18.290294101304642,
+        "right_author_amplitude_max_deg_metadata_only": 12.512903862734367,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          3.158334249201469e-30,
+          1.198503580751337e-29,
+          0.3465500946487521
+        ]
+      },
+      {
+        "target_node": "upperarm_r",
+        "source_pair": "upperarm_l",
+        "left_author_amplitude_max_deg": 12.510640652480951,
+        "right_author_amplitude_max_deg_metadata_only": 18.266044234228,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          3.158334249201469e-30,
+          1.198503580751337e-29,
+          0.3465500946487521
+        ]
+      },
+      {
+        "target_node": "lowerarm_l",
+        "source_pair": "lowerarm_r",
+        "left_author_amplitude_max_deg": 29.072031279954828,
+        "right_author_amplitude_max_deg_metadata_only": 15.163411870204275,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          1.997505967918895e-30,
+          9.567084626981621e-30,
+          1.5303959377196479
+        ]
+      },
+      {
+        "target_node": "lowerarm_r",
+        "source_pair": "lowerarm_l",
+        "left_author_amplitude_max_deg": 15.151229869835078,
+        "right_author_amplitude_max_deg_metadata_only": 29.01242909865699,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          1.997505967918895e-30,
+          9.567084626981621e-30,
+          1.5303959377196477
+        ]
+      },
+      {
+        "target_node": "hand_l",
+        "source_pair": "hand_r",
+        "left_author_amplitude_max_deg": 9.84674178343634,
+        "right_author_amplitude_max_deg_metadata_only": 3.3823392509820582,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          4.598095656943817e-30,
+          1.5110410449498264e-29,
+          2.736004431575184
+        ]
+      },
+      {
+        "target_node": "hand_r",
+        "source_pair": "hand_l",
+        "left_author_amplitude_max_deg": 3.375411600885134,
+        "right_author_amplitude_max_deg_metadata_only": 9.814244143230528,
+        "actual_bind_mirror_pivot_error_mm": 0.0,
+        "rest_to_actual_neutral_frame_reflection_diff_deg_min_median_max": [
+          4.598095656943817e-30,
+          1.5110410449498264e-29,
+          2.736004431575184
+        ]
+      }
+    ],
+    "maximum_neutral_parent_orthonormality_error": 2.6645352591003757e-15,
+    "selected_8_nodes": [
+      84,
+      108,
+      85,
+      109,
+      86,
+      110,
+      87,
+      111
+    ],
+    "descendant_nodes": 48,
+    "actual_affected_owners": [
+      {
+        "owner": "Torso/0",
+        "actual_raw_V": 26579,
+        "actual_T": 46359,
+        "deformation_compatible_weld_V": 24238,
+        "affected_raw_V": 19199,
+        "affected_weld_V": 17793,
+        "affected_T": 34777,
+        "inherited_selected_welded_degenerate_T": 0,
+        "actual_position_morph_targets": 0,
+        "private_token": "o1"
+      },
+      {
+        "owner": "Coat/0",
+        "actual_raw_V": 36683,
+        "actual_T": 64336,
+        "deformation_compatible_weld_V": 32323,
+        "affected_raw_V": 24393,
+        "affected_weld_V": 21672,
+        "affected_T": 43335,
+        "inherited_selected_welded_degenerate_T": 132,
+        "actual_position_morph_targets": 0,
+        "private_token": "o2"
+      }
+    ],
+    "source_native_total_owners": 34,
+    "source_input_observations_SHA256": "1e6235308f41039e1690e173baa36cd92b35aab444f5c598745e37ae183dbdad",
+    "source_domain_SHA256": "d91fb256dd8de8383642e2e5d9ff0c8b4df40c02888032b678882f008466fd2d",
+    "right_target_arrays_excluded_from_source_input": true
+  },
+  "source_actual_frame_bound": {
+    "scope": "source-only analytic possible difference bound, not candidate output/error. Actual frame asymmetry small, prospective role relevance limited.",
+    "rows": [
+      {
+        "target_node": 84,
+        "times_frame_diff_gt_025deg": 0,
+        "frame_diff_max_deg": 1.0593375115320372e-30,
+        "analytic_angle_output_difference_upper_bound_max_deg": 5.36257854879662e-32,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 1.5760203138177008e-32
+      },
+      {
+        "target_node": 108,
+        "times_frame_diff_gt_025deg": 0,
+        "frame_diff_max_deg": 1.0593375115320372e-30,
+        "analytic_angle_output_difference_upper_bound_max_deg": 5.771530062256164e-32,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 1.696242977758402e-32
+      },
+      {
+        "target_node": 85,
+        "times_frame_diff_gt_025deg": 15,
+        "frame_diff_max_deg": 0.3465500946487521,
+        "analytic_angle_output_difference_upper_bound_max_deg": 0.07456118149552363,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 0.029597770326305565
+      },
+      {
+        "target_node": 109,
+        "times_frame_diff_gt_025deg": 15,
+        "frame_diff_max_deg": 0.3465500946487521,
+        "analytic_angle_output_difference_upper_bound_max_deg": 0.11006544553608695,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 0.041133522688729114
+      },
+      {
+        "target_node": 86,
+        "times_frame_diff_gt_025deg": 49,
+        "frame_diff_max_deg": 1.5303959377196479,
+        "analytic_angle_output_difference_upper_bound_max_deg": 0.38949084134093837,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 0.155075194569437
+      },
+      {
+        "target_node": 110,
+        "times_frame_diff_gt_025deg": 49,
+        "frame_diff_max_deg": 1.5303959377196477,
+        "analytic_angle_output_difference_upper_bound_max_deg": 0.767212733380691,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 0.28025161027209605
+      },
+      {
+        "target_node": 87,
+        "times_frame_diff_gt_025deg": 53,
+        "frame_diff_max_deg": 2.736004431575184,
+        "analytic_angle_output_difference_upper_bound_max_deg": 0.14794649204683621,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 0.05839872589855849
+      },
+      {
+        "target_node": 111,
+        "times_frame_diff_gt_025deg": 53,
+        "frame_diff_max_deg": 2.736004431575184,
+        "analytic_angle_output_difference_upper_bound_max_deg": 0.46858909434663415,
+        "analytic_angle_output_difference_upper_bound_RMS_deg": 0.1613847285441814
+      }
+    ]
+  },
+  "source_input_context_physics": {
+    "scope": "actual authorized source neutral and actual authored Left input on original source rig/geometry only. Genuine source proper inherited contact; no Right target/held evaluated.",
+    "rows": [
+      {
+        "source_input_clip": "Helm_Loop",
+        "source_input_exact_key_time": 0.0,
+        "seconds": 9.733235922991298,
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 735
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 37706
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4180
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 2459
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 7403
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2489,
+          "Coat/0 self": 8083,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1178,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 808
+        }
+      },
+      {
+        "source_input_clip": "Helm_Left",
+        "source_input_exact_key_time": 3.0,
+        "seconds": 6.44429387699347,
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 782
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 42619
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4284
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 2839
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 7304
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2682,
+          "Coat/0 self": 7848,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1171,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 760
+        }
+      }
+    ]
+  },
+  "source_exact_batched_subset_parity": {
+    "scope": "actual neutral genuine source selected 256 faces per affected owner, compare base exact candidate and proper pair arrays to same predicate batched. Cross real Torso/Coat actual context. No Right target read.",
+    "self": {
+      "Torso/0": {
+        "candidate_pairs": 1220,
+        "proper_pairs": 24,
+        "base_seconds": 0.2904110719682649,
+        "batch_seconds": 0.12389606994111091,
+        "exact_arrays": true
+      },
+      "Coat/0": {
+        "candidate_pairs": 2932,
+        "proper_pairs": 74,
+        "base_seconds": 1.9145786900771782,
+        "batch_seconds": 0.19637802802026272,
+        "exact_arrays": true
+      }
+    },
+    "cross": {
+      "Torso/0 x Coat/0": {
+        "context_T": 25422,
+        "candidate_pairs": 161,
+        "proper_pairs": 6,
+        "base_seconds": 0.10135305998846889,
+        "batch_seconds": 0.19624934799503535,
+        "exact_arrays": true
+      },
+      "Coat/0 x Torso/0": {
+        "context_T": 28348,
+        "candidate_pairs": 99,
+        "proper_pairs": 5,
+        "base_seconds": 0.08669942803680897,
+        "batch_seconds": 0.2055591680109501,
+        "exact_arrays": true
+      }
+    }
+  },
+  "scope": "Actual paired author native original Pilot Helm_Left/Right, neutral Helm_Loop. A/B only eight bilateral arm local additive tracks; nonarm exact common neutral. Controlled evaluator T genuine original author Right 8 local channels on same neutral45, not full Right. Original full Right is separately descriptive. No author target arrays in candidate math. No ideal or motion-capture claim.",
+  "arms": {
+    "A": {
+      "candidate_SHA256": "8558b958b00052955685099d207a3b5f1e87d681eceaf11412cbf766854354a7",
+      "gates": {
+        "G1_original_custody_and_neutral_other_context": true,
+        "G2_actual_target_local_and_world_adequacy": true,
+        "G3_same_source_actual_facet_nonregression": true,
+        "G4_actual_source_controlled_target_strict_contact": false,
+        "G5_actual_native_stock_readback": true
+      },
+      "passes": 4,
+      "total": 5,
+      "mean_held_native_affected_world_RMS_mm": 0.7230947168846568,
+      "mean_held_local_angle_RMS_deg": 0.48862860572669914,
+      "worst_held_native_world_max_mm": 7.862369648451306,
+      "worst_held_local_angle_max_deg": 3.720190829070417,
+      "worst_actual_min_area_ratio_to_controlled_target": 0.6368892556704289,
+      "new_low_area_count": 0,
+      "new_nonpositive_orientation": 0,
+      "actual_proper_pair_occurrences_by_owner": {
+        "Coat/0 self": {
+          "T": 48015,
+          "candidate": 48036,
+          "novel_exact_ids": 800,
+          "lost": 779
+        },
+        "Coat/0 x Hair/0": {
+          "T": 4871,
+          "candidate": 4869,
+          "novel_exact_ids": 47,
+          "lost": 49
+        },
+        "Legs/0 x Coat/0": {
+          "T": 0,
+          "candidate": 0,
+          "novel_exact_ids": 0,
+          "lost": 0
+        },
+        "Torso/0 self": {
+          "T": 15806,
+          "candidate": 15803,
+          "novel_exact_ids": 156,
+          "lost": 159
+        },
+        "Torso/0 x Coat/0": {
+          "T": 6593,
+          "candidate": 6613,
+          "novel_exact_ids": 339,
+          "lost": 319
+        },
+        "Torso/0 x Hair/0": {
+          "T": 0,
+          "candidate": 0,
+          "novel_exact_ids": 0,
+          "lost": 0
+        },
+        "Torso/0 x Legs/0": {
+          "T": 0,
+          "candidate": 0,
+          "novel_exact_ids": 0,
+          "lost": 0
+        }
+      },
+      "total_proper_pair_occurrences": {
+        "T": 75285,
+        "candidate": 75321,
+        "novel_exact_ids": 1342,
+        "lost": 1306
+      }
+    },
+    "B": {
+      "candidate_SHA256": "6b4ada56cae76e9391054a16a2da126f7990b070e398196c44010864b07255c6",
+      "gates": {
+        "G1_original_custody_and_neutral_other_context": true,
+        "G2_actual_target_local_and_world_adequacy": true,
+        "G3_same_source_actual_facet_nonregression": true,
+        "G4_actual_source_controlled_target_strict_contact": false,
+        "G5_actual_native_stock_readback": true
+      },
+      "passes": 4,
+      "total": 5,
+      "mean_held_native_affected_world_RMS_mm": 0.7226962851673857,
+      "mean_held_local_angle_RMS_deg": 0.49259083307094526,
+      "worst_held_native_world_max_mm": 7.865553182608325,
+      "worst_held_local_angle_max_deg": 3.763931555564309,
+      "worst_actual_min_area_ratio_to_controlled_target": 0.6309815746455564,
+      "new_low_area_count": 0,
+      "new_nonpositive_orientation": 0,
+      "actual_proper_pair_occurrences_by_owner": {
+        "Coat/0 self": {
+          "T": 48015,
+          "candidate": 48044,
+          "novel_exact_ids": 819,
+          "lost": 790
+        },
+        "Coat/0 x Hair/0": {
+          "T": 4871,
+          "candidate": 4869,
+          "novel_exact_ids": 51,
+          "lost": 53
+        },
+        "Legs/0 x Coat/0": {
+          "T": 0,
+          "candidate": 0,
+          "novel_exact_ids": 0,
+          "lost": 0
+        },
+        "Torso/0 self": {
+          "T": 15806,
+          "candidate": 15796,
+          "novel_exact_ids": 155,
+          "lost": 165
+        },
+        "Torso/0 x Coat/0": {
+          "T": 6593,
+          "candidate": 6613,
+          "novel_exact_ids": 340,
+          "lost": 320
+        },
+        "Torso/0 x Hair/0": {
+          "T": 0,
+          "candidate": 0,
+          "novel_exact_ids": 0,
+          "lost": 0
+        },
+        "Torso/0 x Legs/0": {
+          "T": 0,
+          "candidate": 0,
+          "novel_exact_ids": 0,
+          "lost": 0
+        }
+      },
+      "total_proper_pair_occurrences": {
+        "T": 75285,
+        "candidate": 75322,
+        "novel_exact_ids": 1365,
+        "lost": 1328
+      }
+    }
+  },
+  "B_comparative": {
+    "C1_held_mean_world_gain_ge_10pct_and_.25mm": false,
+    "C2_held_mean_angle_gain_ge_10pct_and_.05deg": false,
+    "C3_each_held_world_and_angle_noninferior": true
+  },
+  "actual_native_stock": {
+    "R": {
+      "native_meshes": 34,
+      "clip_count": 30,
+      "original_full_Right_tracks": 53,
+      "appended_clip_tracks": 53,
+      "actual_scored_clip": "Helm_Right",
+      "native_owner_rows": {
+        "Torso": {
+          "rawV": 26579,
+          "rawT": 46359
+        },
+        "Coat": {
+          "rawV": 36683,
+          "rawT": 64336
+        }
+      },
+      "actual_rows_read": 379572,
+      "max_CPU_difference_mm": 0.00014726607253118696
+    },
+    "T": {
+      "native_meshes": 34,
+      "clip_count": 30,
+      "original_full_Right_tracks": 53,
+      "appended_clip_tracks": 53,
+      "actual_scored_clip": "e60_controlled_reflect",
+      "native_owner_rows": {
+        "Torso": {
+          "rawV": 26579,
+          "rawT": 46359
+        },
+        "Coat": {
+          "rawV": 36683,
+          "rawT": 64336
+        }
+      },
+      "actual_rows_read": 379572,
+      "max_CPU_difference_mm": 0.00014478284499911935
+    },
+    "A": {
+      "native_meshes": 34,
+      "clip_count": 30,
+      "original_full_Right_tracks": 53,
+      "appended_clip_tracks": 53,
+      "actual_scored_clip": "e60_controlled_reflect",
+      "native_owner_rows": {
+        "Torso": {
+          "rawV": 26579,
+          "rawT": 46359
+        },
+        "Coat": {
+          "rawV": 36683,
+          "rawT": 64336
+        }
+      },
+      "actual_rows_read": 379572,
+      "max_CPU_difference_mm": 0.00014124145322312685
+    },
+    "B": {
+      "native_meshes": 34,
+      "clip_count": 30,
+      "original_full_Right_tracks": 53,
+      "appended_clip_tracks": 53,
+      "actual_scored_clip": "e60_controlled_reflect",
+      "native_owner_rows": {
+        "Torso": {
+          "rawV": 26579,
+          "rawT": 46359
+        },
+        "Coat": {
+          "rawV": 36683,
+          "rawT": 64336
+        }
+      },
+      "actual_rows_read": 379572,
+      "max_CPU_difference_mm": 0.00014124145322312685
+    }
+  },
+  "B_mean_world_RMS_gain_mm": 0.00039843171727105275,
+  "B_mean_world_RMS_gain_percent": 0.05510090282330182,
+  "B_mean_angular_RMS_gain_deg": -0.0039622273442461164,
+  "B_comparative_passes": 1,
+  "B_comparative_total": 3,
+  "full_Right_vs_controlled_T_context_difference_reporting_only": {
+    "affected_world_mm": 47.9116341905608,
+    "all_raw_world_mm": 30.725230773814143
+  },
+  "verdict": "Both 4/5 absolute (strict exact source-relative contacts fail), B 1/3 comparative: dynamic neutral-frame reflection has no meaningful advantage over competent static rest reflection on this mostly symmetric actual native source.",
+  "timing_s": {
+    "source_only_full_context_two_states": 16.177529799984768,
+    "build_A": 0.12615835503675044,
+    "build_B": 0.1354382550343871,
+    "actual_held_CPU": 116.19402206898667
+  }
+}

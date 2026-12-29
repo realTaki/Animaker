@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "Body": {
+      "path": "observed/Body.npz",
+      "sha256": "462f690dcdc8c002355f7c76af008a2d421d15ebe0c62e7e23725d2f21ffcd67"
+    },
+    "Hair_back": {
+      "path": "observed/Hair_back.npz",
+      "sha256": "5e199cbeb73e3f1a97fa0a48b7864354d8a7e56efd58f43b06d04d8e743d4f94"
+    }
+  },
+  "minimumTriangleNormalArea2M2": 1e-12,
+  "sourceUVEdgeCoordinateContinuityTolerance": 1e-07,
+  "sourceUVUsefulArea2NormalizedThreshold": 1e-12,
+  "matchedPairFractionOfActualTriangles": 0.45,
+  "geometryHingeWeight": 0.35,
+  "geometryDiagonalMidpointWeight": 0.3,
+  "geometryOppositeEdgeDirectionWeight": 0.25,
+  "geometryTriangleAreaBalanceWeight": 0.1,
+  "UVQuadDiagonalMidpointWeight": 0.6,
+  "UVQuadOppositeEdgeDirectionWeight": 0.4,
+  "BGeometricCostWeight": 0.7,
+  "BUVCostWeight": 0.3,
+  "solverWallLimitSecondsEach": 60,
+  "solverRequiredRelativeMIPGap": 0.001,
+  "objectiveSanitizedRowRankTieEpsilon": 1e-09,
+  "matchingThreadLimit": 1,
+  "absolutePrecisionFloorB": 0.9,
+  "absoluteAllNativeQuadRecallFloorB": 0.8,
+  "minimumMacroPrecisionGainB": 0.02,
+  "perRolePrecisionNoninferiorTolerance": 0.01
+}

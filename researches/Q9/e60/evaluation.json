@@ -1,0 +1,2461 @@
+{
+  "scope": "Actual authored Right selected 8 local channels with identical shared native neutral nonarm context T, never used in A/B. Full original actual Right is descriptor only. Held six source native subframes; real known source authored rig, not capture or ideal mirror truth.",
+  "arms": {
+    "A": {
+      "mean_held_angle_RMS_deg": 0.48862860572669914,
+      "mean_held_world_RMS_mm": 0.7230947168846568,
+      "gates_pre_live": {
+        "G1_original_custody_and_neutral_other_context": true,
+        "G2_actual_target_local_and_world_adequacy": true,
+        "G3_same_source_actual_facet_nonregression": true,
+        "G4_actual_source_controlled_target_strict_contact": false
+      }
+    },
+    "B": {
+      "mean_held_angle_RMS_deg": 0.49259083307094526,
+      "mean_held_world_RMS_mm": 0.7226962851673857,
+      "gates_pre_live": {
+        "G1_original_custody_and_neutral_other_context": true,
+        "G2_actual_target_local_and_world_adequacy": true,
+        "G3_same_source_actual_facet_nonregression": true,
+        "G4_actual_source_controlled_target_strict_contact": false
+      }
+    }
+  },
+  "B_comparative": {
+    "C1_held_mean_world_gain_ge_10pct_and_.25mm": false,
+    "C2_held_mean_angle_gain_ge_10pct_and_.05deg": false,
+    "C3_each_held_world_and_angle_noninferior": true
+  },
+  "rows": [
+    {
+      "label": "mid_7_8",
+      "time": 0.2500000074505806,
+      "original_key_left": 7,
+      "arms": {
+        "A": {
+          "angular_error_deg": {
+            "RMS": 1.2942254999732252,
+            "p95": 2.442303882834124,
+            "max": 2.924571791577281
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.015417534390758937,
+            "clavicle_r": 0.016633101497116595,
+            "upperarm_l": 0.24795423319248588,
+            "upperarm_r": 1.4320003638436023,
+            "lowerarm_l": 0.49129281345228165,
+            "lowerarm_r": 2.924571791577281,
+            "hand_l": 0.3176157084812448,
+            "hand_r": 1.5466634808825488
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 1.914538397815832,
+            "p95": 4.43747270332752,
+            "max": 6.180638700604841
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 2.3515430477396806,
+            "p95": 4.747484519171767,
+            "max": 6.027426511333144
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 1.7115336572384308,
+                "p95": 3.0935478182043306,
+                "max": 6.180638700604841
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 0.7487667030644427,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 2.060297860801733,
+                "p95": 4.673736114235771,
+                "max": 6.180536872381393
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 0.9445526977770172,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 495
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 37018
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4208
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2450
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 7629
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2579,
+              "Coat/0 self": 7967,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1132,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 756
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 7968,
+              "candidate": 7967,
+              "novel_exact_ids": 335,
+              "lost": 336,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 760,
+              "candidate": 756,
+              "novel_exact_ids": 22,
+              "lost": 26,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2637,
+              "candidate": 2579,
+              "novel_exact_ids": 49,
+              "lost": 107,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1118,
+              "candidate": 1132,
+              "novel_exact_ids": 168,
+              "lost": 154,
+              "count_nonincrease": false
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        },
+        "B": {
+          "angular_error_deg": {
+            "RMS": 1.306064743210038,
+            "p95": 2.465696214908297,
+            "max": 2.9685104177638477
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.015417534390758937,
+            "clavicle_r": 0.016633101497116595,
+            "upperarm_l": 0.25492372724114043,
+            "upperarm_r": 1.4364285933385206,
+            "lowerarm_l": 0.5366247602320218,
+            "lowerarm_r": 2.9685104177638477,
+            "hand_l": 0.26623366753665,
+            "hand_r": 1.531898409605133
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 1.9165154821227361,
+            "p95": 4.402823760098828,
+            "max": 6.1839976022506224
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 2.3523534632304823,
+            "p95": 4.742755852315124,
+            "max": 6.018844000229498
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 1.7290422413712665,
+                "p95": 3.0777496186001128,
+                "max": 6.164124106649558
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 0.7579919288595268,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 2.052060017135335,
+                "p95": 4.619725482279308,
+                "max": 6.1839976022506224
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 0.9461812497333217,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 480
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 37001
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4208
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2450
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 7629
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2577,
+              "Coat/0 self": 7971,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1132,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 756
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 7968,
+              "candidate": 7971,
+              "novel_exact_ids": 351,
+              "lost": 348,
+              "count_nonincrease": false
+            },
+            "Coat/0 x Hair/0": {
+              "T": 760,
+              "candidate": 756,
+              "novel_exact_ids": 24,
+              "lost": 28,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2637,
+              "candidate": 2577,
+              "novel_exact_ids": 49,
+              "lost": 109,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1118,
+              "candidate": 1132,
+              "novel_exact_ids": 168,
+              "lost": 154,
+              "count_nonincrease": false
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        }
+      },
+      "controlled_target_author_local_angle_max": 0.0,
+      "original_author_full_Right_vs_controlled_target_reporting_only": {
+        "all_raw_world_mm": {
+          "RMS": 30.853342876069462,
+          "p95": 59.88758109107658,
+          "max": 77.51084863417002
+        },
+        "affected_world_mm": {
+          "RMS": 48.11546189950286,
+          "p95": 70.42441687904761,
+          "max": 77.51084863417002
+        }
+      },
+      "controlled_target_actual_proper_count": {
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 560
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 36901
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4208
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 2450
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 7621
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2637,
+          "Coat/0 self": 7968,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1118,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 760
+        }
+      }
+    },
+    {
+      "label": "mid_27_28",
+      "time": 0.9166666567325592,
+      "original_key_left": 27,
+      "arms": {
+        "A": {
+          "angular_error_deg": {
+            "RMS": 9.257736365202048e-07,
+            "p95": 1.7020141221906325e-06,
+            "max": 2.6184832649086676e-06
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 2.6184832649086676e-06,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 9.278121659902694e-06,
+            "p95": 2.1752168650555064e-05,
+            "max": 2.4820329822885156e-05
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 7.977067726440702e-06,
+            "p95": 1.6656460738692957e-05,
+            "max": 1.982076500456965e-05
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 1.0950526422456162e-05,
+                "p95": 2.297779293834793e-05,
+                "max": 2.4820329822885156e-05
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 0.9999991326938131,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 7.710809150608738e-06,
+                "p95": 1.941892217790467e-05,
+                "max": 2.1613455274723718e-05
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 0.9999997147840551,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1734
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 36902
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4289
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 3118
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 8642
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2620,
+              "Coat/0 self": 7996,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1100,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 721
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 7996,
+              "candidate": 7996,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 721,
+              "candidate": 721,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2620,
+              "candidate": 2620,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1100,
+              "candidate": 1100,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        },
+        "B": {
+          "angular_error_deg": {
+            "RMS": 9.257736365202048e-07,
+            "p95": 1.7020141221906325e-06,
+            "max": 2.6184832649086676e-06
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 2.6184832649086676e-06,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 9.278121659902694e-06,
+            "p95": 2.1752168650555064e-05,
+            "max": 2.4820329822885156e-05
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 7.977067726440702e-06,
+            "p95": 1.6656460738692957e-05,
+            "max": 1.982076500456965e-05
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 1.0950526422456162e-05,
+                "p95": 2.297779293834793e-05,
+                "max": 2.4820329822885156e-05
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 0.9999991326938131,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 7.710809150608738e-06,
+                "p95": 1.941892217790467e-05,
+                "max": 2.1613455274723718e-05
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 0.9999997147840551,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1734
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 36902
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4289
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 3118
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 8642
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2620,
+              "Coat/0 self": 7996,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1100,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 721
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 7996,
+              "candidate": 7996,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 721,
+              "candidate": 721,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2620,
+              "candidate": 2620,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1100,
+              "candidate": 1100,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        }
+      },
+      "controlled_target_author_local_angle_max": 0.0,
+      "original_author_full_Right_vs_controlled_target_reporting_only": {
+        "all_raw_world_mm": {
+          "RMS": 30.941308030498988,
+          "p95": 59.6555343464562,
+          "max": 77.7071525498963
+        },
+        "affected_world_mm": {
+          "RMS": 48.09967924873788,
+          "p95": 70.59145513692592,
+          "max": 77.7071525498963
+        }
+      },
+      "controlled_target_actual_proper_count": {
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 1734
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 36902
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4289
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 3118
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 8642
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2620,
+          "Coat/0 self": 7996,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1100,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 721
+        }
+      }
+    },
+    {
+      "label": "mid_47_48",
+      "time": 1.5833333730697632,
+      "original_key_left": 47,
+      "arms": {
+        "A": {
+          "angular_error_deg": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 0.0,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1661
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 36912
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4257
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 3023
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 8039
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2633,
+              "Coat/0 self": 8006,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1104,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 740
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8006,
+              "candidate": 8006,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 740,
+              "candidate": 740,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2633,
+              "candidate": 2633,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1104,
+              "candidate": 1104,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        },
+        "B": {
+          "angular_error_deg": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 0.0,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1661
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 36912
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4257
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 3023
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 8039
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2633,
+              "Coat/0 self": 8006,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1104,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 740
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8006,
+              "candidate": 8006,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 740,
+              "candidate": 740,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2633,
+              "candidate": 2633,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1104,
+              "candidate": 1104,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        }
+      },
+      "controlled_target_author_local_angle_max": 0.0,
+      "original_author_full_Right_vs_controlled_target_reporting_only": {
+        "all_raw_world_mm": {
+          "RMS": 30.845219355157862,
+          "p95": 59.55934507584479,
+          "max": 77.58378255152037
+        },
+        "affected_world_mm": {
+          "RMS": 48.00537767653114,
+          "p95": 70.48534101506912,
+          "max": 77.58378255152037
+        }
+      },
+      "controlled_target_actual_proper_count": {
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 1661
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 36912
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4257
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 3023
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 8039
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2633,
+          "Coat/0 self": 8006,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1104,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 740
+        }
+      }
+    },
+    {
+      "label": "mid_67_68",
+      "time": 2.25,
+      "original_key_left": 67,
+      "arms": {
+        "A": {
+          "angular_error_deg": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 0.0,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1455
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 37029
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4153
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2784
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 7302
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2671,
+              "Coat/0 self": 8016,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1087,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 864
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8016,
+              "candidate": 8016,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 864,
+              "candidate": 864,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2671,
+              "candidate": 2671,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1087,
+              "candidate": 1087,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        },
+        "B": {
+          "angular_error_deg": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 0.0,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1455
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 37029
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4153
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2784
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 7302
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2671,
+              "Coat/0 self": 8016,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1087,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 864
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8016,
+              "candidate": 8016,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 864,
+              "candidate": 864,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2671,
+              "candidate": 2671,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1087,
+              "candidate": 1087,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        }
+      },
+      "controlled_target_author_local_angle_max": 0.0,
+      "original_author_full_Right_vs_controlled_target_reporting_only": {
+        "all_raw_world_mm": {
+          "RMS": 30.611742987019078,
+          "p95": 59.31815822488707,
+          "max": 77.26374164629665
+        },
+        "affected_world_mm": {
+          "RMS": 47.761018906032994,
+          "p95": 70.20858562910512,
+          "max": 77.26374164629665
+        }
+      },
+      "controlled_target_actual_proper_count": {
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 1455
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 37029
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4153
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 2784
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 7302
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2671,
+          "Coat/0 self": 8016,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1087,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 864
+        }
+      }
+    },
+    {
+      "label": "mid_87_88",
+      "time": 2.9166667461395264,
+      "original_key_left": 87,
+      "arms": {
+        "A": {
+          "angular_error_deg": {
+            "RMS": 1.6375452086133335,
+            "p95": 3.101342563354596,
+            "max": 3.720190829070417
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.01593310369196288,
+            "clavicle_r": 0.017194526902192774,
+            "upperarm_l": 0.27621385711225016,
+            "upperarm_r": 1.8215625551963817,
+            "lowerarm_l": 0.5413049173908361,
+            "lowerarm_r": 3.720190829070417,
+            "hand_l": 0.337874652671651,
+            "hand_r": 1.9520529270252172
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 2.424020625370449,
+            "p95": 5.638666934344284,
+            "max": 7.862369648451306
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 2.9827587708401393,
+            "p95": 6.0770966160043685,
+            "max": 7.657884374760822
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 2.1815928048544593,
+                "p95": 3.9959106068786716,
+                "max": 7.859325535374295
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 0.6368892556704289,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 2.5989733364397387,
+                "p95": 5.938433320986195,
+                "max": 7.862369648451306
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 0.8631620537838939,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1474
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 36843
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4073
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2756
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 6991
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2624,
+              "Coat/0 self": 8034,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1105,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 900
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8012,
+              "candidate": 8034,
+              "novel_exact_ids": 465,
+              "lost": 443,
+              "count_nonincrease": false
+            },
+            "Coat/0 x Hair/0": {
+              "T": 898,
+              "candidate": 900,
+              "novel_exact_ids": 25,
+              "lost": 23,
+              "count_nonincrease": false
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2569,
+              "candidate": 2624,
+              "novel_exact_ids": 107,
+              "lost": 52,
+              "count_nonincrease": false
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1099,
+              "candidate": 1105,
+              "novel_exact_ids": 171,
+              "lost": 165,
+              "count_nonincrease": false
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        },
+        "B": {
+          "angular_error_deg": {
+            "RMS": 1.649479329441997,
+            "p95": 3.1250120780256916,
+            "max": 3.763931555564309
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.01593310369196288,
+            "clavicle_r": 0.017194526902192774,
+            "upperarm_l": 0.28254486181036353,
+            "upperarm_r": 1.8250409976215392,
+            "lowerarm_l": 0.5892423290003279,
+            "lowerarm_r": 3.763931555564309,
+            "hand_l": 0.288332038662302,
+            "hand_r": 1.9384473340254045
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 2.419652950759918,
+            "p95": 5.596427900893316,
+            "max": 7.865553182608325
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 2.978640477270806,
+            "p95": 6.063738850369665,
+            "max": 7.641963032361547
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 2.1907427238880235,
+                "p95": 3.9815190536774696,
+                "max": 7.837031444767802
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 0.6309815746455564,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 2.585607849381039,
+                "p95": 5.875388744254911,
+                "max": 7.865553182608325
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 0.8637284342599532,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1506
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 36851
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4073
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2758
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 6991
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2619,
+              "Coat/0 self": 8038,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1105,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 900
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8012,
+              "candidate": 8038,
+              "novel_exact_ids": 468,
+              "lost": 442,
+              "count_nonincrease": false
+            },
+            "Coat/0 x Hair/0": {
+              "T": 898,
+              "candidate": 900,
+              "novel_exact_ids": 27,
+              "lost": 25,
+              "count_nonincrease": false
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2569,
+              "candidate": 2619,
+              "novel_exact_ids": 106,
+              "lost": 56,
+              "count_nonincrease": false
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1099,
+              "candidate": 1105,
+              "novel_exact_ids": 172,
+              "lost": 166,
+              "count_nonincrease": false
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        }
+      },
+      "controlled_target_author_local_angle_max": 0.0,
+      "original_author_full_Right_vs_controlled_target_reporting_only": {
+        "all_raw_world_mm": {
+          "RMS": 30.53950419629906,
+          "p95": 59.310990868345755,
+          "max": 77.65898506759281
+        },
+        "affected_world_mm": {
+          "RMS": 47.78296873935057,
+          "p95": 70.63447001577447,
+          "max": 77.65898506759281
+        }
+      },
+      "controlled_target_actual_proper_count": {
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 1396
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 37036
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4073
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 2685
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 6991
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2569,
+          "Coat/0 self": 8012,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1099,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 898
+        }
+      }
+    },
+    {
+      "label": "mid_107_108",
+      "time": 3.5833332538604736,
+      "original_key_left": 107,
+      "arms": {
+        "A": {
+          "angular_error_deg": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 0.0,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1422
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 37054
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4117
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2756
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 7216
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2676,
+              "Coat/0 self": 8017,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1085,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 888
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8017,
+              "candidate": 8017,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 888,
+              "candidate": 888,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2676,
+              "candidate": 2676,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1085,
+              "candidate": 1085,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        },
+        "B": {
+          "angular_error_deg": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "per_channel_angle_error_deg": {
+            "clavicle_l": 0.0,
+            "clavicle_r": 0.0,
+            "upperarm_l": 0.0,
+            "upperarm_r": 0.0,
+            "lowerarm_l": 0.0,
+            "lowerarm_r": 0.0,
+            "hand_l": 0.0,
+            "hand_r": 0.0
+          },
+          "affected_raw_world_error_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "unchanged_nonarm_local_max": 0.0,
+          "unchanged_world_nonaffected_max_mm": 0.0,
+          "actual_selected_joint_pivot_world_mm": {
+            "RMS": 0.0,
+            "p95": 0.0,
+            "max": 0.0
+          },
+          "owners_shape": {
+            "Torso/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 0,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            },
+            "Coat/0": {
+              "affected_world_delta_mm": {
+                "RMS": 0.0,
+                "p95": 0.0,
+                "max": 0.0
+              },
+              "source_low_area": 132,
+              "new_low_area": 0,
+              "min_area_ratio": 1.0,
+              "nonpositive_orientation": 0
+            }
+          },
+          "actual_full_context": {
+            "actual_full_scene_native_owners": 34,
+            "deformation_compatible_duplicate_world_max_mm": {
+              "Torso/0": 0.0,
+              "Coat/0": 0.0
+            },
+            "preselected_self_owners": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "tested_cross_owner_pairs": [
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Legs/0"
+                ],
+                "conservative_context_triangles": 1422
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 37054
+              },
+              {
+                "owner_pair": [
+                  "Torso/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 4117
+              },
+              {
+                "owner_pair": [
+                  "Legs/0",
+                  "Coat/0"
+                ],
+                "conservative_context_triangles": 2756
+              },
+              {
+                "owner_pair": [
+                  "Coat/0",
+                  "Hair/0"
+                ],
+                "conservative_context_triangles": 7216
+              }
+            ],
+            "actual_proper_counts": {
+              "Torso/0 self": 2676,
+              "Coat/0 self": 8017,
+              "Torso/0 x Legs/0": 0,
+              "Torso/0 x Coat/0": 1085,
+              "Torso/0 x Hair/0": 0,
+              "Legs/0 x Coat/0": 0,
+              "Coat/0 x Hair/0": 888
+            }
+          },
+          "source_relative_proper_contact": {
+            "Coat/0 self": {
+              "T": 8017,
+              "candidate": 8017,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Coat/0 x Hair/0": {
+              "T": 888,
+              "candidate": 888,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Legs/0 x Coat/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 self": {
+              "T": 2676,
+              "candidate": 2676,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Coat/0": {
+              "T": 1085,
+              "candidate": 1085,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Hair/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            },
+            "Torso/0 x Legs/0": {
+              "T": 0,
+              "candidate": 0,
+              "novel_exact_ids": 0,
+              "lost": 0,
+              "count_nonincrease": true
+            }
+          }
+        }
+      },
+      "controlled_target_author_local_angle_max": 0.0,
+      "original_author_full_Right_vs_controlled_target_reporting_only": {
+        "all_raw_world_mm": {
+          "RMS": 30.560267197840407,
+          "p95": 59.26350329620804,
+          "max": 77.19068612939844
+        },
+        "affected_world_mm": {
+          "RMS": 47.70529867320933,
+          "p95": 70.1451734314766,
+          "max": 77.19068612939844
+        }
+      },
+      "controlled_target_actual_proper_count": {
+        "actual_full_scene_native_owners": 34,
+        "deformation_compatible_duplicate_world_max_mm": {
+          "Torso/0": 0.0,
+          "Coat/0": 0.0
+        },
+        "preselected_self_owners": [
+          "Torso/0",
+          "Coat/0"
+        ],
+        "tested_cross_owner_pairs": [
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Legs/0"
+            ],
+            "conservative_context_triangles": 1422
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 37054
+          },
+          {
+            "owner_pair": [
+              "Torso/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 4117
+          },
+          {
+            "owner_pair": [
+              "Legs/0",
+              "Coat/0"
+            ],
+            "conservative_context_triangles": 2756
+          },
+          {
+            "owner_pair": [
+              "Coat/0",
+              "Hair/0"
+            ],
+            "conservative_context_triangles": 7216
+          }
+        ],
+        "actual_proper_counts": {
+          "Torso/0 self": 2676,
+          "Coat/0 self": 8017,
+          "Torso/0 x Legs/0": 0,
+          "Torso/0 x Coat/0": 1085,
+          "Torso/0 x Hair/0": 0,
+          "Legs/0 x Coat/0": 0,
+          "Coat/0 x Hair/0": 888
+        }
+      }
+    }
+  ],
+  "original_other_clip_native_regression": [
+    {
+      "native_original_neutral_time": 0.0,
+      "max_world_delta_mm": {
+        "T": 0.0,
+        "A": 0.0,
+        "B": 0.0
+      }
+    },
+    {
+      "native_original_neutral_time": 4.0,
+      "max_world_delta_mm": {
+        "T": 0.0,
+        "A": 0.0,
+        "B": 0.0
+      }
+    },
+    {
+      "native_original_neutral_time": 2.0,
+      "max_world_delta_mm": {
+        "T": 0.0,
+        "A": 0.0,
+        "B": 0.0
+      }
+    },
+    {
+      "native_original_neutral_time": 1.6833333373069763,
+      "max_world_delta_mm": {
+        "T": 0.0,
+        "A": 0.0,
+        "B": 0.0
+      }
+    }
+  ],
+  "elapsed_s": 116.19402206898667
+}

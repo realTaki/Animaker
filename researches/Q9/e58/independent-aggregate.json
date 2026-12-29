@@ -1,0 +1,52 @@
+{
+  "checks": 364,
+  "all_pass": true,
+  "scope": "Independent aggregate and rank-selection identity arithmetic on exact frozen score/label arrays; no new score or geometry-label computation; exact native source extraction and full strict reference already completed under original lock.",
+  "result_sha256": "c520085191b23abc54abe6046ea78359455d800e33c15f9b5ebc0c88efd22678",
+  "rank_freeze_sha256": "a70cdc77c96c023a80062227983706118e008aef83f4624afaccdfce2ce9aa73",
+  "actual_full_pairs": 160330,
+  "exact_checks_each": 24576,
+  "equal_block_all_recall": {
+    "A": 0.289709410332343,
+    "B": 0.5349511773949243
+  },
+  "novel": {
+    "A": {
+      "found": 747,
+      "true": 2444,
+      "recall": 0.30564648117839605
+    },
+    "B": {
+      "found": 1234,
+      "true": 2444,
+      "recall": 0.5049099836333879
+    }
+  },
+  "timing_cpu": {
+    "common_broadphase": 5.233533479999999,
+    "exhaustive_strict_verification": 0.3422562,
+    "exhaustive_total": 5.57578968,
+    "A": {
+      "rank": 0.07915740000000016,
+      "selected_verification": 0.08190747999999992,
+      "total": 5.39459836,
+      "total_over_exhaustive": 0.9675039177589639,
+      "postbroadphase_over_full": 0.4705974062705075
+    },
+    "B": {
+      "rank": 0.3133732800000001,
+      "selected_verification": 0.06269467999999989,
+      "total": 5.60960144,
+      "total_over_exhaustive": 1.0060640307365396,
+      "postbroadphase_over_full": 1.0987907888885577
+    }
+  },
+  "gates": {
+    "G1_integrity_equal_budget_exact_reference": true,
+    "G2_actual_denominator": true,
+    "G3_equal_block_all_recall_plus10pp": true,
+    "G4_every_block_noninferior_2pp": true,
+    "G5_novel_recall_plus5pp_owners_noninferior2pp": true,
+    "G6_cpu_not_slower_than_exhaustive": false
+  }
+}

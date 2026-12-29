@@ -1,0 +1,63 @@
+{
+  "scope": "Actual source-safe author handoff. Verified entire author manifest, original notebook/figures retained (path-only reversible substitutions when necessary), no scientific rerun. Generated viewer dependency bundle omitted only when independently rebuilt byte exact; not claiming all historical private or generated files distributed.",
+  "authorManifestSHA256": "2eda8bda56b287c95310a84c1f2c013e563e9088c7cc2b7b664172fb64d3c215",
+  "authorVerifiedPayloadCount": 42,
+  "authorOriginalNotebookSHA256": "887205052940ebb1c886d302c5d177495794473e02083fa927f7d23365c52ccc",
+  "currentNotebookSHA256": "887205052940ebb1c886d302c5d177495794473e02083fa927f7d23365c52ccc",
+  "sourceTemplateFiles": {
+    "capture.py": {
+      "originalSHA256": "bcddff123325d27b21e66cda02aabd3d80bee30b0675073c1a4971cefbee518d",
+      "archivePathTemplateSHA256": "f072810e5292cfc50d775e353b2373fe63f8576ba39ed94fb1fdc029c5986aa0",
+      "inverseExact": true
+    },
+    "dependency-pins.sha256": {
+      "originalSHA256": "dd0a57ea3519e9ab3b5cbbee56b4468c8f2e94c36e41831ad4c095e9beb4c872",
+      "archivePathTemplateSHA256": "484c0465ccd7419fcec0d0b8c63a7396e42243cd1c87cdb663b7e183981e1e04",
+      "inverseExact": true
+    },
+    "source.py": {
+      "originalSHA256": "177e0d0199fb90a97a2b70e5a545acd6017b26d458bd4048e9bdbb7a0061b336",
+      "archivePathTemplateSHA256": "024a40f595b854c2c7f7c8ff764de5f3eb1eedf0c00abdd2555de2bd36f46d9f",
+      "inverseExact": true
+    }
+  },
+  "aliasesUsed": [
+    "${ANIMAKE_HISTORICAL_REPO_ROOT}",
+    "${ANIMAKE_CHROMIUM_CAPTURE_ROOT}",
+    "${ANIMAKE_SIROINO_ORIGINAL_BUDGET_STUDY}"
+  ],
+  "actualOriginalFigureSHA256": {
+    "actual-weight-precision-all.jpg": "8fd5c9fe76e98f56e1cdffc81349965771200e59681fc6d0827662199fb85f0e",
+    "actual-weight-precision-compact-first.jpg": "40aaab64d6dafb6d9f7a6d2faadf311de74847f6b84353351978b8cdcb1d80f1",
+    "actual-weight-precision-compact.jpg": "928aa57c80afbe28abff5a69acd4a2a099a33ab30484c5d5d1162abc30bba940",
+    "actual-weight-precision-witness-first.jpg": "81d4b77388aee875880f7599cadf8ffa6c55e539e53618b23874d61eaaee12ae",
+    "actual-weight-precision-witness.jpg": "55743843ba464e3e816bc1065c50ad00aaebe569d5ab3b4150d4d82c65dd8e05"
+  },
+  "historicalPresentationFirstBoardsRetained": [
+    "actual-weight-precision-compact-first.jpg",
+    "actual-weight-precision-witness-first.jpg"
+  ],
+  "omittedGeneratedDependencies": {
+    "viewer.bundle.js": {
+      "originalSHA256": "34ce5d7a17b31638a3cd0253c0336362b4e0f875763848a64e7c5b5c8afe94e9",
+      "originalBytes": 586106,
+      "independentlyRebuiltSHA256": "34ce5d7a17b31638a3cd0253c0336362b4e0f875763848a64e7c5b5c8afe94e9",
+      "allBytesExact": true,
+      "sourceSHA256": "1e0c52eb9c74d185c8198c90caee8448678b7870598339df2fc7b774ff793182",
+      "historicalAuthorRunReceiptSHA256": "a398c711995ce09470cebccdbc7c3a0345fa452d0edc4381e377d4132182cd06",
+      "independentRebuildLogSHA256": "872f9fa344b3faa52a53a4da8f55108fd76f330ff58e8b29325d87825a34984b",
+      "rebuildCommand": "esbuild viewer.mjs --bundle --format=iife --platform=browser --minify --outfile=NEW_PRIVATE_OUTPUT.js",
+      "esbuildVersion": "0.28.2",
+      "threeVersion": "0.179.1",
+      "scope": "Generated third-party dependency bundle omitted from repo; exact original source and complete historical author manifest retained. Historical cwd/path dependency comments need same original local source custody.",
+      "sourceSafeRebuildLogSHA256": "8c383fb4b5ede3fedf56c2ac8088b2f6fe82f18b87020cc7ff8fd83c57057eb6",
+      "firstNonminifiedRebuild": {
+        "bundleSHA256": "01079d88b6021e7c5fd2a77f69960aae68d15e5e627ca37fabe8ad96cc3d6b96",
+        "sourceSafeLogSHA256": "ac218fd43f645a4fc09cd37b5d45ec12beb94804a302f9cb2b325365d5e7db26",
+        "originalLogSHA256": "b68e891ff500ca29f730f19d26b2e5cb1314ef6a993c4e37733073a1c46a86c7",
+        "byteParity": false,
+        "scope": "Initial independent build omitted author minify flag; not used. Actual exact minified rebuild matches every original byte."
+      }
+    }
+  }
+}

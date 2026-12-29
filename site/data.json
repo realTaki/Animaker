@@ -6667,6 +6667,166 @@
             },
             "evidence": "researches/Q9/e56/experiment.ipynb"
           }
+        },
+        {
+          "id": "e57",
+          "title": {
+            "en": "Actual authored native quad identity",
+            "zh": "实际作者原生四边面身份"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "UV ranking helps; hair absolute gate fails.",
+            "zh": "UV排序有助；头发绝对门失败。"
+          },
+          "link": "researches/Q9/e57/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does actual corner UV coherence help recover true author quad pairs from the same shuffled native triangles?",
+              "zh": "实际角点UV一致性能否帮助从同打乱原生三角恢复作者四边面对？"
+            },
+            "comparison": {
+              "en": "True CC0 Akane native head-sized Body6754T and Hair_back6547T, actual original mixed polygons withheld, deterministic shuffled triangles. A geometric score, B adds UV coherence; same disjoint K3039/2946.",
+              "zh": "真实CC0 Akane原生头部大小Body6754面及Hair_back6547面，留出原混合多边形，确定性打乱三角。A几何评分、B加UV；同不交叠K3039/2946。"
+            },
+            "criteria": {
+              "en": "Source same data/candidate freeze, exact K and optimal gap0; B macro precision+≥2pp, both absolute precision≥90%/recall≥80%, no increased wrongful standalone grouping.",
+              "zh": "同源数据/冻结，精确K及最优gap0；B宏精确率增≥2百分点，两域绝对精确率≥90%/召回≥80%，不增错误单三角组。"
+            },
+            "conclusion": {
+              "en": "Body89.70→92.33%, Hair83.81→85.37%, actual macro+2.10pp, original standalone errors46→40/97→89; 4/5 reject. Original native triangles unchanged.",
+              "zh": "Body89.70→92.33%，Hair83.81→85.37%，宏增2.10百分点，原单三角错误46→40/97→89；4/5拒绝。原生三角不变。"
+            },
+            "evidence": "researches/Q9/e57/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e58",
+          "title": {
+            "en": "Actual native spatial contact priority",
+            "zh": "实际原生空间接触优先"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "B recall improves but exhaustive still cheaper/complete.",
+            "zh": "B召回改善，穷举仍更省且完整。"
+          },
+          "link": "researches/Q9/e58/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "At a matched exact-check budget, does point-to-triangle proximity improve actual strict native contact recall over vertex proximity?",
+              "zh": "同精确检查预算，点到三角距离能否比点近邻改善实际原生严格接触召回？"
+            },
+            "comparison": {
+              "en": "Original CC0 Akane two real owner domains ×3 actual native diagnostic poses, same broadphase and4096 tests/block. A min9 vertex distances, B min6 finite-point-to-triangle, exhaustive evaluator separate.",
+              "zh": "原CC0 Akane两真实域×3原生诊断姿态，同宽相与4096检查/块。A最小9点距离，B最小6点到有限三角，穷举评估独立。"
+            },
+            "criteria": {
+              "en": "Integrity/equal budget/source-label parity; >=10pp macro recall, no block harm>2pp, novel≥5pp and no owner harm>2pp, actual total CPU≤exhaustive.",
+              "zh": "完整性/同预算/源标签一致，宏召回增≥10百分点、无块损>2，新增增≥5且域无损>2，实际总CPU≤穷举。"
+            },
+            "conclusion": {
+              "en": "5/6 fail cost: macro28.971→53.495%, strict3572→6599/13680; novel747→1234/2444. Exhaustive5.5758s vs B5.6096s, B7081 missed. No geometry/temporal/safety claim.",
+              "zh": "5/6成本门失败；宏28.971→53.495%，严格3572→6599/13680；新747→1234/2444。穷举5.5758s vs B5.6096s，B漏7081。非几何/时序/安全。"
+            },
+            "evidence": "researches/Q9/e58/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e59",
+          "title": {
+            "en": "Actual complete native component OFF display",
+            "zh": "实际完整原生部件OFF显示"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Ring exact, hairpin residual evidence; mixed1/2.",
+            "zh": "腿环精确、发夹残余证据；混合1/2。"
+          },
+          "link": "researches/Q9/e59/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can an explicit reversible inactive display domain reproduce a genuine authored native whole-component OFF stow without modifying original geometry?",
+              "zh": "显式可逆不活跃显示域能否在不改原几何下复现真正作者完整部件OFF收纳？"
+            },
+            "comparison": {
+              "en": "Original CC0 Akane Q fresh hairpin_off and legling_OFF; A original author native stow, B retained original neutral asset with complete source-supported inactive component. Actual16 held full/local views per case.",
+              "zh": "原CC0 Akane Q新hairpin_off与legling_OFF；A原作者原生收纳，B保留原中性资产并完整源支持不活跃部件。每例16实际全/局部留出。"
+            },
+            "criteria": {
+              "en": "Complete original support, source stow invisibility, exact held native RGB and owner, restored ON and explicit same active-domain contact pair IDs; partial support abstain.",
+              "zh": "完整原支持、源收纳不可见、留出原生RGB/域精确、ON恢复、显式同活动域接触对ID；部分支持弃权。"
+            },
+            "conclusion": {
+              "en": "Ring16/16 exact, hairpin11/16 despite all silhouettes exact. Actual OFF hairpin red residual. Mixed1/2; all ON32/32 exact, active contact IDs exact but raw stow/neutral distinct physical domain. No deletion/repair.",
+              "zh": "腿环16/16精确，发夹11/16虽轮廓全精确。实际OFF发夹红残余；混合1/2；ON32/32精确，活动接触ID精确但原收纳/中性物理域不同。非删除/修复。"
+            },
+            "evidence": "researches/Q9/e59/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e60",
+          "title": {
+            "en": "Actual native additive steering reflection",
+            "zh": "实际原生加性转向镜像"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both4/5; pose-frame complexity gives no useful gain.",
+            "zh": "均4/5；姿态框复杂度无有效收益。"
+          },
+          "link": "researches/Q9/e60/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does time-varying neutral parent-frame reflection improve known left-to-right native steering beyond correct static rest reflection?",
+              "zh": "时变中性父框镜像能否比正确静止镜像改善已知左右原生转向？"
+            },
+            "comparison": {
+              "en": "Actual Pilot neutral + author Left; both same eight arm rotation channels on original neutral45 other curves, A rest frame vs B neutral parent frame. Hidden author native Right controlled T after freeze, six fresh held midpoints.",
+              "zh": "真实Pilot中性+作者Left；均同8手臂通道及中性45其他曲线，A静止框/B中性父框，冻结后留出作者Right受控T，6新中点。"
+            },
+            "criteria": {
+              "en": "Exact raw custody, controlled target shape/angle, source facets, same native readback and zero new strict. B meaningful world and angular comparative gains plus noninferiority.",
+              "zh": "原始保管、受控目标形状角度、源面、原生读回及零新严格对；B有效世界/角度收益且非劣。"
+            },
+            "conclusion": {
+              "en": "Both4/5 fail strict, new1342/1365 source-relative pair occurrences. Mean .723095→.722696mm (0.055%), angle .488629→.492591°, B1/3. T omits other actual full-author Right contextual motion; not whole gesture.",
+              "zh": "均4/5严格失败，新1342/1365对；均值.723095→.722696mm（0.055%），角.488629→.492591°、B1/3。T省完整实际Right其他上下文动作；非完整手势。"
+            },
+            "evidence": "researches/Q9/e60/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e61",
+          "title": {
+            "en": "Actual normalized native weight precision",
+            "zh": "实际原生归一化权重精度"
+          },
+          "status": "positive",
+          "summary": {
+            "en": "Both 7/7; U16 much lower actual pose error.",
+            "zh": "均7/7；U16实际姿态误差显著低。"
+          },
+          "link": "researches/Q9/e61/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can preserve-positive-support normalized integer native W storage reduce selected bytes with accepted source-relative actual posed geometry/consumer results?",
+              "zh": "保正支撑归一整数原生W存储能否缩选定字节并通过实际源相对姿态/消费者检查？"
+            },
+            "comparison": {
+              "en": "Actual separately authored CC0 Siroino PC16,704T/Mobile3500T, same original F32 native W support, B U8/C U16 nearest integer simplex, known7 actual states each. Other raw payloads and original geometry unchanged.",
+              "zh": "真实独立创作CC0 Siroino PC16704面/Mobile3500面，同原F32 W支撑，B U8/C U16最近整数单纯形，已知各7实际状态。其他原载荷及几何不变。"
+            },
+            "criteria": {
+              "en": "Exact W support/sum/native loader, all new source-relative strict/degenerate IDs0; actual pose RMS≤.2/P95≤.4/max≤1mm, normalP95≤1°/max≤5°, ownerIoU≥.995/RGB≤1, selected75/50% saving.",
+              "zh": "W支撑/和/原生加载精确，新严格/退化ID0；姿态RMS≤.2/P95≤.4/max≤1mm，法向P95≤1°/max≤5°，域IoU≥.995/RGB≤1，选定省75/50%。"
+            },
+            "conclusion": {
+              "en": "Both7/7, peak world .269633/.00098065mm, normal .158857/.000699°. Whole file PC1.4778/.9852%, Mobile .6834/.4554%. No new pairs or degenerates; F32 authoritative, lossy W, no default.",
+              "zh": "均7/7，峰世界.269633/.00098065mm、法向.158857/.000699°。全文件PC1.4778/.9852%、Mobile .6834/.4554%。无新对/退化；F32权威，W有损，无默认。"
+            },
+            "evidence": "researches/Q9/e61/experiment.ipynb"
+          }
         }
       ]
     },
@@ -10749,6 +10909,138 @@
       "caption": {
         "en": "Both exact, RGB improves sampled ambiguity only.",
         "zh": "均精确，RGB仅改善采样歧义。"
+      }
+    },
+    {
+      "id": "q9-native-quad-pairing",
+      "qid": "Q9/e57",
+      "title": {
+        "en": "Actual native authored quad labels vs inferred grouping",
+        "zh": "实际原生作者四边面与推断分组"
+      },
+      "caption": {
+        "en": "Same original source triangles; true native polygon pairs withheld.",
+        "zh": "同原始源三角，真实原生多边形对留出。"
+      }
+    },
+    {
+      "id": "q9-native-quad-pairing-detail",
+      "qid": "Q9/e57",
+      "title": {
+        "en": "Actual local authored quad grouping details",
+        "zh": "实际局部作者四边面分组细节"
+      },
+      "caption": {
+        "en": "UV ranking helps but hair fails absolute target.",
+        "zh": "UV排序有助，但头发未过绝对门。"
+      }
+    },
+    {
+      "id": "q9-spatial-contact-priority-scalar",
+      "qid": "Q9/e58",
+      "title": {
+        "en": "Actual strict-check priority scalar result",
+        "zh": "实际严格接触优先标量结果"
+      },
+      "caption": {
+        "en": "Improved fixed-budget recall, exhaustive remains preferable here.",
+        "zh": "固定预算召回改善，此源穷举仍更优。"
+      }
+    },
+    {
+      "id": "q9-native-off-component-full",
+      "qid": "Q9/e59",
+      "title": {
+        "en": "Actual complete-component OFF held views",
+        "zh": "实际完整部件OFF留出视图"
+      },
+      "caption": {
+        "en": "Whole silhouette near/exact can hide source stow residuals.",
+        "zh": "全轮廓近似/精确可能隐藏源收纳残余。"
+      }
+    },
+    {
+      "id": "q9-native-off-component-local",
+      "qid": "Q9/e59",
+      "title": {
+        "en": "Actual source stow vs inactive display crop",
+        "zh": "实际源收纳与不活跃显示局部"
+      },
+      "caption": {
+        "en": "Ring exact, hairpin unresolved in several views.",
+        "zh": "腿环精确，发夹若干视图未解决。"
+      }
+    },
+    {
+      "id": "q9-native-off-component-residual",
+      "qid": "Q9/e59",
+      "title": {
+        "en": "Actual retained source hairpin pixels",
+        "zh": "实际保留源发夹像素"
+      },
+      "caption": {
+        "en": "Real residual is part of original authored OFF output.",
+        "zh": "真实残余属于原作者OFF输出。"
+      }
+    },
+    {
+      "id": "q9-native-steering-reflection-stock",
+      "qid": "Q9/e60",
+      "title": {
+        "en": "Actual native reflected steering comparison",
+        "zh": "实际原生镜像转向对比"
+      },
+      "caption": {
+        "en": "Controlled author eight arm channels plus common neutral.",
+        "zh": "控制作者8手臂通道及共用中性。"
+      }
+    },
+    {
+      "id": "q9-native-steering-reflection-held",
+      "qid": "Q9/e60",
+      "title": {
+        "en": "Actual native held steering residual and contacts",
+        "zh": "实际原生留出转向残差及接触"
+      },
+      "caption": {
+        "en": "Near-zero comparative gain; novel pair IDs reject both.",
+        "zh": "相对收益几乎零，两者新对ID拒绝。"
+      }
+    },
+    {
+      "id": "q9-native-weight-precision-compact",
+      "qid": "Q9/e61",
+      "title": {
+        "en": "Actual native normalized weight precision",
+        "zh": "实际原生归一化权重精度"
+      },
+      "caption": {
+        "en": "Source and explicit U8/U16 samples preserve native stock.",
+        "zh": "源与显式U8/U16样本保留原生实物。"
+      }
+    },
+    {
+      "id": "q9-native-weight-precision-all",
+      "qid": "Q9/e61",
+      "title": {
+        "en": "Actual all native weight precision cases",
+        "zh": "实际原生权重精度全部例"
+      },
+      "caption": {
+        "en": "Actual original source and fixed sampled states.",
+        "zh": "真实原源及固定采样状态。"
+      }
+    },
+    {
+      "id": "q9-native-weight-precision-witness",
+      "qid": "Q9/e61",
+      "title": {
+        "en": "Actual worst native weight-precision witness",
+        "zh": "实际最坏原生权重精度见证"
+      },
+      "caption": {
+        "en": "Report true local maxima separately from bulk P95.",
+        "zh": "实际局部max与整体P95分开报告。"
       }
     }
   ],
