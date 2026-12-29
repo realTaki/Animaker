@@ -1,0 +1,22 @@
+[
+  {
+    "cell_type": "markdown",
+    "source": "## Native authored viseme inverse: shared function bank, free mix vs one function\nThree actual Akane native creator VRC endpoints and exact prior source. Both methods start from identical measured native dictionary winner; A allows14 coefficients, B one. Perfect scoped known-source endpoint recovery, no force B superiority. Original oral physical/jaw studies remain independent."
+  },
+  {
+    "cell_type": "code",
+    "source": "from pathlib import Path\nimport json,hashlib\nfrom IPython.display import display, Image\nV=Path('native-viseme-inverse'); vr=json.loads((V/'results/evaluation.json').read_text()); vf=json.loads((V/'results/candidate-freeze.json').read_text()); vs=json.loads((V/'results/selection-replay.json').read_text())\nassert hashlib.sha256((V/'results/candidate-freeze.json').read_bytes()).hexdigest()==vr['actualFreezeSHA']==vs['sourceFreezeSHA']\nassert all(hashlib.sha256((V/'results'/k).read_bytes()).hexdigest()==h for k,h in vr['boards'].items())\nfor q in vf['cases']:\n print(q['case'],q['commonInitialMode'],q['commonInitialStrength'],'distinct score margin',q['distinctModeMargin'],'charged calls',[(a['arm'],a['totalChargedPairedRenderCalls']) for a in q['arms']])\nprint('Exact source-relative endpoints and half interpolation gates:',vr['aggregate'])"
+  },
+  {
+    "cell_type": "code",
+    "source": "display(Image(filename=str(V/'results/actual-viseme-comparison.jpg')))\ndisplay(Image(filename=str(V/'results/actual-oral-geometry-wire.jpg')))"
+  },
+  {
+    "cell_type": "code",
+    "source": "for c in vr['actualCases']:\n print(c['actualAuthorNativeEndpoint']['key'],'source tooth\u00d7skin endpoint',c['actualNativeTargetPhysical']['oral_teeth']['count'],'half',c['actualNativeAuthorHalfInterpolationPhysical']['oral_teeth']['count'],'actual source tongue visibility at held',c['models']['A']['heldFeatureMetrics']['visible_tongue'])"
+  },
+  {
+    "cell_type": "markdown",
+    "source": "Source known native geometry already has oral/head contacts; 0 novel relative to exact author is not collision-free animation. Teeth visible in original training front, not profile; tongue source coordinates never move. B reduced continuous checks but does not improve already exact A. This is evidence for a measured native function bank under ideal same-source observations, not arbitrary mouth shapes or full speech reconstruction."
+  }
+]

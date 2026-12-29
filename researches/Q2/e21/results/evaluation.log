@@ -1,0 +1,66 @@
+case01 true key Option_Contour_Narrow physical identity/new {'A': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}, 'B': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}}
+case02 true key Option_Jaw_Long physical identity/new {'A': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}, 'B': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}}
+case03 true key Option_Nose_Up physical identity/new {'A': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}, 'B': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}}
+case04 true key Eye_Position_Down physical identity/new {'A': {'skin': 0, 'selected': 38, 'skin_eye': 34, 'skin_oral': 0}, 'B': {'skin': 0, 'selected': 0, 'skin_eye': 0, 'skin_oral': 0}}
+actual aggregate {
+  "Seed": {
+    "signedCoefficientMAE": 0.2,
+    "trueActiveSignedCoefficientError": 1.0,
+    "heldMeanCommonAnteriorDepthMAEMM": 0.2962146363556289,
+    "heldMeanPartialSourceMaskIoU": 0.996947703253182,
+    "heldMeanVisibleSemanticMaskIoU": 0.8143796275026323,
+    "heldMeanVisibleSemanticCenterPxError": 2.331409944683058,
+    "selectedVertexRMSMM": 1.2027446002574913,
+    "allOriginalVertexRMSMM": 1.4353804936547467,
+    "trueTargetMovedVertexRMSMM": 2.549910947493025,
+    "heldAlphaAnomalyTotal": 0
+  },
+  "A": {
+    "signedCoefficientMAE": 0.050091953465126016,
+    "trueActiveSignedCoefficientError": 0.2504597673256301,
+    "heldMeanCommonAnteriorDepthMAEMM": 0.18970190209756194,
+    "heldMeanPartialSourceMaskIoU": 0.9992281448190329,
+    "heldMeanVisibleSemanticMaskIoU": 0.8645727422337453,
+    "heldMeanVisibleSemanticCenterPxError": 1.9750037003551184,
+    "selectedVertexRMSMM": 0.820490200655339,
+    "allOriginalVertexRMSMM": 1.0500890863520012,
+    "trueTargetMovedVertexRMSMM": 1.4869620717951748,
+    "heldAlphaAnomalyTotal": 0,
+    "actualMaxNewSelectedStrictPairs": 38,
+    "actualMaxNewSkinStrictPairs": 2,
+    "actualTotalNewSelectedStrictPairs": 90,
+    "actualTotalNewSkinStrictPairs": 2,
+    "gates": {
+      "signedCoefficientMAE": true,
+      "activeSignedError": false,
+      "selectedRMS": false,
+      "targetMovedRMS": false,
+      "heldAnteriorDepth": true,
+      "noNovelSkinOrSelectedPairsAllStates": false
+    }
+  },
+  "B": {
+    "signedCoefficientMAE": 7.785887971877294e-05,
+    "trueActiveSignedCoefficientError": 0.0003892943985938646,
+    "heldMeanCommonAnteriorDepthMAEMM": 3.363345487741739e-05,
+    "heldMeanPartialSourceMaskIoU": 1.0,
+    "heldMeanVisibleSemanticMaskIoU": 1.0,
+    "heldMeanVisibleSemanticCenterPxError": 0.0,
+    "selectedVertexRMSMM": 0.0001316659965084985,
+    "allOriginalVertexRMSMM": 0.0001527900284648852,
+    "trueTargetMovedVertexRMSMM": 0.0005823341710988789,
+    "heldAlphaAnomalyTotal": 0,
+    "actualMaxNewSelectedStrictPairs": 0,
+    "actualMaxNewSkinStrictPairs": 0,
+    "actualTotalNewSelectedStrictPairs": 0,
+    "actualTotalNewSkinStrictPairs": 0,
+    "gates": {
+      "signedCoefficientMAE": true,
+      "activeSignedError": true,
+      "selectedRMS": true,
+      "targetMovedRMS": true,
+      "heldAnteriorDepth": true,
+      "noNovelSkinOrSelectedPairsAllStates": true
+    }
+  }
+} relative {'coeff20percentGain': True, 'selected20percentGain': True, 'moved20percentGain': True, 'coeffNoninferior': True, 'selectedNoninferior': True, 'heldDepthNoninferior': True, 'semanticNoninferior': True}

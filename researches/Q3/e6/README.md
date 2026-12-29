@@ -85,3 +85,14 @@ The recommendation is the passing arm with the fewest triangles. If none passes,
 - *What the drawings show.* Measured against the brow's full width at each angle, the hand-read positions in [`drawings.json`](drawings.json) say how much is drawn and how much has skin on both sides. Rule 1 asks for 70% of the second.
 - *Lower edge.* For each unit of width across the visible face, the lowest hair above the cheek. A sideways slide up to 12 units is allowed, because the turning axis of a drawing is uncertain; no vertical slide. The held edge is the mean over the three held angles.
 - *Shape.* The outer shape comes from the 0° and 90° outlines of each character; the right side mirrors the left profile. Willow's locks are those of e8 (five in the fringe, two at the temples). Pilot's are seven in the fringe and two before the ears. A short cap closes the crown between the roots of arm 3.
+
+## Actual native source follow-ups (same e, scalar-only)
+
+The original drawing experiment remains negative. Three separate actual native follow-ups and a prospective qualification STOP test whether physical opacity/visible owner observations and identifiable individual sections help:
+
+- [Carlotta actual opaque local patch](carlotta-native-brow/README.md): held brow balanced accuracy .801→.825, below +.05 comparison gate; both2/7 absolute, B4/6 comparative; local geometry/intrashell failures.
+- [Kimi independent native leaves](kimi-independent-leaves/README.md): true mean source surface RMS .900/.923 mm, both5/7; B4/6, 18 new internal pairs despite fewer total external contacts. Actual source-only fused Carlotta/CC0 Akane chart abstentions preserved.
+- [Fourth-view paired-lens admission](kimi-fourth-view-qualification/README.md): one real extra view112.5°, shared two-leaf family fails qualification. No candidate or held fit.
+- [Kimi single leaf78](kimi-lens78/README.md): separately qualified lens with exact fixed leaf76 context; true RMS .811→.584 mm, B7/7 vs A6/7 absolute source-relative, 4/6 comparison. Held visible owner .923→.902 and source-existing contact category fail comparative noninferiority, still52 real source-existing external pairs.
+
+Use the [same executed reader](experiment.ipynb), exact original aggregate receipts, protocols and scalar charts. Actual restricted source attribution in each author report; source/derived images, mesh and observation coordinates are not distributed. This is not a whole-groom art/physical qualification or proof of general lens superiority. [Archive lineage](native-followup-lineage.json).

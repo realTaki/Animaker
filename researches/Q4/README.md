@@ -11,7 +11,7 @@ See [inverse-modeling-research.md](../../skills/design-to-3d/references/research
 - [e1](e1/experiment.ipynb): actual Pilot oral motion detects intermediate crossings missed at rest; shared-cavity morph gives zero sampled crossings, matched old delta reintroduces them. Whole-character stock motion review remains open.
 
 - [e2](e2/experiment.ipynb): actual rooted lash-tuft and source-specific closed/smile arms (both rejected; real physical crossing and collapse remain).
-- [e3](e3/experiment.ipynb): actual R194 modular mouth and jaw, C 5/8 and wider D 9/11 rejected; real oral/head crossings remain. Isolated known-source upper arch follow-up 4/8 reject: visible depth MAE improves, hidden whole-surface RMS worsens.
+- [e3](e3/experiment.ipynb): actual R194 modular mouth and jaw, C 5/8 and wider D 9/11 rejected; real oral/head crossings remain. Isolated known-source upper arch follow-up 4/8 reject: visible depth MAE improves, hidden whole-surface RMS worsens. Separate known-source native viseme inverse on three actual Akane creator endpoints: both exact, 10/10 absolute and6/6 comparative, restricted one-function search uses62 vs75 charged paired calls (not greater accuracy); native author contacts retained, not full speech.
 - [e4](e4/experiment.ipynb): first personalized brow-only substage, held arc 15.87→8.69 px; both native animated arms fail clearance; bounded repair infeasible.
 - [e5](e5/experiment.ipynb): actual 75% head triangle reduction; semantic 47/47 loops and improved native mouth motion, primary 6/8 rejected. Prospective protected-patch/exterior-QEM hybrid 4/4 goal, original C-vs-A 6/8; modern native import verified.
 - [e6](e6/README.md): standardized moving showcase versus still review as a defect detector (planned).

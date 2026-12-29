@@ -1,0 +1,67 @@
+case01 true author vrc.v.aa common initial vrc.v.aa 1.0 actual source selected pairs 196 mid 230
+case02 true author vrc.v.ih common initial vrc.v.ih 1.0 actual source selected pairs 182 mid 206
+case03 true author vrc.v.ou common initial vrc.v.ou 1.0 actual source selected pairs 202 mid 230
+actual aggregate {
+  "A": {
+    "allCoefficientMAE": 0.0,
+    "activeTrueKeyError": 0.0,
+    "heldMeanOuterIoU": 1.0,
+    "heldMeanOuterContourPx": 0.0,
+    "heldMeanCommonOuterDepthMAEMM": 0.0,
+    "heldMeanMouthPositionErrorPx": 0.0,
+    "selectedRMSMM": 0.0,
+    "fullRMSMM": 0.0,
+    "targetMovedRMSMM": 0.0,
+    "nativeTeethRMSMM": 0.0,
+    "heldMouthUnionIoU": 1.0,
+    "heldMouthDepthMM": 0.0,
+    "allCasesFit": true,
+    "worstEndpointNewStrictPairs": 0,
+    "worstHalfNewStrictPairs": 0,
+    "sumEndpointNewSelectedPairs": 0,
+    "sumEndpointNewFullPairs": 0,
+    "gates": {
+      "allFit": true,
+      "coefMAE": true,
+      "activeError": true,
+      "selectedRMS": true,
+      "trueMovedRMS": true,
+      "outerDepth": true,
+      "mouthIoU": true,
+      "noNovelEndpointStrict": true,
+      "noNovelHalfStrict": true,
+      "eyeTongueExactNonmouthGuard": true
+    }
+  },
+  "B": {
+    "allCoefficientMAE": 0.0,
+    "activeTrueKeyError": 0.0,
+    "heldMeanOuterIoU": 1.0,
+    "heldMeanOuterContourPx": 0.0,
+    "heldMeanCommonOuterDepthMAEMM": 0.0,
+    "heldMeanMouthPositionErrorPx": 0.0,
+    "selectedRMSMM": 0.0,
+    "fullRMSMM": 0.0,
+    "targetMovedRMSMM": 0.0,
+    "nativeTeethRMSMM": 0.0,
+    "heldMouthUnionIoU": 1.0,
+    "heldMouthDepthMM": 0.0,
+    "allCasesFit": true,
+    "worstEndpointNewStrictPairs": 0,
+    "worstHalfNewStrictPairs": 0,
+    "sumEndpointNewSelectedPairs": 0,
+    "sumEndpointNewFullPairs": 0,
+    "gates": {
+      "allFit": true,
+      "coefMAE": true,
+      "activeError": true,
+      "selectedRMS": true,
+      "trueMovedRMS": true,
+      "outerDepth": true,
+      "mouthIoU": true,
+      "noNovelEndpointStrict": true,
+      "noNovelHalfStrict": true,
+      "eyeTongueExactNonmouthGuard": true
+    }
+  }
+} relative {'sameAllCases': True, 'coefficientNoninferior': True, 'heldDepthNoninferior': True, 'selectedRMSNoninferior': True, 'heldMouthIoUNoninferior': True, 'novelPhysicalNoninferior': True}
