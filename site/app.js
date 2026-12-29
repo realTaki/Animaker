@@ -14,13 +14,16 @@ function renderHero(){
  const c=$('hero-portraits');c.replaceChildren();
  for(const r of data.roles){
   const a=elt('a','portrait');a.href='#role-'+r.id;a.setAttribute('aria-label',r.name+' · '+t('heroVisualLabel'));
-  a.append(img(r.featured.hero,r.name+' — '+t('imageAlt35'),false));
+  a.append(img(r.featured.hero,r.name+' — '+t('imageAltPortrait'),false));
   a.append(elt('span','portrait-caption glass',r.name));c.append(a)
  }
 }
 function updateRoleText(entry){
- const {r,status,launch,refButton,referenceLabel,hint,zoomIn,zoomOut,reset,viewer,host,record,task}=entry;
+ const {r,status,launch,refButton,referenceLabel,hint,zoomIn,zoomOut,reset,viewer,host,record,task,nativeMeta,motionNote}=entry;
  status.textContent=translate(r.featured.statusLabel);
+ const n=r.featured.native;
+ nativeMeta.textContent=[[n.triangles,'nativeTriangles'],[n.parts,'nativeMeshes'],[n.skinJoints,'nativeJoints'],[n.clips,'nativeClips']].map(([v,label])=>fmt(v)+' '+t(label)).join(' · ');
+ motionNote.textContent=translate(r.notes);
  launch.textContent=t(entry.state==='loading'?'loadingModel':entry.state==='error'?'retryModel':'openModel');
  launch.disabled=entry.state==='loading';launch.setAttribute('aria-busy',String(entry.state==='loading'));
  referenceLabel.textContent=t('referenceLabel');refButton.setAttribute('aria-label',r.name+' · '+t('referenceLabel'));
@@ -46,9 +49,9 @@ function makeRoleCard(r){
  const zoomOut=elt('button','viewer-control','−'),zoomIn=elt('button','viewer-control','+'),reset=elt('button','viewer-control');
  for(const b of [zoomOut,zoomIn,reset]){b.type='button';buttons.append(b)}
  panel.append(hint,buttons);toolbar.append(refButton,panel);viewport.append(toolbar);card.append(viewport);
- const body=elt('div','role-copy'),footer=elt('div','role-footer'),links=elt('div','featured-links'),record=link(f.recordPath,t('selectedRecord')),task=link(r.links,t('roleOpen'));
- links.append(record,task);footer.append(elt('span','featured-revision',f.revision),links);body.append(footer);card.append(body);
- const entry={r,card,status,launch,refButton,referenceLabel,hint,zoomIn,zoomOut,reset,host,record,task,viewer:null,state:'preview'};
+ const body=elt('div','role-copy'),nativeMeta=elt('p','featured-native'),motionNote=elt('p','featured-note'),footer=elt('div','role-footer'),links=elt('div','featured-links'),record=link(f.recordPath,t('selectedRecord')),task=link(r.links,t('roleOpen'));
+ links.append(record,task);footer.append(elt('span','featured-revision',f.revision),links);body.append(nativeMeta,motionNote,footer);card.append(body);
+ const entry={r,card,status,launch,refButton,referenceLabel,hint,zoomIn,zoomOut,reset,host,record,task,nativeMeta,motionNote,viewer:null,state:'preview'};
  launch.addEventListener('click',async()=>{
   if(entry.state==='loading'||entry.viewer)return;entry.state='loading';host.dataset.state='loading';updateRoleText(entry);
   try{

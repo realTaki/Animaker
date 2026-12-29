@@ -1,226 +1,301 @@
 {
-  "scope": "Only three user-authorized own full-role GLB exports; no source inputs, donor mesh, third-party raw game asset or separate texture file. Static hero uses same exact full model; preview is actual fixed front view. Qualitative art selection only, no acceptance or default/geometry change.",
+  "scope": "Presentation only: exactly the three user-authorized original full-character exports from the completed Dec 29 role reviews; no replacement of authoring/default pipelines, no new geometry or artistic acceptance. Only the selected project-authored self-contained GLBs and actual original-render crops are staged. Existing fixed design-reference thumbnails and historical model/study records are preserved.",
+  "supersedes": {
+    "commit": "79bf696bce13aeb293d47eb32851958434528f24",
+    "homePresentationReceiptSHA256": "717fe9955f66ae7b3482e2cc509e527b18458c9d37cebaad1e9e7966bd1ff676"
+  },
   "roles": {
     "pilot": {
-      "selectedFrom": "complete",
-      "modelSHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
-      "recordPath": "tasks/pilot/migration-receipt.json",
-      "bytes": 23118640,
+      "selectedFrom": "astra-final-20261229",
+      "modelSHA256": "496ac1581f6caa0627dd0ae9c7f93670cd6701e8c791ebd4ba4bbb5b4709f708",
+      "recordPath": "tasks/pilot/exports/presentation-20261229.md",
+      "bytes": 7589824,
       "native": {
-        "triangles": 311272,
-        "parts": 34,
-        "skinJoints": 158,
-        "clips": 29
+        "parts": 105,
+        "triangles": 59312,
+        "skinJoints": 84,
+        "clips": 5
       },
       "referenceSHA256": "96d258eb87cdb0a9a669f6b1e8b2eeea7d76e250510dc35481b73a0b471a0f4f",
-      "previewSHA256": "d4f16cf28ed6a75687a01fa71b5ec93d90f41b0945dfb3995aa0533e0e10d031",
-      "heroSHA256": "16967c5d8caf9bad924819f1b6429fe4731fa7173460cd7f6aedf8bd03424115",
-      "sourceComparison": "tasks/pilot/studies/skills-rebuild-20261228/experiment.ipynb",
-      "judgment": "Prior R212/R216 assembled role chosen for improved actual hair, coat, boots and side contour (.870 vs .728 new); actual native full model, not merely bust preview. Exact approved ARM64 exported variant; hosted x86 prior profile has different byte identity. Preserve one selected role artifact with recorded original author/export lineage.",
-      "previewSourceBoardSHA256": "58866dfca0da66ea0d44f018b7d7bedadd9c0f856763ab34fd685f462da7ce80",
-      "previewCropBox": [
-        284,
-        124,
-        536,
-        559
+      "previewSHA256": "3eeede60418a15e6cee87f107750786618dfadd456c436a622d333032b72318c",
+      "heroSHA256": "f2ab3b4d3b9298cb7ece005d45523ae6584858c5536ba0795fda5d491194aaa5",
+      "modelSource": "tasks/pilot/exports/presentation-20261229.glb",
+      "sourceRoleReviewCommit": "284ea0ffcec5883ad857991aa20d3ea53269c10b",
+      "authorReviewPath": "tasks/pilot/rebuild/REVIEW.md",
+      "authorReviewSHA256": "d2d8bb3125b44c6453047a2fcfc9199781a3be63f77d1d621789574c3351e07c",
+      "authorReceiptPath": "tasks/pilot/rebuild/evidence/Pilot.anatomy.json",
+      "authorReceiptSHA256": "1f40cf290d5e80e37ee06b486e71fcf8bec1a4213a8d4c80e987df8f8b7fe51a",
+      "sourceDateUTC": "2026-12-29",
+      "artisticGate": "not accepted",
+      "motionScope": [
+        "Named playback: 650 sampled times over the five exported clips; no reported strict crossings, degeneracy or over-threshold folds.",
+        "Intended controls: 354 separately sampled coupled controls from bind passed.",
+        "Separate isolated extremes: knee bend, leg lift, and arm elevation have actual crossings; the independent elbow probe fails beyond its tested supported range. No arbitrary motion or retargeting approval."
       ],
-      "modelSource": "tasks/pilot/exports/presentation-r212-r216.glb",
-      "sourceLicensing": "Project-role authored geometry, original source attribution and MIT code notice retained. This exact GLB has only four internally generated native optical/cartilage/strand pigment images; no raw donor model or upstream coat/legs/emblem image embedded. Authorized public viewer display.",
+      "sourceLicensing": "Original author-built native geometry, painted atlases, rig and motions. The source role README records no external base model, animation or downloaded texture. Existing original source/author credits and docs/licensing-and-provenance.md apply; this is authorized display of the exact project-authored character, not a new licensing claim for references.",
       "embeddedNativeImageSHA256": [
-        "ba27744ad1961a71ec13e43ecbec1eaa6f942bf8c5d6b7f239fe2e27a4731bf6",
-        "e8be7d62b660460c19aadb7c506456de60955e4cdb7ede56bca95e3fc834f598",
-        "d11d4e8707ac9c1d770ab64a9e266433df5655d5ba27cc0672d217af18d1072e",
-        "7bc304679b26049d94ee5451080f3d09cb3ff098a9e04fb1c33424d6cfb4628a"
-      ]
+        "a953b44a168490b038bb9b0ccfcf75238257401c81fd2b0563cd6f29c9a68566",
+        "89534411761e0d3b232781d622340e93521aa63d9ba0ecc12169f43f954d63e2",
+        "fd1aa16a7bb986114123f4e28835faebe72adcfb0da42e2d40fb40a6ccd6a8d4",
+        "1827a89a229f62610389ea36d0677fbfeba61ef094fe3da3cd5246d5743dd84e",
+        "30a05a9351c45184bb8e96e7f48206e60b0a42eea8fd946cbee844c33412f478",
+        "4da7364f0b01fd663a6605c5febbdae56d122ed41330e1aff50f6ed8f5a3d707",
+        "5b86547cf6f622105c0dc7a468a9527f5cb263bca535de397b9311aab9b5b218",
+        "ef7dcbf941080aebd74e02b256313c18cc55ee0993f4bc9854bead703e1045f5",
+        "4305163f1076617791b90be7bb852ece8ab010582b3d670f2ef64dbdeba8ecdd",
+        "83d6c388bbfe3f10a1ed67518bf9fc46f753d84b461d543c6ebef49715a673f0",
+        "9e5659253fedea36c7c2328a2eaf9122bb9e1fc799a28019cfdfc6b73d2d170e",
+        "19828c18b3ef95caadd7fb6bafae02600c3ad637e100233d7a79fb79f7e1364f",
+        "77a93dbd7a9fe468f6db912f0ddfcbfb6c734ead231bca0461b18aa03463ab94",
+        "b83c74b6c35ceced12b9b2c7492ade2c2d343def05b1ed575aff08c26c9a41dc",
+        "a2da950b5e699ef37346fae5307ebb9be548bd7b7abaf09f0998525cb49470d4",
+        "926bdf18630956052768b4ca352eb05281a3fd28a460da30412bfa83a5661edb"
+      ],
+      "actualAuthorRenderCrops": {
+        "preview": {
+          "authorRenderPath": "tasks/pilot/rebuild/output/full.jpg",
+          "authorRenderSHA256": "1c0624692812e550d9b1f93528aa197c3dbfcfeddab220bbac135a0d66320955",
+          "cropXYXY": [
+            0,
+            0,
+            488,
+            1280
+          ],
+          "sourceSize": [
+            2452,
+            1280
+          ],
+          "webpSize": [
+            457,
+            1200
+          ],
+          "webpSHA256": "3eeede60418a15e6cee87f107750786618dfadd456c436a622d333032b72318c",
+          "caption": "Source-free actual full front (0°), from the five-view board.",
+          "derivation": "Crop and proportional resize only, encode WebP quality92; no reference, image synthesis, or retouched geometry."
+        },
+        "hero": {
+          "authorRenderPath": "tasks/pilot/rebuild/output/portrait.jpg",
+          "authorRenderSHA256": "af3a0f3812d333678bb551c3158c488e74aca462c3a584efe2de03a39281c300",
+          "cropXYXY": [
+            489,
+            0,
+            975,
+            528
+          ],
+          "sourceSize": [
+            2442,
+            1059
+          ],
+          "webpSize": [
+            486,
+            528
+          ],
+          "webpSHA256": "f2ab3b4d3b9298cb7ece005d45523ae6584858c5536ba0795fda5d491194aaa5",
+          "caption": "Source-free actual head portrait (26°), from the ten-view board.",
+          "derivation": "Crop and proportional resize only, encode WebP quality92; no reference, image synthesis, or retouched geometry."
+        }
+      },
+      "previousSelection": {
+        "revision": "R212 / R216",
+        "from": "complete",
+        "modelSource": "tasks/pilot/exports/presentation-r212-r216.glb",
+        "sha256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+        "recordPath": "tasks/pilot/migration-receipt.json"
+      }
     },
     "manju": {
-      "selectedFrom": "fresh-rebuild",
-      "modelSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
-      "recordPath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb",
-      "bytes": 2202444,
+      "selectedFrom": "astra-final-20261229",
+      "modelSHA256": "2b461b5990c2b04769f97b4bc061073e2933c6285a2c8035de63302365d6aadf",
+      "recordPath": "tasks/manju/exports/presentation-20261229.md",
+      "bytes": 6183120,
       "native": {
-        "triangles": 43002,
-        "parts": 85,
-        "skinJoints": 18,
-        "clips": 3
+        "parts": 104,
+        "triangles": 59982,
+        "skinJoints": 73,
+        "clips": 6
       },
       "referenceSHA256": "b7068c67399fe2d2257c24ba3572ca037e873754c0b00a6b720452173431346f",
-      "previewSHA256": "a5fffaef20bf5906ceda5a62abbb510ddf79d8ddc9dc1d11bde958fbd92ce871",
-      "heroSHA256": "80cc0fd3105788752bef7623c4345c05db0905a07eb11cf3a8141b61fc0e3418",
-      "sourceComparison": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb",
-      "judgment": "Only authored actual full-body model; prior R85 more coherent bust but not full character, therefore omitted from home per full-model requirement. Same actual native whole WIP as role reader; no art pass.",
-      "nativePresentationCapture": {
-        "schemaVersion": 1,
-        "sourceModelSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
-        "sourceRendererSHA256": "1e3a2010dd14b4e0a9039d2120ebb89ee794eae6892f2c63628a010687048968",
-        "framing": {
-          "tw": 800,
-          "th": 800,
-          "cols": 1,
-          "rows": 1,
-          "tiles": [
-            {
-              "key": "selected",
-              "yaw": 35,
-              "look": "paint",
-              "target": [
-                0,
-                1.39,
-                0
-              ],
-              "half": 0.34
-            }
-          ]
+      "previewSHA256": "9134338af87b840ac15f93b895144ad8c9c0ad03a358d24092ae6430f01f3d63",
+      "heroSHA256": "08515c8cd7b52822a2499f510ed2c9e49dbf877b6fcf938e5c61e01283b2348f",
+      "modelSource": "tasks/manju/exports/presentation-20261229.glb",
+      "sourceRoleReviewCommit": "3ccc308cd7153e1b306deba3655ad32cc18a13f4",
+      "authorReviewPath": "tasks/manju/studio/REVIEW.md",
+      "authorReviewSHA256": "62dbe95e5c663331eb87461a92e2430ef3b383c88adc3cf650ac4a0a33368aa1",
+      "authorReceiptPath": "tasks/manju/studio/evidence/Manju.receipt.json",
+      "authorReceiptSHA256": "8b41464f80c515ed450bfa52e44e6bb90505a01e49c892204ff413ec77999561",
+      "sourceDateUTC": "2026-12-29",
+      "artisticGate": "not accepted",
+      "motionScope": [
+        "Named playback: 1,230 key/midpoint samples across six clips; no reported strict crossings.",
+        "Intended controls: 130 declared poses including rest had no affected poses; separate facial and footwear domains measured.",
+        "Separate isolated/compound extremes: independent inward upper-arm poses intersect adjacent garments, and uncompensated compound head rotation crosses. No arbitrary motion or retargeting approval."
+      ],
+      "sourceLicensing": "Original role-authored geometry, skin, animation and procedural pigment. The source role README records no old model geometry, reference pixels or third-party textures embedded in this final export. Existing docs/licensing-and-provenance.md apply; authorized display of the exact project-authored character only.",
+      "embeddedNativeImageSHA256": [
+        "b443f9078405bab1e83d3cb8dfc56c4cee41dc0ef8c65e85a7f5c487c64677be",
+        "0f827bf578eb63d7a9d1a3787b7eb6844e7b04d1d26b9b8142c5ebcdb108408f",
+        "6d4baa19274c522e6f6037f2b7415e9942399ebea8ac723c0ac499bd29c085bf",
+        "a7baa3a1dd66ea66e6fbc948ccdf25a33174521f44798161bb2a20b19d9ca4f8",
+        "55a67ba15c33c0f3cadeb0d40dbf33171c5c4f69516d4845a4be8409f7fd5d86",
+        "9cf73333bdfd1e17a6931c3bf7fe3fb42f6e1dd8ab887ef31ecf84afffaabd87",
+        "e20a27a5fa077af8ca483a594a5ac01cd07161f1ba031f77c03c888692562654",
+        "683093874615c433c0c7c7de1c2c4c433a9e881d88b2fb7b1f741a01c68b44fd",
+        "d3294b8d3f127b05e09cb2d02938bc49a9c9b0d2ceeb09563ccabc582cf8b862",
+        "2231c1974f88bb5adf9d91eadc6fd46bc641e3b4fcb353a4e0883d0d847b8ea4",
+        "59c5e73d576ad6988fd8ad01832244eeae8544e15f1580cb94e3b633a567ff6a",
+        "341a4ff0a47bd8156c75099f481756d206f9848cc85369fcf63c92faef13a362",
+        "25beb406d953b53bec84a18257514d2ae9e73e27e47faa56e801bf25e1e34fcc",
+        "610e0ffec0714be2513b1a1a81c135ecd24a1bbb2d77629890066365b6004b25",
+        "554f006695cbe63827fdc763bbd6ee66c3753cfcd669b92f16cf9b46323df107"
+      ],
+      "actualAuthorRenderCrops": {
+        "preview": {
+          "authorRenderPath": "tasks/manju/studio/evidence/Manju-turn.png",
+          "authorRenderSHA256": "b682732d450b63134b11fcd8e77c0b09fd2981780895705b7f81dc9b08aaf80a",
+          "cropXYXY": [
+            0,
+            104,
+            636,
+            1304
+          ],
+          "sourceSize": [
+            2753,
+            1304
+          ],
+          "webpSize": [
+            636,
+            1200
+          ],
+          "webpSHA256": "9134338af87b840ac15f93b895144ad8c9c0ad03a358d24092ae6430f01f3d63",
+          "caption": "Source-free actual full front (0° yaw) from the final turnaround board, header excluded.",
+          "derivation": "Crop and proportional resize only, encode WebP quality92; no reference, image synthesis, or retouched geometry."
         },
-        "runtime": "Chromium 159.0.8154.112 snap",
-        "actualLoaderReceipt": {
-          "selected": {
-            "mesh": 85,
-            "skin": 85,
-            "tri": 43002,
-            "vertices": 22337,
-            "attributes": {
-              "position": 85,
-              "normal": 85,
-              "uv": 85,
-              "skinIndex": 85,
-              "skinWeight": 85,
-              "color": 27
-            },
-            "clips": [
-              {
-                "name": "Look right and return",
-                "duration": 1,
-                "tracks": 1
-              },
-              {
-                "name": "Gentle wave and return",
-                "duration": 1,
-                "tracks": 3
-              },
-              {
-                "name": "Step in place and return",
-                "duration": 1,
-                "tracks": 4
-              }
-            ],
-            "bounds": [
-              [
-                -0.39117603692054753,
-                0.010920001027882209,
-                -0.1466050148010254
-              ],
-              [
-                0.39117603692054753,
-                1.6798036837005617,
-                0.12738832831382751
-              ]
-            ],
-            "pose": {
-              "checked": 12,
-              "moved": 1,
-              "maxDelta": 0.029644822381271294
-            }
-          }
-        },
-        "rawCaptureSHA256": "6c1b1bee9aabc9254c788928e340e15f2bb7a3999a5913f720a668802191178d",
-        "heroSHA256": "80cc0fd3105788752bef7623c4345c05db0905a07eb11cf3a8141b61fc0e3418",
-        "scope": "Presentation only; exact native current WIP geometry and stock WebGL renderer. No new modeling/art evidence."
+        "hero": {
+          "authorRenderPath": "tasks/manju/studio/evidence/Manju.face.png",
+          "authorRenderSHA256": "0c940467cc019c2275f2004f48ab8e2740a2d42438dce583435491385f49b8f0",
+          "cropXYXY": [
+            514,
+            0,
+            1026,
+            512
+          ],
+          "sourceSize": [
+            1540,
+            1618
+          ],
+          "webpSize": [
+            512,
+            512
+          ],
+          "webpSHA256": "08515c8cd7b52822a2499f510ed2c9e49dbf877b6fcf938e5c61e01283b2348f",
+          "caption": "Source-free actual facial portrait (29° yaw) from the final expression board, label excluded.",
+          "derivation": "Crop and proportional resize only, encode WebP quality92; no reference, image synthesis, or retouched geometry."
+        }
+      },
+      "previousSelection": {
+        "revision": "43,002T",
+        "from": "fresh-rebuild",
+        "modelSource": "tasks/manju/studies/skills-rebuild-20261228/manju-rebuild.glb",
+        "sha256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+        "recordPath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb"
       }
     },
     "willow": {
-      "selectedFrom": "fresh-rebuild",
-      "modelSHA256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
-      "recordPath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb",
-      "bytes": 2295508,
+      "selectedFrom": "astra-final-20261229",
+      "modelSHA256": "11ec1504911ff4a71b29b8e2afc74ebb873f3f6f27455e35e200882667cf4f68",
+      "recordPath": "tasks/willow/exports/presentation-20261229.md",
+      "bytes": 12497276,
       "native": {
-        "triangles": 43754,
-        "parts": 99,
-        "skinJoints": 19,
-        "clips": 1
+        "parts": 78,
+        "triangles": 59996,
+        "skinJoints": 68,
+        "clips": 8
       },
       "referenceSHA256": "5092870e22987c25ee926ca43f84ab9fe040f44df292f37c740e697d68561e46",
-      "previewSHA256": "89609e705cb99c1e988e836cb0f691bd643af574c773b4654a0c1b481a8d546a",
-      "heroSHA256": "3ae1a8620f88777a47e0de1697fd60c005dd7b640629ead812153b6b4eab9638",
-      "sourceComparison": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb",
-      "judgment": "New actual full WIP closer head/body profile and mean source contour (.72228→.76864 IoU descriptive); prior role more ornamented but wrong face/hair form. Not accepted art.",
-      "nativePresentationCapture": {
-        "schemaVersion": 1,
-        "sourceModelSHA256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
-        "sourceRendererSHA256": "1e3a2010dd14b4e0a9039d2120ebb89ee794eae6892f2c63628a010687048968",
-        "framing": {
-          "tw": 800,
-          "th": 800,
-          "cols": 2,
-          "rows": 1,
-          "tiles": [
-            {
-              "key": "selected",
-              "yaw": 0,
-              "look": "paint",
-              "target": [
-                0,
-                1.405,
-                0
-              ],
-              "half": 0.43
-            },
-            {
-              "key": "selected",
-              "yaw": 35,
-              "look": "paint",
-              "target": [
-                0,
-                1.405,
-                0
-              ],
-              "half": 0.43
-            }
-          ]
+      "previewSHA256": "99eaa0a647080ed3fe2ff2787c9fe6d5e33d70cdc21caf5b6c218926ac871ae0",
+      "heroSHA256": "27b83deb9cb48b49447aee1637f78041144f297d3ea6e2f36b95dd05ad42a409",
+      "modelSource": "tasks/willow/exports/presentation-20261229.glb",
+      "sourceRoleReviewCommit": "e96b9f79a8824a902a8c83ce28bdb7bc98a31b11",
+      "authorReviewPath": "tasks/willow/atelier/RETROSPECTIVE.md",
+      "authorReviewSHA256": "7ce7e0f0ca75cfe62f231e20368c8f772a5e6dfdbe512cdde03129ab3d4b7f7b",
+      "authorReceiptPath": "tasks/willow/atelier/evidence/checks.json",
+      "authorReceiptSHA256": "dad616859ce7f936395b1d00fc0ae24e236c8f17ace36d67bae7bd2f5461002c",
+      "sourceDateUTC": "2026-12-29",
+      "artisticGate": "not accepted",
+      "motionScope": [
+        "Named playback: 5,280 key/midpoint samples across eight clips; no reported strict/degenerate/severe-frame failures.",
+        "Intended controls: 63 combined head poses passed; 495 coupled arm controls had 14→0 affected cases under the declared fixed external controls.",
+        "Separate out-of-envelope stress: 13 of 24 poses failed. No arbitrary motion or retargeting approval."
+      ],
+      "sourceLicensing": "Original role-authored geometry, rig, motion and textures. The source role README records no source reference pixels or third-party game mesh/textures embedded in the character. Existing docs/licensing-and-provenance.md and Willow input attribution apply; authorized display of the exact project-authored character only.",
+      "embeddedNativeImageSHA256": [
+        "5c5c0ed1fc64a5befcd67b3d04cb96712d2f6602e9100f3df3dcf91a04a81ff3",
+        "3f9b1ef10fe72b531a0d0c68b8b27e7cdc83df6ad87f882b9625e7d2c51aa2db",
+        "a3d341424137f3d67855b43801687571f96f5e4852f97269229bd2c9b553165a",
+        "d2e7d571f56994720397a1309791873c60abccea0e138c618b7b7eacd37e0f1a",
+        "c2bb1c5b658be5d26756b03163b53f042e858459b906c3b5bebfe68736d7c28f",
+        "576a84bac7a69185104543d40e28fbb9579fe548486b1f7a383bab27ad2761eb",
+        "8d2b6cb77613d8f5b131897e07987449e5f951b695b24ebacbe8376ed5d019a1",
+        "ef7b39010e24630376c96c5e256a150dca51d46146e02dcda5773962e7add94e",
+        "0a94775dbd9d8e6318a22fee06ef38c928b1344b9965bf27d944a11852f59600",
+        "b35140abf685071bac6b53a3b1762a72ce77950381ccf601a628641c50425e2c",
+        "fea33898c635b2dba77ec05005aac3bf4810885fe6188d0f649d16dbe5c4872a",
+        "eefef8a7294c32a05161560a93c8bf262abc2467f3096b697a333d85a843f41e",
+        "e491cab62e12250cc76b3bb5998be80fef44252cbcfd6f4a21dafa7656a7f1db",
+        "6f1b19608eeb0e297768ae9f0362ebf95b8e3568d20e677da1c39c7034839c17",
+        "64cdaebc979b6ecc2ea6aa7f28484aa9d78506d7602344e32180b8bd88fd2127",
+        "b2d6c690182748329a736ac5fa71e20c8cbbf56577413905fd054908cc1755e6"
+      ],
+      "actualAuthorRenderCrops": {
+        "preview": {
+          "authorRenderPath": "tasks/willow/atelier/evidence/character.png",
+          "authorRenderSHA256": "be39c67fc4d190b72668055e193f1bf5c4df26c63b42555d3eb2f8ccd31bf4c3",
+          "cropXYXY": [
+            687,
+            82,
+            1039,
+            955
+          ],
+          "sourceSize": [
+            1770,
+            989
+          ],
+          "webpSize": [
+            352,
+            873
+          ],
+          "webpSHA256": "99eaa0a647080ed3fe2ff2787c9fe6d5e33d70cdc21caf5b6c218926ac871ae0",
+          "caption": "Source-free actual full front, the front panel from the final character board.",
+          "derivation": "Crop and proportional resize only, encode WebP quality92; no reference, image synthesis, or retouched geometry."
         },
-        "runtime": "Chromium 159.0.8154.112 snap",
-        "actualLoaderReceipt": {
-          "selected": {
-            "mesh": 99,
-            "skin": 99,
-            "tri": 43754,
-            "vertices": 22610,
-            "attributes": {
-              "position": 99,
-              "normal": 99,
-              "uv": 99,
-              "skinIndex": 99,
-              "skinWeight": 99
-            },
-            "clips": [
-              {
-                "name": "Willow_idle_turn_demo",
-                "duration": 4,
-                "tracks": 5
-              }
-            ],
-            "bounds": [
-              [
-                -0.313050177693367,
-                0.004000003527849905,
-                -0.22952292816340925
-              ],
-              [
-                0.313050177693367,
-                1.8023889171600342,
-                0.13255639376863837
-              ]
-            ],
-            "pose": {
-              "checked": 12,
-              "moved": 9,
-              "maxDelta": 0.02050352729409203
-            }
-          }
-        },
-        "rawCaptureSHA256": "fcb964d23bbf76e7e4aba26169208957f47fc2cc36a1e700d2506c9b158652f3",
-        "scope": "Presentation only; exact prior WIP geometry and original stock WebGL renderer, two rest-pose view cameras. No new modeling/art evidence.",
-        "heroSHA256": "3ae1a8620f88777a47e0de1697fd60c005dd7b640629ead812153b6b4eab9638"
+        "hero": {
+          "authorRenderPath": "tasks/willow/atelier/evidence/character.png",
+          "authorRenderSHA256": "be39c67fc4d190b72668055e193f1bf5c4df26c63b42555d3eb2f8ccd31bf4c3",
+          "cropXYXY": [
+            20,
+            82,
+            670,
+            732
+          ],
+          "sourceSize": [
+            1770,
+            989
+          ],
+          "webpSize": [
+            650,
+            650
+          ],
+          "webpSHA256": "27b83deb9cb48b49447aee1637f78041144f297d3ea6e2f36b95dd05ad42a409",
+          "caption": "Source-free actual portrait, the large head panel from the same final character board.",
+          "derivation": "Crop and proportional resize only, encode WebP quality92; no reference, image synthesis, or retouched geometry."
+        }
+      },
+      "previousSelection": {
+        "revision": "43,754T",
+        "from": "fresh-rebuild",
+        "modelSource": "tasks/willow/studies/skills-rebuild-20261228/output/willow-rebuilt.glb",
+        "sha256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
+        "recordPath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb"
       }
     }
   }

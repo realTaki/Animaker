@@ -1,5 +1,5 @@
 {
-  "edition": "2026-12-28",
+  "edition": "2026-12-29",
   "ui": {
     "title": {
       "en": "Animake — From concept to editable 3D",
@@ -38,8 +38,8 @@
       "zh": "查看建模任务"
     },
     "heroCaption": {
-      "en": "Current best studies · 35°",
-      "zh": "当前最佳研究版本 · 35°"
+      "en": "Latest full-character exports · 29 Dec",
+      "zh": "最新完整角色导出 · 12月29日"
     },
     "studioTitle": {
       "en": "Modeling tasks",
@@ -186,8 +186,8 @@
       "zh": "来源与许可"
     },
     "footerDate": {
-      "en": "Updated 28 Dec 2026",
-      "zh": "更新于 2026.12.28"
+      "en": "Updated 29 Dec 2026",
+      "zh": "更新于 2026.12.29"
     },
     "langLabel": {
       "en": "Choose language",
@@ -220,10 +220,6 @@
     "imageAltFront": {
       "en": "front view of actual exported geometry",
       "zh": "真实导出几何正面"
-    },
-    "imageAlt35": {
-      "en": "35-degree view of actual exported geometry",
-      "zh": "真实导出几何 35° 视角"
     },
     "imageAltRef": {
       "en": "fixed cropped AI-generated design reference",
@@ -356,6 +352,26 @@
     "viewerKeyboard": {
       "en": "Arrow keys rotate; plus/minus zoom; Home resets",
       "zh": "方向键旋转、加减键缩放、Home 重置"
+    },
+    "imageAltPortrait": {
+      "en": "Actual exported character portrait",
+      "zh": "实际角色导出肖像"
+    },
+    "nativeTriangles": {
+      "en": "triangles",
+      "zh": "三角面"
+    },
+    "nativeMeshes": {
+      "en": "meshes",
+      "zh": "网格"
+    },
+    "nativeJoints": {
+      "en": "joints",
+      "zh": "骨骼"
+    },
+    "nativeClips": {
+      "en": "clips",
+      "zh": "动作"
     }
   },
   "roles": [
@@ -372,8 +388,8 @@
         "zh": "蓝发参考角色。研究重点为斜视角眼部可读性、分层发型以及可移植光学与材质结构。"
       },
       "notes": {
-        "en": "Export checked; artistic likeness not yet accepted. Captured 28 Dec 2026, 00:03 UTC.",
-        "zh": "导出已核验；整体美术尚未验收。截图：2026.12.28 00:03 UTC。"
+        "en": "Named playback checked; some isolated joint extremes still intersect.",
+        "zh": "已检查指定动作；部分单关节极限姿态仍有穿插。"
       },
       "links": "tasks/pilot/README.md",
       "snapshot": {
@@ -384,7 +400,7 @@
         "artisticGate": "not accepted",
         "sourceReceipt": "tasks/pilot/migration-receipt.json"
       },
-      "shortRevision": "R212 / R216",
+      "shortRevision": "Astra · 2026-12-29",
       "researchStates": [
         {
           "id": "head-study",
@@ -655,29 +671,86 @@
               }
             }
           ]
+        },
+        {
+          "id": "astra-final-20261229",
+          "label": {
+            "en": "Complete character export",
+            "zh": "完整角色导出"
+          },
+          "revision": "Astra · 2026-12-29",
+          "dateUTC": "2026-12-29",
+          "statusLabel": {
+            "en": "Complete export · Art pending",
+            "zh": "完整导出 · 美术待验收"
+          },
+          "note": {
+            "en": "Named playback checked; some isolated joint extremes still intersect.",
+            "zh": "已检查指定动作；部分单关节极限姿态仍有穿插。"
+          },
+          "detail": {
+            "en": "Native full character, 59,312 triangles, 105 mesh parts, 84 skin joints, 5 exported clips. Export and named playback checked, artistic likeness not yet accepted.",
+            "zh": "原生完整角色，59,312三角面、105个网格、84根骨骼、5段导出动作。已检查导出与指定动作；美术尚未验收。"
+          },
+          "evidencePath": "tasks/pilot/exports/presentation-20261229.md",
+          "evidenceLabel": {
+            "en": "Export and scoped review receipt",
+            "zh": "导出与范围核验记录"
+          },
+          "provenance": {
+            "glbSHA256": "496ac1581f6caa0627dd0ae9c7f93670cd6701e8c791ebd4ba4bbb5b4709f708",
+            "localAuthorReviewCommit": "284ea0ffcec5883ad857991aa20d3ea53269c10b",
+            "sourceReceiptSHA256": "1f40cf290d5e80e37ee06b486e71fcf8bec1a4213a8d4c80e987df8f8b7fe51a",
+            "priorPresentation": {
+              "revision": "R212 / R216",
+              "from": "complete",
+              "modelSource": "tasks/pilot/exports/presentation-r212-r216.glb",
+              "sha256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
+              "recordPath": "tasks/pilot/migration-receipt.json"
+            }
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Actual front",
+                "zh": "实际正面"
+              },
+              "reference": "assets/pilot-fresh-rebuild-0-source.webp",
+              "render": "assets/pilot-final-20261229-front.webp",
+              "referenceLabel": {
+                "en": "Existing fixed design reference",
+                "zh": "既有固定设计参考"
+              },
+              "renderLabel": {
+                "en": "Exact final model render",
+                "zh": "实际完整模型渲染"
+              }
+            }
+          ]
         }
       ],
       "featured": {
-        "from": "complete",
-        "revision": "R212 / R216",
+        "from": "astra-final-20261229",
+        "revision": "Astra · 2026-12-29",
         "statusLabel": {
-          "en": "WIP",
-          "zh": "未验收"
+          "en": "Complete export · Art pending",
+          "zh": "完整导出 · 美术待验收"
         },
         "reference": "assets/pilot-fresh-rebuild-0-source.webp",
-        "preview": "assets/pilot-featured-full.webp",
-        "hero": "assets/pilot-render-35.webp",
-        "modelSource": "tasks/pilot/exports/presentation-r212-r216.glb",
+        "preview": "assets/pilot-final-20261229-front.webp",
+        "hero": "assets/pilot-final-20261229-portrait.webp",
+        "modelSource": "tasks/pilot/exports/presentation-20261229.glb",
         "publicModel": "models/pilot.glb",
-        "sourceModelSHA256": "debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede",
-        "bytes": 23118640,
+        "sourceModelSHA256": "496ac1581f6caa0627dd0ae9c7f93670cd6701e8c791ebd4ba4bbb5b4709f708",
+        "bytes": 7589824,
         "native": {
-          "triangles": 311272,
-          "parts": 34,
-          "skinJoints": 158,
-          "clips": 29
+          "parts": 105,
+          "triangles": 59312,
+          "skinJoints": 84,
+          "clips": 5
         },
-        "recordPath": "tasks/pilot/migration-receipt.json"
+        "recordPath": "tasks/pilot/exports/presentation-20261229.md"
       }
     },
     {
@@ -693,8 +766,8 @@
         "zh": "深色头发、红瞳和水手服。分离的发层、中性头部和表情使物理间隙测试成为可能。"
       },
       "notes": {
-        "en": "Export checked; artistic likeness not yet accepted. Captured 28 Dec 2026, 00:03 UTC.",
-        "zh": "导出已核验；整体美术尚未验收。截图：2026.12.28 00:03 UTC。"
+        "en": "Named playback checked; isolated sleeve/head stress remains unresolved.",
+        "zh": "已检查指定动作；孤立袖部与头部极限姿态仍未解决。"
       },
       "links": "tasks/manju/README.md",
       "snapshot": {
@@ -705,7 +778,7 @@
         "artisticGate": "not accepted",
         "sourceReceipt": "tasks/manju/migration-receipt.json"
       },
-      "shortRevision": "R85",
+      "shortRevision": "Astra · 2026-12-29",
       "researchStates": [
         {
           "id": "native-r3",
@@ -1320,29 +1393,86 @@
               }
             }
           ]
+        },
+        {
+          "id": "astra-final-20261229",
+          "label": {
+            "en": "Complete character export",
+            "zh": "完整角色导出"
+          },
+          "revision": "Astra · 2026-12-29",
+          "dateUTC": "2026-12-29",
+          "statusLabel": {
+            "en": "Complete export · Art pending",
+            "zh": "完整导出 · 美术待验收"
+          },
+          "note": {
+            "en": "Named playback checked; isolated sleeve/head stress remains unresolved.",
+            "zh": "已检查指定动作；孤立袖部与头部极限姿态仍未解决。"
+          },
+          "detail": {
+            "en": "Native full character, 59,982 triangles, 104 mesh parts, 73 skin joints, 6 exported clips. Export and named playback checked, artistic likeness not yet accepted.",
+            "zh": "原生完整角色，59,982三角面、104个网格、73根骨骼、6段导出动作。已检查导出与指定动作；美术尚未验收。"
+          },
+          "evidencePath": "tasks/manju/exports/presentation-20261229.md",
+          "evidenceLabel": {
+            "en": "Export and scoped review receipt",
+            "zh": "导出与范围核验记录"
+          },
+          "provenance": {
+            "glbSHA256": "2b461b5990c2b04769f97b4bc061073e2933c6285a2c8035de63302365d6aadf",
+            "localAuthorReviewCommit": "3ccc308cd7153e1b306deba3655ad32cc18a13f4",
+            "sourceReceiptSHA256": "8b41464f80c515ed450bfa52e44e6bb90505a01e49c892204ff413ec77999561",
+            "priorPresentation": {
+              "revision": "43,002T",
+              "from": "fresh-rebuild",
+              "modelSource": "tasks/manju/studies/skills-rebuild-20261228/manju-rebuild.glb",
+              "sha256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
+              "recordPath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb"
+            }
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Actual front",
+                "zh": "实际正面"
+              },
+              "reference": "assets/manju-fresh-rebuild-0-source.webp",
+              "render": "assets/manju-final-20261229-front.webp",
+              "referenceLabel": {
+                "en": "Existing fixed design reference",
+                "zh": "既有固定设计参考"
+              },
+              "renderLabel": {
+                "en": "Exact final model render",
+                "zh": "实际完整模型渲染"
+              }
+            }
+          ]
         }
       ],
       "featured": {
-        "from": "fresh-rebuild",
-        "revision": "43,002T",
+        "from": "astra-final-20261229",
+        "revision": "Astra · 2026-12-29",
         "statusLabel": {
-          "en": "WIP",
-          "zh": "未验收"
+          "en": "Complete export · Art pending",
+          "zh": "完整导出 · 美术待验收"
         },
         "reference": "assets/manju-fresh-rebuild-0-source.webp",
-        "preview": "assets/manju-fresh-rebuild-0-model.webp",
-        "hero": "assets/manju-featured-35.webp",
-        "modelSource": "tasks/manju/studies/skills-rebuild-20261228/manju-rebuild.glb",
+        "preview": "assets/manju-final-20261229-front.webp",
+        "hero": "assets/manju-final-20261229-portrait.webp",
+        "modelSource": "tasks/manju/exports/presentation-20261229.glb",
         "publicModel": "models/manju.glb",
-        "sourceModelSHA256": "f0bdb9c45d722cc6333d8211ef24bb41a090a807d85f3791aae7cc9e5ddd77dc",
-        "bytes": 2202444,
+        "sourceModelSHA256": "2b461b5990c2b04769f97b4bc061073e2933c6285a2c8035de63302365d6aadf",
+        "bytes": 6183120,
         "native": {
-          "triangles": 43002,
-          "parts": 85,
-          "skinJoints": 18,
-          "clips": 3
+          "parts": 104,
+          "triangles": 59982,
+          "skinJoints": 73,
+          "clips": 6
         },
-        "recordPath": "tasks/manju/studies/skills-rebuild-20261228/experiment.ipynb"
+        "recordPath": "tasks/manju/exports/presentation-20261229.md"
       }
     },
     {
@@ -1358,8 +1488,8 @@
         "zh": "金发剑士概念。头部和发型研究并行于可动身体及服装；持续记录参考图中的风格不一致。"
       },
       "notes": {
-        "en": "Export checked; artistic likeness not yet accepted. Captured 28 Dec 2026, 00:03 UTC.",
-        "zh": "导出已核验；整体美术尚未验收。截图：2026.12.28 00:03 UTC。"
+        "en": "Named playback checked; 13/24 separate stress poses fail.",
+        "zh": "已检查指定动作；另测的24个极限姿态中13个失败。"
       },
       "links": "tasks/willow/README.md",
       "snapshot": {
@@ -1370,7 +1500,7 @@
         "artisticGate": "not accepted",
         "sourceReceipt": "tasks/willow/migration-receipt.json"
       },
-      "shortRevision": "R49",
+      "shortRevision": "R289 · 2026-12-29",
       "researchStates": [
         {
           "id": "groom",
@@ -1763,29 +1893,86 @@
               }
             }
           ]
+        },
+        {
+          "id": "astra-final-20261229",
+          "label": {
+            "en": "Complete character export",
+            "zh": "完整角色导出"
+          },
+          "revision": "R289 · 2026-12-29",
+          "dateUTC": "2026-12-29",
+          "statusLabel": {
+            "en": "Complete export · Art pending",
+            "zh": "完整导出 · 美术待验收"
+          },
+          "note": {
+            "en": "Named playback checked; 13/24 separate stress poses fail.",
+            "zh": "已检查指定动作；另测的24个极限姿态中13个失败。"
+          },
+          "detail": {
+            "en": "Native full character, 59,996 triangles, 78 mesh parts, 68 skin joints, 8 exported clips. Export and named playback checked, artistic likeness not yet accepted.",
+            "zh": "原生完整角色，59,996三角面、78个网格、68根骨骼、8段导出动作。已检查导出与指定动作；美术尚未验收。"
+          },
+          "evidencePath": "tasks/willow/exports/presentation-20261229.md",
+          "evidenceLabel": {
+            "en": "Export and scoped review receipt",
+            "zh": "导出与范围核验记录"
+          },
+          "provenance": {
+            "glbSHA256": "11ec1504911ff4a71b29b8e2afc74ebb873f3f6f27455e35e200882667cf4f68",
+            "localAuthorReviewCommit": "e96b9f79a8824a902a8c83ce28bdb7bc98a31b11",
+            "sourceReceiptSHA256": "dad616859ce7f936395b1d00fc0ae24e236c8f17ace36d67bae7bd2f5461002c",
+            "priorPresentation": {
+              "revision": "43,754T",
+              "from": "fresh-rebuild",
+              "modelSource": "tasks/willow/studies/skills-rebuild-20261228/output/willow-rebuilt.glb",
+              "sha256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
+              "recordPath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb"
+            }
+          },
+          "views": [
+            {
+              "id": "front",
+              "label": {
+                "en": "Actual front",
+                "zh": "实际正面"
+              },
+              "reference": "assets/willow-fresh-rebuild-0-source.webp",
+              "render": "assets/willow-final-20261229-front.webp",
+              "referenceLabel": {
+                "en": "Existing fixed design reference",
+                "zh": "既有固定设计参考"
+              },
+              "renderLabel": {
+                "en": "Exact final model render",
+                "zh": "实际完整模型渲染"
+              }
+            }
+          ]
         }
       ],
       "featured": {
-        "from": "fresh-rebuild",
-        "revision": "43,754T",
+        "from": "astra-final-20261229",
+        "revision": "R289 · 2026-12-29",
         "statusLabel": {
-          "en": "WIP",
-          "zh": "未验收"
+          "en": "Complete export · Art pending",
+          "zh": "完整导出 · 美术待验收"
         },
         "reference": "assets/willow-fresh-rebuild-0-source.webp",
-        "preview": "assets/willow-fresh-rebuild-0-model.webp",
-        "hero": "assets/willow-featured-35.webp",
-        "modelSource": "tasks/willow/studies/skills-rebuild-20261228/output/willow-rebuilt.glb",
+        "preview": "assets/willow-final-20261229-front.webp",
+        "hero": "assets/willow-final-20261229-portrait.webp",
+        "modelSource": "tasks/willow/exports/presentation-20261229.glb",
         "publicModel": "models/willow.glb",
-        "sourceModelSHA256": "633d6b50db42d0642c54d3b925ca1d341a1e6b4d6abea1cecd485e031526b35f",
-        "bytes": 2295508,
+        "sourceModelSHA256": "11ec1504911ff4a71b29b8e2afc74ebb873f3f6f27455e35e200882667cf4f68",
+        "bytes": 12497276,
         "native": {
-          "triangles": 43754,
-          "parts": 99,
-          "skinJoints": 19,
-          "clips": 1
+          "parts": 78,
+          "triangles": 59996,
+          "skinJoints": 68,
+          "clips": 8
         },
-        "recordPath": "tasks/willow/studies/skills-rebuild-20261228/experiment.ipynb"
+        "recordPath": "tasks/willow/exports/presentation-20261229.md"
       }
     }
   ],
