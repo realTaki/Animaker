@@ -1,0 +1,18 @@
+import * as T from '${ANIMAKE_HISTORICAL_REPO_ROOT}/node_modules/three/build/three.module.js';
+import {GLTFLoader} from '${ANIMAKE_HISTORICAL_REPO_ROOT}/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
+const cfg=window.CFG,W=cfg.W,H=cfg.H,C=cfg.cols,RR=Math.ceil(cfg.views.length/C);
+const cvs=document.createElement('canvas');cvs.width=C*W;cvs.height=RR*H;document.body.style.margin='0';document.body.appendChild(cvs);const ctx=cvs.getContext('2d');
+const r=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:false});r.setPixelRatio(1);r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.NoToneMapping;r.setSize(W,H,false);
+const scene=new T.Scene();scene.background=new T.Color(0xf7f4ee);scene.add(new T.HemisphereLight(0xffffff,0xa4a4b1,1.55));const l=new T.DirectionalLight(0xfff8ee,2);scene.add(l);
+const gl=new GLTFLoader(),load=b=>new Promise((a,j)=>gl.parse(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer,'',a,j));
+const rest=new Map(),probe=new WeakMap();function restore(g){g.scene.traverse(o=>{if(!rest.has(o))rest.set(o,[o.position.clone(),o.quaternion.clone(),o.scale.clone(),o.morphTargetInfluences?.slice()]);let [p,q,s,m]=rest.get(o);o.position.copy(p);o.quaternion.copy(q);o.scale.copy(s);if(m)o.morphTargetInfluences.splice(0,m.length,...m);});g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})}
+function bind(g,clip,t){restore(g);let m=null;if(clip){m=new T.AnimationMixer(g.scene);let a=g.animations.find(c=>c.name===clip);if(!a)throw Error(clip);m.clipAction(a).setLoop(T.LoopOnce,1).play();m.setTime(t);g.scene.updateMatrixWorld(true);g.scene.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})}return m}
+function sample(g){let m=null;g.scene.traverse(o=>{if(o.isSkinnedMesh)m=o});if(!m)throw Error('no skin');let q=[];for(let i=0;i<m.geometry.attributes.position.count;i++){let a=new T.Vector3();m.getVertexPosition(i,a);m.localToWorld(a);q.push(a)}return {mesh:m,pts:q}}
+(async()=>{let data={};for(let [n,b]of Object.entries(cfg.assets))data[n]=await load(b);const roster={};for(let[n,g]of Object.entries(data)){restore(g);let {mesh,pts}=sample(g);probe.set(g,pts);roster[n]={nativeT:mesh.geometry.index.count/3,nativeV:mesh.geometry.attributes.position.count,nativeJoints:mesh.skeleton.bones.length,clips:g.animations.map(a=>[a.name,a.duration,a.tracks.length])}}
+const rows=[];for(let i=0;i<cfg.views.length;i++){const v=cfg.views[i],g=data[v.asset],cx=data.context;bind(g,v.clip,v.time);bind(cx,v.clip,v.time);let pts=sample(g).pts,orig=probe.get(g),max=0,moved=0;for(let a=0;a<pts.length;a++){let d=pts[a].distanceTo(orig[a]);max=Math.max(max,d);moved+=d>1e-7}
+ scene.add(g.scene);scene.add(cx.scene);const a=v.yaw*Math.PI/180,pi=v.elev*Math.PI/180,n=new T.Vector3(Math.sin(a)*Math.cos(pi),Math.sin(pi),Math.cos(a)*Math.cos(pi)),right=new T.Vector3(Math.cos(a),0,-Math.sin(a)),up=new T.Vector3().crossVectors(n,right),t=new T.Vector3(...v.target),s=v.span/2;
+ let c=new T.OrthographicCamera(-s,s,s,-s,.001,20);c.up.copy(up);c.position.copy(t).addScaledVector(n,3);c.lookAt(t);l.position.copy(t).add(new T.Vector3(-.8,1.5,2));r.render(scene,c);scene.remove(g.scene);scene.remove(cx.scene);ctx.drawImage(r.domElement,(i%C)*W,Math.floor(i/C)*H);
+ rows.push({...v,actualMovedNativeVertices:moved,actualMaxNativeDisplacementM:max})
+}
+window.RECEIPT={backend:'Three r'+T.REVISION+' ordinary GLTFLoader + AnimationMixer',capture:[cvs.width,cvs.height],roster,actualPoseRows:rows};document.title='READY'
+})().catch(e=>{window.RECEIPT={error:String(e),stack:e.stack};document.title='FAILED';console.error(e)})

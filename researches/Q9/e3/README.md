@@ -168,3 +168,7 @@ the frozen original screenshots and actual receipts retain the original
 measurements. Original actual execution scripts and minimal explicit
 path adapters are hashed individually, not altered numerically.
 No original/raw GLB, source-video or model backup is stored here.
+
+## Actual native visible middle-guide follow-up (same question)
+
+[Known-source CC0 Akane native sleeve](visible-middle-followup/README.md), same448T/60 native attachment rows and original native diagnostic posed joints. A strong two-border Coons surface; B adds one actually observed interior line (59 quantized 2D marks, 13 effective controls) with an independently qualified camera/visibility triangulation; not equal observed-data cost or a learned detector. Actual mean unobserved interior RMS6.595→1.762mm, mean held owner IoU87.19→95.51%, true seam-turn p95 error17.43→3.97°. B2/2 comparative, 3/6 absolute vs A1/6; B still has 15 new native self IDs, 9 new body IDs, one opposing facet and worst held IoU .707<.90. Original drawing-based Pilot/Willow broad wraps and second-run failures remain unchanged. Actual source-known native mechanism only, no full moving cloth/art acceptance. One [current reader](experiment.ipynb), [source qualification board](visible-middle-followup/source-sleeve-qualification.png), [method](visible-middle-followup/METHOD.md), [exact source/replay scope](visible-middle-followup/PORTABLE.md).

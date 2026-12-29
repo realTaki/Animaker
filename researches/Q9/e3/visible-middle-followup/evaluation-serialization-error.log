@@ -1,0 +1,25 @@
+rest actual source {'self': 0, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0} A 6.670794471266169 {'self': 0, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0} B 1.8017586935465548 {'self': 0, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0}
+Bend60 actual source {'self': 31, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0} A 6.595559326828308 {'self': 16, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0} B 1.762114554940287 {'self': 12, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0}
+Bend90 actual source {'self': 61, 'SiroinoSotai_PC': 65, 'C_inner': 0, 'C_jacket': 0} A 6.519455698371368 {'self': 47, 'SiroinoSotai_PC': 29, 'C_inner': 0, 'C_jacket': 0} B 1.7215577357536564 {'self': 15, 'SiroinoSotai_PC': 9, 'C_inner': 0, 'C_jacket': 0}
+RaiseFlex actual source {'self': 31, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0} A 6.595559721399908 {'self': 16, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0} B 1.7621145842831638 {'self': 12, 'SiroinoSotai_PC': 0, 'C_inner': 0, 'C_jacket': 0}
+Traceback (most recent call last):
+  File "${ANIMAKE_ACTUAL_SLEEVE_STUDY}/evaluate.py", line 87, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "${ANIMAKE_ACTUAL_SLEEVE_STUDY}/evaluate.py", line 86, in main
+    (D/'evaluation.json').write_text(json.dumps(out,indent=2,allow_nan=False)+'\n');print(json.dumps(stats,indent=2),flush=True)
+                                     ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+when serializing dict item 'source_qualified_view_count'
+when serializing list item 0
+when serializing dict item 'states'

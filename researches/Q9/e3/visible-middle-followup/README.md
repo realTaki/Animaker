@@ -1,0 +1,43 @@
+# Q9/e3 follow-up — actual native sleeve half-wrap, known edges and observed middle guide
+**Measured B comparative 2/2, absolute 3/6 strict reject (A1/6).** Strong source-visible middle-guide evidence: 73.29% true unseen interior RMS gain, 8.32 percentage points held visible owner IoU gain and much better physical seam-turn correspondence. Both remain invalid as full moving cloth. Historical original and Duet second-run e3 negative preserved; this is a distinct actual source-known mechanism comparison, not a repeat of those uncalibrated AI reference panels.
+
+## Why this test
+Old main actual Pilot coat/Willow mantle rejected broad two-edge ruled wrap: actual central departure56.8/77.7mm, sequential capsule projection moved rail up to136/142mm and self intersections grew. Duet correction attributed prior large self contacts mostly to excessive arm capsule radii, and erroneous white-on-gray outline reader / Willow9% scale error; corrected result still rejected. More borders improved image outline but did not resolve actual physical contacts. Here remove ambiguity of source camera, no capsules or boundary movement, explicit real added middle observation, same geometry budget. Original model is an already-fitted different native real sleeve rather than synthetic or exact old role retry.
+
+## Actual source and observations
+Creator-authorized CC0 [Akane PC1.1](https://booth.pm/ja/items/8861598), minto_akayama / 山野重工赤山派閥独立支部, source native FBX SHA6dc8bfd74835e482f625a6a27843d2780a898153fef5a0a51de060bfe476e926 (same original archive from prior native-source testing, third-party SDK/shaders excluded). Actual positive-X independent full right sleeve C_armcover 914V / 1824T, original outer UV chart496 native quads. Exact real chart band 14 axial ×16 angular native quads =224 actual quads/448T, 255V, 60 boundary edges, no nonmanifold. Native true middle-to-two-border-chord departure median48.940mm, min41.929/max67.201mm. Real separate mesh and original native upper/lower arm and twist bone influences. This is a known-source chart correspondence/attachment-supported case, not pure image-only reconstruction.
+Actual known exact physical neighboring attachment boundaries 60 unique native P, both longitudinal sides and two full end sections; both methods share them exactly. Actual calibrated source-native 768² orthographic cameras −100/−60/0/+60/+100 about sleeve length X. True source geometry used only to render/project actual **visible oracle marker labels**; opaque full actual original geometry depth, .3mm visibility tolerance and quantized1px 2D labels. All15 markers per each rail qualify with ≥2 separated visible views; 59 middle projection marks (13 nonboundary controls; two attachment endpoints fixed). Independent exact triangulation middle world error max.209mm before candidate fit. A uses external known attachments only; B receives one additional observed interior line; no raw original interior P in fit input. No automatic marker recognition claim, no equal observation-count claim. 
+Original selected255 raw vertices no negative skin weights and ≤4 active, original sums up to1.078591; use common source positive normalized proportion for native GLB. Legacy outside selected sleeve9 negative source rows max .01360, body two tiny negative rows; clamp once and normalize all source/A/B identically, original source untouched. Original adjacent C_jacket has up to6 active weights, evaluated CPU all normalized positive influences, not truncated. Standard stock viewer includes original source body+inner+full right sleeve; additional jacket CPU physical/visible owner context only. Initial source reader refused native negative W threshold, recorded and adapted shared normalization/≤8 support before fit/prereg. No per-arm fitted weights.
+ 
+## Frozen matched reconstruction
+A is strong transfinite Coons: each actual axial station linearly interpolates the two exact known longitudinal attachment rails; known end-ring residual interpolated axially to hold both cuff arcs. B same A plus smooth local 4u(1−u) quadratic cross-profile displacement from actual triangulated middle guide residual, natural cubic along axial evaluated at the same native knots. Both exact same 448T chart, same full native right sleeve complement, exact known 60 boundaries, original UV/I/positive-normalized W/J, original native body/adjacent cloth. No collision avoidance or extra knobs, one A/B fit. B additional visible mark cost explicitly extra; A actual fit .00006716s, B added .00067548s CPU numerical interpolation only, not measured human work. 
+Actual original source no supplied pose actions; controlled original native joints Bend60(−60° LowerArm_L Z), Bend90(−90°), RaiseFlex(−25° UpperArm_L +−60° LowerArm_L) native diagnostic, not captured motion. Fit neutral only; original source pose counts known eligibility (rest selected self/body/neighbor0/0/0; Bend60 31/0/0, Bend90 61/65/0, RaiseFlex31/0/0). Candidate evaluation uses same source-relative actual strict pair IDs and four different fixed held camera directions (−30°,30°,80° about X; 0° tilt20°), source pose centroid calibration, 16/16 source qualified. Original source truth interior evaluator-only, native poses and held views no candidate tuning.
+ 
+## Results (actual source-known exported native candidates)
+| Measure | A strong two-border Coons | B + actual observed mid guide |
+|---|---:|---:|
+| Mean 182 unobserved native vertex RMS (4 states) |6.595342mm|1.761886mm|
+| Maximum RMS |6.670794mm|1.801759mm|
+| Maximum p95 |13.719018mm|3.615779mm|
+| Held visible owner mean IoU |87.190575%|95.507492%|
+| Worst IoU |48.594519%|70.730850%|
+| Mean contour px |3.287290|.631988|
+| Maximum physical seam-turn p95 error |17.432246°|3.968255°|
+| Boundary gap |0|0|
+| Min corresponding facet area ratio |.442760|.495266|
+| Max opposite facets |2|1|
+| Max source-relative new self IDs |47|15|
+| Max source-relative new skin/body IDs |29|9|
+| Max new adjacent cloth IDs |0|0|
+| Absolute gates |1/6|3/6|
+| B comparative gates |—|2/2|
+
+Actual source/A/B all selected patch strict rest0/0/0. In native Bend60 and RaiseFlex B has 34 total selected-related self vs31 source and12 new IDs (A21 total/16 new); extreme Bend90 B59 self/71 body vs61/65 source, 15/9 new (A53/64, 47/29 new). These are genuine inherited native source motion contacts and new differences, not stroke collapse from oversized capsules. B restores actual width and curvature in ordinary stock native views; A visibly loses source sleeve bulges. Stock actual standard GLTFLoader vs CPU all rendered vertices max0.0000509mm, actual native bend moves201mm and returns0. True exact protected boundary/UV/I/W/J verified. 
+Absolute B failures G2 (new source-relative contacts), G4 (worst held IoU .707 below .90), G5 (one opposite actual native facet). Strong positive comparative shape/outline and actual seam direction, but strict reject.
+ 
+## Actual failure witnesses
+Worst held source view Bend90 about X0°/axial tilt20°, source selected2846 visible pixels, B2013 (actual lost833 all now background, not hidden by adjacent owner); true foreshortened outer sleeve shape, A IoU.486→B.707 still below fixed .90. Source/candidate actual red-border owner board shows lost exterior profile, not contour extraction bug or camera mismatch. Actual native B opposite face841 in elbow region rest centroid x307.10mm, y1153.46mm, z17.52mm; original true posed area6.598→B4.818mm² and normalized direction dot−.05753. A has two opposite faces. New B self witnesses cover axial x264–361mm around physically flexed native elbow, body new pairs median x326.4mm. No arbitrary margin sweep or further candidate.
+ 
+Useful evidence: exact neighboring boundary plus actual visible middle support can recover a real wrap's broad cross-section where a strong two-side/end patch alone underfits; compare equal true topology and independent physical/visible metrics. One line plus quadratic cross profile does not recover every local fold under native elbow deformation. Extra source-visible cross-section stations or explicit posed/contact constraints remain a new hypothesis, not a measured result here. Do not use this as a universal cloth acceptance.
+ 
+All original native assets and candidate GLBs remain private. Rendered source-known CC0 technical boards and scalar results only. Reporting-only serialization failure on source-qualified-view count int64 corrected after original completed rows; repeated same evaluator, same locked source/fit/GLBs, no change to thresholds. Presentation-only worst mask shorter labels; original board retained by hash, exact diagnostic JSON unchanged.

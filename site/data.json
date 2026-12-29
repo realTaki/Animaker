@@ -4434,28 +4434,28 @@
             "en": "Cloth border panels",
             "zh": "布料边界片"
           },
-          "status": "negative",
+          "status": "mixed",
           "summary": {
-            "en": "Both studies reject wide two-border wraps. Arm capsule width and seam movement matter.",
-            "zh": "两次实验均否定宽幅两边界衣片；手臂胶囊体宽度与接缝位移很关键。"
+            "en": "Both prior broad-wrap studies reject; actual sleeve middle guide improves unseen shape, 3/6 physical/held reject.",
+            "zh": "前两宽衣片试验失败；真实袖片中央导线改善未见形状，物理/留出3/6拒绝。"
           },
           "link": "researches/Q9/e3/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Can a loose wrapping garment be built from only two border curves, with optional procedural folds, as reliably as its original authored surface?",
-              "zh": "宽松包身衣片只依靠两条边界线、可选程序褶皱，能否达到原手工衣片的可靠程度？"
+              "en": "Can two known border rails or an observed interior guide reconstruct an actual wrapping cloth surface and preserve motion?",
+              "zh": "两条已知边缘或观测内部导线能否恢复实际包身衣片并保持运动？"
             },
             "comparison": {
-              "en": "Actual Pilot coat and Willow mantle: A native panel, B edgeSheet from its original two borders, C same with generic folds. A separate evaluation repeats the two panels with corrected image masks and different capsule radii.",
-              "zh": "使用 Pilot 外套和 Willow 披肩真实衣片：A 原衣片、B 两边界生成 edgeSheet、C 加通用褶皱。另一轮对照对同两件衣片采用纠正的图像掩膜和不同碰撞胶囊半径。"
+              "en": "Original Pilot coat/Willow mantle edge-sheet arms and second run; separate actual CC0 Akane 448T matched sleeve Coons vs extra visible guide (59 actual observed marks/13 controls).",
+              "zh": "原Pilot外套/Willow披肩边片及第二轮；另真实CC0 Akane袖片448面，同Coons对额外59可见标记/13控制。"
             },
             "criteria": {
-              "en": "Locked source outline tolerance is A +0.5% figure height (first held tolerance +2.455 px Pilot/+3.365 px Willow), zero rest body penetration and valid physical sheets; check seams, posed contacts and actual visual quality. Second-run rule also limits hand-set values to A.",
-              "zh": "预设轮廓误差不得超过 A 加全身高度的 0.5%（首次留出容差 Pilot +2.455、Willow +3.365 像素），静止时不得穿入身体，并须保持有效衣片；还核查接缝、姿态碰撞和实际视觉。第二轮规则另限制手设参数不超过 A。"
+              "en": "Original contour A+0.5% height and zero rest penetration. Native: exact 60 boundaries/UV/weights, no novel strict pair IDs, RMS≤5mm/p95≤10, held mean/min IoU≥.95/.90, contour≤3px, area ratio≥.25, no opposing facets.",
+              "zh": "原轮廓A+全身高.5%与静止无穿入。原生：60边界/UV/权重精确、无新严格对、RMS≤5/p95≤10毫米，留出均/最小IoU≥.95/.90、轮廓≤3px、面积比≥.25、无反向面。"
             },
             "conclusion": {
-              "en": "Both studies reject broad wraps: held Pilot MAE 6.80→10.87/10.93 px, Willow 16.25→27.06/26.94 px. Corrected second run also fails (Pilot outline, Willow 52 rest body pairs); border drift and oversized arm proxies explain part of the defect, not a universal rejection of narrow panels.",
-              "zh": "两轮宽包身衣片均不通过：Pilot 留出误差 6.80→10.87/10.93 像素，Willow 16.25→27.06/26.94。第二轮修正读图后也失败（Pilot 轮廓、Willow 静止时 52 对穿身体）；边界移动和过大手臂碰撞代理解释部分问题，窄衣片仍未测试。"
+              "en": "Prior broad wraps fail. Actual guide B2/2 comparison, unseen RMS6.595→1.762mm and held mean IoU.872→.955; 3/6 absolute (new motion pairs, opposed facet, worst IoU.707). Not valid moving cloth.",
+              "zh": "原宽衣片失败。真实导线B2/2比较，未见RMS6.595→1.762毫米、留出均IoU.872→.955；绝对3/6（新增运动对、反向面、最差IoU.707），非有效动态布料。"
             },
             "evidence": "researches/Q9/e3/experiment.ipynb"
           }
@@ -4943,31 +4943,31 @@
         {
           "id": "e19",
           "title": {
-            "en": "Native shoulder chart qualification",
-            "zh": "原生肩部接口观测资格"
+            "en": "Native shoulder interface and measured sections",
+            "zh": "原生肩部接口与测量截面"
           },
-          "status": "negative",
+          "status": "mixed",
           "summary": {
-            "en": "Rechart removes3 projected crossings but tangents38/57<40; no fit/held.",
-            "zh": "重建参数图消除3投影穿插，但切向38/57不足40；无拟合/留出。"
+            "en": "Original Siroino chart STOP; later qualified Akane A/B/C shape improves, physical seam/motion still rejected.",
+            "zh": "原Siroino参数图停止；后独立合格Akane A/B/C形状改善，接缝/运动仍失败。"
           },
           "link": "researches/Q9/e19/experiment.ipynb",
           "details": {
             "question": {
-              "en": "Does an observed exterior tangent improve a physically joined shoulder patch over exact rim and position fit?",
-              "zh": "观测外侧切向能否比仅精确边界及位置拟合改善物理连接的肩部？"
+              "en": "Can a qualified native shoulder chart and measured section field fit a curved interface while preserving motion and seam?",
+              "zh": "合格原生肩部参数图和测量截面能否拟合曲面接口且保住接缝与运动？"
             },
             "comparison": {
-              "en": "Actual CC0 Siroino native shoulder219T,57 rim edges; intended A position vs C tangent constraints. Original45° chart and one approved prospective 40°/+5° rechart only.",
-              "zh": "真实CC0 Siroino肩部219面/57边；拟议A位置对C切向约束。只实际检查原45°及一次批准40°/+5°重建参数图。"
+              "en": "Original Siroino219T chart qualification and one rechart STOP. Separate actual CC0 Akane216T annulus A radial, B nonaxis tangent; C measured five-section atlas, exact prior A/B in genuinely new held views.",
+              "zh": "原Siroino219面资格及一次改图停止。另真实CC0 Akane216面环形片，A径向、B非轴向切向、C五实测截面；新留出固定原A/B。"
             },
             "criteria": {
-              "en": "Prefit zero proper projected boundary crossings and ≥70% usable observed exterior tangents (40/57). Solve and held only if both qualify.",
-              "zh": "拟合前投影边界严格穿插0且可用外部观测切向≥70%（40/57）；两者达标才能求解留出。"
+              "en": "Original zero chart crossings and ≥40/57 tangents; later exact cuffs/native attrs, rest RMS≤3mm, normals≤25°, held depth≤4mm, mean/min IoU≥.90/.85, all motion RMS≤5mm, seam≤max(25°,source+10°), internal turns and no novel contacts.",
+              "zh": "原参数图穿插0且切向≥40/57；后接口/属性精确、静止RMS≤3毫米、法线≤25°、留出深度≤4毫米、均/最小IoU≥.90/.85、运动RMS≤5毫米、接缝≤max(25°,源+10°)、内部转角及无新穿插。"
             },
             "conclusion": {
-              "en": "Original3 crossings,40/57 tangents; rechart0 crossings,38/57, insufficient. No optimizer, native candidate or held acquisition. Qualification STOP, no A/C hypothesis verdict.",
-              "zh": "原3穿插、40/57切向；修复0穿插但38/57不足。无优化器、原生候选或留出；资格停止，非A/C假设检验结果。"
+              "en": "Original rechart tangents38/57 STOP, no fit. Akane A9/12, B8/12; atlas C9/12 and3/6 comparative, true rest RMS2.007/2.890/.994mm; proximal seam117.8° and novel native pose pairs fail. Separate source/method scopes.",
+              "zh": "原改图切向38/57停止、未拟合。Akane A9/12、B8/12；atlas C9/12及比较3/6，静态RMS2.007/2.890/.994毫米；近端接缝117.8°和新姿态对失败。不同源与方法范围。"
             },
             "evidence": "researches/Q9/e19/experiment.ipynb"
           }
@@ -5066,6 +5066,38 @@
               "zh": "距离.890→1.150毫米、角度1.540→7.213°、真RMS .730→2.077毫米；B把真实弯折过度抹平。均严格0、拼接IoU .9868→.9682在容差内；主检验3/5失败。"
             },
             "evidence": "researches/Q9/e22/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e23",
+          "title": {
+            "en": "Native feature-aware hair triangle allocation",
+            "zh": "原生头发特征感知面数分配"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Same8001T: feature RMS−16.9%, tip−68.7%; strict native novel contacts reject both.",
+            "zh": "同8001面：特征RMS−16.9%、尖端−68.7%；新增原生接触使两组失败。"
+          },
+          "link": "researches/Q9/e23/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does a fixed hair triangle budget preserve more actual source-visible features when allocated by salience?",
+              "zh": "固定头发面数按显著特征分配能否保住更多真实源可见细节？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane native hair10945T including1056T protected ears; same A proportional vs B feature-prioritized QEM8001T, original attributes and native held views/poses.",
+              "zh": "真实CC0 Akane原生头发10945面含1056保护耳；同8001面A比例分配、B特征优先QEM，原生属性及留出姿态。"
+            },
+            "criteria": {
+              "en": "Exact triangle budget/protected attrs/native readback; held mean/min IoU≥.98/.95, owner≥.90, contour≤2/p95≤4px, macro RMS≤2mm, worst mass≤5mm, tip≤2mm, no new native original-face strict pair IDs.",
+              "zh": "面数/保护属性/原生回读精确；留出均/最小IoU≥.98/.95、归属≥.90、轮廓≤2/p95≤4px、宏RMS≤2毫米、最差片≤5毫米、尖端≤2毫米、无新增原生面严格对。"
+            },
+            "conclusion": {
+              "en": "B feature RMS−16.9%, tip−68.7%, worst mass−41.8%, macro slightly worse; held silhouettes near exact. Both6/7 absolute, B4/6 compare, new actual contact IDs fail. No whole-art gain.",
+              "zh": "B特征RMS降16.9%、尖端降68.7%、最差片降41.8%，宏误差略增；留出轮廓近精确。两组绝对6/7、B比较4/6，新增真实接触对失败，非整体美术结论。"
+            },
+            "evidence": "researches/Q9/e23/experiment.ipynb"
           }
         }
       ]
@@ -6977,6 +7009,186 @@
       "caption": {
         "en": "Stored native blink/jaw-open superposition; no novel pairs relative actual author state, not globally collision-free.",
         "zh": "存储的眨眼/张口叠加；相对实际源无新对，非全域无穿插。"
+      }
+    },
+    {
+      "id": "q9-sleeve-middle-qualification",
+      "qid": "Q9/e3",
+      "title": {
+        "en": "Actual native sleeve chart qualification",
+        "zh": "实际原生袖片参数图资格"
+      },
+      "caption": {
+        "en": "Real native CC0 sleeve and exact attachment boundary, observed source support.",
+        "zh": "真实CC0原生袖片与精确附着边界，实际源观测支撑。"
+      }
+    },
+    {
+      "id": "q9-sleeve-middle-observed",
+      "qid": "Q9/e3",
+      "title": {
+        "en": "Actual visible middle rail observations",
+        "zh": "实际可见中央导线"
+      },
+      "caption": {
+        "en": "59 actual source-assisted visible markers, independent camera support, not hidden target vertices.",
+        "zh": "59源辅助可见标记，独立相机支撑，非隐藏目标顶点。"
+      }
+    },
+    {
+      "id": "q9-sleeve-middle-held",
+      "qid": "Q9/e3",
+      "title": {
+        "en": "Actual sleeve native shape/pose comparison",
+        "zh": "实际袖片原生形状/姿态"
+      },
+      "caption": {
+        "en": "Same448T, observed guide recovers broad curvature but native pose failed.",
+        "zh": "同448面，观测导线恢复曲率但姿态物理失败。"
+      }
+    },
+    {
+      "id": "q9-sleeve-middle-worst",
+      "qid": "Q9/e3",
+      "title": {
+        "en": "Actual worst held elbow silhouette",
+        "zh": "实际最差留出肘部轮廓"
+      },
+      "caption": {
+        "en": "Held owner IoU .486→.707, still below locked .90; exterior loss not mask bug.",
+        "zh": "留出归属IoU .486→.707，仍低于.90；外形缺失非掩膜错误。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-annulus-qualification",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Qualified actual Akane annulus",
+        "zh": "合格真实Akane肩部环形片"
+      },
+      "caption": {
+        "en": "Separate qualified native source after original Siroino STOP.",
+        "zh": "原Siroino停止后，独立合格的原生源。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-annulus-held",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual A/B shoulder matched fit",
+        "zh": "实际A/B肩部匹配"
+      },
+      "caption": {
+        "en": "Native radial vs nonaxis tangent fitting; both rejected.",
+        "zh": "原生径向与非轴向切向拟合；两组失败。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-folds",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual shoulder motion fold witnesses",
+        "zh": "实际肩部运动褶皱见证"
+      },
+      "caption": {
+        "en": "True local moving bands and physical pair/turn failure.",
+        "zh": "实际局部运动带与接触/转角失败。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-section-qualification",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual observed atlas sections",
+        "zh": "实际观测截面"
+      },
+      "caption": {
+        "en": "Five measured actual sections, visibility-qualified support.",
+        "zh": "五实际测量截面，可见支撑合格。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-atlas",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual section atlas C comparison",
+        "zh": "实际截面模型C对比"
+      },
+      "caption": {
+        "en": "True rest RMS .994mm; broad shape improves, no full physical pass.",
+        "zh": "真实静态RMS .994毫米；整体形状改进，但非整体物理通过。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-atlas-held",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual new held shoulder views",
+        "zh": "实际新留出肩部视角"
+      },
+      "caption": {
+        "en": "Frozen A/B unchanged, C held depth RMS1.775mm; independent motion failures remain.",
+        "zh": "冻结A/B不变，C留出深度RMS1.775毫米；独立运动失败仍在。"
+      }
+    },
+    {
+      "id": "q9-native-shoulder-atlas-folds",
+      "qid": "Q9/e19",
+      "title": {
+        "en": "Actual C seam and fold failure",
+        "zh": "实际C接缝及褶皱失败"
+      },
+      "caption": {
+        "en": "Proximal seam p95117.8°, new native self/context pairs in posed states.",
+        "zh": "近端接缝p95117.8°，姿态新增自/环境穿插。"
+      }
+    },
+    {
+      "id": "q9-native-hair-lod-source",
+      "qid": "Q9/e23",
+      "title": {
+        "en": "Actual native hair feature salience",
+        "zh": "实际原生头发特征显著性"
+      },
+      "caption": {
+        "en": "Original native contour/layer/tip features drive matched allocation.",
+        "zh": "原生轮廓/层/尖端特征引导匹配面数分配。"
+      }
+    },
+    {
+      "id": "q9-native-hair-lod-wire",
+      "qid": "Q9/e23",
+      "title": {
+        "en": "Actual matched triangle allocation wire",
+        "zh": "实际匹配面数分配线框"
+      },
+      "caption": {
+        "en": "Same8001T, preserve high-value local features and original attributes.",
+        "zh": "同8001面，保留关键局部特征及原生属性。"
+      }
+    },
+    {
+      "id": "q9-native-hair-lod-held",
+      "qid": "Q9/e23",
+      "title": {
+        "en": "Actual native held hair LOD comparison",
+        "zh": "实际原生留出发型LOD对比"
+      },
+      "caption": {
+        "en": "Actual source, proportional and feature-prioritized, same native rendered sample; physical reject.",
+        "zh": "真实源、按比例、特征优先，同原生渲染样本；物理失败。"
+      }
+    },
+    {
+      "id": "q9-native-hair-lod-allocation",
+      "qid": "Q9/e23",
+      "title": {
+        "en": "Actual feature/whole-mass error allocation",
+        "zh": "实际特征及整片误差分配"
+      },
+      "caption": {
+        "en": "Feature RMS−16.9%, tip−68.7% but native source-relative new contacts.",
+        "zh": "特征RMS降16.9%、尖端降68.7%，仍新增源相对原生接触。"
       }
     }
   ],

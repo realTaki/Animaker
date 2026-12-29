@@ -1,0 +1,11 @@
+--- evaluate.py	2026-12-29 05:01:19.927333071 +0000
++++ evaluate-reporting.py	2026-12-29 05:02:19.383264250 +0000
+@@ -68,7 +68,7 @@
+     p[n]=cross_exact(g,F,ref[n],a[n+'_F'],selected_a=sel)
+    p['C_jacket']=cross_exact(g,F,j,jacket['F'],selected_a=sel)
+    return p
+-  s0=physical(g0);row={'pose':pose,'source_contacts':{k:len(q)for k,q in s0.items()},'source_qualified_view_count':sum(x.sum()>=200 for x in srcmask),'view_target_m':origin.tolist()}
++  s0=physical(g0);row={'pose':pose,'source_contacts':{k:len(q)for k,q in s0.items()},'source_qualified_view_count':int(sum(x.sum()>=200 for x in srcmask)),'view_target_m':origin.tolist()}
+   for k in ('A','B'):
+    assert all(np.array_equal(pp[k][n],ref[n])for n in ('SiroinoSotai_PC','C_inner'));g=pp[k]['C_armcover'];assert np.array_equal(g[rim],g0[rim])and np.array_equal(g[outside],g0[outside])
+    error=g-g0;p=physical(g);nn=np.cross(g[F[:,1]]-g[F[:,0]],g[F[:,2]]-g[F[:,0]]);norm=np.linalg.norm(nn,axis=1);u=unit(nn);turn=np.degrees(np.arccos(np.clip((u[seam[:,0]]*u[seam[:,1]]).sum(1),-1,1)));ok=sel&(refa>=1e-12)
