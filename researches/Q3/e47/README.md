@@ -1,0 +1,22 @@
+# Q3/e47 — Native curved ahoge length function: actual fixed-root source qualification STOP
+
+**STOP 0/2 actual source targets, no A/B candidate bank or held result.** Both genuine original author native length endpoints move the original root by ~6.6–6.9mm, failing the prelocked fixed-root≤2mm eligibility. The long source also clips both fixed training crops. Actual source silhouettes change substantially, so the failure is the fixed-root and crop observation assumptions, not absence of source signal. No verdict on axial versus centerline function effectiveness.
+
+## Actual source-only neutral qualification
+Original lawful CC0 [Akane v1.0](https://booth.pm/ja/items/8861598), creator 山野重工赤山派閥独立支部; original PC native FBX664dddfd… and original actual hair texture8c95df3b…. Actual independent native Hair_ahoge47V/90T with 40 source quads and10 cap triangles. Original native polygon graph two degree-five poles root0/tip37 and nine ordered 5-vertex rings from source graph BFS, not manufactured hair. True neutral section-average centerline arc95.417mm vs chord76.031mm (ratio1.255), original neutral section max radii4.0–12.364mm, actual neutral centerline turn4.63–17.35°. Actual original source author keys hair_ahoge_long/short complete sparse47/47 and full100 metadata; no selected target native displaced vertices or target rendered before prospective source qualification lock.
+
+A prospective fixed-root neutral chord-axis scale and B prospective original native centerline scale with exact retained native ring offsets, one scalar λ each, same original source geometry/UV/native rig/host preserved. Matched 141 λ hypotheses from -.6 to+.8 by .01, same real source-assisted isolated original author target silhouette views0/+90. This is actual native retained mesh length edit, not generic hair reconstruction or new synthetic target. Actual independent held views were predeclared but not acquired. Source protocol60840a3d… and code lockc3b1990f….
+
+## Actual author source preconditions, before any candidate
+Source-only acquisition accessed original real author full100 long/short native geometry to render ordinary source-isolated images and privately evaluate source/root qualification. The fitter is intentionally never run, so actual target names, true source P, and root drift cannot influence candidate or post-hoc gauge. Actual same neutral-derived fixed .26m crop, 448px, orthographic yaw0/+90, source ordinary response not manufactured perturbation. Opaque source acquisition lock63d9736e….
+
+| Actual original author endpoint | True root drift (mm) | True max native motion (mm) | Actual source silhouette changes px (+0/+90) | Both crop views unclipped | Fixed-root≤2mm |
+|---|---:|---:|---:|---:|---:|
+| Native hair_ahoge_long |6.5614|97.2722|10276 / 3586|no; both clipped|FAIL|
+| Native hair_ahoge_short |6.9305|34.9360|3749 / 1163|yes|FAIL|
+
+Actual source foreground pixel counts long9508/3915, short1673/680; both real source cues support large change, but both root drift violates locked source assumptions. Long actual source occupies crop border in both views (actual source PNG witness), short remains within crop. Source neutral geometry source dimensions and native original source shape endpoints not changed. Actual source qualification STOP report0a5181ec…; source-only actual ordinary image boarda7babcb1… made from original existing acquired PNG, no new render, no target gauge correction or crop widening.
+
+Prelocked at least one eligible source target required before A/B fit: actual0/2. Thus no 141 bank, candidate geometry, fitted λ, true held metric, 3D native fit/physical comparison or source-relative contact result exists. Zero fit result **cannot establish** failure of either axial or centerline family. This actual source proves native authored length controls also shift root, so a fixed-root assumption must be checked independently before fitting. Distinct prospective study could measure root displacement and camera support from real observations before lock; no current rerun or hidden true XYZ gauge normalization.
+
+Actual source-only visual neutral ring board and actual acquired source ordinary qualification board, actual source data/scalar receipts and code, optional private exact STOP replay. All original source/candidate geometry/texture arrays remain private. Original source images are authorized CC0 creator source. One current executed reader no fit, no actual held evaluation, no canonical source edits.

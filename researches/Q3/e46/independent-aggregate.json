@@ -1,0 +1,42 @@
+{
+  "checks": 192,
+  "all_pass": true,
+  "scope": "Independent frozen candidate/native metric arithmetic, per-segment distance loop and atan2 angle; no candidate regeneration or source refit.",
+  "result_sha256": "edd1bf20fd29d87682c398aad5af2623bb7a776327bafe6f5d493dba559b67e5",
+  "prediction_freeze_sha256": "b51d1f9aa36b606e4f8e879a44135ce381a071980f473c383e10be8cfd3ef71b",
+  "actual_centerline_gain_mm": 0.23662460110524117,
+  "gates": {
+    "G1_source_same_common_41_anchors": true,
+    "G2_all_four_complete_four_loops_unique_ordered": true,
+    "G3_equal_owner_true_C_RMS2mm_gain20pct_absolute025mm": false,
+    "G4_each_true_C_p95le3mm_noninferior03mm": true,
+    "G5_equal_owner_pair_RMS2mm_gain30pct_each_p95le5mm": true,
+    "G6_each_chord_width_RMSle15mm_strip_p95le5mm_noninferior": true
+  },
+  "equal_owner_matched_RMS": {
+    "true_C_shape": {
+      "A": 0.35725798160547284,
+      "B": 0.12063338050023167
+    },
+    "native_paired_endpoint_error_mm": {
+      "A": 2.9205885278797954,
+      "B": 0.32188024782943764
+    },
+    "native_paired_midpoint_error_mm": {
+      "A": 0.7348659928757497,
+      "B": 0.21882526121996415
+    },
+    "native_paired_chord_width_error_mm": {
+      "A": 1.0673603574033925,
+      "B": 0.06379005042416575
+    },
+    "native_paired_chord_angle_error_deg": {
+      "A": 16.18277813462298,
+      "B": 1.786211805357958
+    },
+    "native_corresponding_ruled_chord_guide_sample_error_mm": {
+      "A": 1.9968763217243826,
+      "B": 0.2719033074864758
+    }
+  }
+}

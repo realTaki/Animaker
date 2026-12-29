@@ -112,3 +112,24 @@ Given a known measured dense 3D C, dephased cross-section function and one initi
 ### Pair independently measured 3D rail stations using the known guide
 
 When both actual ordered 3D rail polylines and a reliably measured dense 3D centerline are supplied, compare station-normal-plane intersections instead of assuming their independent normalized arclengths match. Require unique supported local intersection and monotonic ordering on both, retaining explicit unknowns when either is missing or ambiguous. [Q3/e45](../../../../researches/Q3/e45/experiment.ipynb) four real native Miry/Kimi charts, 157 interior pairs, true matched endpoints4.74882→.221476mm, chord width2.40957→.015758mm and angle19.4766→1.2510°, strict5/5. Same known 3D input and exact endpoints; all selected cases qualified, not a proof for arbitrary returning multi-root charts, unknown C, 2D image recovery or downstream physical surface/art acceptance. The [optional guarded measured-C rail operator](../../../../base/fit/known-centerline-rail-match.md) gives independently normalized measured rail resampling, local/global support and explicit NaN unknown rows plus exact endpoint anchors; fresh replay on the four actual original charts reproduced all eight original complete A/B outputs and the157 labelled station pairs. Invoke explicitly on known measured guide/rails before downstream station-based surface construction; qualify ambiguity and evaluate the final surface independently.
+
+
+### Trial bounded guide rematching where only measured opposite 3D rails are known
+
+With two actual ordered 3D rails and paired endpoints, a fixed midpoint guide can initialize a measured normal-plane rematching loop. Keep explicit root ambiguity/order and validate the final inferred guide against genuine independent evidence. [Q3/e46](../../../../researches/Q3/e46/experiment.ipynb) four actual native Miku/Kimi pieces, fixed41 stations and four loops, true C RMS.357258→.120633mm and paired endpoints2.92059→.321880mm, but true center gain.236625mm <.25 so comparative5/6 rejects. Actual selected template opposite midpoints near native C; separate from e45 known guide. Conditional trial on measured rails rather than image or complete exterior surface recovery.
+
+### Qualify true actual root and visible crop for length functions
+
+For a native curved ahoge or other length-function primitive, observe the actual root attachment and target visibility and qualify fixed-root/source-camera assumptions. [Q3/e47](../../../../researches/Q3/e47/experiment.ipynb) actual CC0 Akane original long/short author targets show significant silhouettes, but real root drift6.561/6.930mm >2 and long target clips fixed crops. Source STOP0/2; no axis-versus-guide comparison. Consider a measured moving root and appropriately calibrated crop when genuine author source warrants it, then independently test the actual shape mechanism.
+
+### Use existing full native root chains only after actual dynamic eligibility is established
+
+Given a known native guide and author rig hierarchy, closest finite complete-root-chain distances may be a useful assignment cue for genuinely dynamic-group-eligible pieces; preserve source semantic ownership and abstain on unresolved root identity. [Q3/e48](../../../../researches/Q3/e48/experiment.ipynb) real three native sources and140/209 actual author eligible, jointly decisive87/123→91/123, disagreement7/20→11/20, formal6/6; Kimi39/49→32/49 and all seven risk cases regress, ineligible confident62/69→67/69. Geometric score not an eligibility detector. Use true source ownership and group support at this stage, no automatic segmentation/binding.
+
+### Qualify actual physical head support separately from an authored spring collider
+
+Known original spring collider center is a useful gauge but not the artist's complete face/skull surface. [Q3/e49](../../../../researches/Q3/e49/experiment.ipynb) authentic Miry/Akari/Pee actual face-skin radial coverage only202/738 unique held directions, each<35%. Source STOP4/5, no sphere/ellipsoid fitting or physical verdict. Retain explicit missing/multi-root directions and qualify actual complete material support before comparing a radial proxy; keep existing native collider purpose separate.
+
+### Compare longitudinal and cross-section weight functions only on qualified observed native motion
+
+When evaluating shared-section versus per-rail native weight functions from the same sparse source donors, check real cross-rail W variation and source motion sensitivity using donor-only access before held predictions. [Q3/e50](../../../../researches/Q3/e50/experiment.ipynb) real 6×4 source donor observations across six charts per source, Miry3/6 support and Akari0/6; both-source STOP preserves all true held W/P unread and no A/B method verdict. Use exact source-native donor support and a predeclared cohort, with conditional narrower-source evaluation kept separate.
