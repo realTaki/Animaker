@@ -1,0 +1,172 @@
+{
+  "D_replay_note": "Exact historical replay takes verified retained six raw local prediction arrays and original inference receipt. A separate new local CPU inference with pinned public model/official runtime can generate new outputs and its own runtime receipt; verify array hashes and preserve its measured timing separately, rather than treating new timing as historical. The original archive includes complete saved scalar inference/qualification and executed reader, not the model, wheels, raw prediction or target-depth arrays. C/D fit scripts were never executed.",
+  "executed_code_cells": 4,
+  "inline_exact_evidence_images": [
+    {
+      "path": "actual-observations.jpg",
+      "sha256": "719f5b2c1167b99d24d38c1584c335a5531d9a6c31740f9c02847b31ffd57b63"
+    },
+    {
+      "path": "actual-comparison.jpg",
+      "sha256": "4d1a29fe7365962d2d7a36e1679899fa1223497860e1a22dc020a721de33017b"
+    },
+    {
+      "path": "actual-isolated-diagnostic.jpg",
+      "sha256": "2098dfdfc800e41d18ac2d7574e1b819f4141f077d174c4e0e8a740ef188e9ca"
+    },
+    {
+      "path": "generated-depth-C/ai-depth-sheet.png",
+      "sha256": "59019ce9dd4a8027ee4b89060bdc82a3269157291d804038fd655f5f194358e3"
+    },
+    {
+      "path": "generated-depth-C/actual-depth-comparison.jpg",
+      "sha256": "92b4fe2add47ee7ef6852404a771e2fbefccdca858538227c1675dbf893fe3dd"
+    },
+    {
+      "path": "predictor-depth-D/actual-depth-predictor-comparison.jpg",
+      "sha256": "2df0ec676be28d836a333973c0a284e9ccb9a124d96468bc5038026705945b9c"
+    }
+  ],
+  "license_source": "../../Q2/e18/receipts/source-provenance.json",
+  "license_source_sha256": "4de505b10a2e2e0379507d96af9de2ca21dd666ae5d63d6ee8d7dc7137cf9731",
+  "original_all_entries_exact_before_adapter": true,
+  "original_and_portable_code_sha256": [
+    {
+      "original_sha256": "42a82b6fa02864f1249a6d6a23d56664362ca8ab2e941049d594c220f8373a85",
+      "portable_sha256": "f719067a28c1f6f0f486941925d785a02dbeb2b611140746cff4741e6b28e147",
+      "relative_name": "prepare.py"
+    },
+    {
+      "original_sha256": "30ac77dd409532a8c86bb81f8fcd529f9f39539f4fb55801d39f3e87063f01ad",
+      "portable_sha256": "8e0fa0dc26d14f5e0313c5f93695c60fbc2ec8742da8f38c72981740b6b0eecc",
+      "relative_name": "fit.py"
+    },
+    {
+      "original_sha256": "da2c1ed4e0d3e3dcbf3d81805bc3e7d7e017986ba5ae1a74e7e85d887730811a",
+      "portable_sha256": "40702dd986b4d8b5efbba0f3958767014ae6ff270425f42ca0b94215d92d93a2",
+      "relative_name": "evaluate.py"
+    },
+    {
+      "original_sha256": "19e42d802fba91814f9a4911d941053c0664bb376dcd9eecd3341ec80dce0519",
+      "portable_sha256": "98f21f74207256c0d5093c577868f345257126f342633f182f92682b0d979820",
+      "relative_name": "generated-depth-C/qualify.py"
+    },
+    {
+      "original_sha256": "49a4077c24a5e74fe2c2995cbd009c930485ef593a8cd07352301640788c323b",
+      "portable_sha256": "49a4077c24a5e74fe2c2995cbd009c930485ef593a8cd07352301640788c323b",
+      "relative_name": "generated-depth-C/ordinal.py"
+    },
+    {
+      "original_sha256": "942f05012cb6ad74f74ab6948eb70a05a70a6f649c6dc2e3924d21d3c37ab4d7",
+      "portable_sha256": "942f05012cb6ad74f74ab6948eb70a05a70a6f649c6dc2e3924d21d3c37ab4d7",
+      "relative_name": "generated-depth-C/fit_C.py"
+    },
+    {
+      "original_sha256": "8c1f198989d229977b086f25850a9e0d542d22a59c2f8fcb917e5d6188888a00",
+      "portable_sha256": "8c1f198989d229977b086f25850a9e0d542d22a59c2f8fcb917e5d6188888a00",
+      "relative_name": "generated-depth-C/evaluate_C.py"
+    },
+    {
+      "original_sha256": "8f5c85691b3f8e197a13e8683c097640bbffd9ead0a3abbca6dcb1c6eca68484",
+      "portable_sha256": "8f5c85691b3f8e197a13e8683c097640bbffd9ead0a3abbca6dcb1c6eca68484",
+      "relative_name": "generated-depth-C/serialize_driver.py"
+    },
+    {
+      "original_sha256": "c6ed5601ead9e8d6c8b4d8a964221bd66012cc62420b53e1d1c9a2be7d018775",
+      "portable_sha256": "42bc4326e56d8edc63c7e535dcd697e99cb3c461ce42e308a227b15bb721d46a",
+      "relative_name": "predictor-depth-D/prepare.py"
+    },
+    {
+      "original_sha256": "2a903c68ad63a7fdb096740019185e56e35626e7fb27fd2ad43d3bc63c668ac9",
+      "portable_sha256": "5857b0a256e55f014bc010db4816aa4e8bb821f5a363cbf75cdea39bef1f1cbd",
+      "relative_name": "predictor-depth-D/infer.py"
+    },
+    {
+      "original_sha256": "2ceb56d5f828f9c3973fd117192e790c6e4033e1301cc96749b02fa3c40ffd63",
+      "portable_sha256": "2ab29a738dc2385f80d2722cf9f456cb456b5c05c7510bc1a225a9fc54b4b4c8",
+      "relative_name": "predictor-depth-D/qualify.py"
+    },
+    {
+      "original_sha256": "f1c7e3140c20a9f1c2a3fcfacf8631ba5f33c82e294f279e36d4a8b9f6334d88",
+      "portable_sha256": "f1c7e3140c20a9f1c2a3fcfacf8631ba5f33c82e294f279e36d4a8b9f6334d88",
+      "relative_name": "predictor-depth-D/fit_matched.py"
+    },
+    {
+      "original_sha256": "abbd72b230cfdb795190cbf8044a9f6c92d7fbd1b9aca7ec1528cdb998594f3a",
+      "portable_sha256": "abbd72b230cfdb795190cbf8044a9f6c92d7fbd1b9aca7ec1528cdb998594f3a",
+      "relative_name": "predictor-depth-D/evaluate_matched.py"
+    }
+  ],
+  "original_author_handoff_payloads": 60,
+  "original_author_handoff_sha256": "68f34120dcee666dcb8a192339680ef90f56baae270a40d1b20b6b278815f26b",
+  "original_path_list_preservation": "Exact path-bearing original manifests retained externally; every original row digest and filename preserved except replacement of absolute machine path prefixes. Historical original author-handoff.sha256 identifies original payloads, not a direct check of normalized public paths. The current manifest.sha256 verifies the public archive.",
+  "path_prefix_only_public_lock_lists": [
+    {
+      "all_file_digest_fields_unchanged": true,
+      "changed_path_prefix_rows": 2,
+      "historical_unchanged_external_copy_verified": true,
+      "original_relative_name": "full-prereg.sha256",
+      "original_sha256": "9a3a39e1c4ce08eb9e722053cc61cb6d1b5da02362a1c52195e21f01910f6d68",
+      "public_relative_name": "full-prereg.public.sha256",
+      "public_sha256": "99a4591a6b0f83512693c67791c040371197775d717f3ac6666b3f0c0d197ea4"
+    },
+    {
+      "all_file_digest_fields_unchanged": true,
+      "changed_path_prefix_rows": 5,
+      "historical_unchanged_external_copy_verified": true,
+      "original_relative_name": "generated-depth-C/pregen-freeze.sha256",
+      "original_sha256": "c09ec93af0144a7003d453349fc68309124d71c12ccf493ff395fd8895ae0f20",
+      "public_relative_name": "generated-depth-C/pregen-freeze.public.sha256",
+      "public_sha256": "051a469820f8d1b61f04249b43c822ee5178fd6cacfe20310e7770668c677424"
+    },
+    {
+      "all_file_digest_fields_unchanged": true,
+      "changed_path_prefix_rows": 2,
+      "historical_unchanged_external_copy_verified": true,
+      "original_relative_name": "predictor-depth-D/full-prereg.sha256",
+      "original_sha256": "f70ae09937e703af179f1592a3d59e2ce954b1e1ef323ca954e20831a246668b",
+      "public_relative_name": "predictor-depth-D/full-prereg.public.sha256",
+      "public_sha256": "4621f15c0840caec13733e2129303d1531de6f4232d4f90d7c86ea581f7c4b39"
+    }
+  ],
+  "prereg_readback": [
+    {
+      "original_manifest_sha256": "9a3a39e1c4ce08eb9e722053cc61cb6d1b5da02362a1c52195e21f01910f6d68",
+      "public_representation": "full-prereg.public.sha256",
+      "relative_name": "full-prereg.sha256",
+      "source_original_all_entries_verified": true
+    },
+    {
+      "original_manifest_sha256": "c09ec93af0144a7003d453349fc68309124d71c12ccf493ff395fd8895ae0f20",
+      "public_representation": "generated-depth-C/pregen-freeze.public.sha256",
+      "relative_name": "generated-depth-C/pregen-freeze.sha256",
+      "source_original_all_entries_verified": true
+    },
+    {
+      "original_manifest_sha256": "cd32ea0bee23dfeffd1ab1e378166aa7f42a7976f48beff490840dd969b19b6b",
+      "public_representation": "generated-depth-C/ordinal-pregen.sha256",
+      "relative_name": "generated-depth-C/ordinal-pregen.sha256",
+      "source_original_all_entries_verified": true
+    },
+    {
+      "original_manifest_sha256": "76d2cb6ca13d0953333fbbd1d3d924fa430a3e9d0ced6b21aa3f1716daa4b229",
+      "public_representation": "generated-depth-C/serialization-adapter.sha256",
+      "relative_name": "generated-depth-C/serialization-adapter.sha256",
+      "source_original_all_entries_verified": true
+    },
+    {
+      "original_manifest_sha256": "f70ae09937e703af179f1592a3d59e2ce954b1e1ef323ca954e20831a246668b",
+      "public_representation": "predictor-depth-D/full-prereg.public.sha256",
+      "relative_name": "predictor-depth-D/full-prereg.sha256",
+      "source_original_all_entries_verified": true
+    }
+  ],
+  "public_path_alias_meanings": {
+    "<DEPTH_CACHE>": "Local pinned public Depth Anything V2 model and official-wheel metadata; not distributed.",
+    "<E11_REPLAY>": "Exact previously sealed Q3/e11 local replay work",
+    "<E15_ORIGINAL>": "Exact original Q3/e15 author code prior to public path adapter",
+    "<E16_AB_REPLAY>": "Exact previously sealed Q3/e16 A/B local replay work"
+  },
+  "schema": "animake-archive-Q3-e16-source-lineage-readback-v1",
+  "scope": "Read-only source-safe archive verification. Original prospective locks and actual code/portable source adapter differences reviewed; no fitting, rendering, image generation or model inference repeated."
+}

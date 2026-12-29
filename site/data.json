@@ -3026,6 +3026,102 @@
             },
             "evidence": "researches/Q3/e13/experiment.ipynb"
           }
+        },
+        {
+          "id": "e14",
+          "title": {
+            "en": "Independent lock color and anchor",
+            "zh": "独立发束色标与锚点"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Akane one-shot direct macro .2442; exact front anchor fails the five unknown views (.1653→.1563).",
+            "zh": "Akane单次直接宏平均.2442；精确正脸锚点未改善五张未知视图（.1653→.1563）。"
+          },
+          "link": "researches/Q3/e14/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can an AI recolor correctly track seven actual separate locks across occlusion, and does one supplied visible front anchor help the other views?",
+              "zh": "AI着色能否跨遮挡追踪七个实际独立发束？提供正面可见真值锚点是否改善其他视图？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane crown + six disconnected lower locks, native gray occluders. A one-shot six uncolored views, B one new edit with exact frontmost front color only; five unknown views scored in A/B.",
+              "zh": "真实CC0 Akane呆毛及六个独立下层发束，保留灰色遮挡。A六无色视图一次着色，B仅提供精确正面可见色标的一次编辑；A/B评分只用五未知视角。"
+            },
+            "criteria": {
+              "en": "Direct macro IoU ≥.35, every target recall ≥.10 and ≥2 eligible views, silhouette/palette gates; B needs ≥.10 unknown macro gain, ≥5/7 improved recalls and ≤.02 added gray leakage.",
+              "zh": "直接宏IoU≥.35、每目标召回≥.10且至少2合格可见视角，另有轮廓与色标门槛；B需未知视角宏IoU提升≥.10、至少5/7召回改善、灰色误染增量≤.02。"
+            },
+            "conclusion": {
+              "en": "A 3/6 gates, silhouette .9833, macro .2442. B front preserved (.9604) but unknown macro .1653→.1563 and gray leakage .1276→.1791; improvement and strict qualification fail. No held transfer or geometry.",
+              "zh": "A通过3/6，轮廓.9833、宏IoU .2442。B正面保留良好（.9604），但未知视角宏IoU .1653→.1563、灰色误染.1276→.1791；改善及严格准入均失败，未做留出迁移或几何。"
+            },
+            "evidence": "researches/Q3/e14/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e15",
+          "title": {
+            "en": "Thin-sheet representation",
+            "zh": "薄发片表示选择"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Same observation support: 706→704T, closer source surface, but held target IoU .3516→.1860; 2/5 rejected.",
+            "zh": "相同观测支持：706→704面，表面更近原模但留出目标IoU .3516→.1860；2/5未通过。"
+          },
+          "link": "researches/Q3/e15/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does an editable open crescent represent genuine small open hair strips better than convex shapes using the same visible-ID proxy?",
+              "zh": "用相同可见ID代理点，开放月牙发片比凸体更适合真实小开放发束吗？"
+            },
+            "comparison": {
+              "en": "Actual CC0 GirlA three independent 44/48/48T strips. Same six training and 11+8 held views, exact 120-point cap, A 706T convex vs B 704T open thin sections; other predicted layers identical.",
+              "zh": "真实CC0 GirlA三个44/48/48面独立开放发束。相同六训练、11+8留出视角和120采样点上限，A 706面凸体与B 704面薄曲面；其余预测发层完全一致。"
+            },
+            "criteria": {
+              "en": "Held target macro IoU loss ≤.02 and each recall loss ≤.05; RMS/H increase ≤.005, target-contact reduction ≥25%, no new strict self-crossing.",
+              "zh": "留出目标宏IoU下降≤.02、各组件召回下降≤.05；RMS/H恶化≤.005、目标穿插减少≥25%，无新增严格自交。"
+            },
+            "conclusion": {
+              "en": "2/5 fail overall: macro .3516→.1860, target RMS/H .07049→.06029, target incidents252→206 (18.25% fewer). Thin surfaces become hidden in unchanged overfull context; no adopted representation.",
+              "zh": "2/5总体失败：宏IoU .3516→.1860、目标RMS/H .07049→.06029、目标相关穿插252→206（减少18.25%）。薄片在未变的过满发层中被遮挡，未采用。"
+            },
+            "evidence": "researches/Q3/e15/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e16",
+          "title": {
+            "en": "Native and estimated visible depth",
+            "zh": "真实与估计可见深度"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Equal 320T true visible depth improves held IoU .3041→.6438 (5/5). C/D estimated metric maps reject; ordinal strengths differ.",
+            "zh": "同320面真实可见深度使留出IoU .3041→.6438（5/5）。C/D估计度量深度均失败；顺序线索各有强项。"
+          },
+          "link": "researches/Q3/e16/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Is measured visible camera depth the missing placement cue for thin locks, and can generated or local relative depth substitute for true metric observation?",
+              "zh": "真实可见相机深度能否解决薄发束定位？生成深度和本地相对深度是否能替代真实度量观测？"
+            },
+            "comparison": {
+              "en": "Five actual Akane open accents, true visible IDs, same 320T section family, six train/11 fresh held. A silhouette proxy; B adds only native visible depth. C one actual generated gray map; D six fixed CPU Depth Anything V2 Small calls with silhouette-only gauge (640 safe target pixels).",
+              "zh": "真实Akane五开放装饰发束、真实可见ID、相同320面截面算法，六训练/11新留出。A轮廓代理、B仅加原生可见深度；C一次实际生成灰度图；D六次固定CPU Depth Anything V2 Small，相机度量由轮廓估计（640安全目标像素）。"
+            },
+            "criteria": {
+              "en": "A/B: held IoU gain ≥.10, ≥4/5 improved recall, source RMS gain ≥20%, incident contacts ≤110% A, no self-crossing. C/D absolute admission: target MAE ≤15mm, p90 ≤35mm, abs bias ≤10mm, per-lock MAE ≤25mm, coverage/support. Ordinal sign scored separately.",
+              "zh": "A/B门槛：留出IoU提升≥.10、至少4/5召回改善、真实RMS降低≥20%、穿插≤A的110%、无自交。C/D度量准入：目标MAE≤15毫米、p90≤35毫米、绝对偏差≤10毫米、各发束MAE≤25毫米、覆盖和支持；顺序单独评估。"
+            },
+            "conclusion": {
+              "en": "B 5/5, RMS32.10→11.54mm and visible IoU .3041→.6438 in evaluator-only native occluder context. C6/9/D3/7 reject metric MAE37.27/34.39mm; covered same-lock ordinal sign C80.47%/D68.19%, target↔context85.31%/92.47% (5/10mm true steps). No C/D fit or held shape; not full hair or RGB-only.",
+              "zh": "B 5/5，RMS32.10→11.54毫米、可见IoU .3041→.6438（仅评估用原生遮挡上下文）。C6/9、D3/7度量失败，MAE37.27/34.39毫米；覆盖对同束顺序80.47%/68.19%，目标与上下文85.31%/92.47%（真实步长5/10毫米）。C/D无拟合或留出形状，非完整发型/RGB独立重建。"
+            },
+            "evidence": "researches/Q3/e16/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5257,6 +5353,66 @@
       "caption": {
         "en": "Actual GirlA original wire, raw index islands and welded masses, plus Akane native component wire. Verify native connectivity and visible shape before selecting exact source targets.",
         "zh": "实际GirlA原模线框、原始索引岛、焊接连通块及Akane原生组件线框。选择明确源目标前，先查真实连通与可见形状。"
+      }
+    },
+    {
+      "id": "q3-akane-anchor-color",
+      "qid": "Q3/e14",
+      "title": {
+        "en": "Front anchor preserves front; other views drift",
+        "zh": "正面锚点保留正面，其他视图仍漂移"
+      },
+      "caption": {
+        "en": "Actual one-shot A versus B with only the front oracle visible colors; the five unlabeled input views are unchanged. Source truth last column.",
+        "zh": "单次实际A与仅正面提供可见真值颜色的B对照，其他五张未标注输入不变；末列为实际源真值。"
+      }
+    },
+    {
+      "id": "q3-thin-lock-representation",
+      "qid": "Q3/e15",
+      "title": {
+        "en": "A thinner surface can be hidden by other layers",
+        "zh": "较薄的曲面可能被其他发层遮挡"
+      },
+      "caption": {
+        "en": "Source, same-support convex A, open crescent B. Three small target strips only changed; gray predicted layers unchanged.",
+        "zh": "原模、同支持点凸体A、开放发片B。仅三个小目标发束变化，灰色预测发层不变。"
+      }
+    },
+    {
+      "id": "q3-native-visible-depth",
+      "qid": "Q3/e16",
+      "title": {
+        "en": "True visible depth places the same 320T accents",
+        "zh": "真实可见深度改善同320面发束定位"
+      },
+      "caption": {
+        "en": "Actual source, mask+ID proxy A, same IDs plus true visible depth B. Native gray context in evaluator only; last two views are fresh held.",
+        "zh": "实际原模、掩膜+ID代理A、同ID加真实可见深度B。灰色原生遮挡仅用于评估；末两视角为新留出。"
+      }
+    },
+    {
+      "id": "q3-ai-metric-depth",
+      "qid": "Q3/e16",
+      "title": {
+        "en": "One actual generated map fails absolute depth",
+        "zh": "一次实际生成深度图未过度量准入"
+      },
+      "caption": {
+        "en": "Native input, actual generated gray map, actual native visible metric depth and absolute-error visualization. Good outline and ordinal signs do not imply accurate metric depth.",
+        "zh": "原生输入、实际生成灰度图、真实可见度量深度与绝对误差图。轮廓和相对顺序好不代表度量深度准确。"
+      }
+    },
+    {
+      "id": "q3-cpu-relative-depth",
+      "qid": "Q3/e16",
+      "title": {
+        "en": "Actual local relative predictor also fails metric admission",
+        "zh": "实际本地相对深度估计也未过度量准入"
+      },
+      "caption": {
+        "en": "Same real source, pinned CPU relative depth after silhouette-only gauge, native depth and absolute error. Strong cross-context order, weaker same-lock order; no geometry fit.",
+        "zh": "同一真实源、固定CPU相对深度经轮廓尺度转换、原生深度及绝对误差。跨遮挡顺序较强、同发束较弱，未做几何拟合。"
       }
     }
   ],

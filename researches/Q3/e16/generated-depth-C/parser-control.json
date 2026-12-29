@@ -1,0 +1,88 @@
+{
+  "actual_target_error": {
+    "mae_mm": 0.7513349806222059,
+    "mean_signed_bias_mm": -0.2569806439787326,
+    "n": 701,
+    "p90_abs_mm": 0.7560972822046458,
+    "rmse_mm": 3.3808356088230003
+  },
+  "admitted": false,
+  "coverage": 0.9175392670157068,
+  "gates": {
+    "all_native_silhouette_iou_ge85_mean_ge90": true,
+    "all_native_visible_depth_coverage_each_view_ge90": true,
+    "each_lock_target_MAE_le25mm": true,
+    "each_target_estimated_unique_point_count_ge_frozen_cap": false,
+    "grayscale_foreground_coverage_every_ge95": true,
+    "target_depth_MAE_le15mm": true,
+    "target_depth_abs_bias_le10mm": true,
+    "target_depth_coverage_pooled_each_lock_ge90": false,
+    "target_depth_p90_abs_le35mm": true
+  },
+  "native_source_encoded_fixture_sha256": "a3be4471cfe694f5e5e8250867f6cf74b1e92219c4a9716adc2a9b39fcbd7bea",
+  "note": "Central all-four pixel validity requirement yields edge abstention even for actual quantized native depth, so exact matched support and per-lock coverage gate can fail in encoding control. These limits not evidence against ImageGen; actual C passes those gates but fails absolute error.",
+  "per_lock": [
+    {
+      "actual_target_pixels": 104,
+      "coverage": 0.9134615384615384,
+      "id": 1,
+      "mae_mm": 1.403834662452719,
+      "mean_signed_bias_mm": 0.19120534021132227,
+      "n": 95,
+      "native_source_mass": 8,
+      "p90_abs_mm": 0.7513515934485101,
+      "rmse_mm": 6.236942388181711,
+      "valid_depth_pixels": 95
+    },
+    {
+      "actual_target_pixels": 244,
+      "coverage": 0.9467213114754098,
+      "id": 2,
+      "mae_mm": 0.5986343205951701,
+      "mean_signed_bias_mm": -0.3182428565754198,
+      "n": 231,
+      "native_source_mass": 9,
+      "p90_abs_mm": 0.8572747948380061,
+      "rmse_mm": 1.4858608329525809,
+      "valid_depth_pixels": 231
+    },
+    {
+      "actual_target_pixels": 62,
+      "coverage": 0.8870967741935484,
+      "id": 3,
+      "mae_mm": 0.4941091795111804,
+      "mean_signed_bias_mm": 0.05754900658979133,
+      "n": 55,
+      "native_source_mass": 11,
+      "p90_abs_mm": 0.6763569383951062,
+      "rmse_mm": 1.1714919318657688,
+      "valid_depth_pixels": 55
+    },
+    {
+      "actual_target_pixels": 216,
+      "coverage": 0.8796296296296297,
+      "id": 4,
+      "mae_mm": 0.9462473430685732,
+      "mean_signed_bias_mm": -0.6903299469775444,
+      "n": 190,
+      "native_source_mass": 12,
+      "p90_abs_mm": 0.7186042872019404,
+      "rmse_mm": 4.413665877877813,
+      "valid_depth_pixels": 190
+    },
+    {
+      "actual_target_pixels": 138,
+      "coverage": 0.9420289855072463,
+      "id": 5,
+      "mae_mm": 0.3698000028425381,
+      "mean_signed_bias_mm": 0.024643505254228454,
+      "n": 130,
+      "native_source_mass": 13,
+      "p90_abs_mm": 0.70943967117348,
+      "rmse_mm": 0.4824030565218052,
+      "valid_depth_pixels": 130
+    }
+  ],
+  "report_sha256": "10480f0e3614b8d466e334cc5b9d5b658eb97ec0d5923bb0908cf3aeed82a77f",
+  "scope": "Offline actual native depth raster encoded in exact declared 8bit convention; parser/serialization numerical feasibility control, never ImageGen or conditional C fit trial"
+}

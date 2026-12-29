@@ -1,0 +1,1965 @@
+{
+  "actual_delta": {
+    "B_self_crossings": [
+      0,
+      0,
+      0
+    ],
+    "held11_per_target_recall": [
+      -0.5601282736504544,
+      -0.3996157540826129,
+      -0.29730059850983265
+    ],
+    "held11_target_macro_iou": -0.16565301394827156,
+    "mean_target_sym_surface_rms_H": -0.010199629991039842,
+    "target_incident_crossings_relative_reduction": 0.18253968253968256
+  },
+  "actual_source_truth_sha256": "b05ee8188995583c0cd0221b4fa20d3447f8e3178c0032e786a37783853fd4fc",
+  "arms": {
+    "A_convex": {
+      "contacts": {
+        "all_crossings": 741,
+        "by_pair": {
+          "1-2": {
+            "strict_crossings": 43,
+            "target_incident": true,
+            "triangle_pairs": 8280
+          },
+          "1-3": {
+            "strict_crossings": 22,
+            "target_incident": true,
+            "triangle_pairs": 11520
+          },
+          "1-4": {
+            "strict_crossings": 41,
+            "target_incident": true,
+            "triangle_pairs": 11520
+          },
+          "1-5": {
+            "strict_crossings": 154,
+            "target_incident": false,
+            "triangle_pairs": 19080
+          },
+          "1-6": {
+            "strict_crossings": 167,
+            "target_incident": false,
+            "triangle_pairs": 36720
+          },
+          "1-7": {
+            "strict_crossings": 0,
+            "target_incident": false,
+            "triangle_pairs": 7560
+          },
+          "2-3": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2944
+          },
+          "2-4": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2944
+          },
+          "2-5": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 4876
+          },
+          "2-6": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 9384
+          },
+          "2-7": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 1932
+          },
+          "3-4": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 4096
+          },
+          "3-5": {
+            "strict_crossings": 24,
+            "target_incident": true,
+            "triangle_pairs": 6784
+          },
+          "3-6": {
+            "strict_crossings": 50,
+            "target_incident": true,
+            "triangle_pairs": 13056
+          },
+          "3-7": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2688
+          },
+          "4-5": {
+            "strict_crossings": 15,
+            "target_incident": true,
+            "triangle_pairs": 6784
+          },
+          "4-6": {
+            "strict_crossings": 57,
+            "target_incident": true,
+            "triangle_pairs": 13056
+          },
+          "4-7": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2688
+          },
+          "5-6": {
+            "strict_crossings": 162,
+            "target_incident": false,
+            "triangle_pairs": 21624
+          },
+          "5-7": {
+            "strict_crossings": 0,
+            "target_incident": false,
+            "triangle_pairs": 4452
+          },
+          "6-7": {
+            "strict_crossings": 6,
+            "target_incident": false,
+            "triangle_pairs": 8568
+          }
+        },
+        "target_crossings_per1000_triangle_pairs": 2.4572899602153053,
+        "target_incident_crossings": 252,
+        "target_pair_categories": 7,
+        "target_triangle_pair_opportunities": 102552
+      },
+      "geometry": {
+        "mean_target_sym_rms_over_H": 0.07048695587003069,
+        "per_target": [
+          {
+            "candidate_triangles": 46,
+            "id": 2,
+            "predicted_z_extent_m": 0.09126952057289706,
+            "source_root_to_candidate_rms_H": 0.023764057975683553,
+            "source_tip_to_candidate_rms_H": 0.004083387947446414,
+            "source_triangles": 44,
+            "source_z_extent_m": 0.10324978828430176,
+            "surface": {
+              "a2b_rms_over_H": 0.008862624837152392,
+              "b2a_rms_over_H": 0.035302152946661024,
+              "sym_mean_over_H": 0.017456265523488532,
+              "sym_p95_over_H": 0.06124071441454926,
+              "sym_rms_over_H": 0.02573701732596027
+            },
+            "topology": {
+              "boundary_edges": 0,
+              "nonmanifold_edges": 0,
+              "strict_nonadjacent_self_crossing_pairs": 0,
+              "triangles": 46,
+              "vertices": 25
+            }
+          },
+          {
+            "candidate_triangles": 64,
+            "id": 3,
+            "predicted_z_extent_m": 0.14469558139605665,
+            "source_root_to_candidate_rms_H": 0.304105973068869,
+            "source_tip_to_candidate_rms_H": 0.004922577891177791,
+            "source_triangles": 48,
+            "source_z_extent_m": 0.21898984909221053,
+            "surface": {
+              "a2b_rms_over_H": 0.11179593249904787,
+              "b2a_rms_over_H": 0.05355176441463181,
+              "sym_mean_over_H": 0.054013588388761025,
+              "sym_p95_over_H": 0.2274788627047716,
+              "sym_rms_over_H": 0.08765307180941205
+            },
+            "topology": {
+              "boundary_edges": 0,
+              "nonmanifold_edges": 0,
+              "strict_nonadjacent_self_crossing_pairs": 0,
+              "triangles": 64,
+              "vertices": 34
+            }
+          },
+          {
+            "candidate_triangles": 64,
+            "id": 4,
+            "predicted_z_extent_m": 0.1335651520578982,
+            "source_root_to_candidate_rms_H": 0.25965091232077475,
+            "source_tip_to_candidate_rms_H": 0.007525882874259014,
+            "source_triangles": 48,
+            "source_z_extent_m": 0.19765639305114735,
+            "surface": {
+              "a2b_rms_over_H": 0.0912864591257032,
+              "b2a_rms_over_H": 0.10441521709773163,
+              "sym_mean_over_H": 0.06904933274892508,
+              "sym_p95_over_H": 0.20091968942217514,
+              "sym_rms_over_H": 0.09807077847471976
+            },
+            "topology": {
+              "boundary_edges": 0,
+              "nonmanifold_edges": 0,
+              "strict_nonadjacent_self_crossing_pairs": 0,
+              "triangles": 64,
+              "vertices": 34
+            }
+          }
+        ],
+        "whole_surface": {
+          "a2b_rms_over_H": 0.02725759055321458,
+          "b2a_rms_over_H": 0.057419132275133095,
+          "sym_mean_over_H": 0.029302410407178864,
+          "sym_p95_over_H": 0.10381467147917402,
+          "sym_rms_over_H": 0.044944037390937205
+        }
+      },
+      "splits": {
+        "held11": {
+          "components": [
+            {
+              "id": 1,
+              "intersection": 402698,
+              "iou": 0.6992328715745754,
+              "precision": 0.7797047291737257,
+              "predicted_visible_pixels": 516475,
+              "recall": 0.8713822957261591,
+              "source_visible_pixels": 462137
+            },
+            {
+              "id": 2,
+              "intersection": 7412,
+              "iou": 0.6351328191945158,
+              "precision": 0.7620026729721394,
+              "predicted_visible_pixels": 9727,
+              "recall": 0.7923035809727419,
+              "source_visible_pixels": 9355
+            },
+            {
+              "id": 3,
+              "intersection": 7544,
+              "iou": 0.2855628737981679,
+              "precision": 0.3203125,
+              "predicted_visible_pixels": 23552,
+              "recall": 0.724687800192123,
+              "source_visible_pixels": 10410
+            },
+            {
+              "id": 4,
+              "intersection": 6303,
+              "iou": 0.13424348270574205,
+              "precision": 0.13985532972397266,
+              "predicted_visible_pixels": 45068,
+              "recall": 0.7698790765848296,
+              "source_visible_pixels": 8187
+            },
+            {
+              "id": 5,
+              "intersection": 42009,
+              "iou": 0.23757924680891976,
+              "precision": 0.3207185610456239,
+              "predicted_visible_pixels": 130984,
+              "recall": 0.47821187077385424,
+              "source_visible_pixels": 87846
+            },
+            {
+              "id": 6,
+              "intersection": 412546,
+              "iou": 0.7011616741024007,
+              "precision": 0.8821362208580037,
+              "predicted_visible_pixels": 467667,
+              "recall": 0.7736388287757804,
+              "source_visible_pixels": 533254
+            },
+            {
+              "id": 7,
+              "intersection": 8151,
+              "iou": 0.696785775346213,
+              "precision": 0.8002945508100148,
+              "predicted_visible_pixels": 10185,
+              "recall": 0.8434395695364238,
+              "source_visible_pixels": 9664
+            }
+          ],
+          "full_common_depth_mae_over_H": 0.08182439825433982,
+          "n": 11,
+          "per_view": [
+            {
+              "common_label_accuracy": 0.7936983218357062,
+              "depth_mae_over_H": 0.14576721463217035,
+              "pitch": 0,
+              "silhouette_iou": 0.9247077346266603,
+              "target_same_id_depth_mae_over_H": 0.007519215085837653,
+              "target_same_id_pixels": 2944,
+              "yaw": 22.5
+            },
+            {
+              "common_label_accuracy": 0.7688521971769122,
+              "depth_mae_over_H": 0.14934915522993142,
+              "pitch": 0,
+              "silhouette_iou": 0.9118415423406366,
+              "target_same_id_depth_mae_over_H": 0.006480489469281984,
+              "target_same_id_pixels": 2890,
+              "yaw": -22.5
+            },
+            {
+              "common_label_accuracy": 0.8057780150679243,
+              "depth_mae_over_H": 0.07330601957956571,
+              "pitch": 0,
+              "silhouette_iou": 0.9213992894233397,
+              "target_same_id_depth_mae_over_H": 0.005452708398593204,
+              "target_same_id_pixels": 2745,
+              "yaw": 67.5
+            },
+            {
+              "common_label_accuracy": 0.7793951537653102,
+              "depth_mae_over_H": 0.07530453217557273,
+              "pitch": 0,
+              "silhouette_iou": 0.929085068715665,
+              "target_same_id_depth_mae_over_H": 0.0049622563046459196,
+              "target_same_id_pixels": 2578,
+              "yaw": -67.5
+            },
+            {
+              "common_label_accuracy": 0.8239482963530463,
+              "depth_mae_over_H": 0.03168154114556402,
+              "pitch": 0,
+              "silhouette_iou": 0.929085068715665,
+              "target_same_id_depth_mae_over_H": 0.005584648953806773,
+              "target_same_id_pixels": 1759,
+              "yaw": 112.5
+            },
+            {
+              "common_label_accuracy": 0.7902256233809891,
+              "depth_mae_over_H": 0.031270694342671566,
+              "pitch": 0,
+              "silhouette_iou": 0.9213992894233397,
+              "target_same_id_depth_mae_over_H": 0.0038911047778809418,
+              "target_same_id_pixels": 1586,
+              "yaw": -112.5
+            },
+            {
+              "common_label_accuracy": 0.8444706211192525,
+              "depth_mae_over_H": 0.0233733364655039,
+              "pitch": 0,
+              "silhouette_iou": 0.9118415423406366,
+              "target_same_id_depth_mae_over_H": 0.010570209540774986,
+              "target_same_id_pixels": 221,
+              "yaw": 157.5
+            },
+            {
+              "common_label_accuracy": 0.8375654386222418,
+              "depth_mae_over_H": 0.023567013433265855,
+              "pitch": 0,
+              "silhouette_iou": 0.9247077346266603,
+              "target_same_id_depth_mae_over_H": 0.028646820272970445,
+              "target_same_id_pixels": 920,
+              "yaw": -157.5
+            },
+            {
+              "common_label_accuracy": 0.858705914440971,
+              "depth_mae_over_H": 0.07906874951817579,
+              "pitch": 25,
+              "silhouette_iou": 0.8546427706900726,
+              "target_same_id_depth_mae_over_H": 0.008126694213995487,
+              "target_same_id_pixels": 2483,
+              "yaw": 0
+            },
+            {
+              "common_label_accuracy": 0.5458321174982979,
+              "depth_mae_over_H": 0.2503170212534658,
+              "pitch": -25,
+              "silhouette_iou": 0.926516708121553,
+              "target_same_id_depth_mae_over_H": 0.008416227294049299,
+              "target_same_id_pixels": 2004,
+              "yaw": 0
+            },
+            {
+              "common_label_accuracy": 0.9309211166228966,
+              "depth_mae_over_H": 0.017063103021850927,
+              "pitch": 25,
+              "silhouette_iou": 0.926516708121553,
+              "target_same_id_depth_mae_over_H": 0.06532260868945834,
+              "target_same_id_pixels": 1129,
+              "yaw": 180
+            }
+          ],
+          "silhouette_iou_mean": 0.9165221324677983,
+          "target_macro_visible_iou": 0.3516463918994752,
+          "target_same_id_depth_mae_over_H": 0.01408845300011773,
+          "truth_pred_intersections": [
+            [
+              1670663,
+              42419,
+              366,
+              2954,
+              7721,
+              17655,
+              19271,
+              1682
+            ],
+            [
+              2138,
+              402698,
+              1915,
+              887,
+              6451,
+              19183,
+              28637,
+              228
+            ],
+            [
+              172,
+              1748,
+              7412,
+              0,
+              0,
+              0,
+              23,
+              0
+            ],
+            [
+              465,
+              543,
+              0,
+              7544,
+              0,
+              234,
+              1624,
+              0
+            ],
+            [
+              240,
+              1573,
+              0,
+              0,
+              6303,
+              4,
+              67,
+              0
+            ],
+            [
+              703,
+              39785,
+              21,
+              58,
+              14,
+              42009,
+              5256,
+              0
+            ],
+            [
+              4572,
+              27412,
+              13,
+              12109,
+              24579,
+              51899,
+              412546,
+              124
+            ],
+            [
+              973,
+              297,
+              0,
+              0,
+              0,
+              0,
+              243,
+              8151
+            ]
+          ],
+          "whole_macro_visible_iou": 0.4842426776472193
+        },
+        "held8": {
+          "components": [
+            {
+              "id": 1,
+              "intersection": 243434,
+              "iou": 0.6674782770826992,
+              "precision": 0.7612070043777361,
+              "predicted_visible_pixels": 319800,
+              "recall": 0.8442573203255868,
+              "source_visible_pixels": 288341
+            },
+            {
+              "id": 2,
+              "intersection": 3734,
+              "iou": 0.5822547949477623,
+              "precision": 0.7053267850396675,
+              "predicted_visible_pixels": 5294,
+              "recall": 0.7694209767154337,
+              "source_visible_pixels": 4853
+            },
+            {
+              "id": 3,
+              "intersection": 5870,
+              "iou": 0.2864812103465105,
+              "precision": 0.31200170086106094,
+              "predicted_visible_pixels": 18814,
+              "recall": 0.7778955738139411,
+              "source_visible_pixels": 7546
+            },
+            {
+              "id": 4,
+              "intersection": 3964,
+              "iou": 0.1134613733291353,
+              "precision": 0.11868974190071262,
+              "predicted_visible_pixels": 33398,
+              "recall": 0.7203343630746866,
+              "source_visible_pixels": 5503
+            },
+            {
+              "id": 5,
+              "intersection": 24838,
+              "iou": 0.19084720237271988,
+              "precision": 0.245750469971307,
+              "predicted_visible_pixels": 101070,
+              "recall": 0.4606966650591683,
+              "source_visible_pixels": 53914
+            },
+            {
+              "id": 6,
+              "intersection": 355164,
+              "iou": 0.7294318193487436,
+              "precision": 0.9050216977502121,
+              "predicted_visible_pixels": 392437,
+              "recall": 0.7898992954238132,
+              "source_visible_pixels": 449632
+            },
+            {
+              "id": 7,
+              "intersection": 5411,
+              "iou": 0.7114120431238496,
+              "precision": 0.8202213127179021,
+              "predicted_visible_pixels": 6597,
+              "recall": 0.842834890965732,
+              "source_visible_pixels": 6420
+            }
+          ],
+          "full_common_depth_mae_over_H": 0.07117085572661479,
+          "n": 8,
+          "per_view": [
+            {
+              "common_label_accuracy": 0.8423539035738024,
+              "depth_mae_over_H": 0.09254865230785525,
+              "pitch": 20,
+              "silhouette_iou": 0.8722506644784959,
+              "target_same_id_depth_mae_over_H": 0.007932364553447138,
+              "target_same_id_pixels": 2671,
+              "yaw": 15
+            },
+            {
+              "common_label_accuracy": 0.5989291252572343,
+              "depth_mae_over_H": 0.22588136192416075,
+              "pitch": -20,
+              "silhouette_iou": 0.9233879682997118,
+              "target_same_id_depth_mae_over_H": 0.007921695175907297,
+              "target_same_id_pixels": 2343,
+              "yaw": -15
+            },
+            {
+              "common_label_accuracy": 0.735681712784047,
+              "depth_mae_over_H": 0.09274449934489482,
+              "pitch": -15,
+              "silhouette_iou": 0.9219696429843939,
+              "target_same_id_depth_mae_over_H": 0.0054359231734325145,
+              "target_same_id_pixels": 2467,
+              "yaw": 75
+            },
+            {
+              "common_label_accuracy": 0.8326415522187934,
+              "depth_mae_over_H": 0.04328461099586204,
+              "pitch": 15,
+              "silhouette_iou": 0.9357005138423786,
+              "target_same_id_depth_mae_over_H": 0.0046450050407612995,
+              "target_same_id_pixels": 2461,
+              "yaw": -75
+            },
+            {
+              "common_label_accuracy": 0.8613458588591736,
+              "depth_mae_over_H": 0.024460194873273028,
+              "pitch": 20,
+              "silhouette_iou": 0.9570264060106499,
+              "target_same_id_depth_mae_over_H": 0.0061360332323858995,
+              "target_same_id_pixels": 948,
+              "yaw": 135
+            },
+            {
+              "common_label_accuracy": 0.7467976175906662,
+              "depth_mae_over_H": 0.043578679386340836,
+              "pitch": -20,
+              "silhouette_iou": 0.917359779201946,
+              "target_same_id_depth_mae_over_H": 0.012005517016450465,
+              "target_same_id_pixels": 1049,
+              "yaw": -135
+            },
+            {
+              "common_label_accuracy": 0.8346893007632974,
+              "depth_mae_over_H": 0.02730844789439324,
+              "pitch": -10,
+              "silhouette_iou": 0.8944991679035668,
+              "target_same_id_depth_mae_over_H": 0.02517129349561453,
+              "target_same_id_pixels": 392,
+              "yaw": 165
+            },
+            {
+              "common_label_accuracy": 0.8868501232315783,
+              "depth_mae_over_H": 0.01956039908613837,
+              "pitch": 10,
+              "silhouette_iou": 0.9258730201511108,
+              "target_same_id_depth_mae_over_H": 0.04526163581860083,
+              "target_same_id_pixels": 1237,
+              "yaw": -165
+            }
+          ],
+          "silhouette_iou_mean": 0.9185083953590317,
+          "target_macro_visible_iou": 0.3273991262078027,
+          "target_same_id_depth_mae_over_H": 0.014313683438324995,
+          "truth_pred_intersections": [
+            [
+              1214300,
+              32966,
+              282,
+              1682,
+              5001,
+              14841,
+              10810,
+              1061
+            ],
+            [
+              1346,
+              243434,
+              1262,
+              1105,
+              6080,
+              14580,
+              20427,
+              107
+            ],
+            [
+              199,
+              913,
+              3734,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              226,
+              152,
+              0,
+              5870,
+              0,
+              466,
+              832,
+              0
+            ],
+            [
+              21,
+              1028,
+              0,
+              0,
+              3964,
+              16,
+              474,
+              0
+            ],
+            [
+              1,
+              24472,
+              1,
+              9,
+              34,
+              24838,
+              4559,
+              0
+            ],
+            [
+              3025,
+              16614,
+              15,
+              10148,
+              18319,
+              46329,
+              355164,
+              18
+            ],
+            [
+              624,
+              221,
+              0,
+              0,
+              0,
+              0,
+              164,
+              5411
+            ]
+          ],
+          "whole_macro_visible_iou": 0.46876667436448866
+        },
+        "train-truth": {
+          "components": [
+            {
+              "id": 1,
+              "intersection": 260624,
+              "iou": 0.7647821774624246,
+              "precision": 0.8417190674120653,
+              "predicted_visible_pixels": 309633,
+              "recall": 0.8932423493606331,
+              "source_visible_pixels": 291773
+            },
+            {
+              "id": 2,
+              "intersection": 4195,
+              "iou": 0.5993713387626803,
+              "precision": 0.7102946156451067,
+              "predicted_visible_pixels": 5906,
+              "recall": 0.7933055975794251,
+              "source_visible_pixels": 5288
+            },
+            {
+              "id": 3,
+              "intersection": 5330,
+              "iou": 0.369882026370576,
+              "precision": 0.4087423312883436,
+              "predicted_visible_pixels": 13040,
+              "recall": 0.7955223880597015,
+              "source_visible_pixels": 6700
+            },
+            {
+              "id": 4,
+              "intersection": 4676,
+              "iou": 0.170327468764798,
+              "precision": 0.17757861157526963,
+              "predicted_visible_pixels": 26332,
+              "recall": 0.8066241159220287,
+              "source_visible_pixels": 5797
+            },
+            {
+              "id": 5,
+              "intersection": 29334,
+              "iou": 0.31592211260931374,
+              "precision": 0.42835864485981306,
+              "predicted_visible_pixels": 68480,
+              "recall": 0.546195955759133,
+              "source_visible_pixels": 53706
+            },
+            {
+              "id": 6,
+              "intersection": 174843,
+              "iou": 0.6825831840061839,
+              "precision": 0.8978832011831889,
+              "predicted_visible_pixels": 194728,
+              "recall": 0.7400323367080892,
+              "source_visible_pixels": 236264
+            },
+            {
+              "id": 7,
+              "intersection": 4625,
+              "iou": 0.7487453456370406,
+              "precision": 0.8844903423216677,
+              "predicted_visible_pixels": 5229,
+              "recall": 0.8298941324241881,
+              "source_visible_pixels": 5573
+            }
+          ],
+          "full_common_depth_mae_over_H": 0.07975786259285836,
+          "n": 6,
+          "per_view": [
+            {
+              "common_label_accuracy": 0.771999362625981,
+              "depth_mae_over_H": 0.16936654351562236,
+              "pitch": 0,
+              "silhouette_iou": 0.9492800892443537,
+              "target_same_id_depth_mae_over_H": 0.007598308031579184,
+              "target_same_id_pixels": 2295,
+              "yaw": 0
+            },
+            {
+              "common_label_accuracy": 0.826759543158793,
+              "depth_mae_over_H": 0.1117007458860362,
+              "pitch": 0,
+              "silhouette_iou": 0.9658804473878415,
+              "target_same_id_depth_mae_over_H": 0.006527008861897063,
+              "target_same_id_pixels": 3186,
+              "yaw": 45
+            },
+            {
+              "common_label_accuracy": 0.8473023517958702,
+              "depth_mae_over_H": 0.03030521727372348,
+              "pitch": 0,
+              "silhouette_iou": 0.9218133041129017,
+              "target_same_id_depth_mae_over_H": 0.004876006718090593,
+              "target_same_id_pixels": 2315,
+              "yaw": 90
+            },
+            {
+              "common_label_accuracy": 0.7219471288235764,
+              "depth_mae_over_H": 0.11463358342102987,
+              "pitch": 0,
+              "silhouette_iou": 0.9641643645744097,
+              "target_same_id_depth_mae_over_H": 0.005516769517467964,
+              "target_same_id_pixels": 2952,
+              "yaw": -45
+            },
+            {
+              "common_label_accuracy": 0.8000102474765589,
+              "depth_mae_over_H": 0.03036708708078196,
+              "pitch": 0,
+              "silhouette_iou": 0.9218133041129017,
+              "target_same_id_depth_mae_over_H": 0.004009118139339707,
+              "target_same_id_pixels": 2055,
+              "yaw": -90
+            },
+            {
+              "common_label_accuracy": 0.8935187029438713,
+              "depth_mae_over_H": 0.022173998379956265,
+              "pitch": 0,
+              "silhouette_iou": 0.9492800892443537,
+              "target_same_id_depth_mae_over_H": 0.10523136565236718,
+              "target_same_id_pixels": 1398,
+              "yaw": 180
+            }
+          ],
+          "silhouette_iou_mean": 0.9453719331127938,
+          "target_macro_visible_iou": 0.3798602779660181,
+          "target_same_id_depth_mae_over_H": 0.02229309615345695,
+          "truth_pred_intersections": [
+            [
+              941356,
+              12784,
+              405,
+              1066,
+              1211,
+              6643,
+              3848,
+              450
+            ],
+            [
+              1810,
+              260624,
+              1305,
+              0,
+              1820,
+              13769,
+              12387,
+              58
+            ],
+            [
+              232,
+              851,
+              4195,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              309,
+              512,
+              0,
+              5330,
+              0,
+              135,
+              414,
+              0
+            ],
+            [
+              202,
+              858,
+              0,
+              0,
+              4676,
+              0,
+              61,
+              0
+            ],
+            [
+              341,
+              20663,
+              0,
+              183,
+              48,
+              29334,
+              3137,
+              0
+            ],
+            [
+              4528,
+              13159,
+              1,
+              6461,
+              18577,
+              18599,
+              174843,
+              96
+            ],
+            [
+              738,
+              182,
+              0,
+              0,
+              0,
+              0,
+              28,
+              4625
+            ]
+          ],
+          "whole_macro_visible_iou": 0.5216590933732882
+        }
+      },
+      "triangles": 706
+    },
+    "B_thin_sheet": {
+      "contacts": {
+        "all_crossings": 695,
+        "by_pair": {
+          "1-2": {
+            "strict_crossings": 29,
+            "target_incident": true,
+            "triangle_pairs": 7920
+          },
+          "1-3": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 11520
+          },
+          "1-4": {
+            "strict_crossings": 56,
+            "target_incident": true,
+            "triangle_pairs": 11520
+          },
+          "1-5": {
+            "strict_crossings": 154,
+            "target_incident": false,
+            "triangle_pairs": 19080
+          },
+          "1-6": {
+            "strict_crossings": 167,
+            "target_incident": false,
+            "triangle_pairs": 36720
+          },
+          "1-7": {
+            "strict_crossings": 0,
+            "target_incident": false,
+            "triangle_pairs": 7560
+          },
+          "2-3": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2816
+          },
+          "2-4": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2816
+          },
+          "2-5": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 4664
+          },
+          "2-6": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 8976
+          },
+          "2-7": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 1848
+          },
+          "3-4": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 4096
+          },
+          "3-5": {
+            "strict_crossings": 9,
+            "target_incident": true,
+            "triangle_pairs": 6784
+          },
+          "3-6": {
+            "strict_crossings": 43,
+            "target_incident": true,
+            "triangle_pairs": 13056
+          },
+          "3-7": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2688
+          },
+          "4-5": {
+            "strict_crossings": 6,
+            "target_incident": true,
+            "triangle_pairs": 6784
+          },
+          "4-6": {
+            "strict_crossings": 63,
+            "target_incident": true,
+            "triangle_pairs": 13056
+          },
+          "4-7": {
+            "strict_crossings": 0,
+            "target_incident": true,
+            "triangle_pairs": 2688
+          },
+          "5-6": {
+            "strict_crossings": 162,
+            "target_incident": false,
+            "triangle_pairs": 21624
+          },
+          "5-7": {
+            "strict_crossings": 0,
+            "target_incident": false,
+            "triangle_pairs": 4452
+          },
+          "6-7": {
+            "strict_crossings": 6,
+            "target_incident": false,
+            "triangle_pairs": 8568
+          }
+        },
+        "target_crossings_per1000_triangle_pairs": 2.034929666508614,
+        "target_incident_crossings": 206,
+        "target_pair_categories": 6,
+        "target_triangle_pair_opportunities": 101232
+      },
+      "geometry": {
+        "mean_target_sym_rms_over_H": 0.06028732587899085,
+        "per_target": [
+          {
+            "candidate_triangles": 44,
+            "id": 2,
+            "predicted_z_extent_m": 0.09126952057289706,
+            "source_root_to_candidate_rms_H": 0.024972094500338653,
+            "source_tip_to_candidate_rms_H": 0.004833954837473319,
+            "source_triangles": 44,
+            "source_z_extent_m": 0.10324978828430176,
+            "surface": {
+              "a2b_rms_over_H": 0.013617051247958296,
+              "b2a_rms_over_H": 0.012794734220269603,
+              "sym_mean_over_H": 0.011827952296109605,
+              "sym_p95_over_H": 0.01909305686899576,
+              "sym_rms_over_H": 0.013212291785622596
+            },
+            "topology": {
+              "boundary_edges": 26,
+              "nonmanifold_edges": 0,
+              "strict_nonadjacent_self_crossing_pairs": 0,
+              "triangles": 44,
+              "vertices": 36
+            }
+          },
+          {
+            "candidate_triangles": 64,
+            "id": 3,
+            "predicted_z_extent_m": 0.14469558139605665,
+            "source_root_to_candidate_rms_H": 0.3011110340239106,
+            "source_tip_to_candidate_rms_H": 0.004689408720446321,
+            "source_triangles": 48,
+            "source_z_extent_m": 0.21898984909221053,
+            "surface": {
+              "a2b_rms_over_H": 0.10974788037984555,
+              "b2a_rms_over_H": 0.028917750163238647,
+              "sym_mean_over_H": 0.039813815930998385,
+              "sym_p95_over_H": 0.22371698656542993,
+              "sym_rms_over_H": 0.08025220720445131
+            },
+            "topology": {
+              "boundary_edges": 36,
+              "nonmanifold_edges": 0,
+              "strict_nonadjacent_self_crossing_pairs": 0,
+              "triangles": 64,
+              "vertices": 51
+            }
+          },
+          {
+            "candidate_triangles": 64,
+            "id": 4,
+            "predicted_z_extent_m": 0.1335651520578982,
+            "source_root_to_candidate_rms_H": 0.25669793449789013,
+            "source_tip_to_candidate_rms_H": 0.008511057776263984,
+            "source_triangles": 48,
+            "source_z_extent_m": 0.19765639305114735,
+            "surface": {
+              "a2b_rms_over_H": 0.0895306775585882,
+              "b2a_rms_over_H": 0.08521089322129131,
+              "sym_mean_over_H": 0.056712804127097304,
+              "sym_p95_over_H": 0.19851397141725646,
+              "sym_rms_over_H": 0.08739747864689862
+            },
+            "topology": {
+              "boundary_edges": 36,
+              "nonmanifold_edges": 0,
+              "strict_nonadjacent_self_crossing_pairs": 0,
+              "triangles": 64,
+              "vertices": 51
+            }
+          }
+        ],
+        "whole_surface": {
+          "a2b_rms_over_H": 0.027950403648477923,
+          "b2a_rms_over_H": 0.05933063645391951,
+          "sym_mean_over_H": 0.029949158256489975,
+          "sym_p95_over_H": 0.1069877977010705,
+          "sym_rms_over_H": 0.04637536784835249
+        }
+      },
+      "splits": {
+        "held11": {
+          "components": [
+            {
+              "id": 1,
+              "intersection": 404850,
+              "iou": 0.6936460751642666,
+              "precision": 0.7691387014408171,
+              "predicted_visible_pixels": 526368,
+              "recall": 0.8760389235226783,
+              "source_visible_pixels": 462137
+            },
+            {
+              "id": 2,
+              "intersection": 2172,
+              "iou": 0.2204181043231175,
+              "precision": 0.8131785847997005,
+              "predicted_visible_pixels": 2671,
+              "recall": 0.23217530732228756,
+              "source_visible_pixels": 9355
+            },
+            {
+              "id": 3,
+              "intersection": 3384,
+              "iou": 0.19692737430167598,
+              "precision": 0.33313644418192556,
+              "predicted_visible_pixels": 10158,
+              "recall": 0.32507204610951007,
+              "source_visible_pixels": 10410
+            },
+            {
+              "id": 4,
+              "intersection": 3869,
+              "iou": 0.14063465522881757,
+              "precision": 0.16681757426809812,
+              "predicted_visible_pixels": 23193,
+              "recall": 0.4725784780749969,
+              "source_visible_pixels": 8187
+            },
+            {
+              "id": 5,
+              "intersection": 42040,
+              "iou": 0.23647204409944875,
+              "precision": 0.31854759270765454,
+              "predicted_visible_pixels": 131974,
+              "recall": 0.4785647610591262,
+              "source_visible_pixels": 87846
+            },
+            {
+              "id": 6,
+              "intersection": 432035,
+              "iou": 0.7231570613411803,
+              "precision": 0.8706696761451804,
+              "predicted_visible_pixels": 496210,
+              "recall": 0.810186140188353,
+              "source_visible_pixels": 533254
+            },
+            {
+              "id": 7,
+              "intersection": 8151,
+              "iou": 0.696785775346213,
+              "precision": 0.8002945508100148,
+              "predicted_visible_pixels": 10185,
+              "recall": 0.8434395695364238,
+              "source_visible_pixels": 9664
+            }
+          ],
+          "full_common_depth_mae_over_H": 0.08161710535491049,
+          "n": 11,
+          "per_view": [
+            {
+              "common_label_accuracy": 0.7803542389153393,
+              "depth_mae_over_H": 0.14597777446039126,
+              "pitch": 0,
+              "silhouette_iou": 0.9255501455267524,
+              "target_same_id_depth_mae_over_H": 0.007993260185870587,
+              "target_same_id_pixels": 1128,
+              "yaw": 22.5
+            },
+            {
+              "common_label_accuracy": 0.7624557025205889,
+              "depth_mae_over_H": 0.14922940459661443,
+              "pitch": 0,
+              "silhouette_iou": 0.9155090477060867,
+              "target_same_id_depth_mae_over_H": 0.008601911826867589,
+              "target_same_id_pixels": 1327,
+              "yaw": -22.5
+            },
+            {
+              "common_label_accuracy": 0.8095949059196931,
+              "depth_mae_over_H": 0.07315500185660095,
+              "pitch": 0,
+              "silhouette_iou": 0.9214880551050532,
+              "target_same_id_depth_mae_over_H": 0.004598990190320614,
+              "target_same_id_pixels": 1306,
+              "yaw": 67.5
+            },
+            {
+              "common_label_accuracy": 0.8156599156864479,
+              "depth_mae_over_H": 0.07475541496665371,
+              "pitch": 0,
+              "silhouette_iou": 0.9286894147494456,
+              "target_same_id_depth_mae_over_H": 0.005049320652415403,
+              "target_same_id_pixels": 1505,
+              "yaw": -67.5
+            },
+            {
+              "common_label_accuracy": 0.8385562532551124,
+              "depth_mae_over_H": 0.031428860779994655,
+              "pitch": 0,
+              "silhouette_iou": 0.9286894147494456,
+              "target_same_id_depth_mae_over_H": 0.004134622869501605,
+              "target_same_id_pixels": 822,
+              "yaw": 112.5
+            },
+            {
+              "common_label_accuracy": 0.8368252963801576,
+              "depth_mae_over_H": 0.03062831648554702,
+              "pitch": 0,
+              "silhouette_iou": 0.9214880551050532,
+              "target_same_id_depth_mae_over_H": 0.0042561681156037395,
+              "target_same_id_pixels": 989,
+              "yaw": -112.5
+            },
+            {
+              "common_label_accuracy": 0.8643274270027452,
+              "depth_mae_over_H": 0.023022084159756477,
+              "pitch": 0,
+              "silhouette_iou": 0.9155090477060867,
+              "target_same_id_depth_mae_over_H": 0.008197491505565358,
+              "target_same_id_pixels": 121,
+              "yaw": 157.5
+            },
+            {
+              "common_label_accuracy": 0.8612923450694567,
+              "depth_mae_over_H": 0.022843797186725967,
+              "pitch": 0,
+              "silhouette_iou": 0.9255501455267524,
+              "target_same_id_depth_mae_over_H": 0.011094715173694878,
+              "target_same_id_pixels": 456,
+              "yaw": -157.5
+            },
+            {
+              "common_label_accuracy": 0.84511685530101,
+              "depth_mae_over_H": 0.07923147258502296,
+              "pitch": 25,
+              "silhouette_iou": 0.8574386489260186,
+              "target_same_id_depth_mae_over_H": 0.013047322155296026,
+              "target_same_id_pixels": 829,
+              "yaw": 0
+            },
+            {
+              "common_label_accuracy": 0.5340310054858858,
+              "depth_mae_over_H": 0.25083177271685153,
+              "pitch": -25,
+              "silhouette_iou": 0.9260525888361517,
+              "target_same_id_depth_mae_over_H": 0.012437382259784234,
+              "target_same_id_pixels": 552,
+              "yaw": 0
+            },
+            {
+              "common_label_accuracy": 0.9335749851403626,
+              "depth_mae_over_H": 0.01668425910985643,
+              "pitch": 25,
+              "silhouette_iou": 0.9260525888361517,
+              "target_same_id_depth_mae_over_H": 0.031496829324912656,
+              "target_same_id_pixels": 390,
+              "yaw": 180
+            }
+          ],
+          "silhouette_iou_mean": 0.9174561047975452,
+          "target_macro_visible_iou": 0.18599337795120366,
+          "target_same_id_depth_mae_over_H": 0.010082546750893881,
+          "truth_pred_intersections": [
+            [
+              1672778,
+              42797,
+              184,
+              955,
+              3538,
+              17710,
+              23087,
+              1682
+            ],
+            [
+              2138,
+              404850,
+              304,
+              486,
+              4721,
+              19278,
+              30132,
+              228
+            ],
+            [
+              278,
+              6884,
+              2172,
+              0,
+              0,
+              0,
+              21,
+              0
+            ],
+            [
+              1094,
+              544,
+              0,
+              3384,
+              0,
+              536,
+              4852,
+              0
+            ],
+            [
+              291,
+              3460,
+              0,
+              0,
+              3869,
+              4,
+              563,
+              0
+            ],
+            [
+              703,
+              39818,
+              1,
+              7,
+              0,
+              42040,
+              5277,
+              0
+            ],
+            [
+              4570,
+              27718,
+              10,
+              5326,
+              11065,
+              52406,
+              432035,
+              124
+            ],
+            [
+              973,
+              297,
+              0,
+              0,
+              0,
+              0,
+              243,
+              8151
+            ]
+          ],
+          "whole_macro_visible_iou": 0.41543444140067426
+        },
+        "held8": {
+          "components": [
+            {
+              "id": 1,
+              "intersection": 244943,
+              "iou": 0.6641369362334402,
+              "precision": 0.7527073038818005,
+              "predicted_visible_pixels": 325416,
+              "recall": 0.8494907071835084,
+              "source_visible_pixels": 288341
+            },
+            {
+              "id": 2,
+              "intersection": 1197,
+              "iou": 0.23076923076923078,
+              "precision": 0.7818419333768779,
+              "predicted_visible_pixels": 1531,
+              "recall": 0.24665155573871833,
+              "source_visible_pixels": 4853
+            },
+            {
+              "id": 3,
+              "intersection": 2580,
+              "iou": 0.19858374384236452,
+              "precision": 0.3214552703712933,
+              "predicted_visible_pixels": 8026,
+              "recall": 0.34190299496421944,
+              "source_visible_pixels": 7546
+            },
+            {
+              "id": 4,
+              "intersection": 2557,
+              "iou": 0.12753117206982545,
+              "precision": 0.14949719363891487,
+              "predicted_visible_pixels": 17104,
+              "recall": 0.46465564237688534,
+              "source_visible_pixels": 5503
+            },
+            {
+              "id": 5,
+              "intersection": 24846,
+              "iou": 0.189709015110446,
+              "precision": 0.2438248888627197,
+              "predicted_visible_pixels": 101901,
+              "recall": 0.4608450495233149,
+              "source_visible_pixels": 53914
+            },
+            {
+              "id": 6,
+              "intersection": 370782,
+              "iou": 0.7510345456202716,
+              "precision": 0.8937844255083224,
+              "predicted_visible_pixels": 414845,
+              "recall": 0.8246343676606647,
+              "source_visible_pixels": 449632
+            },
+            {
+              "id": 7,
+              "intersection": 5411,
+              "iou": 0.7114120431238496,
+              "precision": 0.8202213127179021,
+              "predicted_visible_pixels": 6597,
+              "recall": 0.842834890965732,
+              "source_visible_pixels": 6420
+            }
+          ],
+          "full_common_depth_mae_over_H": 0.07086437231834981,
+          "n": 8,
+          "per_view": [
+            {
+              "common_label_accuracy": 0.8289971205771143,
+              "depth_mae_over_H": 0.09276797674028814,
+              "pitch": 20,
+              "silhouette_iou": 0.8724208832469158,
+              "target_same_id_depth_mae_over_H": 0.008436150845309815,
+              "target_same_id_pixels": 851,
+              "yaw": 15
+            },
+            {
+              "common_label_accuracy": 0.5890300050723789,
+              "depth_mae_over_H": 0.2259967181490563,
+              "pitch": -20,
+              "silhouette_iou": 0.9259533572989865,
+              "target_same_id_depth_mae_over_H": 0.014197646783800677,
+              "target_same_id_pixels": 982,
+              "yaw": -15
+            },
+            {
+              "common_label_accuracy": 0.7408312958435208,
+              "depth_mae_over_H": 0.09255597709592611,
+              "pitch": -15,
+              "silhouette_iou": 0.9222384627724995,
+              "target_same_id_depth_mae_over_H": 0.004059950635001873,
+              "target_same_id_pixels": 1263,
+              "yaw": 75
+            },
+            {
+              "common_label_accuracy": 0.8717518860016764,
+              "depth_mae_over_H": 0.04270280108804537,
+              "pitch": 15,
+              "silhouette_iou": 0.9356258419294717,
+              "target_same_id_depth_mae_over_H": 0.00479387477764498,
+              "target_same_id_pixels": 1481,
+              "yaw": -75
+            },
+            {
+              "common_label_accuracy": 0.8791580512067996,
+              "depth_mae_over_H": 0.0241689940720414,
+              "pitch": 20,
+              "silhouette_iou": 0.9578777313302057,
+              "target_same_id_depth_mae_over_H": 0.005342580007534021,
+              "target_same_id_pixels": 385,
+              "yaw": 135
+            },
+            {
+              "common_label_accuracy": 0.7820075912170436,
+              "depth_mae_over_H": 0.04284478738345332,
+              "pitch": -20,
+              "silhouette_iou": 0.9171454773446127,
+              "target_same_id_depth_mae_over_H": 0.0077102037806891935,
+              "target_same_id_pixels": 673,
+              "yaw": -135
+            },
+            {
+              "common_label_accuracy": 0.8485875478946469,
+              "depth_mae_over_H": 0.02696662234607855,
+              "pitch": -10,
+              "silhouette_iou": 0.8978185889448688,
+              "target_same_id_depth_mae_over_H": 0.010728164088436302,
+              "target_same_id_pixels": 230,
+              "yaw": 165
+            },
+            {
+              "common_label_accuracy": 0.9006034340352344,
+              "depth_mae_over_H": 0.01891110167190929,
+              "pitch": 10,
+              "silhouette_iou": 0.9271010693404683,
+              "target_same_id_depth_mae_over_H": 0.014274769306795509,
+              "target_same_id_pixels": 469,
+              "yaw": -165
+            }
+          ],
+          "silhouette_iou_mean": 0.9195226765260036,
+          "target_macro_visible_iou": 0.1856280488938069,
+          "target_same_id_depth_mae_over_H": 0.008692917528151545,
+          "truth_pred_intersections": [
+            [
+              1215813,
+              33206,
+              136,
+              658,
+              2337,
+              14866,
+              12866,
+              1061
+            ],
+            [
+              1349,
+              244943,
+              188,
+              491,
+              4347,
+              14731,
+              22185,
+              107
+            ],
+            [
+              258,
+              3391,
+              1197,
+              0,
+              0,
+              0,
+              7,
+              0
+            ],
+            [
+              636,
+              152,
+              0,
+              2580,
+              0,
+              653,
+              3525,
+              0
+            ],
+            [
+              24,
+              2156,
+              0,
+              0,
+              2557,
+              16,
+              750,
+              0
+            ],
+            [
+              1,
+              24500,
+              0,
+              1,
+              0,
+              24846,
+              4566,
+              0
+            ],
+            [
+              3027,
+              16847,
+              10,
+              4296,
+              7863,
+              46789,
+              370782,
+              18
+            ],
+            [
+              624,
+              221,
+              0,
+              0,
+              0,
+              0,
+              164,
+              5411
+            ]
+          ],
+          "whole_macro_visible_iou": 0.41045381239563256
+        },
+        "train-truth": {
+          "components": [
+            {
+              "id": 1,
+              "intersection": 261882,
+              "iou": 0.7586340751212334,
+              "precision": 0.8305514238323433,
+              "predicted_visible_pixels": 315311,
+              "recall": 0.8975539203421838,
+              "source_visible_pixels": 291773
+            },
+            {
+              "id": 2,
+              "intersection": 1307,
+              "iou": 0.22889667250437828,
+              "precision": 0.7559282822440717,
+              "predicted_visible_pixels": 1729,
+              "recall": 0.24716338880484115,
+              "source_visible_pixels": 5288
+            },
+            {
+              "id": 3,
+              "intersection": 2448,
+              "iou": 0.23950689756383917,
+              "precision": 0.4101189478974703,
+              "predicted_visible_pixels": 5969,
+              "recall": 0.3653731343283582,
+              "source_visible_pixels": 6700
+            },
+            {
+              "id": 4,
+              "intersection": 2535,
+              "iou": 0.14791690979110747,
+              "precision": 0.18268953588930528,
+              "predicted_visible_pixels": 13876,
+              "recall": 0.43729515266517166,
+              "source_visible_pixels": 5797
+            },
+            {
+              "id": 5,
+              "intersection": 29435,
+              "iou": 0.3154673868775856,
+              "precision": 0.42637792424132687,
+              "predicted_visible_pixels": 69035,
+              "recall": 0.5480765650020482,
+              "source_visible_pixels": 53706
+            },
+            {
+              "id": 6,
+              "intersection": 186539,
+              "iou": 0.7144624458998813,
+              "precision": 0.8825444136919547,
+              "predicted_visible_pixels": 211365,
+              "recall": 0.7895362814478719,
+              "source_visible_pixels": 236264
+            },
+            {
+              "id": 7,
+              "intersection": 4625,
+              "iou": 0.7487453456370406,
+              "precision": 0.8844903423216677,
+              "predicted_visible_pixels": 5229,
+              "recall": 0.8298941324241881,
+              "source_visible_pixels": 5573
+            }
+          ],
+          "full_common_depth_mae_over_H": 0.07943134880065143,
+          "n": 6,
+          "per_view": [
+            {
+              "common_label_accuracy": 0.7583748539705045,
+              "depth_mae_over_H": 0.1698735426133125,
+              "pitch": 0,
+              "silhouette_iou": 0.9471081101528219,
+              "target_same_id_depth_mae_over_H": 0.010946808204631153,
+              "target_same_id_pixels": 583,
+              "yaw": 0
+            },
+            {
+              "common_label_accuracy": 0.8226939796343715,
+              "depth_mae_over_H": 0.11156697131051427,
+              "pitch": 0,
+              "silhouette_iou": 0.9656329065399064,
+              "target_same_id_depth_mae_over_H": 0.006541619260462932,
+              "target_same_id_pixels": 1473,
+              "yaw": 45
+            },
+            {
+              "common_label_accuracy": 0.8570666830733893,
+              "depth_mae_over_H": 0.03007230625258479,
+              "pitch": 0,
+              "silhouette_iou": 0.9214785837797999,
+              "target_same_id_depth_mae_over_H": 0.0036733406002424896,
+              "target_same_id_pixels": 1122,
+              "yaw": 90
+            },
+            {
+              "common_label_accuracy": 0.744295885048978,
+              "depth_mae_over_H": 0.1138741770005855,
+              "pitch": 0,
+              "silhouette_iou": 0.9641385551447936,
+              "target_same_id_depth_mae_over_H": 0.006046818894416278,
+              "target_same_id_pixels": 1539,
+              "yaw": -45
+            },
+            {
+              "common_label_accuracy": 0.8480942566216507,
+              "depth_mae_over_H": 0.029719691412688654,
+              "pitch": 0,
+              "silhouette_iou": 0.9214785837797999,
+              "target_same_id_depth_mae_over_H": 0.0038406513818420103,
+              "target_same_id_pixels": 1272,
+              "yaw": -90
+            },
+            {
+              "common_label_accuracy": 0.8896366486605226,
+              "depth_mae_over_H": 0.021481404214222927,
+              "pitch": 0,
+              "silhouette_iou": 0.9471081101528219,
+              "target_same_id_depth_mae_over_H": 0.053683381132945934,
+              "target_same_id_pixels": 301,
+              "yaw": 180
+            }
+          ],
+          "silhouette_iou_mean": 0.944490808258324,
+          "target_macro_visible_iou": 0.2054401599531083,
+          "target_same_id_depth_mae_over_H": 0.0141221032457568,
+          "truth_pred_intersections": [
+            [
+              941498,
+              12915,
+              236,
+              99,
+              22,
+              6783,
+              5760,
+              450
+            ],
+            [
+              1858,
+              261882,
+              186,
+              0,
+              1545,
+              13769,
+              12475,
+              58
+            ],
+            [
+              326,
+              3645,
+              1307,
+              0,
+              0,
+              0,
+              10,
+              0
+            ],
+            [
+              471,
+              559,
+              0,
+              2448,
+              0,
+              304,
+              2918,
+              0
+            ],
+            [
+              572,
+              2203,
+              0,
+              0,
+              2535,
+              0,
+              487,
+              0
+            ],
+            [
+              341,
+              20668,
+              0,
+              82,
+              32,
+              29435,
+              3148,
+              0
+            ],
+            [
+              4546,
+              13257,
+              0,
+              3340,
+              9742,
+              18744,
+              186539,
+              96
+            ],
+            [
+              738,
+              182,
+              0,
+              0,
+              0,
+              0,
+              28,
+              4625
+            ]
+          ],
+          "whole_macro_visible_iou": 0.4505185333421523
+        }
+      },
+      "triangles": 704
+    }
+  },
+  "camera_sha256": "794f313a2a9a71639a796401e1e4c1ae4e95a350965d529a9374c91f227ec38f",
+  "contact_caveat": "strict crossings exclude coplanar/tangent contacts; count affects tessellation; unchanged volumetric outer context remains. Source-native intersections not automatically unacceptable.",
+  "fit_receipt_sha256": "6e5febc90926fe20d736a1d1704d684e62867e02d35dd537f7af9cb15cbaaed6",
+  "primary_gates": {
+    "B_no_nonadjacent_strict_self_crossing": true,
+    "each_target_held11_recall_decline_le05": false,
+    "held11_target_macro_iou_decline_le02": false,
+    "target_incident_crossings_reduction_ge25pct": false,
+    "target_mean_sym_surface_rms_H_increase_le005": true
+  },
+  "primary_pass": false,
+  "schema": "Q3-e15-thin-lock-comparison-v1",
+  "source": {
+    "contacts": {
+      "all_crossings": 148,
+      "by_pair": {
+        "1-2": {
+          "strict_crossings": 6,
+          "target_incident": true,
+          "triangle_pairs": 38500
+        },
+        "1-3": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 42000
+        },
+        "1-4": {
+          "strict_crossings": 4,
+          "target_incident": true,
+          "triangle_pairs": 42000
+        },
+        "1-5": {
+          "strict_crossings": 0,
+          "target_incident": false,
+          "triangle_pairs": 393750
+        },
+        "1-6": {
+          "strict_crossings": 103,
+          "target_incident": false,
+          "triangle_pairs": 740250
+        },
+        "1-7": {
+          "strict_crossings": 29,
+          "target_incident": false,
+          "triangle_pairs": 29750
+        },
+        "2-3": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 2112
+        },
+        "2-4": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 2112
+        },
+        "2-5": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 19800
+        },
+        "2-6": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 37224
+        },
+        "2-7": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 1496
+        },
+        "3-4": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 2304
+        },
+        "3-5": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 21600
+        },
+        "3-6": {
+          "strict_crossings": 6,
+          "target_incident": true,
+          "triangle_pairs": 40608
+        },
+        "3-7": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 1632
+        },
+        "4-5": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 21600
+        },
+        "4-6": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 40608
+        },
+        "4-7": {
+          "strict_crossings": 0,
+          "target_incident": true,
+          "triangle_pairs": 1632
+        },
+        "5-6": {
+          "strict_crossings": 0,
+          "target_incident": false,
+          "triangle_pairs": 380700
+        },
+        "5-7": {
+          "strict_crossings": 0,
+          "target_incident": false,
+          "triangle_pairs": 15300
+        },
+        "6-7": {
+          "strict_crossings": 0,
+          "target_incident": false,
+          "triangle_pairs": 28764
+        }
+      },
+      "target_crossings_per1000_triangle_pairs": 0.05075691245701524,
+      "target_incident_crossings": 16,
+      "target_pair_categories": 3,
+      "target_triangle_pair_opportunities": 315228
+    },
+    "scope": "Source truth solely here, collision count not art quality or physical simulation.",
+    "target_topology": {
+      "2": {
+        "boundary_edges": 24,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_self_crossing_pairs": 0,
+        "triangles": 44,
+        "vertices": 35
+      },
+      "3": {
+        "boundary_edges": 26,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_self_crossing_pairs": 0,
+        "triangles": 48,
+        "vertices": 38
+      },
+      "4": {
+        "boundary_edges": 26,
+        "nonmanifold_edges": 0,
+        "strict_nonadjacent_self_crossing_pairs": 0,
+        "triangles": 48,
+        "vertices": 38
+      }
+    },
+    "triangle_count": 2345
+  }
+}

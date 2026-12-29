@@ -7,6 +7,12 @@ description: Model, revise, and verify editable 3D assets from designs, multivie
 
 Create a convincing, editable model with portable geometry and motion. Choose lightweight Three.js + Three-Live or Blender 5.1+ + [official MCP](https://www.blender.org/lab/mcp-server/) ([Q9/e8](../../researches/Q9/e8/experiment.ipynb): exact iterative edits). Share camera, rest-space, semantic IDs, export and QA contracts.
 
+## Agent-native modeling: observation + function estimation
+
+Measure many registered views in code; organize observations by semantic geometry (face rim, joint band, individual hair root/rails/tip, cloth boundary). Propose suitable mathematical families for those shapes: a cage/loft, spline, paired-rail crescent, open surface or local residual field, with alternatives when uncertain. Fit a small editable set of parameters to measured visible constraints, generate or revise the mesh, inspect held views and native geometry/motion, then correct the particular residual. Generated references offer useful imagination-like proposals for missing regions; confirm their identity, visibility and scale against independent observations wherever available.
+
+Diagnose three different failures: **observations** (ambiguous or inconsistent cameras/labels/depth), **representation** (the chosen family cannot express the required surface), and **estimation** (the fit misses a feasible shape under the same constraints). Use matched tests to distinguish them. Real [Q3/e15](../../researches/Q3/e15/experiment.ipynb) and [Q3/e16](../../researches/Q3/e16/experiment.ipynb) separate a thin-surface choice from native visible-depth and estimated-depth cues. The same local measurement, function fitting, topology and rig-preserving edits apply whether the starting geometry is hand-authored, a lawful reusable base, or an image-to-3D initializer.
+
 ## Choose the current stage
 
 Read only the relevant guide and its linked references. For revisions, return to the earliest failing stage. For a first character, [find a lawful reusable starting model](../../references/character-source-catalog.md) and inspect its real topology and active controls before adapting it; the [beginner guide](references/research/beginner-modeling-methods.md) explains where to start.
