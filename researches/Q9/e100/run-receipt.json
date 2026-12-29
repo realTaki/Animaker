@@ -1,0 +1,100 @@
+{
+  "host": "304b30758f0a",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "packages": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "matplotlib": "3.10.8",
+    "Pillow": "13.0.0"
+  },
+  "thread_limits": {
+    "OPENBLAS_NUM_THREADS": 1,
+    "OMP_NUM_THREADS": 1,
+    "MKL_NUM_THREADS": 1
+  },
+  "selected_dot_env": "ccarenv_b64_Y2NhcmVudl82YWMzNTE4ZDM0ZjQ4MTkxYmM2YTliZTY5Mjc1M2I4Yw",
+  "source_reused_no_transfer": true,
+  "source_qualifier_lock": "9e1b80749df97acf120730533776468b20bd50abbdbfc928532d36075a17d4c8",
+  "final_prereg": "1078457d2a9945e59359f2e15f4ed11c1a54a5f50e10d0a6de14a58f18a789ff",
+  "candidate_freeze": "ac5efd1303588d19886486b63d5ec9b218637b71857e898f789288348f5f8579",
+  "result_sha": "6e60d06e41c4a1ac6051531c0608c73e2582bb0d1d62e43e9270c3d3c8fa1540",
+  "first_board": "18e019832e83dc29115a1084d93678febeeb3990c155adaeb3f1f7909d3c2d9b",
+  "corrected_board": "521faba5ffee28ff035cb3d35f4f45750f2720a5b2ce82ea37f21b4280513c79",
+  "all_views": "79468cbaa1de54c7d6fccc7407c5d121fe62fe09b8c18bbdba16642500ea10fb",
+  "approval_race": "first requested evaluator call automatic approval review authorization changed before approval; action explicitly did not run; one retry executed once, no data/algorithm change",
+  "run_times": {
+    "source-qualify.time": {
+      "argv": [
+        "python3",
+        "qualify.py"
+      ],
+      "host": "304b30758f0a",
+      "returncode": 0,
+      "wall_seconds": 0.5302753660071176,
+      "cpu_user_seconds": 0.40948799999999996,
+      "cpu_system_seconds": 0.119866,
+      "peak_rss_kib": 32164
+    },
+    "fit.time": {
+      "argv": [
+        "python3",
+        "fit.py"
+      ],
+      "host": "304b30758f0a",
+      "returncode": 0,
+      "wall_seconds": 0.2629755359957926,
+      "cpu_user_seconds": 0.181883,
+      "cpu_system_seconds": 0.08068199999999999,
+      "peak_rss_kib": 23964
+    },
+    "evaluation.time": {
+      "argv": [
+        "python3",
+        "evaluate.py"
+      ],
+      "host": "304b30758f0a",
+      "returncode": 0,
+      "wall_seconds": 0.7238060310046421,
+      "cpu_user_seconds": 0.5798869999999999,
+      "cpu_system_seconds": 0.141767,
+      "peak_rss_kib": 46004
+    },
+    "boards.time": {
+      "argv": [
+        "python3",
+        "boards.py"
+      ],
+      "host": "304b30758f0a",
+      "returncode": 0,
+      "wall_seconds": 2.4886085229954915,
+      "cpu_user_seconds": 2.027563,
+      "cpu_system_seconds": 0.45802499999999996,
+      "peak_rss_kib": 119888
+    },
+    "board-corrected.time": {
+      "argv": [
+        "python3",
+        "board-label-only.py"
+      ],
+      "host": "304b30758f0a",
+      "returncode": 0,
+      "wall_seconds": 1.7741510149935493,
+      "cpu_user_seconds": 1.376195,
+      "cpu_system_seconds": 0.387451,
+      "peak_rss_kib": 91936
+    },
+    "reader.time": {
+      "argv": [
+        "python3",
+        "run-reader.py"
+      ],
+      "host": "304b30758f0a",
+      "returncode": 0,
+      "wall_seconds": 0.06499649600300472,
+      "cpu_user_seconds": 0.030801,
+      "cpu_system_seconds": 0.033372,
+      "peak_rss_kib": 15204
+    }
+  }
+}

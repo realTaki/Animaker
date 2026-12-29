@@ -1,0 +1,346 @@
+{
+  "candidate_freeze_sha": "10c988d79c7710ee7881015af73d25ca4acea684fce7a4665fac4612d96cd5e4",
+  "source_sha": "d5163e1f388c6b609c994f09ec5a922dc55c5ed476d3e0a5df7a7ec2b925b570",
+  "held_scope": "24 new true full-source anterior first-hit depths; genuinely native known source, not RGB or hidden depth inference. Actual 36 source native vertices/49 faces on isolated patch, no body integration/motion/seam. Exact fixed front and 4 new oblique/tilt views of same open mesh chart. CPU orthographic pixel-centre rays, not commercial renderer appearance.",
+  "held_actual_native_face_count": 24,
+  "held_count": 24,
+  "source_gap_mm": [
+    -3.156132369940085,
+    -2.101476455009113,
+    -1.042163158335164,
+    -1.7288762262243367,
+    -0.593796500085702,
+    -1.3151217715225556,
+    1.2605896935479919,
+    0.34650565271107325,
+    1.3531270295019269,
+    0.7921387219941067,
+    0.20650022797959622,
+    0.17572154379389104
+  ],
+  "actual_camera_cases": [
+    [
+      0,
+      0
+    ],
+    [
+      -35,
+      0
+    ],
+    [
+      35,
+      0
+    ],
+    [
+      -35,
+      15
+    ],
+    [
+      35,
+      15
+    ]
+  ],
+  "output": {
+    "A": {
+      "train": {
+        "rms": 0.9539828066820417,
+        "mae": 0.7507663373959247,
+        "p95": 1.8241008867904753,
+        "max": 1.9091042852776017
+      },
+      "held_actual_ray": {
+        "rms": 0.5232043599587479,
+        "mae": 0.43712232875183493,
+        "p95": 0.9862608623181027,
+        "max": 1.033689090353512
+      },
+      "held_bilateral_gap": {
+        "rms": 0.7687185962123202,
+        "mae": 0.6780168680041294,
+        "p95": 1.2082776678614744,
+        "max": 1.3494445080375428
+      },
+      "native": {
+        "native_vertex_error_mm": {
+          "rms": 0.6313627325978717,
+          "mae": 0.5130197128488472,
+          "p95": 1.0675215162337723,
+          "max": 1.4881081879139835
+        },
+        "same_native_facet_normal_deg": {
+          "rms": 5.273962563232585,
+          "mae": 4.712115575860389,
+          "p95": 8.352041908548516,
+          "max": 10.814077946607245
+        },
+        "area_ratio_min": 0.8651960736372273,
+        "area_ratio_max": 1.0663249330003945,
+        "source_facing_reverse_count": 0,
+        "nonpositive_Z_facet_count": 0,
+        "overlap": {
+          "pair_count": 0,
+          "max_overlap_mm2": 0.0,
+          "positive_overlap_pairs": []
+        },
+        "topology": {
+          "vertices": 36,
+          "triangles": 49,
+          "edges": 84,
+          "boundary_edges": 21,
+          "Euler": 1,
+          "face_connected": true,
+          "boundary_loops": 1,
+          "boundary_degree2": true,
+          "nonmanifold_edges": 0,
+          "same_directed_edges": 0
+        },
+        "native_index_exact": true,
+        "native_xy_roundtrip_max_mm": 0.0,
+        "native_binary_P_raw_float32_exact": true,
+        "native_source_shape_worst_vertex_id": 3182,
+        "native_source_normal_worst_face_id": 12558
+      },
+      "actual_raster": [
+        {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "iou": 1.0,
+          "common_pixels": 13962,
+          "source_pixels": 13962,
+          "candidate_pixels": 13962,
+          "depth_mm": {
+            "rms": 0.5908309876439202,
+            "mae": 0.5073257960554396,
+            "p95": 0.9981199973918219,
+            "max": 1.4626106527988405
+          }
+        },
+        {
+          "yaw_deg": -35,
+          "pitch_deg": 0,
+          "iou": 0.9632856780306235,
+          "common_pixels": 11387,
+          "source_pixels": 11473,
+          "candidate_pixels": 11735,
+          "depth_mm": {
+            "rms": 0.7083589397026692,
+            "mae": 0.6030717102378312,
+            "p95": 1.2278505719288229,
+            "max": 1.9528633721790065
+          }
+        },
+        {
+          "yaw_deg": 35,
+          "pitch_deg": 0,
+          "iou": 0.9619404284967775,
+          "common_pixels": 11045,
+          "source_pixels": 11392,
+          "candidate_pixels": 11135,
+          "depth_mm": {
+            "rms": 0.7551165991552018,
+            "mae": 0.6144363575395769,
+            "p95": 1.473454654266476,
+            "max": 2.6122033793798085
+          }
+        },
+        {
+          "yaw_deg": -35,
+          "pitch_deg": 15,
+          "iou": 0.9586560805577072,
+          "common_pixels": 9901,
+          "source_pixels": 9989,
+          "candidate_pixels": 10240,
+          "depth_mm": {
+            "rms": 0.8166777992426262,
+            "mae": 0.6921690510663152,
+            "p95": 1.4475525609655067,
+            "max": 2.397636137857063
+          }
+        },
+        {
+          "yaw_deg": 35,
+          "pitch_deg": 15,
+          "iou": 0.9530469530469531,
+          "common_pixels": 9540,
+          "source_pixels": 9900,
+          "candidate_pixels": 9650,
+          "depth_mm": {
+            "rms": 0.8736419860993303,
+            "mae": 0.7043950207134354,
+            "p95": 1.7216754274352284,
+            "max": 3.1722457808030695
+          }
+        }
+      ],
+      "gates": {
+        "train21 RMS<=2 and max<=4mm": true,
+        "held24 genuine direct ray RMS<=2 and max<=4mm": true,
+        "native36 vertex RMS<=2 and max<=4mm": true,
+        "native49 geometry normal P95<=22 and max<=35deg": true,
+        "native area .5..2, no reversals, graph overlap or topology change": true,
+        "actual 5 projected masks IoU>=.92 all": true,
+        "actual 5 common native mesh depth MAE<=2/P95<=4mm all": true,
+        "native binary index and float32 P exact / XY error<=.001mm": true
+      },
+      "pass_count": 8,
+      "total_gates": 8
+    },
+    "B": {
+      "train": {
+        "rms": 0.39788373699422525,
+        "mae": 0.31666795434367534,
+        "p95": 0.777355992195119,
+        "max": 0.8534500220827326
+      },
+      "held_actual_ray": {
+        "rms": 0.6357856274167776,
+        "mae": 0.43543910458820906,
+        "p95": 1.5318226659070822,
+        "max": 1.6027911176251095
+      },
+      "held_bilateral_gap": {
+        "rms": 1.012660158975885,
+        "mae": 0.7203247582228078,
+        "p95": 2.0256205040266546,
+        "max": 2.1476237503153044
+      },
+      "native": {
+        "native_vertex_error_mm": {
+          "rms": 0.7503180812749773,
+          "mae": 0.5184717786809326,
+          "p95": 1.7120586708188945,
+          "max": 1.9512716680766076
+        },
+        "same_native_facet_normal_deg": {
+          "rms": 5.6368886203887385,
+          "mae": 4.950847957157852,
+          "p95": 9.247961138299056,
+          "max": 10.207763938796585
+        },
+        "area_ratio_min": 0.8820282746705578,
+        "area_ratio_max": 1.0660136289005278,
+        "source_facing_reverse_count": 0,
+        "nonpositive_Z_facet_count": 0,
+        "overlap": {
+          "pair_count": 0,
+          "max_overlap_mm2": 0.0,
+          "positive_overlap_pairs": []
+        },
+        "topology": {
+          "vertices": 36,
+          "triangles": 49,
+          "edges": 84,
+          "boundary_edges": 21,
+          "Euler": 1,
+          "face_connected": true,
+          "boundary_loops": 1,
+          "boundary_degree2": true,
+          "nonmanifold_edges": 0,
+          "same_directed_edges": 0
+        },
+        "native_index_exact": true,
+        "native_xy_roundtrip_max_mm": 0.0,
+        "native_binary_P_raw_float32_exact": true,
+        "native_source_shape_worst_vertex_id": 3475,
+        "native_source_normal_worst_face_id": 12304
+      },
+      "actual_raster": [
+        {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "iou": 1.0,
+          "common_pixels": 13962,
+          "source_pixels": 13962,
+          "candidate_pixels": 13962,
+          "depth_mm": {
+            "rms": 0.7467890559310152,
+            "mae": 0.566802150838193,
+            "p95": 1.6677137626545786,
+            "max": 1.9335560832226184
+          }
+        },
+        {
+          "yaw_deg": -35,
+          "pitch_deg": 0,
+          "iou": 0.9719359029883067,
+          "common_pixels": 11221,
+          "source_pixels": 11473,
+          "candidate_pixels": 11293,
+          "depth_mm": {
+            "rms": 1.0244128161391042,
+            "mae": 0.6762106638650777,
+            "p95": 2.4625313999375926,
+            "max": 4.217000111171469
+          }
+        },
+        {
+          "yaw_deg": 35,
+          "pitch_deg": 0,
+          "iou": 0.9716738197424892,
+          "common_pixels": 11320,
+          "source_pixels": 11392,
+          "candidate_pixels": 11578,
+          "depth_mm": {
+            "rms": 0.8379803994080888,
+            "mae": 0.6849680499808527,
+            "p95": 1.5701994605866825,
+            "max": 1.9605410246255932
+          }
+        },
+        {
+          "yaw_deg": -35,
+          "pitch_deg": 15,
+          "iou": 0.9695704057279236,
+          "common_pixels": 9750,
+          "source_pixels": 9989,
+          "candidate_pixels": 9817,
+          "depth_mm": {
+            "rms": 1.1954055178754197,
+            "mae": 0.7746033329079013,
+            "p95": 2.853242421085084,
+            "max": 5.340755637187309
+          }
+        },
+        {
+          "yaw_deg": 35,
+          "pitch_deg": 15,
+          "iou": 0.9664568168404486,
+          "common_pixels": 9825,
+          "source_pixels": 9900,
+          "candidate_pixels": 10091,
+          "depth_mm": {
+            "rms": 0.9565648945062034,
+            "mae": 0.7869472568923234,
+            "p95": 1.7590667575124639,
+            "max": 2.207624084109515
+          }
+        }
+      ],
+      "gates": {
+        "train21 RMS<=2 and max<=4mm": true,
+        "held24 genuine direct ray RMS<=2 and max<=4mm": true,
+        "native36 vertex RMS<=2 and max<=4mm": true,
+        "native49 geometry normal P95<=22 and max<=35deg": true,
+        "native area .5..2, no reversals, graph overlap or topology change": true,
+        "actual 5 projected masks IoU>=.92 all": true,
+        "actual 5 common native mesh depth MAE<=2/P95<=4mm all": true,
+        "native binary index and float32 P exact / XY error<=.001mm": true
+      },
+      "pass_count": 8,
+      "total_gates": 8
+    }
+  },
+  "comparative": {
+    "held ray RMS reduction >=10% and .2mm": false,
+    "held bilateral gap RMS reduction >=20% and .5mm": false,
+    "native facet normal P95 noninferiority +3deg": true,
+    "worst actual mask IoU noninferiority -.02": true
+  },
+  "comparative_pass_count": 2,
+  "comparative_total": 4,
+  "held_ray_gain_pct": -21.517647036983046,
+  "held_gap_gain_pct": -31.733532135885547,
+  "strict_b_accept": false,
+  "evaluation_arrays_sha": "d92d44c90afb1c491ee8afb4e9d18f3456f5fef1310d9ee7c4f1c6d0a8ff8599",
+  "evaluation_seconds": 0.49946757199359126
+}

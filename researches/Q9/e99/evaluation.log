@@ -1,0 +1,95 @@
+candidates/A.npz: OK
+candidates/A.glb: OK
+candidates/B.npz: OK
+candidates/B.glb: OK
+fit-receipt.json: OK
+{
+  "absolute": {
+    "A": {
+      "passed": 8,
+      "of": 8,
+      "held": {
+        "rms": 0.5232043599587479,
+        "mae": 0.43712232875183493,
+        "p95": 0.9862608623181027,
+        "max": 1.033689090353512
+      },
+      "gap": {
+        "rms": 0.7687185962123202,
+        "mae": 0.6780168680041294,
+        "p95": 1.2082776678614744,
+        "max": 1.3494445080375428
+      },
+      "native_normal": {
+        "rms": 5.273962563232585,
+        "mae": 4.712115575860389,
+        "p95": 8.352041908548516,
+        "max": 10.814077946607245
+      },
+      "native_vertex": {
+        "rms": 0.6313627325978717,
+        "mae": 0.5130197128488472,
+        "p95": 1.0675215162337723,
+        "max": 1.4881081879139835
+      },
+      "mask_min": 0.9530469530469531,
+      "gates": {
+        "train21 RMS<=2 and max<=4mm": true,
+        "held24 genuine direct ray RMS<=2 and max<=4mm": true,
+        "native36 vertex RMS<=2 and max<=4mm": true,
+        "native49 geometry normal P95<=22 and max<=35deg": true,
+        "native area .5..2, no reversals, graph overlap or topology change": true,
+        "actual 5 projected masks IoU>=.92 all": true,
+        "actual 5 common native mesh depth MAE<=2/P95<=4mm all": true,
+        "native binary index and float32 P exact / XY error<=.001mm": true
+      }
+    },
+    "B": {
+      "passed": 8,
+      "of": 8,
+      "held": {
+        "rms": 0.6357856274167776,
+        "mae": 0.43543910458820906,
+        "p95": 1.5318226659070822,
+        "max": 1.6027911176251095
+      },
+      "gap": {
+        "rms": 1.012660158975885,
+        "mae": 0.7203247582228078,
+        "p95": 2.0256205040266546,
+        "max": 2.1476237503153044
+      },
+      "native_normal": {
+        "rms": 5.6368886203887385,
+        "mae": 4.950847957157852,
+        "p95": 9.247961138299056,
+        "max": 10.207763938796585
+      },
+      "native_vertex": {
+        "rms": 0.7503180812749773,
+        "mae": 0.5184717786809326,
+        "p95": 1.7120586708188945,
+        "max": 1.9512716680766076
+      },
+      "mask_min": 0.9664568168404486,
+      "gates": {
+        "train21 RMS<=2 and max<=4mm": true,
+        "held24 genuine direct ray RMS<=2 and max<=4mm": true,
+        "native36 vertex RMS<=2 and max<=4mm": true,
+        "native49 geometry normal P95<=22 and max<=35deg": true,
+        "native area .5..2, no reversals, graph overlap or topology change": true,
+        "actual 5 projected masks IoU>=.92 all": true,
+        "actual 5 common native mesh depth MAE<=2/P95<=4mm all": true,
+        "native binary index and float32 P exact / XY error<=.001mm": true
+      }
+    }
+  },
+  "relative": {
+    "held ray RMS reduction >=10% and .2mm": false,
+    "held bilateral gap RMS reduction >=20% and .5mm": false,
+    "native facet normal P95 noninferiority +3deg": true,
+    "worst actual mask IoU noninferiority -.02": true
+  },
+  "held_ray_gain_pct": -21.517647036983046,
+  "held_gap_gain_pct": -31.733532135885547
+}

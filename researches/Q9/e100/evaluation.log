@@ -1,0 +1,120 @@
+candidates/A.npz: OK
+candidates/A.glb: OK
+candidates/B.npz: OK
+candidates/B.glb: OK
+fit-receipt.json: OK
+{
+  "A_B": {
+    "A": {
+      "absolute": 4,
+      "of": 8,
+      "train": {
+        "rms": 1.5180766840016273,
+        "mae": 1.2460678158589333,
+        "p95": 2.9336750317972324,
+        "max": 3.0997758125378425
+      },
+      "held": {
+        "rms": 1.928081020899021,
+        "mae": 1.5475970577565654,
+        "p95": 3.9933150205114574,
+        "max": 4.4678381722754885
+      },
+      "feature": {
+        "rms": 2.361032841317311,
+        "mae": 2.046337434798974,
+        "p95": 4.309791680009984,
+        "max": 4.4628013370491715
+      },
+      "other": {
+        "rms": 1.6700319146163252,
+        "mae": 1.298226869235361,
+        "p95": 3.1027775774899915,
+        "max": 4.4678381722754885
+      },
+      "native_vertex": {
+        "rms": 2.046433803004461,
+        "mae": 1.5604381139079682,
+        "p95": 4.327206872403643,
+        "max": 4.9063758924603675
+      },
+      "native_normal": {
+        "rms": 10.754416468519576,
+        "mae": 9.11383740759866,
+        "p95": 18.15574504882298,
+        "max": 28.46088245734796
+      },
+      "mask_min": 0.8845003933910307,
+      "gates": {
+        "train21 RMS<=2 and max<=4mm": true,
+        "held48 genuine disjoint depth RMS<=2 and max<=4mm": false,
+        "native36 matched vertex RMS<=2/max<=4mm": false,
+        "native46 facet normal P95<=22/max<=35deg": true,
+        "native area .5..2, zero reversed facets, projected overlap and same oriented disk": false,
+        "all five actual parent patch mask IoU>=.92": false,
+        "all five actual common mesh depth MAE<=2/P95<=4mm": true,
+        "actual binary ordered I/expected F32 P exact and XY error<=.001mm": true
+      }
+    },
+    "B": {
+      "absolute": 4,
+      "of": 8,
+      "train": {
+        "rms": 1.5412388285842746,
+        "mae": 1.2863954633672134,
+        "p95": 2.94275080027154,
+        "max": 3.4944009413717474
+      },
+      "held": {
+        "rms": 1.927703290828614,
+        "mae": 1.581777249244407,
+        "p95": 3.853016729258507,
+        "max": 4.3348250377140545
+      },
+      "feature": {
+        "rms": 2.3700516356589,
+        "mae": 2.066203614489776,
+        "p95": 4.2128681819631,
+        "max": 4.3348250377140545
+      },
+      "other": {
+        "rms": 1.6629755224784544,
+        "mae": 1.3395640666217226,
+        "p95": 2.895010059035305,
+        "max": 4.2876996218712655
+      },
+      "native_vertex": {
+        "rms": 2.024361390078257,
+        "mae": 1.5525729912850537,
+        "p95": 4.226125311106465,
+        "max": 4.827988334000132
+      },
+      "native_normal": {
+        "rms": 10.693579644796696,
+        "mae": 9.085264620965011,
+        "p95": 18.183136217106785,
+        "max": 28.15440039324967
+      },
+      "mask_min": 0.8876475216365067,
+      "gates": {
+        "train21 RMS<=2 and max<=4mm": true,
+        "held48 genuine disjoint depth RMS<=2 and max<=4mm": false,
+        "native36 matched vertex RMS<=2/max<=4mm": false,
+        "native46 facet normal P95<=22/max<=35deg": true,
+        "native area .5..2, zero reversed facets, projected overlap and same oriented disk": false,
+        "all five actual parent patch mask IoU>=.92": false,
+        "all five actual common mesh depth MAE<=2/P95<=4mm": true,
+        "actual binary ordered I/expected F32 P exact and XY error<=.001mm": true
+      }
+    }
+  },
+  "comparison": {
+    "all held RMS gain>=10% and .15mm": false,
+    "feature-neighbor held RMS gain>=10% and .10mm": false,
+    "other held RMS noninferiority +.1mm": true,
+    "native facet normal P95 noninferiority +3deg": true,
+    "worst actual mask IoU noninferiority -.02": true
+  },
+  "held_gain_percent": 0.019590985353445944,
+  "feature_gain_percent": -0.3819851288708431
+}

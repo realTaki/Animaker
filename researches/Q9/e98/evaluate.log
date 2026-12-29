@@ -1,0 +1,27 @@
+protocol.md: OK
+fit.py: OK
+evaluate.py: OK
+model.py: OK
+native_body.py: OK
+render_native_subset.py: OK
+acquisition-protocol.md: OK
+acquire.py: OK
+acquisition.sha256: OK
+neutral-qualification.json: OK
+observations/acquisition.json: OK
+cloud-source/manifest.sha256: OK
+neutral-observations/clay-0.png: OK
+neutral-observations/clay-90.png: OK
+neutral-observations/mask-0.png: OK
+neutral-observations/mask-90.png: OK
+observations/actual-train-clay-0.png: OK
+observations/actual-train-clay-90.png: OK
+observations/actual-train-mask-0.png: OK
+observations/actual-train-mask-90.png: OK
+gates {'A': {'boundsAndNativeExact': False, 'actualObservedSupport': False, 'coreActive': True, 'localActive': False, 'heldLocalMask': True, 'heldCommonDepth': False, 'sourceRelativePhysical': True, 'boundary': True}, 'B': {'boundsAndNativeExact': False, 'actualObservedSupport': False, 'coreActive': True, 'localActive': True, 'heldLocalMask': True, 'heldCommonDepth': False, 'sourceRelativePhysical': True, 'boundary': True}} {'core10pct': False, 'localNoWorse': True, 'observedNoninferior': False, 'heldIoUNoninferior': True, 'heldDepthNoninferior': True, 'physicalNoExtra': True, 'boundaryNoninferior': True} shape {'originalAuthorNonzeroAbove0_05MM': 184, 'outsideLocalAuthorActiveXYZRows': 92, 'localAuthorXAbove0_05MM': 92, 'localTrueXActiveMM': {'V': 426, 'RMSMM': 1.3885355475987566, 'p95MM': 2.220796412014221, 'maxMM': 9.209446568185355}, 'outsideOriginalAuthorXYZActiveMM': {'V': 92, 'RMSMM': 4.51555171228323, 'p95MM': 9.497153380612463, 'maxMM': 10.993187764784352}, 'localActiveUnionV': 426, 'coreActiveUnionV': 92} held {'N': {'n': 5, 'all5With100Common': True, 'meanIoU': 0.9891151064538981, 'minIoU': 0.9785010996447302, 'meanDepthMAEMM': 1.0447027088831036}, 'A': {'n': 5, 'all5With100Common': True, 'meanIoU': 0.9867461778716784, 'minIoU': 0.9780402034257558, 'meanDepthMAEMM': 1.2095157655528435}, 'B': {'n': 5, 'all5With100Common': True, 'meanIoU': 0.9888392463357876, 'minIoU': 0.9795771461478343, 'meanDepthMAEMM': 1.0573581957043166}} train {'N': {'actualSupportsQualified': True, 'MAEMM': 1.568467881944447, 'maxMM': 3.5091145833332504, 'actualErrorsMM': [[3.5091145833332504, -3.1901041666666656, 1.5950520833333328], [1.9140625000000355, -2.55208333333333, 3.190104166666669], [0.6380208333334192, -0.9570312499999969, 1.276041666666665], [0.0, 0.0, 0.0]]}, 'A': {'actualSupportsQualified': True, 'MAEMM': 0.9038628472222267, 'maxMM': 1.5950520833333328, 'actualErrorsMM': [[0.9570312500000178, -1.276041666666665, -0.9570312499999969], [0.0, -0.9570312499999969, 0.9570312500000004], [-0.9570312500000178, 0.6380208333333359, -0.6380208333333359], [-0.9570312500000178, 0.9570312500000039, -1.5950520833333328]]}, 'B': {'actualSupportsQualified': True, 'MAEMM': 1.0367838541666725, 'maxMM': 1.9140624999999973, 'actualErrorsMM': [[1.595052083333437, -1.5950520833333328, -0.638020833333329], [0.0, -0.9570312499999969, 0.9570312500000004], [-0.9570312500000178, 0.6380208333333359, -0.6380208333333359], [-1.2760416666666163, 1.2760416666666718, -1.9140624999999973]]}} elapsed 10.222115462005604 peakKiB 396020
+core/local active YZ RMS [('N', 3.3745155694176727, 1.5733685796122858), ('A', 2.0293398463138805, 2.6804495903913264), ('B', 1.909711702773811, 1.1540985552794396)]
+source-relative physical [('0.5', 'N', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.0), ('0.5', 'A', {'strict': 0, 'degenerate': 0, 'flip': 0}, 1.2903941904084781), ('0.5', 'B', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.6273738766760282), ('1.0', 'N', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.0), ('1.0', 'A', {'strict': 0, 'degenerate': 0, 'flip': 0}, 2.4698518648786463), ('1.0', 'B', {'strict': 0, 'degenerate': 0, 'flip': 0}, 1.2317310036817828)]
+
+real	0m11.041s
+user	0m9.565s
+sys	0m1.862s

@@ -8774,6 +8774,134 @@
             },
             "evidence": "researches/Q9/e97/experiment.ipynb"
           }
+        },
+        {
+          "id": "e98",
+          "title": {
+            "en": "Actual native shoulder ownership support",
+            "zh": "真实原生肩部归属支持"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Local owner support helps but both solver/held acceptance fail.",
+            "zh": "局部归属支持有益，但求解与留出验收失败。"
+          },
+          "link": "researches/Q9/e98/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does neutral native joint ownership improve a sparse observed shoulder shape at equal four controls and optimizer budget?",
+              "zh": "相同四个参数与求解预算下，原生中性关节归属能否改善稀疏观测肩部形状？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane PC1.1 Shoulder_Slim, 12 real visible extrema, identical four YZ controls and 200 Powell calls per arm; neutral N, smooth spatial A vs same envelope weighted by source joint ownership B.",
+              "zh": "真实 CC0 Akane 原生 Shoulder_Slim，12 个可见极值、同四个 YZ 参数、各 200 次 Powell 调用；中性 N、空间平滑 A、原生关节归属加权 B。"
+            },
+            "criteria": {
+              "en": "Eight locked absolute gates: convergence/bounds and exact protected native P, train MAE ≤.75mm/max≤2, core/local active YZ RMS vs neutral, 5 held masks and depth no worse than neutral, zero new same-dose selected physical IDs and boundary P95≤5°. B must also pass seven comparative gates including ≥10% core gain and train noninferiority +.1mm.",
+              "zh": "8 项锁定绝对门槛：求解收敛/边界与保护区精确、训练MAE≤.75mm/最大≤2、相对中性核心/局部活跃 YZ误差、5个留出可见掩码及深度不劣于中性、同剂量新增物理ID为0与边界P95≤5°。B还需全部7项比较门，包括核心改善≥10%、训练非劣+.1mm。"
+            },
+            "conclusion": {
+              "en": "A4/8, B5/8; B5/7 comparative reject. Actual local YZ RMS N1.573→A2.680/B1.154mm, held depth N1.045→A1.210/B1.057mm; both nonconverged at200, true selected new physical IDs0. Source X/outside shape unmodeled; no whole shoulder/pose/art claim.",
+              "zh": "A4/8，B5/8，B比较5/7拒绝。真实局部YZ RMS 中性1.573→A2.680/B1.154mm，留出深度1.045→1.210/1.057mm；各200次未收敛，选定新增物理ID为0。真实X轴/外域形状未建模；无完整肩、动作或美术结论。"
+            },
+            "evidence": "researches/Q9/e98/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e99",
+          "title": {
+            "en": "Actual anterior knee depth basis",
+            "zh": "实际膝前深度函数基底"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both local absolute pass; asymmetry term overfits measured depths.",
+            "zh": "双局部绝对通过；非单调项测量拟合好但留出退化。"
+          },
+          "link": "researches/Q9/e99/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "At equal nine coefficients, can a nonmonotone bilateral depth interaction improve actual anterior knee held shape?",
+              "zh": "同九个系数时，非单调左右深度交互能否改善真实膝前留出形状？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Siroino PC native source, known 36V/49T isolated source XY/I chart; same 21 actual direct native rays and one LS, A axial quartic vs B replaces v⁴ with uv².",
+              "zh": "真实 CC0 Siroino PC，已知36顶点/49面源XY/I局部图；同21个真实射线深度和一次最小二乘，A轴向四次，B将v⁴换为uv²。"
+            },
+            "criteria": {
+              "en": "Eight absolute gates: train/24 held/36 native vertex RMS≤2mm max≤4, native facet angle P95≤22/max≤35°, area .5–2 without reversals/overlap, 5 masks IoU≥.92 and depth MAE≤2/P95≤4, exact binary native index/position readback; four B relative gates require held RMS ≥10%+.2mm and gap RMS ≥20%+.5mm gains, normal/mask noninferiority.",
+              "zh": "8项绝对门：训练/24留出/36原生点RMS≤2mm最大≤4，面法线P95≤22/最大≤35°，面积比.5–2且无翻转/重叠，5视角IoU≥.92及深度MAE≤2/P95≤4，二进制读回精确；B另4项需留出RMS改善≥10%+.2mm、左右差RMS≥20%+.5mm及法线/掩码非劣。"
+            },
+            "conclusion": {
+              "en": "Both8/8 local absolute; B2/4 relative reject. Train .954→.398mm but held .523→.636mm (+21.52%), held bilateral gap .769→1.013 (+31.73%). Exact known open native chart; no ankle/knee integration, rig or art result.",
+              "zh": "双8/8局部绝对通过，B比较2/4拒绝。训练.954→.398mm，留出.523→.636mm(+21.52%)，左右差.769→1.013mm(+31.73%)。已知开口原生局部图，无完整膝/装配/绑定或美术结论。"
+            },
+            "evidence": "researches/Q9/e99/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e100",
+          "title": {
+            "en": "Posterior ankle observation allocation",
+            "zh": "实际后踝观测分配"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Curvature-guided placement failed to improve held depths meaningfully.",
+            "zh": "曲率引导测量分配未显著改善留出深度。"
+          },
+          "link": "researches/Q9/e100/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "At a fixed depth-measurement budget and unchanged surface function, does visible side silhouette curvature improve which actual posterior ankle rows to measure?",
+              "zh": "固定深度测量数与同一曲面函数时，可见侧轮廓曲率能否改善实际后踝测量行选择？"
+            },
+            "comparison": {
+              "en": "Actual same CC0 Siroino PC posterior ankle/Achilles source chart36V/46T. A uniform seven rows vs B side-outline curvature seven rows, equal21 real depth observations per arm, identical9 coefficients and one LS solve.",
+              "zh": "同真实CC0 Siroino PC后踝/跟腱36顶点46面；A均匀7行对B侧轮廓曲率选7行，每组21个真实深度且同9系数/一次最小二乘。"
+            },
+            "criteria": {
+              "en": "Eight absolute gates require train/48 held/native vertex RMS≤2mm max≤4, normal P95≤22/max≤35°, area .5–2/no reversal or overlap, all5 masks IoU≥.92 and depth MAE≤2/P95≤4, exact native readback. Five B relative: all48 gain≥10%+.15mm, high-curvature16 gain≥10%+.1mm, other32 noninferior+.1mm, normal/mask noninferior.",
+              "zh": "8项绝对门：训练/48留出/原生点RMS≤2mm最大≤4，法线P95≤22/最大≤35°，面积.5–2且无翻转/重叠，5视角掩码IoU≥.92及深度MAE≤2/P95≤4，原生读回精确。B另5项：48留出改善≥10%+.15mm，高曲率16改善≥10%+.1mm，另32非劣+.1mm、法线与掩码非劣。"
+            },
+            "conclusion": {
+              "en": "Both4/8 reject; B3/5 comparative. Held48 1.928081→1.927703mm only .0196%, feature16 2.361→2.370 worse; actual native facet3579 area110.57→44.99/45.24mm²; worst oblique IoU .8845/.8876. No whole ankle/skin/pose.",
+              "zh": "双4/8拒绝，B比较3/5。48留出1.928081→1.927703mm仅改善.0196%，特征16从2.361→2.370退化；真实面3579面积110.57→44.99/45.24mm²，最差斜视IoU .8845/.8876。无整体脚踝/绑定/动作结论。"
+            },
+            "evidence": "researches/Q9/e100/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e101",
+          "title": {
+            "en": "Integrated native nail-tip terminal curvature",
+            "zh": "实际原生一体指甲末端曲率"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Round source abstain; both Square and Almond reject despite converged fits.",
+            "zh": "Round源资格弃权；Square和Almond虽收敛仍拒绝。"
+          },
+          "link": "researches/Q9/e101/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does one extra transverse-dependent distal curvature coefficient improve actual integrated fingertip shape with the same measured native dorsal support?",
+              "zh": "相同观测与原生背侧支持下，加入横向相关的末端曲率参数能否改善真实一体指甲末端形状？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane PC1.1 integrated native MiddleDistal_L70V/136T, dorsal37V. Same18 actual top/profile scalar supports and capped240 TRF residual calls, A3 controls vs B4, two qualified correlated authored endpoints; Round abstains.",
+              "zh": "真实CC0 Akane一体MiddleDistal_L70点136面，背侧37点。同18真实顶/侧观测、TRF至多240次，A3参数/B4参数；两个同源作者端点合格，Round弃权。"
+            },
+            "criteria": {
+              "en": "Source eligibility ≥.20mm RMS and ≥4/18 deltas≥.20mm. Eight absolute gates require converged ≤20mm displacement/exact protected P, train MAE≤.35/max≤1.5mm, true core/local RMS≤1mm and ≤70%/80% neutral, all5 held mask/depth thresholds, zero new same-dose IDs/seam≤.01mm, boundary P95≤5°. B also 7 relative gates incl core gain≥10%, train +.05mm, held IoU −.01/depth +.05mm, physical ID subset.",
+              "zh": "资格需RMS≥.20mm且≥4/18变化≥.20mm。8绝对门：收敛/位移≤20mm/保护点精确、训练MAE≤.35/最大≤1.5mm、核心/局部RMS≤1mm且≤中性70%/80%、5留出掩码深度门、同剂量新增物理ID0/缝≤.01mm、边界P95≤5°。B另7比较门含核心改善≥10%、训练+.05mm、留出IoU−.01/深度+.05mm及物理ID子集。"
+            },
+            "conclusion": {
+              "en": "Round .306mm 3/18 abstains. Square A/B4/8, B5/7; Almond A/B2/8, B4/7, all four converged28–69 calls. Almond B pointier top but true local RMS neutral4.429→A5.127/B4.704mm, held depth .0076→.507/.600mm, boundary excess. Source actual9 local active vs smooth37; profile misses thin plate. No nail/UV/rig/art adoption.",
+              "zh": "Round .306mm、3/18弃权。Square双4/8、B5/7；Almond双2/8、B4/7，四组28–69次均收敛。Almond B顶视更尖，但真实局部RMS中性4.429→A5.127/B4.704mm，留出深度.0076→.507/.600mm，边界超门。实际9局部活跃点vs平滑37点，侧观测漏薄板；不采纳指甲/UV/绑定或美术。"
+            },
+            "evidence": "researches/Q9/e101/experiment.ipynb"
+          }
         }
       ]
     },
@@ -14092,6 +14220,66 @@
       "caption": {
         "en": "Same-edge source-relative seam increase fails.",
         "zh": "同边源相对接缝角增加，失败。"
+      }
+    },
+    {
+      "id": "q9-e98-actual-local-shape",
+      "qid": "Q9/e98",
+      "title": {
+        "en": "Actual native shoulder ownership support",
+        "zh": "真实原生肩部归属支持"
+      },
+      "caption": {
+        "en": "Local owner support helps but both solver/held acceptance fail.",
+        "zh": "局部归属支持有益，但求解与留出验收失败。"
+      }
+    },
+    {
+      "id": "q9-e99-actual-local-shape",
+      "qid": "Q9/e99",
+      "title": {
+        "en": "Actual anterior knee depth basis",
+        "zh": "实际膝前深度函数基底"
+      },
+      "caption": {
+        "en": "Both local absolute pass; asymmetry term overfits measured depths.",
+        "zh": "双局部绝对通过；非单调项测量拟合好但留出退化。"
+      }
+    },
+    {
+      "id": "q9-e100-actual-local-shape",
+      "qid": "Q9/e100",
+      "title": {
+        "en": "Posterior ankle observation allocation",
+        "zh": "实际后踝观测分配"
+      },
+      "caption": {
+        "en": "Curvature-guided placement failed to improve held depths meaningfully.",
+        "zh": "曲率引导测量分配未显著改善留出深度。"
+      }
+    },
+    {
+      "id": "q9-e101-square-native-tip",
+      "qid": "Q9/e101",
+      "title": {
+        "en": "Actual native Square nail endpoint",
+        "zh": "实际原生方形指甲端点"
+      },
+      "caption": {
+        "en": "Both 4/8; extra curvature has negligible gain.",
+        "zh": "双4/8；额外曲率收益微弱。"
+      }
+    },
+    {
+      "id": "q9-e101-almond-native-tip",
+      "qid": "Q9/e101",
+      "title": {
+        "en": "Actual native Almond nail endpoint",
+        "zh": "实际原生杏仁形指甲端点"
+      },
+      "caption": {
+        "en": "Pointed top resembles source but profile/depth fail.",
+        "zh": "顶视尖端更近源，但侧面与深度失败。"
       }
     }
   ],

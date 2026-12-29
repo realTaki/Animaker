@@ -102,3 +102,32 @@ A stable local body or fitted-inner host frame can be useful for an attached gar
 ### Qualify measured size brackets before interpolating author shape families
 
 When known native Slim/neutral/L fields are reused at a real observed size scalar, measure the actual regional native support using registered views and verify target bracket, active support and actual author shapes. [Q9/e78](../../../../researches/Q9/e78/experiment.ipynb) actual CC0 Akane M LowerArm44.531mm exceeds L43.533mm despite label, abstain; three qualified families, componentwise linear vs PCHIP active RMS1.11845→1.10198mm, both1/3 absolute and B5/7 strict relative. High held masks do not ensure author local shape; preserve unsupported regions and qualify against measured size rather than extrapolating named categories.
+
+### Check local surface functions independently of their fit cues
+
+Use bounded, editable local shape controls, and choose their support from
+actual visible source measurements and known anatomy or material membership.
+In [Q9/e98](../../../../researches/Q9/e98/experiment.ipynb), the actual native
+shoulder ownership support improved local YZ geometry from the same sparse
+observations, but both capped optimizers failed to converge and held depth
+did not beat neutral. Require solver convergence and held source geometry
+before choosing a local function family. At the same fixed observation and
+coefficient budgets, both alternative knee depth bases
+([Q9/e99](../../../../researches/Q9/e99/experiment.ipynb)) passed the narrow
+local absolute checks, but the better measured fit worsened true held depth.
+Curvature-selected posterior ankle rays
+([Q9/e100](../../../../researches/Q9/e100/experiment.ipynb)) yielded almost no
+held RMS gain, worse feature depth and unacceptable actual facet/oblique
+geometry. Keep genuinely independent source depth, surface-normal, area,
+transition and visibility checks; do not infer full anatomy or rig quality
+from a fitted local profile.
+
+For integrated thin nail-like terminal shape, acquire source top and profile
+evidence of the terminal edge and dorsal transition before increasing local
+curvature or stretching neighboring skin. In
+[Q9/e101](../../../../researches/Q9/e101/experiment.ipynb), the real Round
+source lacked adequate observation signal, and the two qualified correlated
+Square/LongAlmond native endpoints still failed strict gates despite all
+four fits converging. Use measured visibility and actual held profile and
+surface checks to arbitrate a plausible tip silhouette; this is not a
+verified separate nail plate, UV, renderer, or whole-hand technique.

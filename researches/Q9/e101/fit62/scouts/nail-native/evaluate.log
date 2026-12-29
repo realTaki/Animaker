@@ -1,0 +1,22 @@
+protocol.md: OK
+tip_model.py: OK
+tip_dorsal.py: OK
+fit-tip.py: OK
+evaluate-tip.py: OK
+acquisition-protocol.md: OK
+acquisition.sha256: OK
+observations/acquisition.json: OK
+tip-neutral-qualification.json: OK
+held-neutral-qualification.json: OK
+../../native_body.py: OK
+../../render_native_subset.py: OK
+../../cloud-source/base/qa/strict_crossing_gate.py: OK
+Nail_Square_UV2 core/local RMS [('N', 1.2078121320743656, 0.9355672546285273), ('A', 0.9740101219693174, 0.7641294495640172), ('B', 0.9745627629120106, 0.7645703434805183)] train MAE [('N', 0.3443287037037051), ('A', 0.0376157407407312), ('B', 0.0376157407407312)] held {'N': {'allFiveQualified': True, 'meanIoU': 0.9610649456040077, 'minIoU': 0.9573880686592245, 'meanDepthMAEMM': 0.0059548923580765275}, 'A': {'allFiveQualified': True, 'meanIoU': 0.9948266718705122, 'minIoU': 0.993144758735441, 'meanDepthMAEMM': 0.02494948281710555}, 'B': {'allFiveQualified': True, 'meanIoU': 0.9947634236218358, 'minIoU': 0.9930295619770092, 'meanDepthMAEMM': 0.02520883589999092}} absolute {'A': {'solverAndNativeExact': True, 'train': True, 'core': False, 'local': False, 'heldMask': True, 'heldDepth': False, 'sourceRelativePhysical': True, 'boundary': False}, 'B': {'solverAndNativeExact': True, 'train': True, 'core': False, 'local': False, 'heldMask': True, 'heldDepth': False, 'sourceRelativePhysical': True, 'boundary': False}} comparative {'core10pct': False, 'localNoWorse': False, 'trainNoninferior': True, 'heldIoUNoninferior': True, 'heldDepthNoninferior': True, 'physicalIDSubset': True, 'boundaryNoninferior': True}
+native source relative new [('0.5', 'T', {'strict': 0, 'degenerate': 0, 'flip': 0}, 1.6372129760691876), ('0.5', 'N', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.0), ('0.5', 'A', {'strict': 0, 'degenerate': 0, 'flip': 0}, 5.407215932634935), ('0.5', 'B', {'strict': 0, 'degenerate': 0, 'flip': 0}, 5.401036968656044), ('1.0', 'T', {'strict': 0, 'degenerate': 0, 'flip': 0}, 2.8018789237433737), ('1.0', 'N', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.0), ('1.0', 'A', {'strict': 0, 'degenerate': 0, 'flip': 0}, 9.237774929323491), ('1.0', 'B', {'strict': 0, 'degenerate': 0, 'flip': 0}, 9.052028118980546)]
+Nail_LongAlmond_UV3 core/local RMS [('N', 5.743809241933938, 4.429049014433832), ('A', 6.571239609196169, 5.126656950732019), ('B', 6.009718734637773, 4.703975342018729)] train MAE [('N', 1.7187500000000036), ('A', 0.3935185185185307), ('B', 0.300925925925936)] held {'N': {'allFiveQualified': True, 'meanIoU': 0.8176155493837491, 'minIoU': 0.8029630374907248, 'meanDepthMAEMM': 0.00759815311679547}, 'A': {'allFiveQualified': True, 'meanIoU': 0.8890248964610071, 'minIoU': 0.8458228138627496, 'meanDepthMAEMM': 0.5070385030109612}, 'B': {'allFiveQualified': True, 'meanIoU': 0.8538186620429771, 'minIoU': 0.801628918888765, 'meanDepthMAEMM': 0.5997057969791565}} absolute {'A': {'solverAndNativeExact': True, 'train': False, 'core': False, 'local': False, 'heldMask': False, 'heldDepth': False, 'sourceRelativePhysical': True, 'boundary': False}, 'B': {'solverAndNativeExact': True, 'train': False, 'core': False, 'local': False, 'heldMask': False, 'heldDepth': False, 'sourceRelativePhysical': True, 'boundary': False}} comparative {'core10pct': False, 'localNoWorse': True, 'trainNoninferior': True, 'heldIoUNoninferior': False, 'heldDepthNoninferior': False, 'physicalIDSubset': True, 'boundaryNoninferior': True}
+native source relative new [('0.5', 'T', {'strict': 0, 'degenerate': 0, 'flip': 0}, 2.2412000170875435), ('0.5', 'N', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.0), ('0.5', 'A', {'strict': 0, 'degenerate': 0, 'flip': 0}, 24.472236478342825), ('0.5', 'B', {'strict': 0, 'degenerate': 0, 'flip': 0}, 14.914935649830989), ('1.0', 'T', {'strict': 0, 'degenerate': 0, 'flip': 0}, 4.001382966463293), ('1.0', 'N', {'strict': 0, 'degenerate': 0, 'flip': 0}, 0.0), ('1.0', 'A', {'strict': 0, 'degenerate': 0, 'flip': 0}, 29.335917486967062), ('1.0', 'B', {'strict': 0, 'degenerate': 0, 'flip': 0}, 22.96566086403176)]
+FINAL [('Nail_Square_UV2', {'A': 4, 'B': 4}, 5), ('Nail_LongAlmond_UV3', {'A': 2, 'B': 2}, 4)] False 11.052263613994 340896
+
+real	0m11.787s
+user	0m10.207s
+sys	0m1.952s

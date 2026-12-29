@@ -1,0 +1,85 @@
+{
+  "experiment": "Q9/e99",
+  "canonical_baseline": "852ea2e709260fad3e5c981541efa8f1b554c466",
+  "licensing": {
+    "source_creator_url": "https://booth.pm/ja/items/8268676",
+    "source_license": "CC0 1.0 author catalog; original upstream SDK/shaders excluded. Actual lawful generated clay/chart figures only; no input FBX/ZIP/GLB, source texture, candidate positions or native arrays.",
+    "source_provenance_canonical": "researches/Q2/e18/README.md",
+    "source_hash": "73aa62ee0a8805cda3a1649ffffb4a4899412f4da60bd206787602c7c19af0b0"
+  },
+  "status": "negative (source qualification succeeded, comparative or absolute acceptance rejected; not source STOP)",
+  "author_manifest_name": "SHA256SUMS",
+  "author_manifest_sha": "3a49db4ad9e7a43a40a65aa616ed972c1f548fd6b8352ade1e4706dbf9c3dfd6",
+  "original_manifest_is_historical_not_archive_subset_manifest": true,
+  "author_omissions": [
+    {
+      "path": "actual-knee-comparison.jpg",
+      "sha256": "dacc1ba96dba27bf5acf16777483147a6c123f93f08697ee7530b0c7f42f2fdc",
+      "bytes": 361805,
+      "reason": "original superseded presentation caption private custody, corrected exact saved-evidence board and original hash retained"
+    },
+    {
+      "path": "experiment.ipynb",
+      "sha256": "26ff0044d14ab4bf329851bbe43eb86711db34fbfe0d0ac5dcde26797f2d51d3",
+      "bytes": 792241,
+      "reason": "original exactly retained; archive one portable read-only derivative with output byte parity"
+    }
+  ],
+  "read_only_actual_verification": {
+    "private_author_manifest_sha": "3a49db4ad9e7a43a40a65aa616ed972c1f548fd6b8352ade1e4706dbf9c3dfd6",
+    "manifest_files": 40,
+    "all_paths_exact": true,
+    "original_notebook_sha": "26ff0044d14ab4bf329851bbe43eb86711db34fbfe0d0ac5dcde26797f2d51d3",
+    "original_reader_cells": 5,
+    "exact_embedded_figures": {
+      "actual-knee-comparison-corrected.jpg": "e0e115b946b0584749edd9ac46f5882f9df88d545f5d069e55207af4a2cdc5a6",
+      "actual-knee-all-views.jpg": "830510b30a680d74dea92d569bbd0d1efce5e0cb03c713ccdf7c15e40f940386"
+    },
+    "source_python_files_ast_parsed": 10,
+    "custody_sha": "da49f62ebdc7aae485c1a242da174169068ee02d1b8d2ec5cde88c01717f46d4",
+    "actual_source_vertex_and_face_ids_exact": true,
+    "independent_direct_real_source_train_ray_count": 21,
+    "max_train_ray_replay_delta_mm": 7.105427357601002e-15,
+    "independent_direct_real_source_held_ray_count": 24,
+    "max_held_ray_replay_delta_mm": 7.105427357601002e-15,
+    "actual_native_GLB_and_positions_reread": true,
+    "stored_native_raster_10_mask_and_depth_arithmetic_max_delta": 0.0,
+    "actual_geometry_and_held_metrics_replayed": {
+      "A": {
+        "held_rms_mm": 0.5232043599587479,
+        "native_vertex_rms_mm": 0.6313627325978717,
+        "native_angle_p95_deg": 8.352041908548534,
+        "area_ratio_min": 0.8651960736372273,
+        "held_gap_rms_mm": 0.7687185962123202
+      },
+      "B": {
+        "held_rms_mm": 0.6357856274167776,
+        "native_vertex_rms_mm": 0.7503180812749773,
+        "native_angle_p95_deg": 9.247961138298994,
+        "area_ratio_min": 0.8820282746705578,
+        "held_gap_rms_mm": 1.012660158975885
+      }
+    },
+    "actual_absolute": {
+      "A": 8,
+      "B": 8
+    },
+    "actual_comparative_count": 2,
+    "actual_comparative_qualified": false
+  },
+  "direct_portable_reader_verification": {
+    "original_sha": "26ff0044d14ab4bf329851bbe43eb86711db34fbfe0d0ac5dcde26797f2d51d3",
+    "direct_stock_IPython_readonly_exec_count": 5,
+    "all_stdout_exact": true,
+    "actual_original_JPEG_sha_exact": [
+      "e0e115b946b0584749edd9ac46f5882f9df88d545f5d069e55207af4a2cdc5a6",
+      "830510b30a680d74dea92d569bbd0d1efce5e0cb03c713ccdf7c15e40f940386"
+    ],
+    "no_fit_raster_evaluation_source_read": true,
+    "archive_only_initialization_added": true,
+    "portable_sha": "b27aec47f8bbbd7c22fd4be348f750233b48aebf2eb98c505386e08a93657ba0",
+    "archive_only_code_added": "from IPython.display import Image, display\ndef display_jpg(filename):\n    display(Image(filename=str(filename)))\n"
+  },
+  "scientific_source_unchanged": true,
+  "scope_caveat": "Original exact source and candidate/depth arrays stay private; only read-only notebook replay verified, not complete model regeneration. Historical lock is for its own source/session; new replay in isolated developer scratch may differ in timing/hash. See archive-replay.md."
+}
