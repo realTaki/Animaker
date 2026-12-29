@@ -1,0 +1,39 @@
+{
+  "scope": "Single separately released Q8/e2 source-only comparison, same native pure trajectories, not learned B or mixed/held geometry.",
+  "final_prefit_sha256": "6739148fb8aa49d507cd656750eb2657cd45d6a55b707d3237e234ecaf24b993",
+  "source_qualification_run_sha256": "5faadccdb54ac452a4706d336dbe3368825ecb58814b6c89b8f8ac4a5aba003e",
+  "source_qualification_wall_s": 15.613223255000776,
+  "first_import_failure_wall_s": 0.36356825300026685,
+  "combined_source_active_wall_s": 15.976791508001043,
+  "stages": [
+    {
+      "stage": "comparison-fit",
+      "cmd": [
+        "fit_comparison.py",
+        "6739148fb8aa49d507cd656750eb2657cd45d6a55b707d3237e234ecaf24b993"
+      ],
+      "returncode": 0,
+      "stop_reason": null,
+      "wall_s": 148.03727866400732,
+      "sampled_own_tree_peak_RSS_KiB": 103972,
+      "log_sha256": "4bcf06e4b783171068650ce1e6ee8348a3ac94c5e658dbd4cba53e8a3bce3e33"
+    },
+    {
+      "stage": "comparison-evaluation",
+      "cmd": [
+        "evaluate_comparison.py"
+      ],
+      "returncode": 0,
+      "stop_reason": null,
+      "wall_s": 0.3629264699993655,
+      "sampled_own_tree_peak_RSS_KiB": 42104,
+      "log_sha256": "4942ccb407cc2a4582888dded744ad84cc6f2aa3783ff6fa9aed7d223d45333d"
+    }
+  ],
+  "status": "strict source-mechanism comparison reject",
+  "candidate_phase_wall_s": 148.40251558599994,
+  "combined_measured_active_wall_s": 164.37930801599578,
+  "peak_sampled_RSS_KiB": 312208,
+  "cap_active_wall_s": 360.0,
+  "cap_RSS_KiB": 2621440
+}

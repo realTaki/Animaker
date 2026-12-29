@@ -1,6 +1,6 @@
 # Q8 — Resource-efficient learned 3D generation and editable latent prediction
 
-**Status:** active source/operational qualification; optimized A pure-development prerequisite STOP and no completed learned-versus-procedural A/B result (programmatic inverse modeling remains the primary active route).
+**Status:** active source/operational qualification; optimized A pure-development prerequisite STOP (e1), completed scoped finite-search rejection (e2), and no completed learned-versus-procedural A/B result (programmatic inverse modeling remains the primary active route).
 
 **Question.** Can a compact learned multiview representation and editable procedural decoder (e.g., JEPA-style latent prediction) recover editable anime heads/hair more efficiently than large feed-forward image-to-3D models while preserving clean topology and semantic controls?
 
@@ -25,3 +25,4 @@ General feed-forward generators produce triangle soups rather than layered edita
 ## Actual experiment checkpoints
 
 - [e1 — Actual native expression inverse source and pure-A checkpoints](e1/experiment.ipynb): Original Willow R49 72-source STOP5/6 then 73-source4/4; actual pure A development200.077s operational STOP, B/held/candidate/stock not reached. Separate 41-source static-cache5/6 STOP (all raw+73 feature bits exact, median forward .232→.0386s, no tie); separate7 actual native anchor diagnostic6/6 source-only PASS,24 transitions/five final-visible mobile/mobile, one static/mobile intermediate. No A/B scientific result. Separate optimized exact-forward A20/20 pure-dev,854 trials/max58≤81,39.268s under200s cap; all coefficient gates pass, Joy native moved mean1.125125mm>1, pure-development prerequisite STOP. No B/held/final candidate/native/stock comparison; no matched full speed ratio or learned superiority.
+- [e2 — Actual native pure-expression finite search](e2/experiment.ipynb): Same native Willow R49, 28 new fixed source pure subframes; first import-only STOP before acquisition, exact dependency repaired and source 5/5. A axis vs M generic signed-pair block poll, same 73 features and 81-call ceiling, actual calls 1,197→1,986 (max 56/79). Both 3/4 clip absolute; M 0/4 comparative strict reject, mean moved RMS .484021→.661796mm and only 4.39% feature-loss reduction. True 28/28 zero loss, candidate 3/28 each; six ClosedSmile zero-loss occurrences have small nonzero shape errors, unlike positive-loss Joy misses. No exact distinct-source-control collisions in sampled roster; no global identifiability, learned B, held mixture, stock or optimizer-family conclusion.

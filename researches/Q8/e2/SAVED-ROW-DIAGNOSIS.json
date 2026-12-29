@@ -1,0 +1,135 @@
+{
+  "scope": "Reporting-only existing frozen actual candidate/evaluator rows; no new forward or fit. Zero computed loss at distinct source/candidate coefficients in specific native pixel-feature cases, not global uniqueness inference.",
+  "actual_result_sha256": "ba8795f563dde5e6ed1c05662dddbcb40b0a24e8a5a94c4742618dab18c2ef67",
+  "actual_frozen_candidates_sha256": "5f1ca06ef793e476e41b60a3cde96d4a0b2e45ea36e66404de871d10c53b1699",
+  "actual_run_sha256": "b46e4406d26e51d84c7bffeec33f56196c1abb72cb2e106f798b9bf7457e3cd5",
+  "source_qualification_sha256": "93f4c27efa8637199d3f954baf8ee19977483bba7baf6c9828f27aa8282a42a4",
+  "actual_zero_candidate_loss_nonzero_coeff_error_rows": [
+    {
+      "id": "e2-case-00",
+      "clip": "Closed-lip smile",
+      "arm": "A",
+      "source_coeff": [
+        0.0,
+        0.0,
+        0.263,
+        0.0
+      ],
+      "candidate_coeff": [
+        0.0,
+        0.0,
+        0.2752297668891267,
+        3.4514738930891864e-35
+      ],
+      "candidate_loss": 0.0,
+      "coeff_mae": 0.003057441722281673,
+      "actual_source_moved_RMS_mm": 0.14329870846943732
+    },
+    {
+      "id": "e2-case-00",
+      "clip": "Closed-lip smile",
+      "arm": "M",
+      "source_coeff": [
+        0.0,
+        0.0,
+        0.263,
+        0.0
+      ],
+      "candidate_coeff": [
+        0.0,
+        0.0,
+        0.2660768538012063,
+        3.4514738930891864e-35
+      ],
+      "candidate_loss": 0.0,
+      "coeff_mae": 0.0007692134503015785,
+      "actual_source_moved_RMS_mm": 0.03605213246167019
+    },
+    {
+      "id": "e2-case-01",
+      "clip": "Closed-lip smile",
+      "arm": "A",
+      "source_coeff": [
+        0.0,
+        0.0,
+        0.6830000000000002,
+        0.0
+      ],
+      "candidate_coeff": [
+        0.0,
+        0.0,
+        0.6806175148764705,
+        7.212056980221486e-34
+      ],
+      "candidate_loss": 0.0,
+      "coeff_mae": 0.0005956212808824191,
+      "actual_source_moved_RMS_mm": 0.027636083700484967
+    },
+    {
+      "id": "e2-case-08",
+      "clip": "Closed-lip smile",
+      "arm": "A",
+      "source_coeff": [
+        0.0,
+        0.0,
+        0.5470000000000002,
+        0.0
+      ],
+      "candidate_coeff": [
+        0.0,
+        0.0,
+        0.5491872158537785,
+        9.14556367461232e-35
+      ],
+      "candidate_loss": 0.0,
+      "coeff_mae": 0.0005468039634445865,
+      "actual_source_moved_RMS_mm": 0.02542017134169717
+    },
+    {
+      "id": "e2-case-08",
+      "clip": "Closed-lip smile",
+      "arm": "M",
+      "source_coeff": [
+        0.0,
+        0.0,
+        0.5470000000000002,
+        0.0
+      ],
+      "candidate_coeff": [
+        0.0,
+        0.0,
+        0.5491872158537785,
+        9.14556367461232e-35
+      ],
+      "candidate_loss": 0.0,
+      "coeff_mae": 0.0005468039634445865,
+      "actual_source_moved_RMS_mm": 0.02542017134169717
+    },
+    {
+      "id": "e2-case-09",
+      "clip": "Closed-lip smile",
+      "arm": "M",
+      "source_coeff": [
+        0.0,
+        0.0,
+        0.9430000000000001,
+        0.0
+      ],
+      "candidate_coeff": [
+        0.0,
+        0.0,
+        0.9438518005598024,
+        7.01539588806393e-34
+      ],
+      "candidate_loss": 0.0,
+      "coeff_mae": 0.0002129501399505962,
+      "actual_source_moved_RMS_mm": 0.009823854912678827
+    }
+  ],
+  "actual_relative_aggregate_geometry_change": 0.36728674088472824,
+  "actual_relative_aggregate_feature_loss_change": -0.043908767318792674,
+  "actual_relative_forward_call_change": 0.6591478696741855,
+  "actual_source_loss_zero_count": 28,
+  "source_only_exact_sampled_distinct_control_feature_collisions": 0,
+  "interpretation": "All actual zero-score candidates are Closed-lip Smile and have small nonzero true geometry error; demonstrates limited resolution within this specific source decoder/loss. Joy large errors have positive loss despite available true-vector zero loss; fixed search misses and possible control coupling, no broad cue-identifiability or optimizer-family claim."
+}

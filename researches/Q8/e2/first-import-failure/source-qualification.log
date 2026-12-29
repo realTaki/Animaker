@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "private-replay/q8e2/posed_glb.py", line 16, in <module>
+    from topology_gate import GLB, WIDTH
+ModuleNotFoundError: No module named 'topology_gate'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "private-replay/q8e2/qualify_source.py", line 5, in <module>
+    from final_features import Native,Mouth,actual_features,CONTROLS,PURE,YAW,native_profile,array_sha,SOURCE_SHA
+  File "private-replay/q8e2/final_features.py", line 2, in <module>
+    from q8_source import *
+  File "private-replay/q8e2/q8_source.py", line 8, in <module>
+    from posed_glb import PosedGLB,join
+  File "private-replay/q8e2/posed_glb.py", line 18, in <module>
+    from .topology_gate import GLB, WIDTH
+ImportError: attempted relative import with no known parent package
