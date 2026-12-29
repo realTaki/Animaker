@@ -154,6 +154,9 @@ export function pairedSheetGrid(table,{
   for(let i=0;i<t.length;i++)if(!normals[i])normals[i]=normals[i===0?1:i-1];
   if(normals.some(n=>!n))fail('No defined section directions');
   function surface(i,uu,height,pp){
+    // Validated shared end apex: copy the one physical point exactly.
+    // An algebraic blend of equal decimal endpoints can differ by one ULP.
+    if(eq(A[i],B[i]))return uu.map(()=>A[i].slice());
     const row=uu.map(u=>u===0?A[i].slice():u===1?B[i].slice():
       add(ruledPoint(()=>A[i],()=>B[i],t[i],u),scale(normals[i],height*pp(u))));
     return row;

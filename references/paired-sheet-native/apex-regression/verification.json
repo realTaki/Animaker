@@ -1,0 +1,26 @@
+{
+  "actualManjuNativeReadbackSHA": "b87c86484157121f88a2cb95949fb4c78a492410bc7735897bd85d9009449f97",
+  "actualManjuReplaySHA": "72deab7fa6456ab8ff76b59bc12ae383ad59546a733c8e2227a0b45aac88618a",
+  "baselineOriginal36Pass": true,
+  "canonicalPreimageHEAD": "24580601b5df3cbdfa313419e2448f39b3afb069",
+  "files": {
+    "base/model/paired-sheet.mjs": {
+      "originalSHA": "ed713cd6b717f9f9cbf653d39e896f981bfb8f1866808a63e54593081c955ad1",
+      "patchedSHA": "ad82f5aad940d26f9e792f45200dae15afa76cce8192753d2ed4b616829e53ea"
+    },
+    "tools/qa/check-paired-sheet.mjs": {
+      "originalSHA": "8552e1ca55408f178adafa57b7637253433f657d9e4ae9157c2e2403a2c4f257",
+      "patchedSHA": "e9b75c1ca0fd38a99c827c83013893e0ec4acac4bed320d2e1808ea0ae1ae53f"
+    }
+  },
+  "newUnit50Pass": true,
+  "patchApplyCheck": true,
+  "patchSHA": "6fe5da57e0da597aad01680fcd7d91e245a27cc8e175357644e0872b15de1a08",
+  "prepatchNewRegressionExit": 1,
+  "prepatchUnitFailureCause": "strict equal endpoint expected exact copied point; weighted interpolation .1 -> .10000000000000002, analytic numerical fixture only",
+  "prepatchUnitFailureSHA": "0cdb75bd3724c928aa5b650dbfa0e4d15b86be55668076b2073c787e399e8b40",
+  "priorE21ParitySHA": "107e1dac9940d0e79ec4047024f200f2dd18aa9cb2b6d28977ddf65a88b82a64",
+  "priorE21ReplaySHA": "78b1fb41b76961a6a9203f9581df87e6fc3cef5f077c8a5f509b6818ec9d28fe",
+  "scope": "Narrow actual same-endpoint IEEE-754 apex fix after existing validation; no change to shape, disjoint surfaces, topology algorithm, physical thresholds, row selection, permissions, native role, or defaults. Analytic regression is code correctness only; actual Manju controls and native role/existing e21 native replay separate.",
+  "sourceRoleLocalAdapterSHA": "eea818f2ad87cd213e6a7ba62fcb9e3f46ef391efea98f3d6193c33f7a3726fe"
+}

@@ -1,0 +1,44 @@
+--- a/base/model/paired-sheet.mjs
++++ b/base/model/paired-sheet.mjs
+@@ -154,6 +154,9 @@
+   for(let i=0;i<t.length;i++)if(!normals[i])normals[i]=normals[i===0?1:i-1];
+   if(normals.some(n=>!n))fail('No defined section directions');
+   function surface(i,uu,height,pp){
++    // Validated shared end apex: copy the one physical point exactly.
++    // An algebraic blend of equal decimal endpoints can differ by one ULP.
++    if(eq(A[i],B[i]))return uu.map(()=>A[i].slice());
+     const row=uu.map(u=>u===0?A[i].slice():u===1?B[i].slice():
+       add(ruledPoint(()=>A[i],()=>B[i],t[i],u),scale(normals[i],height*pp(u))));
+     return row;
+--- a/tools/qa/check-paired-sheet.mjs
++++ b/tools/qa/check-paired-sheet.mjs
+@@ -60,4 +60,29 @@
+ check(()=>assert.deepEqual(selectCommonSheetRows([bump,h],{tolerance:.02}).indices,[0,1,2]));
+ check(()=>assert.throws(()=>selectCommonSheetRows([g,pairedSheetGrid(t,{...options,left:'b',right:'c',stations:[0,.25,1]})],{tolerance:.1})));
+ check(()=>assert.throws(()=>selectCommonSheetRows([g],{tolerance:.1,required:[9]})));
++// Numeric API regression only: unequal across grids reproduce roundoff when
++// the algebraic blend evaluates one identical decimal endpoint at any u.
++const decimalRoot=[.1,1.23456789,-.005],decimalTip=[.1234567,2.9876543,.3333333];
++const decimalRaw={a:[[0,decimalRoot,'authored'],[.5,[-.15,2,.02],'authored'],[1,decimalTip,'authored']],
++ b:[[0,decimalRoot,'authored'],[.5,[.35,2,.02],'authored'],[1,decimalTip,'authored']]};
++const decimalOpts={left:'a',right:'b',stations:T,frontU:[0,.19,.38,.62,.81,1],backU:[0,.28,.5,.72,1],
++ frontHeight:[[0,0],[.5,.04],[1,0]],backDepth:[[0,0],[.5,.02],[1,0]],sectionDirection:[0,0,1]};
++const dg=pairedSheetGrid(namedRailTable(decimalRaw),decimalOpts);
++for(const [i,p] of [[0,decimalRoot],[2,decimalTip]]){
++ check(()=>assert.deepEqual(dg.front[i],dg.front[i].map(()=>p)));
++ check(()=>assert.deepEqual(dg.back[i],dg.back[i].map(()=>p)));
++ check(()=>assert.equal(new Set([...dg.front[i],...dg.back[i]]).size,dg.frontU.length+dg.backU.length));
++}
++const dm=closedPairedSheet(dg);
++check(()=>assert.deepEqual(dm.rings.map(r=>r.length),[1,9,1]));
++check(()=>assert.deepEqual(topology(dm),{euler:2,closed:true}));
++check(()=>assert.deepEqual(dm.P[dm.rings[0][0]],decimalRoot));
++check(()=>assert.deepEqual(dm.P[dm.rings[2][0]],decimalTip));
++check(()=>assert.throws(()=>pairedSheetGrid(namedRailTable(decimalRaw),{...decimalOpts,frontHeight:.001}),/Collapsed non-apex/));
++const collapsedInterior={...decimalRaw,b:decimalRaw.a};
++check(()=>assert.throws(()=>pairedSheetGrid(namedRailTable(collapsedInterior),{...decimalOpts,frontHeight:0,backDepth:0}),/Collapsed non-apex/));
++const thin={...decimalRaw,b:[[0,[decimalRoot[0]+.0000001,...decimalRoot.slice(1)],'authored'],decimalRaw.b[1],decimalRaw.b[2]]};
++const tg=pairedSheetGrid(namedRailTable(thin),{...decimalOpts,frontHeight:[[0,.00000002],[.5,.04],[1,0]]});
++check(()=>assert.ok(tg.widths[0]>0&&tg.front[0].some(p=>p[0]!==tg.front[0][0][0])));
++check(()=>assert.equal(closedPairedSheet(tg).rings[0].length,9));
+ console.log(JSON.stringify({analyticAPIAssertions:tests,scope:'analytic implementation diagnostics only; not a source or shape result'}));
