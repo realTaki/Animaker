@@ -1,0 +1,219 @@
+{
+  "plan_sha256": "bbe93607f0511eea2f1962165872e7520f1e043b773c8e3e670a25c0ac791785",
+  "prior_spatial_sha256": "771593a24f29a1bed65342162dbfc6b624bf87f9b50fb2660fe748e34a1d28fb",
+  "v5_actual_witness_sha256": "5f88a29db686454e15a165cb1dcc6f9e39cf90e954bc9e5def29f67fb6ea2041",
+  "actual_primary_source_projections_exact": true,
+  "actions": [
+    {
+      "target": "Rear | left inner S-lock",
+      "neighbors": [
+        "Crown underlap | posterior center"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.0055,
+      "primary_view": "body180 rear x/y",
+      "rationale": "Crown localized outer owner sits posterior to restored inner support; preserve lower V5 curve and all primary rear rails.",
+      "observed_exposed_witnesses": 60,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Crown underlap | posterior center",
+          "min": [
+            0.00907840345152989,
+            1.6671579764386957,
+            -0.1030625226647568
+          ],
+          "max": [
+            0.02246945223756664,
+            1.6913140262661213,
+            -0.07348176247494814
+          ],
+          "count": 60
+        }
+      ],
+      "rows_with_local_req": 2,
+      "row_count": 75,
+      "req_max_m": 0.006757350371906584,
+      "applied_max_m": 0.0055,
+      "applied_rows": 8,
+      "mean_applied_over_all_rows_m": 0.0002476861534104557,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 1,
+      "q_samples_require_clearance": 11,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Rear | far right return",
+      "neighbors": [
+        "Crown underlap | posterior center"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.006,
+      "primary_view": "body180 rear x/y",
+      "rationale": "Localized upper-crown observed outer rear owner stays outside support; slight source-side depth ambiguity only.",
+      "observed_exposed_witnesses": 32,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Crown underlap | posterior center",
+          "min": [
+            -0.07380038362110504,
+            1.6453718469938372,
+            -0.08931161454453143
+          ],
+          "max": [
+            -0.06750168761266306,
+            1.662423597568967,
+            -0.07098388817712062
+          ],
+          "count": 32
+        }
+      ],
+      "rows_with_local_req": 4,
+      "row_count": 74,
+      "req_max_m": 0.00819329410204131,
+      "applied_max_m": 0.006,
+      "applied_rows": 10,
+      "mean_applied_over_all_rows_m": 0.000436116692758278,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 2,
+      "q_samples_require_clearance": 11,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Rear | left wave ribbon",
+      "neighbors": [
+        "Crown underlap | posterior center"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.0055,
+      "primary_view": "body180 rear x/y",
+      "rationale": "Visible posterior-side wave outer vs thin root-support, no broad side/back shift.",
+      "observed_exposed_witnesses": 46,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Crown underlap | posterior center",
+          "min": [
+            0.021877355667864994,
+            1.6591632118176354,
+            -0.10624550576564387
+          ],
+          "max": [
+            0.04710293980159945,
+            1.6893081771850587,
+            -0.08430214573589788
+          ],
+          "count": 46
+        }
+      ],
+      "rows_with_local_req": 4,
+      "row_count": 75,
+      "req_max_m": 0.011170143250549172,
+      "applied_max_m": 0.0055,
+      "applied_rows": 10,
+      "mean_applied_over_all_rows_m": 0.00040579822450191816,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 2,
+      "q_samples_require_clearance": 15,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Fringe | left outer temple blade",
+      "neighbors": [
+        "Crown underlap | left front seam",
+        "Right crown | upper side swept ribbon"
+      ],
+      "axis": 2,
+      "sign": 1,
+      "cap_m": 0.0045,
+      "primary_view": "head0 front x/y",
+      "rationale": "Visible front outer temple over thin inside root and side owner. Earlier lateral move worsened visible seam; adjust front depth instead within modest bound.",
+      "observed_exposed_witnesses": 93,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Crown underlap | left front seam",
+          "min": [
+            -0.053292339918191836,
+            1.6847398977787995,
+            0.04857951342944621
+          ],
+          "max": [
+            -0.0526281092744283,
+            1.6856172020551405,
+            0.04934863587657857
+          ],
+          "count": 11
+        },
+        {
+          "neighbor": "Right crown | upper side swept ribbon",
+          "min": [
+            -0.12166000100471086,
+            1.5831367303772081,
+            0.030746404554528296
+          ],
+          "max": [
+            -0.09308919273766442,
+            1.6648754621600101,
+            0.05906204032891426
+          ],
+          "count": 82
+        }
+      ],
+      "rows_with_local_req": 26,
+      "row_count": 72,
+      "req_max_m": 0.021807341570734287,
+      "applied_max_m": 0.0045,
+      "applied_rows": 49,
+      "mean_applied_over_all_rows_m": 0.0021646095456517695,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 22,
+      "q_samples_require_clearance": 50,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Crown underlap | narrow front part return",
+      "neighbors": [
+        "Crown underlap | right front seam"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.0035,
+      "primary_view": "head0 front x/y",
+      "rationale": "Thin inner part return under right front seam, only if actual host clearance allows; retain V4c coverage.",
+      "observed_exposed_witnesses": 5,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Crown underlap | right front seam",
+          "min": [
+            -0.0012426255637106585,
+            1.7001408170470667,
+            0.03173317403597376
+          ],
+          "max": [
+            -0.000611909679052388,
+            1.7004649509605139,
+            0.03217915360271259
+          ],
+          "count": 5
+        }
+      ],
+      "rows_with_local_req": 13,
+      "row_count": 69,
+      "req_max_m": 0.0023945800432896708,
+      "applied_max_m": 0.0022814216662505526,
+      "applied_rows": 28,
+      "mean_applied_over_all_rows_m": 0.0004853573665404611,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 35,
+      "q_host_bound_updates": 86,
+      "status": "local bounded shift"
+    }
+  ],
+  "elapsed_seconds": 0.790110174100846
+}

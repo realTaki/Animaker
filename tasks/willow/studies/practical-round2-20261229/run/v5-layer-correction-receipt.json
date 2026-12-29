@@ -1,0 +1,539 @@
+{
+  "plan_sha256": "d67d02586ac207a45b0cd51b6a5191327c79fd46c351ab3838d1b374850d89ad",
+  "prior_spatial_sha256": "5d104186b95ae694a4d6567974c8d4cfc4e3fc33ffde9ec7cbc50a94be1d35f6",
+  "v4c_actual_witness_sha256": "03fa4f024e262402ef2d1a162069c92f81a86e8cfd82775644b0fc55547d2a1e",
+  "actual_primary_source_projections_exact": true,
+  "actions": [
+    {
+      "target": "Body flank | viewer-left inner return",
+      "neighbors": [
+        "Rear | right inner curling lock",
+        "Rear | far right return"
+      ],
+      "axis": 0,
+      "sign": 1,
+      "cap_m": 0.024,
+      "primary_view": "body270 side z/y",
+      "rationale": "Inward side-return depth, behind observed rear outer owner in rear view while preserving actual profile rails. Front lateral x is inferred from visible adjacent lock, physically bounded.",
+      "observed_exposed_witnesses": 231,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | right inner curling lock",
+          "min": [
+            -0.19509496214113553,
+            1.2094542974321518,
+            -0.21869716288105145
+          ],
+          "max": [
+            -0.09641200315350659,
+            1.5716980802536011,
+            -0.11024753159549736
+          ],
+          "count": 132
+        },
+        {
+          "neighbor": "Rear | far right return",
+          "min": [
+            -0.19626622072476482,
+            1.1627233828737928,
+            -0.20956808033426516
+          ],
+          "max": [
+            -0.18447556874370175,
+            1.3082956752887214,
+            -0.16927451623728662
+          ],
+          "count": 99
+        }
+      ],
+      "rows_with_local_req": 33,
+      "row_count": 77,
+      "req_max_m": 0.012669194611798662,
+      "applied_max_m": 0.01190904293509074,
+      "applied_rows": 49,
+      "mean_applied_over_all_rows_m": 0.003686892469589086,
+      "rows_limited_by_host": 1,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 101,
+      "q_host_bound_updates": 10,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Body flank | viewer-right inner return",
+      "neighbors": [
+        "Rear | outer crest left"
+      ],
+      "axis": 0,
+      "sign": -1,
+      "cap_m": 0.024,
+      "primary_view": "body270 mirrored side z/y",
+      "rationale": "Inward side-return corresponding paired front estimate; preserve observed side-depth shoreline.",
+      "observed_exposed_witnesses": 130,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | outer crest left",
+          "min": [
+            0.09463946877184662,
+            1.130916591318638,
+            -0.20488384651673514
+          ],
+          "max": [
+            0.2094404382695523,
+            1.5716980802536011,
+            -0.08766886677671933
+          ],
+          "count": 130
+        }
+      ],
+      "rows_with_local_req": 24,
+      "row_count": 77,
+      "req_max_m": 0.01572004909252664,
+      "applied_max_m": 0.01477684614697504,
+      "applied_rows": 47,
+      "mean_applied_over_all_rows_m": 0.00421676184834994,
+      "rows_limited_by_host": 3,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 69,
+      "q_host_bound_updates": 9,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Right crown | rear under-sweep",
+      "neighbors": [
+        "Rear | right inner curling lock",
+        "Rear | far right return"
+      ],
+      "axis": 0,
+      "sign": -1,
+      "cap_m": 0.012,
+      "primary_view": "head270 side z/y",
+      "rationale": "Side rear-sweep retains outward owner in side profile, local lateral clearance from broad posterior locks, bound because source front side width matters.",
+      "observed_exposed_witnesses": 136,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | right inner curling lock",
+          "min": [
+            -0.14710322543405213,
+            1.398224867621255,
+            -0.19436577939351213
+          ],
+          "max": [
+            -0.08151095864517113,
+            1.6246166429402735,
+            -0.057299391732186324
+          ],
+          "count": 99
+        },
+        {
+          "neighbor": "Rear | far right return",
+          "min": [
+            -0.148651205526447,
+            1.4205195258039176,
+            -0.15639752964519915
+          ],
+          "max": [
+            -0.08866093256115794,
+            1.6421725492101347,
+            -0.029610063946702386
+          ],
+          "count": 37
+        }
+      ],
+      "rows_with_local_req": 54,
+      "row_count": 75,
+      "req_max_m": 0.014849465192229752,
+      "applied_max_m": 0.012,
+      "applied_rows": 68,
+      "mean_applied_over_all_rows_m": 0.008011280740904934,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 12,
+      "q_samples_require_clearance": 269,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Left crown | rear under-sweep",
+      "neighbors": [
+        "Rear | outer crest left"
+      ],
+      "axis": 0,
+      "sign": 1,
+      "cap_m": 0.012,
+      "primary_view": "head90 side z/y",
+      "rationale": "Side rear-sweep stays lateral/outside posterior lock on corresponding near profile, local only.",
+      "observed_exposed_witnesses": 84,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | outer crest left",
+          "min": [
+            0.05875681195294134,
+            1.4089154632007632,
+            -0.1690090725788431
+          ],
+          "max": [
+            0.15145939237741204,
+            1.6769261217487264,
+            -0.04749633165741979
+          ],
+          "count": 84
+        }
+      ],
+      "rows_with_local_req": 40,
+      "row_count": 74,
+      "req_max_m": 0.013850040975288747,
+      "applied_max_m": 0.012,
+      "applied_rows": 64,
+      "mean_applied_over_all_rows_m": 0.005013241174790922,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 2,
+      "q_samples_require_clearance": 138,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Rear | centre crossing sweep",
+      "neighbors": [
+        "Rear | centre-right sweep"
+      ],
+      "axis": 2,
+      "sign": 1,
+      "cap_m": 0.015,
+      "primary_view": "body180 rear x/y",
+      "rationale": "Source long center-right wave is foreground owner from rear; crossing sweep becomes physically inner at visible crossings, no change primary source wave.",
+      "observed_exposed_witnesses": 70,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | centre-right sweep",
+          "min": [
+            -0.05367932259338276,
+            1.096516875386195,
+            -0.28459564330861487
+          ],
+          "max": [
+            -0.02105452356513946,
+            1.6383145196267477,
+            -0.12318304741021939
+          ],
+          "count": 70
+        }
+      ],
+      "rows_with_local_req": 27,
+      "row_count": 75,
+      "req_max_m": 0.009907398261190248,
+      "applied_max_m": 0.009388025866762524,
+      "applied_rows": 56,
+      "mean_applied_over_all_rows_m": 0.002307664824963514,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 62,
+      "q_host_bound_updates": 19,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Rear | left inner S-lock",
+      "neighbors": [
+        "Rear | centre-right sweep"
+      ],
+      "axis": 2,
+      "sign": 1,
+      "cap_m": 0.013,
+      "primary_view": "body180 rear x/y",
+      "rationale": "Keep center-right wave rearward; inner S locally nearer neck/back, preserve source rails.",
+      "observed_exposed_witnesses": 61,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | centre-right sweep",
+          "min": [
+            0.0012848013782738254,
+            1.071763554192645,
+            -0.2944730163953073
+          ],
+          "max": [
+            0.04059513577918637,
+            1.6848627318362153,
+            -0.09065332646402274
+          ],
+          "count": 61
+        }
+      ],
+      "rows_with_local_req": 28,
+      "row_count": 75,
+      "req_max_m": 0.0049450420891706814,
+      "applied_max_m": 0.0046483395638204405,
+      "applied_rows": 55,
+      "mean_applied_over_all_rows_m": 0.0013579901576964012,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 45,
+      "q_host_bound_updates": 14,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Crown underlap | posterior center",
+      "neighbors": [
+        "Rear | left inner S-lock",
+        "Rear | far right return",
+        "Rear | left wave ribbon"
+      ],
+      "axis": 2,
+      "sign": 1,
+      "cap_m": 0.008,
+      "primary_view": "body180 rear x/y",
+      "rationale": "Thin actual crown return lies nearer actual scalp than visible outer rear leaves; inward move strictly host-limited, no coverage removal.",
+      "observed_exposed_witnesses": 113,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Rear | left inner S-lock",
+          "min": [
+            0.014057336859643768,
+            1.664036231559415,
+            -0.10457740064405915
+          ],
+          "max": [
+            0.025002931902405937,
+            1.6916550153145629,
+            -0.0748318768665954
+          ],
+          "count": 45
+        },
+        {
+          "neighbor": "Rear | far right return",
+          "min": [
+            -0.07264582073308301,
+            1.6466370111590025,
+            -0.08990264749356973
+          ],
+          "max": [
+            -0.06554063575480903,
+            1.6638838230008814,
+            -0.07081072731091519
+          ],
+          "count": 31
+        },
+        {
+          "neighbor": "Rear | left wave ribbon",
+          "min": [
+            0.021650133843024912,
+            1.6569892233054042,
+            -0.10722916874871954
+          ],
+          "max": [
+            0.048016476593435,
+            1.6893081771850587,
+            -0.08664640977299459
+          ],
+          "count": 37
+        }
+      ],
+      "rows_with_local_req": 19,
+      "row_count": 70,
+      "req_max_m": 0.009710852291637692,
+      "applied_max_m": 0.004261160368730076,
+      "applied_rows": 38,
+      "mean_applied_over_all_rows_m": 0.0008308282641609582,
+      "rows_limited_by_host": 22,
+      "rows_limited_by_depth_cap": 2,
+      "q_samples_require_clearance": 28,
+      "q_host_bound_updates": 118,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Crown underlap | left front seam",
+      "neighbors": [
+        "Fringe | left outer temple blade",
+        "Fringe | left swept broad lock"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.007,
+      "primary_view": "head0 front x/y",
+      "rationale": "Inner crown seam underlap close to scalp, visible temple/fringe stays outside. Host clearance mandatory.",
+      "observed_exposed_witnesses": 8,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Fringe | left outer temple blade",
+          "min": [
+            -0.053821755339468466,
+            1.6840868345639712,
+            0.048636423844469125
+          ],
+          "max": [
+            -0.05307593937669328,
+            1.6850167397558569,
+            0.04944270744186233
+          ],
+          "count": 8
+        }
+      ],
+      "rows_with_local_req": 1,
+      "row_count": 69,
+      "req_max_m": 0.0009113720752146684,
+      "applied_max_m": 0.0008800350142916365,
+      "applied_rows": 25,
+      "mean_applied_over_all_rows_m": 0.000160166419120268,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 1,
+      "q_host_bound_updates": 68,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Crown underlap | right front seam",
+      "neighbors": [
+        "Fringe | right outer crescent",
+        "Fringe | right broad overlapping sweep"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.007,
+      "primary_view": "head0 front x/y",
+      "rationale": "Preserve real V4c front crown coverage and outer fringe ownership.",
+      "observed_exposed_witnesses": 12,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Fringe | right outer crescent",
+          "min": [
+            0.028670546641690445,
+            1.6707111710889926,
+            0.03842652987369977
+          ],
+          "max": [
+            0.06129572196345039,
+            1.7009158578345451,
+            0.05774796141030318
+          ],
+          "count": 12
+        }
+      ],
+      "rows_with_local_req": 21,
+      "row_count": 69,
+      "req_max_m": 0.0022487682093771874,
+      "applied_max_m": 0.002113842116814556,
+      "applied_rows": 53,
+      "mean_applied_over_all_rows_m": 0.000810423113332387,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 42,
+      "q_host_bound_updates": 204,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Fringe | centre left inward edge",
+      "neighbors": [
+        "Fringe | characteristic centre sweep"
+      ],
+      "axis": 2,
+      "sign": -1,
+      "cap_m": 0.006,
+      "primary_view": "head0 front x/y",
+      "rationale": "Characteristic centre sweep in foreground, center-left narrower inner edge behind; no front contour change.",
+      "observed_exposed_witnesses": 38,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Fringe | characteristic centre sweep",
+          "min": [
+            -0.02625286187261718,
+            1.6378434757324076,
+            0.04569328248251953
+          ],
+          "max": [
+            -0.020533040165531168,
+            1.701690647309752,
+            0.11904329233075969
+          ],
+          "count": 38
+        }
+      ],
+      "rows_with_local_req": 25,
+      "row_count": 70,
+      "req_max_m": 0.0024445366479720343,
+      "applied_max_m": 0.0023817186853446926,
+      "applied_rows": 48,
+      "mean_applied_over_all_rows_m": 0.0009864599403307805,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 0,
+      "q_samples_require_clearance": 68,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Right crown | upper side swept ribbon",
+      "neighbors": [
+        "Fringe | left outer temple blade"
+      ],
+      "axis": 0,
+      "sign": -1,
+      "cap_m": 0.007,
+      "primary_view": "head270 side z/y",
+      "rationale": "Upper side owner moves slightly lateral only at actual exposed crossing, preserve front cheek hair curve.",
+      "observed_exposed_witnesses": 61,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Fringe | left outer temple blade",
+          "min": [
+            -0.11394244107214661,
+            1.5884069746422464,
+            0.037049017800210395
+          ],
+          "max": [
+            -0.08680721782509918,
+            1.6626316048373806,
+            0.05762418956629322
+          ],
+          "count": 61
+        }
+      ],
+      "rows_with_local_req": 16,
+      "row_count": 72,
+      "req_max_m": 0.027520406771856673,
+      "applied_max_m": 0.007,
+      "applied_rows": 33,
+      "mean_applied_over_all_rows_m": 0.002370862944824777,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 16,
+      "q_samples_require_clearance": 27,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    },
+    {
+      "target": "Left crown | upper side swept ribbon",
+      "neighbors": [
+        "Fringe | right outer crescent"
+      ],
+      "axis": 0,
+      "sign": 1,
+      "cap_m": 0.007,
+      "primary_view": "head90 side z/y",
+      "rationale": "Upper side owner locally lateral to front fringe, source primary side rails fixed.",
+      "observed_exposed_witnesses": 44,
+      "observed_witness_bounds_m": [
+        {
+          "neighbor": "Fringe | right outer crescent",
+          "min": [
+            0.07005762834058436,
+            1.5668341097090268,
+            0.044365034922727316
+          ],
+          "max": [
+            0.10711868288696354,
+            1.6644230870776549,
+            0.07026087538316877
+          ],
+          "count": 44
+        }
+      ],
+      "rows_with_local_req": 21,
+      "row_count": 72,
+      "req_max_m": 0.02567169906038297,
+      "applied_max_m": 0.007,
+      "applied_rows": 48,
+      "mean_applied_over_all_rows_m": 0.0033112768234804376,
+      "rows_limited_by_host": 0,
+      "rows_limited_by_depth_cap": 14,
+      "q_samples_require_clearance": 45,
+      "q_host_bound_updates": 0,
+      "status": "local bounded shift"
+    }
+  ],
+  "elapsed_seconds": 3.1867739560548216
+}

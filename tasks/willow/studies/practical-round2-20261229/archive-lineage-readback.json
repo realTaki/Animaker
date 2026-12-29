@@ -1,0 +1,2887 @@
+{
+  "original_manifests": {
+    "preflight/freeze.sha256": {
+      "sha256": "ee0934d516af7400a951e3a07e7fa9effeadc26d600c0a274c5fe54d3aa14afe",
+      "original_entries": 13
+    },
+    "preflight/carrier-rebind.sha256": {
+      "sha256": "9e4f1724e81f6a2b74127dd7a9e24a6753bcafa985b4a076e1e44f4278d83840",
+      "original_entries": 6
+    },
+    "run/v3-checkpoint.sha256": {
+      "sha256": "5fd72b8f0208816f74bb5b135d9b9250128b18246a460bb513c74f7e56305a5e",
+      "original_entries": 65
+    },
+    "run/v4c-checkpoint.sha256": {
+      "sha256": "75eeb98dcb66be683630a4c581939e0f345f23485c11644c10e42394f14acd93",
+      "original_entries": 58
+    },
+    "run/v5b-checkpoint.sha256": {
+      "sha256": "6721271fc90c2cbb4c70cbfcaf4c7eb36823e7be38c765cd0c2b60d9d9a2e4cd",
+      "original_entries": 56
+    },
+    "sleeve/v6b-checkpoint.sha256": {
+      "sha256": "4bff203cfa5b686b7c1983bdb97b33c7d5aad442fbfc913f153b0c3547337306",
+      "original_entries": 31
+    },
+    "tip/v7-checkpoint.sha256": {
+      "sha256": "005f2867ffd5fce59929f9e5a50a61a2f43780ed029f1260ded37aaf3fdda1fe",
+      "original_entries": 47
+    },
+    "outer-order/v8-checkpoint.sha256": {
+      "sha256": "15766390e36f2892616bd2b9b1a378e968fc6aff94b3e36681da48daff06d657",
+      "original_entries": 35
+    },
+    "crescent/v9-checkpoint.sha256": {
+      "sha256": "44d00179edd04cd30151228839640313d8ece11f5ac453dfe7e757ddafcf2ff9",
+      "original_entries": 40
+    },
+    "ear-group/v10-checkpoint.sha256": {
+      "sha256": "a34e323d0771de0ecb3fd8b2a03298bc65e5276e2430808ae1051ba3c6e3fea9",
+      "original_entries": 43
+    }
+  },
+  "unique_author_entries_including_manifest_files": 393,
+  "records": [
+    {
+      "original": "crescent/compare.py",
+      "original_sha256": "ce37e55d876af06ab1308b9db8f6a8deeea2b687cb522487ef0d6686f3cad0c1",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "crescent/compare.py",
+      "published_sha256": "c832ff895c7b96783d1606444a712a6c2be93f1ddfbe922cd0da4f2dd1613545",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "crescent/fit.py",
+      "original_sha256": "8acf3920ff225ce109176b5550b96df8d766454f49deee9f92b332a98cd7befb",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "crescent/fit.py",
+      "published_sha256": "ea3c7f85c7fb9dc7b2a01764b1a2e5dfdc308e456f72ff260b5d66b6b7f0b891",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "crescent/measure.py",
+      "original_sha256": "a1284e0088cee14bff3a059787c14cc1c02e75db7483a33cc00f87063a4a4be1",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "crescent/measure.py",
+      "published_sha256": "3eccd362dffa2df6bb2404bbd02eb3dc11302d3aea814011bf049ce727013046",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "crescent/measured-training.json",
+      "original_sha256": "57108b96f94fb4705ffc8213525d0196a6005b936b96ce6eea4d3e7d2f3c0387",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/measured-training.json",
+      "published_sha256": "57108b96f94fb4705ffc8213525d0196a6005b936b96ce6eea4d3e7d2f3c0387"
+    },
+    {
+      "original": "crescent/plan.json",
+      "original_sha256": "87a7043a9ec5cf8f44a01f2c8a26a329df5ec64a1bf9b5fb68946035aaf4280e",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/plan.json",
+      "published_sha256": "87a7043a9ec5cf8f44a01f2c8a26a329df5ec64a1bf9b5fb68946035aaf4280e"
+    },
+    {
+      "original": "crescent/preheld-selection.json",
+      "original_sha256": "5195b56b1eb633f4bf9a1a32ef98cdb8b0876626718a86886699d2189d08a2e4",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/preheld-selection.json",
+      "published_sha256": "5195b56b1eb633f4bf9a1a32ef98cdb8b0876626718a86886699d2189d08a2e4"
+    },
+    {
+      "original": "crescent/preheld.sha256",
+      "original_sha256": "78e7b660c59dfef522d5bbbbb67fecaed689e1d6767163f058e0e7df0ae90900",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/preheld.sha256",
+      "published_sha256": "78e7b660c59dfef522d5bbbbb67fecaed689e1d6767163f058e0e7df0ae90900"
+    },
+    {
+      "original": "crescent/prereg.sha256",
+      "original_sha256": "9d098a1409618aea65266f893865d5868e7cbe48a39fa500d8a36e60358a7888",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/prereg.sha256",
+      "published_sha256": "9d098a1409618aea65266f893865d5868e7cbe48a39fa500d8a36e60358a7888"
+    },
+    {
+      "original": "crescent/source-boundaries.json",
+      "original_sha256": "22825ce897b9f2c75b65a5b87d77c226f6e38a5e44b6f13fc8b7ac01c161ab38",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/source-boundaries.json",
+      "published_sha256": "22825ce897b9f2c75b65a5b87d77c226f6e38a5e44b6f13fc8b7ac01c161ab38"
+    },
+    {
+      "original": "crescent/source-boundary-board.jpg",
+      "original_sha256": "f7379f3c8c4c9edd8be946fc07dd6fbed9a6eddebdb142f93dab7deef4a4e860",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/source-boundary-board.jpg",
+      "published_sha256": "f7379f3c8c4c9edd8be946fc07dd6fbed9a6eddebdb142f93dab7deef4a4e860"
+    },
+    {
+      "original": "crescent/v8-all7-mask.json",
+      "original_sha256": "d129f20bf9609cd3706577b011ee36e760c50851cae6abca1b74fc77d20a54b6",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v8-all7-mask.json",
+      "published_sha256": "d129f20bf9609cd3706577b011ee36e760c50851cae6abca1b74fc77d20a54b6"
+    },
+    {
+      "original": "crescent/v8-measured-all7.json",
+      "original_sha256": "0aa91ecf758933c54d1b278871dca8d41577271a33bf0179ba59bb83fa94eba3",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v8-measured-all7.json",
+      "published_sha256": "0aa91ecf758933c54d1b278871dca8d41577271a33bf0179ba59bb83fa94eba3"
+    },
+    {
+      "original": "crescent/v8-training-mask.json",
+      "original_sha256": "c52fc6969c66ccf3c10aa9de4622aa4d15175fc3f2534a9b659e096a48f7fc30",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v8-training-mask.json",
+      "published_sha256": "c52fc6969c66ccf3c10aa9de4622aa4d15175fc3f2534a9b659e096a48f7fc30"
+    },
+    {
+      "original": "crescent/v9-actual-film-clay.jpg",
+      "original_sha256": "dc77fd490085c1a079e16a6d1984b3235852ae69610f2cd1f8074bc4a1d26d37",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-actual-film-clay.jpg",
+      "published_sha256": "dc77fd490085c1a079e16a6d1984b3235852ae69610f2cd1f8074bc4a1d26d37"
+    },
+    {
+      "original": "crescent/v9-all7-mask.json",
+      "original_sha256": "dc144db043f89f48ded14ecb101f81b409b3b5d907d20f60aafb2abebe6b98cf",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-all7-mask.json",
+      "published_sha256": "dc144db043f89f48ded14ecb101f81b409b3b5d907d20f60aafb2abebe6b98cf"
+    },
+    {
+      "original": "crescent/v9-all7.json",
+      "original_sha256": "9670a0e9972f75ae26cc2f5049a95a9368efd76261de6c3ba4f172670d35d9c4",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-all7.json",
+      "published_sha256": "9670a0e9972f75ae26cc2f5049a95a9368efd76261de6c3ba4f172670d35d9c4"
+    },
+    {
+      "original": "crescent/v9-build.json",
+      "original_sha256": "40598d003eb710a9e10a07374301b103d62261b211077ef322157b7442d47ea0",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-build.json",
+      "published_sha256": "40598d003eb710a9e10a07374301b103d62261b211077ef322157b7442d47ea0"
+    },
+    {
+      "original": "crescent/v9-checkpoint.sha256",
+      "original_sha256": "44d00179edd04cd30151228839640313d8ece11f5ac453dfe7e757ddafcf2ff9",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-checkpoint.sha256",
+      "published_sha256": "44d00179edd04cd30151228839640313d8ece11f5ac453dfe7e757ddafcf2ff9"
+    },
+    {
+      "original": "crescent/v9-film-stock.png",
+      "original_sha256": "5c99e5a00c752470cb17467726419c73101aa8cad2be43b9dc5bb3ac9a58200c",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-film-stock.png",
+      "published_sha256": "5c99e5a00c752470cb17467726419c73101aa8cad2be43b9dc5bb3ac9a58200c"
+    },
+    {
+      "original": "crescent/v9-fixed-full-comparison.jpg",
+      "original_sha256": "74fdc2b622a53271678249e0300ef4496a3d4ece7885ff47d228fc6d3e99e919",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-fixed-full-comparison.jpg",
+      "published_sha256": "74fdc2b622a53271678249e0300ef4496a3d4ece7885ff47d228fc6d3e99e919"
+    },
+    {
+      "original": "crescent/v9-fixed-head-comparison.jpg",
+      "original_sha256": "3f1a9c668e99ed822dc7c8b70d7ddac6198ee1624020ef4bb0742bc63a16e094",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-fixed-head-comparison.jpg",
+      "published_sha256": "3f1a9c668e99ed822dc7c8b70d7ddac6198ee1624020ef4bb0742bc63a16e094"
+    },
+    {
+      "original": "crescent/v9-measured-all7.json",
+      "original_sha256": "a88c5d5956401f7ce3b59c547ae6d24ab016fe6736e69e87af4395b978f30bda",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-measured-all7.json",
+      "published_sha256": "a88c5d5956401f7ce3b59c547ae6d24ab016fe6736e69e87af4395b978f30bda"
+    },
+    {
+      "original": "crescent/v9-measured-training.json",
+      "original_sha256": "8ebcc5737c04fca39a9a28afc833c996563ed332d7c563a703f5ec2333407d6f",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-measured-training.json",
+      "published_sha256": "8ebcc5737c04fca39a9a28afc833c996563ed332d7c563a703f5ec2333407d6f"
+    },
+    {
+      "original": "crescent/v9-native-proof.json",
+      "original_sha256": "b30dd6f3fee237908828786ef54105f3e80100f3b4fc841678fc33d4d204a8ad",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-native-proof.json",
+      "published_sha256": "b30dd6f3fee237908828786ef54105f3e80100f3b4fc841678fc33d4d204a8ad"
+    },
+    {
+      "original": "crescent/v9-pose1-contacts.json",
+      "original_sha256": "28ab7602c297b53030358f69340f33b0ca6fafb4f8325a541c16564860afdbd7",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-pose1-contacts.json",
+      "published_sha256": "28ab7602c297b53030358f69340f33b0ca6fafb4f8325a541c16564860afdbd7"
+    },
+    {
+      "original": "crescent/v9-pose3-contacts.json",
+      "original_sha256": "517e1e634ab2fd092747c9e27a55793138fcb002d90d40b97fab231ac7affc13",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-pose3-contacts.json",
+      "published_sha256": "517e1e634ab2fd092747c9e27a55793138fcb002d90d40b97fab231ac7affc13"
+    },
+    {
+      "original": "crescent/v9-rest-contacts.json",
+      "original_sha256": "da04b8ba5632ebeb8080ca91b25ad7e0c1ffe39177d9b551642cf62c8746fe42",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-rest-contacts.json",
+      "published_sha256": "da04b8ba5632ebeb8080ca91b25ad7e0c1ffe39177d9b551642cf62c8746fe42"
+    },
+    {
+      "original": "crescent/v9-same-pair-motion.json",
+      "original_sha256": "be9d409e490eb2a006d5024f4f4f9a880696c20304f1104f2ffaf65cc1158d58",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-same-pair-motion.json",
+      "published_sha256": "be9d409e490eb2a006d5024f4f4f9a880696c20304f1104f2ffaf65cc1158d58"
+    },
+    {
+      "original": "crescent/v9-stock.png",
+      "original_sha256": "b4fc2648b1405055d55c24b4a32e0222e9561f3401bd643a21be1be4783cb72f",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-stock.png",
+      "published_sha256": "b4fc2648b1405055d55c24b4a32e0222e9561f3401bd643a21be1be4783cb72f"
+    },
+    {
+      "original": "crescent/v9-training-mask.json",
+      "original_sha256": "080401b4f5a5314021cecb4c7207a4c894d77d004e4971b727ea11a70406abdd",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-training-mask.json",
+      "published_sha256": "080401b4f5a5314021cecb4c7207a4c894d77d004e4971b727ea11a70406abdd"
+    },
+    {
+      "original": "crescent/v9-training.json",
+      "original_sha256": "b80d57f2fb839fb165ec9774bf4710951e94787008f9a26f2f4bc82c7d288cbe",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-training.json",
+      "published_sha256": "b80d57f2fb839fb165ec9774bf4710951e94787008f9a26f2f4bc82c7d288cbe"
+    },
+    {
+      "original": "crescent/v9-user-film-comparison.jpg",
+      "original_sha256": "52f3f8320bf0f813e70541d31f63a7297f8c0a8740283399441de0089745132c",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-user-film-comparison.jpg",
+      "published_sha256": "52f3f8320bf0f813e70541d31f63a7297f8c0a8740283399441de0089745132c"
+    },
+    {
+      "original": "crescent/v9-visibility.json",
+      "original_sha256": "6601bfda0d4ae3847e877044615229ecfdb973291e1b87acb9298c8e6858191b",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-visibility.json",
+      "published_sha256": "6601bfda0d4ae3847e877044615229ecfdb973291e1b87acb9298c8e6858191b"
+    },
+    {
+      "original": "crescent/v9-wire-pose.png",
+      "original_sha256": "ebe56621c4b128683069adc31dadaea3e0b44808e6b932b3d8ac3bd09c33067e",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-wire-pose.png",
+      "published_sha256": "ebe56621c4b128683069adc31dadaea3e0b44808e6b932b3d8ac3bd09c33067e"
+    },
+    {
+      "original": "crescent/v9-witness/actual-witness-board.jpg",
+      "original_sha256": "f5380290a0d92af627bace8c1a708ffabbcd0683fe4a5604900fcddaff2c079b",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-witness/actual-witness-board.jpg",
+      "published_sha256": "f5380290a0d92af627bace8c1a708ffabbcd0683fe4a5604900fcddaff2c079b"
+    },
+    {
+      "original": "crescent/v9-witness/result.json",
+      "original_sha256": "adb0a4e9d6a9d9086535142e6b744197ea7c08d848892ef959ac11bb4cf738fa",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/v9-witness/result.json",
+      "published_sha256": "adb0a4e9d6a9d9086535142e6b744197ea7c08d848892ef959ac11bb4cf738fa"
+    },
+    {
+      "original": "crescent/verify.py",
+      "original_sha256": "28450cd7fd537a71680eb227ae66626b3a08bf0905f4981079e903bf47cd07a2",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/verify.py",
+      "published_sha256": "28450cd7fd537a71680eb227ae66626b3a08bf0905f4981079e903bf47cd07a2"
+    },
+    {
+      "original": "crescent/visible-surface-score.py",
+      "original_sha256": "e8d3645c6aec94c2d0126b418dcada893d66fb6112ea1a831f4324f04c96278c",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "crescent/visible-surface-score.py",
+      "published_sha256": "8917b136eb5b49e814d6513af8692853580d26f1141d600e30ff919d6c59c463",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "crescent/willow-v9.glb",
+      "original_sha256": "7c1f54656029969155cda4194854529a6aab5b5401c86756f528aa19f3d46c65",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5292180
+    },
+    {
+      "original": "crescent/workflow.md",
+      "original_sha256": "4e4e58e3ff58e08ef2c9e619a733fd376c52d6b2a34862ce96ce417002310a28",
+      "kind": "original exact source-safe bytes",
+      "published": "crescent/workflow.md",
+      "published_sha256": "4e4e58e3ff58e08ef2c9e619a733fd376c52d6b2a34862ce96ce417002310a28"
+    },
+    {
+      "original": "ear-group/assembly-v10.json",
+      "original_sha256": "7033350467f9f16fa1db4e1924fb97832f2ec84b15a187ee5f21137d5ad9da14",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/assembly-v10.json",
+      "published_sha256": "7033350467f9f16fa1db4e1924fb97832f2ec84b15a187ee5f21137d5ad9da14"
+    },
+    {
+      "original": "ear-group/compare.py",
+      "original_sha256": "e8cf222731ca999c9a29472b92b703f071552a2642eed7fb5d9b43cc3702fe6e",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "ear-group/compare.py",
+      "published_sha256": "0b2c46e4fc697a26b681c44ab6a72c659d4642c702c74da1cd4288dca244c715",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 3
+    },
+    {
+      "original": "ear-group/f239-diagnostic.py",
+      "original_sha256": "bb412b3777257e1bad4e258dc34e01c6d4c3a095d9f211f40a326f9680fdba1b",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "ear-group/f239-diagnostic.py",
+      "published_sha256": "a1a0c53a83425552b5be4703f98f5e68829f2b11af6778407a2a7e5beba9a8d9",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "ear-group/f239-unavailable-source-visibility.json",
+      "original_sha256": "15f01b08d1f88bf06fc3dd002ed3112e23dbfbf139847d500de508ee8e3816de",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/f239-unavailable-source-visibility.json",
+      "published_sha256": "15f01b08d1f88bf06fc3dd002ed3112e23dbfbf139847d500de508ee8e3816de"
+    },
+    {
+      "original": "ear-group/fit.py",
+      "original_sha256": "b4924e360e29239e18986900ba10822d0aa07fc5ccfc80def1319a085d4cec04",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "ear-group/fit.py",
+      "published_sha256": "a6ed5b71ea23c00858a582c0b37a4500f475bccb8883649cb012336e38ccdfbc",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "ear-group/native-source-identification-board.jpg",
+      "original_sha256": "b3091208102bc0ec7ebb074488571a58f46ef55b9aa943d7e719311fcb0e99ee",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/native-source-identification-board.jpg",
+      "published_sha256": "b3091208102bc0ec7ebb074488571a58f46ef55b9aa943d7e719311fcb0e99ee"
+    },
+    {
+      "original": "ear-group/observation-native.json",
+      "original_sha256": "eccedda6520f2b203a36b9b4edd61f8974bce091003c4190e2184976da753ed0",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/observation-native.json",
+      "published_sha256": "eccedda6520f2b203a36b9b4edd61f8974bce091003c4190e2184976da753ed0"
+    },
+    {
+      "original": "ear-group/observations.json",
+      "original_sha256": "49980ce4bf859b703ed39f3a21d12f60fdc9d9e083435b38b10cf87a9187c627",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/observations.json",
+      "published_sha256": "49980ce4bf859b703ed39f3a21d12f60fdc9d9e083435b38b10cf87a9187c627"
+    },
+    {
+      "original": "ear-group/observe.py",
+      "original_sha256": "8bacb2ae4c05b7c3d2247828f61f07a200e9992fbba2d18acb0cdac5808e2c7f",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "ear-group/observe.py",
+      "published_sha256": "f6ea36b56849a5c714be13ab5ffc177bd42944083c5e0ac0a3f662bdedb82be0",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 3
+    },
+    {
+      "original": "ear-group/plan.json",
+      "original_sha256": "9cb7394c6e69ef71d0fafbd8e045b313743cde8f85600e821647597fddfbd1f6",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/plan.json",
+      "published_sha256": "9cb7394c6e69ef71d0fafbd8e045b313743cde8f85600e821647597fddfbd1f6"
+    },
+    {
+      "original": "ear-group/preheld.sha256",
+      "original_sha256": "fabd3dd86530476cf27569351d6f3763a49340ecc31f8e785f71a31623371824",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/preheld.sha256",
+      "published_sha256": "fabd3dd86530476cf27569351d6f3763a49340ecc31f8e785f71a31623371824"
+    },
+    {
+      "original": "ear-group/preheld.utc",
+      "original_sha256": "126872e75cba55797bae7c8b99b2b65ce6470e2cf50758395792dca6c8dfbe2f",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/preheld.utc",
+      "published_sha256": "126872e75cba55797bae7c8b99b2b65ce6470e2cf50758395792dca6c8dfbe2f"
+    },
+    {
+      "original": "ear-group/prereg.sha256",
+      "original_sha256": "c1583c04bd0b0645251d9729f604953290e8d80ac2a820ad4fd19c9ff7e47a5d",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/prereg.sha256",
+      "published_sha256": "c1583c04bd0b0645251d9729f604953290e8d80ac2a820ad4fd19c9ff7e47a5d"
+    },
+    {
+      "original": "ear-group/prereg.utc",
+      "original_sha256": "baaf3f62f5042f95114dc028b4fa4bca9c2d94a85f591e7c02fd72b2d7b1ad35",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/prereg.utc",
+      "published_sha256": "baaf3f62f5042f95114dc028b4fa4bca9c2d94a85f591e7c02fd72b2d7b1ad35"
+    },
+    {
+      "original": "ear-group/qualified-training-observations.json",
+      "original_sha256": "9058b7f7eed0d3ec31fee6ace984e8ceeb04795628395680aa02be24c8a45254",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/qualified-training-observations.json",
+      "published_sha256": "9058b7f7eed0d3ec31fee6ace984e8ceeb04795628395680aa02be24c8a45254"
+    },
+    {
+      "original": "ear-group/qualify-observation.py",
+      "original_sha256": "0ea169abe83fc70c87554d2d0c0ba9b4851e8252f806ad00bbca19e313a63230",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "ear-group/qualify-observation.py",
+      "published_sha256": "31ed476bf58d0b5791d6a873c317e06c5dddce6576fe1b280891aa29a70db56e",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "ear-group/score.py",
+      "original_sha256": "6670cc71ff12995c1286a45f7c332fddda0327ade5ebb8ed28676f05c4da75cf",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "ear-group/score.py",
+      "published_sha256": "5e6dcd4e6adcfce54f86990aa4a215e605be8c07b91901229be3bf8b30d0a40f",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "ear-group/start.utc",
+      "original_sha256": "0cbf7fcb3f9296ca71e7036eed9363facced45f11210e086ed39f2827e7617e4",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/start.utc",
+      "published_sha256": "0cbf7fcb3f9296ca71e7036eed9363facced45f11210e086ed39f2827e7617e4"
+    },
+    {
+      "original": "ear-group/v10-actual-film-clay.jpg",
+      "original_sha256": "20bab2f1b06ec501f5f02657e2b74d5054bb0d1535260bc6062c82bb461bb161",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-actual-film-clay.jpg",
+      "published_sha256": "20bab2f1b06ec501f5f02657e2b74d5054bb0d1535260bc6062c82bb461bb161"
+    },
+    {
+      "original": "ear-group/v10-all7.json",
+      "original_sha256": "5ab53022b7e1bc86ff9ad488299815fe8ee70a0f795e6576dd95274f36b6ef72",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-all7.json",
+      "published_sha256": "5ab53022b7e1bc86ff9ad488299815fe8ee70a0f795e6576dd95274f36b6ef72"
+    },
+    {
+      "original": "ear-group/v10-build.json",
+      "original_sha256": "ff499b27e82a7e2dd776d1c7da4c1ef028cb54913b61ff204e7e2f0e78cca6f5",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-build.json",
+      "published_sha256": "ff499b27e82a7e2dd776d1c7da4c1ef028cb54913b61ff204e7e2f0e78cca6f5"
+    },
+    {
+      "original": "ear-group/v10-checkpoint.sha256",
+      "original_sha256": "a34e323d0771de0ecb3fd8b2a03298bc65e5276e2430808ae1051ba3c6e3fea9",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-checkpoint.sha256",
+      "published_sha256": "a34e323d0771de0ecb3fd8b2a03298bc65e5276e2430808ae1051ba3c6e3fea9"
+    },
+    {
+      "original": "ear-group/v10-film-stock.png",
+      "original_sha256": "2d73346ba6ff90fdc96de31543da8a2fa50aa8642eb6ea03c687f5e91f22ac73",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-film-stock.png",
+      "published_sha256": "2d73346ba6ff90fdc96de31543da8a2fa50aa8642eb6ea03c687f5e91f22ac73"
+    },
+    {
+      "original": "ear-group/v10-fixed-full-comparison.jpg",
+      "original_sha256": "e24437eab49fe78d293bc714d0007dff87cd2a6b2299b4573216caa1bf0f7b91",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-fixed-full-comparison.jpg",
+      "published_sha256": "e24437eab49fe78d293bc714d0007dff87cd2a6b2299b4573216caa1bf0f7b91"
+    },
+    {
+      "original": "ear-group/v10-fixed-head-comparison.jpg",
+      "original_sha256": "41eb5354f4631930cdc856dab00ec6f4a3e518ba935b998476fe57ebb6ae1022",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-fixed-head-comparison.jpg",
+      "published_sha256": "41eb5354f4631930cdc856dab00ec6f4a3e518ba935b998476fe57ebb6ae1022"
+    },
+    {
+      "original": "ear-group/v10-hook-occlusion.json",
+      "original_sha256": "b52b1bee7952f13d49a8d68dcf1bc916b24e3af4ef5a0e70b774b655c3b87092",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-hook-occlusion.json",
+      "published_sha256": "b52b1bee7952f13d49a8d68dcf1bc916b24e3af4ef5a0e70b774b655c3b87092"
+    },
+    {
+      "original": "ear-group/v10-native-proof.json",
+      "original_sha256": "a1f53ec2106b2b45c9dc4aa3498544b2a9bfbd7656c6f24c41b5b8dbb9bafa8f",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-native-proof.json",
+      "published_sha256": "a1f53ec2106b2b45c9dc4aa3498544b2a9bfbd7656c6f24c41b5b8dbb9bafa8f"
+    },
+    {
+      "original": "ear-group/v10-pose1-contacts.json",
+      "original_sha256": "ddbb000b2d046fd4aa677c01f5f2cee7c60d0fb4821b77ee32071dab244cdb86",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-pose1-contacts.json",
+      "published_sha256": "ddbb000b2d046fd4aa677c01f5f2cee7c60d0fb4821b77ee32071dab244cdb86"
+    },
+    {
+      "original": "ear-group/v10-pose3-contacts.json",
+      "original_sha256": "1ae9f7b7e95124d3283dcf0cb85b23b2211044eb84bafc670d7fe43191b860e4",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-pose3-contacts.json",
+      "published_sha256": "1ae9f7b7e95124d3283dcf0cb85b23b2211044eb84bafc670d7fe43191b860e4"
+    },
+    {
+      "original": "ear-group/v10-rest-contacts.json",
+      "original_sha256": "c69465b136fdca51efd3498fb31bfc143a0368332243f3476ac292ed5856add0",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-rest-contacts.json",
+      "published_sha256": "c69465b136fdca51efd3498fb31bfc143a0368332243f3476ac292ed5856add0"
+    },
+    {
+      "original": "ear-group/v10-result.json",
+      "original_sha256": "7b87da916b708529e96f50b544f9ba52d248b3b24866b88274d0fae1b0296f43",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-result.json",
+      "published_sha256": "7b87da916b708529e96f50b544f9ba52d248b3b24866b88274d0fae1b0296f43"
+    },
+    {
+      "original": "ear-group/v10-stock.png",
+      "original_sha256": "39696844e41c822e87e5b90b664fd9ad487cb5c5e633eb179e68822487cb7c82",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-stock.png",
+      "published_sha256": "39696844e41c822e87e5b90b664fd9ad487cb5c5e633eb179e68822487cb7c82"
+    },
+    {
+      "original": "ear-group/v10-training.json",
+      "original_sha256": "04db0c4c5ff9edeefbd8e07d8060355e65682dea32afbbae0a3a077cef6928cd",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-training.json",
+      "published_sha256": "04db0c4c5ff9edeefbd8e07d8060355e65682dea32afbbae0a3a077cef6928cd"
+    },
+    {
+      "original": "ear-group/v10-user-film-comparison.jpg",
+      "original_sha256": "c59cc8970d3c3d8cc4b3f0e845c64c84ef4086d3a60198d2ff502afe402b2b4e",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-user-film-comparison.jpg",
+      "published_sha256": "c59cc8970d3c3d8cc4b3f0e845c64c84ef4086d3a60198d2ff502afe402b2b4e"
+    },
+    {
+      "original": "ear-group/v10-visibility.jpg",
+      "original_sha256": "689b0865baab19b2c6640ae18ffd037ae57f6f0d2ec949a85583935afd4fbf06",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-visibility.jpg",
+      "published_sha256": "689b0865baab19b2c6640ae18ffd037ae57f6f0d2ec949a85583935afd4fbf06"
+    },
+    {
+      "original": "ear-group/v10-visibility.json",
+      "original_sha256": "8db2a0fe04b0fcd8a75e4b081bf52efe50ec799b7b14ff12f069188c644ac35d",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-visibility.json",
+      "published_sha256": "8db2a0fe04b0fcd8a75e4b081bf52efe50ec799b7b14ff12f069188c644ac35d"
+    },
+    {
+      "original": "ear-group/v10-wire-pose.png",
+      "original_sha256": "2fa271961608064e50aaf91710439c95b35942a8d631262f86b01eca58d2c608",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-wire-pose.png",
+      "published_sha256": "2fa271961608064e50aaf91710439c95b35942a8d631262f86b01eca58d2c608"
+    },
+    {
+      "original": "ear-group/v10-witness/actual-witness-board.jpg",
+      "original_sha256": "82e74244547256065974dfc1b2810653214303b44a816a952586eee0d4e941b0",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-witness/actual-witness-board.jpg",
+      "published_sha256": "82e74244547256065974dfc1b2810653214303b44a816a952586eee0d4e941b0"
+    },
+    {
+      "original": "ear-group/v10-witness/result.json",
+      "original_sha256": "087ceafeb39f182375f61295a490dfdaa21965d163b969a30793e074722cc2b2",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v10-witness/result.json",
+      "published_sha256": "087ceafeb39f182375f61295a490dfdaa21965d163b969a30793e074722cc2b2"
+    },
+    {
+      "original": "ear-group/v9-all7.json",
+      "original_sha256": "f7013f67e2f7c7694c4c42eeb068aecbe4c03ff2ee67d76dfdf1ee6703d03ab9",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v9-all7.json",
+      "published_sha256": "f7013f67e2f7c7694c4c42eeb068aecbe4c03ff2ee67d76dfdf1ee6703d03ab9"
+    },
+    {
+      "original": "ear-group/v9-training.json",
+      "original_sha256": "eedd27533c0605f9ee7f21a340da38eccdf3c3a95b03f53b30e58e399b09aa9a",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/v9-training.json",
+      "published_sha256": "eedd27533c0605f9ee7f21a340da38eccdf3c3a95b03f53b30e58e399b09aa9a"
+    },
+    {
+      "original": "ear-group/verify.py",
+      "original_sha256": "a275245e63f7016f6eee2967995906d2a2b982ae3b914ef10eac24b80077a2d7",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/verify.py",
+      "published_sha256": "a275245e63f7016f6eee2967995906d2a2b982ae3b914ef10eac24b80077a2d7"
+    },
+    {
+      "original": "ear-group/willow-v10.glb",
+      "original_sha256": "6dbfb16f49472451c39d489396e7d876bba6bd6720e206de64390028b3b07150",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5300000
+    },
+    {
+      "original": "ear-group/workflow.md",
+      "original_sha256": "afad0d814371e3af02a919dded5dcacec36a0b3462686dc561f01f4a1b0fa170",
+      "kind": "original exact source-safe bytes",
+      "published": "ear-group/workflow.md",
+      "published_sha256": "afad0d814371e3af02a919dded5dcacec36a0b3462686dc561f01f4a1b0fa170"
+    },
+    {
+      "original": "frozen-kit/base/model/brush-math.mjs",
+      "original_sha256": "61e08481f5a3e6187978ba60c27dc81713806fd20878a544aaa5581614a7e1cf",
+      "kind": "deduplicated exact existing Git helper",
+      "git_commit": "09860945e0aeff62bc9b5384dfb91a278fa96e90",
+      "repo_path": "base/model/brush-math.mjs"
+    },
+    {
+      "original": "frozen-kit/base/model/paired-sheet.mjs",
+      "original_sha256": "ed713cd6b717f9f9cbf653d39e896f981bfb8f1866808a63e54593081c955ad1",
+      "kind": "deduplicated exact existing Git helper",
+      "git_commit": "09860945e0aeff62bc9b5384dfb91a278fa96e90",
+      "repo_path": "base/model/paired-sheet.mjs"
+    },
+    {
+      "original": "frozen-kit/base/model/surface-math.mjs",
+      "original_sha256": "810dcbd2ace11f5d82a0f5f771c34ee18f6b8aa549cc35365e057d049827e091",
+      "kind": "deduplicated exact existing Git helper",
+      "git_commit": "09860945e0aeff62bc9b5384dfb91a278fa96e90",
+      "repo_path": "base/model/surface-math.mjs"
+    },
+    {
+      "original": "outer-order/actual-evidence-board.jpg",
+      "original_sha256": "84e2921cadcadf48a3489b3ea01c40d374dd6f9c9a00c1bda0ca84fee4db59a2",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/actual-evidence-board.jpg",
+      "published_sha256": "84e2921cadcadf48a3489b3ea01c40d374dd6f9c9a00c1bda0ca84fee4db59a2"
+    },
+    {
+      "original": "outer-order/compare.py",
+      "original_sha256": "e5d3ab9ab17e6db734a0af9966f80a6bd126ea647d980a54e7267fe032cc3ad3",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "outer-order/compare.py",
+      "published_sha256": "08bc9389d5a2b5b0fab8040c8d31cf08111094f8ee4a50a11f85726ac390e372",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "outer-order/evidence.py",
+      "original_sha256": "56bf40167e2d22b0b77633f6c84411b85af18276b2b1ba6ef71438829eb4b383",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "outer-order/evidence.py",
+      "published_sha256": "8a8995a4d57a8448398c4dbed5443b3d440a31d4bffcf6c7e871d8eb17b9ac19",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "outer-order/plan.json",
+      "original_sha256": "58f8f47db6b2b5973686fbbbbf087a64975541159381168e6757e65f4a707b92",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/plan.json",
+      "published_sha256": "58f8f47db6b2b5973686fbbbbf087a64975541159381168e6757e65f4a707b92"
+    },
+    {
+      "original": "outer-order/preheld-selection.json",
+      "original_sha256": "e1f3181666416a14b94697794a8cbd4d0e3558af5d3c6e2bb5f9bdb2ef521d66",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/preheld-selection.json",
+      "published_sha256": "e1f3181666416a14b94697794a8cbd4d0e3558af5d3c6e2bb5f9bdb2ef521d66"
+    },
+    {
+      "original": "outer-order/preheld.sha256",
+      "original_sha256": "2444d50cb7524fc8d0ef7fe9fb98020163e99361a23ef222ff1205d994070156",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/preheld.sha256",
+      "published_sha256": "2444d50cb7524fc8d0ef7fe9fb98020163e99361a23ef222ff1205d994070156"
+    },
+    {
+      "original": "outer-order/prereg.sha256",
+      "original_sha256": "ced276b0ed4449938fc3a48d93fc901f901183209231c5b963037ff5c86bca57",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/prereg.sha256",
+      "published_sha256": "ced276b0ed4449938fc3a48d93fc901f901183209231c5b963037ff5c86bca57"
+    },
+    {
+      "original": "outer-order/solve-result-private.json",
+      "original_sha256": "17eff5ede3f417e7270106b92eb2089f8638022f6791f3a22fddc131ed8f5a09",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 56569
+    },
+    {
+      "original": "outer-order/solve-result.json",
+      "original_sha256": "38eafa56cc1d421101394377e88845d72da3b95fd3805c9a417af346bf1ea69d",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/solve-result.json",
+      "published_sha256": "38eafa56cc1d421101394377e88845d72da3b95fd3805c9a417af346bf1ea69d"
+    },
+    {
+      "original": "outer-order/solve.py",
+      "original_sha256": "bbd834158f9cea63afff34c25a20e8e83096860d95f7725e0ee3b4c64805dea4",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "outer-order/solve.py",
+      "published_sha256": "0b17c31e9ff3bbdcb4d289607233075da4dea2f3b5f8b368d083ad14d0ccc79c",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "outer-order/source-contour-all7.json",
+      "original_sha256": "218d8b6b27016be14c74361980440415cdef4110148fe7eeb4917a46bd8d951a",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/source-contour-all7.json",
+      "published_sha256": "218d8b6b27016be14c74361980440415cdef4110148fe7eeb4917a46bd8d951a"
+    },
+    {
+      "original": "outer-order/source-contour-train.json",
+      "original_sha256": "e7b03d7b67d5ac74c3b256aaeb8f60b5436dfc603ef4d3a95d62ac54dda24db8",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/source-contour-train.json",
+      "published_sha256": "e7b03d7b67d5ac74c3b256aaeb8f60b5436dfc603ef4d3a95d62ac54dda24db8"
+    },
+    {
+      "original": "outer-order/source-contour.py",
+      "original_sha256": "ff5c522b12b484ffbb41407d4c493b272b9c6fb664d72ec7a7c9996586b2b6be",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "outer-order/source-contour.py",
+      "published_sha256": "9917c7d4bee9dd2842592206502f95ae13124b7eaf3807e92bac897a5bf0b8c7",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "outer-order/source-overlap-grid.jpg",
+      "original_sha256": "186c10436a7e6bdff579994ac8215684d17a79fe5c0d5af108fa51ba6fc66f74",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/source-overlap-grid.jpg",
+      "published_sha256": "186c10436a7e6bdff579994ac8215684d17a79fe5c0d5af108fa51ba6fc66f74"
+    },
+    {
+      "original": "outer-order/training-blocker-native-private.json",
+      "original_sha256": "6f4cd8528daf260a7c5b3a95cf57151323df72536f55d28be61432f55626a887",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 135901
+    },
+    {
+      "original": "outer-order/v8-all7.json",
+      "original_sha256": "fa17903df4955a6e8bf312154fe3bd5d3948c13ba96a5e8551eb52c452741008",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-all7.json",
+      "published_sha256": "fa17903df4955a6e8bf312154fe3bd5d3948c13ba96a5e8551eb52c452741008"
+    },
+    {
+      "original": "outer-order/v8-checkpoint.sha256",
+      "original_sha256": "15766390e36f2892616bd2b9b1a378e968fc6aff94b3e36681da48daff06d657",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-checkpoint.sha256",
+      "published_sha256": "15766390e36f2892616bd2b9b1a378e968fc6aff94b3e36681da48daff06d657"
+    },
+    {
+      "original": "outer-order/v8-film-stock.png",
+      "original_sha256": "3fa10be0c4cd2edfc63e026ce594dee16b3ba7f3935ba23979bb3854679ffea3",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-film-stock.png",
+      "published_sha256": "3fa10be0c4cd2edfc63e026ce594dee16b3ba7f3935ba23979bb3854679ffea3"
+    },
+    {
+      "original": "outer-order/v8-fixed-full-comparison.jpg",
+      "original_sha256": "63bb2932f19f4f1b331cb8f1d44a2c17c33f93b6e2c2280729f00e7d4a0404d0",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-fixed-full-comparison.jpg",
+      "published_sha256": "63bb2932f19f4f1b331cb8f1d44a2c17c33f93b6e2c2280729f00e7d4a0404d0"
+    },
+    {
+      "original": "outer-order/v8-fixed-head-comparison.jpg",
+      "original_sha256": "d8ef867f3c8cb957bf10b157a027a045eb656e033fa29c428c1ac4bc29181a95",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-fixed-head-comparison.jpg",
+      "published_sha256": "d8ef867f3c8cb957bf10b157a027a045eb656e033fa29c428c1ac4bc29181a95"
+    },
+    {
+      "original": "outer-order/v8-native-proof.json",
+      "original_sha256": "44c0550b3dba69b034046c4d37bc66a1820ed93a012c7cfdc1f38960578b9315",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-native-proof.json",
+      "published_sha256": "44c0550b3dba69b034046c4d37bc66a1820ed93a012c7cfdc1f38960578b9315"
+    },
+    {
+      "original": "outer-order/v8-pose1-contacts.json",
+      "original_sha256": "2530abb8750ebe00504fe91dad85d042487c3ba6718e675f85664f4616ddb4b6",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-pose1-contacts.json",
+      "published_sha256": "2530abb8750ebe00504fe91dad85d042487c3ba6718e675f85664f4616ddb4b6"
+    },
+    {
+      "original": "outer-order/v8-pose3-contacts.json",
+      "original_sha256": "2fdb4f1c4416f9c625c0fe35248d8b1e80fc7773313cb9b46ad922c59fbaef37",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-pose3-contacts.json",
+      "published_sha256": "2fdb4f1c4416f9c625c0fe35248d8b1e80fc7773313cb9b46ad922c59fbaef37"
+    },
+    {
+      "original": "outer-order/v8-rest-contacts.json",
+      "original_sha256": "1523111ffbd7a7c7a5a38f0083245501d6a23f6e5197c6e1aa2248f6e36cdab2",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-rest-contacts.json",
+      "published_sha256": "1523111ffbd7a7c7a5a38f0083245501d6a23f6e5197c6e1aa2248f6e36cdab2"
+    },
+    {
+      "original": "outer-order/v8-stock.png",
+      "original_sha256": "30155108f9c8464b2a0caed67db8c967d346060bf58f33ce3bbfd483417fd4c3",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-stock.png",
+      "published_sha256": "30155108f9c8464b2a0caed67db8c967d346060bf58f33ce3bbfd483417fd4c3"
+    },
+    {
+      "original": "outer-order/v8-training.json",
+      "original_sha256": "97ce4d2d711f5985cd08f4b540339585d4530ecabadbf0b9f7d4254e72b05aa1",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-training.json",
+      "published_sha256": "97ce4d2d711f5985cd08f4b540339585d4530ecabadbf0b9f7d4254e72b05aa1"
+    },
+    {
+      "original": "outer-order/v8-user-film-comparison.jpg",
+      "original_sha256": "d676bda42a4d00bf98b5d23d4b4b31d3af3e09ad22be0a45445f6e4d6cc246fe",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-user-film-comparison.jpg",
+      "published_sha256": "d676bda42a4d00bf98b5d23d4b4b31d3af3e09ad22be0a45445f6e4d6cc246fe"
+    },
+    {
+      "original": "outer-order/v8-visibility.json",
+      "original_sha256": "d9b136c9d5530360cd8a4542e204433779f20b325cd8bca21d3f530494790fe7",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-visibility.json",
+      "published_sha256": "d9b136c9d5530360cd8a4542e204433779f20b325cd8bca21d3f530494790fe7"
+    },
+    {
+      "original": "outer-order/v8-wire-pose.png",
+      "original_sha256": "e9b4c5df01b40d3d676862ed09f8ffeffb2ca51797a6055cef61eaa17b674669",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-wire-pose.png",
+      "published_sha256": "e9b4c5df01b40d3d676862ed09f8ffeffb2ca51797a6055cef61eaa17b674669"
+    },
+    {
+      "original": "outer-order/v8-witness/actual-witness-board.jpg",
+      "original_sha256": "716cabf8dbcce75a78f766fbfcdcc955d3ffa15665ef74754370bac4d7f1426d",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-witness/actual-witness-board.jpg",
+      "published_sha256": "716cabf8dbcce75a78f766fbfcdcc955d3ffa15665ef74754370bac4d7f1426d"
+    },
+    {
+      "original": "outer-order/v8-witness/result.json",
+      "original_sha256": "df9f899a4c7879310bc07d2d8b5dcfb463797c708672e144a941feb73df9d693",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/v8-witness/result.json",
+      "published_sha256": "df9f899a4c7879310bc07d2d8b5dcfb463797c708672e144a941feb73df9d693"
+    },
+    {
+      "original": "outer-order/verify.py",
+      "original_sha256": "941fa261dd8483771cd18d8532865857e654ff864f75a8a3702225aa57878fac",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/verify.py",
+      "published_sha256": "941fa261dd8483771cd18d8532865857e654ff864f75a8a3702225aa57878fac"
+    },
+    {
+      "original": "outer-order/willow-v8.glb",
+      "original_sha256": "280940f7be12b5cebb808505b8ed5df89d2e627b749daa6b2008dd94eed1bdb6",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5289428
+    },
+    {
+      "original": "outer-order/workflow.md",
+      "original_sha256": "7bb2931be954c27972ffed6226b0c8a3143cfc385bb4eb9676a7d3cddc307cea",
+      "kind": "original exact source-safe bytes",
+      "published": "outer-order/workflow.md",
+      "published_sha256": "7bb2931be954c27972ffed6226b0c8a3143cfc385bb4eb9676a7d3cddc307cea"
+    },
+    {
+      "original": "preflight/camera.json",
+      "original_sha256": "0de474dd991d5aa8993a754ef74d79456446640eaad8db0484cc11679cba35cf",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/camera.json",
+      "published_sha256": "0de474dd991d5aa8993a754ef74d79456446640eaad8db0484cc11679cba35cf"
+    },
+    {
+      "original": "preflight/capture.py",
+      "original_sha256": "386f43396b29c281e9194f3a40ec124c9e7455ab8b01628fb955757c440dd514",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/capture.py",
+      "published_sha256": "386f43396b29c281e9194f3a40ec124c9e7455ab8b01628fb955757c440dd514"
+    },
+    {
+      "original": "preflight/carrier-rebind.json",
+      "original_sha256": "51bf143d0c416e35235ace3da584b6495083857df19dd4bfef9938057104124a",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/carrier-rebind.json",
+      "published_sha256": "51bf143d0c416e35235ace3da584b6495083857df19dd4bfef9938057104124a"
+    },
+    {
+      "original": "preflight/carrier-rebind.md",
+      "original_sha256": "11fd7f2fdbb6e803823a50c373ee8b1b3ed412e4b14f6b0f211fe7fb95b044d4",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/carrier-rebind.md",
+      "published_sha256": "11fd7f2fdbb6e803823a50c373ee8b1b3ed412e4b14f6b0f211fe7fb95b044d4"
+    },
+    {
+      "original": "preflight/carrier-rebind.sha256",
+      "original_sha256": "9e4f1724e81f6a2b74127dd7a9e24a6753bcafa985b4a076e1e44f4278d83840",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/carrier-rebind.sha256",
+      "published_sha256": "9e4f1724e81f6a2b74127dd7a9e24a6753bcafa985b4a076e1e44f4278d83840"
+    },
+    {
+      "original": "preflight/carrier-rebind.utc",
+      "original_sha256": "73607016733cb946b7147d2e450ff1b336665d2bd7ce8ea82182aa44043cf215",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/carrier-rebind.utc",
+      "published_sha256": "73607016733cb946b7147d2e450ff1b336665d2bd7ce8ea82182aa44043cf215"
+    },
+    {
+      "original": "preflight/carrier-stock.log",
+      "original_sha256": "4d2151220a21649cadf25136892061cbd074a400d36b0cbf2819cc7b9ff44283",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "preflight/carrier-stock.log",
+      "published_sha256": "eacf80ef07ed967631ff1c4bed68185eee10de4ca73b89196411c5185b9f03ad",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "preflight/carrier-stock.png",
+      "original_sha256": "d13576dae2b9c855980c13b760b4415874dc08d9dfc7909cf3457ea9c3943c90",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/carrier-stock.png",
+      "published_sha256": "d13576dae2b9c855980c13b760b4415874dc08d9dfc7909cf3457ea9c3943c90"
+    },
+    {
+      "original": "preflight/components-before.json",
+      "original_sha256": "230a390dbe6135302a62ae7f65f852206b2d2ec503d5acccf5144973a4b583bc",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/components-before.json",
+      "published_sha256": "230a390dbe6135302a62ae7f65f852206b2d2ec503d5acccf5144973a4b583bc"
+    },
+    {
+      "original": "preflight/film-crops.json",
+      "original_sha256": "0caa9692c39a70c264e60acbfde8c31c014b568555f7439ce45fea2376bac6ea",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/film-crops.json",
+      "published_sha256": "0caa9692c39a70c264e60acbfde8c31c014b568555f7439ce45fea2376bac6ea"
+    },
+    {
+      "original": "preflight/freeze.sha256",
+      "original_sha256": "ee0934d516af7400a951e3a07e7fa9effeadc26d600c0a274c5fe54d3aa14afe",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/freeze.sha256",
+      "published_sha256": "ee0934d516af7400a951e3a07e7fa9effeadc26d600c0a274c5fe54d3aa14afe"
+    },
+    {
+      "original": "preflight/inputs-sha.json",
+      "original_sha256": "5f8d0c0eb877e35c49f3fdf40655c5a55534f0e8d7b7cfdcff897c55f79990fb",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/inputs-sha.json",
+      "published_sha256": "5f8d0c0eb877e35c49f3fdf40655c5a55534f0e8d7b7cfdcff897c55f79990fb"
+    },
+    {
+      "original": "preflight/old-stock.log",
+      "original_sha256": "60454902733bc200e6ee19419106cf19cf65db745fe0295efa28858e6bf87ee2",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "preflight/old-stock.log",
+      "published_sha256": "8077906ee4548e13ab5506f8651886df2376a72aa3a9f6d1e6a2088183cc9e10",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "preflight/old-stock.png",
+      "original_sha256": "0c9e0675d1b63c38fb84cf8d7afbeda59cd4ad02ceaabd657030155cf8476da2",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/old-stock.png",
+      "published_sha256": "0c9e0675d1b63c38fb84cf8d7afbeda59cd4ad02ceaabd657030155cf8476da2"
+    },
+    {
+      "original": "preflight/prepare_comparison.py",
+      "original_sha256": "297fea09d7982c05a4abeadb79ede64a6329eaa0f0ed22a40b379f4077c37399",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "preflight/prepare_comparison.py",
+      "published_sha256": "5d4a302fe0f7e690abce4c0e2a6f2874cc44eeb2bb58b08f3fd3ed96127c9fc0",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "preflight/protocol.md",
+      "original_sha256": "0a0c8cda1197f4cadf3e06b0091f1279deb97cc095f52f6bcec5e57ba97f8099",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/protocol.md",
+      "published_sha256": "0a0c8cda1197f4cadf3e06b0091f1279deb97cc095f52f6bcec5e57ba97f8099"
+    },
+    {
+      "original": "preflight/render.mjs",
+      "original_sha256": "1e3a2010dd14b4e0a9039d2120ebb89ee794eae6892f2c63628a010687048968",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/render.mjs",
+      "published_sha256": "1e3a2010dd14b4e0a9039d2120ebb89ee794eae6892f2c63628a010687048968"
+    },
+    {
+      "original": "preflight/source-gauge.json",
+      "original_sha256": "ee51d419079e49f73e8f1e24e51180bfceb255bd3d349e68c151957c5ad0ffb4",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/source-gauge.json",
+      "published_sha256": "ee51d419079e49f73e8f1e24e51180bfceb255bd3d349e68c151957c5ad0ffb4"
+    },
+    {
+      "original": "preflight/source-old-comparison.jpg",
+      "original_sha256": "90d52f859de693e854dfcee612501de7b0d33f19a60d3e79561e4ebe395f5f12",
+      "kind": "original exact source-safe bytes",
+      "published": "preflight/source-old-comparison.jpg",
+      "published_sha256": "90d52f859de693e854dfcee612501de7b0d33f19a60d3e79561e4ebe395f5f12"
+    },
+    {
+      "original": "preflight/toolkit-preflight.txt",
+      "original_sha256": "b4982776bc672a4a51f0a34ddc9a7ccc1c8d21ccd5555e057510a9f754277509",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "preflight/toolkit-preflight.txt",
+      "published_sha256": "4480c493be155ff904bd31fad0fad25730ce13acbd16bb1ad3a4a387a7a9b053",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/actual-comparison-metrics.json",
+      "original_sha256": "7b9edf1a5238bd7f9e205d60e6d8a490abbfcf182276efed00bf82a8648a4d2e",
+      "kind": "original exact source-safe bytes",
+      "published": "run/actual-comparison-metrics.json",
+      "published_sha256": "7b9edf1a5238bd7f9e205d60e6d8a490abbfcf182276efed00bf82a8648a4d2e"
+    },
+    {
+      "original": "run/actual-full-comparison.jpg",
+      "original_sha256": "b8c3bdb1001ce8e40bcb90d8a6a0a6b1ca8b89c23a1675c9589292bb1f25bbf6",
+      "kind": "original exact source-safe bytes",
+      "published": "run/actual-full-comparison.jpg",
+      "published_sha256": "b8c3bdb1001ce8e40bcb90d8a6a0a6b1ca8b89c23a1675c9589292bb1f25bbf6"
+    },
+    {
+      "original": "run/actual-head-iteration-comparison.jpg",
+      "original_sha256": "fe991cf19f6dba17a5f392a87ac1223fd4a42838688149be3b11db08daa35d9f",
+      "kind": "original exact source-safe bytes",
+      "published": "run/actual-head-iteration-comparison.jpg",
+      "published_sha256": "fe991cf19f6dba17a5f392a87ac1223fd4a42838688149be3b11db08daa35d9f"
+    },
+    {
+      "original": "run/actual-start.utc",
+      "original_sha256": "9e801f40d5a4956b433254dae3c229c213ea586ce0054922cfcd9cf2997b90c8",
+      "kind": "original exact source-safe bytes",
+      "published": "run/actual-start.utc",
+      "published_sha256": "9e801f40d5a4956b433254dae3c229c213ea586ce0054922cfcd9cf2997b90c8"
+    },
+    {
+      "original": "run/assemble-v2.py",
+      "original_sha256": "41feb23c2fa319d97834c09a063f709522c745c5e91bdaad3e4d884e8656b3f6",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v2.py",
+      "published_sha256": "250ff84cde27ee48bd05e11af6614fa81a4549b12dff46c9b2c86e7c48a02324",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/assemble-v3.py",
+      "original_sha256": "69c97e545e3ad69fd4642edd23413154482c5b00eec1edb43369641cc1abf786",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v3.py",
+      "published_sha256": "b148e4c2c459ff1718168dfa92a3eaf64ff14ff4c2e82c36e6469e163661feaa",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/assemble-v4.py",
+      "original_sha256": "7dbf12a0157e47fa4b0055cc6f54279957e333700c26707c024789700fe4fd9a",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v4.py",
+      "published_sha256": "e15595d24113caa5c3e9c7cbb6186e6be9c724b0ebf5c1e9668b4308c0eb22a8",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/assemble-v4b.py",
+      "original_sha256": "91ce578af75380f61ab59e7deac7dee2d9e4891415a9629bb9160aae62b203f3",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v4b.py",
+      "published_sha256": "1e1a97c74c2382da84b0e1d0dd817f87590ce62356196e98af9db6558022fbff",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/assemble-v4c.py",
+      "original_sha256": "678acd3a6a98bb817c3db1182faf40c34c71f06f5010a681ae2029efb0ba634b",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v4c.py",
+      "published_sha256": "700d92887e4b33d67e70fcf6467cc5365b43365a7f265f46bdf9e27099539395",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/assemble-v5.py",
+      "original_sha256": "cc3901b2564b75e6d7044509a6db5318f1a5ae19ce1e72f74a8796f9cc1061fc",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v5.py",
+      "published_sha256": "8f89da282ee83191e39fe11a194ec578a0e90c5cea20cdfb2d721188e34e6aff",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/assemble-v5b.py",
+      "original_sha256": "b77555cc7b21b3213a5cc7ae2cf008236faaa2521a7e8e4f45eef351d11ddd32",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble-v5b.py",
+      "published_sha256": "a84df407713c5cd340b3c9624a88580f1ae8cb9d18627f9be0510d377c99c358",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/assemble.py",
+      "original_sha256": "94ef2f4d4f5807be6b855a2cf863871f48372f7167e2b4cf18f7b97440b2b77a",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/assemble.py",
+      "published_sha256": "d9644c255a718052ea6b5578b63995b1fb7fbde3c97ec4456157f635075765bd",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/assembly-v1.json",
+      "original_sha256": "7d3661e14f95fa9e67f3a8f5d007eb38948804c03f85f4a54be183c506f44532",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v1.json",
+      "published_sha256": "7d3661e14f95fa9e67f3a8f5d007eb38948804c03f85f4a54be183c506f44532"
+    },
+    {
+      "original": "run/assembly-v2.json",
+      "original_sha256": "b58c16deea64614aa648bff6b00ce54c915f045fab874f9e8afda9a44a214606",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v2.json",
+      "published_sha256": "b58c16deea64614aa648bff6b00ce54c915f045fab874f9e8afda9a44a214606"
+    },
+    {
+      "original": "run/assembly-v3.json",
+      "original_sha256": "9111396333ea8f9c0d5daea5ee1c337f874e7fd11157905e73b7a3a5ab8cf9e6",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v3.json",
+      "published_sha256": "9111396333ea8f9c0d5daea5ee1c337f874e7fd11157905e73b7a3a5ab8cf9e6"
+    },
+    {
+      "original": "run/assembly-v4.json",
+      "original_sha256": "d86d5f913a82f039fae23a16834ead804363cf7fa642517ad60c7c33e7716f78",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v4.json",
+      "published_sha256": "d86d5f913a82f039fae23a16834ead804363cf7fa642517ad60c7c33e7716f78"
+    },
+    {
+      "original": "run/assembly-v4b.json",
+      "original_sha256": "cfd1af0d4fc69120689ab8911f8dc764f2779926d4368506bf4468f31cb45c36",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v4b.json",
+      "published_sha256": "cfd1af0d4fc69120689ab8911f8dc764f2779926d4368506bf4468f31cb45c36"
+    },
+    {
+      "original": "run/assembly-v4c.json",
+      "original_sha256": "f452596d2819dfc2bd01d209348559fc7ba34dc89d4eda0ca9ad8969f580cfd5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v4c.json",
+      "published_sha256": "f452596d2819dfc2bd01d209348559fc7ba34dc89d4eda0ca9ad8969f580cfd5"
+    },
+    {
+      "original": "run/assembly-v5.json",
+      "original_sha256": "b7f4e7a4c28d3c2bba3a272ed37722072e1bdaaaedd1876ec71850c9ec9192b8",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v5.json",
+      "published_sha256": "b7f4e7a4c28d3c2bba3a272ed37722072e1bdaaaedd1876ec71850c9ec9192b8"
+    },
+    {
+      "original": "run/assembly-v5b.json",
+      "original_sha256": "9c2f13078de100265cdf2471dc837ee6838aa929883632d9b484e2e455d5dd2a",
+      "kind": "original exact source-safe bytes",
+      "published": "run/assembly-v5b.json",
+      "published_sha256": "9c2f13078de100265cdf2471dc837ee6838aa929883632d9b484e2e455d5dd2a"
+    },
+    {
+      "original": "run/audit-geometry-v2.py",
+      "original_sha256": "23fbe22c6a22797b19365b67f700e9a239cbed1de956bcfe1720bd9737f8a261",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/audit-geometry-v2.py",
+      "published_sha256": "4f75f299713506cafc9dc3b735840c1a12c3c43dc95a0967fde2d8303968fa5c",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/audit-geometry-v3.py",
+      "original_sha256": "df3e8fef451bca99fa4fbdf22d8d90e1fd3733cd31b2a10d7792a5962f05a5b4",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/audit-geometry-v3.py",
+      "published_sha256": "5c4b77a79c96143965f3bc17b566673e34a36cfcf55c891e76d95a1f4dbf46d6",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/audit-geometry-v4.py",
+      "original_sha256": "5b463441b2e5e1305701adc84c89583e1cc5284ba333e60463cb991dcc6985b4",
+      "kind": "original exact source-safe bytes",
+      "published": "run/audit-geometry-v4.py",
+      "published_sha256": "5b463441b2e5e1305701adc84c89583e1cc5284ba333e60463cb991dcc6985b4"
+    },
+    {
+      "original": "run/audit-geometry.py",
+      "original_sha256": "3802f8847e5e85ec5f53264588b0769b762934d6052d0447a1290b958364343b",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/audit-geometry.py",
+      "published_sha256": "f92486253f585f83b23b6e120a86314b9d3e5db8a3f3dd3190eb510cfd7cde64",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/build-sheets-v2.mjs",
+      "original_sha256": "2b54786c71ba8e13248990fe66d60dd12d9217dd39b4e7afb26818d78efa7566",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v2.mjs",
+      "published_sha256": "f48e6c7fc74896a9383ea83adb755cfe0f22943edffee2cf3d7bace0e4baabcd",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/build-sheets-v3.mjs",
+      "original_sha256": "22844293c06398aff1d65a85a214737aa6af8dc5b832e95ccf7b7ebe7382f8a6",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v3.mjs",
+      "published_sha256": "b40ca0236e0cc3f97cc0c2ac1ddadb058e56e3e1ba28ae5613dbaef3768d147c",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/build-sheets-v4.mjs",
+      "original_sha256": "e83e959d3b415d2749a30ff70b22034626ccbbeaae9bcda25444e7306b0e06c7",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v4.mjs",
+      "published_sha256": "8b07f36d38cd6dd23ccb4d0c7b0cfb4267c2ecfd0694f1dad01d3c319da88278",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/build-sheets-v4b.mjs",
+      "original_sha256": "5a7411dd74bfc00627c0bc0b39a857fc1ba73450265ecfc50d7ed3d5b137f3a4",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v4b.mjs",
+      "published_sha256": "8db4008bb933f616560a4533721c3ebcae36c0d329b895440b57260902faf2bc",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/build-sheets-v4c.mjs",
+      "original_sha256": "743435857f659744cd83901114f64d99d3b7473477ce7d65fbe6616d95b277c5",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v4c.mjs",
+      "published_sha256": "c28f115e5597dfae3f467286ac72374a759e0ab5846a814c3416725aa61d3f24",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/build-sheets-v5.mjs",
+      "original_sha256": "50de4ea1a1530f7c1155e807ec9e518ca07066f136f6101a8b6d5759338c444e",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v5.mjs",
+      "published_sha256": "b9775937f9771e8ea7200aee949de2bb5efff406b06497ca6b4769472ef50ee0",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/build-sheets-v5b.mjs",
+      "original_sha256": "f45b8233e7e43cda429ecf21fd3cbe224df7880a2cec64b72013cc4550657bdb",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets-v5b.mjs",
+      "published_sha256": "e96aaee67d6cf6e8afec1787585e323cb10360b70064e03b5528748cb7e7052a",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/build-sheets.mjs",
+      "original_sha256": "9cab052ff50dbc7df93b85a980024ad702820ce2379e78452c5e8bfc2b15779e",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/build-sheets.mjs",
+      "published_sha256": "f1700d82b97a0900348f1c2caebabdaf694dfb7d2d696afd97432e54080df17a",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/capture-extra.py",
+      "original_sha256": "b783a1694323c8d3682c3af9ed7403a824e6de7cfaed840bc173a373325f1522",
+      "kind": "original exact source-safe bytes",
+      "published": "run/capture-extra.py",
+      "published_sha256": "b783a1694323c8d3682c3af9ed7403a824e6de7cfaed840bc173a373325f1522"
+    },
+    {
+      "original": "run/compare-native-v4c.py",
+      "original_sha256": "06d36d7ce4effaa0e445a1ed35b28bba12c9bab5d3a071f50a174132b353d48d",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/compare-native-v4c.py",
+      "published_sha256": "03802b3d79b674523ecf9341f1a7157ec048c490cddab680781ae18ae8cafdd4",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/compare-native-v5b.py",
+      "original_sha256": "74c4ae20811d6572ed7292343818f7f25247d6c517923d77551b702c543a6b58",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/compare-native-v5b.py",
+      "published_sha256": "9a7cbc5e81209534cc08d8226fecd53a0818f3ff41706a165a47b396fde31a96",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/compare-native.py",
+      "original_sha256": "8e55f3dff90f738ec8b36ec45151d59478526e17c943a38f9b826d9ee4feef8f",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/compare-native.py",
+      "published_sha256": "73596e3da938e5f1fbe86f2f5ba51397549c7dd8b16df80c4eac4aa373f557a6",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/extra-cameras.json",
+      "original_sha256": "9aa0d01a3f90e22d38c56d5f9027a2841848746215cd99fe3915275dee071540",
+      "kind": "original exact source-safe bytes",
+      "published": "run/extra-cameras.json",
+      "published_sha256": "9aa0d01a3f90e22d38c56d5f9027a2841848746215cd99fe3915275dee071540"
+    },
+    {
+      "original": "run/lift-rails-v2.py",
+      "original_sha256": "14b98740fa030c5b96063d0f88dac725ca2498dab60c19407b12b954f9e39f67",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/lift-rails-v2.py",
+      "published_sha256": "03257f10b7c46df6ef45049ffcba4f2414886145423f771954f78c09bbab75a9",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/lift-rails-v3.py",
+      "original_sha256": "b5c3e8d6e3a946bdeb070f637785452179c4ebdabcd2c57f01ddf624981491c0",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/lift-rails-v3.py",
+      "published_sha256": "ed5ad514b6a405c3f338be0771e1c493cb6974da618b5d78d83e9d3034c05aed",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/lift-rails-v4.py",
+      "original_sha256": "d238fb7866fefa4f4e9ad3ca448a84ef533fb2a9686b4dbb3d3a1339fbec1eec",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/lift-rails-v4.py",
+      "published_sha256": "ddb0ecbe99a3ebb71ced6852db7c776b98a86d122863527de69aa9cd91a85a64",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/lift-rails-v4b.py",
+      "original_sha256": "8121a9808284db57eb1796254cfc1dfb984057c64de36538bbbfa19c1b0400af",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/lift-rails-v4b.py",
+      "published_sha256": "b0523019ba81517f71d127956ee051a1a2543bdb7feb1df7bccd65d461973bef",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/lift-rails-v4c.py",
+      "original_sha256": "fad4176221bc29809f435e67c023e31a8295e005284129930ad950ad9c586fb8",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/lift-rails-v4c.py",
+      "published_sha256": "bbc9cce44042cd2f7222d9cc6e81e1cc2927133ed17318c9466a3c7dd5a325d7",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/lift-rails.py",
+      "original_sha256": "c31dcb0e0f6ca86aa8ef798eb7f601b056db5664f5d3c7243508cc0073a2886e",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/lift-rails.py",
+      "published_sha256": "21e2dec784b799d16e092fb508d3cc43c4319fa590392a9d930b3fac649f9311",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/matched-diagonal-check.json",
+      "original_sha256": "f571e374676c21687030fea59ebe91aa777b7d51b1fafb02bb493353fbe95f13",
+      "kind": "original exact source-safe bytes",
+      "published": "run/matched-diagonal-check.json",
+      "published_sha256": "f571e374676c21687030fea59ebe91aa777b7d51b1fafb02bb493353fbe95f13"
+    },
+    {
+      "original": "run/matched-diagonal-check.py",
+      "original_sha256": "755a3954678c88359347f622cb37dfb3c7c1965e5bb2482ce2b5f55a6a469f78",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/matched-diagonal-check.py",
+      "published_sha256": "717f0e63d8d609ca6716aadf1a31d0c2e33f8c0703f5d095d185be028ecabbc7",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/new-hair-meshes-v2-matched-diagnostic.json",
+      "original_sha256": "75396b92af3770fb82eddce4a62c9d288faf57b54dfcb503ce65703b79b5c625",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 992207
+    },
+    {
+      "original": "run/new-hair-meshes-v2.json",
+      "original_sha256": "78162df6f02f736186bebaad423dff60a0c0360bb07214c8c17d8f1b76fce9aa",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 990548
+    },
+    {
+      "original": "run/new-hair-meshes-v3.json",
+      "original_sha256": "c7dabd6fdb0d5d4074784a1940e3aef91424e466fd55e0cdcc2603454dd1b9f7",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 950242
+    },
+    {
+      "original": "run/new-hair-meshes-v4.json",
+      "original_sha256": "806d8ddc5ed7d98c2a7a51c6a9bcdbf200a811bcc29668f137dffb72091a725c",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1004660
+    },
+    {
+      "original": "run/new-hair-meshes-v4b.json",
+      "original_sha256": "00640cfb995453e2fd5344e71b7e62f5b7a73e4c232b9baf97828dd67923b860",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1029535
+    },
+    {
+      "original": "run/new-hair-meshes-v4c.json",
+      "original_sha256": "7959a6a4ca46e110da6826b697652766962ababd67d98c9cf4900fefb26c1589",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1025464
+    },
+    {
+      "original": "run/new-hair-meshes-v5.json",
+      "original_sha256": "0f1a28adf20375540ced7e440db6ac88aaec93cd05402bd9972af425ad25655f",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1049539
+    },
+    {
+      "original": "run/new-hair-meshes-v5b.json",
+      "original_sha256": "780279eefb251a085862d6a494e2b1c115a296ece958e48b23cf6ef3327e96ad",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1047495
+    },
+    {
+      "original": "run/new-hair-meshes.json",
+      "original_sha256": "d3f3eaeb54140a96387091fcbd4630bed2516507f9fdc7b657e725484bd35ab4",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 981257
+    },
+    {
+      "original": "run/old-carrier-contacts.json",
+      "original_sha256": "bc0dd035ce61eb61eec3410b1ba8b556bd457735791079e1ec0daa493fa0682b",
+      "kind": "original exact source-safe bytes",
+      "published": "run/old-carrier-contacts.json",
+      "published_sha256": "bc0dd035ce61eb61eec3410b1ba8b556bd457735791079e1ec0daa493fa0682b"
+    },
+    {
+      "original": "run/old-carrier-visibility.json",
+      "original_sha256": "853d26d8b9450a16d43f88f6e83f1e6b22c4002ab49949dc2d50065099048849",
+      "kind": "original exact source-safe bytes",
+      "published": "run/old-carrier-visibility.json",
+      "published_sha256": "853d26d8b9450a16d43f88f6e83f1e6b22c4002ab49949dc2d50065099048849"
+    },
+    {
+      "original": "run/pose-verification-v4c.json",
+      "original_sha256": "2e9ddaab462c5be45ebccfce8a8cc969f553b3055bc3e9417c873cf9f6c7ad40",
+      "kind": "original exact source-safe bytes",
+      "published": "run/pose-verification-v4c.json",
+      "published_sha256": "2e9ddaab462c5be45ebccfce8a8cc969f553b3055bc3e9417c873cf9f6c7ad40"
+    },
+    {
+      "original": "run/pose-verification-v4c.py",
+      "original_sha256": "d03882838abe1f3f77550ecd11be02e18c62f55498b0e4590e657ecb9d8d041f",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/pose-verification-v4c.py",
+      "published_sha256": "fc5fa62bb2cfde175b6a1d430ea10c1a9d2b48fd7b6debcad4230ec1efd6244f",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/pose-verification-v5b.json",
+      "original_sha256": "cf8b0ddef7f2ab4dce04850ab1a4b68abb713c6cf69440ca856a1fa852d0fb38",
+      "kind": "original exact source-safe bytes",
+      "published": "run/pose-verification-v5b.json",
+      "published_sha256": "cf8b0ddef7f2ab4dce04850ab1a4b68abb713c6cf69440ca856a1fa852d0fb38"
+    },
+    {
+      "original": "run/pose-verification-v5b.py",
+      "original_sha256": "3c67006493f963edcb218d45d09772f1a2f98fda2625f756d93ca2b1b86751c0",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/pose-verification-v5b.py",
+      "published_sha256": "6e05aea0b657322d17f17fe5ee2b6dea477cdfd53b4dc42849aea0e45ebee3e6",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/pose-verification.json",
+      "original_sha256": "c06d7a4efcd663c28f183667a6b1ac66b735c7d4115a1e66eefe083a39e96dd5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/pose-verification.json",
+      "published_sha256": "c06d7a4efcd663c28f183667a6b1ac66b735c7d4115a1e66eefe083a39e96dd5"
+    },
+    {
+      "original": "run/pose-verification.py",
+      "original_sha256": "b21548d601ca985edfcd7a21497afcbf2dfb8ed6dd2e86bd84feb4ac6f8482b3",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/pose-verification.py",
+      "published_sha256": "abe0337ac7571418d575b2a087b71f1c66e0a90c924b1c30ab9d3f3c7d6e82d1",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "run/sheet-receipt-v2.json",
+      "original_sha256": "900b0fc9f2584e1fe4ef7badf8edeab9a0fea7662e2ef8dbc746a81d264015fd",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v2.json",
+      "published_sha256": "900b0fc9f2584e1fe4ef7badf8edeab9a0fea7662e2ef8dbc746a81d264015fd"
+    },
+    {
+      "original": "run/sheet-receipt-v3.json",
+      "original_sha256": "1c901cacccac6db94b58192653f339654a3b362da55eb18f6167c2ccf4fc3f9c",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v3.json",
+      "published_sha256": "1c901cacccac6db94b58192653f339654a3b362da55eb18f6167c2ccf4fc3f9c"
+    },
+    {
+      "original": "run/sheet-receipt-v4.json",
+      "original_sha256": "90adb7049260c5872c8fe1db0ad89a33335c7076c0b303923317ac24895f2105",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v4.json",
+      "published_sha256": "90adb7049260c5872c8fe1db0ad89a33335c7076c0b303923317ac24895f2105"
+    },
+    {
+      "original": "run/sheet-receipt-v4b.json",
+      "original_sha256": "6d7d07ec4fee011c79b8a89bcdfcc81034ce0133701a0130517d8fb333e1a5ad",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v4b.json",
+      "published_sha256": "6d7d07ec4fee011c79b8a89bcdfcc81034ce0133701a0130517d8fb333e1a5ad"
+    },
+    {
+      "original": "run/sheet-receipt-v4c.json",
+      "original_sha256": "e4fdee85940a2a865389da925ca1d40c5f97d3cea9569cf0422e1615900901aa",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v4c.json",
+      "published_sha256": "e4fdee85940a2a865389da925ca1d40c5f97d3cea9569cf0422e1615900901aa"
+    },
+    {
+      "original": "run/sheet-receipt-v5.json",
+      "original_sha256": "48ce3fa8e1bce5880d3817f1a56914f512a6e151fd292f28488f5b31f11530fa",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v5.json",
+      "published_sha256": "48ce3fa8e1bce5880d3817f1a56914f512a6e151fd292f28488f5b31f11530fa"
+    },
+    {
+      "original": "run/sheet-receipt-v5b.json",
+      "original_sha256": "c2fdbf72965ea7ecdf772ed9b3da009018f6f8377a69f9a4ef56850bdc1fa889",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt-v5b.json",
+      "published_sha256": "c2fdbf72965ea7ecdf772ed9b3da009018f6f8377a69f9a4ef56850bdc1fa889"
+    },
+    {
+      "original": "run/sheet-receipt.json",
+      "original_sha256": "e829382cef6f381257ccd137afc082a6393d1e307cec9d7ff2c002f1e75228df",
+      "kind": "original exact source-safe bytes",
+      "published": "run/sheet-receipt.json",
+      "published_sha256": "e829382cef6f381257ccd137afc082a6393d1e307cec9d7ff2c002f1e75228df"
+    },
+    {
+      "original": "run/source-rail-board.py",
+      "original_sha256": "6a0686c4f0ef1e26844338567ce7d0470ef0b9fd3cd2d2ba99fb43c562dccf15",
+      "kind": "original exact source-safe bytes",
+      "published": "run/source-rail-board.py",
+      "published_sha256": "6a0686c4f0ef1e26844338567ce7d0470ef0b9fd3cd2d2ba99fb43c562dccf15"
+    },
+    {
+      "original": "run/source-traced-rails-v2.json",
+      "original_sha256": "dc106a4f5500bc90524800df17c7afa4c5c941b048a6c048a7b59cafb53cdbce",
+      "kind": "original exact source-safe bytes",
+      "published": "run/source-traced-rails-v2.json",
+      "published_sha256": "dc106a4f5500bc90524800df17c7afa4c5c941b048a6c048a7b59cafb53cdbce"
+    },
+    {
+      "original": "run/source-traced-rails-v4.json",
+      "original_sha256": "4d160f4063ec5393e1f9d9066132751aed66403358bb07b1193139dee702ec29",
+      "kind": "original exact source-safe bytes",
+      "published": "run/source-traced-rails-v4.json",
+      "published_sha256": "4d160f4063ec5393e1f9d9066132751aed66403358bb07b1193139dee702ec29"
+    },
+    {
+      "original": "run/source-traced-rails-v4c.json",
+      "original_sha256": "e409d32bacb91e5b007bba55981256f3d6a5ac0f4d6f478d82197ce6124cfed0",
+      "kind": "original exact source-safe bytes",
+      "published": "run/source-traced-rails-v4c.json",
+      "published_sha256": "e409d32bacb91e5b007bba55981256f3d6a5ac0f4d6f478d82197ce6124cfed0"
+    },
+    {
+      "original": "run/source-traced-rails.json",
+      "original_sha256": "e8c9ba21c4c565b3899bdd59d0abbe9075f2ca62a6b8bf68973590b5a0099537",
+      "kind": "original exact source-safe bytes",
+      "published": "run/source-traced-rails.json",
+      "published_sha256": "e8c9ba21c4c565b3899bdd59d0abbe9075f2ca62a6b8bf68973590b5a0099537"
+    },
+    {
+      "original": "run/spatial-rails-v2.json",
+      "original_sha256": "d1a0f338fb2142f016ff84cae5e305cfc97b210f492a228e5236339f3600c634",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v2.json",
+      "published_sha256": "d1a0f338fb2142f016ff84cae5e305cfc97b210f492a228e5236339f3600c634"
+    },
+    {
+      "original": "run/spatial-rails-v3.json",
+      "original_sha256": "091eed7501ab20a7cad73704a324f3a426baba96a6775e51555bcb1100dd00e1",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v3.json",
+      "published_sha256": "091eed7501ab20a7cad73704a324f3a426baba96a6775e51555bcb1100dd00e1"
+    },
+    {
+      "original": "run/spatial-rails-v4.json",
+      "original_sha256": "7dc48de3157fecbdd265edf7c9456fc37703979c1fcd825b7897e154227b7d3f",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v4.json",
+      "published_sha256": "7dc48de3157fecbdd265edf7c9456fc37703979c1fcd825b7897e154227b7d3f"
+    },
+    {
+      "original": "run/spatial-rails-v4b.json",
+      "original_sha256": "4cd82abbeb4986f0657364d90ad98a5ad99c812400540b631d0c464e0608d973",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v4b.json",
+      "published_sha256": "4cd82abbeb4986f0657364d90ad98a5ad99c812400540b631d0c464e0608d973"
+    },
+    {
+      "original": "run/spatial-rails-v4c.json",
+      "original_sha256": "5d104186b95ae694a4d6567974c8d4cfc4e3fc33ffde9ec7cbc50a94be1d35f6",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v4c.json",
+      "published_sha256": "5d104186b95ae694a4d6567974c8d4cfc4e3fc33ffde9ec7cbc50a94be1d35f6"
+    },
+    {
+      "original": "run/spatial-rails-v5.json",
+      "original_sha256": "771593a24f29a1bed65342162dbfc6b624bf87f9b50fb2660fe748e34a1d28fb",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v5.json",
+      "published_sha256": "771593a24f29a1bed65342162dbfc6b624bf87f9b50fb2660fe748e34a1d28fb"
+    },
+    {
+      "original": "run/spatial-rails-v5b.json",
+      "original_sha256": "cac86bde689e76229f29bb7cd622ea7a08a31710d71b1687ccdd35f82dd20e33",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails-v5b.json",
+      "published_sha256": "cac86bde689e76229f29bb7cd622ea7a08a31710d71b1687ccdd35f82dd20e33"
+    },
+    {
+      "original": "run/spatial-rails.json",
+      "original_sha256": "b03765cd3d058a7a71872372c0780a48f6f149af0417b1594d25bb5f6afe8693",
+      "kind": "original exact source-safe bytes",
+      "published": "run/spatial-rails.json",
+      "published_sha256": "b03765cd3d058a7a71872372c0780a48f6f149af0417b1594d25bb5f6afe8693"
+    },
+    {
+      "original": "run/start.json",
+      "original_sha256": "4919ec01d0898bf514347ddc6718123f3384abc1b449c0d4c1b66584941ff048",
+      "kind": "original exact source-safe bytes",
+      "published": "run/start.json",
+      "published_sha256": "4919ec01d0898bf514347ddc6718123f3384abc1b449c0d4c1b66584941ff048"
+    },
+    {
+      "original": "run/trace-controls-v2.py",
+      "original_sha256": "5b2bf533e6a170691cbbfa6ca7a5130d863699632b443baeefdb341a5ba8300d",
+      "kind": "original exact source-safe bytes",
+      "published": "run/trace-controls-v2.py",
+      "published_sha256": "5b2bf533e6a170691cbbfa6ca7a5130d863699632b443baeefdb341a5ba8300d"
+    },
+    {
+      "original": "run/trace-controls-v4.py",
+      "original_sha256": "35b01109cb5b305cebfedff2ae96600d24075e2aa65bde2083132f86895d8f52",
+      "kind": "original exact source-safe bytes",
+      "published": "run/trace-controls-v4.py",
+      "published_sha256": "35b01109cb5b305cebfedff2ae96600d24075e2aa65bde2083132f86895d8f52"
+    },
+    {
+      "original": "run/trace-controls.py",
+      "original_sha256": "4d4e402d17b5517b2f20e81d368ffe319e457cc2b9deba083f32c96164a7c6a2",
+      "kind": "original exact source-safe bytes",
+      "published": "run/trace-controls.py",
+      "published_sha256": "4d4e402d17b5517b2f20e81d368ffe319e457cc2b9deba083f32c96164a7c6a2"
+    },
+    {
+      "original": "run/user-summary-full.jpg",
+      "original_sha256": "5fc94909666951967ef38125c93a2220df426e22ad400280cfa0babc1249794a",
+      "kind": "original exact source-safe bytes",
+      "published": "run/user-summary-full.jpg",
+      "published_sha256": "5fc94909666951967ef38125c93a2220df426e22ad400280cfa0babc1249794a"
+    },
+    {
+      "original": "run/user-summary-head.jpg",
+      "original_sha256": "70b019c1576c8f5bb359f69606c83f94ea810cc4935330da7d18d1fcfdf05bf8",
+      "kind": "original exact source-safe bytes",
+      "published": "run/user-summary-head.jpg",
+      "published_sha256": "70b019c1576c8f5bb359f69606c83f94ea810cc4935330da7d18d1fcfdf05bf8"
+    },
+    {
+      "original": "run/v1-contacts.json",
+      "original_sha256": "3323572faf7c50822ad4a0fbc7af8786a96397237ed93c36757d1016f0f3cf3d",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v1-contacts.json",
+      "published_sha256": "3323572faf7c50822ad4a0fbc7af8786a96397237ed93c36757d1016f0f3cf3d"
+    },
+    {
+      "original": "run/v1-stock.png",
+      "original_sha256": "98da3fb73f0f89581c3c3038403bbb52b8efcb4651258d0c041d37f2e1d8dd17",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v1-stock.png",
+      "published_sha256": "98da3fb73f0f89581c3c3038403bbb52b8efcb4651258d0c041d37f2e1d8dd17"
+    },
+    {
+      "original": "run/v1-visibility.json",
+      "original_sha256": "395e2d7d27be64da83c429c861443f857dc8c501680604c2c375092c1d6d3e33",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v1-visibility.json",
+      "published_sha256": "395e2d7d27be64da83c429c861443f857dc8c501680604c2c375092c1d6d3e33"
+    },
+    {
+      "original": "run/v2-contacts.json",
+      "original_sha256": "c85060f4b5bcf3e6765ea74e9f936126277ff41abf8639b947a593e55d0f735e",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v2-contacts.json",
+      "published_sha256": "c85060f4b5bcf3e6765ea74e9f936126277ff41abf8639b947a593e55d0f735e"
+    },
+    {
+      "original": "run/v2-stock.png",
+      "original_sha256": "e7a912a2ed242583aa4b36089d116752a42566d13a7b057f0d3e2501845ad340",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v2-stock.png",
+      "published_sha256": "e7a912a2ed242583aa4b36089d116752a42566d13a7b057f0d3e2501845ad340"
+    },
+    {
+      "original": "run/v2-visibility.json",
+      "original_sha256": "db7a66f205d2ed4f2576250cfaac5d819d27166cd6c2fa522e6e82e3cc11645b",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v2-visibility.json",
+      "published_sha256": "db7a66f205d2ed4f2576250cfaac5d819d27166cd6c2fa522e6e82e3cc11645b"
+    },
+    {
+      "original": "run/v3-checkpoint-summary.json",
+      "original_sha256": "a175969088af17d28053fab6c72bb41d6eecf64f50543964f89b77ed5e4c0da5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-checkpoint-summary.json",
+      "published_sha256": "a175969088af17d28053fab6c72bb41d6eecf64f50543964f89b77ed5e4c0da5"
+    },
+    {
+      "original": "run/v3-checkpoint.sha256",
+      "original_sha256": "5fd72b8f0208816f74bb5b135d9b9250128b18246a460bb513c74f7e56305a5e",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-checkpoint.sha256",
+      "published_sha256": "5fd72b8f0208816f74bb5b135d9b9250128b18246a460bb513c74f7e56305a5e"
+    },
+    {
+      "original": "run/v3-contacts.json",
+      "original_sha256": "d5c6378ce5f4ab33a31ce18fa08e8c01b517a20c3b3209b59cee87582eec5f3a",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-contacts.json",
+      "published_sha256": "d5c6378ce5f4ab33a31ce18fa08e8c01b517a20c3b3209b59cee87582eec5f3a"
+    },
+    {
+      "original": "run/v3-pose1-contacts.json",
+      "original_sha256": "dcb8c02429141cd0eb6131451b05a22c248b3837ec614529ed390085672c5206",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-pose1-contacts.json",
+      "published_sha256": "dcb8c02429141cd0eb6131451b05a22c248b3837ec614529ed390085672c5206"
+    },
+    {
+      "original": "run/v3-pose3-contacts.json",
+      "original_sha256": "a2ed0be98cfe0834f5f92820c5e96c850a294f2e580b1d5f2b81c2122ceb10ba",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-pose3-contacts.json",
+      "published_sha256": "a2ed0be98cfe0834f5f92820c5e96c850a294f2e580b1d5f2b81c2122ceb10ba"
+    },
+    {
+      "original": "run/v3-stock.png",
+      "original_sha256": "07d16c33694b7e71a5ced384d0336182b35686baa23ce03863e0c18c3408d145",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-stock.png",
+      "published_sha256": "07d16c33694b7e71a5ced384d0336182b35686baa23ce03863e0c18c3408d145"
+    },
+    {
+      "original": "run/v3-visibility.json",
+      "original_sha256": "a94a4f17b3a6b453f73171246ca4efc11927e85a6a3baaf1d860eba91bf982a8",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-visibility.json",
+      "published_sha256": "a94a4f17b3a6b453f73171246ca4efc11927e85a6a3baaf1d860eba91bf982a8"
+    },
+    {
+      "original": "run/v3-wire-pose.png",
+      "original_sha256": "6657534c2289b92259c30f9ca8251b4a1830c538c5cad9bf3002558a9fdfdf03",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-wire-pose.png",
+      "published_sha256": "6657534c2289b92259c30f9ca8251b4a1830c538c5cad9bf3002558a9fdfdf03"
+    },
+    {
+      "original": "run/v3-workflow.md",
+      "original_sha256": "964a5795a11e022af77d54a52e4d9c489aab862134e4977d6aeb20136a28d917",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v3-workflow.md",
+      "published_sha256": "964a5795a11e022af77d54a52e4d9c489aab862134e4977d6aeb20136a28d917"
+    },
+    {
+      "original": "run/v4-contacts.json",
+      "original_sha256": "ad389f9e7ddff2724f49571afb132a0a623bfb7376316b4ec3ac7f9b5036027b",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4-contacts.json",
+      "published_sha256": "ad389f9e7ddff2724f49571afb132a0a623bfb7376316b4ec3ac7f9b5036027b"
+    },
+    {
+      "original": "run/v4-exposed-scalp.json",
+      "original_sha256": "d0a9d2ebd00ce267011955e70d87115900435c097ad7887df3b724eb689e3207",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4-exposed-scalp.json",
+      "published_sha256": "d0a9d2ebd00ce267011955e70d87115900435c097ad7887df3b724eb689e3207"
+    },
+    {
+      "original": "run/v4-exposed-scalp.py",
+      "original_sha256": "9dd5a7f240e356f2a64bb6a1f45bed81e516f71034f6d6d4597448b6e126e417",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4-exposed-scalp.py",
+      "published_sha256": "9dd5a7f240e356f2a64bb6a1f45bed81e516f71034f6d6d4597448b6e126e417"
+    },
+    {
+      "original": "run/v4-stock.png",
+      "original_sha256": "191daa36cb546c2fb49e3cec0267ea6682fc6a25f6fc0be79ba4736a156daa9c",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4-stock.png",
+      "published_sha256": "191daa36cb546c2fb49e3cec0267ea6682fc6a25f6fc0be79ba4736a156daa9c"
+    },
+    {
+      "original": "run/v4-visibility.json",
+      "original_sha256": "82deec3d314295d3e7b7832b3729c3a5f6059c1d0c8b99dcb0f6888ea40169b5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4-visibility.json",
+      "published_sha256": "82deec3d314295d3e7b7832b3729c3a5f6059c1d0c8b99dcb0f6888ea40169b5"
+    },
+    {
+      "original": "run/v4b-contacts.json",
+      "original_sha256": "5977d3c7d07fd96a4a1f57f485bee04bad59a04b14cb71151d1a6b63876ab956",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4b-contacts.json",
+      "published_sha256": "5977d3c7d07fd96a4a1f57f485bee04bad59a04b14cb71151d1a6b63876ab956"
+    },
+    {
+      "original": "run/v4b-stock.png",
+      "original_sha256": "2f446d78f148075b8285ec7f6d3375b826a3a9fff4753cd22fde5512c8695477",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4b-stock.png",
+      "published_sha256": "2f446d78f148075b8285ec7f6d3375b826a3a9fff4753cd22fde5512c8695477"
+    },
+    {
+      "original": "run/v4c-actual-comparison-metrics.json",
+      "original_sha256": "9ff59482a19fd5db36dbd63b9ef1e3a6b7916096919804d40f4eb31a6ebdbc78",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-actual-comparison-metrics.json",
+      "published_sha256": "9ff59482a19fd5db36dbd63b9ef1e3a6b7916096919804d40f4eb31a6ebdbc78"
+    },
+    {
+      "original": "run/v4c-actual-full-comparison.jpg",
+      "original_sha256": "b8f9c5f9de722ef979aec289c33a3f10e0e0b75258a8b713c3d621afc957d0c7",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-actual-full-comparison.jpg",
+      "published_sha256": "b8f9c5f9de722ef979aec289c33a3f10e0e0b75258a8b713c3d621afc957d0c7"
+    },
+    {
+      "original": "run/v4c-actual-head-comparison.jpg",
+      "original_sha256": "ad4c929fd9f97bb8229cc0c364b08295647a83ee36b6edf7e19de20972e413a3",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-actual-head-comparison.jpg",
+      "published_sha256": "ad4c929fd9f97bb8229cc0c364b08295647a83ee36b6edf7e19de20972e413a3"
+    },
+    {
+      "original": "run/v4c-actual-source-rail-board.jpg",
+      "original_sha256": "a2592bc93e2830ff470b4e290da8996cf37263c7424aa8224c5e743b6caa4c80",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-actual-source-rail-board.jpg",
+      "published_sha256": "a2592bc93e2830ff470b4e290da8996cf37263c7424aa8224c5e743b6caa4c80"
+    },
+    {
+      "original": "run/v4c-checkpoint.sha256",
+      "original_sha256": "75eeb98dcb66be683630a4c581939e0f345f23485c11644c10e42394f14acd93",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-checkpoint.sha256",
+      "published_sha256": "75eeb98dcb66be683630a4c581939e0f345f23485c11644c10e42394f14acd93"
+    },
+    {
+      "original": "run/v4c-contacts.json",
+      "original_sha256": "8a8b68f364e5e6656797eadfb59ab36e00ca90aa8490d70710dbe2eb6cbe2f33",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-contacts.json",
+      "published_sha256": "8a8b68f364e5e6656797eadfb59ab36e00ca90aa8490d70710dbe2eb6cbe2f33"
+    },
+    {
+      "original": "run/v4c-pose1-contacts.json",
+      "original_sha256": "a7511e6658353c976a4b02de39fb7d54789e8500bc823b244b4070ee05b00283",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-pose1-contacts.json",
+      "published_sha256": "a7511e6658353c976a4b02de39fb7d54789e8500bc823b244b4070ee05b00283"
+    },
+    {
+      "original": "run/v4c-pose3-contacts.json",
+      "original_sha256": "9762a271f7eec10634d2cdc3423bb528a1d312b3c8f4e6f8b4c69babe6401a9b",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-pose3-contacts.json",
+      "published_sha256": "9762a271f7eec10634d2cdc3423bb528a1d312b3c8f4e6f8b4c69babe6401a9b"
+    },
+    {
+      "original": "run/v4c-stock.png",
+      "original_sha256": "152cb99cabcfa848e57e8ea9b5d9693f61450015f90fd0c9430c726f91ffb3bf",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-stock.png",
+      "published_sha256": "152cb99cabcfa848e57e8ea9b5d9693f61450015f90fd0c9430c726f91ffb3bf"
+    },
+    {
+      "original": "run/v4c-topology-native.json",
+      "original_sha256": "ea3f4076c56e68b50840904bdd66d744a77057854e01cd2790628b6dfd248219",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-topology-native.json",
+      "published_sha256": "ea3f4076c56e68b50840904bdd66d744a77057854e01cd2790628b6dfd248219"
+    },
+    {
+      "original": "run/v4c-topology-native.py",
+      "original_sha256": "7a3823c1a76d46b1f4e8e40bb9538d8ed3928e5620e37da51c7cf0c0f2cb3f69",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-topology-native.py",
+      "published_sha256": "7a3823c1a76d46b1f4e8e40bb9538d8ed3928e5620e37da51c7cf0c0f2cb3f69"
+    },
+    {
+      "original": "run/v4c-user-summary-full.jpg",
+      "original_sha256": "e018699f62f8ba891114c0483b6d2cee57f62f6dc405373d3a8d088ceb4e7b70",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-user-summary-full.jpg",
+      "published_sha256": "e018699f62f8ba891114c0483b6d2cee57f62f6dc405373d3a8d088ceb4e7b70"
+    },
+    {
+      "original": "run/v4c-user-summary-head.jpg",
+      "original_sha256": "99df3c211e79e3a30ae32ca95d3e0c5b7c08f648c8aa73722fe43e5ac7ddebb5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-user-summary-head.jpg",
+      "published_sha256": "99df3c211e79e3a30ae32ca95d3e0c5b7c08f648c8aa73722fe43e5ac7ddebb5"
+    },
+    {
+      "original": "run/v4c-visibility.json",
+      "original_sha256": "989a642996b093e12c6274264e023cbccad3088566a771d0d0e85f2e1227c675",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-visibility.json",
+      "published_sha256": "989a642996b093e12c6274264e023cbccad3088566a771d0d0e85f2e1227c675"
+    },
+    {
+      "original": "run/v4c-wire-pose.png",
+      "original_sha256": "911f67fba43653e5e1a9a79a470b9821da52b6e569640085fdfff7c33c78a018",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-wire-pose.png",
+      "published_sha256": "911f67fba43653e5e1a9a79a470b9821da52b6e569640085fdfff7c33c78a018"
+    },
+    {
+      "original": "run/v4c-workflow.md",
+      "original_sha256": "2e467213b4732d4369c1d197355839b3abe53967cd101f67700145da02991cc7",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v4c-workflow.md",
+      "published_sha256": "2e467213b4732d4369c1d197355839b3abe53967cd101f67700145da02991cc7"
+    },
+    {
+      "original": "run/v5-actual-start.utc",
+      "original_sha256": "244ebcdc8b5ffcd46375d595aed3f8ecd4a3898ce4dc457c481f016e6fdf63fd",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-actual-start.utc",
+      "published_sha256": "244ebcdc8b5ffcd46375d595aed3f8ecd4a3898ce4dc457c481f016e6fdf63fd"
+    },
+    {
+      "original": "run/v5-contacts.json",
+      "original_sha256": "52d9f7542ad4ce7a7d224e32279ce95a9f990539040724a64c120de144272132",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-contacts.json",
+      "published_sha256": "52d9f7542ad4ce7a7d224e32279ce95a9f990539040724a64c120de144272132"
+    },
+    {
+      "original": "run/v5-layer-correction-receipt.json",
+      "original_sha256": "7300c1a59f3dca484e6f49b87a7881d4d92d9007798ef3067841cf7bc9c975a1",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-layer-correction-receipt.json",
+      "published_sha256": "7300c1a59f3dca484e6f49b87a7881d4d92d9007798ef3067841cf7bc9c975a1"
+    },
+    {
+      "original": "run/v5-stock.png",
+      "original_sha256": "21a0df1961f3f453f1af3bdb493f43d33fd23d6681e62bc309ca3bae3aadb082",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-stock.png",
+      "published_sha256": "21a0df1961f3f453f1af3bdb493f43d33fd23d6681e62bc309ca3bae3aadb082"
+    },
+    {
+      "original": "run/v5-visibility.json",
+      "original_sha256": "84ed37e15d2bc3e448e4187e0b0e986b2f0ae80d95a0a504d1f4aa76c40cac67",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-visibility.json",
+      "published_sha256": "84ed37e15d2bc3e448e4187e0b0e986b2f0ae80d95a0a504d1f4aa76c40cac67"
+    },
+    {
+      "original": "run/v5-witness-code/check-actual-witnesses.py",
+      "original_sha256": "e12cdf620c7f37d6d9dacf221ce541930f0be2c69446148d623ae1314f032718",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-witness-code/check-actual-witnesses.py",
+      "published_sha256": "e12cdf620c7f37d6d9dacf221ce541930f0be2c69446148d623ae1314f032718"
+    },
+    {
+      "original": "run/v5-witness-code/crossing_witness_visibility.py",
+      "original_sha256": "878380ab8003784707f084ddce7fd51bfa614ba2b98134c5a4c0c511d4e12de9",
+      "kind": "deduplicated exact existing Git helper",
+      "git_commit": "d0e8078c0f4c3e87eb1e0f247df388695be66643",
+      "repo_path": "base/qa/crossing_witness_visibility.py"
+    },
+    {
+      "original": "run/v5-witness-correct.py",
+      "original_sha256": "6740b38b6ffa667681957991271dd65b40f37c9059a176f961ee6f1260fadd58",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/v5-witness-correct.py",
+      "published_sha256": "6ee8b4b68769fefc936ebdd49e8d942b5228b79cd514358fcd2a057b027d7b5d",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/v5-witness-plan.json",
+      "original_sha256": "d67d02586ac207a45b0cd51b6a5191327c79fd46c351ab3838d1b374850d89ad",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-witness-plan.json",
+      "published_sha256": "d67d02586ac207a45b0cd51b6a5191327c79fd46c351ab3838d1b374850d89ad"
+    },
+    {
+      "original": "run/v5-witness/actual-witness-board.jpg",
+      "original_sha256": "cb0397856e0dff18b9d4c043749d0c5bca16a7f60e05df8b9edb5526c37035a3",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-witness/actual-witness-board.jpg",
+      "published_sha256": "cb0397856e0dff18b9d4c043749d0c5bca16a7f60e05df8b9edb5526c37035a3"
+    },
+    {
+      "original": "run/v5-witness/private/rest-segments.npz",
+      "original_sha256": "9435c0202a4777209a250e60169b32ca62081f9f399368f40de81d7463fed1cb",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 99551
+    },
+    {
+      "original": "run/v5-witness/private/rest-visible-actual-witnesses.json",
+      "original_sha256": "5f88a29db686454e15a165cb1dcc6f9e39cf90e954bc9e5def29f67fb6ea2041",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1422243
+    },
+    {
+      "original": "run/v5-witness/result.json",
+      "original_sha256": "bb8eb3bd6b1e8330bf573c86b46004e55b9f2f34355601f27ddb66b6d02cf97c",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5-witness/result.json",
+      "published_sha256": "bb8eb3bd6b1e8330bf573c86b46004e55b9f2f34355601f27ddb66b6d02cf97c"
+    },
+    {
+      "original": "run/v5b-actual-comparison-metrics.json",
+      "original_sha256": "d28dc3a141e3e07aed6220d43431e14da58a6159a992322b676c600358ac9770",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-actual-comparison-metrics.json",
+      "published_sha256": "d28dc3a141e3e07aed6220d43431e14da58a6159a992322b676c600358ac9770"
+    },
+    {
+      "original": "run/v5b-actual-full-comparison.jpg",
+      "original_sha256": "afc4a4abcebbc7b04de0c3d58b1dfbb82c8c70a29fd2df70edc10e3b27bc69f7",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-actual-full-comparison.jpg",
+      "published_sha256": "afc4a4abcebbc7b04de0c3d58b1dfbb82c8c70a29fd2df70edc10e3b27bc69f7"
+    },
+    {
+      "original": "run/v5b-actual-head-comparison.jpg",
+      "original_sha256": "d41092ff040e93493d4ee5fa43761cd9954df584c5ef6f704989518967377b09",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-actual-head-comparison.jpg",
+      "published_sha256": "d41092ff040e93493d4ee5fa43761cd9954df584c5ef6f704989518967377b09"
+    },
+    {
+      "original": "run/v5b-adaptive-plan.json",
+      "original_sha256": "bbe93607f0511eea2f1962165872e7520f1e043b773c8e3e670a25c0ac791785",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-adaptive-plan.json",
+      "published_sha256": "bbe93607f0511eea2f1962165872e7520f1e043b773c8e3e670a25c0ac791785"
+    },
+    {
+      "original": "run/v5b-checkpoint.sha256",
+      "original_sha256": "6721271fc90c2cbb4c70cbfcaf4c7eb36823e7be38c765cd0c2b60d9d9a2e4cd",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-checkpoint.sha256",
+      "published_sha256": "6721271fc90c2cbb4c70cbfcaf4c7eb36823e7be38c765cd0c2b60d9d9a2e4cd"
+    },
+    {
+      "original": "run/v5b-contacts.json",
+      "original_sha256": "62d91645aea234e8201b245e7aed956a87ed44ce17a4265dfd2bdbfa9266595b",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-contacts.json",
+      "published_sha256": "62d91645aea234e8201b245e7aed956a87ed44ce17a4265dfd2bdbfa9266595b"
+    },
+    {
+      "original": "run/v5b-group-delta.json",
+      "original_sha256": "3152e7956eb472963446e7a95fe728f78553ea758ff62b4143105fcbb34384d8",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-group-delta.json",
+      "published_sha256": "3152e7956eb472963446e7a95fe728f78553ea758ff62b4143105fcbb34384d8"
+    },
+    {
+      "original": "run/v5b-layer-correction-receipt.json",
+      "original_sha256": "e3c3cad65f1f6fbeaffdefbeb5d69eb1d4aee5c21bf9cd3cd3fcf924400322ec",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-layer-correction-receipt.json",
+      "published_sha256": "e3c3cad65f1f6fbeaffdefbeb5d69eb1d4aee5c21bf9cd3cd3fcf924400322ec"
+    },
+    {
+      "original": "run/v5b-pose1-contacts.json",
+      "original_sha256": "3a8f12fb46d18a4b1591561feda6021d1bd3298689681e2fbaf08006fc93b942",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-pose1-contacts.json",
+      "published_sha256": "3a8f12fb46d18a4b1591561feda6021d1bd3298689681e2fbaf08006fc93b942"
+    },
+    {
+      "original": "run/v5b-pose3-contacts.json",
+      "original_sha256": "16a1535daa591cbd6ff8237aabc7e2e74ce61ece1f87551c4bb5d29f4cf5db8f",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-pose3-contacts.json",
+      "published_sha256": "16a1535daa591cbd6ff8237aabc7e2e74ce61ece1f87551c4bb5d29f4cf5db8f"
+    },
+    {
+      "original": "run/v5b-source-preservation.json",
+      "original_sha256": "5fcd08e5f93c3ba84418361a4fb43f48056d0cf7a56cf09c22593fb3da381163",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-source-preservation.json",
+      "published_sha256": "5fcd08e5f93c3ba84418361a4fb43f48056d0cf7a56cf09c22593fb3da381163"
+    },
+    {
+      "original": "run/v5b-stock.png",
+      "original_sha256": "2a40b07bd1914e34727aad0f2a8b3dd6cc24b522f3904d20e356e8e7c2ff5ce0",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-stock.png",
+      "published_sha256": "2a40b07bd1914e34727aad0f2a8b3dd6cc24b522f3904d20e356e8e7c2ff5ce0"
+    },
+    {
+      "original": "run/v5b-topology-native.json",
+      "original_sha256": "524964548b2859ca27b9d0d04cf3e5912fff5ffa36e594087cb8b879fe954d1e",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-topology-native.json",
+      "published_sha256": "524964548b2859ca27b9d0d04cf3e5912fff5ffa36e594087cb8b879fe954d1e"
+    },
+    {
+      "original": "run/v5b-topology-native.py",
+      "original_sha256": "dba38f0fa2a6174645ef357f8fb4b5a0f58563360263ce3d67e047589b389eba",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-topology-native.py",
+      "published_sha256": "dba38f0fa2a6174645ef357f8fb4b5a0f58563360263ce3d67e047589b389eba"
+    },
+    {
+      "original": "run/v5b-user-summary-full.jpg",
+      "original_sha256": "07df87acea5651756e92efb4e60cb701a3c8fbeca3741de6fc7c1abaecc408a6",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-user-summary-full.jpg",
+      "published_sha256": "07df87acea5651756e92efb4e60cb701a3c8fbeca3741de6fc7c1abaecc408a6"
+    },
+    {
+      "original": "run/v5b-user-summary-head.jpg",
+      "original_sha256": "5cf8a10484dee5d405e5b283b77eaf2ffb5a7fc87fe476c2202d39eb115ff81d",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-user-summary-head.jpg",
+      "published_sha256": "5cf8a10484dee5d405e5b283b77eaf2ffb5a7fc87fe476c2202d39eb115ff81d"
+    },
+    {
+      "original": "run/v5b-visibility.json",
+      "original_sha256": "60f20e5ab0a6599cd17f748357c97e00e395e372150c7dfa95030cbc9d395185",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-visibility.json",
+      "published_sha256": "60f20e5ab0a6599cd17f748357c97e00e395e372150c7dfa95030cbc9d395185"
+    },
+    {
+      "original": "run/v5b-wire-pose.png",
+      "original_sha256": "198d83cc7fe6bcd44b48baf22eef7080af79c84d56b027c0b1917bebc4ba02a5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-wire-pose.png",
+      "published_sha256": "198d83cc7fe6bcd44b48baf22eef7080af79c84d56b027c0b1917bebc4ba02a5"
+    },
+    {
+      "original": "run/v5b-witness-comparison-board.jpg",
+      "original_sha256": "38c21547b9cf80d7438fb914e2e7e79b04113577fc801ef55108f06a510a24f5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-witness-comparison-board.jpg",
+      "published_sha256": "38c21547b9cf80d7438fb914e2e7e79b04113577fc801ef55108f06a510a24f5"
+    },
+    {
+      "original": "run/v5b-witness-correct.py",
+      "original_sha256": "173459275cbf7311fa89388359e0672ac87b9d52f461175b27f097376b5ff3de",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-witness-correct.py",
+      "published_sha256": "173459275cbf7311fa89388359e0672ac87b9d52f461175b27f097376b5ff3de"
+    },
+    {
+      "original": "run/v5b-witness/actual-witness-board.jpg",
+      "original_sha256": "b739458cc6b26ad869c559571216ce9d4f5b6b37e8007bb935551b059030f7d5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-witness/actual-witness-board.jpg",
+      "published_sha256": "b739458cc6b26ad869c559571216ce9d4f5b6b37e8007bb935551b059030f7d5"
+    },
+    {
+      "original": "run/v5b-witness/private/rest-segments.npz",
+      "original_sha256": "71324fd452928e3340d680b80856bc49da0b5dd8ddd582e7cb046cd1b54b7a88",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 98356
+    },
+    {
+      "original": "run/v5b-witness/private/rest-visible-actual-witnesses.json",
+      "original_sha256": "0e97a6ea32812dacbd7f60cc43468555bbfd5659db11957eff073dee67000379",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 1388511
+    },
+    {
+      "original": "run/v5b-witness/result.json",
+      "original_sha256": "9e43d840f8ea09aa0a84d1e6f0c62553ccb524935b6e8f3afae6451747102113",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-witness/result.json",
+      "published_sha256": "9e43d840f8ea09aa0a84d1e6f0c62553ccb524935b6e8f3afae6451747102113"
+    },
+    {
+      "original": "run/v5b-workflow.md",
+      "original_sha256": "80aa2a9da20d6f5cd910d4172e76d5630cee53a7ad77ba3d96aae93c024a9fd5",
+      "kind": "original exact source-safe bytes",
+      "published": "run/v5b-workflow.md",
+      "published_sha256": "80aa2a9da20d6f5cd910d4172e76d5630cee53a7ad77ba3d96aae93c024a9fd5"
+    },
+    {
+      "original": "run/visibility.py",
+      "original_sha256": "ef656cc96d7eeca03a5968c16dfb16afcc6e267580bbe5e2ee3d5ec76dfc06b2",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "run/visibility.py",
+      "published_sha256": "3b9df61a77cfc297ee0b8fde31d13527a640207d167ff174ec00877cfd611039",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "run/willow-r2-v1.glb",
+      "original_sha256": "f71de92e073706229f3cf8c1c359c7ce8939209605d3425cbc6842b2bab3b6a6",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5211688
+    },
+    {
+      "original": "run/willow-r2-v2.glb",
+      "original_sha256": "aac0826379c9b19204db7f0360bc5371eb1d8e3c8b11a3d739de6059684bec45",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5219576
+    },
+    {
+      "original": "run/willow-r2-v3.glb",
+      "original_sha256": "ca6abc5f821db0f68e2261af8af6cb5aa58e4eb11151455ece9674c24231c397",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5195104
+    },
+    {
+      "original": "run/willow-r2-v4.glb",
+      "original_sha256": "e3fa47ab814a680907b5cb7f2d4eeefa8c41462558590d4deb7bd9a5e81e5c24",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5227064
+    },
+    {
+      "original": "run/willow-r2-v4b.glb",
+      "original_sha256": "91da3748d2cd38687b19664273ba78ec34f32818a182107a60423e9fb5a18937",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5240312
+    },
+    {
+      "original": "run/willow-r2-v4c.glb",
+      "original_sha256": "5581eab7c6b27234c1f9a0b970dcb8cede3cb543734ae30818c5df414004aa78",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5238104
+    },
+    {
+      "original": "run/willow-r2-v5.glb",
+      "original_sha256": "ba4de38b3e1ecf22d27e1e55337576a52b771e9336fb2ab5248713780e390c1d",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5251536
+    },
+    {
+      "original": "run/willow-r2-v5b.glb",
+      "original_sha256": "0580799542fdfd9eed0c935c5b86687cd17f1003721283d7f00c9fcebc061059",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5250432
+    },
+    {
+      "original": "sleeve/audit.py",
+      "original_sha256": "79e3f8cd9581ffcab1e1709e6715c2acd26c6ba59c57bdfde0880efd2368e9b9",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/audit.py",
+      "published_sha256": "79e3f8cd9581ffcab1e1709e6715c2acd26c6ba59c57bdfde0880efd2368e9b9"
+    },
+    {
+      "original": "sleeve/baseline-contact.json",
+      "original_sha256": "34cd7a3af1273f6fa02144401effd7da8763a21561a3762ffc408a03cfa969b4",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/baseline-contact.json",
+      "published_sha256": "34cd7a3af1273f6fa02144401effd7da8763a21561a3762ffc408a03cfa969b4"
+    },
+    {
+      "original": "sleeve/build-v6a.py",
+      "original_sha256": "502146758b33ac0af41e2c9229bef163359a26a1a26095f6fb330b626f8829ab",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/build-v6a.py",
+      "published_sha256": "502146758b33ac0af41e2c9229bef163359a26a1a26095f6fb330b626f8829ab"
+    },
+    {
+      "original": "sleeve/build.py",
+      "original_sha256": "ff31d1ae256e1ae8bf3367d8e16b8f00e3e673991833bf1823f98ace21ae83c3",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/build.py",
+      "published_sha256": "ff31d1ae256e1ae8bf3367d8e16b8f00e3e673991833bf1823f98ace21ae83c3"
+    },
+    {
+      "original": "sleeve/capture-close.py",
+      "original_sha256": "b370cc9d2b34fe56fdfa31a105a9d618873e1ce5211b573ecb37c771e7217234",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/capture-close.py",
+      "published_sha256": "b370cc9d2b34fe56fdfa31a105a9d618873e1ce5211b573ecb37c771e7217234"
+    },
+    {
+      "original": "sleeve/close-cameras.json",
+      "original_sha256": "a010554a3fdae2509e2598e7ef203b610853f0bfd12395be2b2855123b962b51",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/close-cameras.json",
+      "published_sha256": "a010554a3fdae2509e2598e7ef203b610853f0bfd12395be2b2855123b962b51"
+    },
+    {
+      "original": "sleeve/compare.py",
+      "original_sha256": "e2f84cafe51a477ba46b0e825064c5fff41996bba7663483e09acf8ec90da683",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "sleeve/compare.py",
+      "published_sha256": "12b7e0735af6d590bbff355b5d8fc0aed37caa927096046bc8b49bf3008031e7",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "sleeve/plan.json",
+      "original_sha256": "8301836d6d3e855a69b3419164f32ddc6acdd4cce788401e7ddffc2997a96df2",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/plan.json",
+      "published_sha256": "8301836d6d3e855a69b3419164f32ddc6acdd4cce788401e7ddffc2997a96df2"
+    },
+    {
+      "original": "sleeve/preregistered.sha256",
+      "original_sha256": "56c50025841e0c71fac342934723cdbfee7c57c838ba3754afe2cd6ac211e471",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/preregistered.sha256",
+      "published_sha256": "56c50025841e0c71fac342934723cdbfee7c57c838ba3754afe2cd6ac211e471"
+    },
+    {
+      "original": "sleeve/source-grid.py",
+      "original_sha256": "4e9ec2f592ea1e201e1c345432487e2ae4961582b4756c3e067776031963dea6",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "sleeve/source-grid.py",
+      "published_sha256": "a2d303ea7275fac4fc16c98547b24d2323e8c65b212565df7b890a89656bd789",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "sleeve/source-sleeve-grid.jpg",
+      "original_sha256": "12d34dde3c098a681fba20aaefd2efb862718e61ecfbecb7f718b8190c25cc58",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/source-sleeve-grid.jpg",
+      "published_sha256": "12d34dde3c098a681fba20aaefd2efb862718e61ecfbecb7f718b8190c25cc58"
+    },
+    {
+      "original": "sleeve/v5b-close.png",
+      "original_sha256": "2f8730a91e64f524c8f17e0ee533fa5c0b9dafabe43c1aa2aa642185d7e4964d",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v5b-close.png",
+      "published_sha256": "2f8730a91e64f524c8f17e0ee533fa5c0b9dafabe43c1aa2aa642185d7e4964d"
+    },
+    {
+      "original": "sleeve/v6a-build.json",
+      "original_sha256": "b4fe200bfe7c6b19a0509b6c87ebd2faa0f3e143845507b25a31531ad8f5332a",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6a-build.json",
+      "published_sha256": "b4fe200bfe7c6b19a0509b6c87ebd2faa0f3e143845507b25a31531ad8f5332a"
+    },
+    {
+      "original": "sleeve/v6a-contacts.json",
+      "original_sha256": "1cc34983f15ce2c99a42608190442d74a9cbaa15c02a16f2d781c3661ace3f1e",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6a-contacts.json",
+      "published_sha256": "1cc34983f15ce2c99a42608190442d74a9cbaa15c02a16f2d781c3661ace3f1e"
+    },
+    {
+      "original": "sleeve/v6a-preserve.sha256",
+      "original_sha256": "21dea26f05face7ad29ad157ae063cf4b8fa3d6bb714668bcd47ecba9c96dbfd",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6a-preserve.sha256",
+      "published_sha256": "21dea26f05face7ad29ad157ae063cf4b8fa3d6bb714668bcd47ecba9c96dbfd"
+    },
+    {
+      "original": "sleeve/v6a-stock.png",
+      "original_sha256": "1ffaacad1e4ec357c426aabe030354f30773a988b6712c69e73553f5049e4ce9",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6a-stock.png",
+      "published_sha256": "1ffaacad1e4ec357c426aabe030354f30773a988b6712c69e73553f5049e4ce9"
+    },
+    {
+      "original": "sleeve/v6b-build.json",
+      "original_sha256": "ead297288d758390713053be5666e48718818787541997c4b2d8b1bf8f518644",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-build.json",
+      "published_sha256": "ead297288d758390713053be5666e48718818787541997c4b2d8b1bf8f518644"
+    },
+    {
+      "original": "sleeve/v6b-checkpoint.sha256",
+      "original_sha256": "4bff203cfa5b686b7c1983bdb97b33c7d5aad442fbfc913f153b0c3547337306",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-checkpoint.sha256",
+      "published_sha256": "4bff203cfa5b686b7c1983bdb97b33c7d5aad442fbfc913f153b0c3547337306"
+    },
+    {
+      "original": "sleeve/v6b-close-comparison.jpg",
+      "original_sha256": "3dcc803cecd34dc80c88b545a792f10d513c5b044154838f61db3671d7be8e8c",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-close-comparison.jpg",
+      "published_sha256": "3dcc803cecd34dc80c88b545a792f10d513c5b044154838f61db3671d7be8e8c"
+    },
+    {
+      "original": "sleeve/v6b-close.png",
+      "original_sha256": "b5a4683c613d0a84070db48e45c9d0a5955471c761dcd5b06fd69b0ed826d44b",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-close.png",
+      "published_sha256": "b5a4683c613d0a84070db48e45c9d0a5955471c761dcd5b06fd69b0ed826d44b"
+    },
+    {
+      "original": "sleeve/v6b-comparison.json",
+      "original_sha256": "165c1edc8d4af12d7227d64ff0556bb69c5217fcf0dd025a8ae9e7ac0b6914c8",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-comparison.json",
+      "published_sha256": "165c1edc8d4af12d7227d64ff0556bb69c5217fcf0dd025a8ae9e7ac0b6914c8"
+    },
+    {
+      "original": "sleeve/v6b-contacts.json",
+      "original_sha256": "f1dde6666b5a1814f711274310b790095d810711a0c3e9b3e8e77aa80df55606",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-contacts.json",
+      "published_sha256": "f1dde6666b5a1814f711274310b790095d810711a0c3e9b3e8e77aa80df55606"
+    },
+    {
+      "original": "sleeve/v6b-full-comparison.jpg",
+      "original_sha256": "0702d830604c542fd1c23717a56c70408a2bb4eae83451754ca676a14eab244a",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-full-comparison.jpg",
+      "published_sha256": "0702d830604c542fd1c23717a56c70408a2bb4eae83451754ca676a14eab244a"
+    },
+    {
+      "original": "sleeve/v6b-guard.json",
+      "original_sha256": "dd414ee547df6829a1f259a0914e8329ef8ca5fce8d432715e190dfa25569b38",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-guard.json",
+      "published_sha256": "dd414ee547df6829a1f259a0914e8329ef8ca5fce8d432715e190dfa25569b38"
+    },
+    {
+      "original": "sleeve/v6b-native-proof.json",
+      "original_sha256": "c5cd04f3eb62bb97b22a6e1517193369efd6a6b927a442d85fb28a53841c0ba5",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-native-proof.json",
+      "published_sha256": "c5cd04f3eb62bb97b22a6e1517193369efd6a6b927a442d85fb28a53841c0ba5"
+    },
+    {
+      "original": "sleeve/v6b-stock.png",
+      "original_sha256": "9ba2d9ad0f404fba546c2c938512e96e879e0a1ad9a18544b796d62a91322f59",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-stock.png",
+      "published_sha256": "9ba2d9ad0f404fba546c2c938512e96e879e0a1ad9a18544b796d62a91322f59"
+    },
+    {
+      "original": "sleeve/v6b-user-detail.jpg",
+      "original_sha256": "eb0df8d5415d54548e24bca34c6a095d117df6c2d9b155bb93be3f3d481ef949",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/v6b-user-detail.jpg",
+      "published_sha256": "eb0df8d5415d54548e24bca34c6a095d117df6c2d9b155bb93be3f3d481ef949"
+    },
+    {
+      "original": "sleeve/verify.py",
+      "original_sha256": "77b9e249007e05385071a1595151860d98bdf34677c057ab438a6ee289bd4f1d",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/verify.py",
+      "published_sha256": "77b9e249007e05385071a1595151860d98bdf34677c057ab438a6ee289bd4f1d"
+    },
+    {
+      "original": "sleeve/willow-v6a.glb",
+      "original_sha256": "56c4b1b676446403c87b72625f4a1141131ea761dac246d2b489adf4911faa0f",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5279692
+    },
+    {
+      "original": "sleeve/willow-v6b.glb",
+      "original_sha256": "3668b7a1329ef4e898806d34cd6cc1744e833c7ff69ff2fe124b8cd81232b524",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5279696
+    },
+    {
+      "original": "sleeve/workflow.md",
+      "original_sha256": "aaf0d1bba5bc0c0107a503ed8d66079f46dfc900e23c4ebae0638b5fd13edc65",
+      "kind": "original exact source-safe bytes",
+      "published": "sleeve/workflow.md",
+      "published_sha256": "aaf0d1bba5bc0c0107a503ed8d66079f46dfc900e23c4ebae0638b5fd13edc65"
+    },
+    {
+      "original": "tip/baseline-training.json",
+      "original_sha256": "6787ff44c2b930f75d33c4f4b663fa7c1167e151a1e9a26d8b84a8bb1d526d08",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/baseline-training.json",
+      "published_sha256": "6787ff44c2b930f75d33c4f4b663fa7c1167e151a1e9a26d8b84a8bb1d526d08"
+    },
+    {
+      "original": "tip/capture-film.py",
+      "original_sha256": "38848b66a77979151a0128000d6f3165d1e8a9e8a4367531ec40e8e40cf2a37a",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/capture-film.py",
+      "published_sha256": "38848b66a77979151a0128000d6f3165d1e8a9e8a4367531ec40e8e40cf2a37a"
+    },
+    {
+      "original": "tip/compare.py",
+      "original_sha256": "28c6418261e8c2ced91667101edfae948019b80ea0bc5628fe16cae3c7ab8251",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "tip/compare.py",
+      "published_sha256": "5f054fa3d90e06e2a1e0d509cab03736080fafecf910637c42834df3ea7f1d71",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "tip/film-cameras.json",
+      "original_sha256": "c393ef72a7a107db129a885fea28c5808d748a7ff7a6670d5dff277d490b7958",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/film-cameras.json",
+      "published_sha256": "c393ef72a7a107db129a885fea28c5808d748a7ff7a6670d5dff277d490b7958"
+    },
+    {
+      "original": "tip/fit.py",
+      "original_sha256": "28a2753ff37cdd871463fcd3b11a8c0f791a857d0474228d01931be2e7b9c408",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "tip/fit.py",
+      "published_sha256": "5fb5c3b2228b042a5d1bd53995ac045e3eb25b505d97465c159058e297e9851d",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 3
+    },
+    {
+      "original": "tip/native-observation.json",
+      "original_sha256": "d8ac23125da593050ff4aed973ec0bbd581fc6362b1b65a3447e48c2aa2017a4",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/native-observation.json",
+      "published_sha256": "d8ac23125da593050ff4aed973ec0bbd581fc6362b1b65a3447e48c2aa2017a4"
+    },
+    {
+      "original": "tip/native-observation.py",
+      "original_sha256": "3b7eb0ab720437f583cec285cda8ea484cd15d7ac7af210a29c168c6773c539e",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "tip/native-observation.py",
+      "published_sha256": "2988d923706cc76f043d6cdc8b21cb24735c3aad6d4ed3da9d9038a58dae6a81",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 2
+    },
+    {
+      "original": "tip/native-source-trace-board.jpg",
+      "original_sha256": "08e7aa791a95922ba97a6b6b5c5541cb25ce75b7368ba5b50dc63aece3fe5223",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/native-source-trace-board.jpg",
+      "published_sha256": "08e7aa791a95922ba97a6b6b5c5541cb25ce75b7368ba5b50dc63aece3fe5223"
+    },
+    {
+      "original": "tip/occlusion-diagnostic.py",
+      "original_sha256": "6a44c3c2aca4901bf68e836b0fdfea505e7c88e8c256385dc86adc57286360cd",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "tip/occlusion-diagnostic.py",
+      "published_sha256": "4c622966ca854178d340f668e84fcf05020d1914e26d2651b7d7657f104fb27f",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "tip/plan.json",
+      "original_sha256": "fd34263a9d0b8b1229b8df789680db2b6d638c05bd3ec44bac0f0161f3cd7a93",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/plan.json",
+      "published_sha256": "fd34263a9d0b8b1229b8df789680db2b6d638c05bd3ec44bac0f0161f3cd7a93"
+    },
+    {
+      "original": "tip/preheld.sha256",
+      "original_sha256": "a7f37e296123b4bd13e336e4393436a05422034607b6d8e5dca562f73e2179ce",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/preheld.sha256",
+      "published_sha256": "a7f37e296123b4bd13e336e4393436a05422034607b6d8e5dca562f73e2179ce"
+    },
+    {
+      "original": "tip/prereg.sha256",
+      "original_sha256": "cb262d20f5aab9443b706bbee379301a3af1ffe654f859559ce151b569d2bcd7",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/prereg.sha256",
+      "published_sha256": "cb262d20f5aab9443b706bbee379301a3af1ffe654f859559ce151b569d2bcd7"
+    },
+    {
+      "original": "tip/qualify.py",
+      "original_sha256": "32bb3da0045df8805294609dc698810dd73b23266d650a22f638335562cbcf3e",
+      "kind": "reversible explicit external path-only adapter",
+      "published": "tip/qualify.py",
+      "published_sha256": "e58a276557b5ba19bd0b3142a2f8307f244c6513b86b8c4c4c95938bf516147a",
+      "reversed_exact_original_bytes": true,
+      "substitutions": 1
+    },
+    {
+      "original": "tip/selection.json",
+      "original_sha256": "99072518b6f8a89419f7a44aacf9c3866dd99202734459e558751a3c049af322",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/selection.json",
+      "published_sha256": "99072518b6f8a89419f7a44aacf9c3866dd99202734459e558751a3c049af322"
+    },
+    {
+      "original": "tip/v6b-all7.json",
+      "original_sha256": "98030957c0a47814cc45088d07e46d2732bd035ea5b7a5078d77e36cdd971511",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-all7.json",
+      "published_sha256": "98030957c0a47814cc45088d07e46d2732bd035ea5b7a5078d77e36cdd971511"
+    },
+    {
+      "original": "tip/v6b-contacts.json",
+      "original_sha256": "d94c66cbe031c9b6a2cbed59714aab5a5c12cbb6fdc90e04a6f8039b28477c70",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-contacts.json",
+      "published_sha256": "d94c66cbe031c9b6a2cbed59714aab5a5c12cbb6fdc90e04a6f8039b28477c70"
+    },
+    {
+      "original": "tip/v6b-film-stock.png",
+      "original_sha256": "cb4cca9e2d80787a7217bf5765ee25caf0602a3636e971b830ac642b3e6b4e8b",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-film-stock.png",
+      "published_sha256": "cb4cca9e2d80787a7217bf5765ee25caf0602a3636e971b830ac642b3e6b4e8b"
+    },
+    {
+      "original": "tip/v6b-occlusion.json",
+      "original_sha256": "7f381f7a20f4ec5f9850921214e6ecf8ea9c3fb7b0a2b4189e2f318877f080d2",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-occlusion.json",
+      "published_sha256": "7f381f7a20f4ec5f9850921214e6ecf8ea9c3fb7b0a2b4189e2f318877f080d2"
+    },
+    {
+      "original": "tip/v6b-visibility.json",
+      "original_sha256": "2c970a6f18a53917fceea1b4ea0b5f037bbda11b59287ca1c6e4b67235e7e724",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-visibility.json",
+      "published_sha256": "2c970a6f18a53917fceea1b4ea0b5f037bbda11b59287ca1c6e4b67235e7e724"
+    },
+    {
+      "original": "tip/v6b-witness/actual-witness-board.jpg",
+      "original_sha256": "16383386c8994bb6f1e00ecdf24d06db927fdbf7094e44bebf983c2381b4cb04",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-witness/actual-witness-board.jpg",
+      "published_sha256": "16383386c8994bb6f1e00ecdf24d06db927fdbf7094e44bebf983c2381b4cb04"
+    },
+    {
+      "original": "tip/v6b-witness/result.json",
+      "original_sha256": "f05ea2aaaf9fd51f16079f3544ff4d4d7259ff78622952df91e256dd330bc3ec",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v6b-witness/result.json",
+      "published_sha256": "f05ea2aaaf9fd51f16079f3544ff4d4d7259ff78622952df91e256dd330bc3ec"
+    },
+    {
+      "original": "tip/v7-checkpoint.sha256",
+      "original_sha256": "005f2867ffd5fce59929f9e5a50a61a2f43780ed029f1260ded37aaf3fdda1fe",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7-checkpoint.sha256",
+      "published_sha256": "005f2867ffd5fce59929f9e5a50a61a2f43780ed029f1260ded37aaf3fdda1fe"
+    },
+    {
+      "original": "tip/v7a-build.json",
+      "original_sha256": "d57261b6d5e794d2613c2147bea30f8db3c01f661a2c75cfcbb0d729d41042b8",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7a-build.json",
+      "published_sha256": "d57261b6d5e794d2613c2147bea30f8db3c01f661a2c75cfcbb0d729d41042b8"
+    },
+    {
+      "original": "tip/v7a-training.json",
+      "original_sha256": "f2c0faef6320da072cf65ccf6f800fed3717d1187dce00039e20f981eef37ba7",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7a-training.json",
+      "published_sha256": "f2c0faef6320da072cf65ccf6f800fed3717d1187dce00039e20f981eef37ba7"
+    },
+    {
+      "original": "tip/v7b-all7.json",
+      "original_sha256": "ad2cda361e8fd50d341ae2814968413a4169b77d6d11ae72e74dd05162017895",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-all7.json",
+      "published_sha256": "ad2cda361e8fd50d341ae2814968413a4169b77d6d11ae72e74dd05162017895"
+    },
+    {
+      "original": "tip/v7b-build.json",
+      "original_sha256": "16ee46630a644f7537185845dbeb6ae07c28aece8eb1d6b3160ec86e00cee9a9",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-build.json",
+      "published_sha256": "16ee46630a644f7537185845dbeb6ae07c28aece8eb1d6b3160ec86e00cee9a9"
+    },
+    {
+      "original": "tip/v7b-contacts.json",
+      "original_sha256": "4a97d9e757504cbf2067c8ea43a0878cad8c8085f82ab25f67c52fe36b8848ac",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-contacts.json",
+      "published_sha256": "4a97d9e757504cbf2067c8ea43a0878cad8c8085f82ab25f67c52fe36b8848ac"
+    },
+    {
+      "original": "tip/v7b-film-stock.png",
+      "original_sha256": "7a56ba7e7e6c625bae63b69830072e1082c9943cf5741070812af8bfe74036a1",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-film-stock.png",
+      "published_sha256": "7a56ba7e7e6c625bae63b69830072e1082c9943cf5741070812af8bfe74036a1"
+    },
+    {
+      "original": "tip/v7b-fixed-head-comparison.jpg",
+      "original_sha256": "79fb813f7190e08e7302a6dd7560175487d2afb11b8f8023afa435f61222d9ae",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-fixed-head-comparison.jpg",
+      "published_sha256": "79fb813f7190e08e7302a6dd7560175487d2afb11b8f8023afa435f61222d9ae"
+    },
+    {
+      "original": "tip/v7b-native-proof.json",
+      "original_sha256": "39268c53d447b2fc9ed8a7957d32bb6744c0b6ba0c74534f90e5f45c144c2d2c",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-native-proof.json",
+      "published_sha256": "39268c53d447b2fc9ed8a7957d32bb6744c0b6ba0c74534f90e5f45c144c2d2c"
+    },
+    {
+      "original": "tip/v7b-occlusion.json",
+      "original_sha256": "fca7b64504eb8061179558ea7301d5c0e05e5cfcc90e48e85cf51e7588c05bbd",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-occlusion.json",
+      "published_sha256": "fca7b64504eb8061179558ea7301d5c0e05e5cfcc90e48e85cf51e7588c05bbd"
+    },
+    {
+      "original": "tip/v7b-stock.png",
+      "original_sha256": "64858e0e87c8c8a4fd5489e3d84442a26eddb225c7afebb7400f616d30ed3cda",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-stock.png",
+      "published_sha256": "64858e0e87c8c8a4fd5489e3d84442a26eddb225c7afebb7400f616d30ed3cda"
+    },
+    {
+      "original": "tip/v7b-training.json",
+      "original_sha256": "243c92e84df17d14c79009e9e6895257b4e4f212b488b3d3ae8020a2ba1250da",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-training.json",
+      "published_sha256": "243c92e84df17d14c79009e9e6895257b4e4f212b488b3d3ae8020a2ba1250da"
+    },
+    {
+      "original": "tip/v7b-user-film-comparison.jpg",
+      "original_sha256": "66e405f45fa09c6728bb2d31fbb49ef978e93230dcf629e447abc3bd7f2ea0c2",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-user-film-comparison.jpg",
+      "published_sha256": "66e405f45fa09c6728bb2d31fbb49ef978e93230dcf629e447abc3bd7f2ea0c2"
+    },
+    {
+      "original": "tip/v7b-visibility.json",
+      "original_sha256": "ce1aead0530cd04576ba019f50de187ba00eb7fc4e5ab44e46f81ac57d746b06",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-visibility.json",
+      "published_sha256": "ce1aead0530cd04576ba019f50de187ba00eb7fc4e5ab44e46f81ac57d746b06"
+    },
+    {
+      "original": "tip/v7b-witness/actual-witness-board.jpg",
+      "original_sha256": "3b3084388d7398120bed3dc7e6338ce351cc71fbadbd2bfd59246e80cf965263",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-witness/actual-witness-board.jpg",
+      "published_sha256": "3b3084388d7398120bed3dc7e6338ce351cc71fbadbd2bfd59246e80cf965263"
+    },
+    {
+      "original": "tip/v7b-witness/result.json",
+      "original_sha256": "aa3b7072b0dd72c4b9be7338df8620b4d92c9621b93de7aebc8b28818586b2b0",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7b-witness/result.json",
+      "published_sha256": "aa3b7072b0dd72c4b9be7338df8620b4d92c9621b93de7aebc8b28818586b2b0"
+    },
+    {
+      "original": "tip/v7c-build.json",
+      "original_sha256": "07bcfa4a0d441303370b693ff5b3ad6ba983da6e220f1b7aaf848a283f7758f2",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7c-build.json",
+      "published_sha256": "07bcfa4a0d441303370b693ff5b3ad6ba983da6e220f1b7aaf848a283f7758f2"
+    },
+    {
+      "original": "tip/v7c-training.json",
+      "original_sha256": "bbe48e31f3ab410db17d45f19f241f1f53efe34e035987d432c169e5b177927a",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7c-training.json",
+      "published_sha256": "bbe48e31f3ab410db17d45f19f241f1f53efe34e035987d432c169e5b177927a"
+    },
+    {
+      "original": "tip/v7d-build.json",
+      "original_sha256": "78e87977b3619aa57153e83c94411c9219e404064c72f88aec7142dc39ea38d5",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7d-build.json",
+      "published_sha256": "78e87977b3619aa57153e83c94411c9219e404064c72f88aec7142dc39ea38d5"
+    },
+    {
+      "original": "tip/v7d-training.json",
+      "original_sha256": "8e59684af5d51c630c13a30d5af8893e45d94ff800d0c8fb509388c251838676",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/v7d-training.json",
+      "published_sha256": "8e59684af5d51c630c13a30d5af8893e45d94ff800d0c8fb509388c251838676"
+    },
+    {
+      "original": "tip/verify.py",
+      "original_sha256": "56c047ecfa4cfdf113356bae3230c4405f778e383719396aa1f8fb65032ce5e6",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/verify.py",
+      "published_sha256": "56c047ecfa4cfdf113356bae3230c4405f778e383719396aa1f8fb65032ce5e6"
+    },
+    {
+      "original": "tip/willow-v7a.glb",
+      "original_sha256": "85bd18646e2f4b90ced6cde683996be259ffee0d8a0a9c146390f334ba8d1bd0",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5282452
+    },
+    {
+      "original": "tip/willow-v7b.glb",
+      "original_sha256": "218af3c60a55db08371db428e6e44f1a56b480e5b56c63be497c7a0021e6f95c",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5282448
+    },
+    {
+      "original": "tip/willow-v7c.glb",
+      "original_sha256": "6126a584ad9cf145fa06fe0096f644c142f195a6bc4861f579b77644f033833e",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5282452
+    },
+    {
+      "original": "tip/willow-v7d.glb",
+      "original_sha256": "00bda6e4e24135c21a5d492546e542133804ff8cff6a1c2afa89b4dec9262372",
+      "kind": "external exact dependency only; raw native geometry or private coordinate witness content not archived",
+      "bytes": 5282452
+    },
+    {
+      "original": "tip/workflow.md",
+      "original_sha256": "25b0f34db0e7f649d660b157b6d5e4a7c053fb1cebd0e55d04130c156b7a8acb",
+      "kind": "original exact source-safe bytes",
+      "published": "tip/workflow.md",
+      "published_sha256": "25b0f34db0e7f649d660b157b6d5e4a7c053fb1cebd0e55d04130c156b7a8acb"
+    }
+  ],
+  "scope": "All ten exact original author manifests verified; raw original native GLBs/full generated P/I mesh arrays/private witness coordinates withheld, exact historical dependency digests retained. Four verified exact shared canonical/historical Git helper paths referenced, not copied. Actual original procedural role controls and source-safe native/source/measurement figures retained. No model rerun.",
+  "current_reader_sha256": "ae60e01ba0268141f8c5d2f977478bf3159b15ab8ff152b3ede58446b0093ad0",
+  "thumbnail_derivation_sha256": "c6d4833a08c90a8de2bbc5862ec0444218eb7eca985444a2f831bb400da7b910"
+}

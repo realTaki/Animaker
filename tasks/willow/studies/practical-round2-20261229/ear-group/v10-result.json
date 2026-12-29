@@ -1,0 +1,476 @@
+{
+  "phase": "Willow practical V10 scoped two-new-terminal and retained hook group",
+  "started_utc": "2026-12-29T03:36:25Z",
+  "verified_utc": "2026-12-29T03:48:23Z",
+  "elapsed_wall_seconds": 718.0,
+  "source_hashes": {
+    "original_film": "e35a9852a5c5b38eead09fa7ada526218c4e12640d0c537bf45fe7d053aaa66b",
+    "source_control_table_sha256": "3ed7a1be121374d8789760828189e9619e624f1e240e54e60bc39d7f13712c12",
+    "same_frozen_toolkit_commit": "09860945e0aeff62bc9b5384dfb91a278fa96e90"
+  },
+  "baseline": "7c1f54656029969155cda4194854529a6aab5b5401c86756f528aa19f3d46c65",
+  "candidate": "6dbfb16f49472451c39d489396e7d876bba6bd6720e206de64390028b3b07150",
+  "actual_native_parts": 82,
+  "actual_triangles": 59960,
+  "train_and_held_actual_visible_native_aggregate": {
+    "V9": {
+      "train": {
+        "broad": {
+          "frames": 5,
+          "source_pixels": 3020,
+          "native_pixels": 2189,
+          "intersection": 997,
+          "IoU": 0.23670465337132005,
+          "coverage": 0.3301324503311258,
+          "tip_error_max_px": 104.94996620381212
+        },
+        "spike": {
+          "frames": 4,
+          "source_pixels": 378,
+          "native_pixels": 120,
+          "intersection": 0,
+          "IoU": 0.0,
+          "coverage": 0.0,
+          "tip_error_max_px": 75.43345310326866
+        },
+        "hook_fixed": {
+          "frames": 5,
+          "source_pixels": 6896,
+          "native_pixels": 6269,
+          "intersection": 5622,
+          "IoU": 0.7453267930531619,
+          "coverage": 0.8152552204176334,
+          "tip_error_max_px": null
+        },
+        "combined_broad_spike": {
+          "frames": 5,
+          "source_pixels": 3398,
+          "native_pixels": 2309,
+          "intersection": 997,
+          "IoU": 0.21167728237791933,
+          "coverage": 0.29340788699234843,
+          "tip_error_max_px": null
+        },
+        "combined_three_terminals": {
+          "frames": 5,
+          "source_pixels": 10294,
+          "native_pixels": 8578,
+          "intersection": 6619,
+          "IoU": 0.5401942381457602,
+          "coverage": 0.6429959199533709,
+          "tip_error_max_px": null
+        }
+      },
+      "held": {
+        "broad": {
+          "frames": 2,
+          "source_pixels": 1384,
+          "native_pixels": 672,
+          "intersection": 343,
+          "IoU": 0.20023350846468185,
+          "coverage": 0.24783236994219654,
+          "tip_error_max_px": 105.80713603969285
+        },
+        "spike": {
+          "frames": 2,
+          "source_pixels": 184,
+          "native_pixels": 18,
+          "intersection": 0,
+          "IoU": 0.0,
+          "coverage": 0.0,
+          "tip_error_max_px": 74.8622091264513
+        },
+        "hook_fixed": {
+          "frames": 2,
+          "source_pixels": 3310,
+          "native_pixels": 2639,
+          "intersection": 2514,
+          "IoU": 0.7318777292576419,
+          "coverage": 0.7595166163141994,
+          "tip_error_max_px": null
+        },
+        "combined_broad_spike": {
+          "frames": 2,
+          "source_pixels": 1568,
+          "native_pixels": 690,
+          "intersection": 343,
+          "IoU": 0.17911227154046996,
+          "coverage": 0.21875,
+          "tip_error_max_px": null
+        },
+        "combined_three_terminals": {
+          "frames": 2,
+          "source_pixels": 4878,
+          "native_pixels": 3329,
+          "intersection": 2857,
+          "IoU": 0.534018691588785,
+          "coverage": 0.585690856908569,
+          "tip_error_max_px": null
+        }
+      }
+    },
+    "V10": {
+      "train": {
+        "broad": {
+          "frames": 5,
+          "source_pixels": 3020,
+          "native_pixels": 2767,
+          "intersection": 2581,
+          "IoU": 0.8050530255770431,
+          "coverage": 0.854635761589404,
+          "tip_error_max_px": 1.76451509196576
+        },
+        "spike": {
+          "frames": 4,
+          "source_pixels": 378,
+          "native_pixels": 288,
+          "intersection": 272,
+          "IoU": 0.6903553299492385,
+          "coverage": 0.7195767195767195,
+          "tip_error_max_px": 2.244836566911396
+        },
+        "hook_fixed": {
+          "frames": 5,
+          "source_pixels": 6896,
+          "native_pixels": 6269,
+          "intersection": 5622,
+          "IoU": 0.7453267930531619,
+          "coverage": 0.8152552204176334,
+          "tip_error_max_px": null
+        },
+        "combined_broad_spike": {
+          "frames": 5,
+          "source_pixels": 3398,
+          "native_pixels": 3055,
+          "intersection": 2853,
+          "IoU": 0.7925,
+          "coverage": 0.8396115361977634,
+          "tip_error_max_px": null
+        },
+        "combined_three_terminals": {
+          "frames": 5,
+          "source_pixels": 10294,
+          "native_pixels": 9324,
+          "intersection": 8475,
+          "IoU": 0.7605671722157408,
+          "coverage": 0.8232951233728385,
+          "tip_error_max_px": null
+        }
+      },
+      "held": {
+        "broad": {
+          "frames": 2,
+          "source_pixels": 1384,
+          "native_pixels": 1224,
+          "intersection": 1139,
+          "IoU": 0.775357385976855,
+          "coverage": 0.8229768786127167,
+          "tip_error_max_px": 3.3185590372732836
+        },
+        "spike": {
+          "frames": 2,
+          "source_pixels": 184,
+          "native_pixels": 164,
+          "intersection": 131,
+          "IoU": 0.6036866359447005,
+          "coverage": 0.7119565217391305,
+          "tip_error_max_px": 1.8737456236660153
+        },
+        "hook_fixed": {
+          "frames": 2,
+          "source_pixels": 3310,
+          "native_pixels": 2639,
+          "intersection": 2514,
+          "IoU": 0.7318777292576419,
+          "coverage": 0.7595166163141994,
+          "tip_error_max_px": null
+        },
+        "combined_broad_spike": {
+          "frames": 2,
+          "source_pixels": 1568,
+          "native_pixels": 1388,
+          "intersection": 1270,
+          "IoU": 0.7532621589561092,
+          "coverage": 0.8099489795918368,
+          "tip_error_max_px": null
+        },
+        "combined_three_terminals": {
+          "frames": 2,
+          "source_pixels": 4878,
+          "native_pixels": 4027,
+          "intersection": 3784,
+          "IoU": 0.7389181800429604,
+          "coverage": 0.7757277572775728,
+          "tip_error_max_px": null
+        }
+      }
+    }
+  },
+  "actual_native_proof": {
+    "prior_sha256": "7c1f54656029969155cda4194854529a6aab5b5401c86756f528aa19f3d46c65",
+    "candidate_sha256": "6dbfb16f49472451c39d489396e7d876bba6bd6720e206de64390028b3b07150",
+    "active_native_parts": 82,
+    "active_nativeT": 59960,
+    "same_raw_source_buffer_prefix": true,
+    "all_topology_material_UV_JW_anim_exact": true,
+    "unchanged_other_80": true,
+    "selected_owners": {
+      "Willow hair v2 | Fringe | right broad overlapping sweep/0": {
+        "nativeV": 138,
+        "nativeT": 272,
+        "changedP": 41,
+        "exactRootAndCapV": 97,
+        "euler2_closed_positive_volume": true,
+        "volume_m3": 1.6341768383998845e-05,
+        "min_triangle_area_twice_m2": 2.4830077161031028e-08
+      },
+      "Willow hair v2 | Fringe | right outer crescent/0": {
+        "nativeV": 154,
+        "nativeT": 304,
+        "changedP": 41,
+        "exactRootAndCapV": 113,
+        "euler2_closed_positive_volume": true,
+        "volume_m3": 1.2577583988299462e-05,
+        "min_triangle_area_twice_m2": 1.5491025406877412e-08
+      }
+    },
+    "actual_pose_proofs": [
+      {
+        "pose": "rest",
+        "time": 0,
+        "unchangedOther80": true,
+        "both_actual_root_rows_exact": true,
+        "strict_pair_v9": 3388,
+        "strict_pair_v10": 3388,
+        "same_pair_ids": 3388,
+        "removed_pair_ids": 0,
+        "added_pair_ids": 0,
+        "zero_self_host_eye_body": true
+      },
+      {
+        "pose": "Willow_idle_turn_demo",
+        "time": 1.0,
+        "unchangedOther80": true,
+        "both_actual_root_rows_exact": true,
+        "strict_pair_v9": 3388,
+        "strict_pair_v10": 3388,
+        "same_pair_ids": 3388,
+        "removed_pair_ids": 0,
+        "added_pair_ids": 0,
+        "zero_self_host_eye_body": true
+      },
+      {
+        "pose": "Willow_idle_turn_demo",
+        "time": 3.0,
+        "unchangedOther80": true,
+        "both_actual_root_rows_exact": true,
+        "strict_pair_v9": 3388,
+        "strict_pair_v10": 3388,
+        "same_pair_ids": 3388,
+        "removed_pair_ids": 0,
+        "added_pair_ids": 0,
+        "zero_self_host_eye_body": true
+      },
+      {
+        "pose": "Shared hand flex diagnostic",
+        "time": 0.6,
+        "unchangedOther80": true,
+        "both_actual_root_rows_exact": true
+      }
+    ],
+    "elapsed_s": 10.098935576970689
+  },
+  "actual_exact_native_witness_counts": {
+    "V9": {
+      "strictTrianglePairs": 3388,
+      "qualifiedFullSegments": 3388,
+      "exposedAnyView": 1241,
+      "coveredEverySuppliedView": 2009,
+      "unknownNoExposedAndNotAllCovered": 138,
+      "exposedNearActualScalpAnyView": 32,
+      "actualVisibleScalpPixelsSum": 408
+    },
+    "V10": {
+      "strictTrianglePairs": 3388,
+      "qualifiedFullSegments": 3388,
+      "exposedAnyView": 1241,
+      "coveredEverySuppliedView": 2009,
+      "unknownNoExposedAndNotAllCovered": 138,
+      "exposedNearActualScalpAnyView": 32,
+      "actualVisibleScalpPixelsSum": 408
+    }
+  },
+  "actual_joint_order": {
+    "status": "no pair depth violation requiring adjustment",
+    "exact_training_both_target_shell_overlap_px": 4,
+    "actual_training_wrong_order_px": 0,
+    "sparse_constraint_count": 0,
+    "no_extra_offset_applied": true,
+    "fixed_other_shell_blockers_train_zero": true
+  },
+  "actual_f239_unscored_diagnostic": {
+    "source_spike_visible_mark": "null; unavailable/occluded in actual source f239, no numeric source polygon; diagnostic only, not invented truth",
+    "scope": "Target owner native visible pixel count conditional source Y band; cannot score absent source polygon or infer true hidden depth. Potential front-view overexposure remains.",
+    "records": {
+      "V9": {
+        "native_visible_spike_owner_at_f239_pixels_in_conditional_distal_Y_band": 442,
+        "native_world_tip_px": [
+          445.6936653543785,
+          389.83101778660665
+        ],
+        "actual_native_frontmost_pixel_near_tip_owner": "Willow hair v2 | Fringe | right outer crescent/0",
+        "whole_native_spike_visible_px": 9396
+      },
+      "V10": {
+        "native_visible_spike_owner_at_f239_pixels_in_conditional_distal_Y_band": 43,
+        "native_world_tip_px": [
+          411.88986033162473,
+          378.1657391586386
+        ],
+        "actual_native_frontmost_pixel_near_tip_owner": "head/0",
+        "whole_native_spike_visible_px": 8735
+      }
+    }
+  },
+  "stock_readback": {
+    "film-stock": {
+      "new": {
+        "mesh": 82,
+        "skin": 82,
+        "tri": 59960,
+        "vertices": 31631,
+        "attributes": {
+          "position": 82,
+          "normal": 82,
+          "uv": 82,
+          "skinIndex": 82,
+          "skinWeight": 82,
+          "color": 35,
+          "tangent": 2
+        },
+        "clips": [
+          {
+            "name": "Willow_idle_turn_demo",
+            "duration": 4,
+            "tracks": 5
+          },
+          {
+            "name": "Shared hand flex diagnostic",
+            "duration": 1.2000000476837158,
+            "tracks": 30
+          }
+        ],
+        "bounds": [
+          [
+            -0.31360405385494233,
+            0.004000003527849905,
+            -0.30322137431800367
+          ],
+          [
+            0.31360405385494233,
+            1.7853000270843506,
+            0.13255639376863837
+          ]
+        ],
+        "pose": {
+          "checked": 15,
+          "moved": 12,
+          "maxDelta": 0.020517792822661272
+        }
+      }
+    },
+    "stock": {
+      "new": {
+        "mesh": 82,
+        "skin": 82,
+        "tri": 59960,
+        "vertices": 31631,
+        "attributes": {
+          "position": 82,
+          "normal": 82,
+          "uv": 82,
+          "skinIndex": 82,
+          "skinWeight": 82,
+          "color": 35,
+          "tangent": 2
+        },
+        "clips": [
+          {
+            "name": "Willow_idle_turn_demo",
+            "duration": 4,
+            "tracks": 5
+          },
+          {
+            "name": "Shared hand flex diagnostic",
+            "duration": 1.2000000476837158,
+            "tracks": 30
+          }
+        ],
+        "bounds": [
+          [
+            -0.31360405385494233,
+            0.004000003527849905,
+            -0.30322137431800367
+          ],
+          [
+            0.31360405385494233,
+            1.7853000270843506,
+            0.13255639376863837
+          ]
+        ],
+        "pose": {
+          "checked": 15,
+          "moved": 12,
+          "maxDelta": 0.020517792822661272
+        }
+      }
+    },
+    "wire-pose": {
+      "new": {
+        "mesh": 82,
+        "skin": 82,
+        "tri": 59960,
+        "vertices": 31631,
+        "attributes": {
+          "position": 82,
+          "normal": 82,
+          "uv": 82,
+          "skinIndex": 82,
+          "skinWeight": 82,
+          "color": 35,
+          "tangent": 2
+        },
+        "clips": [
+          {
+            "name": "Willow_idle_turn_demo",
+            "duration": 4,
+            "tracks": 5
+          },
+          {
+            "name": "Shared hand flex diagnostic",
+            "duration": 1.2000000476837158,
+            "tracks": 30
+          }
+        ],
+        "bounds": [
+          [
+            -0.31360405385494233,
+            0.004000003527849905,
+            -0.30322137431800367
+          ],
+          [
+            0.31360405385494233,
+            1.7853000270843506,
+            0.13255639376863837
+          ]
+        ],
+        "pose": {
+          "checked": 15,
+          "moved": 12,
+          "maxDelta": 0.020517792822661272
+        }
+      }
+    }
+  },
+  "scope_and_limits": "All locked observed distal per-owner and physical checks pass. Actual shape visually improves at reference source angles. Three visible lower-terminal union only, not full lock identity or full groom. No actual source 3D truth, hidden support/depth/back unknown. Unqualified intermediate long leaf and scalp/long rear shape remain. Model residual hair crossings unchanged. Side source ear and forehead carrier imperfect, new front/side tips thin in appearance; f239 source spike null, cannot score. Root selects candidate scoped only; no art/default/canonical promotion."
+}

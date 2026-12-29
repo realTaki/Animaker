@@ -1,0 +1,92 @@
+{
+  "physical_head_gauge": {
+    "head_skin_top_world_m": 1.70008,
+    "visible_chin_world_m_approx": 1.445,
+    "eye_centres_world_m_approx": 1.55,
+    "head_skin_xmax_m": 0.10631
+  },
+  "head_sheet": {
+    "0": {
+      "x0_px": 281,
+      "y_anchor_px": 190,
+      "anchor_world_y_m": 1.55,
+      "scale_m_per_px": 0.0013,
+      "source_mark": "mid-eye line / front midline; chin y273"
+    },
+    "90": {
+      "x0_px": 181,
+      "y_anchor_px": 185,
+      "anchor_world_y_m": 1.55,
+      "scale_m_per_px": 0.0013,
+      "source_mark": "visible pupil x113, front world z approx .088; chin y265"
+    },
+    "180": {
+      "x0_px": 283,
+      "y_anchor_px": 49,
+      "anchor_world_y_m": 1.726,
+      "scale_m_per_px": 0.0013,
+      "source_mark": "rear crown excluding cowlick, inferred y from front head gauge; approximate"
+    },
+    "270": {
+      "x0_px": 208,
+      "y_anchor_px": 169,
+      "anchor_world_y_m": 1.55,
+      "scale_m_per_px": 0.00126,
+      "source_mark": "visible pupil x277, world z approx .087; chin y252"
+    },
+    "315": {
+      "x0_px": 194,
+      "y_anchor_px": 168,
+      "anchor_world_y_m": 1.55,
+      "scale_m_per_px": 0.00124,
+      "source_mark": "approximately rotated near/far pupils, y168; chin y252; deliberately held of fitting"
+    }
+  },
+  "body_sheet": {
+    "reference_resize": [
+      1350,
+      900
+    ],
+    "anchor_rows": [
+      [
+        0,
+        385,
+        200,
+        856,
+        60
+      ],
+      [
+        385,
+        710,
+        520,
+        859,
+        61
+      ],
+      [
+        710,
+        1005,
+        843,
+        855,
+        60
+      ],
+      [
+        1005,
+        1350,
+        1153,
+        855,
+        60
+      ]
+    ],
+    "yaw_nominal": [
+      0,
+      315,
+      270,
+      180
+    ],
+    "world_floor_y_m": 0,
+    "world_crown_y_m": 1.7,
+    "source": "historical fixed source-only registration, unchanged across all candidates"
+  },
+  "limits": "AI source illustrations/video are approximate independent projections, not calibrated ground truth; source registrations are fixed similarity only, no view-specific geometry warps. Head crops omit some long tails. Body sheet gives lower length and full silhouette. No pixel anchor is exact paired 3D correspondence.",
+  "use": "Training orthogonal front/rear/side; oblique 315 graphic and film f299/f439 descriptive non-optimized check; seen during preflight therefore not blinded holdouts."
+}
