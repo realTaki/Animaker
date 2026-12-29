@@ -1,0 +1,25 @@
+rest 148 148 145 3 [(5, 0, 0, 0), (8, 29, 33, 4), (9, 27, 31, 4), (13, 17, 17, 0), (14, 17, 17, 0), (17, 0, 0, 0), (18, 0, 0, 0), (31, 48, 48, 11), (52, 0, 0, 0)]
+blink half 148 148 145 3 [(5, 0, 0, 0), (8, 31, 25, 5), (9, 29, 23, 5), (13, 8, 6, 0), (14, 8, 6, 0), (17, 0, 0, 0), (18, 0, 0, 0), (31, 48, 48, 11), (52, 0, 0, 0)]
+blink closed 148 150 145 5 [(5, 0, 0, 0), (8, 39, 39, 0), (9, 39, 39, 1), (13, 30, 30, 0), (14, 30, 30, 0), (17, 0, 0, 0), (18, 0, 0, 0), (31, 48, 48, 11), (52, 0, 0, 0)]
+mouth half 0 0 0 0 [(5, 0, 0, 0), (8, 29, 33, 4), (9, 27, 31, 4), (13, 17, 17, 0), (14, 17, 17, 0), (17, 0, 0, 0), (18, 0, 0, 0), (31, 35, 48, 19), (52, 0, 0, 0)]
+mouth open 0 0 0 0 [(5, 0, 0, 0), (8, 29, 33, 4), (9, 27, 31, 4), (13, 17, 17, 0), (14, 17, 17, 0), (17, 0, 0, 0), (18, 0, 0, 0), (31, 0, 0, 0), (52, 0, 0, 0)]
+Traceback (most recent call last):
+  File "${ANIMAKE_PILOT_ROUND2_WORK}/donor-contact-audit.py", line 31, in <module>
+    (D/'stage/donor-contact-receipt.json').write_text(json.dumps({'nativeSourceSHA':hashlib.sha256(raw).hexdigest(),'candidateSHA':hashlib.sha256((D/'stage/pilot-round2.glb').read_bytes()).hexdigest(),'sourceScope':'same native semantic triangle IDs; physical native geometry only; excludes new brow/neck domains','rows':out},indent=2))
+                                                      ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+when serializing tuple item 0
+when serializing list item 0
+when serializing dict item 'firstNovel'
+when serializing list item 0
+when serializing dict item 'rows'

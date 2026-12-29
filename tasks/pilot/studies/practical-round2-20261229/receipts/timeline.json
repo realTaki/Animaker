@@ -1,0 +1,81 @@
+{
+  "rootLaunchUTC": "2026-12-29T02:21:00+00:00",
+  "firstRecordedWorkUTC": "2026-12-29T02:21:20+00:00",
+  "lastActualEvaluationUTC": "2026-12-29T03:06:12.559800+00:00",
+  "wallSecondsInclusiveLaunchToLastActualEvaluation": 2712.5598,
+  "wallSecondsRecordedWorkToLastEvaluation": 2692.5598,
+  "stageMarkers": {
+    "firstHeadExportUTC": "2026-12-29T02:28:25Z",
+    "firstHeadStockScreenshotUTC": "2026-12-29T02:29:08.140928Z",
+    "firstFullGLBUTC": "2026-12-29T02:36:51Z",
+    "firstReloadedFullScreenshotUTC": "2026-12-29T02:37:23.808041Z",
+    "firstGeometryArtReviewUTC": "2026-12-29T02:37:48Z (agent checkpoint, approximate seconds)",
+    "revisionGLBUTC": "2026-12-29T02:40:06Z",
+    "V3GLBUTC": "2026-12-29T02:43:03Z",
+    "firstMeasuredComparisonDeliveredUTC": "2026-12-29T02:44:58Z (agent message)",
+    "motionGLBUTC": "2026-12-29T02:45:43.243862Z",
+    "motionQAUTC": "2026-12-29T02:46:31.491570Z",
+    "artGLBUTC": "2026-12-29T02:48:27Z",
+    "priorAssistedGLBUTC": "2026-12-29T02:57:39Z",
+    "priorHostRepairGLBUTC": "2026-12-29T03:04:51Z",
+    "priorHostRepairQAUTC": "2026-12-29T03:06:17.106710Z"
+  },
+  "actualToolSeconds": {
+    "bodyMeasuredFunctionsFirst": {
+      "Torso · measured body, top, harness, articulated gloves": 0.728599663,
+      "Trousers · measured hip and leg field": 0.061419217000000116,
+      "Utility waist belt": 0.173557546,
+      "Knee armor": 0.07106799899999987,
+      "Boots · toe and ankle pattern": 0.222016934,
+      "Long coat · lapel, open panel, cuffs and sleeves": 0.298990346
+    },
+    "bodyMeasuredFunctionsSecond": {
+      "Torso · measured body, top, harness, articulated gloves": 0.5964672080000001,
+      "Trousers · measured hip and leg field": 0.05673764700000004,
+      "Utility waist belt": 0.1385691079999999,
+      "Knee armor": 0.06554994599999986,
+      "Boots · toe and ankle pattern": 0.11078040599999986,
+      "Long coat · lapel, open panel, cuffs and sleeves": 0.18770565799999986
+    },
+    "bodyMeasuredFunctionsFinal": {
+      "Torso · measured body, top, harness, articulated gloves": 0.5691759540000001,
+      "Trousers · measured hip and leg field": 0.048570588000000046,
+      "Utility waist belt": 0.1238262370000001,
+      "Knee armor": 0.06956875600000012,
+      "Boots · toe and ankle pattern": 0.10365019200000006,
+      "Long coat · lapel, open panel, cuffs and sleeves": 0.16914773799999988
+    },
+    "headV3": 3.8450062880292535,
+    "headArt": 3.959759092074819,
+    "fullNativeExportFirst": 3.463773012976162,
+    "fullNativeExportRevision": 3.5254995520226657,
+    "fullNativeExportV3": 3.359479978098534,
+    "fullNativeExportArt": 3.34072413505055,
+    "priorNativeExportAfterSourceRead": 2.3640549880219623,
+    "priorSourceContactDiagnosis": 139.54991784400772,
+    "priorViewDiagnostic": 8.451900542946532,
+    "priorPhysicalHostRepair": 2.846729714074172,
+    "allNativeQA": {
+      "first": 35.08052252593916,
+      "revision": 42.230185572989285,
+      "V3": 41.07338936906308,
+      "motion": 47.7702650759602,
+      "art-rejected": 40.900191418942995,
+      "prior-assisted": 70.46584150998387,
+      "prior-host-repair": 78.26080414094031
+    }
+  },
+  "interpretation": "Actual wall includes agent observation, script authoring/revisions, source review, command queue, CPU/browser rendering and root communication; per-tool seconds nonexclusive, some commands overlap. No fabricated human time or fixed 25s claim. Native screenshot timestamps and actual capture logs preserved. PHX disconnect after 02:58 actual prior board; reattached and first clock read 03:00:12Z, exact interruption duration unknown.",
+  "environment": {
+    "host": "Oracle PHX local isolated research; no Mac/Toronto",
+    "architecture": "aarch64",
+    "python": "3.14.4",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "opencv": "4.11.0",
+    "Pillow": "13.0.0",
+    "node": "22.22.1",
+    "browser": "stock Chromium + Three GLTFLoader local headless SwiftShader (actual existing approved path); unprivileged snap version query fails but exact native screenshot READY receipts preserved",
+    "concurrency": "three role workers plus existing research/owner; no new paid/GPU/model calls"
+  }
+}
