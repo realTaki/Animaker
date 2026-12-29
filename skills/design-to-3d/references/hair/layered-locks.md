@@ -4,6 +4,44 @@
 
 Think of anime hair as a composition of flowing, sculpted pieces. Work over the accepted bare head and use the reference to design where broad pieces emerge, turn, divide, overlap and taper. A visible hairstyle reads through its major surfaces and their rhythm. A hidden scalp liner can close genuine coverage gaps; the expressive silhouette and visible layering come from the pieces themselves. This pattern also suits feathers, leaves and overlapping plates.
 
+### First design the lock plan
+
+Treat hair segmentation as a design and observation task before making geometry.
+Estimate the number and shapes of *visible, independently flowing locks* from
+the original concept, fixed multiview images and turntable: follow the root
+direction, outer and internal visible rails, distinct tips, and changes in
+overlap. Make a per-lock sketch or table with a stable ID, approximate root
+footprint, tip, observed rails, centerline, width/taper, section family, layer,
+and visibility in each view. Use the reference's particular shape and rhythm to
+choose the count. A broad sheet with two independently curving terminals is a
+good candidate for two simpler overlapping leaf-like sweeps; a highlight or
+texture line may belong to one continuous surface. Straight hair benefits from
+long, simple centerlines with gentle source-supported changes of direction;
+reserve repeated alternating curvature for actual waves or curls.
+
+**Use image generation as a visual measuring aid.** When the boundaries or
+hidden layers are hard to read, give the image model the original front,
+profile, back and useful oblique images. Ask for a flat-color hair-only guide
+on the same head and camera geometry, with one repeatable color/ID per
+independent lock, matched silhouettes, visible roots/tips and over/under
+relationships. Ask for additional orthogonal views or a centerline/rail sketch
+of a difficult lock; leave unresolved occlusions marked unknown. Keep this
+proposed guide alongside the source, and compare every colored piece against
+the original views: count the supported tips, match IDs and layer transitions,
+and check extent, orientation and visibility. Revise inconsistent colors and
+partitions or collect a more informative view before fitting. An image model
+can readily suggest the decomposition; use source measurements and held views
+to determine which proposals are reliable. The real [Q3/e12](../../../../researches/Q3/e12/experiment.ipynb)
+colored sheet scored .97568 whole-mask IoU but only .3989 macro ID IoU, which
+shows why individual correspondence is worth inspecting even when the whole
+hair outline appears excellent.
+
+Build a small source-supported lock first using its measured orthogonal
+centerline or paired rails, a width/thickness function and the appropriate
+cross-section. Check its shape against both views, then place the next lock
+using the measured layer relation. This keeps the shape parameters and local
+correction manageable as the hairstyle grows.
+
 ### A practical first pass
 
 1. **Read flow and masses from the reference.** Mark the part/crown, hairline, ear exposure, major bangs, side groups, rear curtains, characteristic bends and curls. Trace the left/right visible rails of each plausible broad piece in front, profile, and oblique views. Annotate the observed intervals and infer only the necessary continuation behind an occluder. Compare actual source viewpoints against one shared registered head.
