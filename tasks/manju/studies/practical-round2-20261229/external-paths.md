@@ -18,3 +18,14 @@ Set only the roots needed by the selected historical replay. Each must identify 
 | BROWSER_WORK_DIR | Explicit browser-accessible temporary capture directory; use compatible already authorized local browser and toolkit |
 
 Historical SHA lists with path placeholders preserve the locked raw asset/hash contract, not the original private absolute path bytes. Their original author digests and the normalized-path file hashes are separately recorded. For stock capture config arguments, specify the chosen variables and run `python materialize-config.py archived-config.json fresh-replay-config.json` to create a new file with only those explicit value paths expanded. Read the relevant original capture scripts and externally verified mesh/marker dependencies before any full replay. The executed archive notebook reads only archived receipts and original comparison images.
+
+## Subsequent old-carrier neck/lid replay roots
+
+| Logical variable | Exact historical source layout required |
+|---|---|
+| ANIMAKE_MANJU_NECK_LONG_WORK / ANIMAKE_MANJU_NECK_ADAPTIVE_WORK / ANIMAKE_MANJU_NECK_WIDE_WORK | Actual separately sealed old native neck source/previous candidate and corresponding original external fit/profile/preflight inputs |
+| ANIMAKE_MANJU_INDEPENDENT_LID_WORK | Actual isolated independent optic/lid predecessor and private actual rim tables |
+| ANIMAKE_WILLOW_LEG_STUDY_WORK | Original existing independently authored Willow native leg measurement, source-safe utility replay only |
+| ANIMAKE_NATIVE_RIM_PROFILE_REPLAY_WORK | Fresh optional native profile reference verification output, no geometry export |
+
+For deduplicated exact original author files, archive-lineage records the first published path and source SHA. Materialize a copy in the intended historical external replay shape when required; the repository stores the original actual duplicate only once. Historical private native arrays referenced by separate original author lock digests remain external. The optional utility has a separate explicit CLI and exact source provenance [receipt](../../../../references/native-rim-profile/README.md).

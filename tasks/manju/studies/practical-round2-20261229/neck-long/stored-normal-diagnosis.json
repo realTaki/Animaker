@@ -1,0 +1,122 @@
+{
+  "candidateSHA256": "e258b5075ad97f94f1d46e4c92e7bae7eba3af4826309b5a5df5e456ab2a88bd",
+  "rows": [
+    {
+      "part": "head/0",
+      "subset": "old lower cap rim, retained sidewall actual",
+      "count": 72,
+      "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+        67.90059326451345,
+        86.80918006889627,
+        91.7842006044518,
+        91.96095964329021
+      ],
+      "storedNormalYMinMedianP95Max": [
+        -0.9957886338233948,
+        -0.9935256838798523,
+        -0.9908889472484589,
+        -0.9903252720832825
+      ],
+      "geometricNormalYMinMedianP95Max": [
+        -0.2896867445742605,
+        0.07479138602118968,
+        0.142133398523726,
+        0.14423497826954593
+      ]
+    },
+    {
+      "part": "skin.shared-body-field/0",
+      "subset": "native body lower ring",
+      "count": 16,
+      "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+        0.3477066072396775,
+        5.030454011708128,
+        8.423193240401657,
+        9.717628287173603
+      ],
+      "storedNormalYMinMedianP95Max": [
+        -0.1875133514404297,
+        0.03284587152302265,
+        0.1012674868106842,
+        0.12291664630174637
+      ],
+      "geometricNormalYMinMedianP95Max": [
+        -0.3468651104265076,
+        0.08089807151934125,
+        0.19671776969264942,
+        0.22672138294517732
+      ]
+    },
+    {
+      "part": "neck.local-bridge.old-carrier/0",
+      "subset": "new lower rim copied exact stored normals",
+      "count": 16,
+      "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+        4.79700363440132,
+        29.111201314811275,
+        47.33358177854588,
+        48.62830905894269
+      ],
+      "storedNormalYMinMedianP95Max": [
+        -0.1875133514404297,
+        0.03284587152302265,
+        0.1012674868106842,
+        0.12291664630174637
+      ],
+      "geometricNormalYMinMedianP95Max": [
+        -0.5289901663226463,
+        0.41354460616360156,
+        0.6142002303733544,
+        0.6142421460924951
+      ]
+    },
+    {
+      "part": "neck.local-bridge.old-carrier/0",
+      "subset": "new actual middle ring computed normals",
+      "count": 32,
+      "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+        0.0,
+        0.002348049005141632,
+        0.01121944881199512,
+        0.012850259322245976
+      ],
+      "storedNormalYMinMedianP95Max": [
+        -0.49496376514434814,
+        0.38681817054748535,
+        0.5776436001062393,
+        0.5799546241760254
+      ],
+      "geometricNormalYMinMedianP95Max": [
+        -0.49496367076461395,
+        0.38681810890772605,
+        0.5776436879557674,
+        0.5799548100911004
+      ]
+    },
+    {
+      "part": "neck.local-bridge.old-carrier/0",
+      "subset": "new upper rim copied exact old cap stored normals",
+      "count": 72,
+      "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+        53.14031682799582,
+        90.63562769889606,
+        114.36784182080822,
+        115.48370206792606
+      ],
+      "storedNormalYMinMedianP95Max": [
+        -0.9957886338233948,
+        -0.9935256838798523,
+        -0.9908889472484589,
+        -0.9903252720832825
+      ],
+      "geometricNormalYMinMedianP95Max": [
+        -0.4894013930271802,
+        0.13174560209306427,
+        0.49602078098236557,
+        0.5112566098886027
+      ]
+    }
+  ],
+  "scope": "Actual stored shading normals on native retained mesh versus actual physical area-weighted incident facet normals. Inherited old head underside-cap down-facing corner normals at y1.31565 were kept exactly by prior protocol, but the cap no longer exists: reproduces stock gray and color dark horizontal line. This is a second independent issue, not a substitute for actual 46/56\u00b0 physical angular gate; recomputation alone cannot repair geometric pinch. No model or shader change.",
+  "elapsedSeconds": 0.027156701078638434
+}

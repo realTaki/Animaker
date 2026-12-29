@@ -1,0 +1,8 @@
+Actual first evaluator all physical/visibility rows ran. Receipt write failed only:
+TypeError: Object of type int64 is not JSON serializable
+when serializing tuple item 0
+when serializing list item 0
+when serializing dict item 'new_ctx_first20'
+when serializing list item 1
+when serializing dict item 'actual_native_morph_rows'
+Exact source and printed geometry-original.log retained. Adapter fix only casts numpy scalar for JSON; no statistics, candidates, thresholds or array logic changed.

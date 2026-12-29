@@ -1,0 +1,425 @@
+{
+  "scope": "Read-only mathematical feasibility of exact same frozen R A,b and box; no candidate or fit exported; L original never attempted. LP active variable vector not retained. Mixed depth(mm)/normalized orientation rows use common frozen numerical tolerance .002; separate LPs also reported.",
+  "same_frozen_build_source_sha256": "5f3718e2009ff1e570231358c3d5f6ec483e0e048a46dc6f314de7d5b82b916e",
+  "matrix_shape": [
+    38403,
+    26
+  ],
+  "matrix_nnz": 61230,
+  "matrix_csr_SHA256": "9026e522a3840b58e91edb14199ffaa40473dcc10a4fdaf33a37fcf3aaa34025",
+  "rhs_SHA256": "0e693907d8b7a92110cb8136bc4b98feb03c7a45e2414bf67b02b595bcaabe63",
+  "original_prefit_max_violation_exact": {
+    "depth": 0.1398901594538306,
+    "orientation": 0.4362460694530746
+  },
+  "individual_impossible_under_box_rows": 8,
+  "strongest_individual_box_witnesses": [
+    {
+      "weight": 1.0,
+      "native_head_face": 10347,
+      "kind": "orientation",
+      "constraint_index": 31825,
+      "rhs": 0.4298920945198498,
+      "coefficient_L1": 0.03102666236217684,
+      "box_individual_upper": 0.18615997417306104,
+      "residual": 0.24373212034678873
+    },
+    {
+      "weight": 1.0,
+      "native_head_face": 10275,
+      "kind": "orientation",
+      "constraint_index": 31769,
+      "rhs": 0.413159288319201,
+      "coefficient_L1": 0.03105035801326258,
+      "box_individual_upper": 0.18630214807957546,
+      "residual": 0.22685714023962555
+    },
+    {
+      "weight": 1.0,
+      "native_head_face": 10346,
+      "kind": "orientation",
+      "constraint_index": 31824,
+      "rhs": 0.450630370086088,
+      "coefficient_L1": 0.04209955153143066,
+      "box_individual_upper": 0.252597309188584,
+      "residual": 0.198033060897504
+    },
+    {
+      "weight": 1.0,
+      "native_head_face": 10274,
+      "kind": "orientation",
+      "constraint_index": 31768,
+      "rhs": 0.4253428670539544,
+      "coefficient_L1": 0.04280468723974258,
+      "box_individual_upper": 0.2568281234384555,
+      "residual": 0.1685147436154989
+    },
+    {
+      "weight": 0.875,
+      "native_head_face": 10347,
+      "kind": "orientation",
+      "constraint_index": 25544,
+      "rhs": 0.26403070228967795,
+      "coefficient_L1": 0.026333132778595975,
+      "box_individual_upper": 0.15799879667157585,
+      "residual": 0.1060319056181021
+    },
+    {
+      "weight": 0.875,
+      "native_head_face": 10275,
+      "kind": "orientation",
+      "constraint_index": 25488,
+      "rhs": 0.24939277881422325,
+      "coefficient_L1": 0.026336645545423722,
+      "box_individual_upper": 0.15801987327254233,
+      "residual": 0.09137290554168093
+    },
+    {
+      "weight": 0.875,
+      "native_head_face": 10346,
+      "kind": "orientation",
+      "constraint_index": 25543,
+      "rhs": 0.2836071450237463,
+      "coefficient_L1": 0.03557701521710734,
+      "box_individual_upper": 0.21346209130264404,
+      "residual": 0.07014505372110225
+    },
+    {
+      "weight": 0.875,
+      "native_head_face": 10274,
+      "kind": "orientation",
+      "constraint_index": 25487,
+      "rhs": 0.26151541882704293,
+      "coefficient_L1": 0.036082559105746544,
+      "box_individual_upper": 0.21649535463447928,
+      "residual": 0.04502006419256366
+    }
+  ],
+  "lp": {
+    "all": {
+      "rows": 38403,
+      "minimum_uniform_slack": 0.32431492561606345,
+      "actual_max_residual": 0.32431492561606345,
+      "feasible_under_frozen_.002_tolerance": false,
+      "dual_box_lower_bound": 0.32431492561606345,
+      "dual_weight_sum": 1.0,
+      "dual_lower_bound_minus_optimum": 0.0,
+      "top_dual_conflict_rows": [
+        {
+          "weight": 1.0,
+          "native_head_face": 10347,
+          "kind": "orientation",
+          "constraint_index": 31825,
+          "rhs": 0.4298920945198498,
+          "coefficient_L1": 0.03102666236217684,
+          "box_individual_upper": 0.18615997417306104,
+          "dual_lambda": 0.984723655805635,
+          "residual": 0.32431492561606345
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10346,
+          "native_optic_front_face": 171,
+          "kind": "depth",
+          "constraint_index": 37878,
+          "rhs": -0.48126201149533004,
+          "coefficient_L1": 1.0,
+          "box_individual_upper": 6.0,
+          "dual_lambda": 0.01527634419436496,
+          "residual": 0.3243149256160634
+        }
+      ],
+      "worst_rows": [
+        {
+          "weight": 1.0,
+          "native_head_face": 10347,
+          "kind": "orientation",
+          "constraint_index": 31825,
+          "rhs": 0.4298920945198498,
+          "coefficient_L1": 0.03102666236217684,
+          "box_individual_upper": 0.18615997417306104,
+          "residual": 0.32431492561606345
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10347,
+          "native_optic_front_face": 171,
+          "kind": "depth",
+          "constraint_index": 37909,
+          "rhs": -0.48126201149533004,
+          "coefficient_L1": 1.0,
+          "box_individual_upper": 6.0,
+          "residual": 0.3243149256160634
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10348,
+          "native_optic_front_face": 171,
+          "kind": "depth",
+          "constraint_index": 37950,
+          "rhs": -0.48126201149533004,
+          "coefficient_L1": 1.0,
+          "box_individual_upper": 6.0,
+          "residual": 0.3243149256160634
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10346,
+          "native_optic_front_face": 171,
+          "kind": "depth",
+          "constraint_index": 37878,
+          "rhs": -0.48126201149533004,
+          "coefficient_L1": 1.0,
+          "box_individual_upper": 6.0,
+          "residual": 0.3243149256160634
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10275,
+          "kind": "orientation",
+          "constraint_index": 31769,
+          "rhs": 0.413159288319201,
+          "coefficient_L1": 0.03105035801326258,
+          "box_individual_upper": 0.18630214807957546,
+          "residual": 0.30750148812714523
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10346,
+          "kind": "orientation",
+          "constraint_index": 31824,
+          "rhs": 0.450630370086088,
+          "coefficient_L1": 0.04209955153143066,
+          "box_individual_upper": 0.252597309188584,
+          "residual": 0.3073745016035695
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10348,
+          "native_optic_front_face": 171,
+          "kind": "depth",
+          "constraint_index": 37951,
+          "rhs": -0.4729457629018448,
+          "coefficient_L1": 0.9516153228208487,
+          "box_individual_upper": 5.7096919369250925,
+          "residual": 0.2936535941644444
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10348,
+          "native_optic_front_face": 98,
+          "kind": "depth",
+          "constraint_index": 37942,
+          "rhs": -0.4729457629018448,
+          "coefficient_L1": 0.9516153228208487,
+          "box_individual_upper": 5.7096919369250925,
+          "residual": 0.2936535941644444
+        }
+      ]
+    },
+    "orientation": {
+      "rows": 1776,
+      "minimum_uniform_slack": 0.24373212034678873,
+      "actual_max_residual": 0.24373212034678873,
+      "feasible_under_frozen_.002_tolerance": false,
+      "dual_box_lower_bound": 0.24373212034678873,
+      "dual_weight_sum": 1.0,
+      "dual_lower_bound_minus_optimum": 0.0,
+      "top_dual_conflict_rows": [
+        {
+          "weight": 1.0,
+          "native_head_face": 10347,
+          "kind": "orientation",
+          "constraint_index": 31825,
+          "rhs": 0.4298920945198498,
+          "coefficient_L1": 0.03102666236217684,
+          "box_individual_upper": 0.18615997417306104,
+          "dual_lambda": 1.0,
+          "residual": 0.24373212034678873
+        }
+      ],
+      "worst_rows": [
+        {
+          "weight": 1.0,
+          "native_head_face": 10347,
+          "kind": "orientation",
+          "constraint_index": 31825,
+          "rhs": 0.4298920945198498,
+          "coefficient_L1": 0.03102666236217684,
+          "box_individual_upper": 0.18615997417306104,
+          "residual": 0.24373212034678873
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10275,
+          "kind": "orientation",
+          "constraint_index": 31769,
+          "rhs": 0.413159288319201,
+          "coefficient_L1": 0.03105035801326258,
+          "box_individual_upper": 0.18630214807957546,
+          "residual": 0.22685714023962555
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10346,
+          "kind": "orientation",
+          "constraint_index": 31824,
+          "rhs": 0.450630370086088,
+          "coefficient_L1": 0.04209955153143066,
+          "box_individual_upper": 0.252597309188584,
+          "residual": 0.198033060897504
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10274,
+          "kind": "orientation",
+          "constraint_index": 31768,
+          "rhs": 0.4253428670539544,
+          "coefficient_L1": 0.04280468723974258,
+          "box_individual_upper": 0.2568281234384555,
+          "residual": 0.1685147436154989
+        },
+        {
+          "weight": 0.875,
+          "native_head_face": 10347,
+          "kind": "orientation",
+          "constraint_index": 25544,
+          "rhs": 0.26403070228967795,
+          "coefficient_L1": 0.026333132778595975,
+          "box_individual_upper": 0.15799879667157585,
+          "residual": 0.1060319056181021
+        },
+        {
+          "weight": 0.875,
+          "native_head_face": 10275,
+          "kind": "orientation",
+          "constraint_index": 25488,
+          "rhs": 0.24939277881422325,
+          "coefficient_L1": 0.026336645545423722,
+          "box_individual_upper": 0.15801987327254233,
+          "residual": 0.09137290554168093
+        },
+        {
+          "weight": 0.875,
+          "native_head_face": 10346,
+          "kind": "orientation",
+          "constraint_index": 25543,
+          "rhs": 0.2836071450237463,
+          "coefficient_L1": 0.03557701521710734,
+          "box_individual_upper": 0.21346209130264404,
+          "residual": 0.07014505372110225
+        },
+        {
+          "weight": 0.875,
+          "native_head_face": 10274,
+          "kind": "orientation",
+          "constraint_index": 25487,
+          "rhs": 0.26151541882704293,
+          "coefficient_L1": 0.036082559105746544,
+          "box_individual_upper": 0.21649535463447928,
+          "residual": 0.04502006419256366
+        }
+      ]
+    },
+    "depth": {
+      "rows": 36627,
+      "minimum_uniform_slack": 0.0,
+      "actual_max_residual": -1.4822704381451914,
+      "feasible_under_frozen_.002_tolerance": true,
+      "dual_box_lower_bound": 0.0,
+      "dual_weight_sum": 0.0,
+      "dual_lower_bound_minus_optimum": 0.0,
+      "top_dual_conflict_rows": [],
+      "worst_rows": [
+        {
+          "weight": 1.0,
+          "native_head_face": 10326,
+          "native_optic_front_face": 1,
+          "kind": "depth",
+          "constraint_index": 37392,
+          "rhs": -0.5956777534564579,
+          "coefficient_L1": 0.14776544744812226,
+          "box_individual_upper": 0.8865926846887335,
+          "residual": -1.4822704381451914
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10326,
+          "native_optic_front_face": 0,
+          "kind": "depth",
+          "constraint_index": 37389,
+          "rhs": -0.5956777534564581,
+          "coefficient_L1": 0.14776544744812226,
+          "box_individual_upper": 0.8865926846887335,
+          "residual": -1.4822704381451917
+        },
+        {
+          "weight": 0.875,
+          "native_head_face": 10326,
+          "native_optic_front_face": 0,
+          "kind": "depth",
+          "constraint_index": 30660,
+          "rhs": -0.6777324379235055,
+          "coefficient_L1": 0.16844248045268173,
+          "box_individual_upper": 1.0106548827160904,
+          "residual": -1.6883873206395958
+        },
+        {
+          "weight": 0.875,
+          "native_head_face": 10326,
+          "native_optic_front_face": 1,
+          "kind": "depth",
+          "constraint_index": 30663,
+          "rhs": -0.677732437923508,
+          "coefficient_L1": 0.16844248045268237,
+          "box_individual_upper": 1.0106548827160942,
+          "residual": -1.688387320639602
+        },
+        {
+          "weight": 0.75,
+          "native_head_face": 10326,
+          "native_optic_front_face": 1,
+          "kind": "depth",
+          "constraint_index": 24474,
+          "rhs": -0.7859838011734553,
+          "coefficient_L1": 0.1958477379888589,
+          "box_individual_upper": 1.1750864279331534,
+          "residual": -1.9610702291066087
+        },
+        {
+          "weight": 0.75,
+          "native_head_face": 10326,
+          "native_optic_front_face": 0,
+          "kind": "depth",
+          "constraint_index": 24471,
+          "rhs": -0.7859838011734553,
+          "coefficient_L1": 0.1958477379888589,
+          "box_individual_upper": 1.1750864279331534,
+          "residual": -1.9610702291066087
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10326,
+          "native_optic_front_face": 73,
+          "kind": "depth",
+          "constraint_index": 37399,
+          "rhs": -0.7074053850117218,
+          "coefficient_L1": 0.24037166676634386,
+          "box_individual_upper": 1.4422300005980633,
+          "residual": -2.149635385609785
+        },
+        {
+          "weight": 1.0,
+          "native_head_face": 10326,
+          "native_optic_front_face": 0,
+          "kind": "depth",
+          "constraint_index": 37390,
+          "rhs": -0.7074053850117218,
+          "coefficient_L1": 0.24037166676634386,
+          "box_individual_upper": 1.4422300005980633,
+          "residual": -2.149635385609785
+        }
+      ]
+    }
+  }
+}

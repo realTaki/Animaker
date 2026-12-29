@@ -1,0 +1,947 @@
+{
+  "disposition": "REJECT actual seam geometry and visible stale cap normal line; true topology/local contact/broad source preservation passed",
+  "oldNativeSHA256": "5bd09bbdd1d6e5cc5be8ca4830c4b463ab2919d5b0ae74836f8359b6babd5476",
+  "priorRejectedNativeSHA256": "52f5794321b51d93734b6a83ef264d3099247b48c4951537db4c4985c6468680",
+  "candidateNativeSHA256": "e258b5075ad97f94f1d46e4c92e7bae7eba3af4826309b5a5df5e456ab2a88bd",
+  "actualWholeT": 51618,
+  "actualWholeParts": 76,
+  "bridgeTriangles": 152,
+  "bridgeRingCounts": [
+    16,
+    32,
+    72
+  ],
+  "oldRetainedHeadTriangles": 13146,
+  "oldRemovedHeadTriangles": 72,
+  "bodyUpperNeckTrianglesRemoved": 92,
+  "startUTC": "2026-12-29T03:42:06.150736037Z",
+  "firstNativeGLBUTC": "2026-12-29T03:44:23.565235+00:00",
+  "firstNativeStockUTC": "2026-12-29T03:44:53.328015+00:00",
+  "actual13PoseQAUTC": "2026-12-29T03:45:33.401544+00:00",
+  "sourceEvaluationUTC": "2026-12-29T03:44:40.905832+00:00",
+  "evidenceCloseUTC": "2026-12-29T03:48:54.909170+00:00",
+  "wallElapsedSeconds": 408.758434,
+  "measuredToolSeconds": {
+    "nativeCutQualification": 5.3514689420117065,
+    "singleNativeBuild": 0.47416381794027984,
+    "native13PoseQA": 64.41076425497886,
+    "sourceEvaluation": 11.96899530896917,
+    "readOnlyFacetDiagnosis": 0.6555799829075113,
+    "readOnlyNormalDiagnosis": 0.027156701078638434,
+    "actualStockCaptures": {
+      "bare": 10.427610229002312,
+      "neck-close": 10.970553120947443,
+      "pose": 9.756706092972308,
+      "groom": 11.106851866003126
+    }
+  },
+  "timingScope": "Wall includes actual annotation/code/QA/review and environment switch; measured subprocess durations can overlap. One actual model generation. No inference of agent active hours.",
+  "actualPhysicalGates": {
+    "all13NativeStatesFiniteNondegenerate": true,
+    "all13ExactNativePWSameSharedRim": true,
+    "all13SelectedSkinUnionStrict0": true,
+    "all13NativeNoNeckBoundaryOrWindingDefect": true,
+    "all13BridgeOwnStrict0": true,
+    "all13LocalContextCountsNonincreaseAndNoNewNamed": true,
+    "all13SeamGeometricP95LE30MaxLE65": false
+  },
+  "actualAllNativeStates": [
+    {
+      "clip": null,
+      "time": 0,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 236,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 22.009148479446985,
+        "p95Deg": 46.12701956477723,
+        "maxDeg": 48.69784482639265,
+        "above30": 24,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.57113448021252,
+        "p95Deg": 55.80789287627895,
+        "maxDeg": 58.79401398856939,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 240,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 22.195590041335564,
+        "p95Deg": 45.80266738000049,
+        "maxDeg": 48.32530140473595,
+        "above30": 23,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.715947612014283,
+        "p95Deg": 55.83295068043947,
+        "maxDeg": 58.776585591146166,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 236,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 22.009148479446985,
+        "p95Deg": 46.12701956477723,
+        "maxDeg": 48.69784482639265,
+        "above30": 24,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.57113448021252,
+        "p95Deg": 55.80789287627895,
+        "maxDeg": 58.79401398856939,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 8818,
+        "T": 17542,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualHeadSeam": {
+        "count": 72,
+        "p50Deg": 21.200049542671504,
+        "p95Deg": 46.07236297469088,
+        "maxDeg": 48.69126616886569,
+        "above30": 25,
+        "above65": 0
+      },
+      "actualBodySeam": {
+        "count": 16,
+        "p50Deg": 29.39455753649168,
+        "p95Deg": 55.71573345321394,
+        "maxDeg": 58.74666872958738,
+        "above30": 8,
+        "above65": 0
+      }
+    }
+  ],
+  "actualSourceGates": {
+    "primaryFive": {
+      "headIoUDropLE1pp": true,
+      "headContourIncreaseLEPoint5RawPx": true
+    },
+    "historical13": {
+      "headIoUDropLE1pp": true,
+      "headContourIncreaseLEPoint5RawPx": true
+    }
+  },
+  "actualSourceAggregate": {
+    "primaryFive": {
+      "old": {
+        "headCommonChinROI": {
+          "iou": 0.9760101711838389,
+          "meanSymmetricContourRawPx": 2.6719301343852506
+        },
+        "neckBandRawRows": {
+          "iou": 0.7652940869058031,
+          "meanSymmetricContourRawPx": 7.350333719417234
+        }
+      },
+      "candidate": {
+        "headCommonChinROI": {
+          "iou": 0.9760132121990029,
+          "meanSymmetricContourRawPx": 2.6737032159086005
+        },
+        "neckBandRawRows": {
+          "iou": 0.7649774457055455,
+          "meanSymmetricContourRawPx": 7.162399912985554
+        }
+      }
+    },
+    "historical13": {
+      "old": {
+        "headCommonChinROI": {
+          "iou": 0.9774035417129311,
+          "meanSymmetricContourRawPx": 2.526685423296072
+        },
+        "neckBandRawRows": {
+          "iou": 0.7666765460897166,
+          "meanSymmetricContourRawPx": 7.75768825156317
+        }
+      },
+      "candidate": {
+        "headCommonChinROI": {
+          "iou": 0.977408417705056,
+          "meanSymmetricContourRawPx": 2.5253156939039467
+        },
+        "neckBandRawRows": {
+          "iou": 0.765418498742326,
+          "meanSymmetricContourRawPx": 7.567210460823412
+        }
+      }
+    }
+  },
+  "actualSeamFailureDiagnosis": {
+    "body": {
+      "edgeCount": 16,
+      "actualSeamAngleDegMinMedianP95Max": [
+        2.2298834718007052,
+        29.394557536491668,
+        55.71573345321394,
+        58.74666872958738
+      ],
+      "actualOldAcrossSameEdgeDegMinMedianP95Max": [
+        0.4283193481633306,
+        6.945780284205078,
+        18.715035268825307,
+        21.28816182024998
+      ],
+      "nativeOriginalAcrossEdgeScope": "Actual previous intact native body continuation",
+      "actualEdgeLenMmMinMedianP95Max": [
+        8.790303036839122,
+        12.95792692878906,
+        16.93356109550752,
+        17.632695184593633
+      ],
+      "actualThirdAxialMmMinMedianP95Max": [
+        6.95818439542184,
+        6.975082297751789,
+        6.983590853568145,
+        6.984887253413952
+      ],
+      "actualThirdRadialMmMinMedianP95Max": [
+        -5.438529532202742,
+        -2.8825774801295947,
+        4.332434449521107,
+        4.558228496901718
+      ],
+      "actualThirdHostTangentPlaneDistanceMmMinMedianP95Max": [
+        0.2811179960518267,
+        3.9837035457865895,
+        7.219419118038996,
+        7.515247792794326
+      ],
+      "actualRadialGapOverAxialMinMedianP95Max": [
+        0.0218369484894042,
+        0.5214021277003905,
+        0.6876173572319483,
+        0.6877123850575944
+      ],
+      "anglePearsonWithRadiusGapOverAxial": 0.8625572011730556,
+      "anglePearsonWithNativeEdgeLength": -0.38248072561689567
+    },
+    "head": {
+      "edgeCount": 72,
+      "actualSeamAngleDegMinMedianP95Max": [
+        0.36631039750157546,
+        21.200049542671497,
+        46.07236297469089,
+        48.69126616886569
+      ],
+      "actualOldAcrossSameEdgeDegMinMedianP95Max": [
+        73.15912160556762,
+        94.10988534689719,
+        98.19068069448277,
+        98.40529739822846
+      ],
+      "nativeOriginalAcrossEdgeScope": "Old cap underside angle not an external continuous shoulder transition",
+      "actualEdgeLenMmMinMedianP95Max": [
+        2.0396758205242134,
+        2.6344509149340296,
+        4.318215559919125,
+        4.703994147354149
+      ],
+      "actualThirdAxialMmMinMedianP95Max": [
+        4.637478295924202,
+        4.649518423817778,
+        4.65720741644905,
+        4.659412786351957
+      ],
+      "actualThirdRadialMmMinMedianP95Max": [
+        -3.367717616788237,
+        0.7347203430587739,
+        2.6672476810102035,
+        2.8735899107584775
+      ],
+      "actualThirdHostTangentPlaneDistanceMmMinMedianP95Max": [
+        0.029775583676565562,
+        1.73194219678351,
+        3.85378230000633,
+        4.116808571242045
+      ],
+      "actualRadialGapOverAxialMinMedianP95Max": [
+        0.00845619486029547,
+        0.42255826453806655,
+        0.6928566942612895,
+        0.7139892159599242
+      ],
+      "anglePearsonWithRadiusGapOverAxial": 0.8805319564101173,
+      "anglePearsonWithNativeEdgeLength": 0.7606742895838652
+    }
+  },
+  "actualInteriorFacetTurns": {
+    "middleRing": {
+      "count": 32,
+      "angle": [
+        0.258753662914582,
+        8.737402374022059,
+        14.472251368101167,
+        17.110540503790514
+      ],
+      "above30": 0,
+      "above65": 0
+    },
+    "bridgeDiagonalOrMeridian": {
+      "count": 152,
+      "angle": [
+        0.020779379816360622,
+        5.267197890258727,
+        17.238512801114798,
+        20.148637368181102
+      ],
+      "above30": 0,
+      "above65": 0
+    }
+  },
+  "actualStoredNormalDiagnosis": {
+    "candidateSHA256": "e258b5075ad97f94f1d46e4c92e7bae7eba3af4826309b5a5df5e456ab2a88bd",
+    "rows": [
+      {
+        "part": "head/0",
+        "subset": "old lower cap rim, retained sidewall actual",
+        "count": 72,
+        "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+          67.90059326451345,
+          86.80918006889627,
+          91.7842006044518,
+          91.96095964329021
+        ],
+        "storedNormalYMinMedianP95Max": [
+          -0.9957886338233948,
+          -0.9935256838798523,
+          -0.9908889472484589,
+          -0.9903252720832825
+        ],
+        "geometricNormalYMinMedianP95Max": [
+          -0.2896867445742605,
+          0.07479138602118968,
+          0.142133398523726,
+          0.14423497826954593
+        ]
+      },
+      {
+        "part": "skin.shared-body-field/0",
+        "subset": "native body lower ring",
+        "count": 16,
+        "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+          0.3477066072396775,
+          5.030454011708128,
+          8.423193240401657,
+          9.717628287173603
+        ],
+        "storedNormalYMinMedianP95Max": [
+          -0.1875133514404297,
+          0.03284587152302265,
+          0.1012674868106842,
+          0.12291664630174637
+        ],
+        "geometricNormalYMinMedianP95Max": [
+          -0.3468651104265076,
+          0.08089807151934125,
+          0.19671776969264942,
+          0.22672138294517732
+        ]
+      },
+      {
+        "part": "neck.local-bridge.old-carrier/0",
+        "subset": "new lower rim copied exact stored normals",
+        "count": 16,
+        "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+          4.79700363440132,
+          29.111201314811275,
+          47.33358177854588,
+          48.62830905894269
+        ],
+        "storedNormalYMinMedianP95Max": [
+          -0.1875133514404297,
+          0.03284587152302265,
+          0.1012674868106842,
+          0.12291664630174637
+        ],
+        "geometricNormalYMinMedianP95Max": [
+          -0.5289901663226463,
+          0.41354460616360156,
+          0.6142002303733544,
+          0.6142421460924951
+        ]
+      },
+      {
+        "part": "neck.local-bridge.old-carrier/0",
+        "subset": "new actual middle ring computed normals",
+        "count": 32,
+        "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+          0.0,
+          0.002348049005141632,
+          0.01121944881199512,
+          0.012850259322245976
+        ],
+        "storedNormalYMinMedianP95Max": [
+          -0.49496376514434814,
+          0.38681817054748535,
+          0.5776436001062393,
+          0.5799546241760254
+        ],
+        "geometricNormalYMinMedianP95Max": [
+          -0.49496367076461395,
+          0.38681810890772605,
+          0.5776436879557674,
+          0.5799548100911004
+        ]
+      },
+      {
+        "part": "neck.local-bridge.old-carrier/0",
+        "subset": "new upper rim copied exact old cap stored normals",
+        "count": 72,
+        "storedVsRetainedGeometricNormalDegMinMedianP95Max": [
+          53.14031682799582,
+          90.63562769889606,
+          114.36784182080822,
+          115.48370206792606
+        ],
+        "storedNormalYMinMedianP95Max": [
+          -0.9957886338233948,
+          -0.9935256838798523,
+          -0.9908889472484589,
+          -0.9903252720832825
+        ],
+        "geometricNormalYMinMedianP95Max": [
+          -0.4894013930271802,
+          0.13174560209306427,
+          0.49602078098236557,
+          0.5112566098886027
+        ]
+      }
+    ],
+    "scope": "Actual stored shading normals on native retained mesh versus actual physical area-weighted incident facet normals. Inherited old head underside-cap down-facing corner normals at y1.31565 were kept exactly by prior protocol, but the cap no longer exists: reproduces stock gray and color dark horizontal line. This is a second independent issue, not a substitute for actual 46/56\u00b0 physical angular gate; recomputation alone cannot repair geometric pinch. No model or shader change.",
+    "elapsedSeconds": 0.027156701078638434
+  },
+  "oldAllExistingPN_UV_J_W_ClipsUnchanged": true,
+  "assetsSHA256": {
+    "actual-neck-support-preflight.jpg": "2e23105d248579b62d47bb1adb39c8ef8b091bd7c7997d73807cf16b093af51b",
+    "neck-three-arm-compact.jpg": "ce0f4b5160191532bedc27b8a7778aa72ece26f33305db78f037992e86134830",
+    "neck-close-source-old-new.jpg": "8a746d6c49c432eea24ed0d63dfbfdb5d98d6d6b3ea9a3a24855dfc35713d164",
+    "neck-close-actual-clay-wire.jpg": "226831c70adabec71c8c547876282de9f060e09834a1094f25eb8813d95b5671",
+    "bare-source-old-new.jpg": "0f766af61e31bcba3041f33518308c79508b66f798f1b5ae4d104f9fa38ad732",
+    "bare-actual-clay-wire.jpg": "4df8e8c25700e323b92fb76ed2b1587da87dfe481ed6da3a4f5b7f13919aa29e",
+    "groom-source-old-new.jpg": "33481e37e436b38670e95a93a750776df2b35eda69f677519cf93213b7dca193",
+    "pose.png": "c6ee8659e9293a066a05f3a41b5bc9f6131e8c9798f2cc83f9663a96d4925b4c"
+  },
+  "actualVisualReview": "Old continuous upper neck shaft retained; much more natural nape than short arm, old overlapping body fringe removed. Visible residual throat waist and true endpoint facet discrepancy, dark horizontal line where inherited cap normals point down. Engineering progress only; primary seam and whole art rejected. No combination with separate eye work."
+}

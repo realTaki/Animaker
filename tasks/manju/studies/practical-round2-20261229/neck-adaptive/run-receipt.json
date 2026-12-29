@@ -1,0 +1,1255 @@
+{
+  "disposition": "PASS scoped actual topology, native motion, discretized physical continuity and obsolete cap-normal correction; REJECT underlying anatomical neck art",
+  "oldNativeSHA256": "5bd09bbdd1d6e5cc5be8ca4830c4b463ab2919d5b0ae74836f8359b6babd5476",
+  "previousLongNativeSHA256": "e258b5075ad97f94f1d46e4c92e7bae7eba3af4826309b5a5df5e456ab2a88bd",
+  "candidateNativeSHA256": "22900746add4c63830e63bf96ce3354977c944d39a525733fff26acf77cfaf7e",
+  "actualWholeT": 53054,
+  "actualWholeParts": 76,
+  "bridgeTriangles": 1588,
+  "bridgeRingCounts": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    17,
+    19,
+    25,
+    33,
+    72,
+    72,
+    72,
+    72,
+    72,
+    72,
+    72,
+    72,
+    72
+  ],
+  "actualOldHeadT": 13146,
+  "changedHeadRawNormalRows": 73,
+  "startUTC": "2026-12-29T03:50:27.330384932Z",
+  "firstNativeGLBUTC": "2026-12-29T03:52:01.600041+00:00",
+  "firstNativeStockUTC": "2026-12-29T03:52:24.820724+00:00",
+  "actual13PoseQAUTC": "2026-12-29T03:53:46.885275+00:00",
+  "sourceEvaluationUTC": "2026-12-29T03:52:17.978199+00:00",
+  "evidenceCloseUTC": "2026-12-29T03:55:15.099406+00:00",
+  "wallElapsedSeconds": 287.769022,
+  "measuredToolSeconds": {
+    "adaptivePrefit": 0.09051612205803394,
+    "singleNativeBuild": 0.44826807302888483,
+    "native13PoseQA": 100.34263953391928,
+    "sourceEvaluation": 11.510493637993932,
+    "profileReadOnlyDiagnosis": 3.526150617050007,
+    "actualStockCaptures": {
+      "bare": 8.13338167197071,
+      "neck-close": 7.892996139009483,
+      "pose": 8.876250077970326,
+      "groom": 9.532353691989556
+    }
+  },
+  "timingScope": "Wall includes actual code/QA/review and concurrent environment work; subprocess times may overlap. One frozen candidate. No inference of reasoning time.",
+  "actualPhysicalGates": {
+    "all13NativeStatesFiniteNondegenerate": true,
+    "all13ExactNativePWSameSharedRim": true,
+    "all13SelectedSkinUnionStrict0": true,
+    "all13NativeNoNeckBoundaryOrWindingDefect": true,
+    "all13BridgeOwnStrict0": true,
+    "all13LocalContextCountsNonincreaseAndNoNewNamed": true,
+    "all13SeamGeometricP95LE30MaxLE65": true,
+    "all13InternalEveryEdgeFamilyP95LE30MaxLE65": true,
+    "all13BridgeMinQualityPoint025Area1eMinus8": true
+  },
+  "actualAllNativeStates": [
+    {
+      "clip": null,
+      "time": 0,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 236,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.1764237707141207,
+          "p95Deg": 4.97596898377719,
+          "maxDeg": 5.258380387316018,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.5331482080404486,
+          "p95Deg": 8.811400586143483,
+          "maxDeg": 8.84989938095038,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.035665296397876446,
+          "p05": 0.04389807364336756,
+          "median": 0.26472317091054137,
+          "minDoubleArea": 7.438204754101208e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.197811744746561,
+          "p95Deg": 11.088294726486481,
+          "maxDeg": 22.096430058017916,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6667551270921743,
+          "p95Deg": 19.630380190716537,
+          "maxDeg": 28.74640530936813,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 240,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.556732799552093,
+          "p95Deg": 5.034024851077352,
+          "maxDeg": 5.400185520546387,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.405319527676798,
+          "p95Deg": 8.896526028270275,
+          "maxDeg": 9.017509130773457,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.0357137732906971,
+          "p05": 0.04395874867191694,
+          "median": 0.26545227993156184,
+          "minDoubleArea": 7.425325453095107e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.189345912481435,
+          "p95Deg": 11.082239427732572,
+          "maxDeg": 22.220135070196783,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6595811386087003,
+          "p95Deg": 19.7266148851248,
+          "maxDeg": 28.736342677732782,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Look right and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 236,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.1764237707141207,
+          "p95Deg": 4.97596898377719,
+          "maxDeg": 5.258380387316018,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.5331482080404486,
+          "p95Deg": 8.811400586143483,
+          "maxDeg": 8.84989938095038,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.035665296397876446,
+          "p05": 0.04389807364336756,
+          "median": 0.26472317091054137,
+          "minDoubleArea": 7.438204754101208e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.197811744746561,
+          "p95Deg": 11.088294726486481,
+          "maxDeg": 22.096430058017916,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6667551270921743,
+          "p95Deg": 19.630380190716537,
+          "maxDeg": 28.74640530936813,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Gentle wave and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Step in place and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "time": 0.25,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "time": 0.5,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    },
+    {
+      "clip": "Finger flex and return",
+      "time": 0.75,
+      "maxSharedSeamNativePosePositionErrorM": 0.0,
+      "nativeNearZeroDoubleArea": 0,
+      "priorHeadBodyCrossPairs": 231,
+      "retainedHeadBodyCrossPairs": 0,
+      "bridgeHeadCrossPairs": 0,
+      "bridgeBodyCrossPairs": 0,
+      "bridgeSelfStrict": 0,
+      "priorLocalNeckContextCrossings": 0,
+      "candidateBridgeContextCrossings": 0,
+      "newLocalContextNamedParts": [],
+      "selectedPhysicalSkinUnion": {
+        "physicalActiveV": 9536,
+        "T": 18978,
+        "boundary": 96,
+        "boundaryLoops": [
+          24,
+          36,
+          36
+        ],
+        "sameDirection": 0,
+        "nonmanifold": 0,
+        "degenerate": 0,
+        "Euler": -1,
+        "strict": 0
+      },
+      "actualGeometricSeamAndInterior": {
+        "head": {
+          "count": 72,
+          "p50Deg": 2.222157305330202,
+          "p95Deg": 5.007868151652934,
+          "maxDeg": 5.314005370850705,
+          "above30": 0,
+          "above65": 0
+        },
+        "body": {
+          "count": 16,
+          "p50Deg": 3.6308464388155044,
+          "p95Deg": 8.65233607571074,
+          "maxDeg": 8.818336708344932,
+          "above30": 0,
+          "above65": 0
+        },
+        "bridgeActualTriangleQuality": {
+          "min": 0.03564480551047261,
+          "p05": 0.0438555526090823,
+          "median": 0.2642251184827229,
+          "minDoubleArea": 7.443549896961315e-07,
+          "belowPoint025": 0,
+          "belowPoint05": 90,
+          "below1eMinus8Area": 0
+        },
+        "circumferential": {
+          "count": 750,
+          "p50Deg": 4.22666360874533,
+          "p95Deg": 11.164077794059589,
+          "maxDeg": 21.969095256228247,
+          "above30": 0,
+          "above65": 0
+        },
+        "longitudinalOrDiagonal": {
+          "count": 1588,
+          "p50Deg": 3.6668743220728475,
+          "p95Deg": 19.524463721205624,
+          "maxDeg": 28.754094179084404,
+          "above30": 0,
+          "above65": 0
+        }
+      }
+    }
+  ],
+  "actualSourceGates": {
+    "primaryFive": {
+      "headIoUDropLE1pp": true,
+      "headContourIncreaseLEPoint5RawPx": true
+    },
+    "historical13": {
+      "headIoUDropLE1pp": true,
+      "headContourIncreaseLEPoint5RawPx": true
+    }
+  },
+  "actualSourceAggregate": {
+    "primaryFive": {
+      "old": {
+        "headCommonChinROI": {
+          "iou": 0.9760101711838389,
+          "meanSymmetricContourRawPx": 2.6719301343852506
+        },
+        "neckBandRawRows": {
+          "iou": 0.7652940869058031,
+          "meanSymmetricContourRawPx": 7.350333719417234
+        }
+      },
+      "candidate": {
+        "headCommonChinROI": {
+          "iou": 0.9760132121990029,
+          "meanSymmetricContourRawPx": 2.6737032159086005
+        },
+        "neckBandRawRows": {
+          "iou": 0.7647515352889278,
+          "meanSymmetricContourRawPx": 7.155475199679455
+        }
+      }
+    },
+    "historical13": {
+      "old": {
+        "headCommonChinROI": {
+          "iou": 0.9774035417129311,
+          "meanSymmetricContourRawPx": 2.526685423296072
+        },
+        "neckBandRawRows": {
+          "iou": 0.7666765460897166,
+          "meanSymmetricContourRawPx": 7.75768825156317
+        }
+      },
+      "candidate": {
+        "headCommonChinROI": {
+          "iou": 0.977408417705056,
+          "meanSymmetricContourRawPx": 2.5253156939039467
+        },
+        "neckBandRawRows": {
+          "iou": 0.7653072906099354,
+          "meanSymmetricContourRawPx": 7.556730029843743
+        }
+      }
+    }
+  },
+  "actualProfileSamplingAndShapeDiagnosis": {
+    "oldNativeLongSHA256": "e258b5075ad97f94f1d46e4c92e7bae7eba3af4826309b5a5df5e456ab2a88bd",
+    "adaptiveNativeSHA256": "22900746add4c63830e63bf96ce3354977c944d39a525733fff26acf77cfaf7e",
+    "actualSameAnalyticProfileRepresentation": {
+      "long": {
+        "actualDiagnosticRayCount": 13904,
+        "exactSingleHitCount": 13904,
+        "missCount": 0,
+        "multipleDistinctHitCount": 0,
+        "actualMatchedProfileAbsErrorMmMeanMedianP95Max": [
+          0.3334972501795803,
+          0.25541646780625343,
+          0.8849870338610165,
+          1.447232093621173
+        ],
+        "actualCoveragePct": 100.0,
+        "matchedTrueNativeTriangleCount": 152
+      },
+      "adaptive": {
+        "actualDiagnosticRayCount": 13904,
+        "exactSingleHitCount": 13904,
+        "missCount": 0,
+        "multipleDistinctHitCount": 0,
+        "actualMatchedProfileAbsErrorMmMeanMedianP95Max": [
+          0.02437592697650033,
+          0.011784584794994474,
+          0.08984200313539746,
+          0.19286545229783153
+        ],
+        "actualCoveragePct": 100.0,
+        "matchedTrueNativeTriangleCount": 1588
+      }
+    },
+    "actualUnchangedContinuousProfile": {
+      "supportRays": 176,
+      "intrinsicTotalTangentTurnDegMinMedianP95Max": [
+        1.488338938483827,
+        65.80780107801233,
+        132.00918759697572,
+        140.2380654307473
+      ],
+      "intrinsicCurvaturePerMeterP50P95Max": [
+        55.26366508990324,
+        311.75076860481255,
+        499.37507029842357
+      ],
+      "maximumCurvatureRadiusMm": 2.00250284701318,
+      "maxCurvatureAtT": 0.040625,
+      "maxCurvaturePolarDeg": 3.7215333739625933,
+      "profileNativeSupportSections": [
+        {
+          "t": 0.0,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            69.17483732104301,
+            67.6228478550911
+          ],
+          "actualContinuousProfileXZAreaMm2": 3638.392811515034,
+          "actualBBoxCenterXZMm": [
+            0.0012535601854359035,
+            -1.8626451495779017e-05
+          ]
+        },
+        {
+          "t": 0.125,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            68.30724339566565,
+            67.84618024195606
+          ],
+          "actualContinuousProfileXZAreaMm2": 3606.51999840742,
+          "actualBBoxCenterXZMm": [
+            -0.04469587401360192,
+            -0.11162095910553088
+          ]
+        },
+        {
+          "t": 0.25,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            66.92784611362416,
+            67.65890748063426
+          ],
+          "actualContinuousProfileXZAreaMm2": 3547.5810997586427,
+          "actualBBoxCenterXZMm": [
+            -0.06668123827546779,
+            -0.8993639316683886
+          ]
+        },
+        {
+          "t": 0.375,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            65.84943152339429,
+            67.19251014855695
+          ],
+          "actualContinuousProfileXZAreaMm2": 3475.994539585373,
+          "actualBBoxCenterXZMm": [
+            -0.04911820569919803,
+            -2.139329151157766
+          ]
+        },
+        {
+          "t": 0.5,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            65.1721801865699,
+            66.5784688231554
+          ],
+          "actualContinuousProfileXZAreaMm2": 3404.8778981727623,
+          "actualBBoxCenterXZMm": [
+            -0.03592225414068839,
+            -3.6075982245913454
+          ]
+        },
+        {
+          "t": 0.625,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            64.60153098459168,
+            65.98531207646924
+          ],
+          "actualContinuousProfileXZAreaMm2": 3343.7974557437333,
+          "actualBBoxCenterXZMm": [
+            -0.02661913440191871,
+            -5.098776756291032
+          ]
+        },
+        {
+          "t": 0.75,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            64.0790733866948,
+            65.63759762020152
+          ],
+          "actualContinuousProfileXZAreaMm2": 3298.107987220668,
+          "actualBBoxCenterXZMm": [
+            -0.015546280032540521,
+            -6.383893126588058
+          ]
+        },
+        {
+          "t": 0.875,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            63.63210930210772,
+            65.51702662328462
+          ],
+          "actualContinuousProfileXZAreaMm2": 3269.8828080795124,
+          "actualBBoxCenterXZMm": [
+            -0.004673687387286157,
+            -7.20348296380446
+          ]
+        },
+        {
+          "t": 1.0,
+          "actualContinuousProfileBBoxWidthDepthMm": [
+            63.268378376960754,
+            65.68848714232445
+          ],
+          "actualContinuousProfileXZAreaMm2": 3260.4340712962953,
+          "actualBBoxCenterXZMm": [
+            0.0,
+            -7.350293919444084
+          ]
+        }
+      ]
+    },
+    "actualShadingNormalRebind": {
+      "changedRawRows": 73,
+      "physicalRimVertices": 72,
+      "oldHeadStoredVsRetainedSideGeometryDegMinMedianP95Max": [
+        67.90059366439328,
+        86.76465413429227,
+        91.78146158564452,
+        91.96095965821384
+      ],
+      "newHeadStoredVsRetainedSideGeometryDegMinMedianP95Max": [
+        0.1448860972822002,
+        0.3405254424585693,
+        0.8075133147144813,
+        0.8339858221940581
+      ],
+      "newUpperNativeSeamStoredNormsExact": true,
+      "allRemainingOldRawNormalsExact": true
+    },
+    "scope": "Read-only dense actual radial surface intersections compare two frozen real indexed neck meshes against the exact shared analytic profile, not ground-truth. Cumulative true analytic curvature is unchanged by discretization. Separate actual normal comparison; no shape fitting or new candidate.",
+    "elapsedSeconds": 3.526150617050007
+  },
+  "grayCapBandMean": [
+    75.08055555555558,
+    144.07166666666666
+  ],
+  "actualOtherOriginalNativeGeometryAndResourcesExact": true,
+  "assetsSHA256": {
+    "actual-neck-support-preflight.jpg": "2e23105d248579b62d47bb1adb39c8ef8b091bd7c7997d73807cf16b093af51b",
+    "neck-four-arm-compact.jpg": "a4a2545fff4e29be80c20b51e145cecdceedf6e86c5edbf43f3a2d4024381cfc",
+    "neck-close-source-old-new.jpg": "01030a6d43a8ceca18ae3e9b7c447e77ec8ec754d9ee6a749ed8e3224cf77ea7",
+    "neck-close-actual-clay-wire.jpg": "2a2962eed7913acdb8ef3fe31d7c931d457f694b51f458049e81d4a72918e5d4",
+    "bare-source-old-new.jpg": "05b22a4f7392251b426e3ebbf0a160d3cbacd76f8d4ae0e6b604c294b28704ea",
+    "bare-actual-clay-wire.jpg": "c93796881560ecb5a955f5db7f952d88be36a71a84f93b59ac0b6e983a9447e3",
+    "groom-source-old-new.jpg": "96263fd60107e16658b08e86c40f2714c7b238338b24488f71ea65222f7829aa",
+    "pose.png": "52a960c12fe7144cea04a34dfcd02342f5db4e649aa70cea983b6ccdd51d83f4"
+  },
+  "actualVisualReview": "Original continuous source-shaped upper shaft retained; old black razor stripe disappears after true cap normal correction, actual geometric facet seam is smooth. Residual lower throat and rear roll persists in ordinary color, clay, physical facets because intrinsic continuous curve is too tight. The scoped engineering method passed all numeric gates but anatomical/final art remains rejected."
+}

@@ -1,0 +1,987 @@
+diff --git a/base/fit/native_rim_profile.py b/base/fit/native_rim_profile.py
+new file mode 100644
+--- /dev/null
++++ b/base/fit/native_rim_profile.py
+@@ -0,0 +1,390 @@
++"""Editable star-shaped radial connection between actual native end rims.
++
++Local frame: X width, Y increasing along axis, Z depth; supplied points,
++outward geometric normals, common XZ origin and units. This is a continuous
++profile and sampling operator, not an image fitter, skeleton or seam gate.
++"""
++from dataclasses import dataclass
++import numpy as np
++
++
++def _points(x, name, d=3):
++    raw=np.asarray(x)
++    if raw.dtype.kind not in "iuf":raise ValueError(f"{name}: real numeric coefficients required")
++    a=raw.astype(float)
++    if a.ndim != 2 or a.shape[1] != d or not len(a) or not np.isfinite(a).all():
++        raise ValueError(f"{name}: expected finite Nx{d} array")
++    return a
++
++
++def _vec(x, name, count=None):
++    raw=np.asarray(x)
++    if raw.dtype.kind not in "iuf":raise ValueError(f"{name}: real numeric coefficients required")
++    a=raw.astype(float)
++    if a.ndim != 1 or not len(a) or (count is not None and len(a) != count) or not np.isfinite(a).all():
++        raise ValueError(f"{name}: expected finite vector")
++    return a
++
++
++def _positive(x, name, allow_zero=False):
++    if not np.isscalar(x) or isinstance(x, (bool, np.bool_)) or not np.isfinite(x) or x < 0 or (x == 0 and not allow_zero):
++        raise ValueError(f"{name}: expected finite {'nonnegative' if allow_zero else 'positive'} number")
++    return float(x)
++
++
++def _unit(v):
++    n = np.linalg.norm(v, axis=-1, keepdims=True)
++    if not np.isfinite(n).all() or np.any(n <= 0):
++        raise ValueError("undefined zero/nonfinite direction")
++    return v/n
++
++
++def _cross2(a, b):
++    return a[...,0]*b[...,1]-a[...,1]*b[...,0]
++
++
++def _phases(u, ordered=False):
++    a = _vec(u, "phase")
++    if np.any(a < 0) or np.any(a >= 1):
++        raise ValueError("phase must be in [0,1); do not duplicate the 1 endpoint")
++    if ordered and (len(a) < 3 or np.any(np.diff(a) <= 0) or np.max(np.diff(np.r_[a,a[0]+1])) >= .5):
++        raise ValueError("expected ordered strictly increasing star-shaped cycle, each angular gap < half a turn")
++    return a
++
++
++def _times(t):
++    a = _vec(np.atleast_1d(t), "t")
++    if np.any((a < 0)|(a > 1)):
++        raise ValueError("t must lie in [0,1]")
++    return a
++
++
++@dataclass(frozen=True)
++class RaySamples:
++    points: np.ndarray
++    radius: np.ndarray
++    direction_xz: np.ndarray
++    values: np.ndarray | None
++
++
++class PolarRing:
++    """One actual ordered cycle, with only a cyclic rotation to common phase.
++
++    Do not pass a repeated closing vertex or independently sort unordered
++    coordinates. Reverse a qualified opposite cycle explicitly at the caller.
++    Numerical evaluation follows real straight native edges; raw endpoint
++    points/attributes remain authoritative.
++    """
++    def __init__(self, points, normals, origin_xz):
++        p = _points(points, "ring points")
++        n = _points(normals, "ring geometric normals")
++        if len(p) < 3 or n.shape != p.shape or len(np.unique(p,axis=0)) != len(p):
++            raise ValueError("ring must have matching unique points and normals")
++        _unit(n)
++        o = _vec(origin_xz, "common origin XZ",2)
++        q = p[:,[0,2]]-o
++        if np.any(np.linalg.norm(q,axis=1) <= 0):
++            raise ValueError("ring touches polar origin")
++        u = np.mod(np.arctan2(q[:,0],q[:,1])+np.pi,2*np.pi)/(2*np.pi)
++        order = np.roll(np.arange(len(u)),-int(np.argmin(u)))
++        self.phase = _phases(u[order],ordered=True)
++        self.origin = o.copy()
++        self.order = order
++        self.points = p[order].copy()
++        self.normals = n[order].copy()
++
++    def _sample_sorted(self, s, values=None):
++        s = _phases(s)
++        p,u,o = self.points,self.phase,self.origin
++        ss = np.where(s<u[0],s+1,s)
++        U = np.r_[u,u[0]+1]
++        ind = np.clip(np.searchsorted(U,ss,side="right")-1,0,len(u)-1)
++        k = (ind+1)%len(u)
++        a = p[ind][:,[0,2]]-o
++        b = p[k][:,[0,2]]-o
++        th = 2*np.pi*s-np.pi
++        d = np.stack([np.sin(th),np.cos(th)],1)
++        den = _cross2(b-a,d)
++        if np.any(abs(den) <= 0):
++            raise ValueError("radial intersection parallel with native rim edge")
++        f = -_cross2(a,d)/den
++        if not np.isfinite(f).all() or np.min(f)<-1e-8 or np.max(f)>1+1e-8:
++            raise ValueError("rim does not provide the declared positive single ray intersection")
++        q = p[ind]+f[:,None]*(p[k]-p[ind])
++        r = ((q[:,[0,2]]-o)*d).sum(1)
++        if r.min()<=0 or np.max(abs(_cross2(q[:,[0,2]]-o,d)))>1e-8*max(1.,r.max()):
++            raise ValueError("invalid radial intersection")
++        v = None
++        if values is not None:
++            a = np.asarray(values)
++            if a.ndim!=2 or a.shape[0]!=len(p) or a.dtype.kind not in "iuf" or not np.isfinite(a).all():
++                raise ValueError("values: one finite numeric vector per native vertex")
++            a=a.astype(float)
++            v = a[ind]+f[:,None]*(a[k]-a[ind])
++        return RaySamples(q,r,d,v)
++
++    def sample(self, phases, values=None):
++        """Query phases and optionally interpolate continuous numeric values.
++        Values use the original input order (not reordered ring.points).
++        Joint IDs are categorical, not continuous values.
++        """
++        if values is not None:
++            v=np.asarray(values)
++            if v.ndim!=2 or len(v)!=len(self.order):raise ValueError("one value row per original ring point")
++            values=v[self.order]
++        return self._sample_sorted(phases,values)
++
++
++class RadialHermiteProfile:
++    """Per-phase axial Hermite interpolation through both measured true rims.
++
++    dr/dY=-nY/(nXZ·ray), preserving an actual outward tangent plane on
++    each native end in this radial chart. Native rim Y need not be planar.
++    Fixed common XZ origin, but measured asymmetric shape and section
++    bounding-box center can change with t.
++    """
++    def __init__(self, lower, upper, *, min_radius, min_radial_normal_dot,
++                 max_abs_radial_slope, min_axial_span=0.):
++        if not isinstance(lower,PolarRing) or not isinstance(upper,PolarRing) or not np.array_equal(lower.origin,upper.origin):
++            raise ValueError("need two qualified PolarRing inputs with same origin and gauge")
++        self.lower,self.upper=lower,upper
++        self.origin=lower.origin.copy()
++        self.min_radius=_positive(min_radius,"min_radius",True)
++        self.min_radial_normal_dot=_positive(min_radial_normal_dot,"min_radial_normal_dot")
++        if self.min_radial_normal_dot>=1:raise ValueError("radial normal dot minimum must be <1")
++        self.max_abs_radial_slope=_positive(max_abs_radial_slope,"max_abs_radial_slope")
++        self.min_axial_span=_positive(min_axial_span,"min_axial_span",True)
++        self.native_phase=np.unique(np.r_[lower.phase,upper.phase])
++        self.support=np.unique(np.r_[self.native_phase,np.mod((self.native_phase+np.r_[self.native_phase[1:],self.native_phase[0]+1])/2,1)])
++        self.parameters(self.support)
++
++    def parameters(self, phases):
++        a=self.lower._sample_sorted(phases,self.lower.normals)
++        b=self.upper._sample_sorted(phases,self.upper.normals)
++        na,nb=_unit(a.values),_unit(b.values);d=a.direction_xz
++        den0=(na[:,[0,2]]*d).sum(1);den1=(nb[:,[0,2]]*d).sum(1)
++        if min(den0.min(),den1.min())<=self.min_radial_normal_dot:
++            raise ValueError("native rim tangent not sufficiently radial; split chart or choose another boundary")
++        dr0=-na[:,1]/den0;dr1=-nb[:,1]/den1
++        if max(abs(dr0).max(),abs(dr1).max())>=self.max_abs_radial_slope:
++            raise ValueError("native rim radial slope exceeds declared bound")
++        dy=b.points[:,1]-a.points[:,1]
++        if dy.min()<=self.min_axial_span or min(a.radius.min(),b.radius.min())<=self.min_radius:
++            raise ValueError("rim ordering, span or radius invalid for this profile")
++        # Guard analytic interior minima on each queried meridian, not only t samples.
++        # r(t)=c3*t^3+c2*t^2+c1*t+r0; its derivative is quadratic.
++        r0,r1=a.radius,b.radius;c1=dy*dr0;c2=-3*r0-2*c1+3*r1-dy*dr1;c3=2*r0+c1-2*r1+dy*dr1
++        aa=3*c3;bb=2*c2;cc=c1
++        scale=np.maximum.reduce((abs(aa),abs(bb),abs(cc),np.full_like(aa,1e-300)))
++        linear=abs(aa)<=np.finfo(float).eps*scale
++        disc=bb*bb-4*aa*cc
++        qq=-.5*(bb+np.copysign(np.sqrt(np.maximum(disc,0)),bb))
++        roots=[np.divide(-cc,bb,out=np.full_like(cc,np.nan),where=linear&(bb!=0)),
++               np.divide(qq,aa,out=np.full_like(cc,np.nan),where=~linear&(disc>=0)),
++               np.divide(cc,qq,out=np.full_like(cc,np.nan),where=~linear&(disc>=0)&(qq!=0))]
++        for t in roots:
++            valid=np.isfinite(t)&(t>0)&(t<1)
++            if np.any((((c3[valid]*t[valid]+c2[valid])*t[valid]+c1[valid])*t[valid]+r0[valid])<=self.min_radius):
++                raise ValueError("radial cubic crosses the declared minimum between endpoints")
++        return a.points,b.points,a.radius,b.radius,d,dy,dr0,dr1
++
++    def evaluate(self, phases,t,derivative=False,second=False):
++        L,U,r0,r1,d,dy,m0,m1=self.parameters(phases)
++        t=_times(t).reshape(-1,1)
++        r=(2*t**3-3*t**2+1)*r0+(t**3-2*t**2+t)*dy*m0+(-2*t**3+3*t**2)*r1+(t**3-t**2)*dy*m1
++        if not np.isfinite(r).all() or r.min()<=self.min_radius:
++            raise ValueError("continuous profile radius invalid at queried support")
++        p=np.empty((len(t),len(r0),3))
++        p[:,:,[0,2]]=self.origin+r[:,:,None]*d
++        p[:,:,1]=L[:,1]+t*dy
++        if not derivative and not second:return p
++        dr=(6*t**2-6*t)*r0+(3*t**2-4*t+1)*dy*m0+(-6*t**2+6*t)*r1+(3*t**2-2*t)*dy*m1
++        dp=np.empty_like(p);dp[:,:,[0,2]]=dr[:,:,None]*d;dp[:,:,1]=dy
++        if not second:return p,dp
++        d2=(12*t-6)*r0+(6*t-4)*dy*m0+(-12*t+6)*r1+(6*t-2)*dy*m1
++        ddp=np.zeros_like(p);ddp[:,:,[0,2]]=d2[:,:,None]*d
++        return p,dp,ddp
++
++
++@dataclass(frozen=True)
++class RingPlan:
++    t: np.ndarray
++    phases: tuple
++    support: np.ndarray
++    intervals: tuple
++    angular_chord_errors: np.ndarray
++
++
++def adaptive_ring_plan(profile, *, max_arc,max_chord_error,max_turn_deg,
++                       min_axial_gap,angular_chord_error=None,
++                       interval_samples=9,max_depth=24):
++    """Sample own analytic profile; limits checked on finite declared support.
++    Exact endpoint phase rosters retained, no uniform-resampling of a seam.
++    """
++    max_arc=_positive(max_arc,"max_arc");err=_positive(max_chord_error,"max_chord_error")
++    turn=_positive(max_turn_deg,"max_turn_deg");gap=_positive(min_axial_gap,"min_axial_gap")
++    angular=err if angular_chord_error is None else _positive(angular_chord_error,"angular_chord_error")
++    if not isinstance(interval_samples,int) or interval_samples<3 or not isinstance(max_depth,int) or max_depth<1 or max_depth>40:
++        raise ValueError("invalid finite sample or subdivision budget")
++    support=profile.support
++    def interval(a,b):
++        t=np.linspace(a,b,interval_samples);p,v=profile.evaluate(support,t,True);u=_unit(v)
++        length=np.linalg.norm(np.diff(p,axis=0),axis=-1).sum(0)
++        angle=np.degrees(np.arccos(np.clip(np.sum(u[1:]*u[:-1],axis=-1),-1,1))).sum(0)
++        chord=p[0][None]+((t-a)/(b-a))[:,None,None]*(p[-1]-p[0])[None]
++        e=np.linalg.norm(p-chord,axis=-1)
++        return dict(a=float(a),b=float(b),min_axial_gap=float((p[-1,:,1]-p[0,:,1]).min()),
++                    max_arc=float(length.max()),max_chord_error=float(e.max()),
++                    max_tangent_turn_deg=float(angle.max()),
++                    qualified=bool(length.max()<=max_arc and e.max()<=err and angle.max()<=turn))
++    def refine(a,b,d):
++        r=interval(a,b)
++        if r["qualified"]:return [r]
++        if d>=max_depth or r["min_axial_gap"]/2<gap:
++            raise ValueError(f"longitudinal sampling infeasible under minimum gap/budget: {r}")
++        m=(a+b)/2
++        return refine(a,m,d+1)+refine(m,b,d+1)
++    rows=refine(0.,1.,0);t=np.array([rows[0]["a"]]+[r["b"] for r in rows])
++    def angles(t):
++        if t==0:return profile.lower.phase.copy(),0.
++        if t==1:return profile.upper.phase.copy(),0.
++        u=(profile.lower.phase if t<=.5 else profile.upper.phase).copy()
++        truth=profile.evaluate(support,t)[0]
++        def errors(u):
++            p=profile.evaluate(u,t)[0]
++            ss=np.where(support<u[0],support+1,support);U=np.r_[u,u[0]+1]
++            i=np.clip(np.searchsorted(U,ss,side="right")-1,0,len(u)-1);k=(i+1)%len(u)
++            a,b=p[i],p[k];v=b-a;den=np.sum(v*v,axis=1)
++            if np.any(den<=0):raise ValueError("collapsed angular chord")
++            l=np.clip(np.sum((truth-a)*v,axis=1)/den,0,1)
++            return np.linalg.norm(truth-(a+l[:,None]*v),axis=1)
++        for _ in range(len(support)):
++            e=errors(u);i=int(e.argmax())
++            if e[i]<=angular:return u,float(e.max())
++            if np.any(np.isclose(u,support[i],atol=1e-10,rtol=0)):
++                raise ValueError("angular profile cannot meet declared sampled chord tolerance")
++            u=np.sort(np.r_[u,support[i]])
++        raise ValueError("angular refinement budget exhausted")
++    rings,errors=zip(*(angles(float(x)) for x in t))
++    return RingPlan(t,tuple(rings),support.copy(),tuple(rows),np.asarray(errors))
++
++
++def phase_zipper(ua,ub,offset_a=0,offset_b=None):
++    """Same declared monotone phase at both rings; no nearest rephasing.
++    One triangle per edge event, ties advance lower ring first.
++    Actual winding/outward/collision remains a separate geometry audit.
++    """
++    ua=_phases(ua,True);ub=_phases(ub,True)
++    if offset_b is None:offset_b=offset_a+len(ua)
++    if any(not isinstance(x,(int,np.integer))or x<0 for x in (offset_a,offset_b)):
++        raise ValueError("nonnegative integer offsets required")
++    a,b=len(ua),len(ub)
++    if not (offset_a+a<=offset_b or offset_b+b<=offset_a):raise ValueError("ring vertex index ranges overlap")
++    i=j=0;out=[]
++    while i<a or j<b:
++        ta=ua[0]+1 if i==a-1 else ua[i+1] if i<a-1 else 10.
++        tb=ub[0]+1 if j==b-1 else ub[j+1] if j<b-1 else 10.
++        if ta<=tb:out.append([offset_a+i%a,offset_a+(i+1)%a,offset_b+j%b]);i+=1
++        else:out.append([offset_a+i%a,offset_b+(j+1)%b,offset_b+j%b]);j+=1
++    if i!=a or j!=b:raise AssertionError("incomplete phase zipper")
++    return np.asarray(out,dtype=np.int64)
++
++
++def _plan(profile,plan):
++    t=_times(plan.t);u=tuple(_phases(x,True) for x in plan.phases)
++    if len(t)!=len(u) or t[0]!=0 or t[-1]!=1 or np.any(np.diff(t)<=0) or not np.array_equal(u[0],profile.lower.phase) or not np.array_equal(u[-1],profile.upper.phase):
++        raise ValueError("plan must preserve both original phase rosters and monotone t")
++    return t,u
++
++
++def realize_profile(profile,plan,*,dtype=None):
++    """Actual open-ended indexed bridge, preserving native rim rows exactly
++    at caller's chosen numeric dtype; no implicit caps or averaged seam rows.
++    """
++    t,u=_plan(profile,plan);off=np.r_[0,np.cumsum(list(map(len,u)))]
++    q=[profile.evaluate(a,x)[0] for a,x in zip(u,t)]
++    q[0]=profile.lower.points.copy();q[-1]=profile.upper.points.copy()
++    p=np.concatenate(q)
++    if dtype is not None:
++        if np.dtype(dtype).kind!="f":raise ValueError("export point dtype must be floating")
++        p=p.astype(dtype)
++    f=np.concatenate([phase_zipper(a,b,int(off[i]),int(off[i+1]))for i,(a,b)in enumerate(zip(u[:-1],u[1:]))])
++    return p,f,off
++
++
++def interpolate_ring_values(profile,plan,lower_values,upper_values):
++    """Continuous numeric channels, original end input orders. Endpoint rows
++    are copied, never interpolated at the seam. For skinning, interpolate
++    dense effective joint weights; pack/truncate interior explicitly and copy
++    original categorical JOINTS_0 + WEIGHTS_0 endpoints without sorting.
++    """
++    t,u=_plan(profile,plan)
++    a=np.asarray(lower_values);b=np.asarray(upper_values)
++    if a.ndim!=2 or b.ndim!=2 or len(a)!=len(profile.lower.points)or len(b)!=len(profile.upper.points)or a.shape[1]!=b.shape[1]:
++        raise ValueError("numeric channel endpoint dimensions differ")
++    if a.dtype.kind not in "iuf" or b.dtype.kind not in "iuf" or not np.isfinite(a).all() or not np.isfinite(b).all():raise ValueError("invalid numeric fields")
++    q=[a[profile.lower.order].copy()]
++    for x,s in zip(t[1:-1],u[1:-1]):
++        q.append((1-x)*profile.lower.sample(s,a).values+x*profile.upper.sample(s,b).values)
++    q.append(b[profile.upper.order].copy())
++    return np.concatenate(q)
++
++
++def section_metrics(profile,phases,t):
++    """Evaluated projected section widths/depths, XZ bounding-box center and
++    polygon area (model units); not a fitted ellipse or source measurement.
++    """
++    s=_phases(phases,True);t=_times(t);P=profile.evaluate(s,t);rec=[]
++    for x,p in zip(t,P):
++        q=p[:,[0,2]];lo=q.min(0);hi=q.max(0)
++        area=abs(np.sum(q[:,0]*np.roll(q[:,1],-1)-q[:,1]*np.roll(q[:,0],-1)))/2
++        rec.append(dict(t=float(x),width_depth=(hi-lo).tolist(),bbox_center_xz=((hi+lo)/2).tolist(),xz_area=float(area)))
++    return rec
++
++
++def meridian_diagnostics(profile,phases,t):
++    """Analytic local meridian curvature; total turn sampled along meridians.
++    This is one directional curvature, not full 2D principal curvature.
++    """
++    s=_phases(phases);t=_times(t)
++    if len(t)<2 or np.any(np.diff(t)<=0):raise ValueError("need increasing diagnostic stations")
++    p,v,a=profile.evaluate(s,t,second=True);u=_unit(v)
++    turn=np.degrees(np.arccos(np.clip(np.sum(u[1:]*u[:-1],axis=-1),-1,1))).sum(0)
++    curvature=np.linalg.norm(np.cross(v,a),axis=-1)/(np.linalg.norm(v,axis=-1)**3)
++    if not np.isfinite(curvature).all():raise ValueError("undefined meridian curvature")
++    ix=np.unravel_index(curvature.argmax(),curvature.shape)
++    return dict(total_tangent_turn_deg=turn,curvature=curvature,
++                max_curvature=float(curvature[ix]),max_curvature_t=float(t[ix[0]]),
++                max_curvature_phase=float(s[ix[1]]),minimum_radius=None if curvature[ix]==0 else float(1/curvature[ix]))
++
++
++def profile_mesh_rays(profile,points,faces,phases,t,*,merge_distance,det_epsilon,bary_tolerance=1e-7,batch=64):
++    """Measure actual realized triangle surface vs intended radial profile.
++    For sampled positive radial rays, distinguish missing, one or multiple
++    geometric hit groups; compare radius only on single-hit support. No
++    collision/weld/held source or other shape correctness claim.
++    """
++    P=_points(points,"actual mesh points");F=np.asarray(faces)
++    if F.ndim!=2 or F.shape[1]!=3 or not len(F)or F.dtype.kind not in "iu"or F.min()<0 or F.max()>=len(P):
++        raise ValueError("expected actual in-range triangle indices")
++    merge=_positive(merge_distance,"merge distance");det_epsilon=_positive(det_epsilon,"det epsilon")
++    tol=_positive(bary_tolerance,"bary tolerance",True)
++    if not isinstance(batch,int)or batch<1:raise ValueError("invalid ray batch")
++    s=_phases(phases);t=_times(t);target=profile.evaluate(s,t).reshape(-1,3)
++    th=np.tile(2*np.pi*s-np.pi,len(t));d=np.stack((np.sin(th),np.zeros(len(th)),np.cos(th)),1)
++    o=np.c_[np.full(len(target),profile.origin[0]),target[:,1],np.full(len(target),profile.origin[1])]
++    expected=np.einsum("ij,ij->i",target-o,d)
++    tri=P[F];v0=tri[:,0];e1=tri[:,1]-v0;e2=tri[:,2]-v0;hit_count=[];hit_radius=[]
++    for j in range(0,len(o),batch):
++        D=d[j:j+batch,None,:];O=o[j:j+batch,None,:]
++        h=np.cross(D,e2[None]);det=np.sum(e1[None]*h,axis=2);safe=np.where(abs(det)>det_epsilon,det,1.)
++        p=O-v0[None];u=np.sum(p*h,axis=2)/safe;q=np.cross(p,e1[None])
++        v=np.sum(D*q,axis=2)/safe;r=np.sum(e2[None]*q,axis=2)/safe
++        good=(abs(det)>det_epsilon)&(u>=-tol)&(v>=-tol)&(u+v<=1+tol)&(r>0)
++        for rr,ok in zip(r,good):
++            hit=np.sort(rr[ok]);groups=np.r_[True,np.diff(hit)>merge]if len(hit)else np.array([],bool)
++            hit_count.append(int(groups.sum()));hit_radius.append(float(hit.mean())if len(hit)else np.nan)
++    count=np.asarray(hit_count);radius=np.asarray(hit_radius);one=count==1;e=abs(radius[one]-expected[one])
++    return dict(ray_count=len(count),single_hit_count=int(one.sum()),miss_count=int((count==0).sum()),
++                multiple_hit_count=int((count>1).sum()),
++                error_mean_p50_p95_max=None if not len(e) else np.r_[e.mean(),np.percentile(e,[50,95,100])].tolist())
+diff --git a/base/fit/native-rim-profile.md b/base/fit/native-rim-profile.md
+new file mode 100644
+--- /dev/null
++++ b/base/fit/native-rim-profile.md
+@@ -0,0 +1,64 @@
++# Native-rim radial Hermite profile: connect actual measured boundaries
++
++Use this optional NumPy reference when two existing ordered, open, unbranched native rims have to be connected, e.g. a neck to shoulder carrier or a sleeve/body interface that is truly a smooth shared surface. The input is measured native rim geometry, not a silhouette-only estimate. Edit the functions or controls directly. No mandatory new role pipeline or neural model.
++
++## Choose the chart before the formula
++
++Use a local right-handed frame, X width, Y increasing along the attachment axis, Z depth. Supply **two ordered physical polygon cycles**, unique vertices (no repeated UV closing vertex), outward physical geometric normals from the retained adjacent host triangles, and one common XZ origin. The two cycles can have different native counts and nonplanar Y. Rotate each cycle to its smallest polar phase only; maintain its semantic order. A reversed/branched/non-star-shaped rim, missing directional observations or poor outward radial tangent support needs another chart or topology, not automatic point sorting.
++
++The normalized phase runs from 0 to 1 (exclusive), θ=2πu−π, radial direction d=(sin θ, cos θ). A ray intersects the actual piecewise-linear polygon edge; only then interpolate its native Y and geometric normal. For a qualified face normal n, the slope of the meridian radius with respect to Y is:
++
++    dr/dY = −nY / dot(nXZ, d)
++
++The denominator must be positively separated from zero. For each phase, two actual radii r₀, r₁, actual axial span h=Y₁−Y₀>0, and slopes m₀,m₁ define:
++
++    r(t) = (2t³−3t²+1)r₀ + (t³−2t²+t)h m₀
++           + (−2t³+3t²)r₁ + (t³−t²)h m₁
++    Y(t)=Y₀+t h;  XZ(t)=O+r(t)d
++
++This is cubic Hermite in sampled radial meridians, equivalent to cubic Bézier handles r₀, r₀+h m₀/3, r₁−h m₁/3, r₁. It preserves measured asymmetric shapes and varying center, width and depth instead of requiring two ellipses. Section widths/depths and bounding-box center are *derived* from the actual profile's projected contour. These are not independent fitted target measurements. The profile has analytic meridian derivatives, and each queried meridian's interior radius extrema are checked. Native polygon corners can produce angular derivative discontinuities; full surface smoothness or source accuracy must be checked separately.
++
++## Small callable interface
++
++    from native_rim_profile import (
++        PolarRing, RadialHermiteProfile, adaptive_ring_plan,
++        realize_profile, interpolate_ring_values, section_metrics,
++        meridian_diagnostics, profile_mesh_rays,
++    )
++
++    # Actual native ordered boundary arrays; no illustrative model assumed here.
++    low = PolarRing(lower_positions, lower_geometric_normals, origin_xz)
++    high = PolarRing(upper_positions, upper_geometric_normals, origin_xz)
++    profile = RadialHermiteProfile(
++        low, high,
++        min_radius=.015, min_radial_normal_dot=.45,
++        max_abs_radial_slope=.95,
++    )  # example metre bounds from the verified Manju role, not universal
++    points, dpoints_dt = profile.evaluate(profile.support, [0., .5, 1.], True)
++    metrics = section_metrics(profile, profile.support, [0., .5, 1.])
++
++    plan = adaptive_ring_plan(
++        profile, max_arc=.003, max_chord_error=.00015,
++        max_turn_deg=12, min_axial_gap=.00035,
++    )  # explicit role tolerances, use actual dimensions and intended curvature
++    P, F, ring_offsets = realize_profile(profile, plan, dtype="float32")
++
++The finite support comprises union of both endpoint-native phases and each angular interval midpoint. Longitudinal adaptive sampling checks own profile arc estimate, chord residual and cumulative tangent turn on nine samples per interval by default, splits only when warranted, and stops when spacing/budget cannot qualify. Angular sampling starts from neighboring native phase roster, adds actual support stations where chord residual exceeds declared tolerance; both end rosters remain exactly native, no new seam sample off the host. The phase-monotone zipper connects unequal rings by ordered events with deterministic diagonal choice; it does not nearest-match two arbitrary loops. It returns an open bridge (no caps), actual endpoint P rows copied, not averaged. Use the explicit output dtype and verify true native host halfedges/pose continuity. Finer density alone cannot fix a highly curved or intrinsically wrong profile. For the actual Manju neck, expanding the legitimate native attachment domain reduced intrinsic meridian turn p95 132.01°→57.19° and tightest curvature radius 2.00→11.88mm; later adaptive rows represent that genuinely improved mathematical surface instead of hiding a tight fold. Keep this a measured local engineering precedent, not a rule to enlarge every collar.
++
++For shared weights, use the existing [rest owner helper](../model/rest-weight-owner.md) or an explicitly corresponding host row table. Continuous fields may be sampled with:
++
++    effective_weights = interpolate_ring_values(
++        profile, plan, lower_dense_weights, upper_dense_weights)
++    # Meaningful interior owner policy is the caller's choice.
++    # Copy raw original corresponding JOINTS_0 and WEIGHTS_0 on both ends,
++    # independent of any top-N interior packing.
++
++The numeric value inputs follow the original ring input order, while PolarRing.order gives the cyclic output permutation. Both endpoint values copied exactly; interpolate dense effective weights (or explicit colors/other continuous values), never categorical joint IDs. The native replay demonstrates the original role's own stable top-four policy and exact P/I/J/W without exposing source assets. Retain exact original joint binding and transforms; real posed seam validation remains necessary.
++
++Use meridian_diagnostics for intrinsic one-directional curvature and sampled cumulative tangent turn. Use profile_mesh_rays on the *actual* exported P/I in the same chart/units; single/missing/multiple positive radial groups are reported separately, errors only on single hits. Supply explicit merge_distance in model units and det_epsilon in units squared, and sufficient sampling. The latter is representation error relative to your own intended profile, not error to an unseen target or proof of no crossings. Existing [patch seam audit](../qa/patch-seam-audit.md) independently measures geometric seams and adjacent strip dihedral, while actual native triangle, skinning/pose and ordinary rendered checks validate the result.
++
++## Scope and actual evidence
++
++These operations supplement [existing curve/surface functions](../model/shape-math.md), [section observations](section_rows.py), [head/neck fitting](head_neck.py), and [semantic boundary zipper](face_openings.py). They do not replace those broader fitting/mesh tools, change defaults, determine source camera or solve branching/hair clearance. The profile requires a qualified common radial chart; a pointed apex, independent cloth layering, branching shoulder or varying independent local axes may need other geometry.
++
++See [actual Manju and separate Willow native evidence](../../references/native-rim-profile/README.md). The Manju connector replays original 765V/1,442T native P/I/J/W exactly, independently qualified native physical seam p95 9.839°/3.583°, all 13,904 intended-profile radial queries single hit at p95 error 0.07663mm. This is replay of an earlier local physically validated role connector, not a new global pose or art pass. Independent existing Willow native leg middle-ring diagnostic (no fit or new candidate) measures mean/p95 radial difference 0.239/.435mm between profile and actual original middle ring. Actual width/depth/center compare against that real existing native design mesh, not an unknown anatomical truth. Analytic unit fixtures test API behavior only.
+diff --git a/base/qa/test_native_rim_profile.py b/base/qa/test_native_rim_profile.py
+new file mode 100644
+--- /dev/null
++++ b/base/qa/test_native_rim_profile.py
+@@ -0,0 +1,117 @@
++"""Analytic API diagnostics only; actual native role parity is a separate script."""
++import sys
++from pathlib import Path
++import unittest
++import numpy as np
++sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'fit'))
++from native_rim_profile import (PolarRing,RadialHermiteProfile,adaptive_ring_plan,
++    realize_profile,phase_zipper,interpolate_ring_values,section_metrics,
++    meridian_diagnostics,profile_mesh_rays)
++
++def ring(n,y,r=1.,start=0,center=(0.,0.),slope=0.):
++    u=np.arange(n)*2*np.pi/n-np.pi
++    d=np.c_[np.sin(u),np.cos(u)]
++    p=np.c_[center[0]+r*d[:,0],np.full(n,y),center[1]+r*d[:,1]]
++    normal=np.c_[d[:,0],np.full(n,-slope),d[:,1]]
++    return np.roll(p,start,axis=0),np.roll(normal,start,axis=0)
++
++def profile(n=8,m=8,ys=(0.,2.),rs=(1.,1.),slopes=(0.,0.)):
++    a,na=ring(n,ys[0],rs[0],3,slope=slopes[0])
++    b,nb=ring(m,ys[1],rs[1],2,slope=slopes[1])
++    return RadialHermiteProfile(PolarRing(a,na,[0,0]),PolarRing(b,nb,[0,0]),
++        min_radius=.01,min_radial_normal_dot=.2,max_abs_radial_slope=2.)
++
++class NativeProfileTests(unittest.TestCase):
++    def test_cyclic_origin_and_real_edge(self):
++        p,n=ring(4,0.,start=2);r=PolarRing(p,n,[0,0])
++        self.assertTrue(np.allclose(r.phase,[0.,.25,.5,.75]))
++        x=r.sample([.125],np.arange(4)[:,None]);self.assertAlmostEqual(x.radius[0],2**-.5)
++        self.assertTrue(np.allclose(x.points[0,[0,2]],[-.5,-.5]))
++        # Scalar channels use original input order, interpolation along actual edge.
++        self.assertAlmostEqual(x.values[0,0],(r.order[0]+r.order[1])/2)
++
++    def test_wrong_orientation_and_duplicates_fail(self):
++        p,n=ring(8,0)
++        cases=[(p[::-1],n[::-1],[0,0]),(np.vstack([p,p[0]]),np.vstack([n,n[0]]),[0,0]),
++               (p,n,[3,0]),(p,np.zeros_like(n),[0,0])]
++        for a,b,o in cases:
++            with self.subTest(a=a.shape):
++                with self.assertRaises(ValueError):PolarRing(a,b,o)
++
++    def test_bad_phase_and_attributes(self):
++        p,n=ring(8,0);r=PolarRing(p,n,[0,0])
++        for u in [[1],[-.1],[np.nan]]:
++            with self.assertRaises(ValueError):r.sample(u)
++        with self.assertRaises(ValueError):r.sample([.2],[[3]])
++        v=np.arange(8,dtype=np.uint8)[:,None]
++        self.assertTrue(r.sample([.9375],v).values[0,0]<7.5)
++
++    def test_cylinder_meridian_and_section(self):
++        p=profile();u=p.lower.phase;x,v,a=p.evaluate(u,[0.,.5,1.],second=True)
++        self.assertTrue(np.allclose(x[:,:,1],[np.full(8,0),np.full(8,1),np.full(8,2)]))
++        self.assertTrue(np.allclose(v,[0,2,0]));self.assertTrue(np.allclose(a,0))
++        q=section_metrics(p,u,[0,.5,1])
++        self.assertTrue(all(np.allclose(r["width_depth"],[2,2])for r in q))
++        self.assertTrue(all(np.allclose(r["bbox_center_xz"],[0,0])for r in q))
++        md=meridian_diagnostics(p,u,[0,.5,1])
++        self.assertTrue(np.allclose(md["curvature"],0));self.assertIsNone(md["minimum_radius"])
++
++    def test_nonplanar_rim_value_and_derivative(self):
++        a,na=ring(8,.1,1.,slope=.1);b,nb=ring(8,1.5,1.3,slope=.3)
++        a[:,1]+=.05*a[:,0];b[:,1]+=.03*b[:,2]
++        p=RadialHermiteProfile(PolarRing(a,na,[0,0]),PolarRing(b,nb,[0,0]),min_radius=.01,min_radial_normal_dot=.3,max_abs_radial_slope=1.)
++        S=p.support;L,U,r0,r1,d,dy,m0,m1=p.parameters(S);q,v=p.evaluate(S,[0,1],True)
++        self.assertTrue(np.allclose(q[0],L));self.assertTrue(np.allclose(q[1],U))
++        self.assertTrue(np.allclose(v[0][:,[0,2]],dy[:,None]*m0[:,None]*d))
++        self.assertTrue(np.allclose(v[1][:,[0,2]],dy[:,None]*m1[:,None]*d))
++
++    def test_invalid_profile(self):
++        p,n=ring(8,0);q,m=ring(8,1)
++        for lo,hi in ((PolarRing(q,m,[0,0]),PolarRing(p,n,[0,0])),
++                      (PolarRing(p,-n,[0,0]),PolarRing(q,m,[0,0])),
++                      (PolarRing(p,n,[0,0]),PolarRing(q,m,[.1,0]))):
++            with self.assertRaises(ValueError):RadialHermiteProfile(lo,hi,min_radius=.01,min_radial_normal_dot=.2,max_abs_radial_slope=1.)
++
++    def test_adaptive_endpoints_and_unequal_zipper(self):
++        p=profile(8,12);plan=adaptive_ring_plan(p,max_arc=.6,max_chord_error=.05,max_turn_deg=15,min_axial_gap=.01)
++        self.assertTrue(np.array_equal(plan.phases[0],p.lower.phase))
++        self.assertTrue(np.array_equal(plan.phases[-1],p.upper.phase))
++        P,F,off=realize_profile(p,plan)
++        self.assertTrue(np.array_equal(P[:8],p.lower.points))
++        self.assertTrue(np.array_equal(P[-12:],p.upper.points))
++        self.assertEqual(len(F),sum(len(a)+len(b)for a,b in zip(plan.phases[:-1],plan.phases[1:])))
++        # Two physical open loop boundaries; every other edge incidence2.
++        e,n=np.unique(np.sort(np.vstack([F[:,[0,1]],F[:,[1,2]],F[:,[2,0]]]),axis=1),axis=0,return_counts=True)
++        self.assertEqual(int((n==1).sum()),20);self.assertTrue(np.all(n<=2))
++        g=phase_zipper(p.lower.phase,p.upper.phase);self.assertEqual(len(g),20);self.assertEqual(g.max(),19)
++        with self.assertRaises(ValueError):phase_zipper(p.lower.phase,p.upper.phase,0,1)
++
++    def test_intermediate_cubic_overshoot(self):
++        with self.assertRaisesRegex(ValueError,"radial cubic"):
++            profile(8,8,ys=(0.,10.),slopes=(-1.,1.))
++
++    def test_sampling_abstains(self):
++        p=profile()
++        with self.assertRaises(ValueError):adaptive_ring_plan(p,max_arc=.01,max_chord_error=.001,max_turn_deg=1,min_axial_gap=.99)
++        with self.assertRaises(ValueError):adaptive_ring_plan(p,max_arc=.01,max_chord_error=.001,max_turn_deg=1,min_axial_gap=0.)
++
++    def test_endpoint_channel_copy(self):
++        p=profile(8,12);plan=adaptive_ring_plan(p,max_arc=.5,max_chord_error=.05,max_turn_deg=15,min_axial_gap=.01)
++        a=np.c_[np.arange(8),np.ones(8)];b=np.c_[np.arange(12),np.ones(12)]
++        q=interpolate_ring_values(p,plan,a,b)
++        self.assertTrue(np.array_equal(q[:8],a[p.lower.order]))
++        self.assertTrue(np.array_equal(q[-12:],b[p.upper.order]))
++        self.assertTrue(np.allclose(q[:,1],1))
++        with self.assertRaises(ValueError):interpolate_ring_values(p,plan,a,b[:3])
++
++    def test_actual_mesh_ray_diagnostic_api(self):
++        p=profile();plan=adaptive_ring_plan(p,max_arc=.6,max_chord_error=.01,max_turn_deg=10,min_axial_gap=.01)
++        P,F,_=realize_profile(p,plan)
++        d=profile_mesh_rays(p,P,F,p.lower.phase,[.2,.4,.6,.8],merge_distance=1e-8,det_epsilon=1e-12)
++        self.assertEqual(d["single_hit_count"],32);self.assertEqual(d["miss_count"],0)
++        self.assertLessEqual(d["error_mean_p50_p95_max"][-1],1e-10)
++        doubleP=np.vstack((P,P*.8));doubleF=np.vstack((F,F+len(P)))
++        x=profile_mesh_rays(p,doubleP,doubleF,p.lower.phase,[.25,.5,.75],merge_distance=1e-8,det_epsilon=1e-12)
++        self.assertEqual(x["multiple_hit_count"],24);self.assertIsNone(x["error_mean_p50_p95_max"])
++
++if __name__=="__main__":unittest.main()
+diff --git a/tools/qa/check-native-rim-profile.py b/tools/qa/check-native-rim-profile.py
+new file mode 100644
+--- /dev/null
++++ b/tools/qa/check-native-rim-profile.py
+@@ -0,0 +1,140 @@
++"""Source-backed exact utility replay and separate actual native Willow section diagnosis.
++
++Run from the isolated new files or canonical after merge, with external historical
++role files and actual original private topology tables available. Never writes
++to source or emits a candidate asset.
++"""
++from pathlib import Path
++import argparse,sys,hashlib,json,time,runpy
++import numpy as np
++p=argparse.ArgumentParser();p.add_argument('--repo',type=Path,required=True);p.add_argument('--qa-source',type=Path,required=True);p.add_argument('--manju',type=Path,required=True);p.add_argument('--willow',type=Path,required=True);p.add_argument('--out',type=Path,required=True);p.add_argument('--no-plot',action='store_true');a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
++sys.path.insert(0,str(a.repo/'base/fit'));sys.path.insert(0,str(a.qa_source));sys.dont_write_bytecode=True
++from native_rim_profile import PolarRing,RadialHermiteProfile,adaptive_ring_plan,realize_profile,interpolate_ring_values,section_metrics,meridian_diagnostics,profile_mesh_rays
++from posed_glb import PosedGLB
++from patch_seam_audit import audit_join
++sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
++T=time.monotonic();D=a.manju;HIST=runpy.run_path(str(D/'profile_base.py'))
++old=HIST['M'];P=HIST['SRC'];assert sha(P)=='5bd09bbdd1d6e5cc5be8ca4830c4b463ab2919d5b0ae74836f8359b6babd5476'
++C=PosedGLB(D/'candidate-neck-bridge.glb');assert sha(D/'candidate-neck-bridge.glb')=='ccf4768156cd8c3e2554d6150ecd6fa3098d216a245e97c28e307505c806a1d3'
++S=json.loads((D/'sampling-prefit.json').read_text());R=json.loads((D/'profile-diagnosis.json').read_text());FR=json.loads((D/'candidate-freeze.json').read_text())
++lo=PolarRing(HIST['low'],HIST['bn'],HIST['O']);hi=PolarRing(HIST['up'],HIST['hn'],HIST['O'])
++assert np.array_equal(lo.phase,HIST['bu'])and np.array_equal(hi.phase,HIST['hu'])
++profile=RadialHermiteProfile(lo,hi,min_radius=.015,min_radial_normal_dot=.45,max_abs_radial_slope=.95)
++plan=adaptive_ring_plan(profile,max_arc=.003,max_chord_error=.00015,max_turn_deg=12.,min_axial_gap=.00035)
++assert np.array_equal(plan.t,S['sampledT'])and len(plan.phases)==len(S['ringAngleStations']) and all(np.array_equal(x,y)for x,y in zip(plan.phases,S['ringAngleStations']))
++# Numeric exact comparison over actual source history support and truthful derivatives.
++u=profile.support;tt=np.linspace(0,1,321);p0,v0=HIST['profile'](u,tt,True);p1,v1=profile.evaluate(u,tt,True)
++dp=float(np.max(abs(p0-p1)));dv=float(np.max(abs(v0-v1)))
++assert dp<=1e-14 and dv<=1e-14
++# Actual exported native bridge primitive P/I exact, not only author output arrays.
++ro={n:p for _,_,n,p in C.surfaces()};pr=ro['neck.local-bridge.old-carrier/0'];Praw=C.array(pr['attributes']['POSITION']);Fraw=C.triangles('neck.local-bridge.old-carrier/0',pr)
++Pnew,Fnew,off=realize_profile(profile,plan,dtype=np.float32);assert np.array_equal(Pnew,Praw)and np.array_equal(Fnew,Fraw)
++assert np.array_equal(off,FR['ringOffsets'])and np.array_equal(Pnew[:len(lo.points)],HIST['low'])and np.array_equal(Pnew[off[-2]:],HIST['up'])
++# Existing source native categorical endpoint tuples. No automatic inference: caller converts to dense
++# weights, uses new continuous field utility, then applies identical known old author stable top4.
++ba=HIST['ba'];ha=HIST['ha'];bi=HIST['bi'];hr=HIST['hi'];K=len(old.doc['skins'][0]['joints'])
++def effective(J,W):
++    a=np.zeros((len(J),K))
++    for k in range(4):np.add.at(a,(np.arange(len(J)),J[:,k].astype(int)),W[:,k])
++    return a
++dense=interpolate_ring_values(profile,plan,effective(ba['JOINTS_0'][bi],ba['WEIGHTS_0'][bi]),effective(ha['JOINTS_0'][hr],ha['WEIGHTS_0'][hr]))
++ix=np.argsort(-dense,axis=1,kind='stable')[:,:4];w=np.take_along_axis(dense,ix,axis=1);w/=w.sum(1,keepdims=True)
++ix[:len(bi)]=ba['JOINTS_0'][bi];w[:len(bi)]=ba['WEIGHTS_0'][bi];ix[off[-2]:]=ha['JOINTS_0'][hr];w[off[-2]:]=ha['WEIGHTS_0'][hr]
++Jnative=C.array(pr['attributes']['JOINTS_0']);Wnative=C.array(pr['attributes']['WEIGHTS_0'])
++assert np.array_equal(ix.astype('<u2'),Jnative)and np.array_equal(w.astype('<f4'),Wnative)
++orig_intervals=S['longitudinalIntervals'];interval_diff=max(max(abs(x[k]*factor-y[kk])for k,kk,factor in [('min_axial_gap','axialGapMinMm',1e3),('max_arc','maxArcMm',1e3),('max_chord_error','maxChordErrorMm',1e3),('max_tangent_turn_deg','maxCumulativeTangentTurnDeg',1)])for x,y in zip(plan.intervals,orig_intervals))
++ang_diff=float(np.max(abs(plan.angular_chord_errors*1000-S['actualAngularChordErrorMaxMm'])))
++assert interval_diff<=1e-8 and ang_diff<=1e-8
++md=meridian_diagnostics(profile,u,tt)
++turn=np.percentile(md['total_tangent_turn_deg'],[0,50,95,100]);curv=np.percentile(md['curvature'],[50,95,100]);hist=R['actualNewWideContinuousProfile'];curv_err=float(np.max(abs(curv-hist['intrinsicCurvaturePerMeterP50P95Max'])));turn_err=float(np.max(abs(turn-hist['intrinsicTotalTangentTurnDegMinMedianP95Max'])));assert curv_err<1e-8 and turn_err<1e-8
++sec=section_metrics(profile,u,np.linspace(0,1,9))
++errors=[]
++for x,y in zip(sec,hist['profileNativeSupportSections']):
++    errors.extend(np.abs(np.array(x['width_depth'])*1000-y['actualContinuousProfileBBoxWidthDepthMm']).tolist())
++    errors.extend(np.abs(np.array(x['bbox_center_xz'])*1000-y['actualBBoxCenterXZMm']).tolist())
++    errors.append(abs(x['xz_area']*1e6-y['actualContinuousProfileXZAreaMm2']))
++assert max(errors)<1e-8
++bridge=next(p for p in C.parts()if p.name=='neck.local-bridge.old-carrier/0')
++rep=profile_mesh_rays(profile,bridge.points,bridge.triangles,u,np.linspace(.0125,.9875,79),merge_distance=1e-6,det_epsilon=1e-14)
++actual=R['actualNewProfileRepresentation'];raderr=float(np.max(abs(np.asarray(rep['error_mean_p50_p95_max'])*1000-actual['actualMatchedProfileAbsErrorMmMeanMedianP95Max'])))
++assert rep['ray_count']==actual['actualDiagnosticRayCount'] and rep['single_hit_count']==actual['exactSingleHitCount'] and raderr<1e-9
++# Reuse existing actual seam audit. Compact physical host, use its retained actual geometry normals;
++# profile input geometric normals are independent of authored cap normals.
++def geo(p,f):
++    t=p[f];n=np.cross(t[:,1]-t[:,0],t[:,2]-t[:,0]);o=np.zeros_like(p)
++    for k in range(3):np.add.at(o,f[:,k],n)
++    return o/np.maximum(np.linalg.norm(o,axis=1)[:,None],1e-30)
++def compact(points,faces,ids):
++    q,iv=np.unique(points,axis=0,return_inverse=True);f=iv[faces];r=iv[ids];used=np.unique(f);res=np.full(len(q),-1,int);res[used]=np.arange(len(used));return q[used],res[f],res[r]
++seams={}
++for side,pp,ff,rid,bri in [('lower',HIST['bp'],HIST['Bf'],bi,np.arange(len(bi))),('upper',HIST['physicalH'],HIST['physicalF'],HIST['ii'][hr],np.arange(off[-2],off[-1]))]:
++    q,f,r=compact(pp,ff,rid);p2=Praw.astype(float);f2=Fraw
++    z=audit_join(q,f,geo(q,f),p2,f2,geo(p2,f2),r,bri,position_tolerance=1e-7,units='m')
++    seams[side]={'actual_rim_vertices':z['rimVertices'],'actual_position_gap_max':z['maxPositionGap'],'opposite_halfedges':z['allHalfEdgesOpposite'],'actual_physical_dihedral_deg':z['metrics']['physicalDihedralDeg'],'host_adjacent_interior_dihedral_deg':z['metrics']['aAdjacentInteriorDihedralDeg'],'bridge_adjacent_interior_dihedral_deg':z['metrics']['bAdjacentInteriorDihedralDeg']}
++    assert z['positionCompatible'] and z['allHalfEdgesOpposite']
++manju={'source_sha256':sha(P),'native_candidate_sha256':sha(D/'candidate-neck-bridge.glb'),'actual_profile_source_sha256':sha(D/'profile_base.py'),'actual_sampling_source_sha256':sha(D/'prefit_sampling.py'),'actual_sampling_receipt_sha256':sha(D/'sampling-prefit.json'),
++  'continuous_point_max_delta_m':dp,'continuous_derivative_max_delta_m_per_t':dv,'actual_plan_t_and_anglestations_exact':True,'ring_counts':list(map(len,plan.phases)),'actual_native_bridge_V':len(Praw),'actual_native_bridge_T':len(Fraw),'actual_native_P_I_J_W_exact':True,'actual_both_native_rim_P_J_W_exact':True,'sampled_interval_metrics_max_diff_mm_or_deg':interval_diff,'angular_chord_max_diff_mm':ang_diff,'intrinsic_curvature_summary_max_diff_per_m':curv_err,'intrinsic_turn_summary_max_diff_deg':turn_err,'actual_section_metrics_max_diff_mm_or_mm2':max(errors),'actual_profile_mesh_ray':rep,'actual_profile_mesh_ray_metric_max_diff_mm':raderr,'actual_intrinsic_meridian_turn_deg_min_p50_p95_max':turn.tolist(),'actual_intrinsic_meridian_curvature_per_m_p50_p95_max':curv.tolist(),'actual_intrinsic_min_curvature_radius_mm':1000*md['minimum_radius'],'actual_discrete_seams':seams,'physical_and_art_scope':'Exact replay of original successful local connector, not a new pose/contact or art gate. Existing source actual role study validation retained.'}
++# Independent actual Willow earlier shared body B (real 36x22 native bare leg).
++assert sha(a.willow)=='1b041f29e07912f61dbb8c2a8337e2854e0eedecf2f4a58c9b70f9d9e56a4fbf'
++W=PosedGLB(a.willow);wp=next(p for _,_,n,p in W.surfaces()if n=='Bare leg l/0');raw=W.array(wp['attributes']['POSITION']);f=W.triangles('Bare leg l/0',wp);assert len(raw)==851 and len(f)==1584
++rings=raw.reshape(23,37,3);assert np.array_equal(rings[:,0,:],rings[:,-1,:]);r0,r1,rm=4,6,5
++ids=np.arange(len(raw)).reshape(23,37);ids0,ids1=ids[r0,:36],ids[r1,:36]
++# Outward native one-sided neighbor normals from actual retained bands 3–4 and 6–7.
++def adjacent_normal(i,j,k):
++    chosen=f[np.all(np.isin(f,np.r_[ids[i],ids[j]]),axis=1)];assert len(chosen)==72
++    q,iv=np.unique(raw,axis=0,return_inverse=True);g=iv[chosen];n=geo(q,g)
++    return n[iv[ids[k,:36]]]
++o=np.mean([((rings[k,:36][:,[0,2]].min(0)+rings[k,:36][:,[0,2]].max(0))/2)for k in (r0,r1)],axis=0)
++low=PolarRing(raw[ids0],adjacent_normal(3,4,r0),o);high=PolarRing(raw[ids1],adjacent_normal(6,7,r1),o)
++wprof=RadialHermiteProfile(low,high,min_radius=.015,min_radial_normal_dot=.45,max_abs_radial_slope=.95)
++# Compare actual original middle ring, no fit, only observed native source sections.
++src_phys,src_iv=np.unique(raw,axis=0,return_inverse=True)
++mid=PolarRing(rings[rm,:36],geo(src_phys,src_iv[f])[src_iv[ids[rm,:36]]],o)
++s=wprof.support;rt=(float(rings[rm,0,1])-float(rings[r0,0,1]))/(float(rings[r1,0,1])-float(rings[r0,0,1]))
++actualmid=mid.sample(s).points;pred=wprof.evaluate(s,rt)[0]
++radial=np.linalg.norm((pred-actualmid)[:,[0,2]],axis=1)*1000
++wsec=section_metrics(wprof,s,[0,rt,1])
++def measured(ring):
++    q=ring[:,[0,2]];lo=q.min(0);hi=q.max(0);area=abs(np.sum(q[:,0]*np.roll(q[:,1],-1)-q[:,1]*np.roll(q[:,0],-1)))/2
++    return {'width_depth_mm':((hi-lo)*1000).tolist(),'bbox_center_xz_mm':((hi+lo)*500).tolist(),'xz_area_mm2':float(area*1e6)}
++wm=meridian_diagnostics(wprof,s,np.linspace(0,1,81))
++willow={'actual_source_sha256':sha(a.willow),'part':'Bare leg l/0','actual_native_rows':[r0,rm,r1],'actual_native_rows_total':23,'actual_native_phase_per_row':36,'actual_native_mesh_V_T':[len(raw),len(f)],'actual_adjacent_host_normals':'retained actual native side triangles rows3–4 and6–7, not common stored normals','native_middle_t':rt,
++ 'actual_original_sections':[measured(rings[k,:36])for k in (r0,rm,r1)],'actual_profile_sections':[{'t':q['t'],'width_depth_mm':(np.array(q['width_depth'])*1000).tolist(),'bbox_center_xz_mm':(np.array(q['bbox_center_xz'])*1000).tolist(),'xz_area_mm2':q['xz_area']*1e6}for q in wsec],
++ 'actual_middle_ring_radial_error_mm_mean_p50_p95_max':np.r_[radial.mean(),np.percentile(radial,[50,95,100])].tolist(),'actual_intrinsic_meridian_turn_deg_min_p50_p95_max':np.percentile(wm['total_tangent_turn_deg'],[0,50,95,100]).tolist(),'scope':'Separate real preexisting native design mesh; no fitting or generated role. Comparison to original actual middle section, not observation-to-anatomical-truth.'}
++out={'scope':'Actual source-backed exact utility replay and separate native section observation; no new GLB or source asset; no production shape claim.','manju':manju,'willow':willow,'elapsed_seconds':time.monotonic()-T}
++(a.out/'native-replay-receipt.json').write_text(json.dumps(out,indent=2)+'\n');print(json.dumps(out,indent=2))
++# Source-safe metric plot uses actual measured section widths/centers and own
++# analytic profile; no raw proprietary vertices or new-model visualization.
++if a.no_plot:sys.exit(0)
++import matplotlib
++matplotlib.use('Agg')
++import matplotlib.pyplot as plt
++fig,ax=plt.subplots(1,2,figsize=(10,4),constrained_layout=True)
++mt=np.array([q['t']for q in sec])
++for k,label in ((0,'width'),(1,'depth')):ax[0].plot(mt,[q['width_depth'][k]*1000 for q in sec],'.-',label=label)
++ax[0].set(title='Manju: exact native connector profile',xlabel='axial parameter t',ylabel='XZ bbox size (mm)');ax[0].legend();ax[0].grid(alpha=.2)
++tt0=np.array([0,rt,1])
++for k,l in ((0,'width'),(1,'depth')):ax[1].plot(tt0,[q['width_depth_mm'][k]for q in willow['actual_original_sections']],'o-',label=f'Actual native {l}');ax[1].plot(tt0,[q['width_depth_mm'][k]for q in willow['actual_profile_sections']],'x--',label=f'Profile {l}')
++ax[1].set(title='Willow: actual middle-ring diagnostic, no fit',xlabel='axial parameter t',ylabel='XZ bbox size (mm)');ax[1].legend(fontsize=8);ax[1].grid(alpha=.2)
++fig.suptitle('Native profile readback · not model artistry or source reconstruction')
++fig.savefig(a.out/'actual-native-profile-diagnostic.png',dpi=150)
++
++# Actual source native geometry shown as wire/clay only, not a new candidate.
++fig=plt.figure(figsize=(12,4.2),constrained_layout=True)
++ax=fig.add_subplot(131,projection="3d")
++pv=Praw*1000.;z0=pv[:,1].min();ax.plot_trisurf(pv[:,0],pv[:,2],pv[:,1]-z0,triangles=Fraw,color="#cfd5d3",edgecolor="#758b88",linewidth=.2,alpha=.85)
++for end_ids,color in ((np.arange(off[1]),"#226d9a"),(np.arange(off[-2],off[-1]),"#d76b3c")):
++    v=pv[np.r_[end_ids,end_ids[0]]];ax.plot(v[:,0],v[:,2],v[:,1]-z0,color=color,lw=2.1)
++ax.set(title="Actual Manju native neck bridge",xlabel="X mm",ylabel="Z mm",zlabel="axis mm");ax.set_box_aspect((np.ptp(pv[:,0]),np.ptp(pv[:,2]),np.ptp(pv[:,1])));ax.view_init(elev=18,azim=38)
++ax=fig.add_subplot(132,projection="3d");chosen=f[np.all(np.isin(f,ids[3:8].ravel()),axis=1)];used=np.unique(chosen);iv=np.full(len(raw),-1,int);iv[used]=np.arange(len(used));p2=raw[used]*1000.;F2=iv[chosen];z0=p2[:,1].min()
++ax.plot_trisurf(p2[:,0],p2[:,2],p2[:,1]-z0,triangles=F2,color="#d8dedc",edgecolor="#7a8d8c",linewidth=.25,alpha=.75)
++for k,color in [(4,"#226d9a"),(5,"#d99b31"),(6,"#d76b3c")]:
++    v=rings[k]*1000.;ax.plot(v[:,0],v[:,2],v[:,1]-z0,color=color,lw=2.1)
++ax.set(title="Actual Willow native leg rows 3–7",xlabel="X mm",ylabel="Z mm",zlabel="axis mm");ax.set_box_aspect((np.ptp(p2[:,0]),np.ptp(p2[:,2]),np.ptp(p2[:,1])));ax.view_init(elev=17,azim=42)
++ax=fig.add_subplot(133)
++oldmid=np.vstack((actualmid,actualmid[:1]))*1000.;newmid=np.vstack((pred,pred[:1]))*1000.
++ax.plot(oldmid[:,0],oldmid[:,2],color="#d99b31",lw=2,label="Actual native ring5")
++ax.plot(newmid[:,0],newmid[:,2],"--",color="#226d9a",lw=1.6,label="Hermite only (not a new mesh)")
++ax.set_aspect("equal");ax.set(title="Unfitted middle section",xlabel="X mm",ylabel="Z mm");ax.grid(alpha=.2);ax.legend(fontsize=8)
++fig.suptitle("Actual original role meshes and section diagnostic · no new candidate or art claim")
++fig.savefig(a.out/"actual-native-rim-geometry.png",dpi=160)
+diff --git a/references/native-rim-profile/README.md b/references/native-rim-profile/README.md
+new file mode 100644
+--- /dev/null
++++ b/references/native-rim-profile/README.md
+@@ -0,0 +1,27 @@
++# Native-rim Hermite profile — source-backed verification
++
++Optional functions in [base/fit/native_rim_profile.py](../../base/fit/native_rim_profile.py); [usage](../../base/fit/native-rim-profile.md). Original source role bridge and independent earlier native leg shape, no new model generated, no source asset bundled.
++
++![Actual source native shapes and unfitted section comparison](actual-native-rim-geometry.png)
++
++![Measured profile widths and native section diagnostic](actual-native-profile-diagnostic.png)
++
++[Actual aggregate receipt](native-replay-receipt.json), [native verification adapter](../../tools/qa/check-native-rim-profile.py).
++
++**Actual Manju source-role replay:** original old native shape 5bd09bbdd1d6e5cc5be8ca4830c4b463ab2919d5b0ae74836f8359b6babd5476; earlier locally validated native bridge ccf4768156cd8c3e2554d6150ecd6fa3098d216a245e97c28e307505c806a1d3. Actual native lower16/upper72, 17 adaptive ring rosters exact, native 765V/1442T POSITION, indices, JOINTS_0 and WEIGHTS_0 exact. Original continuous profile and derivative 321×176 values max difference0. Arc/chord/turn sample and section metrics delta0, analytic meridian curvature summary within 1.5e−14/m. Existing independent physical seam audit re-used: exact actual end P, opposite physical halfedges, lower/upper p95 9.839°/3.583°; adjacent bands included in receipt. Actual exported native bridge radial rays all13,904 single hit, no misses/multiple, p95 .0766317mm error vs *intended* continuous radial profile, max .1660mm. These reproduce original author receipts; earlier physical pose/role art verdict is not rerun.
++
++**Separate real native sample:** earlier Willow B native 1b041f29e07912f61dbb8c2a8337e2854e0eedecf2f4a58c9b70f9d9e56a4fbf, actual Bare leg l/0 851V/1584T (23 native rows, 36 stations plus UV closing duplicate). Actual original rows4 and6 are known endpoints, with outward geometric normals from native retained rows 3–4/6–7. Compare to existing original middle row5; no fit or new mesh candidate. Native middle width/depth 82.233/86.489mm, profile 82.118/85.880mm; native bbox center XZ73.379/4.745mm, profile73.089/4.962mm. Actual middle per-phase radial mean/p95 .239/.435mm, max .531mm. This is an independent geometric observation on known native shape, not source-image reconstruction, hidden anatomy accuracy or whole role acceptance.
++
++### Reproduction
++
++Run unit tests from the optional files with existing Python/NumPy (11 analytic API checks only):
++
++    python -m unittest discover -s base/qa -p test_native_rim_profile.py
++
++Actual role replay requires existing external original role fixtures and source code. Adapter arguments: repository root (module), actual current base/qa path (PosedGLB and patch_seam_audit), sealed historical Manju role study folder with original profile_base.py and native/private inputs, exact previous Willow B GLB, output folder. Use the original source dependencies in the historical work area, with PYTHONDONTWRITEBYTECODE=1. If another machine stores paths differently, adapt the external fixture path adapter, not the measured geometry or formulas.
++
++    python tools/qa/check-native-rim-profile.py --repo . --qa-source base/qa \
++      --manju /path/to/verified-Manju-role-study \
++      --willow /path/to/verified-Willow-B.glb --out ${ANIMAKE_NATIVE_RIM_PROFILE_REPLAY_WORK}
++
++Optional --no-plot makes numerical replay independent of Matplotlib. Original numeric runtime on PHX roughly four seconds, images extra. No source model copies or private point arrays are in this optional package. The prototype's earlier plot-only variable name collision was corrected before final receipt/figures (all numerical checks already passed); source/metric method unchanged.
+diff --git a/references/native-rim-profile/native-replay-receipt.json b/references/native-rim-profile/native-replay-receipt.json
+new file mode 100644
+--- /dev/null
++++ b/references/native-rim-profile/native-replay-receipt.json
+@@ -0,0 +1,219 @@
++{
++  "scope": "Actual source-backed exact utility replay and separate native section observation; no new GLB or source asset; no production shape claim.",
++  "manju": {
++    "source_sha256": "5bd09bbdd1d6e5cc5be8ca4830c4b463ab2919d5b0ae74836f8359b6babd5476",
++    "native_candidate_sha256": "ccf4768156cd8c3e2554d6150ecd6fa3098d216a245e97c28e307505c806a1d3",
++    "actual_profile_source_sha256": "ad5e6e9e74448083d950ebf9e997a1493ddeab910d8430a84951cffacf9bcf38",
++    "actual_sampling_source_sha256": "690d68f03830ac0752a35589396cfe0957c9ece1b52c97664a58759ab259eef5",
++    "actual_sampling_receipt_sha256": "1c900768d5d758ec53083af1b76897f46a6ea33602eaa8d398b39b352efcea6e",
++    "continuous_point_max_delta_m": 0.0,
++    "continuous_derivative_max_delta_m_per_t": 0.0,
++    "actual_plan_t_and_anglestations_exact": true,
++    "ring_counts": [
++      16,
++      16,
++      16,
++      16,
++      19,
++      20,
++      22,
++      25,
++      32,
++      76,
++      74,
++      73,
++      72,
++      72,
++      72,
++      72,
++      72
++    ],
++    "actual_native_bridge_V": 765,
++    "actual_native_bridge_T": 1442,
++    "actual_native_P_I_J_W_exact": true,
++    "actual_both_native_rim_P_J_W_exact": true,
++    "sampled_interval_metrics_max_diff_mm_or_deg": 0.0,
++    "angular_chord_max_diff_mm": 0.0,
++    "intrinsic_curvature_summary_max_diff_per_m": 1.4210854715202004e-14,
++    "intrinsic_turn_summary_max_diff_deg": 0.0,
++    "actual_section_metrics_max_diff_mm_or_mm2": 0.0,
++    "actual_profile_mesh_ray": {
++      "ray_count": 13904,
++      "single_hit_count": 13904,
++      "miss_count": 0,
++      "multiple_hit_count": 0,
++      "error_mean_p50_p95_max": [
++        2.141268623890164e-05,
++        1.1121413253892265e-05,
++        7.663173954620843e-05,
++        0.000166004382036386
++      ]
++    },
++    "actual_profile_mesh_ray_metric_max_diff_mm": 3.469446951953614e-18,
++    "actual_intrinsic_meridian_turn_deg_min_p50_p95_max": [
++      24.323675484113267,
++      38.17637556685919,
++      57.18940043320491,
++      61.46905729658414
++    ],
++    "actual_intrinsic_meridian_curvature_per_m_p50_p95_max": [
++      24.1159556724643,
++      54.70673328241653,
++      84.17654874288807
++    ],
++    "actual_intrinsic_min_curvature_radius_mm": 11.879793302698078,
++    "actual_discrete_seams": {
++      "lower": {
++        "actual_rim_vertices": 16,
++        "actual_position_gap_max": 0.0,
++        "opposite_halfedges": true,
++        "actual_physical_dihedral_deg": {
++          "count": 16,
++          "p50": 5.478683696725846,
++          "p95": 9.839482376877932,
++          "max": 10.949566289534264
++        },
++        "host_adjacent_interior_dihedral_deg": {
++          "count": 30,
++          "p50": 11.70726443532035,
++          "p95": 30.298491267165378,
++          "max": 32.670839982679674
++        },
++        "bridge_adjacent_interior_dihedral_deg": {
++          "count": 32,
++          "p50": 9.873479764734052,
++          "p95": 29.940105998904045,
++          "max": 35.12170339381531
++        }
++      },
++      "upper": {
++        "actual_rim_vertices": 72,
++        "actual_position_gap_max": 0.0,
++        "opposite_halfedges": true,
++        "actual_physical_dihedral_deg": {
++          "count": 72,
++          "p50": 1.6869150065179994,
++          "p95": 3.582705821064436,
++          "max": 3.866436875093352
++        },
++        "host_adjacent_interior_dihedral_deg": {
++          "count": 144,
++          "p50": 2.0881990355376745,
++          "p95": 6.851995406501614,
++          "max": 8.928223836306415
++        },
++        "bridge_adjacent_interior_dihedral_deg": {
++          "count": 144,
++          "p50": 2.7221514324353526,
++          "p95": 7.02810338151244,
++          "max": 8.861897866782545
++        }
++      }
++    },
++    "physical_and_art_scope": "Exact replay of original successful local connector, not a new pose/contact or art gate. Existing source actual role study validation retained."
++  },
++  "willow": {
++    "actual_source_sha256": "1b041f29e07912f61dbb8c2a8337e2854e0eedecf2f4a58c9b70f9d9e56a4fbf",
++    "part": "Bare leg l/0",
++    "actual_native_rows": [
++      4,
++      5,
++      6
++    ],
++    "actual_native_rows_total": 23,
++    "actual_native_phase_per_row": 36,
++    "actual_native_mesh_V_T": [
++      851,
++      1584
++    ],
++    "actual_adjacent_host_normals": "retained actual native side triangles rows3\u20134 and6\u20137, not common stored normals",
++    "native_middle_t": 0.49999925154070346,
++    "actual_original_sections": [
++      {
++        "width_depth_mm": [
++          82.13600143790245,
++          87.21031993627548
++        ],
++        "bbox_center_xz_mm": [
++          75.7001806050539,
++          0.6967522203922272
++        ],
++        "xz_area_mm2": 5597.372262669782
++      },
++      {
++        "width_depth_mm": [
++          82.23308995366096,
++          86.48940548300743
++        ],
++        "bbox_center_xz_mm": [
++          73.37878458201885,
++          4.7454070299863815
++        ],
++        "xz_area_mm2": 5557.6637622296585
++      },
++      {
++        "width_depth_mm": [
++          83.37574452161789,
++          87.61768415570259
++        ],
++        "bbox_center_xz_mm": [
++          71.02399691939354,
++          8.021118119359016
++        ],
++        "xz_area_mm2": 5708.397763020783
++      }
++    ],
++    "actual_profile_sections": [
++      {
++        "t": 0.0,
++        "width_depth_mm": [
++          82.13600143790245,
++          87.21031993627548
++        ],
++        "bbox_center_xz_mm": [
++          75.7001806050539,
++          0.6967522203922237
++        ],
++        "xz_area_mm2": 5597.372262669782
++      },
++      {
++        "t": 0.49999925154070346,
++        "width_depth_mm": [
++          82.11817890868292,
++          85.87996816499563
++        ],
++        "bbox_center_xz_mm": [
++          73.08894485980723,
++          4.962460873600454
++        ],
++        "xz_area_mm2": 5534.814808724891
++      },
++      {
++        "t": 1.0,
++        "width_depth_mm": [
++          83.37574452161789,
++          87.61768415570259
++        ],
++        "bbox_center_xz_mm": [
++          71.02399691939354,
++          8.02111811935902
++        ],
++        "xz_area_mm2": 5708.397763020784
++      }
++    ],
++    "actual_middle_ring_radial_error_mm_mean_p50_p95_max": [
++      0.23927743954769407,
++      0.255120670852263,
++      0.4352365911782489,
++      0.5308603745406946
++    ],
++    "actual_intrinsic_meridian_turn_deg_min_p50_p95_max": [
++      0.3912894569885994,
++      8.93063712843281,
++      13.112517949791902,
++      13.56141436566591
++    ],
++    "scope": "Separate real preexisting native design mesh; no fitting or generated role. Comparison to original actual middle section, not observation-to-anatomical-truth."
++  },
++  "elapsed_seconds": 3.532750198035501
++}
