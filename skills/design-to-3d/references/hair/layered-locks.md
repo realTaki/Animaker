@@ -19,6 +19,19 @@ texture line may belong to one continuous surface. Straight hair benefits from
 long, simple centerlines with gentle source-supported changes of direction;
 reserve repeated alternating curvature for actual waves or curls.
 
+**Use geometric simplicity as a segmentation signal.** Aim for an elegant
+continuous lock with one coherent flowing centerline, smoothly changing width
+and cross-section, and one distinct taper or continuous terminal edge. Most
+locks end in one distinct tapered tip. For a blunt-cut fringe, fit simple
+separate locks with a source-supported tapered end and a single flat or blunt
+edge at the other, aligned to form the even fringe silhouette. When a broad
+piece becomes complex, develops several independently directed tips, or needs
+carved grooves to read as separate locks, trace each flow in the source and
+subdivide it into simpler overlapping locks. Give each lock its own root
+footprint or visible emergence, rails and layer order. Let the pieces together
+recover the original silhouette and natural root volume; reserve surface lines
+for actual lighting and texture details.
+
 **Use image generation as a visual measuring aid.** When the boundaries or
 hidden layers are hard to read, give the image model the original front,
 profile, back and useful oblique images. Ask for a flat-color hair-only guide
