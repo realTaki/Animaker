@@ -4043,6 +4043,38 @@
             },
             "evidence": "researches/Q9/e12/experiment.ipynb"
           }
+        },
+        {
+          "id": "e13",
+          "title": {
+            "en": "Protected native CC0 base compression",
+            "zh": "CC0 原生素体保护式减面"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "PC 16.7k→13k T, preserved actual feature/pose; 12.1k visibly over-compressed. Author Mobile3.5k, Akane saves 8T only; Sick no candidate.",
+            "zh": "PC 16.7k→13k 三角面，保留实际特征与姿势；12.1k过度简化。原作者Mobile3.5k，Akane仅省8面；Sick无候选。"
+          },
+          "link": "researches/Q9/e13/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Which real semantic regions can lose triangles while retaining native skin, expressions and deforming features?",
+              "zh": "真实原生素体的哪些语义区域可以减面，同时保留蒙皮、表情与变形部位？"
+            },
+            "comparison": {
+              "en": "One guarded Siroino PC 16,704→13,000→12,126T trajectory and independently authored Mobile3,500T context. Strict affine native Akane head vs original and Sick feasibility; separate Akane PC/Quest/Fallback profiles.",
+              "zh": "Siroino PC 16,704→13,000→12,126 三角面的同一保护式减面轨迹，另以原作者Mobile3,500面作独立参考。Akane头部严格仿射减面对照及Sick可行性；PC/Quest/Fallback是独立原生版。"
+            },
+            "criteria": {
+              "en": "Lock native deform/curved feature faces, rim, UV/normal seams, weight and relative morph rows; guard link/orientation/area and retain exact source-face contact identities over six pose states and four cameras. Head affine scalar bounds and all 267 individual morph peaks × four patches, nine sampled contact states, fixed clay/wire. No invented visual numeric threshold.",
+              "zh": "锁定原生变形/高曲率特征面、接缝、UV/法线、权重与形变；检验连通、朝向、面积和6个姿势×4视角中原面碰撞身份；头部严格仿射误差门槛、267个形变峰×4局部补片、9个接触状态与固定白模/线框。视觉判断未设虚构数值门槛。"
+            },
+            "conclusion": {
+              "en": "13k saves 3,704 T (torso2,768; legs852), retains hands/toes and all sampled source pair IDs; mean IoU99.749%, RMS0.462mm. 12.1k RMS2.409mm and visibly facets. Author Mobile1.189mm RMS, different detail. Akane 6,754→6,746T identical 12 masks; negligible, Sick no patch. Source weight NaNs repaired in copies; not whole-body or swept safety.",
+              "zh": "13k省3,704面（躯干2,768、腿852），手/脚趾和采样原面接触身份保持；平均IoU99.749%、RMS0.462毫米。12.1k RMS2.409毫米且明显棱角化。原生Mobile RMS1.189毫米、细节不同。Akane 6,754→6,746面，12张掩码完全相同；节省无实际意义，Sick无补片。明确修复源NaN权重；非整体或连续碰撞验收。"
+            },
+            "evidence": "researches/Q9/e13/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5081,6 +5113,18 @@
       "caption": {
         "en": "Actual source, native-render fit, and generated-sheet fit at fixed observed and held angles. Both approximations lose authored locks; high silhouette IoU alone is insufficient.",
         "zh": "真实原模、原渲染图复建与AI图复建，固定训练及留出角度。两种近似均丢失发片，高轮廓IoU不足以验收。"
+      }
+    },
+    {
+      "id": "q9-cc0-protected-budget",
+      "qid": "Q9/e13",
+      "title": {
+        "en": "Semantic density, not global decimation",
+        "zh": "按语义分配密度，而非整体减面"
+      },
+      "caption": {
+        "en": "Actual native fixed body/wire/pose and disjoint region counts. Protected 13k retains detailed hands/toes, 12.1k visibly facets; Mobile3.5k is the author’s distinct layout.",
+        "zh": "实际原生固定身体/线框/姿势及互斥部件面数。13k保护手脚细节，12.1k明显棱角化；3.5k Mobile为原作者不同网格布局。"
       }
     }
   ],

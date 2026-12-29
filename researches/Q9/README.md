@@ -22,6 +22,8 @@
 
 - [e12 — Native source complexity census](e12/experiment.ipynb): mixed/observational. 18 original files, 16 representative characters plus excluded variants/bodies; median 42,554.5 T native total. Game-converted versus correlated VRoid-template pure-hair shares16.63%/53.05% and exact-position masses8–14/60–132. Unknown semantic residuals retained; connectivity is not authored lock count, no quality/fit gate.
 
+- [e13 — Protected native CC0 base compression](e13/experiment.ipynb): mixed; actual Siroino PC16,704→13,000T preserves semantic feature faces and source-face contact identities in six sampled states (mean mask IoU99.749%, rest RMS0.462mm). Same trajectory12,126T over-compresses broad surfaces; native author Mobile3,500T has distinct density. Akane saves8T with exact sampled masks/expressions, negligible; Sick no suitable patch. Use role-specific density and native motion checks.
+
 ## Candidate Three.js agent tools
 
 - [Google Three-Live](https://github.com/google/three-live/tree/9c1ab42abb134be10b156c7d41d0e7432531b63a) ([Apache-2.0](https://github.com/google/three-live/blob/9c1ab42abb134be10b156c7d41d0e7432531b63a/LICENSE)) documents an agent-oriented sandbox, portable CPU CLI/stdio MCP, multi-angle renders, spatial checks, reference comparisons and GLB/USDZ export. This is a promising replacement for some custom browser-capture plumbing. Its documented runtime uses Three.js r171; Animake currently pins r179. Evaluate actual character attributes, material/skin/morph support, export fidelity and diagnostic cost on the same approved source before choosing the integration. Its domain kits and optional image-to-scene route are distinct from semantic anime likeness modeling.

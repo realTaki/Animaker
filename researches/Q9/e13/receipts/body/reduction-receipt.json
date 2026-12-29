@@ -1,0 +1,137 @@
+{
+  "PC_original": {
+    "V": 8421,
+    "T": 16704,
+    "boundary": 156,
+    "nonmanifold": 0,
+    "same_dir_shared": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "Euler": -9
+  },
+  "Mobile_original": {
+    "V": 1790,
+    "T": 3500,
+    "boundary": 98,
+    "nonmanifold": 0,
+    "same_dir_shared": 0,
+    "degenerate": 0,
+    "duplicates": 0,
+    "Euler": -9
+  },
+  "PC_regions": {
+    "hand_digit": 3752,
+    "foot_toes": 3976,
+    "leg": 3220,
+    "arms": 1466,
+    "neck": 176,
+    "torso": 4114
+  },
+  "Mobile_regions": {
+    "hand_digit": 1060,
+    "foot_toes": 528,
+    "leg": 596,
+    "arms": 420,
+    "neck": 42,
+    "torso": 854
+  },
+  "weight_repair": {
+    "PC": [
+      {
+        "source_vertex": 55,
+        "source_neighbor": 801,
+        "distance_mm": 3.588402620293725
+      },
+      {
+        "source_vertex": 57,
+        "source_neighbor": 73,
+        "distance_mm": 3.503774044508232
+      },
+      {
+        "source_vertex": 59,
+        "source_neighbor": 69,
+        "distance_mm": 3.3117665970634813
+      }
+    ],
+    "Mobile": [
+      {
+        "source_vertex": 55,
+        "source_neighbor": 25,
+        "distance_mm": 14.438408443057336
+      },
+      {
+        "source_vertex": 57,
+        "source_neighbor": 40,
+        "distance_mm": 22.84012340728857
+      },
+      {
+        "source_vertex": 59,
+        "source_neighbor": 62,
+        "distance_mm": 17.41308661772372
+      }
+    ]
+  },
+  "protected": {
+    "semantic_vertices": 5093,
+    "semantic_locked_vertices": 5423,
+    "protected_directed_faces": 10374,
+    "UV_seam_locked_vertices": 1290,
+    "boundary_locked_vertices": 156,
+    "normal_split_locked_vertices": 128,
+    "all_locked_vertices": 5610,
+    "potential_min_T_optimistic": 11082
+  },
+  "checkpoints": {
+    "13000": {
+      "V": 6569,
+      "T": 13000,
+      "boundary": 156,
+      "nonmanifold": 0,
+      "same_dir_shared": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "Euler": -9,
+      "target_reached": true,
+      "region_faces": {
+        "hand_digit": 3752,
+        "foot_toes": 3976,
+        "leg": 2368,
+        "arms": 1432,
+        "neck": 126,
+        "torso": 1346
+      },
+      "all_protected_directed_faces_exact": true,
+      "all_locked_source_vertices_retained": true,
+      "collapses": 1852,
+      "selection_sha256": "940a160aa7a2bcc7c56fe27678d73ab2e85c842796b3a32760d21ccc1562f4db"
+    },
+    "11800": {
+      "V": 6132,
+      "T": 12126,
+      "boundary": 156,
+      "nonmanifold": 0,
+      "same_dir_shared": 0,
+      "degenerate": 0,
+      "duplicates": 0,
+      "Euler": -9,
+      "target_reached": false,
+      "region_faces": {
+        "hand_digit": 3752,
+        "foot_toes": 3976,
+        "leg": 1970,
+        "arms": 1354,
+        "neck": 102,
+        "torso": 972
+      },
+      "all_protected_directed_faces_exact": true,
+      "all_locked_source_vertices_retained": true,
+      "collapses": 2289,
+      "selection_sha256": "532e65db4a58204679bafca6971be100a85610a7ef2822cf6873e45a88a35aa7"
+    }
+  },
+  "collapse_wall_seconds": 3.201510558021255,
+  "rejections": {
+    "stale_or_guard": 53946,
+    "normal_area_reject": 463
+  }
+}
