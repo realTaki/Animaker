@@ -1,0 +1,80 @@
+{
+  "status": "strict reject",
+  "strict_gate_count": 5,
+  "strict_gate_total": 6,
+  "gates": {
+    "G1_equal_dev_source_observation_and_model_budget": false,
+    "G2_B_pure_held_owner_correct_and_low_false_assignment": true,
+    "G3_B_strong_mixed_source_abstention": true,
+    "G4_B_fresh_native_pose_held_material_accuracy": true,
+    "G5_B_meaningful_comparative_increment": true,
+    "G6_actual_source_native_stock_marker_parity": true
+  },
+  "scope": "actual source pure owner W truth evaluator only after transforms freeze, known actual native material 3D correspondence; two sector labels only, source no mesh/weights/joints/pivot edits, no RGB detector or collision claim",
+  "actual_held_material_truth": {
+    "A": {
+      "actual_pure_count": 181,
+      "actual_pure_correct": 124,
+      "actual_pure_wrong": 0,
+      "actual_pure_abstain": 57,
+      "pure_correct_rate": 0.6850828729281768,
+      "actual_strong_mixed_count": 46,
+      "strong_mixed_abstain_count": 46,
+      "strong_mixed_abstain_rate": 1.0,
+      "actual_near_pure_nonpure_count": 29,
+      "near_pure_nonpure_assigned": 6
+    },
+    "B": {
+      "actual_pure_count": 181,
+      "actual_pure_correct": 181,
+      "actual_pure_wrong": 0,
+      "actual_pure_abstain": 0,
+      "pure_correct_rate": 1.0,
+      "actual_strong_mixed_count": 46,
+      "strong_mixed_abstain_count": 46,
+      "strong_mixed_abstain_rate": 1.0,
+      "actual_near_pure_nonpure_count": 29,
+      "near_pure_nonpure_assigned": 10
+    }
+  },
+  "actual_dev_assignment_count": {
+    "A": [
+      1,
+      132
+    ],
+    "B": [
+      132,
+      65
+    ]
+  },
+  "actual_held_new_pose_aggregate": {
+    "A": {
+      "all_assigned_pure_world_error_mm": {
+        "RMS": 0.019346789658315443,
+        "max": 0.04540041323656432
+      },
+      "common_correct_pure_world_error_mm": {
+        "RMS": 0.019346789658315443,
+        "max": 0.04540041323656432
+      }
+    },
+    "B": {
+      "all_assigned_pure_world_error_mm": {
+        "RMS": 0.016957589560200156,
+        "max": 0.04540041323656432
+      },
+      "common_correct_pure_world_error_mm": {
+        "RMS": 0.019346789658315443,
+        "max": 0.04540041323656432
+      }
+    }
+  },
+  "common_correct_and_both_predictable_pure_held_material_count": 124,
+  "A_baseline_supported_subset_only": true,
+  "actual_native_stock_marker_max_mm": 8.766866416187124e-05,
+  "actual_model_discovery_elapsed_s": {
+    "A": 0.2696667129639536,
+    "B": 0.1128360879374668
+  },
+  "actual_held_eval_elapsed_s": 0.42413381405640393
+}

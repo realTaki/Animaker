@@ -1,0 +1,30 @@
+# Q9/e79 — Actual constrained inverse native blend weights, clipping vs exact simplex
+
+**3/7 strict reject.** In this genuinely well-conditioned source known-support case only **4/500** actual rows cross the equality-solver negative boundary, below predeclared challenge≥5. Exact simplex gives mathematically no worse observation objective, but actual gains are tiny and not meaningfully superior to clipped/renormalized equality LS. Both create the exact same original-source-relative proper crossing pair identities, 35 new and32 lost over five real held native states. No default/auto-binding method promotion.
+
+![Actual original native Pilot stock views, no discernible broad art advantage](actual-stock-board.jpg)
+
+## Actual source and test
+Original user-owned Pilot R212 native GLB SHA debe36af559354a29572f48dccbe0bfddf70018e7152dc8594b22494dd884ede. Actual native left shoulder Torso/0 geometry, known original four-positive bone support roster (spine_03, neck_01, clavicle_l, upperarm_l) oracle, actual existing known source matrix transforms and material points. Actual weights values and original slot order not supplied to standalone weight estimator. Fixed actual neutral source geometry ROI, source selection original supported500 physical/581 raw rows, affected1047 original faces; exact physically compatible duplicate groups, no other duplicate conflicts. Same genuine original native source clips and true material source 3D coordinates rounded nearest0.1mm (quantization of actual data, no fabricated noise). Actual 4500 same observed posed 3D scalar coordinates both. This is inverse weight estimation in one known source local-support domain, not image-only recovery, unknown generalized bone selection or auto binding.
+
+Actual source-only training Idle_Glove .28 / Idle_Look .36 / Helm_Left .31. Real actual source local inverse rank3 all500, sigma_min10.557–26.491mm, κ2.18–8.07 (well-conditioned). Source boundary metadata, genuine hidden original minimum W .00106;144 rows minimum≤.005,226≤.01. Actual measured native 0.1mm-rounded observation error and conservative inverse error upper bound .00257–.01001 on weight L2 exceeded true source minimum in149 rows, but this only says possible challenge. Actual after-freeze fitted evidence four negative equality preclip rows, minimum−.001305. B exact constraint active3 only four rows, all other496 active4. No target W data read in standalone fit. A equality LS with known unit sum then clip negative and renormalize, B exact minimum nonnegative unit-simplex least squares via all 15 fixed nonempty active subsets. Same data/matrices/known local support, no parameter tuning. Append native candidate Torso W accessor only, preserve source raw JOINTS_0 slot order (only encoding) and effective exact duplicate-group output, original native source all P/I/N/UV/rig/morphs/animations/other owners and untouched581-external source W immutable. Actual standard native glTF Float32 candidates frozen before held true original source W and source geometry evaluations.
+
+Five prospectively fixed fresh actual native source held poses Idle_Glove .61, Idle_Look .64, Helm_Right .58, Jump_Start .23, Stroll_Loop .42. True original source W, native unrounded held geometry and strict original face identities evaluator-only. Full original native owner context34; source inherited many actual original proper pairs (source dev Torso-self261/Torso×Hair206). Actual source scalar selected subset128 faces candidate1153/proper45 exact same original strict predicate vs conservative batch.
+
+## Actual result
+| Measured actual source metric | A clip/renormalize | B exact simplex |
+|---|---:|---:|
+| All same observed training scalar RMS |.0233040mm |.0233028mm |
+| Four challenged source measured scalar RMS |.0225860mm |.0224237mm |
+| True original W mean L1 all500 |.003264309 |.003263639 |
+| True original W mean L1 challenged4 |.003978729 |.003894990 |
+| True original held selected physical source RMS |.0242068mm |.0241835mm |
+| True original held challenged4 RMS |.0299357mm |.0274814mm |
+| Actual original held source-relative novel proper pair occurrences |35 |35 |
+| Actual source-relative lost pair occurrences |32 |32 |
+
+![Actual near-boundary challenge count and two measured gains](actual-metric-chart.png)
+
+Actual B slightly improves measured challenge fit by .0001623mm, below required .002 and5%. Challenge held source geometry RMS reduction8.2%, but absolute .0024543mm below fixed .005. Actual identical source-relative pair IDs across A/B all five held states, not just equal count; total35 novel (32 Torso self,3 Torso×Hair), source physical acceptance fails. **G1** exact source native geometry/JOINTS/raw untouched weights/rig and duplicate effective W/custody PASS; **G2** genuine negative-preclip row count≥5 FAIL (only4, B objective nonincrease true). **G3** meaningful observed challenge fit gain FAIL. **G4** true source W and actual native original held geometry noninferiority PASS. **G5** meaningful true original challenged holdout gain FAIL. **G6** zero novel source proper pair FAIL. **G7** actual standard Three r179 ordinary GLTFLoader/Mixer full34 source scene/29 original animations in each T/A/B, 15×26579 actual source Torso raw points maximum independent CPU/live .00014794mm PASS. Exact native source unchanged. Source-only qualification .526s, same observation fit .921s, actual independent held evaluator6.842s.
+ 
+The practical conclusion is that constrained simplex guarantees feasible weight estimates with no worse same-observation objective, but this actual source is well-conditioned and truly clips only4 rows, so measured incremental accuracy is tiny. No universal solver preference, no physical safety/continuous pose claim, no additional variant or threshold tuning. Source raw model/W/texture and private design/observed arrays, native candidate binaries/weights and exact source physical ID arrays, full raw screenshot and generated third-party bundle omitted from canonical archive; own source-safe code, derived summary and actual native user-owned role figures preserved.

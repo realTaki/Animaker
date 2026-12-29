@@ -97,3 +97,8 @@ For rigid accessories moving with measured semantic hair/clothing controls, exam
 ### Give loose outer garments their own measured shape function
 
 A stable local body or fitted-inner host frame can be useful for an attached garment, while a loose outer garment needs explicit outer silhouette, open-edge/collar, local curvature and independently measured deformation controls. [Q9/e73](../../../../researches/Q9/e73/experiment.ipynb) on genuine CC0 Akane outer jacket three original author torso expansion functions: body-only vs smooth known inner/body host gives only2.46% active true geometry gain (20.350→19.850mm), both0/3 absolute and inner novel130→132; actual visible mask IoU stays high despite local RGB/collar error. Qualify layer-specific source observations and true transition/contact constraints before accepting an outer transfer; maintain distinct fitted-inner e6 scope.
+
+
+### Qualify measured size brackets before interpolating author shape families
+
+When known native Slim/neutral/L fields are reused at a real observed size scalar, measure the actual regional native support using registered views and verify target bracket, active support and actual author shapes. [Q9/e78](../../../../researches/Q9/e78/experiment.ipynb) actual CC0 Akane M LowerArm44.531mm exceeds L43.533mm despite label, abstain; three qualified families, componentwise linear vs PCHIP active RMS1.11845→1.10198mm, both1/3 absolute and B5/7 strict relative. High held masks do not ensure author local shape; preserve unsupported regions and qualify against measured size rather than extrapolating named categories.

@@ -172,3 +172,12 @@ A source-pixel uncertainty interval may allow many native control sets. [Q9/e72]
 ### Use diverse genuine rigid material motions to resolve pivot identifiability
 
 When neutral/posed homologous 3D markers and rigid segment groups are known, solve the functional common-pivot equation from multiple independent source rotation axes at matched observation budget; retain the conditional ambiguity line when rank deficient and qualify conditioning. [Q9/e75](../../../../researches/Q9/e75/experiment.ipynb) same18 actual Pilot material 3D observations, one native pose rank2 vs three rank3, B true rest center.18754mm and five held center RMS.19184mm. A strong conditional prior point1.10884mm limits absolute gain to .9213mm (<3mm), strict6/7 reject. Separate identifiability from expected magnitude of accuracy gain, source-known material/rig groups from actual RGB tracking, and inferred pivot from accepted rig.
+
+
+### Separate rigid-owner discovery from conditional motion reconstruction
+
+Given matching real neutral and posed material-point trajectories, test whether multiple observed source motion sectors support an independent rigid transform; preserve unknown and mixed ownership when support is insufficient. [Q9/e77](../../../../researches/Q9/e77/experiment.ipynb) actual Pilot native two rigid sectors: B discovers and correctly classifies181/181 true pure source markers, A124/181 because one dev sector has one unsupported marker. Both abstain46/46 strong mixed and common supported124 yields identical .019347mm RMS. Strict5/6 reject because A sector missing; B conditional coverage benefit, not a fit gain on common points or image detector. Use source-supported labels/uncertainty before any inferred skin or rig adoption.
+
+### Match inverse weight constraints to actual informative source data
+
+With original known bone-support roster and known joint transforms, validate rank, conditioning, measured precision and actual number of challenged source weight rows. [Q9/e79](../../../../researches/Q9/e79/experiment.ipynb) real Pilot500 shoulder groups, same rounded native 3D observations, equality LS/clip versus exact nonnegative unit-simplex LS. Only4 negative rows, B measured challenge gain .000162mm and held gain .00245mm below thresholds, same exact35 new proper occurrences in both; strict3/7 reject. Use a feasible constrained solve where actually challenged, but retain true held geometry and source-relative contacts independently; known source supports/matrices are not automatic binding.

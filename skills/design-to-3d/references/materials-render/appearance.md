@@ -62,3 +62,8 @@ On a mixed-weight native skin triangle, spatial weight gradients are a meaningfu
 ### Model translucent decoration with the source-compatible material function
 
 For an actual skin decoration with partly transparent pigment, retain source alpha and declared compositing/order separately from geometry. Compare a competent dev-calibrated simplified material to the source-supported function on known qualified observations. [Q10/e13](../../../../researches/Q10/e13/experiment.ipynb) on real native Sick author cheek/shadow endpoints finds both exact geometry, but original per-texel alpha B makes actual held declared-compositor loss .064971→0 and cue IoU .823752→1 (A0/2, B2/2). The smaller tear cue abstains before fitting. Do not infer geometry gain from correcting material assumptions; independent native engine/shader and actual visibility require their own checks.
+
+
+### Evaluate actual disk UV angular and area distortion separately
+
+For a known native manifold disk, one useful initial chart is a positive harmonic map with common convex arc-length boundary. Compare written Float32 orientation, independent exact overlap audit, source geometry custody and angular/area distortion separately before painting/packing. [Q9/e80](../../../../researches/Q9/e80/experiment.ipynb) two real untextured Willow local head disks10908/2130T; both uniform and positive mean-value have zero flipped/overlapped actual UV and absolute5/5, but mean-value angular macro improves23.27% while posterior normalized area-log mean worsens17.91% (>10 gate), comparative2/3 reject. Fixed boundary triangle distortion can dominate; select chart boundaries and distortion requirements for actual material needs, with separate multi-hole, author UV and texture validation.

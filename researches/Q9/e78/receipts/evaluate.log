@@ -1,0 +1,15 @@
+protocol.md: OK
+model.py: OK
+qualify.py: OK
+acquire.py: OK
+fit.py: OK
+evaluate.py: OK
+source-qualification.json: OK
+${ANIMAKE_AUTHORIZED_SIROINO_SOURCE_ROOT}/donor_probe.py: OK
+${ANIMAKE_AUTHORIZED_SIROINO_SOURCE_ROOT}/inspect_fbx.py: OK
+${ANIMAKE_HISTORICAL_REPO_ROOT}/base/qa/render_views.py: OK
+${ANIMAKE_HISTORICAL_REPO_ROOT}/base/qa/strict_crossing_gate.py: OK
+UpperArm p 53.47222222222223 true active 506 unsupported 39 qual True [('A', 0.8704255875697232, 0.08680555555556424, {'strict': 0, 'degenerate': 0}, True), ('B', 0.8496640352906571, 0.17361111111111427, {'strict': 0, 'degenerate': 0}, True)]
+UpperLeg p 118.92361111111113 true active 664 unsupported 6 qual True [('A', 1.0266179044943775, 0.0, {'strict': 0, 'degenerate': 0}, False), ('B', 1.018428562140845, 0.2604166666666714, {'strict': 0, 'degenerate': 0}, False)]
+LowerLeg p 69.79166666666667 true active 228 unsupported 0 qual True [('A', 1.4583126314925448, 0.08680555555555713, {'strict': 0, 'degenerate': 0}, False), ('B', 1.4378460803713682, 0.17361111111111427, {'strict': 0, 'degenerate': 0}, False)]
+actual result 8d591c9af03513f6ea4b5d7959f757e978cbf08ec6ab827abd614ddc4e676246 {'gates': {'atLeast2ActualSourceQualified': True, 'actualActiveRMSGain20And01MM': False, 'perCaseActiveNativeNoninferior': True, 'actualNovelStrictNonincreaseAndNoBNewDeg': True, 'actualInputScalarNoninferior': False, 'actualHeldShapeDepthNoninferior': True, 'absolutePassNoninferior': True}, 'pass': False, 'actualQualifiedFamilies': 3, 'meanActiveNativeRMSMM': {'A': 1.1184520411855485, 'B': 1.1019795592676236}, 'gain': 0.014727928700871473, 'absolutePassCount': {'A': 1, 'B': 1}}

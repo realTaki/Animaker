@@ -1,0 +1,79 @@
+{
+  "status": "strict reject",
+  "strict_gate_count": 3,
+  "strict_gate_total": 7,
+  "gates": {
+    "G1_exact_native_source_custody_unaffected_rows_duplicate_weights": true,
+    "G2_real_boundary_challenge_and_exact_objective_nonincrease": false,
+    "G3_B_meaningful_same_observation_challenge_gain": false,
+    "G4_B_actual_true_source_weight_shape_noninferiority": true,
+    "G5_B_true_held_challenge_pose_meaningful_gain": false,
+    "G6_B_zero_novel_actual_source_relative_proper": false,
+    "G7_actual_stock_native_world_parity": true
+  },
+  "scope": "known-four-bone source oracle support/transforms and real native rounded 3D observations; actual source true W hidden from fit; source actual native held source geometry and proper IDs independent after freeze; no automatic binding or detector",
+  "actual_A_preclip_negative_rows": 4,
+  "actual_B_active_support_rows": {
+    "1": 0,
+    "2": 0,
+    "3": 4,
+    "4": 496
+  },
+  "actual_native_observed_fit": {
+    "A": {
+      "all_observed_scalar_RMS_mm": 0.023304024728673867,
+      "challenge_observed_scalar_RMS_mm": 0.022585992427195674
+    },
+    "B": {
+      "all_observed_scalar_RMS_mm": 0.023302771029349773,
+      "challenge_observed_scalar_RMS_mm": 0.0224237193698736
+    }
+  },
+  "actual_true_source_W_error": {
+    "A": {
+      "actual_true_W_mean_L1": 0.0032643087668319313,
+      "challenge_true_W_mean_L1": 0.003978728890603638
+    },
+    "B": {
+      "actual_true_W_mean_L1": 0.0032636388527056805,
+      "challenge_true_W_mean_L1": 0.0038949896248221894
+    }
+  },
+  "actual_true_native_held": {
+    "A": {
+      "physical_source_selected_error_mm": {
+        "RMS": 0.02420681922483397,
+        "max": 0.1192533072048143
+      },
+      "challenged_physical_source_error_mm": {
+        "RMS": 0.029935725002092777,
+        "max": 0.057517090766373194
+      },
+      "novel_pair_occurrences": 35,
+      "lost_pair_occurrences": 32
+    },
+    "B": {
+      "physical_source_selected_error_mm": {
+        "RMS": 0.02418352208756307,
+        "max": 0.1192533072048143
+      },
+      "challenged_physical_source_error_mm": {
+        "RMS": 0.02748141332579853,
+        "max": 0.0516518825155461
+      },
+      "novel_pair_occurrences": 35,
+      "lost_pair_occurrences": 32
+    }
+  },
+  "actual_A_B_same_exact_proper_pair_sets_per_held": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "actual_native_stock_max_mm": 0.00014793999827258589,
+  "actual_source_only_qualification_elapsed_s": 0.5260403580032289,
+  "actual_fit_elapsed_s": 0.9205384260276332,
+  "actual_held_elapsed_s": 6.842061938019469
+}
