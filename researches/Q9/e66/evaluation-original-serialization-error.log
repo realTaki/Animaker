@@ -1,0 +1,28 @@
+0.19 -39.8327938088899 [('A', 265.5936451489412, 58, 46.144201098092694), ('B', 162.24862802589453, 50, 45.14137499376068)] 1
+0.34 -39.90687366304758 [('A', 266.0806150104274, 56, 46.46866588470394), ('B', 162.54521145223802, 48, 45.26782780635385)] 1
+0.48 -39.90687366304758 [('A', 266.0806150104274, 56, 46.46866588470394), ('B', 162.54521145223802, 48, 45.26782780635385)] 1
+0.64 5.909652608547116 [('A', 38.10653555956696, 13, 28.720515480234038), ('B', 22.776727861081064, 13, 29.478593118057503)] 0
+0.76 0.9628933826784671 [('A', 6.299256782262455, 0, 14.591285029786915), ('B', 3.798187427215185, 0, 14.91122815134309)] 0
+0.91 0.9628933826784671 [('A', 6.299256782262455, 0, 14.591285029786915), ('B', 3.798187427215185, 0, 14.91122815134309)] 0
+Traceback (most recent call last):
+  File "${ANIMAKE_Q9_E66_ORIGINAL_STUDY}/evaluate.py", line 65, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "${ANIMAKE_Q9_E66_ORIGINAL_STUDY}/evaluate.py", line 64, in main
+    (D/'evaluation.json').write_text(json.dumps(out,indent=2)+'\n');(D/'private-held-pair-ids.json').write_text(json.dumps(pairs_private,separators=(',',':'))+'\n');(D/'stock-roster.json').write_text(json.dumps(roster,indent=2)+'\n');np.savez_compressed(D/'private-stock-expected.npz',**{a:np.asarray(x)for a,x in stock.items()});print(gates,flush=True)
+                                                                                                                ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/json/__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "/usr/lib/python3.14/json/encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "/usr/lib/python3.14/json/encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "/usr/lib/python3.14/json/encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type int64 is not JSON serializable
+when serializing tuple item 0
+when serializing list item 0
+when serializing dict item 'A'
+when serializing list item 0

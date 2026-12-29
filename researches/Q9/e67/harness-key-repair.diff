@@ -1,0 +1,18 @@
+--- compare.py	2026-12-29 08:44:38.803398441 +0000
++++ compare-fixed.py	2026-12-29 08:45:26.505426211 +0000
+@@ -22,13 +22,13 @@
+  start=time.monotonic();assert not(D/'result-private.json').exists();assert sha(canon.__file__)==CANON and sha(module.__file__)==PIN and threads()==1
+  q=json.loads((D/'qualification.json').read_text());assert q['qualified']and not q['radius_bucket_B_run']and not q['new_timed_A_B_run'];refp=D/'private/reference/canonical-source-reference.npz';assert sha(refp)==q['canonical_reference_sha256'];src_ref=np.load(refp);inputs={};qmap={}
+  for r in q['blocks']:
+-  k=r['block'];p=D/'private/input'/f'{k}.npz';assert sha(p)==r['private_input_sha256'];z=np.load(p);P,F,ch=[z[h]for h in ('P','F','ch')];assert dig(P)==r['actual_raw_pose_geometry_sha256']and dig(F)==r['true_original_raw_F_sha256']and ch.all() and len(ch)==len(F);inputs[k]=(P,F,ch);qmap[k]=r;assert dig(src_ref[f'{k}_canonical_candidates'])==r['canonical_known_candidate_sha256']and dig(src_ref[f'{k}_canonical_strict'])==r['canonical_known_strict_sha256']and dig(src_ref[f'{k}_canonical_novel_vs_own_rest'])==r['canonical_known_novel_vs_own_rest_sha256']
++  k=r['block'];p=D/'private/input'/f'{k}.npz';assert sha(p)==r['private_input_sha256'];z=np.load(p);P,F,ch=[z[h]for h in ('P','F','ch')];assert dig(P)==r['actual_raw_pose_geometry_sha256']and dig(F)==r['true_original_raw_F_sha256']and ch.all() and len(ch)==len(F);inputs[k]=(P,F,ch);qmap[k]=r;assert dig(src_ref[f'{k}_canonical_candidates'])==r['canonical_known_candidate_sha256']and dig(src_ref[f'{k}_canonical_strict'])==r['canonical_known_strict_sha256']and dig(src_ref[f'{k}_canonical_novel_vs_rest'])==r['canonical_known_novel_vs_own_rest_sha256']
+  assert list(inputs)==[k for k,_,_ in ROSTER];rest={'PC':src_ref['P0_canonical_strict'],'Mobile':src_ref['M0_canonical_strict']};high0=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+  # Fixed original Mobile rest warm-up exactly once each, excluded from timing totals.
+  P,F,ch=inputs['M0'];wa,ca,sa=one(P,F,ch,'A');wb,cb,sb=one(P,F,ch,'B');assert np.array_equal(ca,cb)and np.array_equal(sa,sb)and np.array_equal(ca,src_ref['M0_canonical_candidates'])and np.array_equal(sa,src_ref['M0_canonical_strict']);warm={'source':'M0','excluded_from_comparative_timing':True,'A':wa,'B':wb};print('warm parity',pack(ca,sa),flush=True)
+  results=[];private={};stricts={};ns={}
+  for k,n,order in ROSTER:
+-  P,F,ch=inputs[k];ar,br,nr=[src_ref[f'{k}_{a}']for a in ['canonical_candidates','canonical_strict','canonical_novel_vs_own_rest']];rr={a:[]for a in 'AB'};baseline=None
++  P,F,ch=inputs[k];ar,br,nr=[src_ref[f'{k}_{a}']for a in ['canonical_candidates','canonical_strict','canonical_novel_vs_rest']];rr={a:[]for a in 'AB'};baseline=None
+   for a in order:
+    r,c,s=one(P,F,ch,a);new=novel(s,rest[n]);assert np.array_equal(c,ar)and np.array_equal(s,br)and np.array_equal(new,nr)and c.dtype==ar.dtype and s.dtype==br.dtype and new.dtype==nr.dtype;r['actual_novel_vs_own_rest_count']=len(new);r['actual_novel_vs_own_rest_sha256']=dig(new);rr[a].append(r)
+    if baseline is None:baseline=(c,s,new)

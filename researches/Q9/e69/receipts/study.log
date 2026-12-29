@@ -1,0 +1,17 @@
+protocol.md: OK
+study.py: OK
+neutral.py: OK
+qualify.py: OK
+source-qualification.json: OK
+source-neutral-attributes.json: OK
+${ANIMAKE_AUTHORIZED_SIROINO_SOURCE_ROOT}/donor_probe.py: OK
+${ANIMAKE_AUTHORIZED_SIROINO_SOURCE_ROOT}/inspect_fbx.py: OK
+${ANIMAKE_HISTORICAL_REPO_ROOT}/base/qa/render_views.py: OK
+${ANIMAKE_HISTORICAL_REPO_ROOT}/base/qa/strict_crossing_gate.py: OK
+${ANIMAKE_HISTORICAL_REPO_ROOT}/researches/Q9/e6/geometry.py: OK
+actual freeze SHA df41082563392f9e9ba10fec96177f2ba762e96d27d05412fef761174eb2305f
+Knee_Slim qual True true supported active 20 [('A', 6.4847160511338355, 2.843736107787971, 29, 0.022199848901606343, False), ('B', 2.960938108942136, 1.2984572565597452, 14, 0.009439000446159357, False)]
+hair_ahoge_long qual True true supported active 3 [('A', 0.00013458611537738662, 7.028530646723569e-05, 0, 2.2304060969008508e-07, True), ('B', 6.794567710998185, 3.5483472610885056, 0, 0.031136215281304065, False)]
+hair_ahoge_short qual True true supported active 3 [('A', 4.034671097943611e-05, 2.1070382618466766e-05, 0, 1.1307868014564533e-08, True), ('B', 3.135894101259222, 1.6376672834175152, 0, 0.04305001629869097, False)]
+hair_ahoge_big qual True true supported active 3 [('A', 9.125321155217274e-05, 4.7655435496294913e-05, 0, 1.4145022089058425e-07, True), ('B', 14.511236823012146, 7.578246273503885, 0, 0.27528669052327787, False)]
+actual result SHA 57abd241204861ed79530b109755a26dd34fa57a8eb91e40c70d6e57ad219318 {'gates': {'atLeast3Qualified': True, 'meanSupportedRMSGain20PercentAnd005MM': False, 'perCaseSupportedNoHarm': False, 'nativeActiveUnionNoninferior': False, 'absolutePassCountNoninferior': False, 'actualVisibleRGBNoninferior': False, 'actualLocalIsolatedIoUNoninferior': False, 'novelStrictNonincreasingAll': True, 'BZeroNovelDegenerateAll': True}, 'pass': False, 'qualifiedKeys': 4, 'meanSupportedRMSMM': {'A': 1.6212455592929362, 'B': 6.850659186052923}, 'gain': -3.2255530920563684, 'absolutePassCount': {'A': 3, 'B': 0}}

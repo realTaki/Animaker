@@ -1,0 +1,50 @@
+{
+  "question": "Can one fixed half-axial rotation on an existing weighted native forearm twist helper improve real measured torsion distribution while retaining native custody and source-relative physical quality?",
+  "status": "strict reject",
+  "strict_gates": {
+    "G1_exact_original_native_geometry_weights_pose_custody": true,
+    "G2_actual_strong_roll_gradient_gain": true,
+    "G3_affected_mean_p95_edge_strain_noninferior": true,
+    "G4_actual_transverse_shape_and_facet_nondegradation": false,
+    "G5_zero_novel_whole_body_exact_proper": false,
+    "G6_native_half_twist_interpolation": true,
+    "G7_actual_stock_native_all_rows": true
+  },
+  "passed_count": 5,
+  "total_gate_count": 7,
+  "genuine_source_scope": "CC0 SiroinoSotai PC original native copy, 16,704T/8421 physical/9807 raw; previously approved actual Pilot Guard mapped diagnostic, not authored Siroino/captured motion; source raw private; no ideal motion target",
+  "strong_curve_held_count": 3,
+  "strong_mean_max_material_roll_gradient_deg_per_normalized_forearm": {
+    "A": 265.9182917232653,
+    "B": 162.44635031012353,
+    "reduction_pct": 38.91117859647749
+  },
+  "actual_held_proper_totals": {
+    "A": 183,
+    "B": 159
+  },
+  "actual_novel_proper_pair_occurrences": 3,
+  "actual_lost_proper_pair_occurrences": 27,
+  "actual_novel_pair_unique": [
+    [
+      14013,
+      14050
+    ]
+  ],
+  "actual_new_small_faces_occurrences": 15,
+  "actual_new_small_faces_unique": [
+    5269,
+    6231,
+    6239,
+    13543,
+    14160
+  ],
+  "actual_large_turn_occurrences": 9,
+  "actual_native_stock_max_world_mm": 0.00011334909255946884,
+  "actual_native_half_twist_max_interpolation_angle_deg": 0.0030205291849162833,
+  "source_only_qualification_elapsed_s": 1.1483905310742557,
+  "source_full_proper_qualification_elapsed_s": 5.930123582947999,
+  "original_held_evaluation_elapsed_s": 7.918581365956925,
+  "reporting_only_eval_elapsed_s": 7.999115700949915,
+  "claim": "Clear source-specific rotation redistribution and overall affected edge-strain improvement in strong poses, but strict local physical failure at original elbow-side pair and wrist folds; do not adopt a fixed-half helper by default."
+}

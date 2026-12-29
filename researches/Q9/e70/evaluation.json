@@ -1,0 +1,746 @@
+{
+  "scope": "six actual held observed partial source pose states; no continuous animation or automatic feature detection; same source neutral/native geometry and known oracle wrist+roll controls; ground truth real original author elbow only evaluator",
+  "native_source_custody": {
+    "A": {
+      "source_original_document_equal": true,
+      "source_original_binary_prefix_equal": true,
+      "actual_rest_delta_mm": 0.0,
+      "common_50_nonarm_original_sampler_references_exact": true
+    },
+    "B": {
+      "source_original_document_equal": true,
+      "source_original_binary_prefix_equal": true,
+      "actual_rest_delta_mm": 0.0,
+      "common_50_nonarm_original_sampler_references_exact": true
+    }
+  },
+  "qualified_B_state_count": 6,
+  "aggregate": {
+    "A": {
+      "elbow_RMS_mm": 17.13337988526867,
+      "affected_RMS_mm": 11.880893395949768,
+      "max_affected_mm": 42.07680803448269,
+      "novel_pair_occurrences": 4324,
+      "lost_pair_occurrences": 4001
+    },
+    "B": {
+      "elbow_RMS_mm": 0.1829235385502695,
+      "affected_RMS_mm": 0.14748914616639802,
+      "max_affected_mm": 0.485328725199005,
+      "novel_pair_occurrences": 73,
+      "lost_pair_occurrences": 77
+    }
+  },
+  "gates_pre_live": {
+    "G1_exact_original_native_custody_and_wrist_nonarm": true,
+    "G2_qualified_one_visible_observation_and_projection": true,
+    "G3_B_actual_elbow_error_mean_gain": true,
+    "G4_B_actual_affected_source_native_shape": true,
+    "G5_B_zero_novel_source_relative_proper_all_context": false
+  },
+  "rows": [
+    {
+      "phase": 0.11,
+      "time": 0.39599998950958254,
+      "qualified_marker": true,
+      "B_marker_residual_px": 0.2801530529135896,
+      "B_azimuth_delta_deg": 7.927012683174206,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 22.391403526095765,
+          "actual_wrist_world_error_mm": 2.6210537637757358e-05,
+          "actual_wrist_orientation_error_deg": 5.381856729684067e-06,
+          "all_other_node_world_matrix_max_abs": 8.100353984796804e-08,
+          "affected_world_error_mm": {
+            "RMS": 14.888726206842028,
+            "max": 29.601639465420735
+          },
+          "unaffected_native_world_max_mm": 3.8782776304479706e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5470,
+              "candidate": 5342,
+              "novel": 436,
+              "lost": 564
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 728,
+              "candidate": 714,
+              "novel": 35,
+              "lost": 49
+            },
+            "Torso/0 x Coat/0": {
+              "source": 651,
+              "candidate": 719,
+              "novel": 126,
+              "lost": 58
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.16353667211459239,
+          "actual_wrist_world_error_mm": 3.090515886371498e-05,
+          "actual_wrist_orientation_error_deg": 7.260943741418595e-06,
+          "all_other_node_world_matrix_max_abs": 1.1893268739293639e-07,
+          "affected_world_error_mm": {
+            "RMS": 0.10874294700765631,
+            "max": 0.21619520414792218
+          },
+          "unaffected_native_world_max_mm": 4.735255626719607e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5470,
+              "candidate": 5470,
+              "novel": 12,
+              "lost": 12
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 728,
+              "candidate": 728,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 651,
+              "candidate": 651,
+              "novel": 1,
+              "lost": 1
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "phase": 0.27,
+      "time": 0.9719999742507935,
+      "qualified_marker": true,
+      "B_marker_residual_px": 0.4394317594825907,
+      "B_azimuth_delta_deg": 11.533989667729315,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 31.472245619976345,
+          "actual_wrist_world_error_mm": 3.316329879837148e-05,
+          "actual_wrist_orientation_error_deg": 8.069427243230774e-06,
+          "all_other_node_world_matrix_max_abs": 1.393988507021604e-07,
+          "affected_world_error_mm": {
+            "RMS": 20.836511443831064,
+            "max": 42.07680803448269
+          },
+          "unaffected_native_world_max_mm": 4.779729243691199e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5957,
+              "candidate": 6023,
+              "novel": 1200,
+              "lost": 1134
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 855,
+              "candidate": 970,
+              "novel": 288,
+              "lost": 173
+            },
+            "Torso/0 x Coat/0": {
+              "source": 1024,
+              "candidate": 1199,
+              "novel": 624,
+              "lost": 449
+            },
+            "Torso/0 x Hair/0": {
+              "source": 215,
+              "candidate": 219,
+              "novel": 63,
+              "lost": 59
+            }
+          }
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.015987596643746597,
+          "actual_wrist_world_error_mm": 9.967148608843867e-06,
+          "actual_wrist_orientation_error_deg": 2.674629877624959e-06,
+          "all_other_node_world_matrix_max_abs": 4.289544146274249e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.010585125586426478,
+            "max": 0.0213756621159113
+          },
+          "unaffected_native_world_max_mm": 1.6690655402309072e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5957,
+              "candidate": 5959,
+              "novel": 3,
+              "lost": 1
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 855,
+              "candidate": 855,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 1024,
+              "candidate": 1024,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Hair/0": {
+              "source": 215,
+              "candidate": 215,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "phase": 0.43,
+      "time": 1.5479999589920044,
+      "qualified_marker": true,
+      "B_marker_residual_px": 0.24839581349669232,
+      "B_azimuth_delta_deg": 0.822031421304065,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 2.1377878523330764,
+          "actual_wrist_world_error_mm": 1.873967990115565e-05,
+          "actual_wrist_orientation_error_deg": 4.547359314342158e-06,
+          "all_other_node_world_matrix_max_abs": 7.52101151635376e-08,
+          "affected_world_error_mm": {
+            "RMS": 1.4297877452300367,
+            "max": 2.8654603906254184
+          },
+          "unaffected_native_world_max_mm": 2.7523038519495177e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5910,
+              "candidate": 5915,
+              "novel": 114,
+              "lost": 109
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 737,
+              "candidate": 734,
+              "novel": 9,
+              "lost": 12
+            },
+            "Torso/0 x Coat/0": {
+              "source": 901,
+              "candidate": 895,
+              "novel": 51,
+              "lost": 57
+            },
+            "Torso/0 x Hair/0": {
+              "source": 300,
+              "candidate": 302,
+              "novel": 7,
+              "lost": 5
+            }
+          }
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.10478638242682352,
+          "actual_wrist_world_error_mm": 9.0769761750681e-06,
+          "actual_wrist_orientation_error_deg": 2.6772465774932042e-06,
+          "all_other_node_world_matrix_max_abs": 4.3523188331118234e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.070082496821804,
+            "max": 0.14045531057868973
+          },
+          "unaffected_native_world_max_mm": 1.4580267859238492e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5910,
+              "candidate": 5910,
+              "novel": 8,
+              "lost": 8
+            },
+            "Coat/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 737,
+              "candidate": 737,
+              "novel": 1,
+              "lost": 1
+            },
+            "Torso/0 x Coat/0": {
+              "source": 901,
+              "candidate": 899,
+              "novel": 3,
+              "lost": 5
+            },
+            "Torso/0 x Hair/0": {
+              "source": 300,
+              "candidate": 300,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "phase": 0.57,
+      "time": 2.051999945640564,
+      "qualified_marker": true,
+      "B_marker_residual_px": 0.37053418132183624,
+      "B_azimuth_delta_deg": 2.7216403641234383,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 7.387967556110525,
+          "actual_wrist_world_error_mm": 2.594824747183252e-05,
+          "actual_wrist_orientation_error_deg": 4.120552688382996e-06,
+          "all_other_node_world_matrix_max_abs": 6.97243641312878e-08,
+          "affected_world_error_mm": {
+            "RMS": 4.904293859188201,
+            "max": 9.79601081504235
+          },
+          "unaffected_native_world_max_mm": 3.286389248749598e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5882,
+              "candidate": 5878,
+              "novel": 294,
+              "lost": 298
+            },
+            "Coat/0 x Hair/0": {
+              "source": 76,
+              "candidate": 78,
+              "novel": 4,
+              "lost": 2
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 755,
+              "candidate": 740,
+              "novel": 24,
+              "lost": 39
+            },
+            "Torso/0 x Coat/0": {
+              "source": 914,
+              "candidate": 947,
+              "novel": 185,
+              "lost": 152
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.19391436109504626,
+          "actual_wrist_world_error_mm": 1.4821743710441993e-05,
+          "actual_wrist_orientation_error_deg": 3.062569956643819e-06,
+          "all_other_node_world_matrix_max_abs": 5.010105089131578e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.12872338775938613,
+            "max": 0.2571161752851883
+          },
+          "unaffected_native_world_max_mm": 1.928487493722562e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 5882,
+              "candidate": 5880,
+              "novel": 9,
+              "lost": 11
+            },
+            "Coat/0 x Hair/0": {
+              "source": 76,
+              "candidate": 76,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 755,
+              "candidate": 755,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Coat/0": {
+              "source": 914,
+              "candidate": 914,
+              "novel": 9,
+              "lost": 9
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "phase": 0.71,
+      "time": 2.5559999322891236,
+      "qualified_marker": true,
+      "B_marker_residual_px": 0.6344990217538825,
+      "B_azimuth_delta_deg": -4.817563222825911,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 10.107530073216823,
+          "actual_wrist_world_error_mm": 3.5331929825834334e-05,
+          "actual_wrist_orientation_error_deg": 1.592685274775015e-05,
+          "all_other_node_world_matrix_max_abs": 2.3989508638605495e-07,
+          "affected_world_error_mm": {
+            "RMS": 7.850282957930401,
+            "max": 15.381898464436409
+          },
+          "unaffected_native_world_max_mm": 4.8328863823378464e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 4823,
+              "candidate": 4810,
+              "novel": 267,
+              "lost": 280
+            },
+            "Coat/0 x Hair/0": {
+              "source": 250,
+              "candidate": 258,
+              "novel": 38,
+              "lost": 30
+            },
+            "Coat/0 x Pistol/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 704,
+              "candidate": 703,
+              "novel": 16,
+              "lost": 17
+            },
+            "Torso/0 x Coat/0": {
+              "source": 234,
+              "candidate": 234,
+              "novel": 2,
+              "lost": 2
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.2529855027846049,
+          "actual_wrist_world_error_mm": 5.8446050554140615e-05,
+          "actual_wrist_orientation_error_deg": 1.9966187308785668e-05,
+          "all_other_node_world_matrix_max_abs": 2.898018314212436e-07,
+          "affected_world_error_mm": {
+            "RMS": 0.1964820718692319,
+            "max": 0.385006319739171
+          },
+          "unaffected_native_world_max_mm": 8.345262419127347e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 4823,
+              "candidate": 4823,
+              "novel": 11,
+              "lost": 11
+            },
+            "Coat/0 x Hair/0": {
+              "source": 250,
+              "candidate": 250,
+              "novel": 1,
+              "lost": 1
+            },
+            "Coat/0 x Pistol/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 704,
+              "candidate": 702,
+              "novel": 1,
+              "lost": 3
+            },
+            "Torso/0 x Coat/0": {
+              "source": 234,
+              "candidate": 234,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "phase": 0.88,
+      "time": 3.1679999160766603,
+      "qualified_marker": true,
+      "B_marker_residual_px": 0.0038268006582061792,
+      "B_azimuth_delta_deg": -7.570568365257056,
+      "arms": {
+        "A": {
+          "actual_elbow_world_error_mm": 10.398301584022905,
+          "actual_wrist_world_error_mm": 5.054784250476655e-06,
+          "actual_wrist_orientation_error_deg": 1.9888993825814947e-06,
+          "all_other_node_world_matrix_max_abs": 3.096802823898681e-08,
+          "affected_world_error_mm": {
+            "RMS": 10.167401650917292,
+            "max": 20.40263979988683
+          },
+          "unaffected_native_world_max_mm": 6.546279760999983e-06,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 4843,
+              "candidate": 4862,
+              "novel": 433,
+              "lost": 414
+            },
+            "Coat/0 x Hair/0": {
+              "source": 268,
+              "candidate": 266,
+              "novel": 53,
+              "lost": 55
+            },
+            "Coat/0 x Pistol/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 688,
+              "candidate": 700,
+              "novel": 47,
+              "lost": 35
+            },
+            "Torso/0 x Coat/0": {
+              "source": 136,
+              "candidate": 136,
+              "novel": 8,
+              "lost": 8
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Pistol/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        },
+        "B": {
+          "actual_elbow_world_error_mm": 0.24734924572671113,
+          "actual_wrist_world_error_mm": 8.541803585266585e-06,
+          "actual_wrist_orientation_error_deg": 2.2061850084088704e-06,
+          "all_other_node_world_matrix_max_abs": 3.0093842917633395e-08,
+          "affected_world_error_mm": {
+            "RMS": 0.24185686785929997,
+            "max": 0.485328725199005
+          },
+          "unaffected_native_world_max_mm": 1.3323399523879448e-05,
+          "actual_source_relative_proper_by_owner": {
+            "Coat/0 self": {
+              "source": 4843,
+              "candidate": 4843,
+              "novel": 10,
+              "lost": 10
+            },
+            "Coat/0 x Hair/0": {
+              "source": 268,
+              "candidate": 268,
+              "novel": 2,
+              "lost": 2
+            },
+            "Coat/0 x Pistol/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Legs/0 x Coat/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 self": {
+              "source": 688,
+              "candidate": 688,
+              "novel": 2,
+              "lost": 2
+            },
+            "Torso/0 x Coat/0": {
+              "source": 136,
+              "candidate": 136,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Hair/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Legs/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            },
+            "Torso/0 x Pistol/0": {
+              "source": 0,
+              "candidate": 0,
+              "novel": 0,
+              "lost": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "elapsed_s": 70.78952398803085
+}

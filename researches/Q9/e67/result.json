@@ -1,0 +1,2233 @@
+{
+  "scope": "Actual CC0 independently authored native PC/Mobile whole-body raw original indexed strict predicate, actual native diagnostic moving-contact novelty. Exact e64 five radius bins code unchanged, no e65 source-physical adjacency semantics, no source geometry change.",
+  "qualification_sha256": "813ecdf1daa28afb1f0fd3ca71e23976b81fca9c270f30090d8ca2a7356245dd",
+  "prospective_lock_sha256": "8fe7cfb7956e29c2759b2f263a54a3fce19ac307cdcb24634d82efb6f2f6b63d",
+  "original_e64_exact_broadphase_module_sha256": "e1ab02dd414e7a2b6a253490a37814f26536cc0a23b0c68cc25928f6cce979e9",
+  "source_qualification_known_canonical_reference_sha256": "5053870092040b6a401ee184f0e204382fc6198e82cd93755cb664a4c512af02",
+  "environment": {
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "machine": "aarch64",
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "actual_process_threads_final": 1,
+    "shared_process_RSS_high_water_KiB_before_after": [
+      72420,
+      88160
+    ]
+  },
+  "warmup": {
+    "source": "M0",
+    "excluded_from_comparative_timing": true,
+    "A": {
+      "setup": {
+        "cpu_s": 0.0027097600000000055,
+        "wall_s": 0.002710364991798997
+      },
+      "query_filter_sort": {
+        "cpu_s": 0.39898716,
+        "wall_s": 0.3990908679552376
+      },
+      "raw_query_neighbor_occurrences": 1032994,
+      "max_raw_neighbors_single_selected_face": 568,
+      "tree_count": 1,
+      "bucket_sizes": [
+        3500
+      ],
+      "candidate_pairs": 5042,
+      "strict_pairs": 14,
+      "candidate_bytes": 80672,
+      "strict_bytes": 224,
+      "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+      "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+      "full_strict_check": {
+        "cpu_s": 0.006190520000000088,
+        "wall_s": 0.006192813976667821
+      },
+      "total_from_three_stages": {
+        "cpu_s": 0.4078874400000001,
+        "wall_s": 0.40799404692370445
+      },
+      "process_threads_before_after": [
+        1,
+        1
+      ]
+    },
+    "B": {
+      "setup": {
+        "cpu_s": 0.003007679999999957,
+        "wall_s": 0.003008445957675576
+      },
+      "query_filter_sort": {
+        "cpu_s": 0.39880156,
+        "wall_s": 0.3989089069655165
+      },
+      "raw_query_neighbor_occurrences": 167664,
+      "max_raw_neighbors_single_selected_face": 184,
+      "tree_count": 5,
+      "bucket_sizes": [
+        468,
+        986,
+        1272,
+        718,
+        56
+      ],
+      "bucket_actual_rmax_mm": [
+        5.296493773669076,
+        10.607021813966666,
+        21.218120798090457,
+        42.222434877236985,
+        84.90938120990063
+      ],
+      "bucket_upper_edges_mm": [
+        5.306836325618789,
+        10.613672651237579,
+        21.227345302475157,
+        42.454690604950315,
+        84.90938120990063
+      ],
+      "candidate_pairs": 5042,
+      "strict_pairs": 14,
+      "candidate_bytes": 80672,
+      "strict_bytes": 224,
+      "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+      "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+      "full_strict_check": {
+        "cpu_s": 0.005974519999999872,
+        "wall_s": 0.0059755329275503755
+      },
+      "total_from_three_stages": {
+        "cpu_s": 0.40778375999999983,
+        "wall_s": 0.40789288585074246
+      },
+      "process_threads_before_after": [
+        1,
+        1
+      ]
+    }
+  },
+  "blocks": [
+    {
+      "block": "P0",
+      "source": "PC",
+      "timed_order": "ABBA",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "9ac8a51a1d16e278d225d37bd62c926ef9cbe34a9a6e56e7d67d2d89363d474c",
+        "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exact_reference": {
+        "candidate_pairs": 14545,
+        "strict_pairs": 38,
+        "candidate_bytes": 232720,
+        "strict_bytes": 608,
+        "candidate_sha256": "9ac8a51a1d16e278d225d37bd62c926ef9cbe34a9a6e56e7d67d2d89363d474c",
+        "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+        "novel_count": 0,
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 2.5241682,
+        "wall_s": 2.548581658047624
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.013627800000000079,
+              "wall_s": 0.013628349988721311
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.47131112,
+              "wall_s": 2.4720017310464755
+            },
+            "raw_query_neighbor_occurrences": 7706976,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 14545,
+            "strict_pairs": 38,
+            "candidate_bytes": 232720,
+            "strict_bytes": 608,
+            "candidate_sha256": "9ac8a51a1d16e278d225d37bd62c926ef9cbe34a9a6e56e7d67d2d89363d474c",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.016358480000000064,
+              "wall_s": 0.016358474968001246
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.5012974000000003,
+              "wall_s": 2.501988556003198
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.013465680000000368,
+              "wall_s": 0.013846790068782866
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.5002334,
+              "wall_s": 2.5027247179532424
+            },
+            "raw_query_neighbor_occurrences": 7706976,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 14545,
+            "strict_pairs": 38,
+            "candidate_bytes": 232720,
+            "strict_bytes": 608,
+            "candidate_sha256": "9ac8a51a1d16e278d225d37bd62c926ef9cbe34a9a6e56e7d67d2d89363d474c",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.016727839999999716,
+              "wall_s": 0.016728917020373046
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.53042692,
+              "wall_s": 2.5333004250423983
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.012913280000000249,
+              "wall_s": 0.012913748039864004
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.90301644,
+              "wall_s": 1.9035114559810609
+            },
+            "raw_query_neighbor_occurrences": 705344,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3044,
+              4214,
+              4072,
+              4490,
+              884
+            ],
+            "bucket_actual_rmax_mm": [
+              2.058450090296345,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 14545,
+            "strict_pairs": 38,
+            "candidate_bytes": 232720,
+            "strict_bytes": 608,
+            "candidate_sha256": "9ac8a51a1d16e278d225d37bd62c926ef9cbe34a9a6e56e7d67d2d89363d474c",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.015972999999999793,
+              "wall_s": 0.01597355504054576
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.93190272,
+              "wall_s": 1.9323987590614706
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.012816560000000088,
+              "wall_s": 0.012826988007873297
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.9285625600000005,
+              "wall_s": 1.9325998390559107
+            },
+            "raw_query_neighbor_occurrences": 705344,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3044,
+              4214,
+              4072,
+              4490,
+              884
+            ],
+            "bucket_actual_rmax_mm": [
+              2.058450090296345,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 14545,
+            "strict_pairs": 38,
+            "candidate_bytes": 232720,
+            "strict_bytes": 608,
+            "candidate_sha256": "9ac8a51a1d16e278d225d37bd62c926ef9cbe34a9a6e56e7d67d2d89363d474c",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.0177708799999996,
+              "wall_s": 0.01777207909617573
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.9591500000000002,
+              "wall_s": 1.9631989061599597
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.013546740000000224,
+            "wall_s": 0.013737570028752089
+          },
+          "query_filter_sort": {
+            "cpu_s": 2.48577226,
+            "wall_s": 2.487363224499859
+          },
+          "full_strict_check": {
+            "cpu_s": 0.01654315999999989,
+            "wall_s": 0.016543695994187146
+          },
+          "total_from_three_stages": {
+            "cpu_s": 2.51586216,
+            "wall_s": 2.517644490522798
+          },
+          "raw_query_neighbor_occurrences": 7706976,
+          "max_raw_neighbors_single_selected_face": 1565
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.012864920000000168,
+            "wall_s": 0.01287036802386865
+          },
+          "query_filter_sort": {
+            "cpu_s": 1.9157895000000003,
+            "wall_s": 1.9180556475184858
+          },
+          "full_strict_check": {
+            "cpu_s": 0.016871939999999697,
+            "wall_s": 0.016872817068360746
+          },
+          "total_from_three_stages": {
+            "cpu_s": 1.9455263600000001,
+            "wall_s": 1.9477988326107152
+          },
+          "raw_query_neighbor_occurrences": 705344,
+          "max_raw_neighbors_single_selected_face": 341
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "PE841",
+      "source": "PC",
+      "timed_order": "BAAB",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "0d743b639db13987ab25c741b0e7cc192a2cabc57b4bc58f37f6adc908186e3f",
+        "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exact_reference": {
+        "candidate_pairs": 16048,
+        "strict_pairs": 38,
+        "candidate_bytes": 256768,
+        "strict_bytes": 608,
+        "candidate_sha256": "0d743b639db13987ab25c741b0e7cc192a2cabc57b4bc58f37f6adc908186e3f",
+        "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+        "novel_count": 0,
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 2.54459168,
+        "wall_s": 2.5507223430322483
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.012665639999999811,
+              "wall_s": 0.012776948045939207
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.589474440000002,
+              "wall_s": 2.762638721964322
+            },
+            "raw_query_neighbor_occurrences": 7708828,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 16048,
+            "strict_pairs": 38,
+            "candidate_bytes": 256768,
+            "strict_bytes": 608,
+            "candidate_sha256": "0d743b639db13987ab25c741b0e7cc192a2cabc57b4bc58f37f6adc908186e3f",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.019496839999998627,
+              "wall_s": 0.020377005101181567
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.6216369200000003,
+              "wall_s": 2.795792675111443
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.012827919999999438,
+              "wall_s": 0.01328994904179126
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.562666919999998,
+              "wall_s": 2.6107512719463557
+            },
+            "raw_query_neighbor_occurrences": 7708828,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 16048,
+            "strict_pairs": 38,
+            "candidate_bytes": 256768,
+            "strict_bytes": 608,
+            "candidate_sha256": "0d743b639db13987ab25c741b0e7cc192a2cabc57b4bc58f37f6adc908186e3f",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.033629879999999446,
+              "wall_s": 0.03381943400017917
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.609124719999997,
+              "wall_s": 2.657860654988326
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.012897560000000752,
+              "wall_s": 0.012897267937660217
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.9463376799999992,
+              "wall_s": 1.9678811560152099
+            },
+            "raw_query_neighbor_occurrences": 705419,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3044,
+              4206,
+              4085,
+              4489,
+              880
+            ],
+            "bucket_actual_rmax_mm": [
+              2.058450089978133,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 16048,
+            "strict_pairs": 38,
+            "candidate_bytes": 256768,
+            "strict_bytes": 608,
+            "candidate_sha256": "0d743b639db13987ab25c741b0e7cc192a2cabc57b4bc58f37f6adc908186e3f",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.018932600000001187,
+              "wall_s": 0.0190342019777745
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.9781678400000011,
+              "wall_s": 1.9998126259306446
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.013943040000000906,
+              "wall_s": 0.013978190021589398
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.937718199999999,
+              "wall_s": 1.9413336989236996
+            },
+            "raw_query_neighbor_occurrences": 705419,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3044,
+              4206,
+              4085,
+              4489,
+              880
+            ],
+            "bucket_actual_rmax_mm": [
+              2.058450089978133,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 16048,
+            "strict_pairs": 38,
+            "candidate_bytes": 256768,
+            "strict_bytes": 608,
+            "candidate_sha256": "0d743b639db13987ab25c741b0e7cc192a2cabc57b4bc58f37f6adc908186e3f",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.019078199999999157,
+              "wall_s": 0.01907828205730766
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.9707394399999991,
+              "wall_s": 1.9743901710025966
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.012746779999999625,
+            "wall_s": 0.013033448543865234
+          },
+          "query_filter_sort": {
+            "cpu_s": 2.57607068,
+            "wall_s": 2.686694996955339
+          },
+          "full_strict_check": {
+            "cpu_s": 0.026563359999999037,
+            "wall_s": 0.02709821955068037
+          },
+          "total_from_three_stages": {
+            "cpu_s": 2.6153808199999986,
+            "wall_s": 2.7268266650498845
+          },
+          "raw_query_neighbor_occurrences": 7708828,
+          "max_raw_neighbors_single_selected_face": 1565
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.013420300000000829,
+            "wall_s": 0.013437728979624808
+          },
+          "query_filter_sort": {
+            "cpu_s": 1.9420279399999991,
+            "wall_s": 1.9546074274694547
+          },
+          "full_strict_check": {
+            "cpu_s": 0.019005400000000172,
+            "wall_s": 0.01905624201754108
+          },
+          "total_from_three_stages": {
+            "cpu_s": 1.9744536400000001,
+            "wall_s": 1.9871013984666206
+          },
+          "raw_query_neighbor_occurrences": 705419,
+          "max_raw_neighbors_single_selected_face": 341
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "PK943",
+      "source": "PC",
+      "timed_order": "ABBA",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "985036106fe26ecc261fb5b61107a1a59dbbb9405983b14114ec7ae0524b6138",
+        "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exact_reference": {
+        "candidate_pairs": 14862,
+        "strict_pairs": 38,
+        "candidate_bytes": 237792,
+        "strict_bytes": 608,
+        "candidate_sha256": "985036106fe26ecc261fb5b61107a1a59dbbb9405983b14114ec7ae0524b6138",
+        "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+        "novel_count": 0,
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 2.5496963599999987,
+        "wall_s": 2.552734707016498
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.012478080000001057,
+              "wall_s": 0.012476867064833641
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.562426800000001,
+              "wall_s": 2.5652653339784592
+            },
+            "raw_query_neighbor_occurrences": 7720915,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 14862,
+            "strict_pairs": 38,
+            "candidate_bytes": 237792,
+            "strict_bytes": 608,
+            "candidate_sha256": "985036106fe26ecc261fb5b61107a1a59dbbb9405983b14114ec7ae0524b6138",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.01730923999999945,
+              "wall_s": 0.017294357996433973
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.5922141200000013,
+              "wall_s": 2.595036559039727
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.012151200000001694,
+              "wall_s": 0.012151387054473162
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.550295440000003,
+              "wall_s": 2.5526617460418493
+            },
+            "raw_query_neighbor_occurrences": 7720915,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 14862,
+            "strict_pairs": 38,
+            "candidate_bytes": 237792,
+            "strict_bytes": 608,
+            "candidate_sha256": "985036106fe26ecc261fb5b61107a1a59dbbb9405983b14114ec7ae0524b6138",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.01755064000000317,
+              "wall_s": 0.017551958095282316
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.5799972800000077,
+              "wall_s": 2.5823650911916047
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.013207040000001058,
+              "wall_s": 0.013208027929067612
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.9232718399999982,
+              "wall_s": 1.9265123460208997
+            },
+            "raw_query_neighbor_occurrences": 708194,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3044,
+              4222,
+              4050,
+              4504,
+              884
+            ],
+            "bucket_actual_rmax_mm": [
+              2.058450090296345,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 14862,
+            "strict_pairs": 38,
+            "candidate_bytes": 237792,
+            "strict_bytes": 608,
+            "candidate_sha256": "985036106fe26ecc261fb5b61107a1a59dbbb9405983b14114ec7ae0524b6138",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.016786399999997315,
+              "wall_s": 0.016798555967397988
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.9532652799999966,
+              "wall_s": 1.9565189299173653
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.012942600000002358,
+              "wall_s": 0.012942588073201478
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.9208217200000028,
+              "wall_s": 1.9216672150650993
+            },
+            "raw_query_neighbor_occurrences": 708194,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3044,
+              4222,
+              4050,
+              4504,
+              884
+            ],
+            "bucket_actual_rmax_mm": [
+              2.058450090296345,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 14862,
+            "strict_pairs": 38,
+            "candidate_bytes": 237792,
+            "strict_bytes": 608,
+            "candidate_sha256": "985036106fe26ecc261fb5b61107a1a59dbbb9405983b14114ec7ae0524b6138",
+            "strict_sha256": "976bfa4ac046fa86079bae3b8c7653a09ef07939a47e485d654c7612f03d9c36",
+            "full_strict_check": {
+              "cpu_s": 0.017472560000001636,
+              "wall_s": 0.017473557963967323
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.9512368800000068,
+              "wall_s": 1.952083361102268
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.012314640000001376,
+            "wall_s": 0.012314127059653401
+          },
+          "query_filter_sort": {
+            "cpu_s": 2.556361120000002,
+            "wall_s": 2.5589635400101542
+          },
+          "full_strict_check": {
+            "cpu_s": 0.01742994000000131,
+            "wall_s": 0.017423158045858145
+          },
+          "total_from_three_stages": {
+            "cpu_s": 2.5861057000000045,
+            "wall_s": 2.588700825115666
+          },
+          "raw_query_neighbor_occurrences": 7720915,
+          "max_raw_neighbors_single_selected_face": 1565
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.013074820000001708,
+            "wall_s": 0.013075308001134545
+          },
+          "query_filter_sort": {
+            "cpu_s": 1.9220467800000005,
+            "wall_s": 1.9240897805429995
+          },
+          "full_strict_check": {
+            "cpu_s": 0.017129479999999475,
+            "wall_s": 0.017136056965682656
+          },
+          "total_from_three_stages": {
+            "cpu_s": 1.9522510800000017,
+            "wall_s": 1.9543011455098167
+          },
+          "raw_query_neighbor_occurrences": 708194,
+          "max_raw_neighbors_single_selected_face": 341
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "PC913",
+      "source": "PC",
+      "timed_order": "BAAB",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "37be2fcfe88a734de477f507cfd5debafd10677c2dae3516eede81702759d5fb",
+        "strict_sha256": "95c03fe9a2599c20b1662b68f946c8aac520b49aa80667af1b393451abff47dc",
+        "novel_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+      },
+      "exact_reference": {
+        "candidate_pairs": 16206,
+        "strict_pairs": 58,
+        "candidate_bytes": 259296,
+        "strict_bytes": 928,
+        "candidate_sha256": "37be2fcfe88a734de477f507cfd5debafd10677c2dae3516eede81702759d5fb",
+        "strict_sha256": "95c03fe9a2599c20b1662b68f946c8aac520b49aa80667af1b393451abff47dc",
+        "novel_count": 20,
+        "novel_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 2.5353196399999973,
+        "wall_s": 2.5441039280267432
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.012422000000000821,
+              "wall_s": 0.01241414702963084
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.5314926,
+              "wall_s": 2.5869211009703577
+            },
+            "raw_query_neighbor_occurrences": 7618702,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 16206,
+            "strict_pairs": 58,
+            "candidate_bytes": 259296,
+            "strict_bytes": 928,
+            "candidate_sha256": "37be2fcfe88a734de477f507cfd5debafd10677c2dae3516eede81702759d5fb",
+            "strict_sha256": "95c03fe9a2599c20b1662b68f946c8aac520b49aa80667af1b393451abff47dc",
+            "full_strict_check": {
+              "cpu_s": 0.018728639999999075,
+              "wall_s": 0.018827160936780274
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.56264324,
+              "wall_s": 2.6181624089367688
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 20,
+            "actual_novel_vs_own_rest_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.012526799999996285,
+              "wall_s": 0.012527347076684237
+            },
+            "query_filter_sort": {
+              "cpu_s": 2.545741200000002,
+              "wall_s": 2.5687149009900168
+            },
+            "raw_query_neighbor_occurrences": 7618702,
+            "max_raw_neighbors_single_selected_face": 1565,
+            "tree_count": 1,
+            "bucket_sizes": [
+              16704
+            ],
+            "candidate_pairs": 16206,
+            "strict_pairs": 58,
+            "candidate_bytes": 259296,
+            "strict_bytes": 928,
+            "candidate_sha256": "37be2fcfe88a734de477f507cfd5debafd10677c2dae3516eede81702759d5fb",
+            "strict_sha256": "95c03fe9a2599c20b1662b68f946c8aac520b49aa80667af1b393451abff47dc",
+            "full_strict_check": {
+              "cpu_s": 0.01825900000000047,
+              "wall_s": 0.018261239980347455
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.5765269999999987,
+              "wall_s": 2.5995034880470484
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 20,
+            "actual_novel_vs_own_rest_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.013126440000000628,
+              "wall_s": 0.013127709040418267
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.9437149999999974,
+              "wall_s": 1.9444666650379077
+            },
+            "raw_query_neighbor_occurrences": 704245,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3053,
+              4207,
+              4060,
+              4503,
+              881
+            ],
+            "bucket_actual_rmax_mm": [
+              2.0584500905597545,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 16206,
+            "strict_pairs": 58,
+            "candidate_bytes": 259296,
+            "strict_bytes": 928,
+            "candidate_sha256": "37be2fcfe88a734de477f507cfd5debafd10677c2dae3516eede81702759d5fb",
+            "strict_sha256": "95c03fe9a2599c20b1662b68f946c8aac520b49aa80667af1b393451abff47dc",
+            "full_strict_check": {
+              "cpu_s": 0.018746639999996262,
+              "wall_s": 0.01874864101409912
+            },
+            "total_from_three_stages": {
+              "cpu_s": 1.9755880799999943,
+              "wall_s": 1.976343015092425
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 20,
+            "actual_novel_vs_own_rest_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.013328039999997543,
+              "wall_s": 0.01333858899306506
+            },
+            "query_filter_sort": {
+              "cpu_s": 1.9791253200000014,
+              "wall_s": 1.9804482230683789
+            },
+            "raw_query_neighbor_occurrences": 704245,
+            "max_raw_neighbors_single_selected_face": 341,
+            "tree_count": 5,
+            "bucket_sizes": [
+              3053,
+              4207,
+              4060,
+              4503,
+              881
+            ],
+            "bucket_actual_rmax_mm": [
+              2.0584500905597545,
+              4.118128327047726,
+              8.234835526891786,
+              16.461239786185917,
+              32.945910110374854
+            ],
+            "bucket_upper_edges_mm": [
+              2.0591193818984284,
+              4.118238763796857,
+              8.236477527593713,
+              16.472955055187427,
+              32.945910110374854
+            ],
+            "candidate_pairs": 16206,
+            "strict_pairs": 58,
+            "candidate_bytes": 259296,
+            "strict_bytes": 928,
+            "candidate_sha256": "37be2fcfe88a734de477f507cfd5debafd10677c2dae3516eede81702759d5fb",
+            "strict_sha256": "95c03fe9a2599c20b1662b68f946c8aac520b49aa80667af1b393451abff47dc",
+            "full_strict_check": {
+              "cpu_s": 0.01854216000000264,
+              "wall_s": 0.018543559941463172
+            },
+            "total_from_three_stages": {
+              "cpu_s": 2.0109955200000016,
+              "wall_s": 2.012330372002907
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 20,
+            "actual_novel_vs_own_rest_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.012474399999998553,
+            "wall_s": 0.012470747053157538
+          },
+          "query_filter_sort": {
+            "cpu_s": 2.538616900000001,
+            "wall_s": 2.577818000980187
+          },
+          "full_strict_check": {
+            "cpu_s": 0.018493819999999772,
+            "wall_s": 0.018544200458563864
+          },
+          "total_from_three_stages": {
+            "cpu_s": 2.5695851199999993,
+            "wall_s": 2.6088329484919086
+          },
+          "raw_query_neighbor_occurrences": 7618702,
+          "max_raw_neighbors_single_selected_face": 1565
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.013227239999999085,
+            "wall_s": 0.013233149016741663
+          },
+          "query_filter_sort": {
+            "cpu_s": 1.9614201599999994,
+            "wall_s": 1.9624574440531433
+          },
+          "full_strict_check": {
+            "cpu_s": 0.01864439999999945,
+            "wall_s": 0.018646100477781147
+          },
+          "total_from_three_stages": {
+            "cpu_s": 1.993291799999998,
+            "wall_s": 1.994336693547666
+          },
+          "raw_query_neighbor_occurrences": 704245,
+          "max_raw_neighbors_single_selected_face": 341
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "M0",
+      "source": "Mobile",
+      "timed_order": "ABBA",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+        "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exact_reference": {
+        "candidate_pairs": 5042,
+        "strict_pairs": 14,
+        "candidate_bytes": 80672,
+        "strict_bytes": 224,
+        "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+        "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+        "novel_count": 0,
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 0.40681075999999905,
+        "wall_s": 0.4070733250118792
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.002627240000002473,
+              "wall_s": 0.002637685975059867
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.40257127999999653,
+              "wall_s": 0.4026210749289021
+            },
+            "raw_query_neighbor_occurrences": 1032994,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5042,
+            "strict_pairs": 14,
+            "candidate_bytes": 80672,
+            "strict_bytes": 224,
+            "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.005955239999998696,
+              "wall_s": 0.005955892964266241
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4111537599999977,
+              "wall_s": 0.4112146538682282
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0025683200000017337,
+              "wall_s": 0.002568245050497353
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4095529599999992,
+              "wall_s": 0.41034313198179007
+            },
+            "raw_query_neighbor_occurrences": 1032994,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5042,
+            "strict_pairs": 14,
+            "candidate_bytes": 80672,
+            "strict_bytes": 224,
+            "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.006022280000003377,
+              "wall_s": 0.00602325308136642
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4181435600000043,
+              "wall_s": 0.41893463011365384
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.002856039999997506,
+              "wall_s": 0.0028669260209426284
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.40283147999999613,
+              "wall_s": 0.4029566359240562
+            },
+            "raw_query_neighbor_occurrences": 167664,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              468,
+              986,
+              1272,
+              718,
+              56
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493773669076,
+              10.607021813966666,
+              21.218120798090457,
+              42.222434877236985,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5042,
+            "strict_pairs": 14,
+            "candidate_bytes": 80672,
+            "strict_bytes": 224,
+            "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.005950679999997988,
+              "wall_s": 0.005951612954959273
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4116381999999916,
+              "wall_s": 0.4117751748999581
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0028740000000055943,
+              "wall_s": 0.0028741660062223673
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4033042399999971,
+              "wall_s": 0.4093894900288433
+            },
+            "raw_query_neighbor_occurrences": 167664,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              468,
+              986,
+              1272,
+              718,
+              56
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493773669076,
+              10.607021813966666,
+              21.218120798090457,
+              42.222434877236985,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5042,
+            "strict_pairs": 14,
+            "candidate_bytes": 80672,
+            "strict_bytes": 224,
+            "candidate_sha256": "36b7f689c990c01d927adf9370d6cc9a10b12ed2a53bb867dfd736ea9821af54",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.005976480000001061,
+              "wall_s": 0.005977372988127172
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.41215472000000375,
+              "wall_s": 0.4182410290231928
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.0025977800000021034,
+            "wall_s": 0.00260296551277861
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.40606211999999786,
+            "wall_s": 0.4064821034553461
+          },
+          "full_strict_check": {
+            "cpu_s": 0.005988760000001037,
+            "wall_s": 0.00598957302281633
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.414648660000001,
+            "wall_s": 0.415074641990941
+          },
+          "raw_query_neighbor_occurrences": 1032994,
+          "max_raw_neighbors_single_selected_face": 568
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.00286502000000155,
+            "wall_s": 0.002870546013582498
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.4030678599999966,
+            "wall_s": 0.40617306297644973
+          },
+          "full_strict_check": {
+            "cpu_s": 0.005963579999999524,
+            "wall_s": 0.005964492971543223
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.4118964599999977,
+            "wall_s": 0.41500810196157545
+          },
+          "raw_query_neighbor_occurrences": 167664,
+          "max_raw_neighbors_single_selected_face": 184
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "ME841",
+      "source": "Mobile",
+      "timed_order": "BAAB",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "4990e89dbe9414bb15d9a36324c97bc5f68f16f42b4d9b9c6afb1333e95f6c64",
+        "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exact_reference": {
+        "candidate_pairs": 5828,
+        "strict_pairs": 14,
+        "candidate_bytes": 93248,
+        "strict_bytes": 224,
+        "candidate_sha256": "4990e89dbe9414bb15d9a36324c97bc5f68f16f42b4d9b9c6afb1333e95f6c64",
+        "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+        "novel_count": 0,
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 0.4057342000000048,
+        "wall_s": 0.4059624020010233
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.002592120000002751,
+              "wall_s": 0.0025920859770849347
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.40736619999999846,
+              "wall_s": 0.4075837651034817
+            },
+            "raw_query_neighbor_occurrences": 1033162,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5828,
+            "strict_pairs": 14,
+            "candidate_bytes": 93248,
+            "strict_bytes": 224,
+            "candidate_sha256": "4990e89dbe9414bb15d9a36324c97bc5f68f16f42b4d9b9c6afb1333e95f6c64",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.006747080000003791,
+              "wall_s": 0.006757615017704666
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.416705400000005,
+              "wall_s": 0.4169334660982713
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0025252000000008934,
+              "wall_s": 0.002524766023270786
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.40620007999999785,
+              "wall_s": 0.40626908210106194
+            },
+            "raw_query_neighbor_occurrences": 1033162,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5828,
+            "strict_pairs": 14,
+            "candidate_bytes": 93248,
+            "strict_bytes": 224,
+            "candidate_sha256": "4990e89dbe9414bb15d9a36324c97bc5f68f16f42b4d9b9c6afb1333e95f6c64",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.006643199999999183,
+              "wall_s": 0.006644174922257662
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.41536847999999793,
+              "wall_s": 0.4154380230465904
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.0029034000000009996,
+              "wall_s": 0.002972405985929072
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4075155999999964,
+              "wall_s": 0.4075638859067112
+            },
+            "raw_query_neighbor_occurrences": 168248,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              468,
+              985,
+              1270,
+              721,
+              56
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493801957599,
+              10.607021813966666,
+              21.218120798090457,
+              42.450708787499764,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5828,
+            "strict_pairs": 14,
+            "candidate_bytes": 93248,
+            "strict_bytes": 224,
+            "candidate_sha256": "4990e89dbe9414bb15d9a36324c97bc5f68f16f42b4d9b9c6afb1333e95f6c64",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.006759000000002402,
+              "wall_s": 0.006774295005016029
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4171779999999998,
+              "wall_s": 0.4173105868976563
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0029015599999979713,
+              "wall_s": 0.0029124070424586535
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4071795599999959,
+              "wall_s": 0.4072777640540153
+            },
+            "raw_query_neighbor_occurrences": 168248,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              468,
+              985,
+              1270,
+              721,
+              56
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493801957599,
+              10.607021813966666,
+              21.218120798090457,
+              42.450708787499764,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5828,
+            "strict_pairs": 14,
+            "candidate_bytes": 93248,
+            "strict_bytes": 224,
+            "candidate_sha256": "4990e89dbe9414bb15d9a36324c97bc5f68f16f42b4d9b9c6afb1333e95f6c64",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.00669612000000086,
+              "wall_s": 0.0067166140070185065
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4167772399999947,
+              "wall_s": 0.41690678510349244
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.0025586600000018223,
+            "wall_s": 0.0025584260001778603
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.40678313999999816,
+            "wall_s": 0.4069264236022718
+          },
+          "full_strict_check": {
+            "cpu_s": 0.006695140000001487,
+            "wall_s": 0.006700894969981164
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.41603694000000147,
+            "wall_s": 0.41618574457243085
+          },
+          "raw_query_neighbor_occurrences": 1033162,
+          "max_raw_neighbors_single_selected_face": 568
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.0029024799999994855,
+            "wall_s": 0.0029424065141938627
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.40734757999999616,
+            "wall_s": 0.40742082498036325
+          },
+          "full_strict_check": {
+            "cpu_s": 0.006727560000001631,
+            "wall_s": 0.006745454506017268
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.4169776199999973,
+            "wall_s": 0.4171086860005744
+          },
+          "raw_query_neighbor_occurrences": 168248,
+          "max_raw_neighbors_single_selected_face": 184
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "MK943",
+      "source": "Mobile",
+      "timed_order": "ABBA",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "23f6622a2e57caa41012b736110d47e001980785c6b3b5e3a152d23671060638",
+        "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "exact_reference": {
+        "candidate_pairs": 5072,
+        "strict_pairs": 14,
+        "candidate_bytes": 81152,
+        "strict_bytes": 224,
+        "candidate_sha256": "23f6622a2e57caa41012b736110d47e001980785c6b3b5e3a152d23671060638",
+        "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+        "novel_count": 0,
+        "novel_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 0.40121899999999755,
+        "wall_s": 0.4012907510623336
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.00260687999999476,
+              "wall_s": 0.002606005989946425
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.3987076399999978,
+              "wall_s": 0.3987639059778303
+            },
+            "raw_query_neighbor_occurrences": 1012655,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5072,
+            "strict_pairs": 14,
+            "candidate_bytes": 81152,
+            "strict_bytes": 224,
+            "candidate_sha256": "23f6622a2e57caa41012b736110d47e001980785c6b3b5e3a152d23671060638",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.006047840000000804,
+              "wall_s": 0.006049052928574383
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4073623599999934,
+              "wall_s": 0.4074189648963511
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.002599639999999681,
+              "wall_s": 0.0025985660031437874
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4036186000000015,
+              "wall_s": 0.404018318047747
+            },
+            "raw_query_neighbor_occurrences": 1012655,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5072,
+            "strict_pairs": 14,
+            "candidate_bytes": 81152,
+            "strict_bytes": 224,
+            "candidate_sha256": "23f6622a2e57caa41012b736110d47e001980785c6b3b5e3a152d23671060638",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.005972440000000745,
+              "wall_s": 0.005974372965283692
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4121906800000019,
+              "wall_s": 0.4125912570161745
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.00283111999999619,
+              "wall_s": 0.002842647023499012
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4048879999999997,
+              "wall_s": 0.40511784004047513
+            },
+            "raw_query_neighbor_occurrences": 167343,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              468,
+              986,
+              1272,
+              718,
+              56
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493773669076,
+              10.607021813966666,
+              21.22628764048991,
+              42.222434877236985,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5072,
+            "strict_pairs": 14,
+            "candidate_bytes": 81152,
+            "strict_bytes": 224,
+            "candidate_sha256": "23f6622a2e57caa41012b736110d47e001980785c6b3b5e3a152d23671060638",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.005965680000002749,
+              "wall_s": 0.005966932978481054
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.41368479999999863,
+              "wall_s": 0.4139274200424552
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0027872400000035213,
+              "wall_s": 0.002787686069495976
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4048981600000019,
+              "wall_s": 0.40496291988529265
+            },
+            "raw_query_neighbor_occurrences": 167343,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              468,
+              986,
+              1272,
+              718,
+              56
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493773669076,
+              10.607021813966666,
+              21.22628764048991,
+              42.222434877236985,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5072,
+            "strict_pairs": 14,
+            "candidate_bytes": 81152,
+            "strict_bytes": 224,
+            "candidate_sha256": "23f6622a2e57caa41012b736110d47e001980785c6b3b5e3a152d23671060638",
+            "strict_sha256": "82761830ee23a647d3b734b6eb9104045fa7f48c182fd56c28b298d38680ebfb",
+            "full_strict_check": {
+              "cpu_s": 0.005916479999996227,
+              "wall_s": 0.005917293019592762
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.41360188000000164,
+              "wall_s": 0.4136678989743814
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 0,
+            "actual_novel_vs_own_rest_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.0026032599999972206,
+            "wall_s": 0.002602285996545106
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.40116311999999965,
+            "wall_s": 0.40139111201278865
+          },
+          "full_strict_check": {
+            "cpu_s": 0.006010140000000774,
+            "wall_s": 0.006011712946929038
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.40977651999999765,
+            "wall_s": 0.4100051109562628
+          },
+          "raw_query_neighbor_occurrences": 1012655,
+          "max_raw_neighbors_single_selected_face": 568
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.0028091799999998557,
+            "wall_s": 0.002815166546497494
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.4048930800000008,
+            "wall_s": 0.4050403799628839
+          },
+          "full_strict_check": {
+            "cpu_s": 0.005941079999999488,
+            "wall_s": 0.005942112999036908
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.41364334000000014,
+            "wall_s": 0.4137976595084183
+          },
+          "raw_query_neighbor_occurrences": 167343,
+          "max_raw_neighbors_single_selected_face": 184
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    },
+    {
+      "block": "MC913",
+      "source": "Mobile",
+      "timed_order": "BAAB",
+      "actual_known_source_reference_prequalification": {
+        "candidate_sha256": "e01d5976d588c15249583323002a4b87329156a0f27bc949d245a02e34fec9bc",
+        "strict_sha256": "25ec92f4f63e820b11728b25bf00b6359583cf5c043d694c1c8c2728e3edf833",
+        "novel_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+      },
+      "exact_reference": {
+        "candidate_pairs": 5781,
+        "strict_pairs": 31,
+        "candidate_bytes": 92496,
+        "strict_bytes": 496,
+        "candidate_sha256": "e01d5976d588c15249583323002a4b87329156a0f27bc949d245a02e34fec9bc",
+        "strict_sha256": "25ec92f4f63e820b11728b25bf00b6359583cf5c043d694c1c8c2728e3edf833",
+        "novel_count": 17,
+        "novel_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+      },
+      "untimed_postcanonical_broadphase_audit": {
+        "cpu_s": 0.4048238000000026,
+        "wall_s": 0.40509664092678577
+      },
+      "timed_repetitions": {
+        "A": [
+          {
+            "setup": {
+              "cpu_s": 0.002595200000001796,
+              "wall_s": 0.0025955659803003073
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4005407599999984,
+              "wall_s": 0.40067134995479137
+            },
+            "raw_query_neighbor_occurrences": 1016429,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5781,
+            "strict_pairs": 31,
+            "candidate_bytes": 92496,
+            "strict_bytes": 496,
+            "candidate_sha256": "e01d5976d588c15249583323002a4b87329156a0f27bc949d245a02e34fec9bc",
+            "strict_sha256": "25ec92f4f63e820b11728b25bf00b6359583cf5c043d694c1c8c2728e3edf833",
+            "full_strict_check": {
+              "cpu_s": 0.006637959999999055,
+              "wall_s": 0.006638695020228624
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.40977391999999924,
+              "wall_s": 0.4099056109553203
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 17,
+            "actual_novel_vs_own_rest_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0025602800000044112,
+              "wall_s": 0.002560165012255311
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.40016419999999897,
+              "wall_s": 0.4002428299281746
+            },
+            "raw_query_neighbor_occurrences": 1016429,
+            "max_raw_neighbors_single_selected_face": 568,
+            "tree_count": 1,
+            "bucket_sizes": [
+              3500
+            ],
+            "candidate_pairs": 5781,
+            "strict_pairs": 31,
+            "candidate_bytes": 92496,
+            "strict_bytes": 496,
+            "candidate_sha256": "e01d5976d588c15249583323002a4b87329156a0f27bc949d245a02e34fec9bc",
+            "strict_sha256": "25ec92f4f63e820b11728b25bf00b6359583cf5c043d694c1c8c2728e3edf833",
+            "full_strict_check": {
+              "cpu_s": 0.006684360000001277,
+              "wall_s": 0.006700454978272319
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.40940884000000466,
+              "wall_s": 0.40950344991870224
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 17,
+            "actual_novel_vs_own_rest_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+          }
+        ],
+        "B": [
+          {
+            "setup": {
+              "cpu_s": 0.002851679999999135,
+              "wall_s": 0.0028515270678326488
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.4056083599999951,
+              "wall_s": 0.4056870409986004
+            },
+            "raw_query_neighbor_occurrences": 166194,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              467,
+              988,
+              1264,
+              724,
+              57
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493773669076,
+              10.607021813966666,
+              21.226038397111967,
+              42.222429240130104,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5781,
+            "strict_pairs": 31,
+            "candidate_bytes": 92496,
+            "strict_bytes": 496,
+            "candidate_sha256": "e01d5976d588c15249583323002a4b87329156a0f27bc949d245a02e34fec9bc",
+            "strict_sha256": "25ec92f4f63e820b11728b25bf00b6359583cf5c043d694c1c8c2728e3edf833",
+            "full_strict_check": {
+              "cpu_s": 0.006714240000000871,
+              "wall_s": 0.00671473506372422
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4151742799999951,
+              "wall_s": 0.4152533031301573
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 17,
+            "actual_novel_vs_own_rest_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+          },
+          {
+            "setup": {
+              "cpu_s": 0.0028781999999978325,
+              "wall_s": 0.0028780059656128287
+            },
+            "query_filter_sort": {
+              "cpu_s": 0.40652743999999785,
+              "wall_s": 0.4066494039725512
+            },
+            "raw_query_neighbor_occurrences": 166194,
+            "max_raw_neighbors_single_selected_face": 184,
+            "tree_count": 5,
+            "bucket_sizes": [
+              467,
+              988,
+              1264,
+              724,
+              57
+            ],
+            "bucket_actual_rmax_mm": [
+              5.296493773669076,
+              10.607021813966666,
+              21.226038397111967,
+              42.222429240130104,
+              84.90938120990063
+            ],
+            "bucket_upper_edges_mm": [
+              5.306836325618789,
+              10.613672651237579,
+              21.227345302475157,
+              42.454690604950315,
+              84.90938120990063
+            ],
+            "candidate_pairs": 5781,
+            "strict_pairs": 31,
+            "candidate_bytes": 92496,
+            "strict_bytes": 496,
+            "candidate_sha256": "e01d5976d588c15249583323002a4b87329156a0f27bc949d245a02e34fec9bc",
+            "strict_sha256": "25ec92f4f63e820b11728b25bf00b6359583cf5c043d694c1c8c2728e3edf833",
+            "full_strict_check": {
+              "cpu_s": 0.006630440000002125,
+              "wall_s": 0.006631773896515369
+            },
+            "total_from_three_stages": {
+              "cpu_s": 0.4160360799999978,
+              "wall_s": 0.4161591838346794
+            },
+            "process_threads_before_after": [
+              1,
+              1
+            ],
+            "actual_novel_vs_own_rest_count": 17,
+            "actual_novel_vs_own_rest_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+          }
+        ]
+      },
+      "per_method_medians": {
+        "A": {
+          "setup": {
+            "cpu_s": 0.0025777400000031037,
+            "wall_s": 0.002577865496277809
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.4003524799999987,
+            "wall_s": 0.400457089941483
+          },
+          "full_strict_check": {
+            "cpu_s": 0.006661160000000166,
+            "wall_s": 0.006669574999250472
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.40959138000000195,
+            "wall_s": 0.40970453043701127
+          },
+          "raw_query_neighbor_occurrences": 1016429,
+          "max_raw_neighbors_single_selected_face": 568
+        },
+        "B": {
+          "setup": {
+            "cpu_s": 0.0028649399999984837,
+            "wall_s": 0.0028647665167227387
+          },
+          "query_filter_sort": {
+            "cpu_s": 0.4060678999999965,
+            "wall_s": 0.4061682224855758
+          },
+          "full_strict_check": {
+            "cpu_s": 0.006672340000001498,
+            "wall_s": 0.006673254480119795
+          },
+          "total_from_three_stages": {
+            "cpu_s": 0.41560517999999647,
+            "wall_s": 0.41570624348241836
+          },
+          "raw_query_neighbor_occurrences": 166194,
+          "max_raw_neighbors_single_selected_face": 184
+        }
+      },
+      "exact_all_A_B_repeats_and_both_canonical_references_parity": true
+    }
+  ],
+  "actual_source_specific_novel_raw_original_IDs": {
+    "PC": {
+      "source_specific_unique_novel_raw_original_pair_ID_count": 20,
+      "source_specific_novel_original_occurrences": 20,
+      "unique_novel_original_ID_sha256": "a7d6668b12650d6d9faba6b120af8d2968dacc94a396bcf895768cb2308f8f7a"
+    },
+    "Mobile": {
+      "source_specific_unique_novel_raw_original_pair_ID_count": 17,
+      "source_specific_novel_original_occurrences": 17,
+      "unique_novel_original_ID_sha256": "a86e0c1a1c6e4284d3f8060a243d5781116a4f4f25e6e499a206d96550eacc30"
+    }
+  },
+  "totals_by_stage": {
+    "cpu_s": {
+      "A": {
+        "setup": 0.06142000000000403,
+        "query_filter_sort": 11.771181819999997,
+        "full_strict_check": 0.10438548000000347,
+        "total_from_three_stages": 11.936987300000006
+      },
+      "B": {
+        "setup": 0.06402890000000117,
+        "query_filter_sort": 9.36266079999999,
+        "full_strict_check": 0.09695578000000094,
+        "total_from_three_stages": 9.523645479999992
+      }
+    },
+    "wall_s": {
+      "A": {
+        "setup": 0.06189743569120765,
+        "query_filter_sort": 11.926096491457429,
+        "full_strict_check": 0.10498102998826653,
+        "total_from_three_stages": 12.092974957136903
+      },
+      "B": {
+        "setup": 0.06410943961236626,
+        "query_filter_sort": 9.384012789989356,
+        "full_strict_check": 0.09703653148608282,
+        "total_from_three_stages": 9.545158761087805
+      }
+    }
+  },
+  "per_source_total": {
+    "cpu_s": {
+      "PC": {
+        "A": 10.286933800000003,
+        "B": 7.86552288
+      },
+      "Mobile": {
+        "A": 1.650053500000002,
+        "B": 1.6581225999999916
+      }
+    },
+    "wall_s": {
+      "PC": {
+        "A": 10.442004929180257,
+        "B": 7.8835380701348186
+      },
+      "Mobile": {
+        "A": 1.650970027956646,
+        "B": 1.6616206909529865
+      }
+    }
+  },
+  "total_CPU_B_over_A": 0.7978265571246764,
+  "per_block_CPU_B_over_A": {
+    "P0": 0.7733040350668496,
+    "PE841": 0.7549392520206679,
+    "PK943": 0.754899956332024,
+    "PC913": 0.7757251489687949,
+    "M0": 0.9933625735098159,
+    "ME841": 1.0022610492231672,
+    "MK943": 1.0094364118276042,
+    "MC913": 1.014682437896995
+  },
+  "raw_query_occurrences": {
+    "A": 34850661,
+    "B": 3492651
+  },
+  "raw_B_over_A": 0.10021764006140371,
+  "all_blocks_exact_candidate_occurrences": 83384,
+  "all_blocks_exact_strict_occurrences": 245,
+  "gates": {
+    "G1_exact_source_full_raw_domains_and_timed_order": true,
+    "G2_all_candidate_IDs_exact_A_B_and_both_canonical_references": true,
+    "G3_all_strict_and_novel_IDs_exact_actual_novel_each_source": true,
+    "G4_total_CPU_B_20pct_lower": true,
+    "G5_each_source_and_block_CPU_noninferior10pct": true,
+    "G6_total_raw_neighbor_occurrence_reduction50pct": true
+  },
+  "passed": true,
+  "private_exact_postcanonical_reference_sha256": "9cea2f050bee5fb6888f9a01195fee965de90c03f071e5e2d434591d16aa4c98",
+  "actual_suite_wall_s": 56.17280053696595
+}

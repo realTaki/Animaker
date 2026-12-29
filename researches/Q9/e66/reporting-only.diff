@@ -1,0 +1,9 @@
+--- evaluate.py	2026-12-29 08:43:48.350028033 +0000
++++ evaluate-reporting.py	2026-12-29 08:45:33.436517152 +0000
+@@ -61,5 +61,5 @@
+  'G6_native_half_twist_interpolation':all(r['source_swing_twist_condition']>.2 and r['B']['B_exact_half_twist_native_interpolation_error_deg']<=.25 for r in rows),
+  }
+  out={'scope':'actual source-relative native motion diagnostic, no ideal skin truth or captured/author Siroino motion; high-twist held phases may repeat existing pose values','actual_custody':cust,'A_B_common_tracks_and_prefix_exact':shared_exact,'strong_twist_held_count':len(strong),'strong_actual_mean_max_roll_gradient_deg_per_forearm':{'A':None if ga is None else float(ga),'B':None if gb is None else float(gb)},'gates_pre_live':gates,'rows':rows,'elapsed_s':time.monotonic()-start}
+- (D/'evaluation.json').write_text(json.dumps(out,indent=2)+'\n');(D/'private-held-pair-ids.json').write_text(json.dumps(pairs_private,separators=(',',':'))+'\n');(D/'stock-roster.json').write_text(json.dumps(roster,indent=2)+'\n');np.savez_compressed(D/'private-stock-expected.npz',**{a:np.asarray(x)for a,x in stock.items()});print(gates,flush=True)
++ (D/'evaluation.json').write_text(json.dumps(out,indent=2)+'\n');(D/'private-held-pair-ids.json').write_text(json.dumps(pairs_private,separators=(',',':'),default=lambda v:int(v))+'\n');(D/'stock-roster.json').write_text(json.dumps(roster,indent=2)+'\n');np.savez_compressed(D/'private-stock-expected.npz',**{a:np.asarray(x)for a,x in stock.items()});print(gates,flush=True)
+ if __name__=='__main__':main()

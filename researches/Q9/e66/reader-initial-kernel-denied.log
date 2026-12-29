@@ -1,0 +1,45 @@
+${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/localinterfaces.py:58: UserWarning: Unexpected error discovering local network interfaces: [Errno 1] Operation not permitted
+  ret = f(**kwargs)
+Traceback (most recent call last):
+  File "${ANIMAKE_Q9_E66_ORIGINAL_STUDY}/reader_make.py", line 15, in <module>
+    NotebookClient(nb,timeout=60,kernel_name='python3',resources={'metadata':{'path':str(D)}}).execute();n.write(nb,D/'experiment.ipynb')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/usr/lib/python3.14/asyncio/base_events.py", line 719, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/nbclient/client.py", line 693, in async_execute
+    async with self.async_setup_kernel(**kwargs):
+               ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/usr/lib/python3.14/contextlib.py", line 214, in __aenter__
+    return await anext(self.gen)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/nbclient/client.py", line 648, in async_setup_kernel
+    await self.async_start_new_kernel(**kwargs)
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/manager.py", line 116, in wrapper
+    raise e
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/manager.py", line 107, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/manager.py", line 528, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/manager.py", line 493, in _async_pre_start_kernel
+    kw = await self.provisioner.pre_launch(**kw)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/provisioning/local_provisioner.py", line 216, in pre_launch
+    km.shell_port = lpc.find_available_port(km.ip)
+                    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "${ANIMAKE_HISTORICAL_FIELD_NOTES_ENV}/lib/python3.14/site-packages/jupyter_client/connect.py", line 753, in find_available_port
+    tmp_sock = socket.socket()
+  File "/usr/lib/python3.14/socket.py", line 236, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted

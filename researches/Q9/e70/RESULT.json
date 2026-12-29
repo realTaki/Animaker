@@ -1,0 +1,38 @@
+{
+  "status": "strict reject",
+  "strict_gate_count": 5,
+  "strict_gate_total": 6,
+  "gates": {
+    "G1_exact_original_native_custody_and_wrist_nonarm": true,
+    "G2_qualified_one_visible_observation_and_projection": true,
+    "G3_B_actual_elbow_error_mean_gain": true,
+    "G4_B_actual_affected_source_native_shape": true,
+    "G5_B_zero_novel_source_relative_proper_all_context": false,
+    "G6_actual_stock_native_world_all_rows": true
+  },
+  "actual_source_scope": "true original Pilot authored Idle_Glove six measured partial pose states; oracle wrist/shoulder/clavicle and two scalar source segment rolls; one visible source material point B; not automatic detection, not continuous animation",
+  "actual_qualified_B_states": 6,
+  "actual_marker_residual_max_px": 0.6344990217538825,
+  "actual_held_aggregate": {
+    "A": {
+      "elbow_RMS_mm": 17.13337988526867,
+      "affected_RMS_mm": 11.880893395949768,
+      "max_affected_mm": 42.07680803448269,
+      "novel_pair_occurrences": 4324,
+      "lost_pair_occurrences": 4001
+    },
+    "B": {
+      "elbow_RMS_mm": 0.1829235385502695,
+      "affected_RMS_mm": 0.14748914616639802,
+      "max_affected_mm": 0.485328725199005,
+      "novel_pair_occurrences": 73,
+      "lost_pair_occurrences": 77
+    }
+  },
+  "actual_elbow_RMS_reduction_pct": 98.93235578866988,
+  "actual_affected_RMS_reduction_pct": 98.75860222585048,
+  "actual_stock_independent_world_max_mm": 0.00013574202948195957,
+  "source_dev_visibility_elapsed_s": 56.288294428028166,
+  "actual_held_acquisition_elapsed_s": 10.516533126938157,
+  "actual_held_scoring_elapsed_s": 70.78952398803085
+}
