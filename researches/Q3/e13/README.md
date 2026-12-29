@@ -1,0 +1,5 @@
+# Q3/e13 — Native source strip identity
+
+Open [experiment.ipynb](experiment.ipynb) for the executed actual source geometry audit. Original source files are not distributed. Actual original CC0 GirlA VRM and Akane 1.1 patch can be acquired separately from the linked creator catalogs in `source-lineage.json` and verified by SHA-256. Run `python replay.py --girl-vrm /path/to/GirlA_kemomimi.vrm --akane-patch /path/to/Akane_1.1_patch.zip --repo /your/animake --out /tmp/new-audit`, with pinned requirements and Liberation Sans installed. The original native geometry only is inspected, no shaders or SDK code executed.
+
+GirlA: 30 raw islands / 9 continuous UV charts / 7 physically welded components, broad mass count not individual art lock count. Akane: 26 edge islands / 20 physical masses, seven edge-distinct front islands touching at one crown vertex; exact independent lower locks and crown suitable for targeted source-grounded color study. Both actual source-only figures and detailed numeric results are here; no raw mesh or original textures distributed.

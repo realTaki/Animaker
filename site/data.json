@@ -2930,6 +2930,102 @@
             },
             "evidence": "researches/Q3/e10/experiment.ipynb"
           }
+        },
+        {
+          "id": "e11",
+          "title": {
+            "en": "Visible hair component supervision",
+            "zh": "可见发型组件监督"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Native visible IDs improve held component IoU .1310→.4842, but 741 strict crossings and poor locks reject production.",
+            "zh": "真实可见ID使留出组件IoU .1310→.4842，但741对严格穿插，发束形状仍不通过。"
+          },
+          "link": "researches/Q3/e11/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can across-view visible component IDs guide grouping beyond XYZ clustering on the same silhouette-derived support?",
+              "zh": "同一轮廓推得的空间支持点，真实跨视图可见组件ID是否比三维坐标聚类更有用？"
+            },
+            "comparison": {
+              "en": "Actual CC0 GirlA, six training views, identical 21,695 proxy points, seven groups, ≤1,652T convex hull cap. A spatial grouping (792T), B known native visible IDs (706T); 11+8 held views.",
+              "zh": "真实CC0 GirlA，六训练视角、同21,695代理点、7组和≤1,652面凸包上限。A坐标聚类792面，B原生可见ID 706面；11+8留出视角。"
+            },
+            "criteria": {
+              "en": "Predeclared held11 macro visible-component IoU gain ≥.10 and true sampled RMS/H increase ≤.005. Independently inspect layering, tips, strict contacts; counts/compute not exactly equal.",
+              "zh": "预注册留出11视角宏平均组件IoU提升≥.10，真实采样RMS/H增加≤.005；另查发层、发梢与严格穿插。实际面数与算量并非完全相等。"
+            },
+            "conclusion": {
+              "en": "Primary 2/2 pass: IoU .1310→.4842, RMS/H .0500→.0449, but strict crossings A0/B741 (source148). Native oracle labels help grouping, not concave lock geometry, automatic segmentation or accepted art.",
+              "zh": "主判据2/2：组件IoU .1310→.4842、RMS/H .0500→.0449；但严格穿插A0/B741（原模148）。真实可见标签有助分组，不能说明凹形发束、自动分割或美术通过。"
+            },
+            "evidence": "researches/Q3/e11/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e12",
+          "title": {
+            "en": "AI color-ID admission",
+            "zh": "AI颜色身份准入"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "One actual color sheet: silhouette .97568, but 44T accent recall .0526 < .10. No geometry fit.",
+            "zh": "一次实际色标生成：轮廓.97568，但44面细发束召回.0526 < .10；未进行几何拟合。"
+          },
+          "link": "researches/Q3/e12/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can one generated flat-color guide preserve the same native visible component identity across views?",
+              "zh": "一次AI色标参考图能否跨视角保持同一真实可见组件身份？"
+            },
+            "comparison": {
+              "en": "One actual ImageGen edit of GirlA’s same six hair-only views with seven prescribed colors. No true label raster, hidden geometry or held views supplied; audit with one global train-only mapping.",
+              "zh": "GirlA同六张仅头发视图，一次实际ImageGen编辑指定七色；未提供真实标签图、隐藏几何或留出视角；仅做全局训练视角映射审计。"
+            },
+            "criteria": {
+              "en": "Each view: palette/foreground coverage ≥.90, silhouette IoU ≥.85 (mean ≥.90); all seven colors in ≥2 views; macro source-ID IoU ≥.35 and every source recall ≥.10. Proceed to proxy checks only if admitted.",
+              "zh": "每视角颜色及前景覆盖≥.90、轮廓IoU≥.85（均值≥.90）；七色各在≥2视角有支持；源ID宏平均IoU≥.35、每组件召回≥.10。通过后才检查三维代理。"
+            },
+            "conclusion": {
+              "en": "All six view and seven color supply checks pass, mean silhouette .97568, macro source-ID IoU .3989. Actual 44T accent recall .0526 fails; reject before proxy/fit, no reroll or claim about reconstruction accuracy.",
+              "zh": "六视角、七色供给均通过，均值轮廓.97568、源ID宏平均IoU .3989；实际44面细发束召回.0526失败。代理及拟合前停止，未重抽，无法评价几何复建准确性。"
+            },
+            "evidence": "researches/Q3/e12/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e13",
+          "title": {
+            "en": "Native hair strip identity audit",
+            "zh": "原生发片身份审计"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "GirlA 30 raw islands / 9 UV charts / 7 welded masses; Akane 26 edge islands / 20 masses, 12 exact selected locks. Observational.",
+            "zh": "GirlA 30原始孤岛/9UV岛/7焊接连通块；Akane 26边岛/20连通块，12个实际独立目标。观察研究。"
+          },
+          "link": "researches/Q3/e13/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Which original native components genuinely separate, and which apparent strips only reflect UV/index seams or shared roots?",
+              "zh": "原生组件中哪些真实独立？哪些表面发片只是UV/索引切分或共用发根？"
+            },
+            "comparison": {
+              "en": "Actual CC0 GirlA VRM 2,345T and Akane 1.1 PC FBX 9,647T; compare raw index, UV-continuous and 10⁻⁷ m position-welded vertex/edge connectivity, shared crown, actual six-view visibility.",
+              "zh": "真实CC0 GirlA VRM 2,345面与Akane 1.1 PC FBX 9,647面；比较原始索引、UV连续岛、10⁻⁷米焊接顶点/边连通、共用发根及实际六视角可见性。"
+            },
+            "criteria": {
+              "en": "Descriptive native audit, no quality pass threshold. For a clearer source target, select disconnected crown plus side/rear masses ≥200T and ≥200 visible pixels in ≥2 fixed training views; keep ambiguous regions neutral.",
+              "zh": "描述性原生拓扑审计，无美术评分阈值。更清晰的目标选独立呆毛及≥200面侧/后发块，且固定训练视图至少2张各≥200可见像素；歧义区域保留中性。"
+            },
+            "conclusion": {
+              "en": "GirlA 30 raw edge islands, 9 UV charts, 7 physical masses. Akane 26 edge islands, 20 masses; seven frontal edge islands touch at one crown vertex (21 pairs). Twelve exact disconnected visible targets; not authored stroke counts or quality.",
+              "zh": "GirlA 30原始边岛、9UV岛、7物理连通块。Akane 26边岛、20连通块；七前发边岛共用一个冠顶顶点（21对关系）。12个实际独立可见目标，不是作画笔触数或美术评级。"
+            },
+            "evidence": "researches/Q3/e13/experiment.ipynb"
+          }
         }
       ]
     },
@@ -5125,6 +5221,42 @@
       "caption": {
         "en": "Actual native source, blanket-locked A vs same-budget selectively protected C, and separately authored Mobile. C reallocates736 triangles from hands/feet to forming body regions; 74.4% lower sampled RMS.",
         "zh": "实际原模、整段锁定A、等面数选择性保护C，及独立原生Mobile。C从手脚重配736面至身体曲面，采样RMS下降74.4%。"
+      }
+    },
+    {
+      "id": "q3-visible-component-supervision",
+      "qid": "Q3/e11",
+      "title": {
+        "en": "Grouping helps; overlapping convex hulls reject",
+        "zh": "分组改善，但凸包重叠未通过"
+      },
+      "caption": {
+        "en": "Actual native visible IDs, e10 silhouette-only context, matched spatial A and visible B, same cameras. Source fine locks and openings are still absent in both coarse fits.",
+        "zh": "原生可见组件、e10轮廓背景、同相机A坐标分组与B可见ID分组。两组粗拟合仍缺失原模细发束和开口。"
+      }
+    },
+    {
+      "id": "q3-ai-color-admission",
+      "qid": "Q3/e12",
+      "title": {
+        "en": "Actual AI color-ID disagreement",
+        "zh": "实际AI色标与原模身份偏差"
+      },
+      "caption": {
+        "en": "Top actual visible source colors; middle single generated guide; bottom actual disagreement on true silhouette (green correct, red wrong/missing). A thin accent fails admission.",
+        "zh": "上为原生实际可见颜色；中为单次真实生成；下为实际轮廓内身份差异（绿正确、红错误/缺失）。细发束准入失败。"
+      }
+    },
+    {
+      "id": "q3-native-hair-identity",
+      "qid": "Q3/e13",
+      "title": {
+        "en": "Native index charts are not individual hair locks",
+        "zh": "原生索引岛不等于独立发束"
+      },
+      "caption": {
+        "en": "Actual GirlA original wire, raw index islands and welded masses, plus Akane native component wire. Verify native connectivity and visible shape before selecting exact source targets.",
+        "zh": "实际GirlA原模线框、原始索引岛、焊接连通块及Akane原生组件线框。选择明确源目标前，先查真实连通与可见形状。"
       }
     }
   ],
