@@ -3102,6 +3102,38 @@
             },
             "evidence": "researches/Q2/e28/experiment.ipynb"
           }
+        },
+        {
+          "id": "e29",
+          "title": {
+            "en": "Measured Face Lab parameter refinement",
+            "zh": "实测参数驱动Face Lab局部修正"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "New held jaw/chin RMS8.011→2.860px; 5/6, absolute depth still rejects. Original e27 unchanged.",
+            "zh": "新留出下颌/下巴RMS8.011→2.860px；5/6，绝对深度仍拒绝；原e27不变。"
+          },
+          "link": "researches/Q2/e29/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can a measured control response refine an actual existing candidate while preserving source-supported feature proportions?",
+              "zh": "能否用实测参数响应修正真实既有候选，同时保持源支持的特征比例？"
+            },
+            "comparison": {
+              "en": "Same actual CC0 Sick source/e27 fit,12 semantic measurements and29 local observations,5 bounded response probes,1 frozen solve,9 total builds,6 new held ±15/45/75 views.",
+              "zh": "同实际CC0 Sick源及e27拟合，12项语义测量/29局部观测，5有界响应探针、1冻结求解、共9构建、6新留出±15/45/75视角。"
+            },
+            "criteria": {
+              "en": "Frozen train and held outline gain, protected frontal width/aperture, independent held depth gain and absolute P95≤4mm/coverage≥90%; actual 3 static endpoint strict physical checks separate.",
+              "zh": "冻结训练/留出轮廓收益、保护正面宽度/眼孔、独立留出深度改进及绝对P95≤4mm/覆盖≥90%；实际3静态端点严格物理另检。"
+            },
+            "conclusion": {
+              "en": "Train4.728→1.732px, held jaw/chin8.011→2.860px, depth9.010→7.976mm still fails absolute:5/6. Open-mask cutoff/rear residual persist, not full skull. Same17 parts/42,114T indices, 3 static endpoint strict crossing counts0. Local technique improvement, no role/rig acceptance.",
+              "zh": "训练4.728→1.732px、留出下颌/下巴8.011→2.860px，深度9.010→7.976mm仍未过绝对门槛：5/6。开放面罩上边/后缘残差仍在，非整颅。相同17部件/42,114T索引，3静态端点严格相交0。局部方法改进，非角色/绑定验收。"
+            },
+            "evidence": "researches/Q2/e29/experiment.ipynb"
+          }
         }
       ]
     },
@@ -14661,6 +14693,18 @@
       "caption": {
         "en": "Known native source, oracle XY; A already near-exact, B noninferior within locked bounds.",
         "zh": "已知原生源、oracle XY；A已近乎精确，B在冻结边界内不劣。"
+      }
+    },
+    {
+      "id": "q2-e29-face-lab-measured-refinement",
+      "qid": "Q2/e29",
+      "title": {
+        "en": "Actual measured parameter before/after",
+        "zh": "实测参数修正前后真实对比"
+      },
+      "caption": {
+        "en": "Fixed source and six new held angles; clear lower-profile improvement, persistent open-mask and absolute depth error.",
+        "zh": "固定源及六个新留出角；下脸侧面明显改善，开放面罩及绝对深度误差仍在。"
       }
     }
   ],

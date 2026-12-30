@@ -1,0 +1,780 @@
+{
+  "originalFitSHA": "4685695edc7612cf818dbf4b37c6d3f07d40d738d41d62021c43ffb74c284c7a",
+  "originalGLBSHA": "83731cc24b6f31371b1eb037c33cca110f08dfdb3b581508cd9993a687f84f13",
+  "actualTrainViewSHAs": {
+    "0": {
+      "owner": "62499e31fb2ce6612cefadcdbdad000752eacd60bc199b150b0ffd9a8363c285",
+      "rgb": "da0a64fc0fda5522e2c31de05477c53027e033ec13965e1d104ea939ea470bb4",
+      "outer": "6f603152331dcf5f2d1dd3267980fcb2bfd31fee6e75adf4163e8e3e6e102a9f"
+    },
+    "90": {
+      "owner": "b8c5f1c2f01556db544a797d829f03a1f9bf224ca784e9f6bd7bb70858f22b89",
+      "rgb": "19821844f59da35a679faceb8a20e6018bdac8e861104f6f1ddb68b15cb8c80f",
+      "outer": "c4d93cae727507055defa14c5efe037cc275b023573574789c1c858863414aad"
+    }
+  },
+  "sourceScope": "observed source owner pixels only, explicit native partial visible surface; no complete posterior truth. RearCut target observed open-cut interface, not anatomy. Integrated candidate ear domain excluded from sampled rows by roster. Source source native P/F not read.",
+  "gauge": {
+    "target_m": [
+      0.0,
+      1.1868189573287964,
+      0.02007904276251793
+    ],
+    "pixelsPerM": 1806.5743405676674,
+    "span": 0.26569623470306397,
+    "Wpx": 121.5,
+    "Hpx": 131.0,
+    "ox": 240.0,
+    "oy": 298.5,
+    "factor": 0.8967247921228411,
+    "offset_m": [
+      0.0,
+      1.1544372287243605,
+      0.08455860789088687
+    ]
+  },
+  "semanticMeasurements": [
+    {
+      "feature": "Eye-level half-width W",
+      "observedPx": 121.5,
+      "observedMM": 67.25435940921307,
+      "normalizedW": 1,
+      "provenance": "front actual skin owner row at eye level; gauge, not adjustable"
+    },
+    {
+      "feature": "Eye-to-chin H",
+      "observedPx": 131.0,
+      "observedMM": 72.51293072104454,
+      "normalizedW": 1.0781893004115226,
+      "control": "height",
+      "applied": 1.0781893004115226,
+      "provenance": "front actual chin"
+    },
+    {
+      "feature": "Apparent full anterior vertical extent",
+      "observedPx": 379.0,
+      "normalizedW": 3.119341563786008,
+      "provenance": "actual partial native source, not complete hidden skull; maskTop is cutoff"
+    },
+    {
+      "feature": "Paired eye aperture center distance, inferred common corners",
+      "observedPx": 145.0,
+      "normalizedW": 1.1934156378600822,
+      "control": "eyeX*2",
+      "applied": 1.1934156378600824,
+      "provenance": "front actual visible aperture with inferred canthi from e27"
+    },
+    {
+      "feature": "Iris owner pixel-center separation",
+      "observedPx": 132.8782894736842,
+      "normalizedW": 1.0936484730344378,
+      "control": "2*(eyeX+irisDX) proxy",
+      "applied": 1.0864197530864197,
+      "provenance": "front actual visible iris/glint, not hidden full ellipse centroid"
+    },
+    {
+      "feature": "Aperture width between shared inferred canthi",
+      "observedPx": 68.0,
+      "normalizedW": 0.5596707818930041,
+      "control": "eyeW",
+      "applied": 0.5596707818930041,
+      "provenance": "front source-visible owner/pigment mask with 1px inferred end extensions"
+    },
+    {
+      "feature": "Aperture vertical height at middle column",
+      "observedPx": 35.0,
+      "normalizedW": 0.2880658436213992,
+      "control": "eyeH",
+      "applied": 0.28506104526210485,
+      "provenance": "actual observed optical edge, not eyelash tips"
+    },
+    {
+      "feature": "Iris visible width proxy",
+      "observedPx": 20.5,
+      "normalizedW": 0.3374485596707819,
+      "control": "irisW",
+      "applied": 0.3374485596707819,
+      "provenance": "half width from source visible bbox; full iris depth/hidden contour unknown"
+    },
+    {
+      "feature": "Nose height",
+      "observedPx": 41.5,
+      "normalizedH": 0.31679389312977096,
+      "control": "noseAt",
+      "applied": 0.316793893129771,
+      "provenance": "actual native source nose pixel"
+    },
+    {
+      "feature": "Mouth height",
+      "observedPx": 88.0,
+      "normalizedH": 0.6717557251908397,
+      "control": "mouthAt",
+      "applied": 0.6717557251908397,
+      "provenance": "actual closed source mouth pigment; nonobservable lip topology"
+    },
+    {
+      "feature": "Mouth width proxy",
+      "observedPx": 31.0,
+      "normalizedW": 0.2551440329218107,
+      "control": "mouth",
+      "applied": 0.2551440329218107,
+      "provenance": "actual pigment extent, not lip surface"
+    },
+    {
+      "feature": "Visible profile bridge to iris gap",
+      "observedPx": 30.77777777777777,
+      "normalizedW": 0.2533150434385002,
+      "control": "orbitZ/socketSet/irisInset jointly, not directly invertible",
+      "provenance": "actual visible profile near iris owner, not true hidden globe center"
+    }
+  ],
+  "controlMap": {
+    "height": {
+      "applied": 1.0781893004115226,
+      "documented": {
+        "parameter": "height",
+        "label_en": "Eye to chin",
+        "unit": "W",
+        "min": "0.71",
+        "default": "1.05",
+        "max": "1.4"
+      }
+    },
+    "eyeX": {
+      "applied": 0.5967078189300412,
+      "documented": {
+        "parameter": "eyeX",
+        "label_en": "Eye center",
+        "unit": "W",
+        "min": "0.397",
+        "default": "0.545",
+        "max": "0.655"
+      }
+    },
+    "eyeW": {
+      "applied": 0.5596707818930041,
+      "documented": {
+        "parameter": "eyeW",
+        "label_en": "Eye width",
+        "unit": "W",
+        "min": "0.23",
+        "default": "0.507",
+        "max": "0.752"
+      }
+    },
+    "eyeH": {
+      "applied": 0.28506104526210485,
+      "documented": {
+        "parameter": "eyeH",
+        "label_en": "Eye height",
+        "unit": "W",
+        "min": "0.074",
+        "default": "0.33",
+        "max": "0.548"
+      }
+    },
+    "irisW": {
+      "applied": 0.3374485596707819,
+      "documented": {
+        "parameter": "irisW",
+        "label_en": "Iris width",
+        "unit": "W",
+        "min": "0.135",
+        "default": "0.374",
+        "max": "0.523"
+      }
+    },
+    "irisDX": {
+      "applied": -0.053497942386831365,
+      "documented": {
+        "parameter": "irisDX",
+        "label_en": "X offset",
+        "unit": "W",
+        "min": "-0.115",
+        "default": "-0.028",
+        "max": "0.073"
+      }
+    },
+    "irisDY": {
+      "applied": 0,
+      "documented": {
+        "parameter": "irisDY",
+        "label_en": "Y offset",
+        "unit": "W",
+        "min": "-0.066",
+        "default": "0.033",
+        "max": "0.111"
+      }
+    },
+    "slant": {
+      "applied": 0.043573737252879045,
+      "documented": {
+        "parameter": "slant",
+        "label_en": "Eye tilt",
+        "unit": "W",
+        "min": "-0.275",
+        "default": "0.045",
+        "max": "0.275"
+      }
+    },
+    "corner": {
+      "applied": 0.05741366746482834,
+      "documented": {
+        "parameter": "corner",
+        "label_en": "End height",
+        "unit": "W",
+        "min": "-0.12",
+        "default": "0.041",
+        "max": "0.128"
+      }
+    },
+    "noseAt": {
+      "applied": 0.316793893129771,
+      "documented": {
+        "parameter": "noseAt",
+        "label_en": "Tip position",
+        "unit": "H",
+        "min": "0.16",
+        "default": "0.28",
+        "max": "0.405"
+      }
+    },
+    "nose": {
+      "applied": 0.2323103400759697,
+      "documented": {
+        "parameter": "nose",
+        "label_en": "Nose projection",
+        "unit": "W",
+        "min": "0.115",
+        "default": "0.231",
+        "max": "0.3"
+      }
+    },
+    "mouthAt": {
+      "applied": 0.6717557251908397,
+      "documented": {
+        "parameter": "mouthAt",
+        "label_en": "Lip position",
+        "unit": "H",
+        "min": "0.5",
+        "default": "0.635",
+        "max": "0.76"
+      }
+    },
+    "mouth": {
+      "applied": 0.2551440329218107,
+      "documented": {
+        "parameter": "mouth",
+        "label_en": "Mouth width",
+        "unit": "W",
+        "min": "0.125",
+        "default": "0.252",
+        "max": "0.54"
+      }
+    },
+    "jaw": {
+      "applied": 5.034724284273963,
+      "documented": {
+        "parameter": "jaw",
+        "label_en": "Jaw roundness",
+        "unit": "index",
+        "min": "2.85",
+        "default": "5",
+        "max": "7.5"
+      }
+    },
+    "taper": {
+      "applied": 0.3230355560290922,
+      "documented": {
+        "parameter": "taper",
+        "label_en": "Cheek slope",
+        "unit": "index",
+        "min": "0.084",
+        "default": "0.319",
+        "max": "0.48"
+      }
+    },
+    "chinEase": {
+      "applied": -0.035,
+      "documented": {
+        "parameter": "chinEase",
+        "label_en": "Chin width",
+        "unit": "W",
+        "min": "-0.035",
+        "default": "0",
+        "max": "0.046"
+      }
+    },
+    "jawArc": {
+      "applied": -0.022,
+      "documented": {
+        "parameter": "jawArc",
+        "label_en": "Jaw curve",
+        "unit": "W",
+        "min": "-0.022",
+        "default": "0",
+        "max": "0.022"
+      }
+    },
+    "faceArc": {
+      "applied": -0.029,
+      "documented": {
+        "parameter": "faceArc",
+        "label_en": "Lower cheek width",
+        "unit": "W",
+        "min": "-0.029",
+        "default": "0",
+        "max": "0.029"
+      }
+    },
+    "temple": {
+      "applied": 1,
+      "documented": {
+        "parameter": "temple",
+        "label_en": "Upper forehead width",
+        "unit": "\u00d7",
+        "min": "0.87",
+        "default": "1",
+        "max": "1.13"
+      }
+    },
+    "foreSet": {
+      "applied": 0.013947015166800997,
+      "documented": {
+        "parameter": "foreSet",
+        "label_en": "Forehead slope",
+        "unit": "W",
+        "min": "-0.1",
+        "default": "0",
+        "max": "0.1"
+      }
+    },
+    "chinSet": {
+      "applied": 0.0032026257691019555,
+      "documented": {
+        "parameter": "chinSet",
+        "label_en": "Chin projection",
+        "unit": "W",
+        "min": "-0.125",
+        "default": "0",
+        "max": "0.125"
+      }
+    },
+    "maskTop": {
+      "applied": 1.44,
+      "documented": {
+        "parameter": "maskTop",
+        "label_en": "Top height",
+        "unit": "W",
+        "min": "1.30",
+        "default": "1.44",
+        "max": "1.58"
+      }
+    },
+    "maskBack": {
+      "applied": 1.216,
+      "documented": {
+        "parameter": "maskBack",
+        "label_en": "Rear edge depth",
+        "unit": "W",
+        "min": "1.14",
+        "default": "1.216",
+        "max": "1.31"
+      }
+    },
+    "earBase": {
+      "applied": 1.025235,
+      "documented": {
+        "parameter": "earBase",
+        "label_en": "Ear root depth",
+        "unit": "W",
+        "min": "0.85",
+        "default": "1.14",
+        "max": "1.55"
+      }
+    },
+    "earReach": {
+      "applied": 0.657754,
+      "documented": {
+        "parameter": "earReach",
+        "label_en": "Rear extension",
+        "unit": "W",
+        "min": ".21",
+        "default": ".475",
+        "max": ".86"
+      }
+    },
+    "neckCut": {
+      "applied": 0.67737,
+      "documented": {
+        "parameter": "neckCut",
+        "label_en": "Front neck depth",
+        "unit": "W",
+        "min": ".55",
+        "default": ".67737",
+        "max": ".84"
+      }
+    },
+    "jawSet": {
+      "applied": -0.010069802949100565,
+      "documented": {
+        "parameter": "jawSet",
+        "label_en": "Jaw side depth",
+        "unit": "W",
+        "min": "-0.14",
+        "default": "0",
+        "max": "0.14"
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 158,
+      "observedPx": 134.0,
+      "baselinePx": 130.26428561499648,
+      "signedBaselineMinusObservedPx": -3.7357143850035186,
+      "observedNormalizedW": 1.102880658436214,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 184,
+      "observedPx": 137.0,
+      "baselinePx": 137.81189395512172,
+      "signedBaselineMinusObservedPx": 0.8118939551217181,
+      "observedNormalizedW": 1.1275720164609053,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 210,
+      "observedPx": 137.0,
+      "baselinePx": 139.70851478771374,
+      "signedBaselineMinusObservedPx": 2.7085147877137388,
+      "observedNormalizedW": 1.1275720164609053,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 236,
+      "observedPx": 136.0,
+      "baselinePx": 137.1530743389314,
+      "signedBaselineMinusObservedPx": 1.1530743389313898,
+      "observedNormalizedW": 1.1193415637860082,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 258,
+      "observedPx": 132.0,
+      "baselinePx": 132.57125000074234,
+      "signedBaselineMinusObservedPx": 0.5712500007423387,
+      "observedNormalizedW": 1.0864197530864197,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 365,
+      "observedPx": 95.0,
+      "baselinePx": 94.57073382321255,
+      "signedBaselineMinusObservedPx": -0.4292661767874506,
+      "observedNormalizedW": 0.7818930041152263,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 386,
+      "observedPx": 80.0,
+      "baselinePx": 79.56592145863482,
+      "signedBaselineMinusObservedPx": -0.43407854136518154,
+      "observedNormalizedW": 0.6584362139917695,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 405,
+      "observedPx": 51.0,
+      "baselinePx": 52.058352580972155,
+      "signedBaselineMinusObservedPx": 1.058352580972155,
+      "observedNormalizedW": 0.41975308641975306,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 419,
+      "observedPx": 24.0,
+      "baselinePx": 24.299204893708463,
+      "signedBaselineMinusObservedPx": 0.29920489370846326,
+      "observedNormalizedW": 0.19753086419753085,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 158,
+      "observedPx": 113.5,
+      "baselinePx": 117.05370145914105,
+      "signedBaselineMinusObservedPx": 3.5537014591410525,
+      "observedNormalizedW": 0.0823045267489712,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 184,
+      "observedPx": 108.5,
+      "baselinePx": 110.37157826521158,
+      "signedBaselineMinusObservedPx": 1.871578265211582,
+      "observedNormalizedW": 0.12345679012345678,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 210,
+      "observedPx": 106.5,
+      "baselinePx": 108.10459884685577,
+      "signedBaselineMinusObservedPx": 1.6045988468557653,
+      "observedNormalizedW": 0.13991769547325103,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 236,
+      "observedPx": 107.5,
+      "baselinePx": 110.57817260101001,
+      "signedBaselineMinusObservedPx": 3.07817260101001,
+      "observedNormalizedW": 0.13168724279835392,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 258,
+      "observedPx": 112.5,
+      "baselinePx": 115.1979876636979,
+      "signedBaselineMinusObservedPx": 2.6979876636979014,
+      "observedNormalizedW": 0.09053497942386832,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 315,
+      "observedPx": 121.5,
+      "baselinePx": 121.16388418137397,
+      "signedBaselineMinusObservedPx": -0.3361158186260269,
+      "observedNormalizedW": 0.01646090534979424,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 330,
+      "observedPx": 107.5,
+      "baselinePx": 108.18801118286319,
+      "signedBaselineMinusObservedPx": 0.6880111828631925,
+      "observedNormalizedW": 0.13168724279835392,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 339,
+      "observedPx": 92.5,
+      "baselinePx": 94.0543974578118,
+      "signedBaselineMinusObservedPx": 1.5543974578118025,
+      "observedNormalizedW": 0.2551440329218107,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 350,
+      "observedPx": 97.5,
+      "baselinePx": 98.08823909883651,
+      "signedBaselineMinusObservedPx": 0.5882390988365103,
+      "observedNormalizedW": 0.2139917695473251,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 365,
+      "observedPx": 104.5,
+      "baselinePx": 106.94413305431826,
+      "signedBaselineMinusObservedPx": 2.4441330543182573,
+      "observedNormalizedW": 0.15637860082304528,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 380,
+      "observedPx": 111.5,
+      "baselinePx": 113.84645294682598,
+      "signedBaselineMinusObservedPx": 2.346452946825977,
+      "observedNormalizedW": 0.09876543209876543,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 395,
+      "observedPx": 117.5,
+      "baselinePx": 125.37010325403344,
+      "signedBaselineMinusObservedPx": 7.870103254033438,
+      "observedNormalizedW": 0.04938271604938271,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 408,
+      "observedPx": 123.5,
+      "baselinePx": 134.81437138915206,
+      "signedBaselineMinusObservedPx": 11.314371389152058,
+      "observedNormalizedW": 0.0,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 419,
+      "observedPx": 127.5,
+      "baselinePx": 141.8455117083679,
+      "signedBaselineMinusObservedPx": 14.345511708367894,
+      "observedNormalizedW": -0.03292181069958848,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 426,
+      "observedPx": 130.5,
+      "baselinePx": 149.51624433834633,
+      "signedBaselineMinusObservedPx": 19.016244338346326,
+      "observedNormalizedW": -0.05761316872427984,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 158,
+      "observedPx": 241.5,
+      "baselinePx": 270.0461629272204,
+      "signedBaselineMinusObservedPx": 28.546162927220394,
+      "observedNormalizedW": -0.9711934156378601,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 184,
+      "observedPx": 245.5,
+      "baselinePx": 271.85382379796727,
+      "signedBaselineMinusObservedPx": 26.353823797967266,
+      "observedNormalizedW": -1.0041152263374487,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 210,
+      "observedPx": 250.5,
+      "baselinePx": 273.319597406143,
+      "signedBaselineMinusObservedPx": 22.819597406142975,
+      "observedNormalizedW": -1.045267489711934,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 236,
+      "observedPx": 255.5,
+      "baselinePx": 274.42499637094124,
+      "signedBaselineMinusObservedPx": 18.924996370941244,
+      "observedNormalizedW": -1.0864197530864197,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false
+    },
+    {
+      "group": "topCut",
+      "mode": "top",
+      "view": 0,
+      "row": null,
+      "observedPx": 50.5,
+      "baselinePx": 119.40899795293811,
+      "signedBaselineMinusObservedPx": 68.90899795293811,
+      "observedNormalizedW": 2.0411522633744856,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false
+    }
+  ]
+}

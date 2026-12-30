@@ -1,0 +1,1348 @@
+{
+  "scope": "One actual CC0 source, prefit training only. New unused native projections; source partial face-mask domain not complete skull. All geometry source held P/F used AFTER new candidate freeze. Original e27 unchanged. New followup is local refinement not fine-tuned held, no production acceptance.",
+  "originalGLBSHA": "83731cc24b6f31371b1eb037c33cca110f08dfdb3b581508cd9993a687f84f13",
+  "newGLBSHA": "972fc5d790a0dd22ada943fb55c78f96120044fbeb2a25fd01baa95ae1e850ab",
+  "normalizedSourceMeasurementTable": [
+    {
+      "feature": "Eye-level half-width W",
+      "observedPx": 121.5,
+      "observedMM": 67.25435940921307,
+      "normalizedW": 1,
+      "provenance": "front actual skin owner row at eye level; gauge, not adjustable"
+    },
+    {
+      "feature": "Eye-to-chin H",
+      "observedPx": 131.0,
+      "observedMM": 72.51293072104454,
+      "normalizedW": 1.0781893004115226,
+      "control": "height",
+      "applied": 1.0781893004115226,
+      "provenance": "front actual chin"
+    },
+    {
+      "feature": "Apparent full anterior vertical extent",
+      "observedPx": 379.0,
+      "normalizedW": 3.119341563786008,
+      "provenance": "actual partial native source, not complete hidden skull; maskTop is cutoff"
+    },
+    {
+      "feature": "Paired eye aperture center distance, inferred common corners",
+      "observedPx": 145.0,
+      "normalizedW": 1.1934156378600822,
+      "control": "eyeX*2",
+      "applied": 1.1934156378600824,
+      "provenance": "front actual visible aperture with inferred canthi from e27"
+    },
+    {
+      "feature": "Iris owner pixel-center separation",
+      "observedPx": 132.8782894736842,
+      "normalizedW": 1.0936484730344378,
+      "control": "2*(eyeX+irisDX) proxy",
+      "applied": 1.0864197530864197,
+      "provenance": "front actual visible iris/glint, not hidden full ellipse centroid"
+    },
+    {
+      "feature": "Aperture width between shared inferred canthi",
+      "observedPx": 68.0,
+      "normalizedW": 0.5596707818930041,
+      "control": "eyeW",
+      "applied": 0.5596707818930041,
+      "provenance": "front source-visible owner/pigment mask with 1px inferred end extensions"
+    },
+    {
+      "feature": "Aperture vertical height at middle column",
+      "observedPx": 35.0,
+      "normalizedW": 0.2880658436213992,
+      "control": "eyeH",
+      "applied": 0.28506104526210485,
+      "provenance": "actual observed optical edge, not eyelash tips"
+    },
+    {
+      "feature": "Iris visible width proxy",
+      "observedPx": 20.5,
+      "normalizedW": 0.3374485596707819,
+      "control": "irisW",
+      "applied": 0.3374485596707819,
+      "provenance": "half width from source visible bbox; full iris depth/hidden contour unknown"
+    },
+    {
+      "feature": "Nose height",
+      "observedPx": 41.5,
+      "normalizedH": 0.31679389312977096,
+      "control": "noseAt",
+      "applied": 0.316793893129771,
+      "provenance": "actual native source nose pixel"
+    },
+    {
+      "feature": "Mouth height",
+      "observedPx": 88.0,
+      "normalizedH": 0.6717557251908397,
+      "control": "mouthAt",
+      "applied": 0.6717557251908397,
+      "provenance": "actual closed source mouth pigment; nonobservable lip topology"
+    },
+    {
+      "feature": "Mouth width proxy",
+      "observedPx": 31.0,
+      "normalizedW": 0.2551440329218107,
+      "control": "mouth",
+      "applied": 0.2551440329218107,
+      "provenance": "actual pigment extent, not lip surface"
+    },
+    {
+      "feature": "Visible profile bridge to iris gap",
+      "observedPx": 30.77777777777777,
+      "normalizedW": 0.2533150434385002,
+      "control": "orbitZ/socketSet/irisInset jointly, not directly invertible",
+      "provenance": "actual visible profile near iris owner, not true hidden globe center"
+    }
+  ],
+  "changedParameters": {
+    "maskTop": {
+      "before": 1.44,
+      "requested": 1.58,
+      "testedEndpoint": 1.58,
+      "fraction": 1.0
+    },
+    "maskBack": {
+      "before": 1.216,
+      "requested": 1.14,
+      "testedEndpoint": 1.14,
+      "fraction": 1.0
+    },
+    "temple": {
+      "before": 1,
+      "requested": 1.0,
+      "testedEndpoint": 0.935,
+      "fraction": 1.2619173982786687e-17
+    },
+    "foreSet": {
+      "before": 0.013947015166800997,
+      "requested": 0.04376090845230331,
+      "testedEndpoint": 0.063947015166801,
+      "fraction": 0.5962778657100462
+    },
+    "chinSet": {
+      "before": 0.0032026257691019555,
+      "requested": 0.12499999999999498,
+      "testedEndpoint": 0.125,
+      "fraction": 0.9999999999999587
+    }
+  },
+  "trainingRows": [
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 158,
+      "observedPx": 134.0,
+      "baselinePx": 130.26428561499648,
+      "signedBaselineMinusObservedPx": -3.7357143850035186,
+      "observedNormalizedW": 1.102880658436214,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 130.23214612035366,
+      "signedRefinedMinusObservedPx": -3.7678538796463386
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 184,
+      "observedPx": 137.0,
+      "baselinePx": 137.81189395512172,
+      "signedBaselineMinusObservedPx": 0.8118939551217181,
+      "observedNormalizedW": 1.1275720164609053,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 137.78760899635256,
+      "signedRefinedMinusObservedPx": 0.7876089963525601
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 210,
+      "observedPx": 137.0,
+      "baselinePx": 139.70851478771374,
+      "signedBaselineMinusObservedPx": 2.7085147877137388,
+      "observedNormalizedW": 1.1275720164609053,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 139.70851478771374,
+      "signedRefinedMinusObservedPx": 2.7085147877137388
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 236,
+      "observedPx": 136.0,
+      "baselinePx": 137.1530743389314,
+      "signedBaselineMinusObservedPx": 1.1530743389313898,
+      "observedNormalizedW": 1.1193415637860082,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 137.1530743389314,
+      "signedRefinedMinusObservedPx": 1.1530743389313898
+    },
+    {
+      "group": "upperWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 258,
+      "observedPx": 132.0,
+      "baselinePx": 132.57125000074234,
+      "signedBaselineMinusObservedPx": 0.5712500007423387,
+      "observedNormalizedW": 1.0864197530864197,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 132.57125000074234,
+      "signedRefinedMinusObservedPx": 0.5712500007423387
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 365,
+      "observedPx": 95.0,
+      "baselinePx": 94.57073382321255,
+      "signedBaselineMinusObservedPx": -0.4292661767874506,
+      "observedNormalizedW": 0.7818930041152263,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 94.57073382321255,
+      "signedRefinedMinusObservedPx": -0.4292661767874506
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 386,
+      "observedPx": 80.0,
+      "baselinePx": 79.56592145863482,
+      "signedBaselineMinusObservedPx": -0.43407854136518154,
+      "observedNormalizedW": 0.6584362139917695,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 79.56592145863482,
+      "signedRefinedMinusObservedPx": -0.43407854136518154
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 405,
+      "observedPx": 51.0,
+      "baselinePx": 52.058352580972155,
+      "signedBaselineMinusObservedPx": 1.058352580972155,
+      "observedNormalizedW": 0.41975308641975306,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 52.058352580972155,
+      "signedRefinedMinusObservedPx": 1.058352580972155
+    },
+    {
+      "group": "lowerWidth",
+      "mode": "halfWidth",
+      "view": 0,
+      "row": 419,
+      "observedPx": 24.0,
+      "baselinePx": 24.299204893708463,
+      "signedBaselineMinusObservedPx": 0.29920489370846326,
+      "observedNormalizedW": 0.19753086419753085,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 24.299204893708463,
+      "signedRefinedMinusObservedPx": 0.29920489370846326
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 158,
+      "observedPx": 113.5,
+      "baselinePx": 117.05370145914105,
+      "signedBaselineMinusObservedPx": 3.5537014591410525,
+      "observedNormalizedW": 0.0823045267489712,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 117.09026895415366,
+      "signedRefinedMinusObservedPx": 3.5902689541536574
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 184,
+      "observedPx": 108.5,
+      "baselinePx": 110.37157826521158,
+      "signedBaselineMinusObservedPx": 1.871578265211582,
+      "observedNormalizedW": 0.12345679012345678,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 109.80222365718038,
+      "signedRefinedMinusObservedPx": 1.3022236571803774
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 210,
+      "observedPx": 106.5,
+      "baselinePx": 108.10459884685577,
+      "signedBaselineMinusObservedPx": 1.6045988468557653,
+      "observedNormalizedW": 0.13991769547325103,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 105.78344370552355,
+      "signedRefinedMinusObservedPx": -0.7165562944764474
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 236,
+      "observedPx": 107.5,
+      "baselinePx": 110.57817260101001,
+      "signedBaselineMinusObservedPx": 3.07817260101001,
+      "observedNormalizedW": 0.13168724279835392,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 107.6023722927805,
+      "signedRefinedMinusObservedPx": 0.10237229278050108
+    },
+    {
+      "group": "upperFore",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 258,
+      "observedPx": 112.5,
+      "baselinePx": 115.1979876636979,
+      "signedBaselineMinusObservedPx": 2.6979876636979014,
+      "observedNormalizedW": 0.09053497942386832,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 113.07246308209459,
+      "signedRefinedMinusObservedPx": 0.5724630820945862
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 315,
+      "observedPx": 121.5,
+      "baselinePx": 121.16388418137397,
+      "signedBaselineMinusObservedPx": -0.3361158186260269,
+      "observedNormalizedW": 0.01646090534979424,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 121.16388418137397,
+      "signedRefinedMinusObservedPx": -0.3361158186260269
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 330,
+      "observedPx": 107.5,
+      "baselinePx": 108.18801118286319,
+      "signedBaselineMinusObservedPx": 0.6880111828631925,
+      "observedNormalizedW": 0.13168724279835392,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 108.18801118286319,
+      "signedRefinedMinusObservedPx": 0.6880111828631925
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 339,
+      "observedPx": 92.5,
+      "baselinePx": 94.0543974578118,
+      "signedBaselineMinusObservedPx": 1.5543974578118025,
+      "observedNormalizedW": 0.2551440329218107,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 94.0543974578118,
+      "signedRefinedMinusObservedPx": 1.5543974578118025
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 350,
+      "observedPx": 97.5,
+      "baselinePx": 98.08823909883651,
+      "signedBaselineMinusObservedPx": 0.5882390988365103,
+      "observedNormalizedW": 0.2139917695473251,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 98.08823909883651,
+      "signedRefinedMinusObservedPx": 0.5882390988365103
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 365,
+      "observedPx": 104.5,
+      "baselinePx": 106.94413305431826,
+      "signedBaselineMinusObservedPx": 2.4441330543182573,
+      "observedNormalizedW": 0.15637860082304528,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 106.94277392623039,
+      "signedRefinedMinusObservedPx": 2.4427739262303874
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 380,
+      "observedPx": 111.5,
+      "baselinePx": 113.84645294682598,
+      "signedBaselineMinusObservedPx": 2.346452946825977,
+      "observedNormalizedW": 0.09876543209876543,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 113.43802929907085,
+      "signedRefinedMinusObservedPx": 1.9380292990708483
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 395,
+      "observedPx": 117.5,
+      "baselinePx": 125.37010325403344,
+      "signedBaselineMinusObservedPx": 7.870103254033438,
+      "observedNormalizedW": 0.04938271604938271,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 119.04038726724734,
+      "signedRefinedMinusObservedPx": 1.5403872672473398
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 408,
+      "observedPx": 123.5,
+      "baselinePx": 134.81437138915206,
+      "signedBaselineMinusObservedPx": 11.314371389152058,
+      "observedNormalizedW": 0.0,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 121.42993277847133,
+      "signedRefinedMinusObservedPx": -2.0700672215286744
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 419,
+      "observedPx": 127.5,
+      "baselinePx": 141.8455117083679,
+      "signedBaselineMinusObservedPx": 14.345511708367894,
+      "observedNormalizedW": -0.03292181069958848,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 127.05780649493936,
+      "signedRefinedMinusObservedPx": -0.4421935050606436
+    },
+    {
+      "group": "lowerProfile",
+      "mode": "frontDepth",
+      "view": 90,
+      "row": 426,
+      "observedPx": 130.5,
+      "baselinePx": 149.51624433834633,
+      "signedBaselineMinusObservedPx": 19.016244338346326,
+      "observedNormalizedW": -0.05761316872427984,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": true,
+      "actualRefinedPx": 134.7048763526649,
+      "signedRefinedMinusObservedPx": 4.204876352664911
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 158,
+      "observedPx": 241.5,
+      "baselinePx": 270.0461629272204,
+      "signedBaselineMinusObservedPx": 28.546162927220394,
+      "observedNormalizedW": -0.9711934156378601,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false,
+      "actualRefinedPx": 269.22491695902954,
+      "signedRefinedMinusObservedPx": 27.724916959029542
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 184,
+      "observedPx": 245.5,
+      "baselinePx": 271.85382379796727,
+      "signedBaselineMinusObservedPx": 26.353823797967266,
+      "observedNormalizedW": -1.0041152263374487,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false,
+      "actualRefinedPx": 270.72634916692687,
+      "signedRefinedMinusObservedPx": 25.226349166926866
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 210,
+      "observedPx": 250.5,
+      "baselinePx": 273.319597406143,
+      "signedBaselineMinusObservedPx": 22.819597406142975,
+      "observedNormalizedW": -1.045267489711934,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false,
+      "actualRefinedPx": 271.9451345029714,
+      "signedRefinedMinusObservedPx": 21.445134502971428
+    },
+    {
+      "group": "rearCut",
+      "mode": "rearCut",
+      "view": 90,
+      "row": 236,
+      "observedPx": 255.5,
+      "baselinePx": 274.42499637094124,
+      "signedBaselineMinusObservedPx": 18.924996370941244,
+      "observedNormalizedW": -1.0864197530864197,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false,
+      "actualRefinedPx": 272.86331741839376,
+      "signedRefinedMinusObservedPx": 17.363317418393763
+    },
+    {
+      "group": "topCut",
+      "mode": "top",
+      "view": 0,
+      "row": null,
+      "observedPx": 50.5,
+      "baselinePx": 119.40899795293811,
+      "signedBaselineMinusObservedPx": 68.90899795293811,
+      "observedNormalizedW": 2.0411522633744856,
+      "sourcePixelQuantizationPx": 1,
+      "anatomical": false,
+      "actualRefinedPx": 102.3989996910096,
+      "signedRefinedMinusObservedPx": 51.89899969100961
+    }
+  ],
+  "trainingGroups": {
+    "upperWidth": {
+      "baseline": {
+        "n": 5,
+        "mean": 0.3018037395011334,
+        "rms": 2.1728641517775373,
+        "p95Abs": 3.5302744655455625,
+        "maxAbs": 3.7357143850035186
+      },
+      "refined": {
+        "n": 5,
+        "mean": 0.29051884881873774,
+        "rms": 2.182155362902267,
+        "p95Abs": 3.5559860612598184,
+        "maxAbs": 3.7678538796463386
+      },
+      "improvement": -0.004276020255168378
+    },
+    "lowerWidth": {
+      "baseline": {
+        "n": 4,
+        "mean": 0.12355318913199653,
+        "rms": 0.6289529761192312,
+        "p95Abs": 0.9647114750311088,
+        "maxAbs": 1.058352580972155
+      },
+      "refined": {
+        "n": 4,
+        "mean": 0.12355318913199653,
+        "rms": 0.6289529761192312,
+        "p95Abs": 0.9647114750311088,
+        "maxAbs": 1.058352580972155
+      },
+      "improvement": 0.0
+    },
+    "upperFore": {
+      "baseline": {
+        "n": 5,
+        "mean": 2.5612077671832623,
+        "rms": 2.6631042307021815,
+        "p95Abs": 3.458595687514844,
+        "maxAbs": 3.5537014591410525
+      },
+      "refined": {
+        "n": 5,
+        "mean": 0.970154338346535,
+        "rms": 1.7571263247885178,
+        "p95Abs": 3.132659894759001,
+        "maxAbs": 3.5902689541536574
+      },
+      "improvement": 0.34019618739247925
+    },
+    "lowerProfile": {
+      "baseline": {
+        "n": 10,
+        "mean": 5.9831348611929425,
+        "rms": 8.787450812470167,
+        "p95Abs": 16.914414654856028,
+        "maxAbs": 19.016244338346326
+      },
+      "refined": {
+        "n": 10,
+        "mean": 1.0108338039509648,
+        "rms": 1.9392293164068777,
+        "p95Abs": 3.4119302607693736,
+        "maxAbs": 4.204876352664911
+      },
+      "improvement": 0.7793183304474444
+    },
+    "rearCut": {
+      "baseline": {
+        "n": 4,
+        "mean": 24.16114512556797,
+        "rms": 24.435102619286788,
+        "p95Abs": 28.217312057832423,
+        "maxAbs": 28.546162927220394
+      },
+      "refined": {
+        "n": 4,
+        "mean": 22.9399295118304,
+        "rms": 23.272399415934895,
+        "p95Abs": 27.35013179021414,
+        "maxAbs": 27.724916959029542
+      },
+      "improvement": 0.04758331575142083
+    },
+    "topCut": {
+      "baseline": {
+        "n": 1,
+        "mean": 68.90899795293811,
+        "rms": 68.90899795293811,
+        "p95Abs": 68.90899795293811,
+        "maxAbs": 68.90899795293811
+      },
+      "refined": {
+        "n": 1,
+        "mean": 51.89899969100961,
+        "rms": 51.89899969100961,
+        "p95Abs": 51.89899969100961,
+        "maxAbs": 51.89899969100961
+      },
+      "improvement": 0.2468472734655872
+    }
+  },
+  "anatomicalRegionMacroRMS": {
+    "baseline": 4.728327833214815,
+    "refined": 1.7324467623053426,
+    "gain": 0.6336026554386684
+  },
+  "newHeldJawChinMacroRMS": {
+    "baseline": 8.011163354495713,
+    "refined": 2.8599641988859754,
+    "gain": 0.6430026361550825,
+    "perView": [
+      {
+        "yaw": -15,
+        "baselineRMS": 5.171380724576481,
+        "refinedRMS": 4.250930030546469
+      },
+      {
+        "yaw": 15,
+        "baselineRMS": 5.171357534200428,
+        "refinedRMS": 4.250094420105266
+      },
+      {
+        "yaw": -45,
+        "baselineRMS": 8.055607791641274,
+        "refinedRMS": 2.402017376957918
+      },
+      {
+        "yaw": 45,
+        "baselineRMS": 8.056200486430201,
+        "refinedRMS": 2.402229513070125
+      },
+      {
+        "yaw": -75,
+        "baselineRMS": 10.806338888061441,
+        "refinedRMS": 1.9274095190376337
+      },
+      {
+        "yaw": 75,
+        "baselineRMS": 10.806094702064447,
+        "refinedRMS": 1.927104333598441
+      }
+    ]
+  },
+  "newHeldCommonDepthP95MacroMM": {
+    "baseline": 9.009621574229607,
+    "refined": 7.976468561301528,
+    "gain": 0.11467218732951301
+  },
+  "views": [
+    {
+      "yaw": 0,
+      "isTrain": true,
+      "newHeldLowerFacialSection": {
+        "jaw.left": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": -0.06513423871117219,
+            "rms": 0.7322037159423079,
+            "p95Abs": 1.106811913160037,
+            "maxAbs": 1.140737846312021
+          },
+          "refined": {
+            "n": 16,
+            "mean": -0.06513423871117219,
+            "rms": 0.7322037159423079,
+            "p95Abs": 1.106811913160037,
+            "maxAbs": 1.140737846312021
+          }
+        },
+        "jaw.right": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": 0.06513423871117396,
+            "rms": 0.7322037159423016,
+            "p95Abs": 1.1068119131600298,
+            "maxAbs": 1.1407378463119926
+          },
+          "refined": {
+            "n": 16,
+            "mean": 0.06513423871117396,
+            "rms": 0.7322037159423016,
+            "p95Abs": 1.1068119131600298,
+            "maxAbs": 1.1407378463119926
+          }
+        },
+        "chin.left": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": -0.4570153498251102,
+            "rms": 0.6335608019027298,
+            "p95Abs": 1.006293309097589,
+            "maxAbs": 1.0527659232247402
+          },
+          "refined": {
+            "n": 5,
+            "mean": -0.4570153498251102,
+            "rms": 0.6335608019027298,
+            "p95Abs": 1.006293309097589,
+            "maxAbs": 1.0527659232247402
+          }
+        },
+        "chin.right": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": 0.4570153498251159,
+            "rms": 0.6335608019027484,
+            "p95Abs": 1.0062933090976343,
+            "maxAbs": 1.052765923224797
+          },
+          "refined": {
+            "n": 5,
+            "mean": 0.4570153498251159,
+            "rms": 0.6335608019027484,
+            "p95Abs": 1.0062933090976343,
+            "maxAbs": 1.052765923224797
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.9593526068692859,
+        "errorMM": {
+          "n": 15530,
+          "mean": -1.560341103291104,
+          "rms": 2.427114745288478,
+          "p95Abs": 4.7806445511376445,
+          "maxAbs": 16.191369230703536
+        },
+        "irisOwnerIoU": 0.8048780487804879,
+        "lowerBandIoU": 0.8561820599045906,
+        "frontRightApertureIoU": 0.8125
+      },
+      "refined": {
+        "coverage": 0.9592908327155918,
+        "errorMM": {
+          "n": 15529,
+          "mean": -0.8358446759956866,
+          "rms": 1.7442969875196295,
+          "p95Abs": 3.2846949908676786,
+          "maxAbs": 16.337938966567947
+        },
+        "irisOwnerIoU": 0.8048780487804879,
+        "lowerBandIoU": 0.8561820599045906,
+        "frontRightApertureIoU": 0.8125
+      }
+    },
+    {
+      "yaw": 90,
+      "isTrain": true,
+      "newHeldLowerFacialSection": {
+        "jaw.left": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": 5.779873225141772,
+            "rms": 6.699264281638848,
+            "p95Abs": 11.093368802513606,
+            "maxAbs": 11.63359608511071
+          },
+          "refined": {
+            "n": 16,
+            "mean": 1.4441139101958465,
+            "rms": 2.1439018345660683,
+            "p95Abs": 3.0299951562117755,
+            "maxAbs": 3.0860813706882766
+          }
+        },
+        "chin.left": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": 14.770135967866285,
+            "rms": 14.921248892733933,
+            "p95Abs": 17.783475545431536,
+            "maxAbs": 18.244430499477545
+          },
+          "refined": {
+            "n": 5,
+            "mean": 0.09488493787828248,
+            "rms": 1.9869661853200908,
+            "p95Abs": 3.145873013106845,
+            "maxAbs": 3.4318778321957097
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.7019460319756927,
+        "errorMM": {
+          "n": 9703,
+          "mean": 5.062401366129427,
+          "rms": 9.442766706495618,
+          "p95Abs": 24.980454216052912,
+          "maxAbs": 31.398068576157538
+        },
+        "irisOwnerIoU": 0.6194225721784777,
+        "lowerBandIoU": 0.6828917050691244
+      },
+      "refined": {
+        "coverage": 0.7041886710554872,
+        "errorMM": {
+          "n": 9734,
+          "mean": 5.072380427083074,
+          "rms": 9.431113168359055,
+          "p95Abs": 24.968164623815678,
+          "maxAbs": 31.398068576157538
+        },
+        "irisOwnerIoU": 0.576530612244898,
+        "lowerBandIoU": 0.7016331399893043
+      }
+    },
+    {
+      "yaw": -15,
+      "isTrain": false,
+      "newHeldLowerFacialSection": {
+        "jaw.left": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": -4.665885589086859,
+            "rms": 5.131339028621433,
+            "p95Abs": 7.816745170059313,
+            "maxAbs": 8.015365820823746
+          },
+          "refined": {
+            "n": 16,
+            "mean": -4.683983290086729,
+            "rms": 5.110240925273585,
+            "p95Abs": 7.528782696468262,
+            "maxAbs": 7.551905016684145
+          }
+        },
+        "jaw.right": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": -2.223039180577107,
+            "rms": 2.337568253195671,
+            "p95Abs": 3.5168215912445078,
+            "maxAbs": 3.6193187572954457
+          },
+          "refined": {
+            "n": 16,
+            "mean": -2.0404541178398716,
+            "rms": 2.2228868394751107,
+            "p95Abs": 3.5175914845393237,
+            "maxAbs": 3.620061549515981
+          }
+        },
+        "chin.left": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": -7.92026981480222,
+            "rms": 7.92273321635041,
+            "p95Abs": 8.142383859997988,
+            "maxAbs": 8.150998700525776
+          },
+          "refined": {
+            "n": 5,
+            "mean": -6.331336903828344,
+            "rms": 6.367922165043751,
+            "p95Abs": 7.22142817306555,
+            "maxAbs": 7.312224007513862
+          }
+        },
+        "chin.right": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": -3.4409743719714583,
+            "rms": 3.5225200086899053,
+            "p95Abs": 4.325479013569748,
+            "maxAbs": 4.3800182660557425
+          },
+          "refined": {
+            "n": 5,
+            "mean": -0.8208860315675451,
+            "rms": 0.8218294122864193,
+            "p95Abs": 0.8750712529189514,
+            "maxAbs": 0.8850629538068233
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.944836193447738,
+        "errorMM": {
+          "n": 15141,
+          "mean": -1.6184490722422245,
+          "rms": 2.461561090508051,
+          "p95Abs": 5.001181718659834,
+          "maxAbs": 17.756564444773062
+        },
+        "irisOwnerIoU": 0.7966234786022772,
+        "lowerBandIoU": 0.8583034270615609
+      },
+      "refined": {
+        "coverage": 0.9452730109204368,
+        "errorMM": {
+          "n": 15148,
+          "mean": -0.9103410094105556,
+          "rms": 1.7774736815053482,
+          "p95Abs": 3.331031119325938,
+          "maxAbs": 17.859524315540963
+        },
+        "irisOwnerIoU": 0.7976424361493124,
+        "lowerBandIoU": 0.8616836452657348
+      }
+    },
+    {
+      "yaw": 15,
+      "isTrain": false,
+      "newHeldLowerFacialSection": {
+        "jaw.left": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": 2.223036221499596,
+            "rms": 2.3375638446021183,
+            "p95Abs": 3.5167860823143684,
+            "maxAbs": 3.6193187572954173
+          },
+          "refined": {
+            "n": 16,
+            "mean": 2.0403975845339772,
+            "rms": 2.2228242554427404,
+            "p95Abs": 3.5174258073151066,
+            "maxAbs": 3.620061549515981
+          }
+        },
+        "jaw.right": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": 4.665573333996434,
+            "rms": 5.131247550981378,
+            "p95Abs": 7.8167451700593205,
+            "maxAbs": 8.015365820823774
+          },
+          "refined": {
+            "n": 16,
+            "mean": 4.683529187175935,
+            "rms": 5.11013241350238,
+            "p95Abs": 7.528782696468241,
+            "maxAbs": 7.551905016684145
+          }
+        },
+        "chin.left": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": 3.440974371971447,
+            "rms": 3.522520008689889,
+            "p95Abs": 4.325479013569714,
+            "maxAbs": 4.380018266055714
+          },
+          "refined": {
+            "n": 5,
+            "mean": 0.8206916807831931,
+            "rms": 0.8216487287706785,
+            "p95Abs": 0.8750712529189343,
+            "maxAbs": 0.8850629538067949
+          }
+        },
+        "chin.right": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": 7.92026981480222,
+            "rms": 7.92273321635041,
+            "p95Abs": 8.142383859997988,
+            "maxAbs": 8.150998700525776
+          },
+          "refined": {
+            "n": 5,
+            "mean": 6.329286113428526,
+            "rms": 6.365823020759921,
+            "p95Abs": 7.220580777202633,
+            "maxAbs": 7.312224007513834
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.944836193447738,
+        "errorMM": {
+          "n": 15141,
+          "mean": -1.6193804218369585,
+          "rms": 2.462359563933439,
+          "p95Abs": 4.998593845268593,
+          "maxAbs": 17.756402835577603
+        },
+        "irisOwnerIoU": 0.7966234786022772,
+        "lowerBandIoU": 0.8582695796198438
+      },
+      "refined": {
+        "coverage": 0.9453354134165367,
+        "errorMM": {
+          "n": 15149,
+          "mean": -0.9110714826236589,
+          "rms": 1.7782859933340431,
+          "p95Abs": 3.3401724005406432,
+          "maxAbs": 17.859070940185642
+        },
+        "irisOwnerIoU": 0.7976424361493124,
+        "lowerBandIoU": 0.8616836452657348
+      }
+    },
+    {
+      "yaw": -45,
+      "isTrain": false,
+      "newHeldLowerFacialSection": {
+        "jaw.right": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": -3.574678499995102,
+            "rms": 3.805073922697798,
+            "p95Abs": 6.196349438128962,
+            "maxAbs": 6.989355904335582
+          },
+          "refined": {
+            "n": 16,
+            "mean": -2.3194164808827047,
+            "rms": 2.3475112695881246,
+            "p95Abs": 2.891373532438962,
+            "maxAbs": 2.9605095050083037
+          }
+        },
+        "chin.right": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": -10.601986359326293,
+            "rms": 10.738111855829608,
+            "p95Abs": 12.746117208484588,
+            "maxAbs": 12.97018692964275
+          },
+          "refined": {
+            "n": 5,
+            "mean": -2.4428875148244855,
+            "rms": 2.4553137880059945,
+            "p95Abs": 2.821514866093537,
+            "maxAbs": 2.9010979305028854
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.9302932490900351,
+        "errorMM": {
+          "n": 13546,
+          "mean": -0.32628322724051273,
+          "rms": 3.7366869664535707,
+          "p95Abs": 4.894840528696771,
+          "maxAbs": 37.087185415626344
+        },
+        "irisOwnerIoU": 0.7188498402555911,
+        "lowerBandIoU": 0.8741634848298231
+      },
+      "refined": {
+        "coverage": 0.9304992788956803,
+        "errorMM": {
+          "n": 13549,
+          "mean": -0.02516427776895009,
+          "rms": 3.630921386126488,
+          "p95Abs": 3.493203660997129,
+          "maxAbs": 37.183552756241326
+        },
+        "irisOwnerIoU": 0.7074721780604134,
+        "lowerBandIoU": 0.8846976552858906
+      }
+    },
+    {
+      "yaw": 45,
+      "isTrain": false,
+      "newHeldLowerFacialSection": {
+        "jaw.left": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": 3.574678499995099,
+            "rms": 3.805073922697797,
+            "p95Abs": 6.196349438128962,
+            "maxAbs": 6.989355904335582
+          },
+          "refined": {
+            "n": 16,
+            "mean": 2.319828619834232,
+            "rms": 2.3478576512048908,
+            "p95Abs": 2.8913735324389727,
+            "maxAbs": 2.9605095050083037
+          }
+        },
+        "chin.left": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": 10.603133615335873,
+            "rms": 10.739001117325653,
+            "p95Abs": 12.744660808684488,
+            "maxAbs": 12.968366429892626
+          },
+          "refined": {
+            "n": 5,
+            "mean": 2.443179748861655,
+            "rms": 2.4553976697490194,
+            "p95Abs": 2.8187514727259098,
+            "maxAbs": 2.8976436887933517
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.9302932490900351,
+        "errorMM": {
+          "n": 13546,
+          "mean": -0.3283149636018261,
+          "rms": 3.7379869032225685,
+          "p95Abs": 4.892266077722231,
+          "maxAbs": 37.08957080904553
+        },
+        "irisOwnerIoU": 0.7188498402555911,
+        "lowerBandIoU": 0.8742045407890955
+      },
+      "refined": {
+        "coverage": 0.9304992788956803,
+        "errorMM": {
+          "n": 13549,
+          "mean": -0.02674403393560433,
+          "rms": 3.6321074112139256,
+          "p95Abs": 3.5006202315123764,
+          "maxAbs": 37.18632509344776
+        },
+        "irisOwnerIoU": 0.7074721780604134,
+        "lowerBandIoU": 0.8847387906211436
+      }
+    },
+    {
+      "yaw": -75,
+      "isTrain": false,
+      "newHeldLowerFacialSection": {
+        "jaw.right": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": -5.075250744362926,
+            "rms": 5.918432217011976,
+            "p95Abs": 9.85273983621505,
+            "maxAbs": 10.45414787493121
+          },
+          "refined": {
+            "n": 16,
+            "mean": -0.9255628955772082,
+            "rms": 1.8456686959226734,
+            "p95Abs": 2.532420351897912,
+            "maxAbs": 2.5523413589878032
+          }
+        },
+        "chin.right": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": -13.913087041361848,
+            "rms": 14.089928332674113,
+            "p95Abs": 17.04030444565411,
+            "maxAbs": 17.4998685378568
+          },
+          "refined": {
+            "n": 5,
+            "mean": 0.09627416016677444,
+            "rms": 2.00582201928408,
+            "p95Abs": 3.042792048640285,
+            "maxAbs": 3.235393898058021
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.8604776165246103,
+        "errorMM": {
+          "n": 11206,
+          "mean": 2.782085112828513,
+          "rms": 6.935355930608273,
+          "p95Abs": 17.13570973047093,
+          "maxAbs": 34.25800796189166
+        },
+        "irisOwnerIoU": 0.6580246913580247,
+        "lowerBandIoU": 0.7922421392888628
+      },
+      "refined": {
+        "coverage": 0.8629348076480073,
+        "errorMM": {
+          "n": 11238,
+          "mean": 2.8209488097624833,
+          "rms": 6.943418639339735,
+          "p95Abs": 17.096558712765408,
+          "maxAbs": 34.25819079458661
+        },
+        "irisOwnerIoU": 0.6401468788249693,
+        "lowerBandIoU": 0.8100193001594361
+      }
+    },
+    {
+      "yaw": 75,
+      "isTrain": false,
+      "newHeldLowerFacialSection": {
+        "jaw.left": {
+          "rows": 16,
+          "common": 16,
+          "baseline": {
+            "n": 16,
+            "mean": 5.075635332586059,
+            "rms": 5.9188106138098355,
+            "p95Abs": 9.852038461340118,
+            "maxAbs": 10.451342375431523
+          },
+          "refined": {
+            "n": 16,
+            "mean": 0.9257214716684325,
+            "rms": 1.8458573139545102,
+            "p95Abs": 2.532576027016436,
+            "maxAbs": 2.552341358987846
+          }
+        },
+        "chin.left": {
+          "rows": 5,
+          "common": 5,
+          "baseline": {
+            "n": 5,
+            "mean": 13.9125890045473,
+            "rms": 14.089394818011975,
+            "p95Abs": 17.039216172758284,
+            "maxAbs": 17.49850819673702
+          },
+          "refined": {
+            "n": 5,
+            "mean": -0.09676097053067281,
+            "rms": 2.005061844848788,
+            "p95Abs": 3.040934057193814,
+            "maxAbs": 3.233071408749936
+          }
+        }
+      },
+      "baseline": {
+        "coverage": 0.8604776165246103,
+        "errorMM": {
+          "n": 11206,
+          "mean": 2.7781093678852176,
+          "rms": 6.9357270733888114,
+          "p95Abs": 17.135137544559285,
+          "maxAbs": 34.25868081916328
+        },
+        "irisOwnerIoU": 0.6604708798017348,
+        "lowerBandIoU": 0.7922421392888628
+      },
+      "refined": {
+        "coverage": 0.8629348076480073,
+        "errorMM": {
+          "n": 11238,
+          "mean": 2.81698879299969,
+          "rms": 6.943522908368912,
+          "p95Abs": 17.09722524266767,
+          "maxAbs": 34.25879801958931
+        },
+        "irisOwnerIoU": 0.6425061425061425,
+        "lowerBandIoU": 0.8099773432910967
+      }
+    }
+  ],
+  "topologyNeutral": {
+    "partsA": 17,
+    "partsB": 17,
+    "sameNames": true,
+    "sameNativeIndices": true,
+    "trianglesA": 42114,
+    "trianglesB": 42114
+  },
+  "gates": {
+    "actualFrontAnatomicalRMSGain10pct": true,
+    "actualLowerFrontalWidthRMSLE2": true,
+    "actualFrontApertureIoUGE80": true,
+    "newHeldLowerJawChinGain10pctAnd1pxNoPerViewRegression1px": true,
+    "newHeldCentralDepthP95Gain10pctNoPerViewRegression0p5mmCoverage2pp": true,
+    "absoluteNewHeldDepthP95LE4mmCoverageGE90pct": false
+  },
+  "wallSec": 8.4619933820004
+}

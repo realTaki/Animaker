@@ -1,0 +1,16 @@
+{
+  "id": "Q2/e29",
+  "hypothesis": "Actual observed source dimensions can calibrate supported Face Lab controls locally; open-mask domain and source posterior remain non-identifiable anatomy. Not general tool quality verdict.",
+  "source": "Q2/e27 exact frozen actual CC0 native Sick case01, unchanged original fit; source 0/+90 actual visible training owner raster only. Forward parity exact original P/I required.",
+  "held": "New independent unused actual native yaw ±15 ±45 ±75; no read until one candidate frozen, previous e27 held not optimization inputs.",
+  "controls": [
+    "maskTop original1.44→legal max1.58, actual mask top not full crown",
+    "maskBack original1.216→legal min1.14, actual open rear cut; may hit inferred-ear floor",
+    "temple 1→.935 upper sectional half width",
+    "foreSet +.05 bounded forehead profile depth",
+    "chinSet legal + to .125 actual anterior lower profile"
+  ],
+  "objective": "Measure actual front half-width upper/lower, actual 90 anterior upper/lower and rear-cut rows above ears, top cutoff. Separate domain cut vs anatomy. Top to legal endpoint only if target infeasible/improves, rear linear projection bounded along observed reducing probe only; other three joint bounded linear LS with per-group RMS normalization, no extrapolation, .5px normalized-step ridge. Keep all unrelated fitted parameters exact, reject if upstream limit changes any other. Parent approved 5 single probes, baseline plus one final build and two snapshots = 9 actual builds. No tune after one final.",
+  "gates": "baseline exact P/I 17 parts; unchanged unrelated params, stable exported topology and native eye/open mouth boundary; actual source-anterior objective improve >=10% with lower frontal width RMS <=2px; front actual optics IoU >=.80; new held jaw/chin/common visible depth and masks reported independently; strict skin×optics/oral in neutral and independent Blink/Mouth_Open analytical snapshot (not usual full 10-target morph export). No production claim, no native captured motion.",
+  "budget": "one CPU old-space768MB; sensitivity 45s, final snapshots 60s, held QA 120s, no network/install; operational failure before model no rerun without root."
+}
