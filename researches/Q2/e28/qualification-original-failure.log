@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<experiment-root>/study.py", line 189, in <module>
+    if a.stage=='qualify':assert not (D/'qualification.json').exists();qualify()
+                                                                       ^^^^^^^^^
+  File "<experiment-root>/study.py", line 71, in qualify
+    q=data();P,I=q['P'],q['I'];l=layout(q);rows={}
+      ^^^^^^
+  File "<experiment-root>/study.py", line 33, in data
+    rc=json.load((S/'source-receipt.json').open());z=np.load(S/'native-neutral.npz');q={k:z[k]for k in z.files};P=q['P'];I=q['I'];owner=q['owner'];G=q['glintRows']
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/json/__init__.py", line 293, in load
+    return loads(fp.read(),
+           ^^^^^^^^^^^^^^^^
+  File "<python-runtime>/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<python-runtime>/json/decoder.py", line 341, in decode
+    raise JSONDecodeError("Extra data", s, end)
+json.decoder.JSONDecodeError: Extra data: line 158 column 2 (char 5142)

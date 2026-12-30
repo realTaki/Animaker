@@ -1,0 +1,145 @@
+{
+  "repository": "https://github.com/toyxyz/Anime-Character-AI-Guide",
+  "commit": "22ed72c23f65a1c6ffe12110f6e3625a2ecdfd8e",
+  "software": "MIT, copyright (c) 2026 toyxyz",
+  "originalData": "CC BY 4.0 author parameter presets, aggregated prior, ratios and parameter tables; third-party artwork and original external models excluded. Embedded indexed lash mesh arrays with unconfirmed per-array origin excluded.",
+  "sourceFilesModified": true,
+  "files": [
+    {
+      "name": "LICENSE",
+      "upstreamPath": "LICENSE",
+      "gitBlobSha": "8be54199a1f0503524bf5f19f411a473db20d220",
+      "sha256": "2cfaee49cdd42717a039c172f2d6ba1ec1dbb35fc61a3eef4a44979159596d9e",
+      "bytes": 1063
+    },
+    {
+      "name": "LICENSING.md",
+      "upstreamPath": "LICENSING.md",
+      "gitBlobSha": "8a23bc0a8f4abd7af715c50acbbe9a5809c61301",
+      "sha256": "aaaa0cbcc9755d73ce9281eb8215fa89fb2529e4884762a0f9c51f72cac622c8",
+      "bytes": 2060
+    },
+    {
+      "name": "Parameters.csv",
+      "upstreamPath": "Face_Lab/Engine/Parameters.csv",
+      "gitBlobSha": "8365e45a311fdf71e5a152fe71f207c82e062fbb",
+      "sha256": "ad7e4180381220258c8cd3138e183fe6d982637a58663e73a21c635490ac7b10",
+      "bytes": 11586
+    },
+    {
+      "name": "agent.cjs",
+      "upstreamPath": "Face_Lab/Engine/agent.cjs",
+      "gitBlobSha": "0bf3163de631b66c2556d6b52b2f9bf55c8bf06d",
+      "sha256": "b3770b937486da7958a80fc953e952cb6955da441fc4f81d5cedeb2df6c0b665",
+      "bytes": 42824
+    },
+    {
+      "name": "depth.js",
+      "upstreamPath": "Face_Lab/Engine/depth.js",
+      "gitBlobSha": "963e21d9209fe736bca0f596a0aa73e923fa79c2",
+      "sha256": "6f00b1f180a9b4c93d635e1d74f07bc002414a3af78d955ea87bba3997b5d2fa",
+      "bytes": 7372
+    },
+    {
+      "name": "earFit.cjs",
+      "upstreamPath": "Face_Lab/Engine/earFit.cjs",
+      "gitBlobSha": "a64f5b7cdbf67bcb925a5fedbd6e077442500390",
+      "sha256": "b3fcc41580ce234312d4c01851f4aecf55ba9efa1c4e27b0ff2f24bff11fe5f1",
+      "bytes": 11523
+    },
+    {
+      "name": "export.js",
+      "upstreamPath": "Face_Lab/Engine/export.js",
+      "gitBlobSha": "12d8116edb5c71075da987f0861804cb7921d1c6",
+      "sha256": "3be147e7fcc6a4cc229bf8471be2c823145b8b47f8c9a85b341ed4228d33ab5b",
+      "bytes": 12203
+    },
+    {
+      "name": "face.cjs",
+      "upstreamPath": "Face_Lab/Engine/face.cjs",
+      "gitBlobSha": "03dc9d7e7745571514a994504da287a08f7ddb14",
+      "sha256": "7eb373ce52ccf2754f1c5b25cf4c34e79189186d73f4241a5577b31d301e5184",
+      "bytes": 3999
+    },
+    {
+      "name": "fit.js",
+      "upstreamPath": "Face_Lab/Engine/fit.js",
+      "gitBlobSha": "1049abe1c0892b3c7d54ccd3287142c5deefc63e",
+      "sha256": "6901f41e50175171fb309b46002b09e5ddaafd0962049770802279863a0f8486",
+      "bytes": 11830
+    },
+    {
+      "name": "library.json",
+      "upstreamPath": "Face_Lab/Engine/library.json",
+      "gitBlobSha": "aa4d78e4812172d0dd879d858a57a2378e32543f",
+      "sha256": "4411538037e7e9cb6398de9f6d50a6aea0b3cc338626899c33e5fc0a0037df76",
+      "bytes": 48857
+    },
+    {
+      "name": "lines.cjs",
+      "upstreamPath": "Face_Lab/Engine/lines.cjs",
+      "gitBlobSha": "f6483830738dca01ffea224cd4f7c75a210d8be7",
+      "sha256": "30bf97becf4cb083f0fc3c9b1efb4486f6419268d3c44dac85e0376e6b02b815",
+      "bytes": 7263
+    },
+    {
+      "name": "model.js",
+      "upstreamPath": "Face_Lab/Engine/model.js",
+      "upstreamGitBlobSha": "032e227fa88f5b2c574633800c44d7156549a549",
+      "upstreamSha256": "f1bcb5c3fa852a62a180631e39a4c050a9f3af4beecc691b6efecd6263ebf2eb",
+      "upstreamBytes": 867547,
+      "gitBlobSha": "6db35ff9b2b29582379889c088ce016f68467af5",
+      "sha256": "f80f4983e61fa4f1a5f9537aa213501900eba4064a9df56c570201005a03f073",
+      "bytes": 150190,
+      "changes": {
+        "omittedOriginalLine": 311,
+        "omittedLineBytes": 717621,
+        "omittedLineSha256": "8e500c0be0fcfe01bee271127a615df3b9dcc2bb8f43ff09310e7797ab2d8d46",
+        "reason": "Exact embedded paired indexed geometry lacks explicit per-array origin; independent procedural preset 0 retained.",
+        "guard": "Reject any nonzero effective lashPreset at model build, preventing both external and internal preset mesh generation."
+      }
+    },
+    {
+      "name": "paint.js",
+      "upstreamPath": "Face_Lab/Engine/paint.js",
+      "gitBlobSha": "39653ad04d519437f2384525bf21c67ac2952438",
+      "sha256": "7c745079e07570e2be4504395582dfd73328b16d85c7363ae3ff6a953bfde402",
+      "bytes": 12027
+    },
+    {
+      "name": "preview.cjs",
+      "upstreamPath": "Face_Lab/Engine/preview.cjs",
+      "gitBlobSha": "803a5331a6793a5f3ca65b794c427c548356afe4",
+      "sha256": "229dd14f5bf892fb375f588666018b8ed79ccb2800703e3b3c5c8bcde1573e81",
+      "bytes": 1851
+    },
+    {
+      "name": "prior.json",
+      "upstreamPath": "Face_Lab/Engine/prior.json",
+      "gitBlobSha": "78cdb43ad166b1abd824e02f4f7048d785d5b6e1",
+      "sha256": "c9d740be67261a17f257094035bbe787ba314e62ab8b10c2ea4d678e55675a1b",
+      "bytes": 7804
+    },
+    {
+      "name": "seamRatios.json",
+      "upstreamPath": "Face_Lab/Engine/seamRatios.json",
+      "gitBlobSha": "afe9b9f5fc033fd3ac7dcf408e961ca808470c98",
+      "sha256": "3163a0db43376de4ed33b8c97866c78181542463f751491b8067bb7e11bdcb09",
+      "bytes": 108
+    },
+    {
+      "name": "side.js",
+      "upstreamPath": "Face_Lab/Engine/side.js",
+      "gitBlobSha": "eb4abb8f199e5662549ecbc2f51c979ef5d5b115",
+      "sha256": "51782c4915504be14a9019e6af0d325c276a0e60284b30be220f0a7fef4ea9cc",
+      "bytes": 3048
+    },
+    {
+      "name": "trace.js",
+      "upstreamPath": "Face_Lab/Engine/trace.js",
+      "gitBlobSha": "9f5cc79b1eb36540d03842ea772eeeda8b3d9357",
+      "sha256": "5818063184b24010470db42afbecf80fb01e694e3b1e9b8fefcace5221a8c487",
+      "bytes": 8256
+    }
+  ]
+}

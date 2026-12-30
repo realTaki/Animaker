@@ -66,6 +66,8 @@ Use [base/qa/multiview_diagnostics.py](../../../../base/qa/multiview_diagnostics
 4. **Feature ledger**: Keep a compact record per important feature: intended shape, matched view/pose, current discrepancy, evidence and verdict. A closed silhouette can still have a recessed side eye or a distorted palm. Anchor repeatability and actual visible geometry provide context for each numerical residual; a separate visual judgment complements it. If a detector changes feature identity or a point becomes occluded, re-extract comparable evidence or flag uncertainty.
 5. **Focus edits**: Prioritize the one or two largest whole-form discrepancies per round; refine fine local metrics once overall proportions read well.
 
+**Judge identity-critical contours independently.** Overall overlap is a broad check, not a likeness verdict. Compare each semantic contour span and profile with signed distance/P95, supported tangent and curvature changes and meaningful extrema; check internal eye/lip/ear features and proportions independently. Review paired held views visually without the global score as a cue, and keep a material local regression a rejection even when total IoU improves. Choose tolerances for the source and feature rather than imposing one pixel or IoU threshold on every face. [Q2/e10](../../../../researches/Q2/e10/experiment.ipynb) and [Q9/e17](../../../../researches/Q9/e17/experiment.ipynb) illustrate why contour and anatomy evidence must accompany global metrics.
+
 ### Registered visual-repair loop
 
 Use a short local diagnostic loop; OpenCV or the existing CPU NumPy/SciPy/Pillow implementation can measure the same image evidence.

@@ -1,0 +1,9 @@
+{
+  "diff": "--- study.prefit.py\n+++ study.py\n@@ -30,7 +30,7 @@\n  # Verify byte seal only; held-array values are deliberately inaccessible until evaluate.\n  for row in (S/'SOURCE-PACKET.sha256').read_text().splitlines():\n   h,n=row.split(maxsplit=1);assert hf(S/n)==h\n- rc=json.load((S/'source-receipt.json').open());z=np.load(S/'native-neutral.npz');q={k:z[k]for k in z.files};P=q['P'];I=q['I'];owner=q['owner'];G=q['glintRows']\n+ raw=(S/'source-receipt.json').read_text();rc,end=json.JSONDecoder().raw_decode(raw);assert raw[end:]==chr(92)+'n';z=np.load(S/'native-neutral.npz');q={k:z[k]for k in z.files};P=q['P'];I=q['I'];owner=q['owner'];G=q['glintRows']\n  assert P.shape==(2083,3) and I.shape==(3884,3) and len(G)==106\n  assert rc['sourceFBXSHA']=='6dc8bfd74835e482f625a6a27843d2780a898153fef5a0a51de060bfe476e926'\n  assert all(ah(q[k])==rc['nativeNeutralExcerptSHA'][k]for k in q)\n",
+  "newStudySHA": "7a34378cc1b4db06a4b16502153598a7b558b1e44ebe1121e1f7bf7ddc8aa599",
+  "originalFailureSHA": "df3e23c561966b4713985924b5f4fcc0f0c08b431133ef85f03af15c4ac282e4",
+  "originalLockSHA": "414db74a7d4bf5e4a4c2a1997e067fe9b30bffa979a071624d5e6b4efaa92e40",
+  "originalStudySHA": "29bacc208743f86cace4e91b377d8e488a5b6f75b24b863f771beffb37f220ff",
+  "recovery": "Parser only: verified original source-receipt trailing literal backslash+n, raw_decode exact object then assert exact two-character suffix; no source byte change or gate/algorithm/data/target change. Original parse failure before any candidate, native array decode or held Z. Parent-approved one qualification recovery.",
+  "sourceReceiptSHA": "76ce7044e652c5fa27e13100b9bc7904926dde657e32a87cb4443f4dfdca3444"
+}

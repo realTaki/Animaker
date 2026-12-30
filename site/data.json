@@ -3038,6 +3038,70 @@
             },
             "evidence": "researches/Q2/e22/experiment.ipynb"
           }
+        },
+        {
+          "id": "e27",
+          "title": {
+            "en": "Actual parameterized Face Lab source fit",
+            "zh": "真实参数化Face Lab源拟合"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "One measured CC0 source fit rejects2/4 despite genuine eye/oral openings and 3 clean sampled morph endpoints.",
+            "zh": "一例真实CC0源拟合2/4拒绝；真眼口开孔及3个采样形变端点技术表现良好。"
+          },
+          "link": "researches/Q2/e27/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Can the pinned editable face and feature control engine reproduce one qualified native face from actual registered observations?",
+              "zh": "固定可编辑面部控制引擎能否从真实配准观测重建一种合格原生面部？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Sick front/profile observations, one original corrected observation fit; source-native oracle is not a fair competitor. Separate fitted-parameter forward replay (no new optimization).",
+              "zh": "实际CC0 Sick正面/侧面观测，原引擎一次纠正格式后拟合；原生源oracle不是公平对手。另仅重放拟合参数，不重优化。"
+            },
+            "criteria": {
+              "en": "Frozen finite native array, source aperture≥.80, held region outline and common visible skin depth gates. Independent strict proper intersections at 3 native morph endpoints, not full rig/motion.",
+              "zh": "冻结原生数组有限、源眼孔≥.80、留出区域轮廓及共可见皮肤深度门槛；另3个形变端点严格相交检测，非完整绑定/动作验收。"
+            },
+            "conclusion": {
+              "en": "42,114T,17 parts,10 morphs; aperture .8125 but held chin RMS17.90/12.22/14.92px and depth P954.61/9.52/24.98mm,2/4 reject. Native 3 sampled states strict skin/optical/oral0; parameter and neutral OBJ replay exact, full morph GLB hash differs. Optional engine, no role default.",
+              "zh": "42,114T、17部件、10形变；眼孔.8125但留出下巴RMS17.90/12.22/14.92px、深度P954.61/9.52/24.98mm，2/4拒绝。原生3采样状态皮肤/眼/口严格相交0；参数及中性OBJ重放精确，完整形变GLB哈希不同。可选工具，不转角色默认。"
+            },
+            "evidence": "researches/Q2/e27/experiment.ipynb"
+          }
+        },
+        {
+          "id": "e28",
+          "title": {
+            "en": "Actual native glint depth-follow qualification",
+            "zh": "真实原生眼高光深度跟随验证"
+          },
+          "status": "mixed",
+          "summary": {
+            "en": "Both6/6; B4/4 noninferiority only, nearly exact native material anchor A preferred.",
+            "zh": "两方案6/6；B相对4/4仅不劣，近乎精确的原生材质锚A更优。"
+          },
+          "link": "researches/Q2/e28/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "Does surface depth following improve a native glint when the target XY and native iris context are already known?",
+              "zh": "已知目标XY及原生虹膜上下文时，表面深度跟随是否改进眼高光？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane native material anchor A versus iris surface ray B. Same oracle XY, author target glint Z withheld, native gaze and closed-eye source states.",
+              "zh": "真实CC0 Akane原生材质锚A对虹膜深度射线B；相同oracle XY，留出作者高光Z，原生视线及闭眼状态。"
+            },
+            "criteria": {
+              "en": "Frozen actual owner visibility, true native RMS/P95, source-relative contacts/degeneracy, fixed outside/XY and empty-view exposure; strong-baseline noninferiority separately.",
+              "zh": "冻结真实归属可见性、原生RMS/P95、源相对接触/退化、外部/XY固定及空视图曝光；强基线不劣独立判断。"
+            },
+            "conclusion": {
+              "en": "A/B both6/6, B4/4 strong-baseline noninferiority. Native RMS4.83e−7→.001785mm,30 eligible owner IoU1 and17 empty zero false exposure both; zero novel strict pairs,38 inherited under-gaze. A preferred, no whole-eye/inverse claim.",
+              "zh": "A/B均6/6，B4/4强基线不劣；原生RMS4.83e−7→.001785mm、30合格归属IoU1及17空视图零误曝光均相同；新增严格对0，向下视线源有38对。优先A，非整眼/逆推结论。"
+            },
+            "evidence": "researches/Q2/e28/experiment.ipynb"
+          }
         }
       ]
     },
@@ -14573,6 +14637,30 @@
       "caption": {
         "en": "Frozen native Willow/Pilot B vs C and removed-ink witness; C6/8 reject, no new acquisition or art score.",
         "zh": "冻结原生Willow/Pilot B与C及移除线条见证；C6/8拒绝，无新采集或审美评分。"
+      }
+    },
+    {
+      "id": "q2-e27-face-lab-source-fit",
+      "qid": "Q2/e27",
+      "title": {
+        "en": "Actual held source comparison and fitted face",
+        "zh": "真实留出源对比与拟合面部"
+      },
+      "caption": {
+        "en": "Known-source fit and actual held geometry: local chin/depth fail despite strong projected overlap. 2/4 reject.",
+        "zh": "已知源拟合和真实留出几何：投影高重合仍有下巴/深度失败，2/4拒绝。"
+      }
+    },
+    {
+      "id": "q2-e28-native-glint-depth-follow",
+      "qid": "Q2/e28",
+      "title": {
+        "en": "Actual native glint follow comparison",
+        "zh": "真实原生眼高光跟随对比"
+      },
+      "caption": {
+        "en": "Known native source, oracle XY; A already near-exact, B noninferior within locked bounds.",
+        "zh": "已知原生源、oracle XY；A已近乎精确，B在冻结边界内不劣。"
       }
     }
   ],

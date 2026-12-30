@@ -16,7 +16,7 @@
     "check:animated-skin-bounds": "node tools/qa/check-animated-skin-bounds.mjs",
     "check:topology": "python -B -m unittest discover -s base/qa -p 'test_*.py'",
     "check:research-archives": "python -B -m unittest discover -s tools/qa -p 'test_check_research_archives.py' && python -B tools/qa/check_research_archives.py",
-    "test": "npm run check:base && npm run check:shape-math && npm run check:brush-math && npm run check:paired-sheet && npm run check:crease-profile && npm run check:rest-weight-owner && npm run check:animated-skin-bounds && npm run check:topology && npm run check:shared-tools && npm run check:modeling-methods && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run check:legacy-strand && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:geometry-receipt && npm run check:ribbon-atlas && npm run check:continuous-pigment && npm run check:editable-asset && npm run check:cage-edit-propagation && npm run check:research-archives",
+    "test": "npm run check:base && npm run check:shape-math && npm run check:brush-math && npm run check:paired-sheet && npm run check:crease-profile && npm run check:rest-weight-owner && npm run check:animated-skin-bounds && npm run check:topology && npm run check:shared-tools && npm run check:modeling-methods && npm run check:hand && npm run check:body && npm run check:material && npm run check:explicit-surface && npm run check:swept-ribbon && npm run check:legacy-strand && npm run check:root-extension && npm run check:rest-coordinate-map && npm run check:geometry-receipt && npm run check:ribbon-atlas && npm run check:continuous-pigment && npm run check:editable-asset && npm run check:cage-edit-propagation && npm run check:research-archives && npm run check:face-lab",
     "check:shared-tools": "python -B tools/qa/verify_shared_tools.py",
     "check:modeling-methods": "node tools/qa/check-modeling-methods.mjs",
     "check:hand": "node tools/qa/check-hand.mjs",
@@ -51,7 +51,8 @@
     "willow:test": "node tasks/willow/tools/web/willow-build.mjs --willow-test && node tasks/willow/tools/web/check-authored-head.mjs",
     "build:roles": "npm run pilot:build && npm run manju:build && npm run willow:build",
     "test:roles": "npm run pilot:test && npm run manju:test && npm run willow:test",
-    "check:role-inputs": "node tools/qa/check-role-input-layout.mjs"
+    "check:role-inputs": "node tools/qa/check-role-input-layout.mjs",
+    "check:face-lab": "node tools/qa/check-face-lab.cjs"
   },
   "dependencies": {
     "three": "0.179.1",
