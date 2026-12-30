@@ -51,7 +51,7 @@ specific transfer, review or recovery need.
 | Storage tier | Authoritative contents |
 | --- | --- |
 | GitHub repository | Versioned code, skills, configuration, tests, Q/e protocols, source provenance and source-safe results/evidence; selected current/best role model, approved editable authoring project and compact site preview. Publish only material approved for that repository and its audience. |
-| Machine project workspace | Private licensed/reference originals, necessary editable private source, unaccepted candidates, unique private evidence and active job inputs. Keep these in project-scoped ignored storage (reference originals in `references-local/` or a configured shared reference store); use `dist/` and `.scratch/` for disposable outputs. |
+| Machine project workspace | Private licensed/reference originals, necessary editable private source, active candidates and job inputs, and unique private evidence. Keep authoritative private material in project-scoped ignored storage (reference originals in `references-local/` or a configured shared reference store); use `dist/` and `.scratch/` for disposable outputs. |
 | Library (materials space) | User-facing final deliverables and actual cross-machine handoffs. It is not a second project repository or a default backup for intermediate work. |
 
 - Record source IDs/hashes, parameters, tool versions, elapsed time, scripts,
@@ -59,8 +59,34 @@ specific transfer, review or recovery need.
   reproducible evidence in the matching experiment or role directory, not
   duplicated across tiers. Record reference downloads, licenses and provenance
   in `references/`; keep restricted raw data, credentials and incidental
-  personal material private. Retain revisions for a concrete reproducibility,
-  comparison or recovery purpose, with a short provenance record.
+  personal material private.
+- **Version the recipe, not every generated model.** The generating code,
+  parameters and configuration at an exact commit are the source of truth for
+  scripted edits (including a changed or commented-out operation). For a
+  retained milestone record the generation command, exact source/input
+  identities and hashes, seeds when applicable, tool/dependency versions and
+  output identity. Keep the actual required input bytes in lawful custody:
+  original references and generated views used as observations may not be
+  recoverable from a prompt or seed.
+  Label inferred views separately from independently observed geometry.
+- **Archive at meaningful milestones only.** Keep authorized originals and
+  irreplaceable editable/manual changes, selected current/best, final and
+  user-approved (or delivered) models, and the exact material formal Q/e
+  evidence required to reproduce or verify a result, including negative
+  results. Retain a compact milestone receipt linking its recipe, inputs,
+  verification/acceptance and authoritative artifacts. A routine shape
+  iteration, rollback point or export is not by itself an archival milestone.
+  Do not accumulate full GLB/BLEND histories or binary diffs of every change;
+  use Git history and parameters for reversible scripted work.
+- Generate intermediate models, renders and caches in rolling job scratch
+  rather than copying them into permanent history. At a milestone or job close,
+  verify the recipe and input custody by regenerating a needed output and
+  checking its recorded identity or deliberately specified geometry/QA
+  equivalence. Where exact replay is not established or an edit is not
+  scripted, preserve the necessary unique native/manual state or evidence.
+  Never substitute an approximate replay for a required exact benchmark asset.
+  Then retire replaceable temporary outputs within the approved retention
+  scope once their consumers, handoffs and evidence requirements are satisfied.
 - For an actual handoff, sync only selected code, approved assets and necessary
   evidence from the isolated environment; do not transfer a second repo,
   toolchain, restricted source collection or reproducible caches by default.
