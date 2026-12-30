@@ -16,6 +16,14 @@ the next agent to find, run, and improve.
   `.worktrees/` area. Prefer the managed isolated cloud environment for an
   authorized new Codex task. Reuse installed toolchains and shared source assets
   instead of copying full repos or setting up redundant environments.
+- Before starting an actual job, record a compact private task receipt in its
+  existing project scope: responsible agent/session, assigned host and
+  canonical working directory/worktree, scoped output path and expected
+  deliverable. For running services or long-lived commands, also record the
+  run identity (PID and start identity/process group, or service unit).
+  At handoff or stop, update the responsible owner and terminal state,
+  verify actual outputs/process status, and close the job-owned processes.
+  Keep the receipt discoverable while the job or its milestone is retained.
 - Put disposable builds, renders, logs, review caches and transport staging
   under `dist/<task-or-experiment>/` or scoped `.scratch/<task-or-experiment>/`.
   Create temporary paths with context-managed cleanup or a guaranteed finalizer.
