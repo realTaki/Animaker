@@ -14,8 +14,10 @@ the next agent to find, run, and improve.
 - Use the existing project workspace for parallel work. Assign each job its own
   branch and, when needed, a scoped Git worktree under the project's
   `.worktrees/` area. Prefer the managed isolated cloud environment for an
-  authorized new Codex task. Reuse installed toolchains and shared source assets
-  instead of copying full repos or setting up redundant environments.
+  authorized new Codex task. On each project machine, reuse one shared installed
+  toolchain (for example, the project's `.venv/` and `node_modules/`) and shared
+  source assets. Start experiment work in its own Q/e and character work in its
+  own Task; do not copy full repos or set up redundant per-job environments.
 - Before starting an actual job, record a compact private task receipt in its
   existing project scope: responsible agent/session, assigned host and
   canonical working directory/worktree, scoped output path and expected
@@ -26,6 +28,10 @@ the next agent to find, run, and improve.
   Keep the receipt discoverable while the job or its milestone is retained.
 - Put disposable builds, renders, logs, review caches and transport staging
   under `dist/<task-or-experiment>/` or scoped `.scratch/<task-or-experiment>/`.
+  For necessary private experiment and role custody, use the owning ignored
+  `.scratch/researches/Qn/en/` or `.scratch/tasks/<role>/` scope. Keep genuinely
+  shared sources in their one authoritative reference store and ambiguous
+  historical artifacts in one historical custody with a direct path lookup.
   Create temporary paths with context-managed cleanup or a guaranteed finalizer.
   Let each job own its browser processes and close them on success and failure.
   Keep Git-managed metadata separate: never put build, review, cache or transport
