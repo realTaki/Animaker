@@ -6,17 +6,24 @@ the next agent to find, run, and improve.
 
 ## One project, one repository
 
-- Work from the existing Animake checkout on the assigned machine. Confirm the
-  repository root, branch, status, and available disk before starting.
+- Work from the existing Animake checkout on the assigned machine. On Phoenix,
+  the single formal checkout is `/workspace/animake`; do not create permanent
+  Animake project roots under home, elsewhere in `/workspace`, or in `/tmp`.
+  Before starting, confirm the host, Git root, branch/status, and available
+  bytes on the working filesystem (e.g. `df -B1 .` on Linux).
 - Use the existing project workspace for parallel work. Assign each job its own
   branch and, when needed, a scoped Git worktree under the project's
-  `.worktrees/` area; managed cloud jobs use independent environments. Reuse
-  installed toolchains and shared source assets instead of copying full repos.
-- Put disposable builds, renders, and logs under `dist/<task-or-experiment>/`
-  or a scoped `.scratch/<task-or-experiment>/` directory inside the project.
+  `.worktrees/` area. Prefer the managed isolated cloud environment for an
+  authorized new Codex task. Reuse installed toolchains and shared source assets
+  instead of copying full repos or setting up redundant environments.
+- Put disposable builds, renders, logs, review caches and transport staging
+  under `dist/<task-or-experiment>/` or scoped `.scratch/<task-or-experiment>/`.
   Create temporary paths with context-managed cleanup or a guaranteed finalizer.
   Let each job own its browser processes and close them on success and failure.
-  Keep home, `/workspace`, and `/tmp` clear of scattered project folders.
+  Keep Git-managed metadata separate: never put build, review, cache or transport
+  payloads in `.git` or the common Git directory. The Phoenix common store at
+  `.scratch/git-common.git` is persistent repository metadata, **not** disposable
+  scratch; confirm its location with `git rev-parse --git-common-dir`.
 
 ## Put reusable code where the next agent can use it
 
@@ -54,11 +61,14 @@ specific transfer, review or recovery need.
   in `references/`; keep restricted raw data, credentials and incidental
   personal material private. Retain revisions for a concrete reproducibility,
   comparison or recovery purpose, with a short provenance record.
-- For an actual handoff, transfer a manifest with the exact hashes, intended
-  receiving environment and provenance. Verify the recipient's extracted files
-  and destination commit or authoritative private source against the manifest;
-  retain the compact custody receipt, including the restored location and any
-  reconstruction mapping needed by the next agent.
+- For an actual handoff, sync only selected code, approved assets and necessary
+  evidence from the isolated environment; do not transfer a second repo,
+  toolchain, restricted source collection or reproducible caches by default.
+  Transfer a manifest with the exact hashes, intended receiving environment
+  and provenance. Verify the recipient's extracted files and destination commit
+  or authoritative private source against the manifest; retain the compact
+  custody receipt, including the restored location and any reconstruction
+  mapping needed by the next agent.
 - Close the transfer after verified stable custody. Within the user's approved
   retention scope, retire redundant temporary transport copies, including
   Library handoff copies, reproducible intermediate outputs, browser profiles
@@ -67,6 +77,12 @@ specific transfer, review or recovery need.
   inputs, canonical checkouts and archival receipts; verify dependencies and
   exact hashes before removing copies, and provide a path mapping before moving
   anything another job may use.
+- Before retiring a worktree or independent checkout, inspect active jobs,
+  `git worktree list --porcelain`, branch/commit custody, dirty and untracked
+  files and unique refs. Preserve unresolved or active work; use Git-native
+  worktree removal only after clean/merged and authoritative custody checks.
+  Do not remove independent Git metadata unless all required refs and unique
+  files have verified stable custody.
 
 ## Finish the job
 
@@ -79,5 +95,8 @@ specific transfer, review or recovery need.
    repository contents to approved material. Update Q/e and skills when
    evidence supports the change.
 4. At handoff, record the exact commit, selected results and remaining issues.
-   Close job-owned processes; tidy project-scoped temporary output after
-   confirming reproducibility and custody. Leave a clean, usable workspace.
+   Close job-owned processes and complete the retention/custody checks above.
+   Measure before/after free bytes on the same filesystem(s), record the removed
+   allocation and remaining job-owned paths with reasons for retention. Identify
+   concurrent usage if it affects the free-space delta; moving a directory on
+   the same filesystem is not reclaimed disk. Leave a clean, usable workspace.
