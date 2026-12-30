@@ -1,0 +1,65 @@
+held neutral 0 0.06904751079985263 0.5820792437055748
+held neutral 45 0.2712588902979291 0.6044858996842077
+held neutral 90 0.5682523207983233 0.6216925812057793
+held LowerArm_Slim 0 0.14153446116774954 0.5106623014862522
+held LowerArm_Slim 45 0.3176688107541483 0.5347788499557325
+held LowerArm_Slim 90 0.6161059562795693 0.5497289099638394
+held LowerArm_L 0 0.07534353924339332 0.5934348340825353
+held LowerArm_L 45 0.27071111612601134 0.6088691659764338
+held LowerArm_L 90 0.5641632777931119 0.6275140441970698
+{
+  "absolute": {
+    "A": {
+      "matchedBudgetTopology": true,
+      "nativeUVSeamAndRim": true,
+      "nativeNeutralRMSThreshold": true,
+      "heldAllShapePoseRMS": true,
+      "heldAllMaterialDeformationRMS": false,
+      "heldAllViewMeanIoUandDepth": true,
+      "sourceRelativeContact": false,
+      "nativeFacetOrientation": false,
+      "nativeVolumeRelative": true
+    },
+    "B": {
+      "matchedBudgetTopology": true,
+      "nativeUVSeamAndRim": true,
+      "nativeNeutralRMSThreshold": true,
+      "heldAllShapePoseRMS": true,
+      "heldAllMaterialDeformationRMS": false,
+      "heldAllViewMeanIoUandDepth": false,
+      "sourceRelativeContact": false,
+      "nativeFacetOrientation": true,
+      "nativeVolumeRelative": true
+    }
+  },
+  "means": {
+    "A": {
+      "shapeOnlySymmetricRMSmm": 0.10843900020557143,
+      "poseOnlyNeutralSymmetricRMSmm": 0.4197556055481262,
+      "shapePlusPoseSymmetricRMSmm": 0.4421622902382102,
+      "heldSymmetricRMSmm": 0.3531297965575295,
+      "heldDeformationOnlyRMSmm": 1.1843114374380046,
+      "maxNewOutsideFaceRows": 0,
+      "maxSelfCrossings": 10,
+      "maxVolumeRelativeAbsError": 0.02161672324203745
+    },
+    "B": {
+      "shapeOnlySymmetricRMSmm": 0.5520485677843938,
+      "poseOnlyNeutralSymmetricRMSmm": 0.6130892404449935,
+      "shapePlusPoseSymmetricRMSmm": 0.5802227425232689,
+      "heldSymmetricRMSmm": 0.5813958233189813,
+      "heldDeformationOnlyRMSmm": 1.0734760279952136,
+      "maxNewOutsideFaceRows": 0,
+      "maxSelfCrossings": 15,
+      "maxVolumeRelativeAbsError": 0.03638146677688281
+    }
+  },
+  "comparative": {
+    "bothAbsolutePass": false,
+    "BAtLeast10PctSurfaceGain": false,
+    "BMaterialDeformNoninferior": true,
+    "BContactNoninferior": false
+  },
+  "strictBAdoption": false
+}
+actual held seconds 11.680106788000558

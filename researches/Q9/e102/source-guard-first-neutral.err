@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "./experiment.py", line 453, in <module>
+    assert not (D/'candidate-freeze.json').exists();freeze(load(False))
+                                                           ^^^^^^^^^^^
+  File "./experiment.py", line 52, in load
+    W=np.asarray(weights).T;assert np.isfinite(W).all() and W.min()>=0 and W.sum(axis=1).min()>0
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "./experiment.py", line 455, in <module>
+    assert not (D/'result.json').exists();evaluate()
+                                          ^^^^^^^^^^
+  File "./experiment.py", line 388, in evaluate
+    d=bary_interp(sd[vid],T,X['M'],X['B'])
+      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "./experiment.py", line 118, in bary_interp
+    return np.einsum('ij,ij...->i...',w,vals)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/numpy/_core/einsumfunc.py", line 1423, in einsum
+    return c_einsum(*operands, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: einstein sum subscripts string contains too many subscripts for operand 0

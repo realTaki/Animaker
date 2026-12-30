@@ -9031,6 +9031,38 @@
             },
             "evidence": "researches/Q9/e101/experiment.ipynb"
           }
+        },
+        {
+          "id": "e102",
+          "title": {
+            "en": "Native forearm regular-ring retopology",
+            "zh": "真实原生前臂规则环重拓扑"
+          },
+          "status": "negative",
+          "summary": {
+            "en": "Both 6/9; regular rings improve edge alignment but fail held geometry/contact. B 1/4 comparative.",
+            "zh": "两方案均6/9；规则环改善边流，却未过留测几何/接触门。B相对1/4。"
+          },
+          "link": "researches/Q9/e102/experiment.ipynb",
+          "details": {
+            "question": {
+              "en": "At the same rendered triangle budget and native binding, does source-conforming regular-ring authoring topology preserve actual forearm shape and diagnostic deformation better than protected QEM?",
+              "zh": "同渲染面数及原生绑定下，沿真实截面的规则环重拓扑是否比保护式QEM更能保持前臂形状及诊断变形？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane native forearm annulus 157V/290T; A protected triangle QEM vs B 7 source section rows, 72 quads plus 48 zipper triangles, same 108V/192T, exact 31 rim/seam pins and source UV sides. Native Slim/L endpoint fields read after neutral freeze; 9 actual shape × diagnostic-pose states and 4 fixed views per state.",
+              "zh": "真实CC0 Akane原生前臂环157点290面；A保护式三角QEM，B七个实际截面行、72四边面加48过渡三角；同108点192渲染三角，31原生边界/缝点及UV双侧精确。中性冻结后读取Slim/L原生端点；9个形状×诊断姿态、每状态4固定视角。"
+            },
+            "criteria": {
+              "en": "Nine absolute gates cover matched topology, native seam/rim, neutral surface ≤1.5mm, all held shape/pose ≤2.5mm and deformation-only ≤1.5mm, mask IoU ≥.97/depth ≤2.5mm, local volume ≤8%, native facet orientation and no source-relative contact excess/new outside IDs. B requires ≥10% held surface gain, deformation noninferiority, contact noninferiority and both absolute pass.",
+              "zh": "9绝对门含同预算拓扑、原生缝/边、静态面≤1.5mm、各留出形态/姿态≤2.5mm及仅变形≤1.5mm、掩码IoU≥.97/深度≤2.5mm、局部体积≤8%、原生面方向及不超源接触/无新增外部ID。B需留测表面改善≥10%、变形/接触非劣且两绝对通过。"
+            },
+            "conclusion": {
+              "en": "Both 6/9; B 1/4 comparative, strict reject. Edge alignment 62.67→94.74%, deformation-only RMS 1.184→1.073mm and opposite facets 4→0, but held surface .353→.581mm, shape-only .108→.552mm. Native 90° local crossings 11/8/11, A 5/10/5, B 15/11/15; zero new outside IDs. Quad labels alone leave triangle/weights identical. Source-dependent local shape-field transfer, not source-free inverse fitting, animation, whole-body or art approval.",
+              "zh": "两方案均6/9；B相对1/4严格拒绝。边流对齐62.67→94.74%、仅变形RMS 1.184→1.073mm、反向局部面4→0；但留测表面.353→.581mm、仅形态.108→.552mm。原生90°局部穿越11/8/11，A 5/10/5，B 15/11/15；无新增外部ID。仅四边面标签不改三角/权重。依赖原生源的局部形态场迁移，不代表逆向拟合、动画、全身或美术验收。"
+            },
+            "evidence": "researches/Q9/e102/experiment.ipynb"
+          }
         }
       ]
     },
@@ -14517,6 +14549,18 @@
       "caption": {
         "en": "Actual same-source held clay/owner/wire. Generated dense 1239T vs sparse 161T; native 133T. Adaptive 3/5 comparative reject.",
         "zh": "同源真实留测泥模/拥有者/线框。生成密表1239T对稀疏161T；原生133T。自适应相对3/5拒绝。"
+      }
+    },
+    {
+      "id": "q9-e102-native-forearm-retopology",
+      "qid": "Q9/e102",
+      "title": {
+        "en": "Actual native and same-budget forearm retopology",
+        "zh": "真实原生与同预算前臂重拓扑"
+      },
+      "caption": {
+        "en": "Native 290T vs A/B 192T at neutral, Slim 45° and L 90° diagnostic states. Wire depicts regular rows; both 6/9, B 1/4 strict reject.",
+        "zh": "原生290T与A/B 192T：中性、Slim 45°及L 90°诊断状态。线框呈规则行；两方案均6/9，B相对1/4严格拒绝。"
       }
     }
   ],
