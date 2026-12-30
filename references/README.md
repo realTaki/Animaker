@@ -1,5 +1,7 @@
 # Research references
 
+[Source-reviewed character modeling methods](source-reviewed-character-methods.md) records the pinned external workflow review, existing native evidence, specific optional method choices and license boundaries.
+
 [Complete modeling-method inventory](modeling-method-inventory.md) connects all 43 reviewed skill entries and 128 distinct techniques to Animake evidence and planned comparisons. Consult the specific method and its tested scope when selecting a workflow.
 
 [Semantic shape mathematics atlas](shape-math-atlas.md) maps anatomical and design regions to function-family candidates, useful observations, fit choices and held checks. The linked [native GirlA receipt](shape-math-native-result.json) contains actual ordered-geometry chart, tail and four-boundary patch checks; a smooth spline fails on the pointed native hair chart, while the tail/Coons observations are useful bounded source-assisted examples. These are optional mathematical operators, not final mesh or art acceptance. [Brush profiles](../base/model/brush-math.md) include the exact [native e21 replay and local editable-ridge qualification](brush-math-native-result.json), with [actual evidence plot](brush-math-native.png); the original held 3D/contact rejection remains. [Native rim profile](../base/fit/native-rim-profile.md) provides an optional measured ordered-rim radial Hermite/curvature-adaptive connector; [actual Manju native parity and separate Willow leg diagnostic](native-rim-profile/README.md) retain exact original role evidence and scoped limits.

@@ -55,6 +55,8 @@ cross-section. Check its shape against both views, then place the next lock
 using the measured layer relation. This keeps the shape parameters and local
 correction manageable as the hairstyle grows.
 
+Mark attachment, last supported station and first free span separately when actual sections support them, and qualify the eligible scalp or underlying lock patch. For a suspected fork, inspect sections before and after the join; separate physically independent flows and reserve surface marks for pigment/relief. If a shared guide chart can be supported by registered views, try it as an optional layer correspondence aid with stable owner/terminal IDs, shared stations, signed frame continuity and explicitly unknown hidden depth. Check held rail/owner fidelity and actual contact identities; a shared ink label or guide depth does not establish a physical lock. See [source-reviewed choices](../../../../references/source-reviewed-character-methods.md#independent-hair-locks-guide-support-and-correspondence).
+
 ### A practical first pass
 
 1. **Read flow and masses from the reference.** Mark the part/crown, hairline, ear exposure, major bangs, side groups, rear curtains, characteristic bends and curls. Trace the left/right visible rails of each plausible broad piece in front, profile, and oblique views. Annotate the observed intervals and infer only the necessary continuation behind an occluder. Compare actual source viewpoints against one shared registered head.

@@ -17,6 +17,8 @@ Start with major volumes visible in front, profiles, and three-quarters. Use sym
 - Pin landmarks, seams, and creases during edge relaxation, and check foldovers and silhouette drift after smoothing.
 - Keep a deterministic correspondence from the coarse authoring cage to subdivided and exported triangles, UV splits, skin weights, and morphs, so edits and attributes carry through reliably.
 
+For a qualified shared head–neck–body cage, compare one connected subdivision with bounded local reprojection; preserve pins and the next transition band, and inspect actual section slope reversals and cumulative tangent change rather than smoothing away intended turns. If registered held views justify more shape freedom, trial independent front/back section exponents and a height-varying depth of the widest point against the existing section rows at matched complexity. These are [source-reviewed optional choices](../../../../references/source-reviewed-character-methods.md#editable-heads-and-optical-layers), not a validated new base.
+
 ## Fitting named controls across views
 
 With a coarse indexed rest cage and known low-to-high mapping, [`fit_handle_system`](../../../../base/fit/rest_handles.py) solves a bounded joint edit from 2D projection Jacobians, target deltas, and confidences in `(0, 1]`, with explicit rest-unit bounds and optional graph/ridge regularization. Omit occluded rows, balance views, recompute active contours after each bounded step, and inspect both wireframe and clay against the references.

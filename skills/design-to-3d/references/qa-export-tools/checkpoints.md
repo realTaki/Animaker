@@ -52,6 +52,8 @@ Label the accepted scope: a coherent silhouette/parameter scaffold is useful for
 - Show reference above render plus a clean contour/interior-feature overlay (e.g., red = source only, cyan = model only, white = overlap) at normal view size and enlarged crops of the worst regions.
 - For hair, review several independently editable broad pieces first: root/mid/tip sections, thin crescent or leaf profile, smooth cubic/centripetal guide, transport and real overlap. Choose a concealed liner only for genuine coverage gaps. A fixed-light clay turntable, contour overlays and separate textured/toon turntable make both flow and shading easy to assess. To diagnose wrinkles, compare curve parameterization, section frame continuity, and actual foldovers against shader/ink strokes.
 
+For a named clip intended to remain fully inspectable, choose a fixed camera from the union of sampled evaluated bounds. Record minimum projected extent and semantic visible coverage against task-specific requirements, including sampled occluders. Distinguish framing from self/other-moving occlusion, actual contacts, intended-control gates and extreme stress; sampled coverage alone does not certify motion. In headless tooling verify the installed API/version, avoid unnecessary GPU probes and order frame names numerically. See [source-reviewed QA patterns](../../../../references/source-reviewed-character-methods.md#separate-screen-appearance-geometry-and-motion-coverage).
+
 ## 5. Measuring visible differences
 
 For a sheet of drawn panels start with [`panel_check.py`](measured-steps.md#every-round-of-shaping): it needs no manifest or masks and prints the width error and centre shift of step 1 for every tenth of the height.
