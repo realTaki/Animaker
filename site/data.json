@@ -4845,6 +4845,38 @@
             "evidence": "researches/Q3/e60/experiment.ipynb"
           },
           "link": "researches/Q3/e60/experiment.ipynb"
+        },
+        {
+          "id": "e61",
+          "status": "negative",
+          "title": {
+            "en": "Actual short accent: four-view point table and adaptive emitted rows",
+            "zh": "真实小发束：四视图点表与自适应输出采样"
+          },
+          "summary": {
+            "en": "Matched 161T: sampled departure .840→.337mm, but assembled owner IoU .9002→.8943 and novel host IDs remain. B 3/5 comparative reject.",
+            "zh": "同为161T：采样偏差 .840→.337mm，整合可见拥有者IoU .9002→.8943，新增宿主面仍存在。B相对3/5拒绝。"
+          },
+          "details": {
+            "question": {
+              "en": "Given the same fitted functional point table on an actual short native accent, can adaptive emitted-row selection improve same-budget shape sampling without losing actual held visibility or contact safety?",
+              "zh": "同一真实短发束的拟合函数点表上，自适应输出采样能否在相同预算改善几何近似，同时保持真实留测可见与接触？"
+            },
+            "comparison": {
+              "en": "Actual CC0 Akane accent1975, same source as e60, known open root, four isolated orthographic support views. One converged ten-control fit; 90 generated dense rows/1239T vs uniform and adaptive 13 rows/161T. Native original 133T. Six fresh held camera pairs on the same source.",
+              "zh": "真实CC0 Akane小发束1975，与e60同源；已知开根、四个单件正交支撑轮廓。一次收敛十控制拟合：生成密表90行/1239T，均匀/自适应均13行/161T；原生133T。同源六个新留测视角。"
+            },
+            "criteria": {
+              "en": "B same K/T, at least50% reduction vs generated dense, sampled departure ≤.35mm and ≥25% better than uniform; held isolated/owner and native sampled p95 noninferiority, no novel stable original host IDs. Absolute seven gates include exact open root, solver, true tip/surface, held owner ≥.90 and zero novel contact.",
+              "zh": "B同K/T并比生成密表降至少50%，采样偏差≤.35mm且比均匀改善≥25%；留测单件/可见拥有者及原生采样p95非劣，无新增稳定原宿主面。绝对七门含精确开根、求解、真尖点/表面、留测owner≥.90及零新增接触。"
+            },
+            "conclusion": {
+              "en": "Dense5/7, uniform6/7, adaptive5/7; B3/5 comparative, strict reject. Same-budget sampled departure .840294→.337317mm, native p95 .803907→.788898mm, held owner .900224→.894325 (fails noninferiority). Both sparse arms introduce5 stable original host face IDs, off-root3→5. Sampled approximation benefit only, not native simplification, universal tolerance or production acceptance.",
+              "zh": "密表5/7、均匀6/7、自适应5/7；B相对3/5严格拒绝。同预算采样偏差.840294→.337317mm，原生p95 .803907→.788898mm，留测owner .900224→.894325（非劣失败）。两稀疏方案均新增5个原宿主稳定面ID，非根部3→5。仅采样近似收益，不代表原生简化、通用容差或生产通过。"
+            },
+            "evidence": "researches/Q3/e61/experiment.ipynb"
+          },
+          "link": "researches/Q3/e61/experiment.ipynb"
         }
       ]
     },
@@ -14473,6 +14505,18 @@
       "caption": {
         "en": "Four actual author pure clips, same 81-trial ceiling. Mean moved RMS worsens .484→.662 mm; M 0/4 comparative.",
         "zh": "四条真实作者纯表情轨迹，相同81次试探上限。移动点平均RMS恶化 .484→.662mm；M比较0/4。"
+      }
+    },
+    {
+      "id": "q3-e61-native-accent-point-table",
+      "qid": "Q3/e61",
+      "title": {
+        "en": "Actual native, dense and same-budget short accent",
+        "zh": "真实原生、密表与同预算小发束"
+      },
+      "caption": {
+        "en": "Actual same-source held clay/owner/wire. Generated dense 1239T vs sparse 161T; native 133T. Adaptive 3/5 comparative reject.",
+        "zh": "同源真实留测泥模/拥有者/线框。生成密表1239T对稀疏161T；原生133T。自适应相对3/5拒绝。"
       }
     }
   ],

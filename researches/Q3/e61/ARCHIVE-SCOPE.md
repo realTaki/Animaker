@@ -1,0 +1,5 @@
+# Q3/e61 source-safe archive scope
+
+All fifteen exact original author payloads and their unchanged manifest are retained. This includes measured support-extrema observations with a known seven-point source root and the *inferred generated* numerical point table needed for exact mesh reconstruction, not an original native model or hidden true interior vertex table. The original CC0 source stays in authorized private custody. No model binaries, original FBX, raw source/held masks or hidden evaluator arrays are distributed.
+
+The single executed reader verifies the unchanged author files, reconstructs generated P/I byte hashes from the saved inferred table, reads actual saved metrics and board, and reproduces the scoped reject. It does not fit, decode the original source or render new cameras. The author's source-assisted experiment and independent saved audit remain exact. For optional full authorized replay, reconstitute the original relative project layout pinned by prereg.json using legitimate local inputs, including the original e60 fit-input NPZ and native source; these are not distributed or silently replaced.

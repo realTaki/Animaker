@@ -1,0 +1,31 @@
+# Q3/e61 — Actual short native accent: four-view point table and adaptive emitted rows
+
+**Scoped sampling benefit; strict comparative 3/5 REJECT.** One existing actual CC0 Akane PC1.1 short curved side accent (native key1975, 71V/133T, ten native seven-point ring rows and true point tip; creator [山野重工赤山派閥独立支部](https://booth.pm/ja/items/8861598), original FBX SHA256 `6dc8bfd74835e482f625a6a27843d2780a898153fef5a0a51de060bfe476e926`). Same previously qualified source and known ordered open native root as [Q3/e60](../e60/experiment.ipynb); not an independent identity, RGB-only acquisition, whole short hairstyle, or original author's reported experiment replicated. Original native source remains unchanged and private.
+
+Four real source-assisted isolated known orthographic masks at root-normal yaw0/45/90/135 qualify all six source gates; all 19 common measured stations and 168/168 interior common pixel rows support one interval. Actual metric longitudinal travel109.739583mm. This numeric table contains per-view support extrema and tip evidence, **not material-corresponding 3D rails or hidden depth**. One fixed-root cubic sweep fit, same ten e60 B controls, prior B as initialization only, 182 actual forward calls/22 nfev, 2.796s CPU, converged, support train RMS .494260mm, max1.227626mm. The retained generated 90-row table is inferred from measured interval constraints; its seven section columns share one transported frame roster. K=13 adaptive selection uses .35mm original dense sampled-row interpolation tolerance as an author-specific test value, not a universal geometric threshold; uniform retains same K. Exact native Float32 root anchor and common fitted point apex reused across all three candidates. No held view or true interior in fitter. The original source only enters isolated acquisition and post-freeze independent evaluation.
+
+| Actual measured outcome | Dense | Uniform | Adaptive |
+|---|---:|---:|---:|
+| Emitted rows / triangles | 90 / 1239 | 13 / 161 | 13 / 161 |
+| Max sampled dense-row departure (mm) | 0 | .840294 | .337317 |
+| Six fresh held isolated mean IoU | .948515 | .949843 | .949063 |
+| Six qualified held assembled owner mean IoU | .895579 | .900224 | .894325 |
+| True native symmetric sampled surface RMS (mm) | .477901 | .478850 | .482930 |
+| True native sampled surface p95 (mm) | .817746 | .803907 | .788898 |
+| Actual strict self / inherited-relative novel host faces | 0 / 5 | 0 / 5 | 0 / 5 |
+| Actual host pair occurrences / off-root | 697 / 369 | 211 / 111 | 177 / 101 |
+| Novel original stable off-root host faces | 5 | 3 | 5 |
+| Absolute gates | 5/7 | 6/7 | 5/7 |
+
+Compared at identical 161T, adaptive falls .840294→.337317mm (−59.86%) in its own predicted-table approximation, meets .35mm, and retains native p95 shape quality. Actual 90→13 is −85.56% section count and 1239→161 −87.01% T **relative to generated dense oversampling**, not native simplification: actual source is already 133T. In true held assembled visibility, adaptive falls .900224→.894325 (−.005899) against same-budget U (.005 noninferiority gate). Particularly narrow visible source owner at fixed global yaw−25/elev18 (168 real pixels) yields U .705882 versus B .686192; source category errors not hidden by near-identical global clay. Native original contact occurrences182/110 off-root; triangle count changes pair occurrences, so fewer raw pairs is not clearance. All candidates introduce five stable original host face IDs not in source; adaptive five off-root vs uniform three. Dense and B miss owner >=.90, all three fail source-relative contact. B 3/5 comparative, strict reject. Source actual tip error1.652716mm; all exact root and valid open oriented topology/no strict own self. Contact detector ignores coplanar and exact tangent, not CCD/min-gap proof. No dynamic pose, texture, human annotation timing, automatic segmentation, full short haircut, author 22mm/1.1mm/+4.5mm or author 90→19/1.28mm reproduction claim.
+
+![Actual native, dense and matched-budget held geometry](actual-held-board.jpg)
+
+## Evidence and bounded replay
+
+- `prereg.json` SHA256 f9dcd54582bcd80c203abcd2902e380e508591bfc344ecb009a4bbf3d6467636: exact 16 pinned code/source dependencies and prospective protocol. `observed-point-table.json` SHA256 e3d7834b4839a67766e18fd9e1e0357d81e9ef5c6212451792e8904a189362f9: actual known root, calibrated 2D measurements and image hashes only.
+- `fit-result.json`, inferred `fitted-point-table.json`, candidate seal `candidate-freeze.json` SHA256 429fd0c3fa4305935bc67d9f2240153cd7cfafcec092e285e8aae01a5db64954. Rebuild exactly from saved point values and row IDs; no dense mesh copies or raw source/held masks saved.
+- Exact postfreeze `result.json` SHA256 2842fd001bd7684e68379273560720459abee09279154d2526a83b9ebeaf6fd5; actual board SHA256 a7490bbe5027b5e0691c1d7776f6daebe6d673cd5ca576e22defa232a310692d. One CPU thread, acquisition and fit/evaluator actual stage wall and peak RSS in results. Eval16.570s peak329596KiB. Independent `audit_saved.py` reconstructs exact physical P/I hashes from retained table and independently recomputes gates using saved measurements only; no source decode, fit, or rerender.
+- Replay requires existing authorized original native asset and exact prior e60 environment pinned by the project-relative prereg manifest. The source builder only releases known root/mask interval table; fit reads that plus prior init; evaluator reads native source only after freeze. Run acquisition → fit → evaluate in fresh scoped directory with same dependencies and exclusive output names. Author experiment was done on Dot CPU, no new installations/exports. Not a standard full rerun in a standalone archive without the original source/e60 dependencies.
+- Existing e42 studied known native control compression with unchanged output T; paired-sheet prior e21 candidate replay measured only dense row interpolation without new native held/contact. This experiment supports conditional output-density selection usefulness after a source-observed table, not adoption. **Next decision:** keep adaptive sampling optional and use actual source visibility/contact gates, preserve denser/alternative stations where real layered occlusion is sensitive; no retune of this rejected study.
+
