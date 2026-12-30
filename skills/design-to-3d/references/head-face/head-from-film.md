@@ -167,6 +167,7 @@ The outline score hardly shows folds under the jaw or a wrong eye. Look from bel
 ## What to add next
 
 - Ears: the skin is closed there and shows the painted ear. Ears that stand out are the [next step](ears.md). That tool takes this `head.glb` as it is, together with the front and the side frame saved as pictures. We ran both in a row on Pilot, Manju, Willow and one sample: no holes, folds or crossings. **[experience]**
-- Hair, teeth, tongue and moving lids, as separate parts. The mesh is a regular grid of about 12,000 triangles, a base to work on; plan its final topology before rigging.
+- A first blink and an opening mouth: [one command](face-motion.md) adds them to this `head.glb`. **[measured, [Q4/e13](../../../../researches/Q4/e13/experiment.ipynb)]**
+- Hair, teeth, tongue and separate lashes, as separate parts. The mesh is a regular grid of about 12,000 triangles, a base to work on; plan its final topology before rigging.
 - Drawn outlines. They belong to the drawing style; add them when the head is rendered.
 - Retouching by hand, for flaws that stay whatever the notes say: at 45° the eyes sit about 1.5 to 2% of the height off their place in the film, with streaks at the far eye corner; the shade under the jaw can reach onto the chin and has an uneven edge; a hook-shaped shade at the cut of the neck; a mouth drawn with a gap becomes one line; the jaw line is softer than drawn.

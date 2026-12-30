@@ -45,6 +45,7 @@ For one-sided items, confirm handedness using the front, back and visible asymme
 ## Eyes, mouth and ears
 
 - Cut eyes and mouth along the lines traced on the front picture instead of deleting triangles, and put two edge loops around each opening ([`face_openings.py`](../../../../base/fit/face_openings.py)). Keep the eyes as separate pieces just behind the lid. How to trace them is described in [Head from a film](../head-face/head-from-film.md). Score iris and mouth apart from the silhouette on other registered frames. These static optical patches and mouth pocket are useful initial geometry; for animation add true globes, deformable lids and oral modules validated on posed native surfaces. **[measured, [Q2/e16](../../../../researches/Q2/e16/experiment.ipynb)]**
+- Let the lids slide over the face instead of moving straight down, and test the way and not only the closed eye. Then look at the open mouth exactly from the side in plain shading. [Steps and tool](../head-face/face-motion.md). **[measured, [Q4/e13](../../../../researches/Q4/e13/experiment.ipynb)]**
 - Set the eye back into a shallow socket. The upper lid should overhang the iris and cast a soft shade on it. **[general]**
 - Keep eye white, iris, pupil, highlight and lashes as separate layers, so each can be moved or hidden. **[general]**
 - Close the eye mostly with the upper lid, along a curve over the eyeball. A lid moved in a straight line cuts through the eye halfway. Check the half-closed pose. **[general]**

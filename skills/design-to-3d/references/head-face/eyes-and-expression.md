@@ -1,5 +1,7 @@
 # Eyes, lids, brows and expressions
 
+For a head computed from a film, [A first blink and an opening mouth](face-motion.md) adds simple shape keys with one command and says how the points should move ([Q4/e13](../../../../researches/Q4/e13/experiment.ipynb)). This page is about going further than that.
+
 ## Ocular depth and blink QA
 
 On a qualified neutral carrier, fit optical volume and paired lid curves from measured canthi, visible iris/sclera and oblique exposure. Seat brows and lashes to the actual surface; estimate expression motion separately from the identity and neutral aperture.
