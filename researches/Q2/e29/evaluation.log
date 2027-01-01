@@ -1,0 +1,93 @@
+{
+  "training": {
+    "upperWidth": {
+      "A": 2.1728641517775373,
+      "B": 2.182155362902267
+    },
+    "lowerWidth": {
+      "A": 0.6289529761192312,
+      "B": 0.6289529761192312
+    },
+    "upperFore": {
+      "A": 2.6631042307021815,
+      "B": 1.7571263247885178
+    },
+    "lowerProfile": {
+      "A": 8.787450812470167,
+      "B": 1.9392293164068777
+    },
+    "rearCut": {
+      "A": 24.435102619286788,
+      "B": 23.272399415934895
+    },
+    "topCut": {
+      "A": 68.90899795293811,
+      "B": 51.89899969100961
+    }
+  },
+  "anatomic": {
+    "baseline": 4.728327833214815,
+    "refined": 1.7324467623053426,
+    "gain": 0.6336026554386684
+  },
+  "heldLower": {
+    "baseline": 8.011163354495713,
+    "refined": 2.8599641988859754,
+    "gain": 0.6430026361550825,
+    "perView": [
+      {
+        "yaw": -15,
+        "baselineRMS": 5.171380724576481,
+        "refinedRMS": 4.250930030546469
+      },
+      {
+        "yaw": 15,
+        "baselineRMS": 5.171357534200428,
+        "refinedRMS": 4.250094420105266
+      },
+      {
+        "yaw": -45,
+        "baselineRMS": 8.055607791641274,
+        "refinedRMS": 2.402017376957918
+      },
+      {
+        "yaw": 45,
+        "baselineRMS": 8.056200486430201,
+        "refinedRMS": 2.402229513070125
+      },
+      {
+        "yaw": -75,
+        "baselineRMS": 10.806338888061441,
+        "refinedRMS": 1.9274095190376337
+      },
+      {
+        "yaw": 75,
+        "baselineRMS": 10.806094702064447,
+        "refinedRMS": 1.927104333598441
+      }
+    ]
+  },
+  "heldDepth": {
+    "baseline": 9.009621574229607,
+    "refined": 7.976468561301528,
+    "gain": 0.11467218732951301
+  },
+  "gates": {
+    "actualFrontAnatomicalRMSGain10pct": true,
+    "actualLowerFrontalWidthRMSLE2": true,
+    "actualFrontApertureIoUGE80": true,
+    "newHeldLowerJawChinGain10pctAnd1pxNoPerViewRegression1px": true,
+    "newHeldCentralDepthP95Gain10pctNoPerViewRegression0p5mmCoverage2pp": true,
+    "absoluteNewHeldDepthP95LE4mmCoverageGE90pct": false
+  },
+  "topology": {
+    "partsA": 17,
+    "partsB": 17,
+    "sameNames": true,
+    "sameNativeIndices": true,
+    "trianglesA": 42114,
+    "trianglesB": 42114
+  },
+  "time": 8.70785862000048,
+  "peakRSSKiB": 177980
+}

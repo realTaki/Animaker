@@ -1,0 +1,18 @@
+--- evaluate.py	2026-12-30 14:24:28.761636777 -0600
++++ evaluate-output-adapter.py	2026-12-30 14:26:37.427783057 -0600
+@@ -80,7 +80,7 @@
+ da=float(np.mean([v['baseline']['errorMM']['p95Abs']for v in held]));db=float(np.mean([v['refined']['errorMM']['p95Abs']for v in held]))
+ gates={'actualFrontAnatomicalRMSGain10pct':tb<=.9*ta,'actualLowerFrontalWidthRMSLE2':groups['lowerWidth']['refined']['rms']<=2,'actualFrontApertureIoUGE80':result[0]['refined']['frontRightApertureIoU']>=.8,'newHeldLowerJawChinGain10pctAnd1pxNoPerViewRegression1px':hb<=.9*ha and ha-hb>=1 and max(np.array(new)-old)<=1,'newHeldCentralDepthP95Gain10pctNoPerViewRegression0p5mmCoverage2pp':db<=.9*da and all(v['refined']['errorMM']['p95Abs']-v['baseline']['errorMM']['p95Abs']<=.5 and v['refined']['coverage']>=v['baseline']['coverage']-.02 for v in held),'absoluteNewHeldDepthP95LE4mmCoverageGE90pct':all(v['refined']['errorMM']['p95Abs']<=4 and v['refined']['coverage']>=.9 for v in held)}
+ d={'scope':'One actual CC0 source, prefit training only. New unused native projections; source partial face-mask domain not complete skull. All geometry source held P/F used AFTER new candidate freeze. Original e27 unchanged. New followup is local refinement not fine-tuned held, no production acceptance.','originalGLBSHA':sha(E/'candidate/Fit.glb'),'newGLBSHA':sha(R/'candidate/Fit.glb'),'normalizedSourceMeasurementTable':m['semanticMeasurements'],'changedParameters':sol['selected'],'trainingRows':rows,'trainingGroups':groups,'anatomicalRegionMacroRMS':{'baseline':ta,'refined':tb,'gain':1-tb/ta},'newHeldJawChinMacroRMS':{'baseline':ha,'refined':hb,'gain':1-hb/ha,'perView':local},'newHeldCommonDepthP95MacroMM':{'baseline':da,'refined':db,'gain':1-db/da},'views':result,'topologyNeutral':topology,'gates':gates,'wallSec':time.monotonic()-t}
+-(R/'evaluation.json').write_text(json.dumps(d,indent=2,allow_nan=False))
++(R/'evaluation.json').write_text(json.dumps(d,indent=2,allow_nan=False,default=lambda o:o.item() if isinstance(o,np.generic) else (_ for _ in ()).throw(TypeError(type(o).__name__))))
+ w=185;h=204;board=Image.new('RGB',(w*8,h*4+52),'white');dr=ImageDraw.Draw(board)
+ dr.text((5,4),'Q2/e29 | actual source measurements -> bounded Face Lab controls | same camera/gauge | new held ±15/45/75',fill='black')
+ for i,(yaw,Z,Ai,Bi,O1,O2) in enumerate(pics):
+@@ -93,5 +93,5 @@
+ dr.text((5,4*h+14),'Red source only; blue fit only. Upper source cutout mismatched intentional mask domain; profile rear edge is not full skull truth.',fill='black')
+ dr.text((5,4*h+29),'Sick source: MITUBASINA CC0. Adapted Face Lab: toyxyz CC BY 4.0. Clay native actual exports; no source rig motion.',fill='black')
+ board.save(R/'board.jpg',quality=90)
+-print(json.dumps({'training':{k:{'A':v['baseline']['rms'],'B':v['refined']['rms']}for k,v in groups.items()},'anatomic':d['anatomicalRegionMacroRMS'],'heldLower':d['newHeldJawChinMacroRMS'],'heldDepth':d['newHeldCommonDepthP95MacroMM'],'gates':gates,'topology':topology,'time':time.monotonic()-t,'peakRSSKiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss},indent=2))
++print(json.dumps({'training':{k:{'A':v['baseline']['rms'],'B':v['refined']['rms']}for k,v in groups.items()},'anatomic':d['anatomicalRegionMacroRMS'],'heldLower':d['newHeldJawChinMacroRMS'],'heldDepth':d['newHeldCommonDepthP95MacroMM'],'gates':gates,'topology':topology,'time':time.monotonic()-t,'peakRSSKiB':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss},indent=2,default=lambda o:o.item() if isinstance(o,np.generic) else (_ for _ in ()).throw(TypeError(type(o).__name__))))
+ 

@@ -17,9 +17,15 @@ Start with major volumes visible in front, profiles, and three-quarters. Use sym
 - Pin landmarks, seams, and creases during edge relaxation, and check foldovers and silhouette drift after smoothing.
 - Keep a deterministic correspondence from the coarse authoring cage to subdivided and exported triangles, UV splits, skin weights, and morphs, so edits and attributes carry through reliably.
 
+For a qualified shared head–neck–body cage, compare one connected subdivision with bounded local reprojection; preserve pins and the next transition band, and inspect actual section slope reversals and cumulative tangent change rather than smoothing away intended turns. If registered held views justify more shape freedom, trial independent front/back section exponents and a height-varying depth of the widest point against the existing section rows at matched complexity. These are [source-reviewed optional choices](../../../../references/source-reviewed-character-methods.md#editable-heads-and-optical-layers), not a validated new base.
+
 ## Fitting named controls across views
 
 With a coarse indexed rest cage and known low-to-high mapping, [`fit_handle_system`](../../../../base/fit/rest_handles.py) solves a bounded joint edit from 2D projection Jacobians, target deltas, and confidences in `(0, 1]`, with explicit rest-unit bounds and optional graph/ridge regularization. Omit occluded rows, balance views, recompute active contours after each bounded step, and inspect both wireframe and clay against the references.
+
+The optional [Face Lab adapter](../../../../base/model/face-lab/README.md) is available for explicit observation jobs and named editable parameter settings on a local face-region fit. Use procedural lash preset 0. Measure source eye spacing and aperture dimensions, facial height/width and profile in an explicit common gauge; distinguish the full crown/skull length/width/depth from the local face region. Record source values, units, visibility/uncertainty, normalized control mapping and signed residual before fitting rather than guessing slider changes. Inspect inferred priors separately, and retain the existing carrier and acceptance checks unless actual held geometry supports a change. [Q2/e27](../../../../researches/Q2/e27/experiment.ipynb) rejects one measured fit (2/4) despite real scoped aperture and morph-endpoint strengths; this does not reject the entire parameter family.
+
+For a bounded parameter refinement, measure the source dimensions and local signed contour/profile residuals, probe one named control at a time within its valid range, and estimate a local response before solving coupled edits. Protect already matched feature dimensions, then check new held views without tuning them. [Q2/e29](../../../../researches/Q2/e29/experiment.ipynb) applies five actual probes and one frozen solve: training anatomical RMS4.728→1.732px, new held jaw/chin8.011→2.860px, but depth P95 macro7.976mm still exceeds its absolute gate (5/6). Treat an open face-mask cutoff separately from full skull morphology; this supports measured local editing rather than automatic complete-head acceptance.
 
 ## Production reference patterns
 

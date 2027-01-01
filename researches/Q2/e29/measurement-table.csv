@@ -1,0 +1,13 @@
+feature,observedPx,observedMM,normalizedW,normalizedH,control,applied,provenance
+Eye-level half-width W,121.5,67.25435940921307,1,,,,"front actual skin owner row at eye level; gauge, not adjustable"
+Eye-to-chin H,131.0,72.51293072104454,1.0781893004115226,,height,1.0781893004115226,front actual chin
+Apparent full anterior vertical extent,379.0,,3.119341563786008,,,,"actual partial native source, not complete hidden skull; maskTop is cutoff"
+"Paired eye aperture center distance, inferred common corners",145.0,,1.1934156378600822,,eyeX*2,1.1934156378600824,front actual visible aperture with inferred canthi from e27
+Iris owner pixel-center separation,132.8782894736842,,1.0936484730344378,,2*(eyeX+irisDX) proxy,1.0864197530864197,"front actual visible iris/glint, not hidden full ellipse centroid"
+Aperture width between shared inferred canthi,68.0,,0.5596707818930041,,eyeW,0.5596707818930041,front source-visible owner/pigment mask with 1px inferred end extensions
+Aperture vertical height at middle column,35.0,,0.2880658436213992,,eyeH,0.28506104526210485,"actual observed optical edge, not eyelash tips"
+Iris visible width proxy,20.5,,0.3374485596707819,,irisW,0.3374485596707819,half width from source visible bbox; full iris depth/hidden contour unknown
+Nose height,41.5,,,0.31679389312977096,noseAt,0.316793893129771,actual native source nose pixel
+Mouth height,88.0,,,0.6717557251908397,mouthAt,0.6717557251908397,actual closed source mouth pigment; nonobservable lip topology
+Mouth width proxy,31.0,,0.2551440329218107,,mouth,0.2551440329218107,"actual pigment extent, not lip surface"
+Visible profile bridge to iris gap,30.77777777777777,,0.2533150434385002,,"orbitZ/socketSet/irisInset jointly, not directly invertible",,"actual visible profile near iris owner, not true hidden globe center"

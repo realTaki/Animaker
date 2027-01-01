@@ -52,6 +52,8 @@ Label the accepted scope: a coherent silhouette/parameter scaffold is useful for
 - Show reference above render plus a clean contour/interior-feature overlay (e.g., red = source only, cyan = model only, white = overlap) at normal view size and enlarged crops of the worst regions.
 - For hair, review several independently editable broad pieces first: root/mid/tip sections, thin crescent or leaf profile, smooth cubic/centripetal guide, transport and real overlap. Choose a concealed liner only for genuine coverage gaps. A fixed-light clay turntable, contour overlays and separate textured/toon turntable make both flow and shading easy to assess. To diagnose wrinkles, compare curve parameterization, section frame continuity, and actual foldovers against shader/ink strokes.
 
+For a named clip intended to remain fully inspectable, choose a fixed camera from the union of sampled evaluated bounds. Record minimum projected extent and semantic visible coverage against task-specific requirements, including sampled occluders. Distinguish framing from self/other-moving occlusion, actual contacts, intended-control gates and extreme stress; sampled coverage alone does not certify motion. In headless tooling verify the installed API/version, avoid unnecessary GPU probes and order frame names numerically. See [source-reviewed QA patterns](../../../../references/source-reviewed-character-methods.md#separate-screen-appearance-geometry-and-motion-coverage).
+
 ## 5. Measuring visible differences
 
 For a sheet of drawn panels start with [`panel_check.py`](measured-steps.md#every-round-of-shaping): it needs no manifest or masks and prints the width error and centre shift of step 1 for every tenth of the height.
@@ -63,6 +65,8 @@ Use [base/qa/multiview_diagnostics.py](../../../../base/qa/multiview_diagnostics
 3. **Unknown regions**: Score only observable pixels; display occluded/cropped regions in gray.
 4. **Feature ledger**: Keep a compact record per important feature: intended shape, matched view/pose, current discrepancy, evidence and verdict. A closed silhouette can still have a recessed side eye or a distorted palm. Anchor repeatability and actual visible geometry provide context for each numerical residual; a separate visual judgment complements it. If a detector changes feature identity or a point becomes occluded, re-extract comparable evidence or flag uncertainty.
 5. **Focus edits**: Prioritize the one or two largest whole-form discrepancies per round; refine fine local metrics once overall proportions read well.
+
+**Judge identity-critical contours independently.** Overall overlap is a broad check, not a likeness verdict. Compare each semantic contour span and profile with signed distance/P95, supported tangent and curvature changes and meaningful extrema; check internal eye/lip/ear features and proportions independently. Review paired held views visually without the global score as a cue, and keep a material local regression a rejection even when total IoU improves. Choose tolerances for the source and feature rather than imposing one pixel or IoU threshold on every face. [Q2/e10](../../../../researches/Q2/e10/experiment.ipynb) and [Q9/e17](../../../../researches/Q9/e17/experiment.ipynb) illustrate why contour and anatomy evidence must accompany global metrics.
 
 ### Registered visual-repair loop
 
