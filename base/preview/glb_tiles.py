@@ -3,7 +3,8 @@
     from glb_tiles import render
     render({'Pilot': 'pilot.glb'}, [{'glb': 'Pilot', 'yaw': 45, 'pitch': -30, 'look': 'clay'}], columns=1)  -> PIL image
 
-Each tile: glb, yaw, pitch (positive looks down), at (point looked at), half (half width shown), look ('paint', 'clay', 'wire').
+Each tile: glb, yaw, pitch (positive looks down), at (point looked at), half (half width shown), look ('paint', 'clay', 'wire',
+or 'parts': eyes red, mouth green, head blue, to count what can be seen), morphs ({shape key: weight}).
 Needs `npm ci` once and Chrome or Chromium.
 """
 import base64
