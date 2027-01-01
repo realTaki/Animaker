@@ -16,6 +16,7 @@
 
 **Source-method learning / independently evaluated ideas only.**
 
+- [mino-minomushi/NatuPy, pinned `603e17b8`](https://github.com/mino-minomushi/NatuPy/tree/603e17b80aab56dc32f6314c670b19e26616948c): [secondary motion from body movement to local surface offsets](natupy-secondary-motion.md). Source review of the FEM-fitted adult soft-tissue model; proposed garment-flap comparison with Animake springs, not a port or a measured Animake result.
 - [vastxie/pure-code-animation](https://github.com/vastxie/pure-code-animation): section/shot/hair/render mechanism review and independent [Q10/e3 slope residual continuation](../researches/Q10/e3/native-slope-residual-followup/outcome.md), not a port; MIT software does not cover the external clip or character designs.
 - [Rackta/HairHarpy](https://github.com/Rackta/HairHarpy): guide chart/rail and topology source review only, source-available terms forbid redistribution. [CXP-2024/cxp-character-forge](https://github.com/CXP-2024/cxp-character-forge): component/appearance workflow review, no repository-level license; no code or assets imported.
 - [PaoloESAN/gacha-setup](https://github.com/PaoloESAN/gacha-setup) and [GladiusTyrfing/HJT_Shaders](https://github.com/GladiusTyrfing/HJT_Shaders): GPL visual/rigging/semantic shading method review, own independent native checks; original game assets remain external with separate publisher terms.
