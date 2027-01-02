@@ -17,6 +17,7 @@
 **Source-method learning / independently evaluated ideas only.**
 
 - [LUKA: multiview and motion failure diagnosis](luka-multiview-motion.md): distinguish a hair silhouette defect from a toon-ramp artifact and stress-test a rigid shoe swap through stance. Creator measurements and proposed Animake checks are labeled separately.
+- [Max: authoring and testing a gait cycle](maxt3chno-gait-setup.md): existing Pilot contact and arm controls versus proposed export, playback-seam and frontal penetration checks.
 
 - [UT_Codex character-motion and UI posts](https://x.com/UT_Codex/status/2137885108367671696): [nine natural motion cues](utcodex-character-motion.md), with a tested optional deterministic blink-track helper; [nine viewer interactions](utcodex-viewer-interactions.md), design guidance for the existing viewer, not a redesign. Both are separate source reviews, not accepted character-level animation results.
 
