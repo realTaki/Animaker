@@ -9,3 +9,19 @@ The user-shared post is attributed to 青龍聖者 (@bdsqlsz). The exact URLs we
 - [C++/CUDA implementation and intended licensing/cross-platform release](https://teapaw.org/bdsqlsz/status/2137613584893124937): no runnable licensed release verified. Do not infer its runtime/CPU feasibility from this different, small official MToon test. Any future use needs actual inspectable released code and applicable license.
 
 Existing method IDs and Q/e numbers remain unchanged. These are research directions and distinctions, not results.
+
+## Exact source recheck and current delivery gap (2027-01-02)
+
+The newly shared wording matches [the original @bdsqlsz post](https://x.com/bdsqlsz/status/2132888863458869557). This is the same already-studied claim, not another algorithm. No licensed runnable implementation is supplied by that post. The [actual runtime result](README.md) is especially relevant: on the tested official MToon 3.7.0, all three packed ORM channel perturbations produce exactly zero image difference; the normal map and per-material outline do respond. Core PBR responds to all four probes. MToon also ignores default vertex colors. See the pinned spec links in [method audit](method-audit.md); core PBR and MToon shading must be qualified separately. A per-material outline color is not an arbitrary per-pixel outline color. The author's 12K budget is a potential delivery target, not a geometry correctness criterion.
+
+Read-only inspection of the three preserved `presentation-20261229.glb` files at `c11aa85a` (JSON chunk; sum of indexed triangle primitive counts for each mesh node, not outline draw passes or a manifold/collision test):
+
+| Role | Physical triangle instances | Primitives with `COLOR_0` | MToon materials | Normal-map materials | Shared ORM bindings | `VRMC_vrm` |
+|---|---:|---:|---:|---:|---:|---|
+| Pilot | 59,312 | 105/105 | 0 | 0 | 0 | absent |
+| Manju | 59,982 | 104/104 | 0 | 0 | 0 | absent |
+| Willow | 59,996 | 78/78 | 0 | 0 | 0 | absent |
+
+Exact input SHA-256, in table order: `496ac1581f6caa0627dd0ae9c7f93670cd6701e8c791ebd4ba4bbb5b4709f708`, `2b461b5990c2b04769f97b4bc061073e2933c6285a2c8035de63302365d6aadf`, `11ec1504911ff4a71b29b8e2afc74ebb873f3f6f27455e35e200882667cf4f68`. These are historical presentation exports; no new art acceptance is asserted. No original role was changed.
+
+**Practical follow-up, proposed only.** Start from an accepted role, compare its existing presentation and a <=12K delivery candidate against registered held views and key deformed poses. Preserve eyes, mouth, roots, garment silhouettes and authored seams; move appropriate fine detail into UV/tangent-normal textures rather than flattening actual silhouette. Qualify color baking (especially the current vertex-colored materials), core ORM binding and MToon shade/outline independently. Check actual exported degeneracy, welded edge incidence and intended open-chart boundaries, rig/expression round trip, posed contact and decoded outline visibility in a VRM-aware consumer. Count physical triangles separately from outline draw calls. Require both visual and motion non-inferiority before promoting the low-budget variant. This adds a concrete delivery baseline, not a new simplification or full VRM export experiment.
