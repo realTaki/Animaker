@@ -71,3 +71,9 @@ For an actual skin decoration with partly transparent pigment, retain source alp
 ### Evaluate actual disk UV angular and area distortion separately
 
 For a known native manifold disk, one useful initial chart is a positive harmonic map with common convex arc-length boundary. Compare written Float32 orientation, independent exact overlap audit, source geometry custody and angular/area distortion separately before painting/packing. [Q9/e80](../../../../researches/Q9/e80/experiment.ipynb) two real untextured Willow local head disks10908/2130T; both uniform and positive mean-value have zero flipped/overlapped actual UV and absolute5/5, but mean-value angular macro improves23.27% while posterior normalized area-log mean worsens17.91% (>10 gate), comparative2/3 reject. Fixed boundary triangle distortion can dominate; select chart boundaries and distortion requirements for actual material needs, with separate multi-hole, author UV and texture validation.
+
+### Keep cel shading and shot finishing independently switchable
+
+First lock the geometry, light response, band boundaries and intentional ink on the unfiltered image. A soft photographic finish is a *delivery look*, not evidence of a better hair curve or cheek form. For a particular cel-like finish, try spreading **color without softening brightness** on the final opaque sRGB frame; avoid a whole-frame RGB blur that smears lashes. Compare equal-resolution crops at normal size with the finish off and on. A bright fringe along a dark edge, off-palette colors, or shimmer under a pan are reasons to leave it off. Keep true ID, coverage, depth, and raw asset/render QA untouched.
+
+[Source study, working proof, native examples and limits](../../../../references/source-reviewed-character-methods.md#cel-rendering-versus-shot-finishing). The optional CPU preview works at final pixel scale; it is not a PBR/VRM shader or a GLB export setting.
