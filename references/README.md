@@ -16,6 +16,8 @@
 
 **Source-method learning / independently evaluated ideas only.**
 
+- [CheshireMew/character-3d, pinned `d55889de`](https://github.com/CheshireMew/character-3d/tree/d55889de3fd6f39aefddef41c27df7177b09219d): four complementary studies: [head and hair repairs](cheshiremew-head-hair.md), [body, wardrobe and motion](cheshiremew-body-motion.md), [reference workflow and diagnostic tools](cheshiremew-workflow-tools.md), and [129-page Nyxie manual case study](cheshiremew-nyxie-case-study.md). Source-reading results and proposed Animake validation, not imported assets or proven new operators. MPL-2.0 applies to the skill/scripts/docs, not the example character/art/manual.
+
 - [LUKA: multiview and motion failure diagnosis](luka-multiview-motion.md): distinguish a hair silhouette defect from a toon-ramp artifact and stress-test a rigid shoe swap through stance. Creator measurements and proposed Animake checks are labeled separately.
 - [Max: authoring and testing a gait cycle](maxt3chno-gait-setup.md): existing Pilot contact and arm controls versus proposed export, playback-seam and frontal penetration checks.
 
