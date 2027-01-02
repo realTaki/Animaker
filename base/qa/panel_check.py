@@ -119,9 +119,10 @@ def _tile(rgb, scale, foot, mask):
     m = m if foot is None else m[:foot]
     ys, xs = np.nonzero(m)
     out = Image.new('RGB', CANVAS[::-1], (250, 246, 240))
-    foot = ys.max() + 1 if foot is None else foot
-    width = xs.max() + 1 - xs.min()
-    out.paste(small.crop((0, max(0, foot - 700), size[0], foot)), ((CANVAS[1] - width) // 2 - xs.min(), FOOT - min(700, foot)))
+    # Pillow 13.1 uses Decimal for crop rounding; pass native integer coordinates.
+    foot = int(ys.max() + 1 if foot is None else foot)
+    width = int(xs.max() + 1 - xs.min())
+    out.paste(small.crop((0, max(0, foot - 700), size[0], foot)), ((CANVAS[1] - width) // 2 - int(xs.min()), FOOT - min(700, foot)))
     return np.array(out)
 
 
