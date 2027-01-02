@@ -16,6 +16,8 @@
 
 **Source-method learning / independently evaluated ideas only.**
 
+- [UT_Codex character-motion and UI posts](https://x.com/UT_Codex/status/2137885108367671696): [nine natural motion cues](utcodex-character-motion.md), with a tested optional deterministic blink-track helper; [nine viewer interactions](utcodex-viewer-interactions.md), design guidance for the existing viewer, not a redesign. Both are separate source reviews, not accepted character-level animation results.
+
 - [SlimeCodex/Booboink, pinned `cad0cb95`](https://github.com/SlimeCodex/Booboink/tree/cad0cb95ab4d29d7bbd499ac45cdf587d77e9e27): [surface-attached secondary motion in a browser](booboink-secondary-motion.md). Study of skinned anchors, cord constraints and a dangling bell; suggested comparison against Animake springs, not a port or benchmark.
 
 - [mino-minomushi/NatuPy, pinned `603e17b8`](https://github.com/mino-minomushi/NatuPy/tree/603e17b80aab56dc32f6314c670b19e26616948c): [secondary motion from body movement to local surface offsets](natupy-secondary-motion.md). Source review of the FEM-fitted adult soft-tissue model; proposed garment-flap comparison with Animake springs, not a port or a measured Animake result.
