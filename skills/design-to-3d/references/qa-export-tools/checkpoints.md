@@ -15,6 +15,8 @@ Start each static shape iteration with fixed-camera CPU silhouettes. Inspect the
 | **Expression & dynamics** | Blink, lips, brows, cloth/hair motion | Combined mechanism motion | Intermediate poses, moving attachment and contact tests |
 | **Delivery** | Reloaded GLB rig & expressions | Reloaded assembly & pivots | Independent standard viewer check, triangle count, crossing check |
 
+For an artifact visible only on rotation or in motion, see the [LUKA case study](../../../../references/luka-multiview-motion.md) for a flat-pass vs. toon-pass diagnostic and a rigid-platform stance test. These are candidate checks, not universal thresholds.
+
 ### Optional Blender snapshot helper
 
 If you are authoring in Blender 4.3+ (Cycles + Freestyle), [capture_checkpoint.py](../../scripts/capture_checkpoint.py) captures `shaded.png`, `neutral.png` (clay), `wire.png` (visible mesh edges on clay), and `capture.json` (camera/projection matrices and mesh counts) from a baked `.blend` copy:
